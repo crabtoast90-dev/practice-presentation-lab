@@ -162,7 +162,31 @@ Each fal page states only the "Commercial use" licence badge; none spells out fu
 
 Loop check (`audio/music-check.txt`, each loop decoded and played twice end to end): all 8 loops decode to their exact length (laptop and phone check), no click at any seam, no loudness step over 1 dB, all at -16 LUFS with peaks between -2 and -7 dBFS. Two seams are worth an ear (the beat reads weaker across the seam, or the sound change there is the biggest in the track): menu A and menu B.
 
-Scores (Brian, bar 4.0): pending.
+Blind key revealed after scoring (its SHA-256 matched the one recorded in DECISIONS.md before Brian scored).
+
+brief | track | source | Brian (1-5) | cost of the kept track (2 tries)
+--- | --- | --- | --- | ---
+battle | A | ElevenLabs Music v2.5 | 3 | $2.40
+battle | B | human control (Battle Theme A, CC0) | 3 | free
+battle | C | **MiniMax Music 2.6** | **4** | $0.30
+battle | D | Lyria 3 Pro | 3 | $0.16
+menu | A | human control (Town Theme RPG, CC0) | 2 | free
+menu | B | ElevenLabs Music v2.5 | 2 | $1.20
+menu | C | **Lyria 3 Pro** (24 s loop) | **4** | $0.16
+menu | D | MiniMax Music 2.6 | 3 | $0.30
+
+Effects scores (Brian, 2026-12-21): **Set 2 on the fight page 4.3**: "pretty good, I wouldn't consider them AAA quality, but definitely proves we can clear the quality bar I'd have for ship." **Set 2 on the battlefield 4.2**: "with so many firing constantly it gets a little cacophony. Still pretty good though, and nothing we could solve with some focus and direction." Set 1 was not given a number (his earlier view: fine, a little below ship).
+
+Music (Brian): scores ranged 2-4, "middling overall, but I want to be clear: This is way WAY better than what we were making for Homecoming, and easily clears the bar of something I'd be comfortable shipping." Critique: "1. Could use just a LITTLE more variance in some of the pieces. 2. the sound quality of certain instruments, particularly Woodwinds and Flutes stood out as feeling grainy and not quality." Overall: "an emphatic yes that we can hit a quality bar I'm comfortable with ... especially considering this was a first pass in less than an hour and we could pick our favorites and refine over time."
+
+Verdict: **effects pass** (4.3 fight, 4.2 battlefield; bar 4.0). **Music passes the written rule**: a generated track at 4.0 in each brief (MiniMax battle, Lyria menu), each a point above its human control rather than within 0.3 of it. Caveats, stated plainly: one listener, one score per track; both controls were cut into loops by my cutter, and the two menu loops my check flagged for an ear at the seam (the control and ElevenLabs) are the two that scored 2, so the controls may be undersold. The cheapest models won both briefs; ElevenLabs, 8-15x the price, scored 3 and 2. Generating sound is adopted; buying music is no longer needed to clear the bar.
+
+effort | value
+--- | ---
+dollars | $4.63 fal (effects $0.12, music $4.52)
+agent minutes | ~50 (generation ~10, loop cutter and checks ~15, engine and pages ~15, check, merge, records ~10)
+Brian minutes | see LOG.md (listening and scoring)
+
 ## Arena: combined battle screen (test 5, 2026-12-21)
 Question: the layers each passed alone (pose swaps 4.2 on the battlefield, comic HUD 4.1/4.2). Together on one screen, does the whole still read as good enough to ship (bar 4.0)? Page: **Arena** link in the tab bar (`arena.html`): one 5-vs-5 battle (knights left, sorceresses right, back row of three at 0.27 scale, front row of two at 0.33), an illustrated backdrop with parallax, haze and light in code, the comic interface (top strip with round and timer, a card per fighter with portrait, health and charge, a featured-unit panel, damage numbers, win/loss banner), the existing effects plus a knockout beat (freeze, flash, speed lines, punch-in, K.O.! stamp).
 
