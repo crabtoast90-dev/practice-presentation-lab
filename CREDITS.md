@@ -11,7 +11,8 @@ Every tool, model and asset, with source and license.
 - **VRoid Studio** (pixiv): Brian's sorceress model `hero/hero.vrm` (format D). **three-vrm** 3.5.5 (pixiv, MIT) for loading it with MToon toon shading and spring bones.
 - **Unity** with **lilToon** (lilxyzw, MIT) for optional format E.
 - **Kling 4.5 Preview** (Kuaishou) image-to-video and draft-to-video through fal: the knight's palm-strike take in `public/acting/` (format F, 2026-12-21).
-- **Nano Banana 3 Edit** (Google) through fal: the knight's wind-up, strike and recoil poses in `public/acting/` (format F, 2026-12-21).
+- **Nano Banana 3 Edit** (Google) through fal: the knight's wind-up, strike and recoil poses in `public/acting/` (format F, 2026-12-21), and every pose of both heroes in `public/fight/` (fight slice v2, 2026-12-21).
+- **rembg** (isnet-anime model, MIT) cut out the fight poses; the fight scene itself (`fight.html`: effects, HUD, sound made in code) came from the 2026-12-20 fight slice chat session.
 - **rembg** 2.0.94 (MIT) with the **isnet-anime** model (Apache-2.0): background removal on every video frame and pose (format F).
 - three.js (MIT): https://threejs.org · Vite (MIT): https://vite.dev · Playwright (Apache-2.0) for the check · FFmpeg (LGPL/GPL) for encoding · Pillow for image prep.
 - Starter, check and log-time scripts: the game kit in crabtoast90-dev/practice-rpg.

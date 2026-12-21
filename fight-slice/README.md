@@ -18,3 +18,5 @@ test can step it with `window.__tick(1/60)`. `window.__act('slash' | 'aegis' |
 
 Each hero is posed by `pose()` from a small state object (x, y, rot, scale,
 flash, glow). That is the place to add a current pose image per hero.
+
+**v2 (2026-12-21):** the scene now lives in the lab as `fight.html` (linked as **Fight** from the tab bar) with pose swaps instead of sliding. This folder is kept as the original source. Extra test hooks there: `window.__state()` (current drawing per hero, health, hits with the drawing shown on each hit frame) and `?hp=30,120` to start at given health.

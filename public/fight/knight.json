@@ -1,0 +1,61 @@
+{
+ "w": 1352,
+ "h": 1224,
+ "anchorX": 662,
+ "groundY": 1217,
+ "reach": {
+  "charge": 439,
+  "defeat": 378,
+  "guard": 485,
+  "idle": 498,
+  "recoil": 306,
+  "release": 348,
+  "strike": 369,
+  "windup": 428
+ },
+ "height": {
+  "charge": 1011,
+  "defeat": 690,
+  "guard": 1020,
+  "idle": 1016,
+  "recoil": 1012,
+  "release": 1010,
+  "strike": 990,
+  "windup": 1026
+ },
+ "scale": {
+  "charge": 1.0,
+  "defeat": 0.727,
+  "guard": 1.0,
+  "idle": 1.0,
+  "recoil": 1.0,
+  "release": 1.0,
+  "strike": 1.0,
+  "windup": 1.0
+ },
+ "smears": [
+  "idle-windup",
+  "windup-strike-1",
+  "windup-strike-2",
+  "strike-recoil",
+  "recoil-idle",
+  "idle-recoil",
+  "idle-guard",
+  "guard-idle",
+  "idle-charge",
+  "charge-release",
+  "release-idle",
+  "idle-defeat",
+  "recoil-defeat"
+ ],
+ "poses": [
+  "charge",
+  "defeat",
+  "guard",
+  "idle",
+  "recoil",
+  "release",
+  "strike",
+  "windup"
+ ]
+}

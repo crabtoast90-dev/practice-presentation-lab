@@ -253,6 +253,44 @@ await run('laptop-take', DEVICES.laptop[0], (page) => otherTake(page, 'laptop-ta
 for (const [name, [opts, input]] of Object.entries(DEVICES)) {
   for (const size of SIZES) await run(`${name}-acting-${size}`, opts, (page) => acting(page, `${name}-acting-${size}`, input(page)), `?test&hero=knight&tab=F&size=${size}`);
 }
+// Fight page (fight.html): step it frame by frame (?manual), play a palm strike, a guard and Judgment,
+// check that the strike and release drawings are on screen on their hit-stop frames, then a win and a loss.
+async function fight(name, opts, input) {
+  const context = await browser.newContext(opts);
+  const page = await context.newPage();
+  const press = input(page);
+  page.on('console', (msg) => { const line = `[${name}] console.${msg.type()}: ${msg.text()}`; log.push(line); if (msg.type() === 'error') failures.push(line); });
+  page.on('response', (res) => { if (res.status() >= 400) failures.push(`[${name}] HTTP ${res.status()} ${res.url()}`); });
+  page.on('pageerror', (err) => failures.push(`[${name}] page error: ${err.message}`));
+  const go = async (q) => { const u = new URL('fight.html', base); u.search = '?manual' + q; await page.goto(u.href); await page.waitForFunction(() => window.__state?.().loaded, null, { timeout: 30000 }); };
+  const play = async (sel, label) => {
+    await press(sel);
+    let s;
+    for (let i = 0; i < 60 * 8; i++) { s = await page.evaluate(() => { window.__tick(1 / 60); return window.__state(); }); if (!s.busy) break; }
+    for (let i = 0; i < 40; i++) await page.evaluate(() => window.__tick(1 / 60));
+    await shot(page, name, label);
+    return page.evaluate(() => window.__state());
+  };
+  await go('');
+  await page.screenshot({ path: join(OUT, `${name}-start.png`) });
+  let s = await play('#aSlash', 'palm');
+  const palm = s.hits.find((h) => h.target === 'sorceress');
+  if (!palm || palm.k !== 'strike' || palm.s !== 'recoil') failures.push(`[${name}] palm strike: on the hit frame the knight showed ${palm?.k}, the sorceress ${palm?.s} (expected strike / recoil)`);
+  s = await play('#aAegis', 'aegis');
+  if (s.hp.k !== 72) failures.push(`[${name}] aegis: knight at ${s.hp.k} hp after a blocked hex, expected 72`);
+  s = await play('#aJudge', 'judgment');
+  const judge = s.hits.filter((h) => h.target === 'sorceress')[1];
+  if (!judge || judge.k !== 'release') failures.push(`[${name}] judgment: on the hit frame the knight showed ${judge?.k} (expected release)`);
+  if (s.k === 'idle' || s.k === 'recoil') summaries.push(`[${name}] fight: palm, aegis and judgment play; strike and release land on their hit frames`);
+  for (const [q, label, who] of [['&hp=100,30', 'win', 's'], ['&hp=20,120', 'loss', 'k']]) {
+    await go(q);
+    s = await play('#aSlash', label);
+    if (!s.over || s[who] !== 'defeat') failures.push(`[${name}] ${label}: fight over ${s.over}, loser shows ${s[who]} (expected defeat)`);
+    else summaries.push(`[${name}] fight ${label}: ends on the defeat pose`);
+  }
+  await context.close();
+}
+for (const [name, [opts, input]] of Object.entries(DEVICES)) await fight(`${name}-fight`, opts, input);
 await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

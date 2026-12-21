@@ -67,3 +67,39 @@ Brian on B after the hair depth was cut: "It looks good now. I'd score B at 4.4.
 - C seam: first and last frames differ from the still by about 2 on a 0-255 scale (tools/seam.py) for every attempt, too small to see. No visible seam.
 - C cost per keeper: $1.68 (sorceress and knight each), under the $5 kill line. The rejected first call cost nothing.
 - Phone pass (cloud, software graphics): load under 1 s locally. FPS has to be read on a real phone with `?debug`, because the cloud has no graphics chip.
+
+## 2D fight slice v2 (both heroes, 2026-12-21)
+Question: do pose swaps hold across many poses and two heroes, in the full fight scene? Page: **Fight** link in the lab's tab bar (`fight.html`). Every frame of each hero is a Nano Banana 3 Edit drawing (idle regenerated too), cut out with rembg isnet-anime, standing on one ground line with the belt on one vertical line; one or two smear frames between poses; the strike (palm) and release (Judgment) drawings land on the hit-stop frame. Budget $6 fal.
+Pass rules (stated before scoring): average attempts per pose at or under 1.5, no pose over 3, and each hero's face sheet reads as one person.
+
+hero | pose | attempts | kept | why retried
+--- | --- | --- | --- | ---
+knight | idle | 1 | yes |
+knight | guard (Aegis) | 1 | yes |
+knight | charge (Judgment) | 1 | yes |
+knight | release (Judgment) | 1 | yes |
+knight | defeat | 1 | yes |
+knight | wind-up (remade) | 3 | yes | 1 and 2: arm reached forward, too close to the strike; 3: palm cocked back by her ear
+knight | strike (remade) | 1 | yes |
+knight | recoil (remade) | 2 | yes | 1: worried face with a sweat drop (my prompt reused the sorceress's wince)
+sorceress | idle | 1 | yes |
+sorceress | wind-up | 2 | yes | 1: arm reaching forward like a release, and a rounder, wide-eyed face that read younger (off-model)
+sorceress | release | 2 | yes | 1: same rounder, wide-eyed face
+sorceress | recoil | 1 | yes |
+sorceress | defeat | 1 | yes |
+
+measure | value
+--- | ---
+poses attempted | 13 (10 new + the knight's 3 acting-test poses remade, see below)
+poses kept | 13
+attempts | 18, **1.38 per pose** (rule: 1.5 or less: **pass**); most for one pose: 3 (rule: 3 or less: **pass**)
+dollars | $1.55 fal ($0.12 per kept pose, $0.086 per attempt)
+agent minutes | ~30 (canvases, prompts, screening 4 face sheets, cut-out and alignment ~15; page, pose timing, frame-by-frame check ~15)
+Brian minutes | 0 so far (watching the fight only)
+face sheets | knight: one person, one soft-smile family in all 8 poses; sorceress: one person, heavy-lidded sly look in idle, wind-up, release; a wince on recoil and a tired look on defeat (asked for) - **pass** by my read, Brian to confirm
+
+The two flaws from the acting test:
+- **Stern expression: fixed.** The prompt now names her soft closed-mouth smile. All 5 new knight poses kept it at the first try. The 3 reused acting-test poses (wind-up, strike, recoil) still had the stern face and stood out on the face sheet, so I remade them (6 of the 18 attempts); the old ones stay in `hero/acting/`.
+- **Poses crisper than the source: fixed by design.** The idle is redrawn by the same model, so every frame on screen shares one drawing style; the original art is no longer shown next to them.
+
+Still looking off (my read): the one-frame smears are blurry streaks if you pause on them (at speed they read as motion); the knight's hit reaction is her post-strike recovery pose, not a dedicated flinch; idle poses face front-ish while attack poses turn side-on, so the first frame of each move also turns her.

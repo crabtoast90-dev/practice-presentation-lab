@@ -15,6 +15,12 @@ export function createTabBar({ $, onTab, onHero }) {
     b.addEventListener('click', () => onTab(f.id));
     tabs.append(b);
   }
+  const fight = document.createElement('a'); // the 2D fight slice is its own page
+  fight.href = 'fight.html';
+  fight.id = 'fight-link';
+  fight.textContent = 'Fight';
+  fight.title = '2D fight slice v2 (pose swaps)';
+  tabs.append(fight);
   for (const [id, h] of Object.entries(HEROES)) {
     const b = document.createElement('button');
     b.dataset.hero = id;

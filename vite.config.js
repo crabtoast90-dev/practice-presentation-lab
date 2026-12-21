@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
 
+// Two pages: the lab (index.html) and the 2D fight slice (fight.html).
 // Relative base so the build works at https://<user>.github.io/<repo>/
-export default defineConfig({ base: './', assetsInclude: ['**/*.vrm'], build: { chunkSizeWarningLimit: 1500 } });
+export default defineConfig({ base: './', assetsInclude: ['**/*.vrm'], build: { chunkSizeWarningLimit: 1500, rollupOptions: { input: { main: 'index.html', fight: 'fight.html' } } } });

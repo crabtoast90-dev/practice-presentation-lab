@@ -1,0 +1,32 @@
+{
+ "outfit": {
+  "knight": "silver breastplate with a gold sunburst emblem, black high-collared bodysuit, silver pauldrons and gauntlets, long black skirt with a side slit over dark sheer tights, layered gold sash belt with long hanging gold ribbons, silver knee armour and armoured boots, long white cape",
+  "sorceress": "black high-collared fitted top with a gold-trimmed neckline and a green gem clasp at the throat, green gem earrings, purple sleeves to the hand, gold jewelled belt with green gems and hanging gold drops, long black skirt with high side slits, glossy black thigh-high boots with gold cuffs, long black cape with a teal lining and purple hem"
+ },
+ "face": {
+  "default": "the same gentle closed-mouth smile and calm, relaxed eyes as the reference (confident, not stern, not angry)",
+  "recoil": "a brief wince with eyes narrowed, but still clearly the same face and the same soft features as the reference (not angry)",
+  "defeat": "a tired, softly pained look with eyes half-closed, still clearly the same face and soft features as the reference",
+  "sorceress:default": "the same mature adult face with a narrow chin, the same heavy-lidded half-closed eyes with a sly sideways glance and the same faint knowing smile as the reference (not wide-eyed, not round-faced)",
+  "knight:recoil": "the same gentle closed-mouth smile and calm, relaxed eyes as the reference (confident, not stern, not angry)"
+ },
+ "poses": {
+  "knight": {
+   "idle": "a relaxed fighting-ready stance, body turned three-quarters toward the left side of the picture, feet planted a little wider than her shoulders, knees slightly bent, both hands loose and open in front of her waist.",
+   "guard": "a defensive guard, body turned three-quarters toward the left, both forearms raised and crossed in front of her chest with open hands, feet braced wide, knees bent, cape swept behind her.",
+   "charge": "gathering power, body turned three-quarters toward the left, standing tall with feet apart, both hands drawn back to her right hip with palms cupped together as if holding light, cape lifting slightly behind her.",
+   "release": "releasing power, body turned toward the left, both arms thrust straight out toward the left side of the picture with open palms together, strong forward lean, front knee bent, back leg straight, cape flaring out behind her.",
+   "defeat": "defeated, down on one knee facing three-quarters toward the left, one hand pressed on the ground for support, the other arm hanging, head lowered, cape draped on the ground around her.",
+   "windup": "coiling back before a palm strike, body twisted away from the left, weight sunk on her back (right) leg, front foot pointing to the left, her striking hand pulled far back beside her right ear with the elbow bent high and the palm open, her other arm held low and bent across her waist, cape swinging out behind her. Both hands are close to her body; no arm reaches toward the left.",
+   "strike": "a side palm strike, body turned toward the left, her left arm thrust straight out toward the left side of the picture with an open flat palm and fingers pointing up, her right hand pulled back at her hip, wide planted stance with the front knee bent, cape flaring out behind her.",
+   "recoil": "recovering after a palm strike, rising from a wide stance, body turned three-quarters toward the left, the striking arm lowering in front of her, the other hand loose at her side, cape settling behind her."
+  },
+  "sorceress": {
+   "idle": "a relaxed ready stance, body turned three-quarters toward the left side of the picture, feet apart, her right hand lifted to waist height with fingers gently curled, her left hand holding the edge of her cape at her side.",
+   "windup": "winding up a spell, body turned three-quarters toward the left side of the picture, weight on her back foot and leaning back, her right hand pulled far back behind her right shoulder with fingers spread, her left hand held low in front of her waist, cape swinging behind her. Her hands are drawn back, not reaching forward.",
+   "release": "casting a spell, body turned toward the left, leaning forward, her right arm thrust straight out toward the left side of the picture with an open palm and fingers spread, front knee bent, cape flaring out behind her.",
+   "recoil": "recoiling from a hit, body turned three-quarters toward the left, leaning back and away, one forearm raised in front of her chest, the other arm flung back, one foot stepping back, cape swirling.",
+   "defeat": "defeated, down on one knee facing three-quarters toward the left, one hand pressed on the ground for support, the other hand at her chest, head lowered, cape spread on the ground around her."
+  }
+ }
+}

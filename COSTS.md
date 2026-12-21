@@ -22,6 +22,9 @@ date | service | what | cost | running total
 2026-12-21 | fal | Kling 4.5 Preview, drafts 5 and 6 (480p, 4 s each, square frame) | $0.40 | $4.63
 2026-12-21 | fal | Kling 4.5 Preview draft-to-video, draft 6 to 1080p (4 s), kept | $0.80 | $5.43
 2026-12-21 | fal | Nano Banana 3 Edit, knight wind-up, strike and recoil poses (2K, 1 attempt each, fal-reported $0.082 + $0.071 + $0.083) | $0.24 | $5.67
+2026-12-21 | fal | Nano Banana 3 Edit, fight v2: knight idle, guard, charge, release, defeat; sorceress idle, wind-up, release, recoil, defeat (2K, 1 attempt each; fal-reported $0.086, 0.081, 0.091, 0.089, 0.084, 0.078, 0.081, 0.067, 0.082, 0.086) | $0.83 | $6.50
+2026-12-21 | fal | Nano Banana 3 Edit, fight v2: sorceress wind-up and release attempt 2 ($0.103, $0.095) | $0.20 | $6.70
+2026-12-21 | fal | Nano Banana 3 Edit, fight v2: knight wind-up, strike, recoil remade with the soft smile ($0.095, $0.077, $0.081), wind-up attempt 2 and recoil attempt 2 ($0.099, $0.078), wind-up attempt 3 ($0.093) | $0.52 | $7.22
 
 Meshy (Brian's monthly credits, outside the $20 fal/RunPod budget; ~$0.02 a credit on Meshy's plans, an estimate):
 
@@ -32,4 +35,4 @@ date | service | what | credits | running credits
 2026-10-19 | Meshy | 3 idle clips (Idle, Long Breathe and Look Around, Happy Sway Standing) | 9 | 44 (about $0.88; 405 left this month)
 
 
-**Totals:** fal $5.61 of $10 · RunPod $0.06 of $10 · all $5.67 of $20. Acting test: $2.24 of its $8.
+**Totals:** fal $7.16 of $10 · RunPod $0.06 of $10 · all $7.22 of $20. Acting test: $2.24 of its $8. Fight slice v2: $1.55 of its $6.

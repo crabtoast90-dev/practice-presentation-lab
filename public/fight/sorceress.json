@@ -1,0 +1,44 @@
+{
+ "w": 1396,
+ "h": 1216,
+ "anchorX": 691,
+ "groundY": 1209,
+ "reach": {
+  "defeat": -412,
+  "idle": -275,
+  "recoil": -228,
+  "release": -476,
+  "windup": -323
+ },
+ "height": {
+  "defeat": 735,
+  "idle": 1018,
+  "recoil": 1006,
+  "release": 989,
+  "windup": 992
+ },
+ "scale": {
+  "defeat": 0.765,
+  "idle": 1.0,
+  "recoil": 1.0,
+  "release": 1.0,
+  "windup": 1.0
+ },
+ "smears": [
+  "idle-windup",
+  "windup-release-1",
+  "windup-release-2",
+  "release-idle",
+  "idle-recoil",
+  "recoil-idle",
+  "idle-defeat",
+  "recoil-defeat"
+ ],
+ "poses": [
+  "defeat",
+  "idle",
+  "recoil",
+  "release",
+  "windup"
+ ]
+}
