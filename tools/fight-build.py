@@ -41,7 +41,8 @@ ref = np.median([head_width(np.asarray(im)[..., 3] > 128) for k, im in poses.ite
 G, X, C = 2600, 1600, 3200  # ground line, anchor x, working canvas
 placed = {}
 for k, im in poses.items():
-    s = ref / head_width(np.asarray(im)[..., 3] > 128) if k == 'defeat' else 1.0
+    # kneeling scale, measured once from head widths and checked by eye (pinned so remaking another pose does not move it)
+    s = {'knight': .727, 'sorceress': .765}[hero] if k == 'defeat' else 1.0
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     al = np.asarray(im)[..., 3] > 128
     ys, xs = np.nonzero(al)

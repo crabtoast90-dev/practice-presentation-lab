@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2D battlefield test</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+/* Battlefield test: five small knight-vs-sorceress duels on one field, each on its own clock.
+   Same drawings, timing and effects as fight.html, scaled down. Fixed 1440x900 stage scaled to fit. */
+:root{--ink:#0A0C24;--gold:#F4C430;--gold2:#FFE27A;--navy:#232B7A}
+html,body{margin:0;height:100%;background:#05061a;overflow:hidden}
+body{font-family:Barlow,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+.cond{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase}
+#fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1440px;height:900px;flex:none;overflow:hidden;transform-origin:center;
+  background:linear-gradient(180deg,#1B1450 0%,#3B1C7A 30%,#B3202E 47%,#F4B91E 50.5%,#3a3f2a 51%,#2c3a24 70%,#1d2a1a 100%)}
+#hills{position:absolute;left:0;right:0;top:330px;height:130px;background:
+  radial-gradient(60% 100% at 20% 100%,#2a1a55 60%,transparent 61%),radial-gradient(50% 90% at 70% 100%,#2f1d60 60%,transparent 61%),radial-gradient(40% 80% at 100% 100%,#26184d 60%,transparent 61%)}
+#field{position:absolute;left:0;right:0;top:455px;bottom:0;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 120px),repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 46px);
+  transform:perspective(500px) rotateX(38deg);transform-origin:50% 0}
+.pair{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;pointer-events:none}
+.pair canvas{position:absolute;left:-200px;top:-400px;width:1840px;height:1400px}
+.shadow{position:absolute;top:772px;height:36px;border-radius:50%;background:rgba(5,6,26,.55)}
+.sK{left:250px;width:360px}.sS{left:820px;width:380px}
+.hero{position:absolute;will-change:transform}
+.hero img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.hero img.on{visibility:visible}
+.hp{position:absolute;top:40px;width:300px;height:30px;border:5px solid var(--ink);border-radius:10px;background:var(--ink);overflow:hidden}
+.hp i{position:absolute;top:0;bottom:0;left:0;width:100%;border-radius:5px;transition:width .12s linear;box-shadow:inset 0 6px 0 rgba(255,255,255,.4)}
+.hK{left:280px}.hK i{background:linear-gradient(180deg,#8CF2B4,#35C977)}
+.hS{left:860px}.hS i{left:auto;right:0;background:linear-gradient(180deg,#FF9A9A,#E5383B)}
+.pop{position:absolute;pointer-events:none;font-style:italic;white-space:nowrap;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 var(--ink);animation:pop .95s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{0%{transform:translate(-50%,0) scale(.3) rotate(-10deg);opacity:0}16%{transform:translate(-50%,-26px) scale(1.25) rotate(-6deg);opacity:1}30%{transform:translate(-50%,-34px) scale(1) rotate(-6deg)}75%{opacity:1}100%{transform:translate(-50%,-96px) scale(.96) rotate(-6deg);opacity:0}}
+#title{position:absolute;left:50%;top:22px;transform:translateX(-50%) skewX(-8deg);padding:4px 26px;border:3px solid var(--ink);background:linear-gradient(180deg,var(--gold2),#F4B91E);box-shadow:0 5px 0 var(--ink);color:var(--ink);font-size:30px;letter-spacing:.06em;white-space:nowrap}
+.btn{position:absolute;bottom:20px;height:54px;padding:0 18px;display:flex;align-items:center;border:3px solid var(--ink);border-radius:12px;background:var(--navy);box-shadow:0 4px 0 var(--ink);color:#fff;font:700 15px Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#back{left:26px}#fightLink{left:120px}#mute{right:26px}
+#hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:16px;font-weight:600;opacity:.75}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+  <div id="hills"></div><div id="field"></div>
+  <div id="pairs"></div>
+  <div class="cond" id="title">Battlefield</div>
+  <a class="btn" id="back" href="./">Lab</a><a class="btn" id="fightLink" href="fight.html">Fight</a>
+  <button class="btn" id="mute">Sound off</button>
+  <div id="hint">Tap anywhere for sound</div>
+</div></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+const MANUAL = Q.has('manual');            // test hook: frames advance only on window.__tick(seconds)
+const SPEED = +(Q.get('speed') || 1);      // test hook: slow motion
+const PLAIN = Q.has('plain');              // test hook: no ink outline (to measure what the outline costs)
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){ const s = Math.min(innerWidth/1440, innerHeight/900); $('stage').style.transform = 'scale('+s+')'; }
+addEventListener('resize', fit); fit();
+let seed = +(Q.get('seed') || 7); // test hook: ?seed=N picks another set of fights (same seed, same fights)
+const rand = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const lerp = (a,b,t) => a + (b-a)*t, out3 = x => 1 - Math.pow(1-x,3), in2 = x => x*x, io = x => x<.5 ? 2*x*x : 1 - Math.pow(-2*x+2,2)/2;
+
+// ---- sound: one engine, each duel panned to where it stands; off until the first tap
+let ac = null, muted = true;
+function audio(){ if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ac && ac.state==='suspended') ac.resume().catch(()=>{}); }
+function bus(pan){ if(!ac) return null; const v = ac.createGain(); v.gain.value = .32; if(ac.createStereoPanner){ const p = ac.createStereoPanner(); p.pan.value = pan; v.connect(p).connect(ac.destination); } else v.connect(ac.destination); return v; }
+function sfxFor(pair){ const dest = () => { if(!ac||muted) return null; if(!pair.bus) pair.bus = bus(pair.pan); return pair.bus; };
+  function tone(f0,f1,dur,type,vol,delay){ const d = dest(); if(!d) return; const t = ac.currentTime+(delay||0), o = ac.createOscillator(), v = ac.createGain();
+    o.type = type||'sine'; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur); v.gain.setValueAtTime(vol||.2,t); v.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(v).connect(d); o.start(t); o.stop(t+dur+.02); }
+  function noise(dur,f0,f1,vol,delay){ const d = dest(); if(!d) return; const t = ac.currentTime+(delay||0), n = ac.sampleRate*dur|0, b = ac.createBuffer(1,n,ac.sampleRate), c = b.getChannelData(0);
+    for(let i=0;i<n;i++) c[i] = Math.random()*2-1; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = b; f.type = 'bandpass';
+    f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur); v.gain.setValueAtTime(vol||.3,t); v.gain.exponentialRampToValueAtTime(.001,t+dur); s.connect(f).connect(v).connect(d); s.start(t); }
+  return { whoosh:()=>noise(.22,600,5000,.25), hit:()=>{ noise(.16,1800,200,.5); tone(180,45,.22,'sine',.5); }, big:()=>{ noise(.4,2500,120,.6); tone(140,30,.5,'sine',.7); tone(880,220,.3,'triangle',.2); },
+    cast:()=>{ tone(300,1200,.45,'triangle',.16); tone(450,1800,.45,'sine',.1,.05); }, zap:()=>{ noise(.1,3000,800,.25); tone(900,200,.14,'square',.08); },
+    block:()=>{ tone(1250,1180,.35,'triangle',.25); tone(1870,1800,.3,'sine',.14); noise(.06,4000,2000,.2); }, shield:()=>{ tone(400,800,.3,'sine',.2); tone(600,1200,.35,'sine',.12,.06); },
+    beam:()=>{ tone(1600,400,.5,'sawtooth',.1); noise(.5,5000,400,.3); }, ko:()=>{ [523,392,262].forEach((f,i)=>tone(f,f*.97,.3,'triangle',.15,i*.15)); } };
+}
+addEventListener('pointerdown', () => { audio(); if(muted && $('hint').style.display!=='none'){ muted = false; $('mute').textContent = 'Sound on'; $('hint').style.display = 'none'; } });
+$('mute').onclick = e => { e.stopPropagation(); audio(); muted = !muted; $('mute').textContent = muted ? 'Sound off' : 'Sound on'; $('hint').style.display = 'none'; };
+
+// ---- one duel: the fight.html scene in its own 1440x900 box, scaled down onto the field
+const GROUND = 790, STAND = 660, SMEAR = 1/24;
+const MANI = {};
+function Pair(o){
+  const P = {pan:(o.ox + 720*o.sc)/720 - 1, hits:[], wins:{k:0,s:0}, rounds:0};
+  const el = document.createElement('div'); el.className = 'pair'; el.style.left = o.ox+'px'; el.style.top = o.oy+'px'; el.style.transform = `scale(${o.sc})`;
+  el.innerHTML = '<div class="shadow sK"></div><div class="shadow sS"></div><div class="hp hK"><i></i></div><div class="hp hS"><i></i></div><div class="hero"></div><div class="hero"></div><canvas></canvas><div class="pops"></div>';
+  $('pairs').appendChild(el);
+  const [kEl, sEl] = el.querySelectorAll('.hero'), cv = el.querySelector('canvas'), g = cv.getContext('2d'), pops = el.querySelector('.pops');
+  const R = 1.6*o.sc; cv.width = Math.round(1840*R); cv.height = Math.round(1400*R); // reaches past the duel's box so beams and flashes are never cut; pixels match its size on screen
+  const ow = Math.max(2, 1.6/o.sc), OUT = `drop-shadow(${ow}px 0 0 #0A0C24) drop-shadow(-${ow}px 0 0 #0A0C24) drop-shadow(0 ${ow}px 0 #0A0C24) drop-shadow(0 -${ow}px 0 #0A0C24)`;
+  const sfx = sfxFor(P);
+  // clock: each duel has its own time and its own hit-stop
+  let now = 0, stopLeft = 0; const tweens = [];
+  const tween = (dur, fn, ease) => new Promise(res => tweens.push({t:0, dur, fn, ease: ease || (x=>x), res}));
+  const wait = d => tween(d, ()=>{});
+  const hitStop = ms => { stopLeft = reduce ? 0 : ms/1000; };
+  const K = {el:kEl, key:'knight', x:0, y:0, rot:0, sx:1, sy:1, flash:0, glow:0, alpha:1, gray:0, cx:430, bob:0, imgs:{}};
+  const S = {el:sEl, key:'sorceress', x:0, y:0, rot:0, sx:1, sy:1, flash:0, glow:0, alpha:1, gray:0, cx:1010, bob:1.3, imgs:{}};
+  for(const a of [K,S]){ const m = MANI[a.key], s = a.s = STAND/m.height.idle; a.m = m;
+    Object.assign(a.el.style, {left:(a.cx - m.anchorX*s)+'px', top:(GROUND - m.groundY*s)+'px', width:m.w*s+'px', height:m.h*s+'px', transformOrigin:`${m.anchorX*s}px ${m.groundY*s}px`});
+    for(const n of [...m.poses, ...m.smears.map(n=>'smear-'+n)]){ const im = new Image(); im.alt = ''; im.src = `fight/${a.key}-${n}.webp`; a.imgs[n] = im; a.el.appendChild(im); } }
+  function show(a, name, tok){ if(tok===undefined) a.tok = (a.tok||0) + 1; else if(tok!==a.tok) return false;
+    const im = a.imgs[name]; if(a.cur) a.cur.classList.remove('on'); im.classList.add('on'); a.cur = im; if(!name.startsWith('smear-')) a.p = name; a.shown = name; return true; }
+  async function swap(a, to, via){ const tok = a.tok = (a.tok||0) + 1; for(const v of via||[]){ if(!show(a, 'smear-'+v, tok)) return; await wait(SMEAR); } show(a, to, tok); }
+  function react(a){ if(a.dead) return; show(a, 'recoil'); const id = a.react = (a.react||0) + 1; wait(.42).then(() => { if(a.react===id && a.p==='recoil' && !a.dead) swap(a, 'idle', ['recoil-idle']); }); }
+  function pose(a){ const br = reduce ? 0 : Math.sin(now*1.9 + a.bob*2.1 + o.phase); const y = a.y + (a.bob ? -4 + br*4 : 0);
+    a.el.style.transform = `translate(${a.x}px,${y}px) rotate(${a.rot}deg) scale(${a.sx},${a.sy*(1+br*.005)})`;
+    let f = PLAIN ? '' : OUT; if(a.glow > .01) f += ` drop-shadow(0 0 ${30*a.glow}px ${a===K?'#FFE27A':'#2FD6C4'})`;
+    if(a.flash > .01) f += ` brightness(${(1+a.flash*2.2).toFixed(2)}) saturate(${(1-a.flash*.8).toFixed(2)})`; if(a.gray > .01) f += ` grayscale(${a.gray.toFixed(2)}) brightness(${(1-a.gray*.45).toFixed(2)})`;
+    if(f !== a.f){ a.el.style.filter = f || 'none'; a.f = f; } const op = String(a.alpha); if(op !== a.op){ a.el.style.opacity = op; a.op = op; } }
+  // effects (same drawings as fight.html, in this duel's 1440x900 coordinates)
+  let parts = [], fxs = [], shake = 0;
+  function spark(x,y,n,col,sp,life,grav){ n = Math.ceil(n*(reduce ? .25 : .5)); for(let i=0;i<n;i++){ const a=Math.random()*6.283, v=sp*(.35+Math.random()*.9);
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,m:life*(.5+Math.random()*.8),s:4+Math.random()*5,c:col,g:grav||0,st:1}); } }
+  const addFx = (dur, draw, done) => fxs.push({t:0, dur, draw, done});
+  function slashFx(cx,cy,r,a0,a1,col){ addFx(.34, p => { const sw = out3(Math.min(1,p*2.4)), fade = 1 - in2(Math.max(0,(p-.35)/.65)), e = lerp(a0,a1,sw);
+    g.globalAlpha = fade; g.fillStyle = col; g.beginPath(); g.arc(cx,cy,r,a0,e,a1<a0); g.arc(cx + Math.cos((a0+e)/2)*r*.22, cy + Math.sin((a0+e)/2)*r*.22, r*.86, e, a0, a1>a0); g.closePath(); g.fill(); }); }
+  function ringFx(x,y,r0,r1,col,dur,w){ addFx(dur||.4, p => { g.globalAlpha = 1-p; g.strokeStyle = col; g.lineWidth = (w||14)*(1-p)+2; g.beginPath(); g.arc(x,y,lerp(r0,r1,out3(p)),0,6.283); g.stroke(); }); }
+  function burstFx(x,y,col,n,len){ const rays = Array.from({length:n||9},()=>[Math.random()*6.283,.5+Math.random()*.7]);
+    addFx(.22, p => { g.globalAlpha = 1-p; g.strokeStyle = col; g.lineCap = 'round'; for(const [a,k] of rays){ const r0 = 20+p*60, r1 = r0+(len||110)*k*(1-p*.5); g.lineWidth = 14*(1-p)+2; g.beginPath(); g.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0); g.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1); g.stroke(); } }); }
+  function runeFx(x,y,dur){ addFx(dur, p => { const a = Math.min(1,p*4)*(1-Math.max(0,(p-.85)/.15)), r = 80*out3(Math.min(1,p*2.5));
+    g.globalAlpha = a; g.strokeStyle = '#6FF0E0'; g.lineWidth = 8; g.beginPath(); g.arc(x,y,r,0,6.283); g.stroke(); g.lineWidth = 5; g.beginPath(); g.arc(x,y,r*.72,0,6.283); g.stroke();
+    for(let i=0;i<6;i++){ const t = p*5 + i*1.047; g.beginPath(); g.moveTo(x+Math.cos(t)*r*.72,y+Math.sin(t)*r*.72); g.lineTo(x+Math.cos(t+2.094)*r*.72,y+Math.sin(t+2.094)*r*.72); g.stroke(); } }); }
+  function domeFx(dur){ addFx(dur, p => { const a = Math.min(1,p*6)*(1-Math.max(0,(p-.88)/.12)), cx = 470, cy = 470, r = 300;
+    g.globalAlpha = a*.9; g.strokeStyle = '#FFE27A'; g.lineWidth = 18; g.beginPath(); g.arc(cx,cy,r,-1.25,1.05); g.stroke();
+    const gr = g.createRadialGradient(cx,cy,r*.55,cx,cy,r); gr.addColorStop(0,'rgba(255,226,122,0)'); gr.addColorStop(1,'rgba(255,226,122,.55)'); g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.moveTo(cx,cy); g.arc(cx,cy,r,-1.25,1.05); g.closePath(); g.fill(); }); }
+  function pillarFx(x){ addFx(.75, p => {   // the Judgment beam, fading out toward the sky so it never ends on a hard edge
+    const col = (c, a) => { const gr = g.createLinearGradient(0,-350,0,200); gr.addColorStop(0,`rgba(${c},0)`); gr.addColorStop(1,`rgba(${c},${a})`); return gr; };
+    if(p<.33){ g.globalAlpha = p*3; g.fillStyle = col('255,226,122',1); g.fillRect(x-4,-350,8,1150); return; }
+    const q = (p-.33)/.67, w = 190*(1-in2(q))*(q<.12 ? q/.12 : 1); g.globalAlpha = 1-q*.3;
+    for(const [k,c,a] of [[1,'255,226,122',.35],[.55,'255,226,122',.8],[.2,'255,255,255',1]]){ g.fillStyle = col(c,a); g.fillRect(x-w*k,-350,w*k*2,1150); } }); }
+  function glowFlash(a){ if(reduce) return; addFx(.3, p => { const gr = g.createRadialGradient(1010,480,0,1010,480,620); gr.addColorStop(0,'rgba(255,255,255,.9)'); gr.addColorStop(.5,'rgba(255,255,255,.35)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.globalAlpha = a*(1-p); g.fillStyle = gr; g.beginPath(); g.arc(1010,480,620,0,6.283); g.fill(); }); }
+  function orb(x0,y0,x1,y1,bend,dur,onHit){ addFx(dur, p => { const e = in2(p), x = lerp(x0,x1,e), y = lerp(y0,y1,e) - Math.sin(p*3.1416)*bend;
+    parts.push({x,y,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,l:0,m:.35,s:12,c:'#6FF0E0',g:0,st:0});
+    g.globalAlpha = 1; g.fillStyle = 'rgba(47,214,196,.35)'; g.beginPath(); g.arc(x,y,50,0,6.283); g.fill(); g.fillStyle = '#6FF0E0'; g.beginPath(); g.arc(x,y,28,0,6.283); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x,y,14,0,6.283); g.fill(); }, onHit); }
+  function pop(x,y,text,col,size){ const d = document.createElement('div'); d.className = 'pop cond'; d.textContent = text; d.style.cssText = `left:${x}px;top:${y}px;font-size:${(size||84)*1.5}px;color:${col}`; pops.appendChild(d); setTimeout(()=>d.remove(),1000); }
+  // fight state
+  const hp = {k:100, s:120}, MAX = {k:100, s:120}; let judgeCd = 0, guard = false, over = false, busy = false, bolt = 8; // bolt: hex damage per bolt, raised in rounds the sorceress is favoured so both endings show
+  const bars = [el.querySelector('.hK i'), el.querySelector('.hS i')];
+  const setHp = () => { bars[0].style.width = Math.max(0,hp.k)/MAX.k*100+'%'; bars[1].style.width = Math.max(0,hp.s)/MAX.s*100+'%'; };
+  function hurt(a, dmg, opt){ opt = opt||{}; hp[a===K?'k':'s'] -= dmg; setHp(); react(a); P.hits.push({t:+now.toFixed(3), target:a.key, k:K.shown, s:S.shown});
+    a.flash = 1; shake = Math.max(shake, opt.shake||12); hitStop(opt.stop||80); const dir = a===K ? -1 : 1;
+    tween(.1, p => { a.x = dir*lerp(0,opt.push||44,out3(p)); a.rot = dir*lerp(0,5,out3(p)); }).then(()=>tween(.36, p => { a.x = dir*lerp(opt.push||44,0,io(p)); a.rot = dir*lerp(5,0,io(p)); }));
+    tween(.22, p => { a.flash = 1-p; }); }
+  async function knightPalm(){ await swap(K, 'windup', ['idle-windup']); await tween(.14, p => { K.x = lerp(0,-20,out3(p)); });
+    sfx.whoosh(); const L = Math.max(0, Math.min(300, 905 - (K.cx + K.m.reach.strike*K.s)));
+    await tween(.12, p => { K.x = lerp(-20,L,in2(p)); show(K, p<.5 ? 'smear-windup-strike-1' : 'smear-windup-strike-2'); });
+    show(K, 'strike'); slashFx(930,430,230,-2.2,1.0,'#FFE27A'); burstFx(960,430,'#fff'); spark(960,430,46,'#FFE27A',900,.5,900); ringFx(960,430,30,260,'#FFE27A');
+    sfx.hit(); hurt(S, 34, {shake:16, stop:95}); pop(1010,250,'34','#FFE27A');
+    await wait(.3); await swap(K, 'recoil', ['strike-recoil']); await tween(.3, p => { K.x = lerp(L,0,io(p)); }); await swap(K, 'idle', ['recoil-idle']); }
+  async function knightAegis(){ guard = true; sfx.shield(); domeFx(2.6); ringFx(470,470,40,320,'#FFE27A',.5,10); await swap(K, 'guard', ['idle-guard']); await tween(.3, p => { K.glow = out3(p); }); await wait(.2); }
+  async function knightJudgment(){ sfx.cast(); spark(430,700,30,'#FFE27A',260,.9,-500); await swap(K, 'charge', ['idle-charge']);
+    await tween(.5, p => { K.glow = p; K.y = lerp(0,-10,out3(p)); });
+    pillarFx(1010); await wait(.22); show(K, 'smear-charge-release'); sfx.beam(); await wait(.05); show(K, 'release');
+    glowFlash(.85); burstFx(1010,480,'#fff',14,190); ringFx(1010,640,40,420,'#FFE27A',.6,20); spark(1010,560,90,'#FFE27A',1300,.7,1100);
+    sfx.big(); hurt(S, 58, {shake:28, stop:150, push:80}); pop(1010,210,'58','#fff',120);
+    await wait(.45); await tween(.3, p => { K.glow = 1-p; K.y = lerp(-10,0,io(p)); }); await swap(K, 'idle', ['release-idle']); }
+  async function sorcHex(){ sfx.cast(); runeFx(880,380,.95); await swap(S, 'windup', ['idle-windup']); await tween(.46, p => { S.glow = p; });
+    show(S, 'smear-windup-release-1'); await wait(SMEAR); show(S, 'smear-windup-release-2'); await wait(SMEAR); show(S, 'release');
+    tween(.5, p => { S.glow = 1-p; });
+    const tx = guard ? 690 : 440, ty = guard ? 400 : 430; let hits = 0;
+    await new Promise(res => { [0,1,2].forEach(i => wait(i*.11).then(() => { sfx.zap(); orb(880,380,tx,ty+(i-1)*70,[120,-90,40][i],.3, () => {
+      if(guard){ sfx.block(); burstFx(tx,ty+(i-1)*70,'#FFE27A',7,80); ringFx(tx,ty+(i-1)*70,10,90,'#fff',.25,8); shake = Math.max(shake,4); }
+      else { sfx.hit(); burstFx(tx,ty+(i-1)*70,'#6FF0E0',8,90); spark(tx,ty+(i-1)*70,22,'#6FF0E0',700,.45,700); hurt(K, bolt, {shake:9, stop:45, push:26}); }
+      if(++hits===3){ if(guard){ hp.k -= 4; setHp(); pop(560,260,'Blocked','#FFE27A',70); } else pop(430,250,String(bolt*3),'#6FF0E0'); res(); } }); })); });
+    if(guard){ guard = false; await tween(.3, p => { K.glow = 1-p; }); await swap(K, 'idle', ['guard-idle']); }
+    await wait(.2); if(S.p==='release') await swap(S, 'idle', ['release-idle']); await wait(.15); }
+  async function finish(win){ over = true; const a = win ? S : K; P.wins[win?'k':'s']++; await wait(.25); a.dead = true;
+    await swap(a, 'defeat', [a.p==='recoil' ? 'recoil-defeat' : 'idle-defeat']); sfx.ko(); pop(a.cx, 300, 'K.O.', '#FFE27A', 90);
+    await tween(.7, p => { a.gray = p*.8; a.alpha = lerp(1,.7,p); }); }
+  function reset(){ hp.k = 100; hp.s = 120; judgeCd = 0; bolt = rand()<.5 ? 17 : 8; over = false; guard = false; setHp(); P.rounds++;
+    for(const a of [K,S]){ Object.assign(a,{x:0,y:0,rot:0,sx:1,sy:1,flash:0,glow:0,alpha:1,gray:0,dead:false}); show(a,'idle'); } }
+  async function turn(){ busy = true; const r = rand(), kind = judgeCd===0 && r<.35 ? 'judge' : r<.6 ? 'aegis' : 'slash';
+    if(kind==='slash') await knightPalm(); else if(kind==='aegis') await knightAegis(); else await knightJudgment();
+    judgeCd = kind==='judge' ? 1 : Math.max(0, judgeCd-1);
+    if(hp.s<=0) await finish(true); else { await wait(.3); await sorcHex(); if(hp.k<=0) await finish(false); } busy = false; }
+  async function loop(){ await wait(o.delay); for(;;){ await turn(); if(over){ await wait(2.2); reset(); await wait(.8); } else await wait(.4 + rand()*1.8); } }
+  function tick(real){ let dt = real*SPEED; if(stopLeft > 0){ stopLeft -= real; dt = 0; } now += dt;
+    for(let i=tweens.length-1;i>=0;i--){ const w = tweens[i]; w.t += dt; const p = Math.min(1, w.t/w.dur); w.fn(w.ease(p)); if(p>=1){ tweens.splice(i,1); w.res(); } }
+    pose(K); pose(S);
+    shake *= Math.pow(.0009, real); if(shake<.3) shake = 0;
+    el.style.transform = shake && !reduce ? `translate(${((Math.random()-.5)*2*shake*o.sc).toFixed(1)}px,${((Math.random()-.5)*2*shake*o.sc).toFixed(1)}px) scale(${o.sc})` : `scale(${o.sc})`;
+    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.setTransform(R,0,0,R,200*R,400*R); g.globalCompositeOperation = 'lighter';
+    for(let i=fxs.length-1;i>=0;i--){ const f = fxs[i]; f.t += dt; const p = Math.min(1,f.t/f.dur); g.save(); f.draw(p); g.restore(); if(p>=1){ fxs.splice(i,1); if(f.done) f.done(); } }
+    for(let i=parts.length-1;i>=0;i--){ const q = parts[i]; q.l += dt; if(q.l>=q.m){ parts.splice(i,1); continue; }
+      q.vy += q.g*dt; q.vx *= 1-1.6*dt; q.vy *= 1-1.6*dt; q.x += q.vx*dt; q.y += q.vy*dt; const a = 1-q.l/q.m; g.globalAlpha = q.st ? a : a*.8; g.fillStyle = g.strokeStyle = q.c;
+      if(q.st){ g.lineWidth = q.s*a+1; g.lineCap = 'round'; g.beginPath(); g.moveTo(q.x,q.y); g.lineTo(q.x-q.vx*.035,q.y-q.vy*.035); g.stroke(); } else { g.beginPath(); g.arc(q.x,q.y,q.s*(.4+a*.6),0,6.283); g.fill(); } }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
+  Object.assign(P, {tick, start(){ bolt = rand()<.5 ? 17 : 8; setHp(); show(K,'idle'); show(S,'idle'); loop(); }, state:() => ({k:K.shown, s:S.shown, hp:{...hp}, busy, over, rounds:P.rounds, wins:{...P.wins}, hits:P.hits.slice()}),
+    ready:() => Promise.all(Object.values(K.imgs).concat(Object.values(S.imgs)).map(im => im.decode ? im.decode().catch(()=>{ console.error('pose failed to load: '+im.src); }) : null))});
+  return P;
+}
+
+// ---- layout: two duels further back (smaller, higher), three in front
+const LAYOUT = [
+  {cx:470, ground:470, sc:.25}, {cx:1000, ground:478, sc:.26},
+  {cx:245, ground:790, sc:.33}, {cx:725, ground:812, sc:.35}, {cx:1200, ground:790, sc:.33}];
+let pairs = [];
+Promise.all(['knight','sorceress'].map(k => fetch(`fight/${k}.json`).then(r => r.json()).then(m => { MANI[k] = m; }))).then(async () => {
+  pairs = LAYOUT.map((l, i) => Pair({ox:l.cx - 720*l.sc, oy:l.ground - GROUND*l.sc, sc:l.sc, delay:[.2,1.6,.8,0,2.3][i], phase:i*1.7}));
+  await Promise.all(pairs.map(p => p.ready()));
+  pairs.forEach(p => p.start()); window.__loaded = true; requestAnimationFrame(frame);
+});
+let last = performance.now();
+function frame(t){ requestAnimationFrame(frame); if(MANUAL) return; const real = Math.min(.05,(t-last)/1000); last = t; for(const p of pairs) p.tick(real); }
+if(Q.has('debug')){ const d = document.createElement('div'); d.id = 'fps'; d.style.cssText = 'position:fixed;left:8px;top:8px;z-index:9;padding:4px 8px;background:#000a;color:#0f0;font:600 14px monospace';
+  document.body.appendChild(d); let n = 0, t0 = performance.now(); (function c(t){ n++; if(t - t0 > 1000){ d.textContent = (n*1000/(t-t0)).toFixed(0)+' fps'; n = 0; t0 = t; } requestAnimationFrame(c); })(t0); } // ?debug: frames per second
+window.__tick = s => { for(const p of pairs) p.tick(s); };                 // test hook
+window.__state = () => ({loaded:!!window.__loaded, pairs:pairs.map(p => p.state())}); // test hook
+</script>
+</body>
+</html>

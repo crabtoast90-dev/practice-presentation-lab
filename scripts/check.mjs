@@ -291,6 +291,37 @@ async function fight(name, opts, input) {
   await context.close();
 }
 for (const [name, [opts, input]] of Object.entries(DEVICES)) await fight(`${name}-fight`, opts, input);
+
+// Battlefield (battle.html): five small duels, stepped 40 s of game time. Every hit on the sorceress
+// must land on the knight's strike or release drawing; at least one knockout must happen. Then a real-time
+// FPS sample (software graphics in the cloud: a low number is a note to confirm on the phone).
+async function battle(name, opts) {
+  const context = await browser.newContext(opts);
+  const page = await context.newPage();
+  page.on('console', (msg) => { const line = `[${name}] console.${msg.type()}: ${msg.text()}`; log.push(line); if (msg.type() === 'error') failures.push(line); });
+  page.on('response', (res) => { if (res.status() >= 400) failures.push(`[${name}] HTTP ${res.status()} ${res.url()}`); });
+  page.on('pageerror', (err) => failures.push(`[${name}] page error: ${err.message}`));
+  const u = new URL('battle.html', base);
+  u.search = '?manual';
+  await page.goto(u.href);
+  await page.waitForFunction(() => window.__state?.().loaded, null, { timeout: 30000 });
+  for (const [at, label] of [[3.3, 'early'], [20, 'mid'], [40, 'late']]) {
+    await page.evaluate(async (t) => { const s = window.__elapsed || 0; for (let x = s; x < t; x += 1 / 60) { window.__tick(1 / 60); await new Promise((r) => setTimeout(r, 0)); } window.__elapsed = t; }, at); // let the fights' timers run between frames
+    await page.screenshot({ path: join(OUT, `${name}-${label}.png`) });
+  }
+  const st = await page.evaluate(() => window.__state());
+  const bad = st.pairs.flatMap((p, i) => p.hits.filter((h) => h.target === 'sorceress' && !['strike', 'release'].includes(h.k)).map((h) => `duel ${i} at ${h.t}s showed ${h.k}`));
+  if (bad.length) failures.push(`[${name}] battle: hits not on the strike or release drawing: ${bad.slice(0, 3).join('; ')}`);
+  const kos = st.pairs.reduce((n, p) => n + p.wins.k + p.wins.s, 0);
+  if (st.pairs.length !== 5 || !kos) failures.push(`[${name}] battle: ${st.pairs.length} duels, ${kos} knockouts in 40 s (expected 5 duels and at least one)`);
+  else summaries.push(`[${name}] battle: 5 duels, ${st.pairs.reduce((n, p) => n + p.hits.length, 0)} hits all on their drawings, ${kos} knockouts in 40 s`);
+  await page.goto(new URL('battle.html', base).href);
+  await page.waitForFunction(() => window.__state?.().loaded, null, { timeout: 30000 });
+  const fps = await page.evaluate(() => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); }));
+  (fps < TARGET.fps ? notes : summaries).push(`[${name}] battle real time: ${fps.toFixed(1)} fps${fps < TARGET.fps ? ' (software graphics in the cloud, confirm on the phone)' : ''}`);
+  await context.close();
+}
+for (const [name, [opts]] of Object.entries(DEVICES)) await battle(`${name}-battle`, opts);
 await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

@@ -21,6 +21,12 @@ export function createTabBar({ $, onTab, onHero }) {
   fight.textContent = 'Fight';
   fight.title = '2D fight slice v2 (pose swaps)';
   tabs.append(fight);
+  const battle = document.createElement('a'); // five small duels on one field
+  battle.href = 'battle.html';
+  battle.id = 'battle-link';
+  battle.textContent = 'Battle';
+  battle.title = 'Battlefield test: five small duels with the same poses';
+  tabs.append(battle);
   for (const [id, h] of Object.entries(HEROES)) {
     const b = document.createElement('button');
     b.dataset.hero = id;

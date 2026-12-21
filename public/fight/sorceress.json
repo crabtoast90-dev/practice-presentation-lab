@@ -1,21 +1,21 @@
 {
- "w": 1396,
+ "w": 1350,
  "h": 1216,
- "anchorX": 691,
+ "anchorX": 645,
  "groundY": 1209,
  "reach": {
   "defeat": -412,
   "idle": -275,
   "recoil": -228,
-  "release": -476,
-  "windup": -323
+  "release": -346,
+  "windup": -278
  },
  "height": {
   "defeat": 735,
   "idle": 1018,
   "recoil": 1006,
-  "release": 989,
-  "windup": 992
+  "release": 1017,
+  "windup": 1014
  },
  "scale": {
   "defeat": 0.765,

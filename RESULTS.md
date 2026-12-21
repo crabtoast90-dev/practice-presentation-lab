@@ -109,3 +109,19 @@ Scores (Brian, 2026-12-21; bar 4.0):
 - **Same person throughout: yes, both heroes.** Brian: "Yes each person reads as the same character for sure, I'm quite happy with the consistency."
 
 Verdict: **pose swaps scale** across many poses and two heroes (1.38 attempts per pose, max 3, $0.12 a pose, consistency confirmed by Brian), so the method passes. **The full-screen fight presentation misses the bar (3.7):** two big heroes as the focus of the screen read as amateur, helped down by first-pass effects and sound. Brian expects it to clear the bar as small sprites, several to a screen (a battlefield), once the sorceress's attack pose is fixed.
+
+## Battlefield test (fight v2 follow-up, 2026-12-21)
+Question (from Brian's 3.7): do the same pose swaps clear the bar when the heroes are small, several to a screen? Page: **Battle** link in the tab bar (`battle.html`): five knight-vs-sorceress duels on one field (two further back, three in front; heroes about 160-230 px tall on a 900 px screen, against 660 px on the fight page). Each duel runs on its own clock with its own hit-stop, effects, health bars and knockout, then starts again; each round randomly favours one side, so both endings show. Sound starts on the first tap, each duel panned to where it stands.
+
+Sorceress pose fix first (Brian: her attack pose looked unnatural; he pointed to the wind-up with her hand behind her head):
+- Wind-up redrawn: 2 attempts, kept attempt 3 overall (she lets go of the cape and lifts both hands, palms up, gathering power). $0.17.
+- Cast release also redrawn before Brian named the wind-up: 2 attempts, kept attempt 3 overall (a relaxed reach from her natural stance). $0.15.
+- Count, stated plainly: the wind-up has now had 4 attempts in total and so has the release (2 in the first pass, 2 in this fix), one over the 3-per-pose rule if both rounds are counted together. Across all 13 poses: 22 attempts, 1.69 per pose, over the 1.5 line. The first pass alone passed (1.38).
+- Both new drawings also replace the old ones on the fight page, since it uses the same frames.
+
+measure | value
+--- | ---
+dollars | $0.32 (fix) · fight v2 and battlefield together $1.88 of the $6 budget
+agent minutes | ~25 (pose fix ~8, battle page ~12, checks ~5)
+Brian minutes | 0 so far
+check | 5 duels, 105 hits in 40 s of fight time, every hit on the strike or release drawing, 10 knockouts; real-time speed 6-8 fps in the cloud's software graphics (the full-screen fight page reads 10 fps there too), to be read on the phone with `battle.html?debug`
