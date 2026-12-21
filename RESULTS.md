@@ -28,7 +28,11 @@ Why the drafts were rejected (Part A):
 
 What looked off in Part B: her expression changes from the still's soft smile to a stern fighting face; the poses are drawn a little crisper than the original art; they came out about 10% larger than the still, fixed by scaling to the still's head-to-belt height and ground line (no extra generation).
 
-Scores: waiting for Brian (look per button, bar 4.0).
+Scores (Brian, 2026-12-21; bar 4.0):
+- **Video take: look 3.9**, just under the bar. Brian: "Agree with your take, it looks more like a chop and the motion is just barely not quite natural. That being said, it's BARELY, this is significantly better than previous animation attempts of still images and is quite fluid and high quality in general. If we could make this more consistently match the prompt, I'd consider this viable, which is different from before where animation often felt exaggerated and unnatural."
+- **Pose swaps: look 4.2**, clears the bar. Brian: "This reads quite good, I would be quite happy with this if it's scalable to all actions. At fast speed like this, it also reads quite fluid. No other notes, pretty happy."
+
+Verdict: **pose swaps pass** (kill rule and bar): the agent did all the generating, 1 attempt per pose, $0.08 a pose, and Brian only watched the result. **Video take fails** on attempts per keeper (6 > 3) and sits just under the bar (3.9); Brian calls it close to viable if it followed the prompt more consistently, a clear step up from earlier video and pose-swap attempts. Open question for pose swaps: does it scale to every action (more moves, more heroes) at the same 1 try per pose?
 
 ## Test rules
 - Adopt a format at a SHOWCASE look of 4+ on both laptop and phone.
