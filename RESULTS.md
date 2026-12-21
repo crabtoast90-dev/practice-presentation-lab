@@ -202,3 +202,26 @@ Score (Brian, 2026-12-21; bar 4.0): **whole screen look 4.2, clears the bar.** B
 
 Verdict: **the combined screen holds the bar**: the layers do not drag each other down (4.2, the same as the battlefield alone). First thing to change: the sorceress's muted poses (her 3.4 from the battlefield still shows when ten units fight); then a bigger field on a portrait phone.
 
+
+## World Labs Atlas: 2D backdrops and a 3D world (2026-12-21)
+Question: is Atlas useful for our games? Pages: `arena.html?backdrops` (Set 1 and Set 2, blind) and `world.html`. **Scores pending.** Which set is which, and notes that would give it away, are added after scoring.
+
+2D backdrops | Atlas | control (Nano Banana 3 Edit)
+--- | --- | ---
+pictures made | 12 (2 rounds of 6 angles) | 4 (1 per angle)
+usable / shown | 4 / 2 | 4 / 2
+attempts per keeper shown | 6 | 2
+cost | not published, see COSTS.md | $0.35
+
+3D world | value
+--- | ---
+made from | 1 concept painting (1 attempt), 24 generated views, 2 drafts, 1 high-quality scene (~18 min), 1 solid model (51 s)
+walkable | ~300 m2, ~31 m end to end: courtyard ~13 x 12 m, gateway, steps, forecourt
+falls apart | outside the invisible walls: behind the lion and past the forecourt's end wall
+file size | sharp 31.9 MB (2,000,000 dots), light ~8 MB (524,288 dots), solid model 16.5 MB (299,999 triangles)
+frame rate | **unverified**: 46 fps laptop size, 42 phone size in the cloud, which has no graphics card; live counter on the page
+sharp vs light | sharp is clearly crisper on the floor, carvings and up close; light looks soft
+splat vs solid model | the solid model's floor and close surfaces are blurry; the splat looks better
+effort | ~45 agent minutes for both parts; dollars in COSTS.md
+
+Licence (Atlas Terms of Service dated 12.17.26; my reading, not legal advice): made with **paid** access, we own the output and may use it commercially. Made with **free, trial or promotional** credit, World Labs keeps the rights and only personal, non-commercial use is allowed; paying later does not change that. Whether this test's credit was paid or free is not known here. They may ask for credit, they train on inputs and outputs unless you opt out in account settings, and the terms bar "competitive benchmarking of the Services".

@@ -42,6 +42,11 @@ date | service | what | credits | running credits
 2026-10-19 | Meshy | image to 3D, sorceress (meshy-7.1, 2K texture, A-pose, 30k polys) | 30 | 30
 2026-10-19 | Meshy | auto-rig | 5 | 35
 2026-10-19 | Meshy | 3 idle clips (Idle, Long Breathe and Look Around, Happy Sway Standing) | 9 | 44 (about $0.88; 405 left this month)
+2026-12-21 | fal | Atlas test: courtyard concept painting (Nano Banana 3) | $0.068 | fal $12.26
+2026-12-21 | fal | Atlas test: 4 control backdrop angles, 1 attempt each (Nano Banana 3 Edit: $0.091, $0.087, $0.093, $0.075) | $0.346 | fal $12.60
+2026-12-21 | fal | Atlas test: 2 enlargements (Real-ESRGAN, billed per compute second) | ~$0.01 (estimate) | fal ~$12.61
+2026-12-21 | Atlas | 2 draft 3D scenes at $0.50 | $1.00 | Atlas $1.00
+2026-12-21 | Atlas | 1 high-quality 3D scene | $5.00 | Atlas $6.00
+2026-12-21 | Atlas | 2 camera reads, 36 generated views (4 requests), 1 solid-model export | price not published and not reported by the service | Atlas $6.00 + these; my pessimistic guess for the whole Atlas test is at most ~$15.75; real figure at https://atlas.worldlabs.ai/settings/usage/developer
 
-
-**Totals:** fal $12.19 · RunPod $0.06 · all $12.25. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6.
+**Totals:** fal ~$12.61 · RunPod $0.06 · Atlas $6.00 plus the unpriced calls · all ~$18.67 plus the unpriced Atlas calls. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6.

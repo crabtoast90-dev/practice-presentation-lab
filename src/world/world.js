@@ -1,6 +1,7 @@
 // First-person walk through a place Atlas built from one concept image (world.html).
 // The splat (or the mesh made from it) is shown in metres; walk.json (tools/atlas-walkmap.py) holds the floor height and the walls.
-//   ?test: no loop and no start screen, drive it with window.__world.   ?file=name: another splat in public/world/
+//   Versions: sharp (refined splat), light (draft splat), mesh.
+//   ?test: no loop and no start screen, drive it with window.__world.   ?version=light or mesh: start with that version
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
@@ -54,15 +55,21 @@ figure.position.set(N.figure[0], floorY(...N.figure), N.figure[1]);
 figure.rotation.y = N.figureYaw;
 scene.add(figure);
 
-// ---- the place: splat first, mesh version loaded only when asked for
-const splat = new SplatMesh({ url: `world/${Q.get('file') || N.splat}` });
-splat.scale.setScalar(N.scale);
-scene.add(splat);
-let mesh = null, version = 'splat';
+// ---- the place in three versions; the lighter splat and the mesh load only when asked for
+const NAMES = { sharp: 'sharp (2 million dots)', light: 'light (half a million dots)', mesh: 'solid model' };
+const made = {};
+const load = {
+  sharp: () => new SplatMesh({ url: `world/${N.splat}` }),
+  light: () => new SplatMesh({ url: `world/${N.light}` }),
+  mesh: async () => { const m = (await new GLTFLoader().loadAsync(`world/${N.mesh}`)).scene; m.traverse((o) => { if (o.isMesh) { o.material.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); o.material = new THREE.MeshBasicMaterial({ map: o.material.map, side: THREE.DoubleSide }); } }); return m; },
+};
+let version = NAMES[Q.get('version')] ? Q.get('version') : 'sharp', busy = false;
 async function show(v) {
-  if (v === 'mesh' && !mesh) { $('ver').textContent = 'Loading the mesh…'; mesh = (await new GLTFLoader().loadAsync(`world/${N.mesh}`)).scene; mesh.scale.setScalar(N.scale); mesh.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ map: o.material.map, vertexColors: o.material.vertexColors, side: THREE.DoubleSide }); }); scene.add(mesh); }
-  version = v; splat.visible = v === 'splat'; if (mesh) mesh.visible = v === 'mesh';
-  $('ver').textContent = `Version: ${v === 'splat' ? 'splat (soft dots)' : 'mesh (solid model)'}`;
+  if (busy) return;
+  busy = true;
+  if (!made[v]) { $('ver').textContent = 'Loading…'; const o = await load[v](); if (o.initialized) await o.initialized; o.scale.setScalar(N.scale); scene.add(made[v] = o); }
+  for (const k in made) made[k].visible = k === v;
+  version = v; $('ver').textContent = `Version: ${NAMES[v]}`; busy = false;
 }
 
 // ---- walking
@@ -91,10 +98,10 @@ cv.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; if (e
 addEventListener('pointermove', (e) => { if (drag && document.pointerLockElement !== cv) { turn(e.clientX - drag[0], e.clientY - drag[1], N.look * 2); drag = [e.clientX, e.clientY]; } });
 addEventListener('pointerup', () => { drag = null; });
 function lock() { const p = cv.requestPointerLock?.(); p?.catch?.(() => {}); }
-$('start').addEventListener('click', () => { if (splat.isInitialized) { $('start').classList.add('off'); lock(); } });
+$('start').addEventListener('click', () => { if (made[version]) { $('start').classList.add('off'); lock(); } });
 $('fig').onclick = () => { figure.visible = !figure.visible; $('fig').textContent = `Figure: ${figure.visible ? 'on' : 'off'}`; };
 $('walls').onclick = () => { walls = !walls; $('walls').textContent = `Walls: ${walls ? 'on' : 'off'}`; };
-$('ver').onclick = () => show(version === 'splat' ? 'mesh' : 'splat');
+$('ver').onclick = () => { const k = Object.keys(NAMES); show(k[(k.indexOf(version) + 1) % k.length]); };
 for (const b of document.querySelectorAll('#hud button')) b.addEventListener('click', () => b.blur());
 
 // ---- frames and the live counter (average and the slowest frame of each second)
@@ -108,14 +115,14 @@ function frame(t) {
 }
 place();
 window.__world = {
-  state: () => ({ ready: !!splat.isInitialized, splats: splat.isInitialized ? splat.numSplats : 0, version, me: { ...me }, eye, free: free(me.x, me.z) }),
-  show, figure, scene, splat,
+  state: () => ({ ready: !!made[version] && !busy, splats: made[version]?.numSplats || 0, version, me: { ...me }, eye, free: free(me.x, me.z) }),
+  show, figure, scene,
   view(x, y, z, yaw, pitch) { camera.position.set(x, y, z); camera.rotation.set(pitch, yaw, 0); },
   render() { renderer.render(scene, camera); },
   press(code, sec) { keys.add(code); for (let t = 0; t < sec; t += 1 / 60) walk(1 / 60); keys.delete(code); },
 };
-if (N.mesh) { $('ver').hidden = false; show('splat'); }
+$('ver').hidden = false;
 if (TEST) $('start').classList.add('off'); else requestAnimationFrame(frame);
-await splat.initialized;
+await show(version);
 $('title').textContent = 'Click to walk';
 $('sub').textContent = 'WASD to move, mouse to look, Shift to run, Esc to let go of the mouse. The grey and blue figure is 1.75 m tall.';

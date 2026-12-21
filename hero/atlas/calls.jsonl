@@ -7,3 +7,4 @@
 {"at": "2026-12-21 21:17:28", "task": "atlasGenerate", "id": "45c430c860b143b7b29ee096f1d0bd9a", "out": "hero/atlas/b/views-2", "note": "10 more views: gateway, forecourt, corners, doors"}
 {"at": "2026-12-21 21:18:26", "task": "posedImages2Splats", "id": "eb0b68b53ced4328b3254f59035146a5", "out": "hero/atlas/b/draft-2", "note": "DRAFT $0.50"}
 {"at": "2026-12-21 21:20:17", "task": "posedImages2Splats", "id": "d9a48e516be84aaaa0ed964525d79c24", "out": "hero/atlas/b/refined-1", "note": "REFINED $5.00"}
+{"at": "2026-12-21 21:39:10", "task": "splats2Mesh", "id": "b0b1733ad5044364b435925c01bb48b3", "out": "hero/atlas/b/mesh-1", "note": "mesh of the refined scene"}

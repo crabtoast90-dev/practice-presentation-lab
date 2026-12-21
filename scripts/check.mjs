@@ -484,6 +484,11 @@ async function atlasPages(name, opts) {
     await page.evaluate(async (a) => { for (let i = 0; i < 4; i++) { window.__world.view(...a); window.__world.render(); await new Promise((z) => setTimeout(z, 250)); } window.__world.render(); }, v);
     await shot(page, name, `world-${label}`);
   }
+  for (const v of ['light', 'mesh']) {   // the other two versions load and draw
+    await page.evaluate(async (k) => { const w = window.__world; await w.show(k); w.view(0, 1.7, -4.4, 0, 0); for (let i = 0; i < 3; i++) { w.render(); await new Promise((z) => setTimeout(z, 250)); } w.render(); }, v);
+    if (await page.evaluate(() => window.__world.state().version) !== v) failures.push(`[${name}] world: version ${v} did not load`);
+    await shot(page, name, `world-${v}`);
+  }
   await page.goto(at('world.html'));
   const fps = await page.waitForFunction(() => window.__world?.state().ready && /^\d/.test(document.getElementById('fps').textContent) && document.getElementById('fps').textContent, null, { timeout: 90000 }).then((h) => h.jsonValue()).catch(() => null);
   if (!fps) failures.push(`[${name}] world: the live fps counter never started`);

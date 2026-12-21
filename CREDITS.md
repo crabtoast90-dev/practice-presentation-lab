@@ -21,3 +21,4 @@ Every tool, model and asset, with source and license.
 - Starter, check and log-time scripts: the game kit in crabtoast90-dev/practice-rpg.
 - Lobby, card table, frames and interface: built in code.
 - 2026-12-21, arena (test 5): **Nano Banana 3 Edit** (Google, on fal) painted the battlefield backdrop (`hero/arena/backdrop-a1.jpg`, prompt beside it; the knight art was sent only as a style reference). Portraits are crops of the hero art cut out with the BiRefNet masks from A1. Interface, haze, light, parallax and the knockout beat are built in code.
+- 2026-12-21, Atlas test: **World Labs Atlas** (API v2) made backdrop angles, the 3D courtyard (`public/world/`) and its solid model. **Nano Banana 3** and **Nano Banana 3 Edit** (Google, on fal) made the courtyard concept and the control backdrop angles; **Real-ESRGAN** (on fal) helped enlarge backdrops. **Spark** 2.4.0 (`@sparkjsdev/spark`, MIT) draws the 3D scene in three.js. World Labs may ask to be credited.

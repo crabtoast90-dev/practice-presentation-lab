@@ -1,0 +1,76 @@
+{
+ "id": "b0b1733ad5044364b435925c01bb48b3",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.splats2Mesh.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "splats2Mesh",
+  "taskVersion": "v1"
+ },
+ "response": {
+  "anchorPositions": [
+   [
+    0.0,
+    0.8999999761581421,
+    -5.099999904632568
+   ],
+   [
+    -2.0,
+    0.8999999761581421,
+    -3.5
+   ],
+   [
+    2.0,
+    0.8999999761581421,
+    -3.5
+   ],
+   [
+    -2.0,
+    0.8999999761581421,
+    -6.800000190734863
+   ],
+   [
+    2.0,
+    0.8999999761581421,
+    -6.800000190734863
+   ],
+   [
+    0.0,
+    2.200000047683716,
+    -5.099999904632568
+   ],
+   [
+    0.0,
+    0.800000011920929,
+    0.0
+   ],
+   [
+    0.0,
+    0.800000011920929,
+    2.5
+   ],
+   [
+    0.0,
+    0.800000011920929,
+    5.5
+   ]
+  ],
+  "colliderBoxes": {
+   "assetId": "asset_0aa53f15bb6bb80dc57e4f41c724dd73",
+   "file": "colliderBoxes.glb"
+  },
+  "mesh": {
+   "assetId": "asset_6422ae8753de9c5d9a60b5e7b1ac76b3",
+   "file": "mesh.glb"
+  },
+  "metadata": {
+   "inference_s": "36.37",
+   "input_load_s": "0.89",
+   "num_collider_boxes": "200",
+   "num_faces": "299999",
+   "num_vertices": "165278",
+   "total_s": "43.48"
+  }
+ }
+}
