@@ -17,3 +17,4 @@ Every tool, model and asset, with source and license.
 - three.js (MIT): https://threejs.org · Vite (MIT): https://vite.dev · Playwright (Apache-2.0) for the check · FFmpeg (LGPL/GPL) for encoding · Pillow for image prep.
 - Starter, check and log-time scripts: the game kit in crabtoast90-dev/practice-rpg.
 - Lobby, card table, frames and interface: built in code.
+- 2026-12-21, arena (test 5): **Nano Banana 3 Edit** (Google, on fal) painted the battlefield backdrop (`hero/arena/backdrop-a1.jpg`, prompt beside it; the knight art was sent only as a style reference). Portraits are crops of the hero art cut out with the BiRefNet masks from A1. Interface, haze, light, parallax and the knockout beat are built in code.

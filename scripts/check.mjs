@@ -322,6 +322,61 @@ async function battle(name, opts) {
   await context.close();
 }
 for (const [name, [opts]] of Object.entries(DEVICES)) await battle(`${name}-battle`, opts);
+// Arena (arena.html, test 5): one 5-vs-5 battle with the backdrop and the comic interface. Stepped frame by frame
+// until the battle ends: every hit must land on the attacker's strike or release drawing and show the target's
+// recoil; both sides must lose at least one unit; no interface box may overlap another or a unit's feet.
+async function arena(name, opts) {
+  const context = await browser.newContext(opts);
+  const page = await context.newPage();
+  page.on('console', (msg) => { const line = `[${name}] console.${msg.type()}: ${msg.text()}`; log.push(line); if (msg.type() === 'error') failures.push(line); });
+  page.on('response', (res) => { if (res.status() >= 400) failures.push(`[${name}] HTTP ${res.status()} ${res.url()}`); });
+  page.on('pageerror', (err) => failures.push(`[${name}] page error: ${err.message}`));
+  await page.goto(base);
+  const link = await page.waitForSelector('#arena-link', { timeout: 30000 }).catch(() => null);
+  if (!link) failures.push(`[${name}] arena: no Arena link in the lab's tab bar`);
+  const u = new URL('arena.html', base);
+  u.search = '?manual&seed=1';
+  await page.goto(u.href);
+  await page.waitForFunction(() => window.__state?.().loaded, null, { timeout: 30000 });
+  const step = (secs) => page.evaluate(async (t) => { for (let i = 0; i < Math.round(t * 60); i++) { window.__tick(1 / 60); await new Promise((r) => setTimeout(r, 0)); } }, secs);
+  const st = () => page.evaluate(() => window.__state());
+  const overlaps = () => page.evaluate(() => {
+    const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+    const hit = (a, b) => a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
+    const tall = document.getElementById('stage').classList.contains('tall');
+    const hud = [...['tK', 'clock', 'tS', 'lab', 'bat'].map((id) => [id, document.getElementById(id)]), ...[...document.querySelectorAll('.card')].map((c, i) => ['card ' + i, c])];
+    const f = document.getElementById('feat'); if (f.classList.contains('in') || tall) hud.push(['featured panel', f]);
+    const vs = document.getElementById('vs'); if (getComputedStyle(vs).display !== 'none') hud.push(['VS', vs]);
+    const out = [];
+    for (let i = 0; i < hud.length; i++) for (let j = i + 1; j < hud.length; j++) if (hit(box(hud[i][1]), box(hud[j][1]))) out.push(`${hud[i][0]} overlaps ${hud[j][0]}`);
+    if (!tall) { const top = Math.min(...[...document.querySelectorAll('.card')].map((c) => box(c).t)); document.querySelectorAll('.shadow').forEach((s, i) => { if (box(s).t > top) out.push(`unit ${i}'s feet are under the cards`); }); }
+    return out;
+  });
+  const shots = [[4, 'start'], [12, 'action']];
+  let s = await st(); let t = 0; let koShot = false; const seen = new Set();
+  const look = async (label) => { await page.waitForTimeout(450); await page.screenshot({ path: join(OUT, `${name}-${label}.png`) }); for (const o of await overlaps()) if (!seen.has(o)) { seen.add(o); failures.push(`[${name}] arena ${label}: ${o}`); } };
+  while (!s.results.length && t < 120) {
+    await step(0.25); t += 0.25; s = await st();
+    if (shots.length && t >= shots[0][0]) await look(shots.shift()[1]);
+    if (!koShot && s.kos.k + s.kos.s) { koShot = true; await step(0.1); await look('knockout'); }
+  }
+  if (!s.results.length) failures.push(`[${name}] arena: no winner after ${t} s`);
+  else { await step(1.2); await look('banner'); }
+  const r = s.results[0];
+  const bad = s.hits.filter((h) => !['strike', 'release'].includes(h.drew) || h.took !== 'recoil').map((h) => `${h.by} hit ${h.at} at ${h.t}s showing ${h.drew} (target ${h.took})`);
+  if (bad.length) failures.push(`[${name}] arena: hits not on their drawings: ${bad.slice(0, 3).join('; ')}`);
+  if (r && (r.kos.k < 1 || r.kos.s < 1)) failures.push(`[${name}] arena: knockouts knights ${r.kos.k}, sorceresses ${r.kos.s} (expected at least one each side)`);
+  if (r && !bad.length && r.kos.k && r.kos.s) summaries.push(`[${name}] arena: full battle in ${r.t} s, ${s.actions} actions, ${s.hits.length} hits all on their drawings, knockouts ${r.kos.k} knights / ${r.kos.s} sorceresses, ${r.result === 'win' ? 'victory' : 'defeat'} banner; script ${s.perf.avgMs} ms a frame (max ${s.perf.maxMs})`);
+  await page.goto(new URL('arena.html', base).href);
+  await page.waitForFunction(() => window.__state?.().loaded, null, { timeout: 30000 });
+  await page.waitForTimeout(2000);   // 10 s of real fighting: average and worst second
+  const [fps, worst] = await page.evaluate(() => new Promise((res) => { const secs = []; let n = 0; let t0 = performance.now(); const start = t0;
+    const f = (t) => { n++; if (t - t0 >= 1000) { secs.push(n * 1000 / (t - t0)); n = 0; t0 = t; } if (t - start < 10000) requestAnimationFrame(f); else res([secs.reduce((a, b) => a + b, 0) / secs.length, Math.min(...secs)]); }; requestAnimationFrame(f); }));
+  const perf = (await st()).perf;
+  (fps < TARGET.fps ? notes : summaries).push(`[${name}] arena real time over 10 s: ${fps.toFixed(1)} fps average, ${worst.toFixed(1)} worst second, script ${perf.avgMs} ms a frame (max ${perf.maxMs})${fps < TARGET.fps ? ' (software graphics in the cloud, confirm on a real device with ?debug)' : ''}`);
+  await context.close();
+}
+for (const [name, [opts]] of Object.entries(DEVICES)) await arena(`${name}-arena`, opts);
 await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

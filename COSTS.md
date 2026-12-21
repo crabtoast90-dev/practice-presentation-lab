@@ -27,6 +27,7 @@ date | service | what | cost | running total
 2026-12-21 | fal | Nano Banana 3 Edit, fight v2: knight wind-up, strike, recoil remade with the soft smile ($0.095, $0.077, $0.081), wind-up attempt 2 and recoil attempt 2 ($0.099, $0.078), wind-up attempt 3 ($0.093) | $0.52 | $7.22
 2026-12-21 | fal | Nano Banana 3 Edit, battlefield fix: sorceress cast release attempts 3 and 4 ($0.070, $0.084), attempt 3 kept | $0.15 | $7.37
 2026-12-21 | fal | Nano Banana 3 Edit, battlefield fix: sorceress wind-up attempts 3 and 4 ($0.082, $0.090), attempt 3 kept (Brian named the hand-behind-the-head wind-up as the unnatural pose) | $0.17 | $7.55
+2026-12-21 | fal | Nano Banana 3 Edit, arena (test 5): battlefield backdrop attempt 1, kept ($0.065) | $0.07 | $7.62
 
 Meshy (Brian's monthly credits, outside the $20 fal/RunPod budget; ~$0.02 a credit on Meshy's plans, an estimate):
 
@@ -37,4 +38,4 @@ date | service | what | credits | running credits
 2026-10-19 | Meshy | 3 idle clips (Idle, Long Breathe and Look Around, Happy Sway Standing) | 9 | 44 (about $0.88; 405 left this month)
 
 
-**Totals:** fal $7.49 of $10 · RunPod $0.06 of $10 · all $7.55 of $20. Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6.
+**Totals:** fal $7.56 of $10 (+$3 approved for test 5) · RunPod $0.06 of $10 · all $7.62 of $20. Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3.

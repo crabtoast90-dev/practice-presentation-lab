@@ -27,6 +27,12 @@ export function createTabBar({ $, onTab, onHero }) {
   battle.textContent = 'Battle';
   battle.title = 'Battlefield test: five small duels with the same poses';
   tabs.append(battle);
+  const arena = document.createElement('a'); // test 5: the whole battle screen (backdrop, 5 vs 5, comic interface)
+  arena.href = 'arena.html';
+  arena.id = 'arena-link';
+  arena.textContent = 'Arena';
+  arena.title = 'Combined battle screen: five against five on an illustrated field';
+  tabs.append(arena);
   for (const [id, h] of Object.entries(HEROES)) {
     const b = document.createElement('button');
     b.dataset.hero = id;

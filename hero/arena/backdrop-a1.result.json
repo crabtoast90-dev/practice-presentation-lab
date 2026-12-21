@@ -1,0 +1,19 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab74156/CtQlVX9480d3Nu0O0zTMX_zKbzKMBC.png",
+   "content_type": "image/png",
+   "file_name": "CtQlVX9480d3Nu0O0zTMX_zKbzKMBC.png",
+   "file_size": null,
+   "width": 2720,
+   "height": 1530
+  }
+ ],
+ "description": "",
+ "usage": {
+  "input_tokens": 1276,
+  "output_text_tokens": 395,
+  "output_image_tokens": 1680,
+  "cost": 0.065029869
+ }
+}
