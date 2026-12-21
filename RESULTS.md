@@ -125,3 +125,7 @@ dollars | $0.32 (fix) · fight v2 and battlefield together $1.88 of the $6 budge
 agent minutes | ~25 (pose fix ~8, battle page ~12, checks ~5)
 Brian minutes | 0 so far
 check | 5 duels, 105 hits in 40 s of fight time, every hit on the strike or release drawing, 10 knockouts; real-time speed 6-8 fps in the cloud's software graphics (the full-screen fight page reads 10 fps there too), to be read on the phone with `battle.html?debug`
+
+Score (Brian, 2026-12-21; bar 4.0): **battlefield look 4.2, clears the bar.** Brian: "For whatever reason, the site seemed to be lagging and it was playing quite slowly, but it still proved my hypothesis correct. I think this quality level was more than good enough for a battlefield where there are multiple enemies going on. As long as we're not zoomed in super close, these poses look totally fine as battle animations."
+
+Verdict: **pose swaps pass as battle animation at battlefield size** (4.2, against 3.7 for the full-screen two-hero fight), with the agent doing all the generating at about $0.12 a pose and each hero reading as one person. Open problem: the page ran slowly on Brian's device, so the slowness is not only the cloud; speed work comes before any real use (ideas in IDEAS.md).
