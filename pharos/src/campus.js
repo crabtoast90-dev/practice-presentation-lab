@@ -95,7 +95,7 @@ function honourWall(b, L, q) { // three great traceried bays holding the rolls, 
 }
 /* ---------- 3. the quad ---------- */
 const BAY = 4;
-function cloister(b, n, { house = 'academy', doors = [1, 4], banners = [], tint, roofTint, lo = false, outer = true, depth = 11, courtDoors } = {}) { // front at z=0 facing +z, x 0..n*BAY
+function cloister(b, n, { house = 'academy', doors = [1, 4], banners = [], tint, roofTint, lo = false, outer = true, depth = 11, courtDoors, end } = {}) { // front at z=0 facing +z, x 0..n*BAY
   const L = n * BAY, G = 5.1, T = 9.7, Rg = 17.6; b.use('ashlar', tint); const ops = []; for (let i = 0; i < n; i++) { const cx = (i + .5) * BAY; ops.push(doors.includes(i) ? { cx, y0: 0, w: 2.7, sp: 2.4, k: .95, floor: 1, set: .5 } : { cx, y0: .6, w: 2.7, sp: 2.4, k: .95, raw: 1 }); ops.push({ cx, y0: 6.4, w: 1.75, sp: 8.0, k: .9, n: 2, glow: i % 5 === 3 ? .35 : 1 }); } wall(b, 0, L, 0, T, ops, { t: .75, sides: true, back: false });
   for (let i = 0; i < n; i++) { const cx = (i + .5) * BAY; if (!doors.includes(i)) { const H = []; const o = { cx, y0: .6, w: 2.7, sp: 2.4, k: .95 }; b.use('dressed', tint); const m = .13, lw = (2.7 - m * 4) / 3; for (const q of [-1, 0, 1]) H.push(opening(cx + q * (lw + m), .72, lw, 2.35 + (q ? 0 : .3), 1, 5)); H.push(foil(cx - .5, 3.42, .22, 4, PI / 4, 16), foil(cx + .5, 3.42, .22, 4, PI / 4, 16), foil(cx, 4.05, .27, 4, 0, 20)); b.extrude(opening(cx, .6, 2.7, 2.4, .95, 7), H, -.48, -.3, { sides: false }); dress(b, { ...o, n: 0 }); b.box(cx - 1.45, .45, -.8, cx + 1.45, .62, .1, ''); } }
   b.use('ashlar', tint); b.box(0, 3.9, -.76, L, 4.9, -.74, 'xXyYZ'); // inner lintel face
@@ -106,6 +106,7 @@ function cloister(b, n, { house = 'academy', doors = [1, 4], banners = [], tint,
   b.use('plank', [.55, .5, .46]); b.quad([0, G - .15, -D], [L, G - .15, -D], [L, G - .15, -.7], [0, G - .15, -.7]); b.use('timber'); for (let i = 0; i <= n; i++) b.box(i * BAY - .14, G - .5, -D, i * BAY + .14, G - .14, -.7, 'Y'); for (const z of [-1.7, -2.9]) b.box(0, G - .32, z - .08, L, G - .14, z + .08, 'YxX');
   if (outer) b.at(L, 0, -depth, PI, () => { b.use('ashlar', tint); const o2 = []; for (let i = 0; i < n; i++) { const cx = (i + .5) * BAY; o2.push({ cx, y0: 1.5, w: 1.4, sp: 3, k: .9, n: 2 }, { cx, y0: 6.4, w: 1.6, sp: 8, k: .9, n: 2 }); } wall(b, 0, L, -2, T, o2, { back: false, sides: false }); b.use('dressed', tint); b.sweep([[0, 0], [L, 0]], P.plinth); course(b, 0, L, G + .1); course(b, 0, L, T - .6, P.cornice); for (let i = 0; i <= n; i++) { b.use('ashlar', tint); buttress(b, i * BAY, .72, [[.8, 4.2], [.5, 8.2]], 0); } });
   b.at(0, 0, -depth / 2, 0, () => { gableRoof(b, 0, L, depth / 2, T, Rg, { ov: .5, ex: 0, tint: roofTint }); for (let i = 0; i < n; i++) { if (i % 2 === 0) dormer(b, (i + .5) * BAY + (n % 2 ? 0 : 2), T + 1.2, depth / 2 - .85, 1.9, 1.35, 2.3, { tint: roofTint }); if (i % 3 === 1) chimney(b, (i + 1) * BAY, T + 5.2, -1.9, 6.2, 1.5, .95, 3); } });
+  if (end !== undefined) b.at(end ? L : 0, 0, -depth / 2, end ? E : W, () => { const w = depth / 2, H = Rg + .25; b.use('ashlar', tint); wall(b, -w, w, -2, T, [{ cx: -2.6, y0: 1.5, w: 1.5, sp: 3.2, k: .9, n: 2 }, { cx: 2.6, y0: 1.5, w: 1.5, sp: 3.2, k: .9, n: 2 }, { cx: 0, y0: 6.2, w: 2.6, sp: 9.6, k: 1, n: 3, glass: house === 'academy' ? undefined : house }], { back: false, sides: false, top: [[0, H]] }); b.use('dressed', tint); b.sweep([[-w, 0], [w, 0]], P.plinth); course(b, -w, w, G + .1); gableCoping(b, 0, w, T, H, {}); b.at(0, 13.4, .02, 0, () => shield(b, house, .8)); for (const q of [-1, 1]) { b.use('ashlar', tint); buttress(b, q * (w - .4), .8, [[1, 4.4], [.6, 8.6]]); } });
   for (const i of banners) wallBanner(b, house, i * BAY, 8.75, 1.15, 3.3, .62);
 }
 function oriel(b, x, house, y0 = 5.4) { // corbelled bay window with its own spire
@@ -124,7 +125,7 @@ function cornerTower(b, house, H, roofH, tint) { // square 11x11 centred
 function quad(b, F) {
   b.at(0, QUAD_Y, 0, 0, () => {
     // paving: cross walks, ring walk, trefoil pool
-    floor(b, 'flag', -34, -38.9, 34, 21.8, 0); const lw = 1;
+    floor(b, 'flag', -34, -38.9, 34, 21.8, 0); for (const q of [-1, 1]) floor(b, 'flag', q > 0 ? 21 : -34.6, -42.6, q > 0 ? 34.6 : -21, -38.8, .004); const lw = 1;
     for (const q of [-1, 1]) for (const [z0, z1] of [[-29, -13], [-3.6, 15.5]]) { const x0 = q > 0 ? 5.6 : -27.6, x1 = q > 0 ? 27.6 : -5.6; lawnCut(b, F, x0, z0, x1, z1, 0); }
     for (const q of [-1, 1]) { b.use('flagDark'); b.box(q > 0 ? 3.4 : -4.0, -.05, -33, q > 0 ? 4.0 : -3.4, .02, 20, 'y'); } for (const z of [-11.6, -5.8]) { b.use('flagDark'); b.box(-33, -.05, z, -12.5, .02, z + .5, 'y'); b.box(12.5, -.05, z, 33, .02, z + .5, 'y'); }
     pool(b, F); const oaks = [[-17, -21.5, 1.05], [17, -21.5, 1.0], [-17.5, 7, 1.12], [17.5, 7, 1.06]]; oaks.forEach(([x, z, s], i) => { tree(F, 'oak', x, 12.1, z, s, i + 40); b.at(x, .1, z, 0, () => { b.use('dressed'); b.sweep(circle(0, 0, 1.75, 16).reverse(), [[0, 0], [.0, .38], [-.04, .44], [-.5, .44], [-.5, .1]], { closed: true, soft: true }); b.use('soil'); b.lathe([[1.3, .3], [0, .36]], 16); }); });
@@ -132,7 +133,7 @@ function quad(b, F) {
     for (const [x, h] of [[-15, 'anvil'], [15, 'raven']]) b.at(x, 0, -31.6, 0, () => standard(b, h, 9)); for (const [x, h] of [[-11.6, 'flame'], [11.6, 'flame']]) b.at(x, 0, -31.6, 0, () => standard(b, h, 9)); for (const q of [-1, 1]) b.at(q * 7.6, 0, 18.2, PI, () => standard(b, 'academy', 8));
     // ranges
     for (const q of [-1, 1]) { const house = q > 0 ? 'flame' : 'anvil'; b.at(q * 34, 0, 0, q > 0 ? W : E, () => { const f = q > 0 ? 1 : -1; // local x = q>0 ? z : -z
-        b.at(q > 0 ? -39 : -21, 0, 0, 0, () => cloister(b, 6, { house, doors: q > 0 ? [2, 5] : [0, 3], banners: [1, 5] })); b.at(q > 0 ? -39 : -21, 0, 0, 0, () => oriel(b, 14, house)); b.at(q > 0 ? -3 : 15, 0, 0, 0, () => oriel(b, 10, house)); b.at(q > 0 ? -3 : 15, 0, 0, 0, () => cloister(b, 6, { house, doors: q > 0 ? [0, 3] : [2, 5], banners: [1, 3, 5] })); b.at(q > 0 ? -9 : 9, 0, 0, 0, () => houseGate(b, house)); });
+        b.at(q > 0 ? -39 : -21, 0, 0, 0, () => cloister(b, 6, { house, doors: q > 0 ? [2, 5] : [0, 3], banners: [1, 5], end: q > 0 ? 0 : undefined })); b.at(q > 0 ? -39 : -21, 0, 0, 0, () => oriel(b, 14, house)); b.at(q > 0 ? -3 : 15, 0, 0, 0, () => oriel(b, 10, house)); b.at(q > 0 ? -3 : 15, 0, 0, 0, () => cloister(b, 6, { house, doors: q > 0 ? [0, 3] : [2, 5], banners: [1, 3, 5], end: q > 0 ? undefined : 1 })); b.at(q > 0 ? -9 : 9, 0, 0, 0, () => houseGate(b, house)); });
       b.at(q * 39.6, 0, 26.6, 0, () => cornerTower(b, house, 17, 14)); 
       // south range either side of the Founders' gate
       b.at(q > 0 ? 34 : -6, 0, 21, PI, () => { cloister(b, 7, { doors: [2, 5], banners: [] }); stairTurret(b, q > 0 ? 16 : 12); }); }

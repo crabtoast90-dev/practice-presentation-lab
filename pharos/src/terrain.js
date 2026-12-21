@@ -8,7 +8,7 @@ const steps = z => z > 96 ? 0 : z > 87 ? (96 - z) / 9 * 4 : z > 67 ? 4 : z > 58 
 const soft = z => { let s = 0; for (let i = -4; i <= 4; i++) s += steps(z + i * 2.6); return s / 9; };
 export function plateau(x, z) { // ground level inside the walls
   let h = soft(z); const ax = Math.abs(x); if (z < 30) { h = 12; h = lerp(h, 9.5, smooth(-40, 24, z) * smooth(47, 88, ax) * 0); }
-  if (z > 20) h -= smooth(14, 44, ax) * 1.6 * smooth(24, 60, z); const raven = smooth(34, 40, x) * smooth(-48, -55, z) * smooth(-100, -95, z); h += raven * 5; const g = smooth(-26, -34, x) * smooth(-50, -56, z); h -= g * 3 * smooth(-30, -46, x); return h; }
+  if (z > 20) h -= smooth(14, 44, ax) * 1.6 * smooth(24, 60, z); const raven = smooth(37.4, 39.4, x) * smooth(-53, -54.8, z) * smooth(-100, -95, z); h += raven * 5; const g = smooth(-26, -34, x) * smooth(-50, -56, z); h -= g * 3 * smooth(-30, -46, x); return h; }
 export function height(x, z) {
   const d = sdRim(x, z), n = fbm(x * .02, z * .02, 5), R = Math.hypot(x, z - 0); let h = plateau(x, z);
   if (d > -1.5) { const e = d + n * 9 + 1; const cl = smooth(0, 9, e) * 17 + smooth(7, 24, e + fbm(x * .06, z * .06, 3) * 6) * 16 + smooth(20, 110, e) * 24; h -= cl * (1 + n * .3); { const s = 6.5, o = n * 14 + noise2(x * .05, z * .05) * 5, w = (h + o) / s, k = Math.floor(w), f = w - k, am = smooth(1, 5, e) * (1 - smooth(46, 80, e)); h = lerp(h, (k + smooth(.52, .92, f)) * s - o, am * .8); } h += Math.abs(noise2(x * .11, z * .11)) * 3 * smooth(2, 9, e); }
