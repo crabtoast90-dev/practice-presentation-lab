@@ -47,7 +47,7 @@ export class Builder {
   atlas(rect, tint = [1, 1, 1]) { this.kind = 'c'; this.rect = rect; this.tint = tint; this.layer = 0; this.metal = 0; return this; }
   // ---- raw mesh. p,n flat arrays, uv in metres (or 0..1 for atlas)
   mesh(p, n, uv, idx, col) {
-    const M = this.m, w0 = this.world(p[0], p[1], p[2]); const key = this.kind + (this.detail ? 'd' : 'n') + (this.nocol ? 'x' : 'c') + Math.floor(w0[0] / this.cs) + ',' + Math.floor(w0[2] / this.cs);
+    const M = this.m, w0 = this.world(p[0], p[1], p[2]); const key = this.kind + (this.detail ? 'd' : 'n') + (this.nocol ? 'x' : 'c') + (this.cs > 1e8 ? 0 : Math.floor(w0[0] / this.cs) + ',' + Math.floor(w0[2] / this.cs));
     let c = this.cells.get(key); if (!c) { c = new Cell(); c.kind = this.kind; c.detail = this.detail; c.nocol = this.nocol; this.cells.set(key, c); }
     const nv = p.length / 3; c.need(nv, idx.length); const base = c.n, sc = this.kind === 'c' ? 1 : this.sc, R = this.rect; const nl = Math.hypot(M[0], M[1], M[2]) || 1;
     const tr = this.tint, q = v => Math.max(0, Math.min(255, v * 127.5));
