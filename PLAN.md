@@ -47,5 +47,9 @@ Each item can be pasted alone into a fresh session. Every session reads `CLAUDE.
 ## Lane W: World Labs Atlas test, added 2026-12-21
 - [ ] **W1. 2D backdrops and 3D world.** Part A: four new angles of the arena backdrop from Atlas and four from Nano Banana 3 Edit (the control), best two of each behind the arena battle as Set 1 and Set 2, blind (`arena.html?backdrops`). Part B: one concept painting turned into a walkable courtyard (`world.html`, `src/world/`, `public/world/`). Tools: `tools/atlas*.py`; sources in `hero/atlas/`. SHARED: `src/ui/tab-bar.js`, `src/style.css`, `vite.config.js`, `package.json`, `scripts/check.mjs`. *Done when:* both pages are live and linked, and Brian scores Set 1, Set 2 and the 3D world (bar 4.0 each; Atlas must beat the control in 2D; the world also needs a fight-sized area that holds up from every side and a steady 60 fps on Brian's laptop). Built, waiting for scores.
 
+## Lane P: Pharos Academy campus, added 2026-12-21
+- [x] **P1. Walkable campus.** `pharos/` (own build and checks, not part of `npm run check`): gate, processional way, quad, Great Hall, Flame court finished; Anvil and Raven courts simpler; five viewpoints, day and night, laptop and phone. *Done when:* the page is published privately and Brian has the file.
+- [ ] **P2. Verdict.** Brian walks it on his laptop and phone and says whether it is a school worth setting a game in.
+
 ## Wrap-up
 - [x] **R1. Verdict.** After Brian's scores. Fill `RESULTS.md` (scores, effort, which rules fired), live-site check, README and CREDITS complete. *Done when:* RESULTS.md names the adopted format(s) and the live check passes.
