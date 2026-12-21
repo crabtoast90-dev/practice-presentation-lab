@@ -22,11 +22,12 @@ body{font-family:Barlow,system-ui,sans-serif;color:#fff;-webkit-user-select:none
   background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 120px),repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 46px);
   transform:perspective(500px) rotateX(38deg);transform-origin:50% 0}
 .pair{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;pointer-events:none}
-.pair canvas{position:absolute;left:-200px;top:-400px;width:1840px;height:1400px}
+#fx{position:absolute;left:0;top:0;width:1440px;height:900px;pointer-events:none}
 .shadow{position:absolute;top:772px;height:36px;border-radius:50%;background:rgba(5,6,26,.55)}
 .sK{left:250px;width:360px}.sS{left:820px;width:380px}
 .hero{position:absolute;will-change:transform}
-.hero img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.hero img.on{visibility:visible}
+.hero img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.aura{position:absolute;left:12%;top:4%;width:76%;height:92%;border-radius:50%;opacity:0}.hero img.on{visibility:visible}
 .hp{position:absolute;top:40px;width:300px;height:30px;border:5px solid var(--ink);border-radius:10px;background:var(--ink);overflow:hidden}
 .hp i{position:absolute;top:0;bottom:0;left:0;width:100%;border-radius:5px;transition:width .12s linear;box-shadow:inset 0 6px 0 rgba(255,255,255,.4)}
 .hK{left:280px}.hK i{background:linear-gradient(180deg,#8CF2B4,#35C977)}
@@ -43,7 +44,7 @@ body{font-family:Barlow,system-ui,sans-serif;color:#fff;-webkit-user-select:none
 <body>
 <div id="fit"><div id="stage">
   <div id="hills"></div><div id="field"></div>
-  <div id="pairs"></div>
+  <div id="pairs"></div><canvas id="fx" width="2016" height="1260"></canvas>
   <div class="cond" id="title">Battlefield</div>
   <a class="btn" id="back" href="./">Lab</a><a class="btn" id="fightLink" href="fight.html">Fight</a>
   <button class="btn" id="mute">Sound off</button>
@@ -55,7 +56,6 @@ const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const MANUAL = Q.has('manual');            // test hook: frames advance only on window.__tick(seconds)
 const SPEED = +(Q.get('speed') || 1);      // test hook: slow motion
-const PLAIN = Q.has('plain');              // test hook: no ink outline (to measure what the outline costs)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fit(){ const s = Math.min(innerWidth/1440, innerHeight/900); $('stage').style.transform = 'scale('+s+')'; }
 addEventListener('resize', fit); fit();
@@ -84,14 +84,14 @@ $('mute').onclick = e => { e.stopPropagation(); audio(); muted = !muted; $('mute
 // ---- one duel: the fight.html scene in its own 1440x900 box, scaled down onto the field
 const GROUND = 790, STAND = 660, SMEAR = 1/24;
 const MANI = {};
+const FXC = $('fx'), FXG = FXC.getContext('2d'), FXR = FXC.width/1440; let fxDirty = false;
 function Pair(o){
   const P = {pan:(o.ox + 720*o.sc)/720 - 1, hits:[], wins:{k:0,s:0}, rounds:0};
   const el = document.createElement('div'); el.className = 'pair'; el.style.left = o.ox+'px'; el.style.top = o.oy+'px'; el.style.transform = `scale(${o.sc})`;
-  el.innerHTML = '<div class="shadow sK"></div><div class="shadow sS"></div><div class="hp hK"><i></i></div><div class="hp hS"><i></i></div><div class="hero"></div><div class="hero"></div><canvas></canvas><div class="pops"></div>';
+  el.innerHTML = '<div class="shadow sK"></div><div class="shadow sS"></div><div class="hp hK"><i></i></div><div class="hp hS"><i></i></div><div class="hero"></div><div class="hero"></div><div class="pops"></div>';
   $('pairs').appendChild(el);
-  const [kEl, sEl] = el.querySelectorAll('.hero'), cv = el.querySelector('canvas'), g = cv.getContext('2d'), pops = el.querySelector('.pops');
-  const R = 1.6*o.sc; cv.width = Math.round(1840*R); cv.height = Math.round(1400*R); // reaches past the duel's box so beams and flashes are never cut; pixels match its size on screen
-  const ow = Math.max(2, 1.6/o.sc), OUT = `drop-shadow(${ow}px 0 0 #0A0C24) drop-shadow(-${ow}px 0 0 #0A0C24) drop-shadow(0 ${ow}px 0 #0A0C24) drop-shadow(0 -${ow}px 0 #0A0C24)`;
+  const [kEl, sEl] = el.querySelectorAll('.hero'), g = FXG, pops = el.querySelector('.pops');   // all duels draw their effects on one shared canvas (one layer, not five)
+  // speed: the ink outline is drawn into the battlefield pictures (tools/battle-frames.py); glow is a soft disc behind the hero, not a filter
   const sfx = sfxFor(P);
   // clock: each duel has its own time and its own hit-stop
   let now = 0, stopLeft = 0; const tweens = [];
@@ -102,15 +102,16 @@ function Pair(o){
   const S = {el:sEl, key:'sorceress', x:0, y:0, rot:0, sx:1, sy:1, flash:0, glow:0, alpha:1, gray:0, cx:1010, bob:1.3, imgs:{}};
   for(const a of [K,S]){ const m = MANI[a.key], s = a.s = STAND/m.height.idle; a.m = m;
     Object.assign(a.el.style, {left:(a.cx - m.anchorX*s)+'px', top:(GROUND - m.groundY*s)+'px', width:m.w*s+'px', height:m.h*s+'px', transformOrigin:`${m.anchorX*s}px ${m.groundY*s}px`});
-    for(const n of [...m.poses, ...m.smears.map(n=>'smear-'+n)]){ const im = new Image(); im.alt = ''; im.src = `fight/${a.key}-${n}.webp`; a.imgs[n] = im; a.el.appendChild(im); } }
+    a.aura = document.createElement('div'); a.aura.className = 'aura'; a.aura.style.background = `radial-gradient(closest-side,${a===K?'rgba(255,226,122,.75)':'rgba(47,214,196,.75)'},transparent)`; a.el.appendChild(a.aura);
+    for(const n of [...m.poses, 'defeat-ko', ...m.smears.map(n=>'smear-'+n)]){ const im = new Image(); im.alt = ''; im.src = `battle/${a.key}-${n}.webp`; a.imgs[n] = im; a.el.appendChild(im); } }
   function show(a, name, tok){ if(tok===undefined) a.tok = (a.tok||0) + 1; else if(tok!==a.tok) return false;
     const im = a.imgs[name]; if(a.cur) a.cur.classList.remove('on'); im.classList.add('on'); a.cur = im; if(!name.startsWith('smear-')) a.p = name; a.shown = name; return true; }
   async function swap(a, to, via){ const tok = a.tok = (a.tok||0) + 1; for(const v of via||[]){ if(!show(a, 'smear-'+v, tok)) return; await wait(SMEAR); } show(a, to, tok); }
   function react(a){ if(a.dead) return; show(a, 'recoil'); const id = a.react = (a.react||0) + 1; wait(.42).then(() => { if(a.react===id && a.p==='recoil' && !a.dead) swap(a, 'idle', ['recoil-idle']); }); }
   function pose(a){ const br = reduce ? 0 : Math.sin(now*1.9 + a.bob*2.1 + o.phase); const y = a.y + (a.bob ? -4 + br*4 : 0);
-    a.el.style.transform = `translate(${a.x}px,${y}px) rotate(${a.rot}deg) scale(${a.sx},${a.sy*(1+br*.005)})`;
-    let f = PLAIN ? '' : OUT; if(a.glow > .01) f += ` drop-shadow(0 0 ${30*a.glow}px ${a===K?'#FFE27A':'#2FD6C4'})`;
-    if(a.flash > .01) f += ` brightness(${(1+a.flash*2.2).toFixed(2)}) saturate(${(1-a.flash*.8).toFixed(2)})`; if(a.gray > .01) f += ` grayscale(${a.gray.toFixed(2)}) brightness(${(1-a.gray*.45).toFixed(2)})`;
+    const tf = `translate(${a.x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.rot.toFixed(2)}deg) scale(${a.sx.toFixed(3)},${(a.sy*(1+br*.005)).toFixed(4)})`; if(tf !== a.tf){ a.el.style.transform = tf; a.tf = tf; }
+    const gl = a.glow > .01 ? a.glow.toFixed(2) : '0'; if(gl !== a.gl){ a.aura.style.opacity = gl; a.gl = gl; }
+    const f = a.flash > .01 ? `brightness(${(1+a.flash*2.2).toFixed(2)}) saturate(${(1-a.flash*.8).toFixed(2)})` : '';   // the hit flash is the only live filter, 0.22 s per hit
     if(f !== a.f){ a.el.style.filter = f || 'none'; a.f = f; } const op = String(a.alpha); if(op !== a.op){ a.el.style.opacity = op; a.op = op; } }
   // effects (same drawings as fight.html, in this duel's 1440x900 coordinates)
   let parts = [], fxs = [], shake = 0;
@@ -171,9 +172,10 @@ function Pair(o){
     await wait(.2); if(S.p==='release') await swap(S, 'idle', ['release-idle']); await wait(.15); }
   async function finish(win){ over = true; const a = win ? S : K; P.wins[win?'k':'s']++; await wait(.25); a.dead = true;
     await swap(a, 'defeat', [a.p==='recoil' ? 'recoil-defeat' : 'idle-defeat']); sfx.ko(); pop(a.cx, 300, 'K.O.', '#FFE27A', 90);
-    await tween(.7, p => { a.gray = p*.8; a.alpha = lerp(1,.7,p); }); }
+    const ko = a.imgs['defeat-ko']; ko.style.opacity = 0; ko.classList.add('on');   // fade the grey knocked-out drawing in over the defeat drawing
+    await tween(.7, p => { ko.style.opacity = p; a.alpha = lerp(1,.7,p); }); ko.style.opacity = ''; show(a, 'defeat-ko'); }
   function reset(){ hp.k = 100; hp.s = 120; judgeCd = 0; bolt = rand()<.5 ? 17 : 8; over = false; guard = false; setHp(); P.rounds++;
-    for(const a of [K,S]){ Object.assign(a,{x:0,y:0,rot:0,sx:1,sy:1,flash:0,glow:0,alpha:1,gray:0,dead:false}); show(a,'idle'); } }
+    for(const a of [K,S]){ Object.assign(a,{x:0,y:0,rot:0,sx:1,sy:1,flash:0,glow:0,alpha:1,gray:0,dead:false}); a.imgs['defeat-ko'].classList.remove('on'); show(a,'idle'); } }
   async function turn(){ busy = true; const r = rand(), kind = judgeCd===0 && r<.35 ? 'judge' : r<.6 ? 'aegis' : 'slash';
     if(kind==='slash') await knightPalm(); else if(kind==='aegis') await knightAegis(); else await knightJudgment();
     judgeCd = kind==='judge' ? 1 : Math.max(0, judgeCd-1);
@@ -183,14 +185,16 @@ function Pair(o){
     for(let i=tweens.length-1;i>=0;i--){ const w = tweens[i]; w.t += dt; const p = Math.min(1, w.t/w.dur); w.fn(w.ease(p)); if(p>=1){ tweens.splice(i,1); w.res(); } }
     pose(K); pose(S);
     shake *= Math.pow(.0009, real); if(shake<.3) shake = 0;
-    el.style.transform = shake && !reduce ? `translate(${((Math.random()-.5)*2*shake*o.sc).toFixed(1)}px,${((Math.random()-.5)*2*shake*o.sc).toFixed(1)}px) scale(${o.sc})` : `scale(${o.sc})`;
-    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.setTransform(R,0,0,R,200*R,400*R); g.globalCompositeOperation = 'lighter';
+    const jx = shake && !reduce ? (Math.random()-.5)*2*shake*o.sc : 0, jy = shake && !reduce ? (Math.random()-.5)*2*shake*o.sc : 0;
+    const etf = jx||jy ? `translate(${jx.toFixed(1)}px,${jy.toFixed(1)}px) scale(${o.sc})` : `scale(${o.sc})`; if(etf !== P.etf){ el.style.transform = etf; P.etf = etf; }
+    if(!fxs.length && !parts.length) return;
+    g.setTransform(FXR*o.sc,0,0,FXR*o.sc,FXR*(o.ox+jx),FXR*(o.oy+jy)); g.globalCompositeOperation = 'lighter';
     for(let i=fxs.length-1;i>=0;i--){ const f = fxs[i]; f.t += dt; const p = Math.min(1,f.t/f.dur); g.save(); f.draw(p); g.restore(); if(p>=1){ fxs.splice(i,1); if(f.done) f.done(); } }
     for(let i=parts.length-1;i>=0;i--){ const q = parts[i]; q.l += dt; if(q.l>=q.m){ parts.splice(i,1); continue; }
       q.vy += q.g*dt; q.vx *= 1-1.6*dt; q.vy *= 1-1.6*dt; q.x += q.vx*dt; q.y += q.vy*dt; const a = 1-q.l/q.m; g.globalAlpha = q.st ? a : a*.8; g.fillStyle = g.strokeStyle = q.c;
       if(q.st){ g.lineWidth = q.s*a+1; g.lineCap = 'round'; g.beginPath(); g.moveTo(q.x,q.y); g.lineTo(q.x-q.vx*.035,q.y-q.vy*.035); g.stroke(); } else { g.beginPath(); g.arc(q.x,q.y,q.s*(.4+a*.6),0,6.283); g.fill(); } }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
-  Object.assign(P, {tick, start(){ bolt = rand()<.5 ? 17 : 8; setHp(); show(K,'idle'); show(S,'idle'); loop(); }, state:() => ({k:K.shown, s:S.shown, hp:{...hp}, busy, over, rounds:P.rounds, wins:{...P.wins}, hits:P.hits.slice()}),
+  Object.assign(P, {tick, drew:() => fxs.length > 0 || parts.length > 0, start(){ bolt = rand()<.5 ? 17 : 8; setHp(); show(K,'idle'); show(S,'idle'); loop(); }, state:() => ({k:K.shown, s:S.shown, hp:{...hp}, busy, over, rounds:P.rounds, wins:{...P.wins}, hits:P.hits.slice()}),
     ready:() => Promise.all(Object.values(K.imgs).concat(Object.values(S.imgs)).map(im => im.decode ? im.decode().catch(()=>{ console.error('pose failed to load: '+im.src); }) : null))});
   return P;
 }
@@ -200,16 +204,17 @@ const LAYOUT = [
   {cx:470, ground:470, sc:.25}, {cx:1000, ground:478, sc:.26},
   {cx:245, ground:790, sc:.33}, {cx:725, ground:812, sc:.35}, {cx:1200, ground:790, sc:.33}];
 let pairs = [];
-Promise.all(['knight','sorceress'].map(k => fetch(`fight/${k}.json`).then(r => r.json()).then(m => { MANI[k] = m; }))).then(async () => {
+Promise.all(['knight','sorceress'].map(k => fetch(`battle/${k}.json`).then(r => r.json()).then(m => { MANI[k] = m; }))).then(async () => {
   pairs = LAYOUT.map((l, i) => Pair({ox:l.cx - 720*l.sc, oy:l.ground - GROUND*l.sc, sc:l.sc, delay:[.2,1.6,.8,0,2.3][i], phase:i*1.7}));
   await Promise.all(pairs.map(p => p.ready()));
   pairs.forEach(p => p.start()); window.__loaded = true; requestAnimationFrame(frame);
 });
 let last = performance.now();
-function frame(t){ requestAnimationFrame(frame); if(MANUAL) return; const real = Math.min(.05,(t-last)/1000); last = t; for(const p of pairs) p.tick(real); }
+function tickAll(real){ if(fxDirty){ FXG.setTransform(1,0,0,1,0,0); FXG.clearRect(0,0,FXC.width,FXC.height); } for(const p of pairs) p.tick(real); fxDirty = pairs.some(p => p.drew()); }
+function frame(t){ requestAnimationFrame(frame); if(MANUAL) return; const real = Math.min(.05,(t-last)/1000); last = t; tickAll(real); }
 if(Q.has('debug')){ const d = document.createElement('div'); d.id = 'fps'; d.style.cssText = 'position:fixed;left:8px;top:8px;z-index:9;padding:4px 8px;background:#000a;color:#0f0;font:600 14px monospace';
   document.body.appendChild(d); let n = 0, t0 = performance.now(); (function c(t){ n++; if(t - t0 > 1000){ d.textContent = (n*1000/(t-t0)).toFixed(0)+' fps'; n = 0; t0 = t; } requestAnimationFrame(c); })(t0); } // ?debug: frames per second
-window.__tick = s => { for(const p of pairs) p.tick(s); };                 // test hook
+window.__tick = s => tickAll(s);                 // test hook
 window.__state = () => ({loaded:!!window.__loaded, pairs:pairs.map(p => p.state())}); // test hook
 </script>
 </body>
