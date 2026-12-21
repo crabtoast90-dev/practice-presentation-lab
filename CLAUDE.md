@@ -28,4 +28,4 @@ Every push to `main` deploys to https://crabtoast90-dev.github.io/practice-prese
 `PLAN.md` (tick items), `DECISIONS.md`, `COSTS.md`, `RESULTS.md` (scores + effort per format: Brian's minutes, agent sessions, dollars), `CREDITS.md` (every tool and model, same day), `IDEAS.md`.
 
 ## End of every session
-Ask for fresh fun and look scores (1-5) for the session and "Anything annoy you this session?" (his words go in the notes). Write the `LOG.md` row (time columns `-`), commit, and as the very last step run `npm run log-time -- --row="<session name>" --session=<session id>`, then commit and merge `timelog/` and `LOG.md`.
+Do not ask for a fun score: this lab is a looks test with no game. Ask for a look score only when the session produced something new that `PLAN.md` says to score; otherwise the score columns are `-`. Ask "Anything annoy you this session?" (his words go in the notes). Write the `LOG.md` row (time columns `-`), commit, and as the very last step run `npm run log-time -- --row="<session name>" --session=<session id>`, then commit and merge `timelog/` and `LOG.md`.

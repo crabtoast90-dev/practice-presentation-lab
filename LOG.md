@@ -1,6 +1,6 @@
 # Session log
 
-The user never edits this file. Claude writes one row per session (fresh fun and look scores, and the answer to "Anything annoy you this session?" in the notes); `npm run log-time` fills the three time columns and the totals line.
+The user never edits this file. Claude writes one row per session (a look score only when the session was a scored test, otherwise `-`; and the answer to "Anything annoy you this session?" in the notes); `npm run log-time` fills the three time columns and the totals line.
 
 <!-- time-totals: written by npm run log-time -->All sessions: **187 min** in total (Claude 149 min, you 38 min). Time when several sessions ran at once is counted once.
 
