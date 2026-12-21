@@ -1,0 +1,62 @@
+{
+ "id": "04a0f6bfeded42a19c8cc6d8e0696837",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.images2PosedRGBD.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "images2PosedRGBD",
+  "taskVersion": "v1"
+ },
+ "response": {
+  "frames": [
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       2.635437488555908,
+       0.0
+      ],
+      "quaternion": [
+       -0.01039710021940433,
+       1.7976651839336744e-05,
+       0.0017289103709995928,
+       0.9999444538837128
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 840.5847778320312,
+      "fy": 840.5847778320312,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "centroidWorld": [
+     -0.5649273991584778,
+     0.0,
+     -24.426755905151367
+    ],
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_3d31190db515b8e7b2c48deb8f20172c",
+      "file": "frames00_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_e2522936f5bc261158fea495d24bf0dd",
+      "file": "frames00_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_e37b9e1c2ed895abf3334a0a2dbd31ea",
+     "file": "frames00_imageAsset"
+    },
+    "maskAsset": null
+   }
+  ],
+  "poseRefinementAccepted": null
+ }
+}

@@ -4,6 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
+//   npm run check -- --only=lab,duel,arena,sound,atlas   some groups only (add --no-build to share one build and run groups side by side)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -11,9 +12,12 @@ import { join } from 'node:path';
 import { HEROES, SIZES } from '../src/lab/data.js';
 
 const RUNS = 'check-output';
-const KEEP = 5;
-const OUT = join(RUNS, new Date().toISOString().replace(/[:.]/g, '-')); // one folder per run
+const KEEP = 10;
+const ONLY_TAG = process.argv.find((a) => a.startsWith('--only='))?.slice(7).replace(/,/g, '+');
+const OUT = join(RUNS, new Date().toISOString().replace(/[:.]/g, '-') + (ONLY_TAG ? `-${ONLY_TAG}` : '')); // one folder per run
 const URL_ARG = process.argv.find((a) => a.startsWith('--url='))?.slice(6);
+const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
+const want = (group) => !ONLY || ONLY.includes(group);
 const TARGET = { fps: 30, loadMs: 5000, stallFps: 0.5 }; // phone pass
 
 function chromePath() {
@@ -32,7 +36,7 @@ for (const old of readdirSync(RUNS).filter((f) => /^\d{4}-/.test(f)).sort().slic
 let server;
 let base = URL_ARG;
 if (!base) {
-  await build({ logLevel: 'warn' });
+  if (!process.argv.includes('--no-build')) await build({ logLevel: 'warn' });
   server = await preview({ preview: { port: 4327, strictPort: false }, logLevel: 'warn' });
   base = server.resolvedUrls.local[0];
 }
@@ -243,14 +247,14 @@ const DEVICES = {
   laptop: [{ viewport: { width: 1280, height: 720 } }, (page) => (sel) => page.click(sel), false],
   phone: [{ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, (page) => (sel) => page.tap(sel), true],
 };
-for (const [name, [opts, input, touch]] of Object.entries(DEVICES)) {
+if (want('lab')) for (const [name, [opts, input, touch]] of Object.entries(DEVICES)) {
   await run(name, opts, (page) => walk(page, name));
   await run(`${name}-controls`, opts, (page) => controls(page, `${name}-controls`, input(page), touch));
 }
-await run('phone-speed', DEVICES.phone[0], (page) => speed(page, 'phone-speed'), '');
-await run('laptop-puppet-face', { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 }, (page) => puppetFace(page, 'laptop-puppet-face'), '?test&tab=B&size=showcase');
-await run('laptop-take', DEVICES.laptop[0], (page) => otherTake(page, 'laptop-take'), '?test&tab=C&take=4');
-for (const [name, [opts, input]] of Object.entries(DEVICES)) {
+if (want('lab')) await run('phone-speed', DEVICES.phone[0], (page) => speed(page, 'phone-speed'), '');
+if (want('lab')) await run('laptop-puppet-face', { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 }, (page) => puppetFace(page, 'laptop-puppet-face'), '?test&tab=B&size=showcase');
+if (want('lab')) await run('laptop-take', DEVICES.laptop[0], (page) => otherTake(page, 'laptop-take'), '?test&tab=C&take=4');
+if (want('lab')) for (const [name, [opts, input]] of Object.entries(DEVICES)) {
   for (const size of SIZES) await run(`${name}-acting-${size}`, opts, (page) => acting(page, `${name}-acting-${size}`, input(page)), `?test&hero=knight&tab=F&size=${size}`);
 }
 // Fight page (fight.html): step it frame by frame (?manual), play a palm strike, a guard and Judgment,
@@ -290,7 +294,7 @@ async function fight(name, opts, input) {
   }
   await context.close();
 }
-for (const [name, [opts, input]] of Object.entries(DEVICES)) await fight(`${name}-fight`, opts, input);
+if (want('duel')) for (const [name, [opts, input]] of Object.entries(DEVICES)) await fight(`${name}-fight`, opts, input);
 
 // Battlefield (battle.html): five small duels, stepped 40 s of game time. Every hit on the sorceress
 // must land on the knight's strike or release drawing; at least one knockout must happen. Then a real-time
@@ -321,7 +325,7 @@ async function battle(name, opts) {
   (fps < TARGET.fps ? notes : summaries).push(`[${name}] battle real time: ${fps.toFixed(1)} fps${fps < TARGET.fps ? ' (software graphics in the cloud, confirm on the phone)' : ''}`);
   await context.close();
 }
-for (const [name, [opts]] of Object.entries(DEVICES)) await battle(`${name}-battle`, opts);
+if (want('duel')) for (const [name, [opts]] of Object.entries(DEVICES)) await battle(`${name}-battle`, opts);
 // Arena (arena.html, test 5): one 5-vs-5 battle with the backdrop and the comic interface. Stepped frame by frame
 // until the battle ends: every hit must land on the attacker's strike or release drawing and show the target's
 // recoil; both sides must lose at least one unit; no interface box may overlap another or a unit's feet.
@@ -376,7 +380,7 @@ async function arena(name, opts) {
   (fps < TARGET.fps ? notes : summaries).push(`[${name}] arena real time over 10 s: ${fps.toFixed(1)} fps average, ${worst.toFixed(1)} worst second, script ${perf.avgMs} ms a frame (max ${perf.maxMs})${fps < TARGET.fps ? ' (software graphics in the cloud, confirm on a real device with ?debug)' : ''}`);
   await context.close();
 }
-for (const [name, [opts]] of Object.entries(DEVICES)) await arena(`${name}-arena`, opts);
+if (want('arena')) for (const [name, [opts]] of Object.entries(DEVICES)) await arena(`${name}-arena`, opts);
 
 // Sound (src/audio/sound.js on battle.html and fight.html): silent until a tap; Set 2 plays and never clips (peak
 // after the master limiter under 1.0); mute stops it; Set 1 / Set 2 switch; every soundboard button plays; on the
@@ -443,8 +447,52 @@ async function sound(name, opts, input) {
   if (!failures.some((f) => f.startsWith(`[${name}]`))) summaries.push(`[${name}] sound: silent until a tap; ${set2}; mute, Set 1/Set 2 switch, all 14 soundboard sounds, one music track at a time, 8 loops at exact length; fight page plays Set 2`);
   await context.close();
 }
-for (const [name, [opts, input]] of Object.entries(DEVICES)) await sound(`${name}-sound`, opts, input);
-await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
+if (want('sound')) for (const [name, [opts, input]] of Object.entries(DEVICES)) await sound(`${name}-sound`, opts, input);
+// Backdrop test (arena.html?backdrops): all four pictures and the original load behind the battle from the lab's link.
+// World (world.html): the 3D place loads, the figure's feet are on the floor, walking forward moves and never leaves
+// the walk map however long you push, and the live fps counter runs. fps is reported only (no GPU in the cloud).
+async function atlasPages(name, opts) {
+  const context = await browser.newContext(opts);
+  const page = await context.newPage();
+  page.on('console', (msg) => { const line = `[${name}] console.${msg.type()}: ${msg.text()}`; log.push(line); if (msg.type() === 'error') failures.push(line); });
+  page.on('response', (res) => { if (res.status() >= 400) failures.push(`[${name}] HTTP ${res.status()} ${res.url()}`); });
+  page.on('pageerror', (err) => failures.push(`[${name}] page error: ${err.message}`));
+  await page.goto(base);
+  for (const id of ['backdrops-link', 'world-link']) if (!await page.waitForSelector('#' + id, { timeout: 30000 }).catch(() => null)) failures.push(`[${name}] no ${id} in the lab's tab bar`);
+  const at = (p) => new URL(p, base).href;
+  await page.goto(at('arena.html?backdrops&manual&seed=1'));
+  await page.waitForFunction(() => window.__state?.().loaded, null, { timeout: 30000 });
+  await page.evaluate(async () => { for (let i = 0; i < 240; i++) { window.__tick(1 / 60); if (i % 6 === 0) await new Promise((r) => setTimeout(r)); } });
+  for (const id of ['orig', '1a', '1b', '2a', '2b']) {
+    await page.click(`#bdp [data-bd="${id}"]`);
+    const ok = await page.waitForFunction(() => { const i = document.getElementById('bgGround'); return i.complete && i.naturalWidth === 1920; }, null, { timeout: 15000 }).catch(() => null);
+    if (!ok) failures.push(`[${name}] backdrop ${id} did not load`);
+    await page.waitForTimeout(250); await shot(page, name, `backdrop-${id}`);
+  }
+  let t = Date.now();
+  await page.goto(at('world.html?test'));
+  await page.waitForFunction(() => window.__world?.state().ready, null, { timeout: 90000 });
+  const load = Date.now() - t;
+  const r = await page.evaluate(() => {
+    const w = window.__world, a = w.state(); w.press('KeyW', 1); const b = w.state(); let out = 0;
+    for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyS', 'KeyA', 'KeyW']) { w.press(k, 12); if (!w.state().free) out++; }
+    return { splats: a.splats, moved: Math.hypot(b.me.x - a.me.x, b.me.z - a.me.z), out, feet: w.figure.position.y };
+  });
+  if (!(r.moved > 2)) failures.push(`[${name}] world: one second of W moved ${r.moved.toFixed(2)} m`);
+  if (r.out) failures.push(`[${name}] world: walked off the walk map ${r.out} times`);
+  for (const [label, v] of [['start', [0, 1.7, -4.4, 0, 0]], ['gateway', [0, 1.7, -10.3, Math.PI, 0]]]) {
+    await page.evaluate(async (a) => { for (let i = 0; i < 4; i++) { window.__world.view(...a); window.__world.render(); await new Promise((z) => setTimeout(z, 250)); } window.__world.render(); }, v);
+    await shot(page, name, `world-${label}`);
+  }
+  await page.goto(at('world.html'));
+  const fps = await page.waitForFunction(() => window.__world?.state().ready && /^\d/.test(document.getElementById('fps').textContent) && document.getElementById('fps').textContent, null, { timeout: 90000 }).then((h) => h.jsonValue()).catch(() => null);
+  if (!fps) failures.push(`[${name}] world: the live fps counter never started`);
+  summaries.push(`[${name}] backdrops: 4 test pictures and the original load; world: ${r.splats} splats ready in ${(load / 1000).toFixed(1)} s, stays on the walk map`);
+  notes.push(`[${name}] world fps counter reads "${fps}" (no graphics card in the cloud: read it on the laptop)`);
+  await context.close();
+}
+if (want('atlas')) await Promise.all(Object.entries(DEVICES).map(([name, [opts]]) => atlasPages(`${name}-atlas`, opts)));
+if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();
 await server?.close();

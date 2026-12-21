@@ -1,0 +1,19 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab75bc9/SzAPbGAAcl_wG-BW4rIM-_6pjBWuTx.png",
+   "content_type": "image/png",
+   "file_name": "SzAPbGAAcl_wG-BW4rIM-_6pjBWuTx.png",
+   "file_size": null,
+   "width": 2720,
+   "height": 1530
+  }
+ ],
+ "description": "",
+ "usage": {
+  "input_tokens": 210,
+  "output_text_tokens": 990,
+  "output_image_tokens": 1680,
+  "cost": 0.06839913
+ }
+}

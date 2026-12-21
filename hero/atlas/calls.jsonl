@@ -1,0 +1,9 @@
+{"at": "2026-12-21 21:11:00", "task": "images2PosedRGBD", "id": "04a0f6bfeded42a19c8cc6d8e0696837", "out": "hero/atlas/a/pose", "note": "backdrop camera and depth"}
+{"at": "2026-12-21 21:11:52", "task": "atlasGenerate", "id": "5583cf4cac7a4b9c9ddddb5cc35191bb", "out": "hero/atlas/a/views-1", "note": "6 angles"}
+{"at": "2026-12-21 21:11:53", "task": "images2PosedRGBD", "id": "8d41446dd2244cec9aa5c53b9fa69527", "out": "hero/atlas/b/pose", "note": "concept camera and depth"}
+{"at": "2026-12-21 21:12:34", "task": "atlasGenerate", "id": "a64b005437df4990818f563ca5596b3f", "out": "hero/atlas/a/views-2", "note": "6 angles, closer to the painted area"}
+{"at": "2026-12-21 21:12:34", "task": "atlasGenerate", "id": "30bfe18310ee4a4f924b03864eaed4b0", "out": "hero/atlas/b/views-1", "note": "14 views around the courtyard with depth"}
+{"at": "2026-12-21 21:13:46", "task": "posedImages2Splats", "id": "3d00bf0a894d4503b69b78f050ba3267", "out": "hero/atlas/b/draft-1", "note": "DRAFT $0.50"}
+{"at": "2026-12-21 21:17:28", "task": "atlasGenerate", "id": "45c430c860b143b7b29ee096f1d0bd9a", "out": "hero/atlas/b/views-2", "note": "10 more views: gateway, forecourt, corners, doors"}
+{"at": "2026-12-21 21:18:26", "task": "posedImages2Splats", "id": "eb0b68b53ced4328b3254f59035146a5", "out": "hero/atlas/b/draft-2", "note": "DRAFT $0.50"}
+{"at": "2026-12-21 21:20:17", "task": "posedImages2Splats", "id": "d9a48e516be84aaaa0ed964525d79c24", "out": "hero/atlas/b/refined-1", "note": "REFINED $5.00"}

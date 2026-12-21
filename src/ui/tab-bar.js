@@ -39,6 +39,14 @@ export function createTabBar({ $, onTab, onHero }) {
   listen.textContent = 'Music';
   listen.title = 'Blind music test: score tracks A-D under the battlefield';
   tabs.append(listen);
+  for (const [href, id, text, title] of [   // Atlas test: blind backdrop sets behind the arena, and the walkable 3D place
+    ['arena.html?backdrops', 'backdrops-link', 'Backdrops', 'Blind backdrop test: set 1 and set 2 behind the battle'],
+    ['world.html', 'world-link', 'World', 'Walk around a 3D place made from one picture'],
+  ]) {
+    const a = document.createElement('a');
+    Object.assign(a, { href, id, textContent: text, title });
+    tabs.append(a);
+  }
   for (const [id, h] of Object.entries(HEROES)) {
     const b = document.createElement('button');
     b.dataset.hero = id;

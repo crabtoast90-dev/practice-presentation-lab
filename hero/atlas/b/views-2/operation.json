@@ -1,0 +1,427 @@
+{
+ "id": "45c430c860b143b7b29ee096f1d0bd9a",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.atlasGenerate.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "atlasGenerate",
+  "taskVersion": "v1"
+ },
+ "response": {
+  "frames": [
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       0.85,
+       0.9
+      ],
+      "quaternion": [
+       -7.465693341568703e-19,
+       0.9999256698982805,
+       0.012192402489871544,
+       6.12277885513101e-17
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_f2c6709070f95f856c297d05ef5dfc6f",
+      "file": "frames00_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_0ac9d34520d356d650e27bafe17de199",
+      "file": "frames00_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_9835188a351359120de8e98df7617bd0",
+     "file": "frames00_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       0.95,
+       3.6
+      ],
+      "quaternion": [
+       0.005434541837431227,
+       0.0,
+       0.0,
+       0.9999852327684731
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_675a1ade57aa5055010fe999dd400263",
+      "file": "frames01_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_403e690e14c31d67058d4d28f3d31a8d",
+      "file": "frames01_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_cf932de8a54d1ed8a4ac779ee11a7640",
+     "file": "frames01_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       1.6,
+       0.85,
+       2.4
+      ],
+      "quaternion": [
+       -0.0036588527469383343,
+       0.7864199821649973,
+       0.0046585134011739,
+       0.6176637618486878
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_3144ccbab1966c99cc4c5a4bc75c569f",
+      "file": "frames02_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_5720cc5806a0e9f61b7a9a3c32408f07",
+      "file": "frames02_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_613335076c5c30cbeb7fa4fc36a91546",
+     "file": "frames02_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.6,
+       0.85,
+       2.4
+      ],
+      "quaternion": [
+       -0.0036588527469383343,
+       -0.7864199821649973,
+       -0.0046585134011739,
+       0.6176637618486878
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_56946fb689dfd1825c19ead59c53737d",
+      "file": "frames03_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_63f1d633428c89558fc83570d03adb2f",
+      "file": "frames03_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_6647a82ff04a77d719a695c319354e27",
+     "file": "frames03_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.9,
+       0.85,
+       -3.4
+      ],
+      "quaternion": [
+       -0.011176095864711666,
+       0.928825269623374,
+       0.028110403482973292,
+       0.3692810834666649
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_56f9827676b65b881133b558312b2612",
+      "file": "frames04_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_be319e9c3e19938a238168d58802474a",
+      "file": "frames04_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_8fe59e0f60bf3f2b6d816696bb72dc14",
+     "file": "frames04_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       1.9,
+       0.85,
+       -3.4
+      ],
+      "quaternion": [
+       -0.011176095864711666,
+       -0.928825269623374,
+       -0.028110403482973292,
+       0.3692810834666649
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_f3bf2d68c8d0a42de8e040795585f04c",
+      "file": "frames05_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_0316e0719e7476035a47f69dabcfca25",
+      "file": "frames05_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_afcdafd34aff74c875b56ff5a03b8291",
+     "file": "frames05_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       1.2,
+       0.9,
+       -6.7
+      ],
+      "quaternion": [
+       0.0348388800236971,
+       -0.2847585694420967,
+       0.010356578102034605,
+       0.957909991000199
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_2b0d804b499c4a61ee23fb997ceeeeb0",
+      "file": "frames06_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_0989c393ace123e433c3a30e8bf81b88",
+      "file": "frames06_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_fc7aa84307965c731c7ff292e12ab45c",
+     "file": "frames06_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.2,
+       0.9,
+       -6.7
+      ],
+      "quaternion": [
+       0.0348388800236971,
+       0.2847585694420967,
+       -0.010356578102034605,
+       0.957909991000199
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_ace3c20e691f40d341d672aca9050c70",
+      "file": "frames07_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_580268fb8e1e5bab1327f8aa89945ebf",
+      "file": "frames07_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_f3719c4b167fb94271433ce410f901ad",
+     "file": "frames07_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       2.0,
+       0.85,
+       -5.6
+      ],
+      "quaternion": [
+       -0.007145410708095883,
+       -0.8022354471541063,
+       -0.009603651004886022,
+       0.5968877619139464
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_347ee5a5b454c431ea596c610f6f3737",
+      "file": "frames08_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_02842ba204c15ac87137ba48c73dec9d",
+      "file": "frames08_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_25c89686bce0bf9f95dfa62340b3e885",
+     "file": "frames08_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -2.0,
+       0.85,
+       -5.6
+      ],
+      "quaternion": [
+       -0.007145410708095883,
+       0.8022354471541063,
+       0.009603651004886022,
+       0.5968877619139464
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_d387d4e8b4f3be64bf674c63961ef076",
+      "file": "frames09_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_5c00ff18843478f2e3d8f2548b2b3349",
+      "file": "frames09_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_2faf931f2ebb6aa0cb13b211a5bf9e22",
+     "file": "frames09_imageAsset.jpg"
+    },
+    "maskAsset": null
+   }
+  ],
+  "promptUsed": "{\"tags\":[\"stylized game art\",\"fantasy temple\",\"ancient ruins\",\"stone lion statue\",\"sandstone environment\",\"low poly style\",\"magical crystal\",\"temple courtyard\"],\"short_caption\":\"A stylized fantasy temple courtyard features a colossal stone lion guardian with a glowing turquoise crystal embedded in its chest.\",\"long_caption\":\"The scene is a stylized, hand-painted fantasy game environment set within an ancient temple courtyard. Tall sandstone walls with decorative geometric carvings and massive square pillars enclose the space, which is built directly into rugged cliff rock. At the far end of the courtyard, a colossal stone lion sits in a regal posture, a large, glowing turquoise crystal pulsing with light at its chest. The floor is composed of large, weathered stone tiles arranged in a circular pattern in the center. An open stone gateway leads out to a small paved forecourt, similarly enclosed by high stone walls and rock. The environment is rendered with chunky, solid shapes and is bathed in the warm, golden light of late afternoon. Sparse patches of green moss and scattered boulders are situated along the base of the walls and pillars under a clear sky with soft clouds.\",\"style_and_atmosphere\":\"The style is a stylized, hand-painted 3D render common in fantasy games, characterized by chunky, simplified geometry and clean textures. The atmosphere is quiet and mystical, emphasizing the grand scale of the ancient architecture.\",\"lighting\":\"The scene is illuminated by warm, late-afternoon sunlight from a high angle, casting long, soft shadows across the stone surfaces. A secondary cool light source emanates from the glowing turquoise crystal in the lion statue's chest.\",\"key_subjects_and_objects\":\"The central subject is a colossal stone lion statue, carved from the same tan sandstone as the temple walls, seated upright on a raised platform with its paws forward. A large, multifaceted turquoise crystal is embedded in the center of the lion's chest, emitting a soft blue glow. The courtyard is defined by heavy stone pillars with square capitals and bases, many of which feature horizontal bands of geometric carvings. A large, ornate wooden or metal double door with swirling relief patterns is set into one of the courtyard walls. The ground is paved with irregularly shaped stone slabs, including a series of concentric circular stone rings set into the floor. Scattered boulders of varying sizes lie near the corners and along the perimeter of the courtyard walls.\",\"environment_and_layout\":\"The environment is an enclosed temple courtyard carved into a canyon or mountain, featuring high sandstone walls and natural rock faces that block the horizon. The main courtyard area is connected to a smaller forecourt via a tall, open stone archway. The walls are built with large, rectangular stone blocks and are decorated with repeating friezes of ancient symbols and patterns. Green moss grows in the crevices between stones and at the base of the pillars where moisture would collect. The floor layout is symmetrical, with pathways of stone tile leading toward the central circular motif and the lion statue. Above the tall walls, a pale blue sky with scattered, fluffy white clouds is visible.\",\"visible_progression\":\"no clear progression is visible across the set.\",\"text_and_ocr\":{\"verbatim_strings\":[],\"notes\":\"none\"},\"artifacts_and_overlays\":\"none\"}",
+  "requestId": "1877f3f0-b0dd-48ae-967b-c20b972d45aa"
+ }
+}

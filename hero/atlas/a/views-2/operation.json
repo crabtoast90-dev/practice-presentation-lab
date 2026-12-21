@@ -1,0 +1,209 @@
+{
+ "id": "a64b005437df4990818f563ca5596b3f",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.atlasGenerate.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "atlasGenerate",
+  "taskVersion": "v1"
+ },
+ "response": {
+  "frames": [
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       7.999999046325684,
+       2.799999952316284,
+       -4.000000476837158
+      ],
+      "quaternion": [
+       0.007177042264926236,
+       0.31980972800400453,
+       -0.0024225933315298142,
+       0.9474515074555965
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 840.5800170898438,
+      "fy": 840.5800170898438,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": null,
+    "imageAsset": {
+     "assetId": "asset_9f4afde035c945914d5f371865e0e4f8",
+     "file": "frames00_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -8.0,
+       2.799999952316284,
+       -1.0000003576278687
+      ],
+      "quaternion": [
+       0.004319951059291262,
+       -0.2539871549142235,
+       0.0011344251962492598,
+       0.9671972788634683
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 840.5800170898438,
+      "fy": 840.5800170898438,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": null,
+    "imageAsset": {
+     "assetId": "asset_919608e82d43af8720a8873f194c6466",
+     "file": "frames01_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.9999994039535522,
+       8.000000953674316,
+       3.0
+      ],
+      "quaternion": [
+       -0.08606974399093253,
+       0.01606288119282849,
+       0.0013878575435971642,
+       0.9961586504511012
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 840.5800170898438,
+      "fy": 840.5800170898438,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": null,
+    "imageAsset": {
+     "assetId": "asset_2079f0144e8de4c13bd5e7186f819904",
+     "file": "frames02_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -2.999999761581421,
+       2.5999996662139893,
+       -10.500000953674316
+      ],
+      "quaternion": [
+       0.07205507987650503,
+       0.22237918505024853,
+       -0.01648252258838344,
+       0.972154252148033
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 840.5800170898438,
+      "fy": 840.5800170898438,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": null,
+    "imageAsset": {
+     "assetId": "asset_a273bb9bce5a817acada73e4a1af1ab0",
+     "file": "frames03_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       9.000001907348633,
+       3.0,
+       -17.0
+      ],
+      "quaternion": [
+       0.01093909926966341,
+       -0.1809753679941966,
+       0.002013074537156173,
+       0.9834247301229726
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 840.5800170898438,
+      "fy": 840.5800170898438,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": null,
+    "imageAsset": {
+     "assetId": "asset_8d6418644bb55b4e563b7c88a32fdcda",
+     "file": "frames04_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -9.999998092651367,
+       8.5,
+       -28.999998092651367
+      ],
+      "quaternion": [
+       0.023716042833187984,
+       0.9693814809123288,
+       0.10392486373660628,
+       -0.22121644711431954
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 840.5800170898438,
+      "fy": 840.5800170898438,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": null,
+    "imageAsset": {
+     "assetId": "asset_4eb64b03bd1cefa6357322233a91912a",
+     "file": "frames05_imageAsset.jpg"
+    },
+    "maskAsset": null
+   }
+  ],
+  "promptUsed": "{\"tags\":[\"anime style\",\"fantasy landscape\",\"ancient ruins\",\"golden hour\",\"painterly brushwork\",\"grassy plain\",\"distant castle\",\"sandstone arches\"],\"short_caption\":\"A hand-painted anime-style fantasy landscape depicts a broad grassy plain with ruined sandstone arches under a golden late afternoon sky.\",\"long_caption\":\"In this hand-painted anime-style fantasy landscape, a vast grassy plain stretches across the center under a warm, golden late afternoon sky. Several ruined sandstone arches stand partially collapsed on elevated patches of ground, their weathered stone catching the soft light. In the distance, a large castle sits enveloped in haze, positioned before a range of soft, rolling mountains. The sky is filled with light, drifting clouds tinged with orange and yellow hues from the low sun. The near ground consists of calm, open, flat short grass interspersed with patches of worn earth and small shrubs. Thin line work and soft painterly brushwork define the structures and terrain, while a muted color palette maintains a tranquil atmosphere. There are no people visible in this expansive environment.\",\"style_and_atmosphere\":\"This is a hand-painted anime-style landscape featuring soft painterly brushwork and thin line work. The atmosphere is calm and tranquil, characterized by muted colors and a warm, nostalgic quality.\",\"lighting\":\"The lighting is the soft, warm glow of golden hour during late afternoon. The primary light source is low in the sky, casting long, gentle shadows and illuminating the sandstone ruins and clouds with a yellowish-orange tint.\",\"key_subjects_and_objects\":\"The ruins consist of several segmented sandstone arches and pillars in varying states of decay, showing weathered textures and crumbled masonry. A distant castle appears as a silhouette of towers and walls nestled in a valley, partially obscured by a soft haze. The ground is covered in short, yellowish-green grass with visible strokes of painterly detail representing individual blades and small shrubs. Patches of exposed brown earth are scattered across the flatter areas of the plain. The mountains at the horizon are depicted with soft, rounded peaks in shades of blue and gray, providing a stable backdrop to the scene.\",\"environment_and_layout\":\"The scene is an expansive open grassy plain with gently undulating terrain. To the sides, elevated embankments of earth and stone support the ruined arches. A distant valley contains a large castle structure positioned between the plains and a range of soft mountains. The sky occupies a significant portion of the upper scene, filled with layered, horizontal clouds. Vegetation is primarily short grass and scattered low-lying bushes, with no large trees present. The overall layout is open and horizontal, emphasizing the vastness of the fantasy world.\",\"visible_progression\":\"no clear progression is visible across the set.\",\"text_and_ocr\":{\"verbatim_strings\":[],\"notes\":\"none\"},\"artifacts_and_overlays\":\"none\"}",
+  "requestId": "76b67144-09bb-4bf5-84c0-522a01343309"
+ }
+}

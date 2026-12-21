@@ -3,3 +3,9 @@ dist/
 check-output/
 .DS_Store
 __pycache__/
+
+# Atlas depth maps and draft scenes: large, downloadable again by asset id (hero/atlas/*/operation.json)
+hero/atlas/**/*.exr
+hero/atlas/**/*confidence*
+hero/atlas/**/*.spz
+hero/atlas/**/*.glb

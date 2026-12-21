@@ -117,6 +117,12 @@ body{font-family:Barlow,system-ui,sans-serif;color:#fff;-webkit-user-select:none
 @keyframes slab{0%{transform:skewY(-4deg) scaleY(0)}100%{transform:skewY(-4deg)}}
 @keyframes bt{0%{transform:rotate(-4deg) scale(2.6);opacity:0}100%{transform:rotate(-4deg)}}
 
+/* ?backdrops: blind backdrop test, a switcher over the battle */
+#bdp{position:fixed;z-index:20;left:50%;top:84px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:4px 5px;background:rgba(10,12,36,.85);border:2px solid #fff4;border-radius:10px;font:600 12px Barlow,system-ui,sans-serif;white-space:nowrap}
+#bdp button{font:inherit;color:#fff;background:var(--navy);border:2px solid var(--ink);border-radius:7px;padding:3px 8px;cursor:pointer}#bdp button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#bdp span{padding:0 1px 0 5px;opacity:.85}
+body.peek #top,body.peek #feat,body.peek #cards,body.peek #units,body.peek #shadows,body.peek #fx,body.peek #pops,body.peek #banner{visibility:hidden!important}body.peek .unit img{visibility:hidden!important}
+@media (max-width:760px){#bdp{top:auto;bottom:8px;font-size:12px;gap:3px;padding:4px}#bdp button{padding:5px 7px}#bdp span{padding:0 0 0 3px}}
 /* tall (portrait) layout: field on top, featured panel and cards under it, bigger */
 #stage.tall #feat{top:922px;left:30px;right:auto;width:1380px;height:200px;opacity:1}
 #stage.tall #feat .fpic{width:250px}#stage.tall #feat .fpic img{width:280px}
@@ -375,6 +381,17 @@ function tick(real){ let dt = real*SPEED; if(stopLeft > 0){ stopLeft -= real; dt
       q.vy += q.g*dt; q.vx *= 1-1.6*dt; q.vy *= 1-1.6*dt; q.x += q.vx*dt; q.y += q.vy*dt; const a = 1-q.l/q.m; g.globalAlpha = q.st ? a : a*.8; g.fillStyle = g.strokeStyle = q.c;
       if(q.st){ g.lineWidth = q.s*a+.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(q.x,q.y); g.lineTo(q.x-q.vx*.035,q.y-q.vy*.035); g.stroke(); } else { g.beginPath(); g.arc(q.x,q.y,q.s*(.4+a*.6),0,6.283); g.fill(); } }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; tick.dirty = fxs.length || parts.length; } }
+
+// ---- ?backdrops: two unnamed sets of two angles each, plus the original, behind the same battle (scored blind; key in hero/atlas/blind-key.txt)
+if(Q.has('backdrops')){ document.title = 'Backdrop test: set 1 and set 2'; const bar = document.createElement('div'); bar.id = 'bdp'; const btns = {};
+  const use = id => { const p = id==='orig' ? 'arena/bg' : 'backdrops/'+id; $('bgGround').src = p+'-ground.webp'; for(const k in btns) btns[k].setAttribute('aria-pressed', k===id); };
+  const add = (id, text) => { const b = btns[id] = document.createElement('button'); b.textContent = text; b.dataset.bd = id; b.onclick = () => use(id); bar.appendChild(b); };
+  const label = t => { const e = document.createElement('span'); e.textContent = t; bar.appendChild(e); };
+  add('orig', 'Original'); label('Set 1'); add('1a', 'A'); add('1b', 'B'); label('Set 2'); add('2a', 'A'); add('2b', 'B');
+  const hide = document.createElement('button'); hide.id = 'peek'; hide.textContent = 'Hide battle'; hide.style.marginLeft = '5px'; hide.onclick = () => { hide.textContent = document.body.classList.toggle('peek') ? 'Show battle' : 'Hide battle'; }; bar.appendChild(hide);
+  document.body.appendChild(bar); $('bgFar').style.display = 'none';   // no drifting layer here: its soft edge would ghost ruins that sit lower than the original's
+  for(const id of ['1a','1b','2a','2b']) new Image().src = `backdrops/${id}-ground.webp`;
+  use(/^(orig|[12][ab])$/.test(Q.get('backdrops')) ? Q.get('backdrops') : '1a'); }
 
 // ---- start
 const perf = {n:0, ms:0, max:0};
