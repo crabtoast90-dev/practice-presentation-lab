@@ -22,7 +22,7 @@ vec3 lit(vec3 p,vec3 alb,float rough,vec3 N,vec3 G,float ao,float metal,float th
  vec3 V=normalize(cameraPosition-p);float sh=shadow(p,G);float ndl=dot(N,sunDir);float dif=max(ndl,0.)*smoothstep(-.02,.12,dot(G,sunDir)+thin*.3);if(thin>0.)dif=mix(dif,.55*max(0.,-ndl)+max(0.,ndl)*.75+.12,thin);
  vec3 tc=(p+G*1.1-vmin)/vsize;vec4 v=texture(vol,tc);float inside=step(0.,tc.x)*step(tc.x,1.)*step(0.,tc.z)*step(tc.z,1.)*step(tc.y,1.);float sv=mix(1.,v.a,inside);vec3 lamp=v.rgb*v.rgb*3.*inside*mix(.14,1.,night);vec3 ld=texture(volDir,tc).rgb*2.-1.;
  float ll=clamp(length(ld),.0,1.);lamp*=mix(1.,.25+1.35*max(0.,dot(N,ld)/max(ll,.05)),ll*.9);
- vec3 amb=mix(gndCol,skyCol,N.y*.5+.5)*(sv*.92+.08)*ao;amb+=sunCol*.055*(1.-abs(N.y)*.6)*sv*ao*vec3(1.05,.95,.8);
+ vec3 amb=mix(gndCol,skyCol,N.y*.5+.5)*(sv*.92+.08)*ao;amb+=sunCol*.072*(1.-abs(N.y)*.6)*sv*ao*vec3(1.05,.95,.8);
  vec3 H=normalize(V+sunDir);float a=rough*rough,nh=max(0.,dot(N,H)),d=nh*nh*(a*a-1.)+1.;float D=a*a/(3.14159*d*d+1e-4);float fr=pow(1.-max(0.,dot(V,H)),5.);vec3 F0=mix(vec3(.035),alb,metal);vec3 spec=(F0+(1.-F0)*fr)*min(D,12.)*.25*max(ndl,0.);
  vec3 c=alb*(1.-metal*.75)*(sunCol*dif*sh+amb+lamp*ao)+spec*sunCol*sh;
  if(metal>.5){vec3 R=reflect(-V,N);c+=alb*skyAt(R)*(.45*sv+.1)*ao+alb*lamp*.5;}

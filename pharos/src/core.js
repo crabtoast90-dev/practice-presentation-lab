@@ -147,16 +147,16 @@ export const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * 
 // surface nets: turns a signed distance function into a smooth mesh (statues, rocks, crests)
 export function sculpt(f, lo, hi, h) {
   const nx = Math.ceil((hi[0] - lo[0]) / h) + 1, ny = Math.ceil((hi[1] - lo[1]) / h) + 1, nz = Math.ceil((hi[2] - lo[2]) / h) + 1, D = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k);
-  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) D[id(i, j, k)] = f(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h);
-  const V = new Int32Array(nx * ny * nz).fill(-1), p = [], n = [], I = [];
+  const B = 5, far = B * h * 1.35; for (let k0 = 0; k0 < nz; k0 += B) for (let j0 = 0; j0 < ny; j0 += B) for (let i0 = 0; i0 < nx; i0 += B) { const c = f(lo[0] + (i0 + (B - 1) / 2) * h, lo[1] + (j0 + (B - 1) / 2) * h, lo[2] + (k0 + (B - 1) / 2) * h), skip = Math.abs(c) > far; for (let k = k0; k < Math.min(nz, k0 + B); k++) for (let j = j0; j < Math.min(ny, j0 + B); j++) for (let i = i0; i < Math.min(nx, i0 + B); i++) D[id(i, j, k)] = skip ? c : f(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h); }
+  const V = new Int32Array(nx * ny * nz).fill(-1), p = [], n = [], cv = [], I = [];
   for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
     let m = 0, sx = 0, sy = 0, sz = 0; const c = []; for (let q = 0; q < 8; q++) c.push(D[id(i + (q & 1), j + (q >> 1 & 1), k + (q >> 2))]); const s0 = c[0] < 0; if (c.every(v => v < 0 === s0)) continue;
     for (let a = 0; a < 8; a++) for (const b of [1, 2, 4]) if (!(a & b)) { const u = c[a], v = c[a | b]; if (u < 0 !== v < 0) { const t = u / (u - v); sx += (a & 1) + (b === 1 ? t : 0); sy += (a >> 1 & 1) + (b === 2 ? t : 0); sz += (a >> 2) + (b === 4 ? t : 0); m++; } }
-    V[id(i, j, k)] = p.length / 3; const x = lo[0] + (i + sx / m) * h, y = lo[1] + (j + sy / m) * h, z = lo[2] + (k + sz / m) * h; p.push(x, y, z); const e = h * .35; n.push(...norm([f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)]));
+    V[id(i, j, k)] = p.length / 3; const x = lo[0] + (i + sx / m) * h, y = lo[1] + (j + sy / m) * h, z = lo[2] + (k + sz / m) * h; p.push(x, y, z); const e = h * .35; n.push(...norm([f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)])); { const L = n.length, a = n[L - 3], b = n[L - 2], c2 = n[L - 1], r = Math.max(.03, h * 1.2), o = f(x + a * r, y + b * r, z + c2 * r) / r, o2 = f(x + a * r * 3, y + b * r * 3, z + c2 * r * 3) / r / 3; cv.push(Math.max(.38, Math.min(1.08, .34 + .42 * o + .34 * o2))); }
   }
   const q = (a, b, c, d, fl) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; fl ? I.push(a, b, c, a, c, d) : I.push(a, c, b, a, d, c); };
   for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
     const s = D[id(i, j, k)] < 0; if (s !== D[id(i + 1, j, k)] < 0) q(V[id(i, j - 1, k - 1)], V[id(i, j, k - 1)], V[id(i, j, k)], V[id(i, j - 1, k)], s);
     if (s !== D[id(i, j + 1, k)] < 0) q(V[id(i - 1, j, k - 1)], V[id(i - 1, j, k)], V[id(i, j, k)], V[id(i, j, k - 1)], s); if (s !== D[id(i, j, k + 1)] < 0) q(V[id(i - 1, j - 1, k)], V[id(i, j - 1, k)], V[id(i, j, k)], V[id(i - 1, j, k)], s);
-  } return { p, n, i: I };
+  } return { p, n, i: I, c: cv };
 }
