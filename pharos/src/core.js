@@ -27,7 +27,7 @@ class Cell {
   }
 }
 export class Builder {
-  constructor(cs = 56) { this.cs = cs; this.cells = new Map(); this.stack = []; this.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]; this.det = 1; this.rand = rng(7); this.detail = false; this.lights = []; this.flames = []; this.nocol = false; this.glow = 0; this.wind = 0; this.metal = 0; this.use('ashlar'); }
+  constructor(cs = 56) { this.cs = cs; this.cells = new Map(); this.stack = []; this.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]; this.det = 1; this.rand = rng(7); this.detail = false; this.lights = []; this.flames = []; this.nocol = false; this.glow = 0; this.wind = 0; this.metal = 0; this.nocast = false; this.use('ashlar'); }
   // ---- transform stack: columns X,Y,Z then T
   push(x = 0, y = 0, z = 0, ry = 0, s = 1, mirror = false) {
     this.stack.push([this.m, this.det]); const c = Math.cos(ry) * s, k = Math.sin(ry) * s, q = mirror ? -1 : 1;
@@ -58,7 +58,7 @@ export class Builder {
       let U = uv[2 * i], V = uv[2 * i + 1]; if (this.kind === 'c') { U = R[0] + U * R[2]; V = R[1] + V * R[3]; }
       c.uv[2 * v] = U * sc; c.uv[2 * v + 1] = V * sc;
       const k = col ? col[i] : 1; c.c[4 * v] = q(tr[0] * k); c.c[4 * v + 1] = q(tr[1] * k); c.c[4 * v + 2] = q(tr[2] * k); c.c[4 * v + 3] = 255;
-      c.f[4 * v] = this.layer; c.f[4 * v + 1] = Math.round(this.glow * 255); c.f[4 * v + 2] = this.windAt ? this.windAt(U, V, x, y, z) : this.wind; c.f[4 * v + 3] = this.metal;
+      c.f[4 * v] = this.layer + (this.nocast ? 32 : 0); c.f[4 * v + 1] = Math.round(this.glow * 255); c.f[4 * v + 2] = this.windAt ? this.windAt(U, V, x, y, z) : this.wind; c.f[4 * v + 3] = this.metal;
     }
     if (this.det > 0) for (let i = 0; i < idx.length; i++) c.i[c.ni + i] = base + idx[i]; else for (let i = 0; i < idx.length; i += 3) { c.i[c.ni + i] = base + idx[i]; c.i[c.ni + i + 1] = base + idx[i + 2]; c.i[c.ni + i + 2] = base + idx[i + 1]; }
     c.n += nv; c.ni += idx.length; return this;
@@ -98,7 +98,8 @@ export class Builder {
     if (o.sides !== false) ring(O, o.bottom ? undefined : Math.min(...O.map(p => p[1]))); if (o.hs !== false) H.forEach(h => ring(h)); return this;
   }
   // moulding: profile [offset, depth] carried along a 2D path. plane 'wall': (x,y)+z depth. plane 'plan': (x,z)+y height
-  sweep(path, prof, { closed = false, plane = 'plan', caps = true, soft = false, y = 0 } = {}) {
+  sweep(path, prof, opt) { if (!prof.dark) return this.sweep_(path, prof, opt); const t = this.tint; this.tint = t.map((v, i) => v * [.70, .68, .67][i]); this.sweep_(path, prof, opt); this.tint = t; return this; }
+  sweep_(path, prof, { closed = false, plane = 'plan', caps = true, soft = false, y = 0 } = {}) {
     const n = path.length, map = plane === 'wall' ? (a, b, d) => [a, b, d + y] : (a, b, d) => [a, d + y, b], pts = [], len = [0];
     for (let i = 0; i < n; i++) {
       const p = path[i], a = closed || i > 0 ? path[(i - 1 + n) % n] : null, c = closed || i < n - 1 ? path[(i + 1) % n] : null; const d = (u, v) => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1; return [(v[0] - u[0]) / l, (v[1] - u[1]) / l]; };

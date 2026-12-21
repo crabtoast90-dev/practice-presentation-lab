@@ -41,7 +41,7 @@ void main(){vec3 p=position;vec3 n=normal.xyz;C=color;
  float w=flags.z/255.;if(w>0.){float t=time*1.5+p.x*.35+p.z*.3+p.y*.2;p+=vec3(sin(t)+.4*sin(t*2.3+1.),.15*sin(t*1.7),cos(t*.83)+.4*sin(t*1.9))*w*.16;}
  P=p;G=n;T=uv;F=flags;D=distance(p,cameraPosition);
 #ifdef DEPTH
- gl_Position=shadowMat*vec4(p,1.);
+ gl_Position=flags.x>31.5&&flags.x<63.?vec4(2.,2.,2.,1.):shadowMat*vec4(p,1.);
 #else
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 #endif
@@ -49,13 +49,13 @@ void main(){vec3 p=position;vec3 n=normal.xyz;C=color;
 export function materials() {
   const mk = (fs, defs, o = {}) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, ...(o.u || {}) }, defines: defs, vertexShader: VERT, fragmentShader: fs, side: o.side ?? THREE.FrontSide, alphaToCoverage: !!o.a2c, transparent: false });
   const solidF = HEAD + `in vec3 P;in vec3 G;in vec2 T;in vec4 C;flat in vec4 F;in float D;` + LIGHT + `
-  void main(){vec3 g=normalize(G);float l=floor(F.x+.5);vec4 a=texture(texA,vec3(T,l)),b=texture(texB,vec3(T,l));vec3 alb=a.rgb*a.rgb*C.rgb*2.;
+  void main(){vec3 g=normalize(G);float l=mod(floor(F.x+.5),32.);vec4 a=texture(texA,vec3(T,l)),b=texture(texB,vec3(T,l));vec3 alb=a.rgb*a.rgb*C.rgb*2.;
    vec3 m=texture(texA,vec3((abs(g.y)>.7?P.xz:vec2(P.x+P.z,P.y))*.045,15.)).rgb;float k=(m.r-.25)*2.;vec3 N=bump(P,g,T,(b.xy*2.-1.)*(1.-smoothstep(40.,160.,D)*.6));
    bool glass=l==14.;
    if(glass){float pat=a.g*a.g;vec2 cell=floor(T*1.2*vec2(1.1,.8));float rnd=fract(sin(dot(floor(P.xz*.45)+floor(P.y*.3),vec2(12.99,78.23)))*4375.5);vec3 V=normalize(P-cameraPosition);vec3 R=reflect(V,normalize(mix(g,N,.35)));float fr=.10+.75*pow(1.-max(0.,dot(-V,g)),4.);
     vec4 v=texture(vol,(P+g*1.5-vmin)/vsize);vec3 c=C.rgb*2.*vec3(.030,.034,.040)*(.5+pat)*(sunCol*.25+skyCol)+skyAt(vec3(R.x,abs(R.y)*.8+.12,R.z))*fr*.55*(.35+.65*v.a)*step(.2,pat);
     float on=step(.22,rnd);c+=night*F.y/255.*on*C.rgb*2.*vec3(1.25,.60,.19)*(.22+pat*.95)*(.5+.65*rnd)*(1.25-.5*smoothstep(0.,1.,fract(P.y*.21)));outC=vec4(grade(foggy(c,P)),1.);return;}
-   if(l<4.){alb*=.66+.55*clamp(k,0.,1.3);float str=m.b;alb*=mix(1.,.58+.72*str,(1.-abs(g.y))*.7);if(l!=3.){float up=clamp(g.y,0.,1.);alb=mix(alb,alb*vec3(.62,.70,.45),up*.34*smoothstep(.5,.75,m.g));}else alb=mix(alb,vec3(.16,.17,.08),.32*smoothstep(.58,.76,m.g));}
+   if(l<4.){alb*=.58+.62*clamp(k,0.,1.3);float str=m.b;alb*=mix(vec3(1.),vec3(.50,.47,.45)+vec3(.80,.82,.84)*str,(1.-abs(g.y))*.8);alb=mix(alb,alb*vec3(.72,.76,.84),smoothstep(.42,.62,m.g)*.55);if(l!=3.){float up=clamp(g.y,0.,1.);alb=mix(alb,alb*vec3(.62,.70,.45),up*.34*smoothstep(.5,.75,m.g));}else alb=mix(alb,vec3(.16,.17,.08),.32*smoothstep(.58,.76,m.g));}
    else if(l==4.||l==5.||l==12.)alb*=.72+.5*clamp(k,0.,1.2);
    float ao=C.a*mix(.55,1.,smoothstep(.05,.75,b.z));vec3 c=lit(P,alb,F.w>.5?a.a*.8:a.a,N,g,ao,F.w>.5?1.:0.,l==13.?.25:0.);outC=vec4(grade(foggy(c,P)),1.);}`;
   const cutF = HEAD + `in vec3 P;in vec3 G;in vec2 T;in vec4 C;flat in vec4 F;in float D;` + LIGHT + `
@@ -69,7 +69,7 @@ export function materials() {
    if(F.y>0.){vec3 V=normalize(P-cameraPosition);vec3 R=reflect(V,g);vec4 v=texture(vol,(P+g*1.5-vmin)/vsize);float fr=.08+.6*pow(1.-max(0.,dot(-V,g)),4.);vec3 c=alb*.40*(sunCol*.10+skyCol)+skyAt(vec3(R.x,abs(R.y),R.z))*fr*.4*(.3+.7*v.a);c+=night*(alb*2.1+alb*alb*1.4)*F.y/255.;outC=vec4(grade(foggy(c,P)),al);return;}
    vec3 c=lit(P,alb,.85,g,g,C.a,0.,leaf>.5?.5:.35);outC=vec4(grade(foggy(c,P)),al);}`;
   const terrF = HEAD + `in vec3 P;in vec3 G;in vec2 T;in vec4 C;flat in vec4 F;in float D;` + LIGHT + `
-  void main(){vec3 g=normalize(G);vec3 m=texture(texA,vec3(P.xz*.021,15.)).rgb,m2=texture(texA,vec3(P.xz*.0031,15.)).rgb;float sl=1.-g.y;
+  void main(){vec3 g=normalize(G);vec3 m=texture(texA,vec3(P.xz*.021,15.)).rgb,m2=texture(texA,vec3(P.xz*.0031,15.)).rgb;{float fq=smoothstep(140.,480.,D);vec2 rq=vec2(P.x*.8-P.z*.6,P.x*.6+P.z*.8);m=mix(m,texture(texA,vec3(rq*.00137+.2,15.)).rgb,fq);m2=mix(m2,texture(texA,vec3(rq.yx*.00053+.6,15.)).rgb,fq);}float sl=1.-g.y;
    vec4 a=texture(texA,vec3(P.xz*.25,10.)),b=texture(texB,vec3(P.xz*.25,10.));vec4 a2=texture(texA,vec3(P.xz*.041,10.));vec3 gr=a.rgb*a.rgb*mix(vec3(1),a2.rgb*2.2,.55);gr*=.55*mix(vec3(.80,.90,.72),vec3(1.0,.95,.74),clamp((m2.r-.3)*2.2,0.,1.));gr=mix(gr,gr*vec3(1.2,1.05,.7),clamp((m.g-.4)*3.,0.,1.)*.5);
    vec3 w=abs(g);w=pow(w,vec3(4.));w/=w.x+w.y+w.z;vec2 ux=P.zy/9.,uz=P.xy/9.,uy=P.xz/9.;vec4 r=texture(texA,vec3(ux,11.))*w.x+texture(texA,vec3(uz,11.))*w.z+texture(texA,vec3(uy,11.))*w.y;vec4 r2=texture(texA,vec3((w.x>w.z?P.zy:P.xy)/41.+.3,11.));vec4 rb=texture(texB,vec3(w.x>w.z?ux:uz,11.));
    vec3 ro=r.rgb*r.rgb*(.55+1.9*mix(r2.g*r2.g,m2.g*m2.g,smoothstep(150.,500.,D)));ro*=mix(.75,1.15,m2.g);ro=mix(ro,ro*vec3(.7,.8,.55),smoothstep(.5,.75,m.r)*.7);
@@ -79,7 +79,7 @@ export function materials() {
    vec3 N=bump(P,g,w.x>w.z?P.zy*.11:P.xy*.11,(rb.xy*2.-1.)*k*(1.-smoothstep(80.,400.,D)));vec3 N2=normalize(g+vec3(b.x*2.-1.,0.,b.y*2.-1.)*.6*(1.-k)*(1.-smoothstep(10.,60.,D)));N=normalize(mix(N2,N,k));
    vec3 c=lit(P,alb*C.g*2.,.95,N,g,mix(1.,.6+.4*rb.z,k),0.,0.);outC=vec4(grade(foggy(c,P)),1.);}`;
   const waterF = HEAD + `in vec3 P;in vec3 G;in vec2 T;in vec4 C;flat in vec4 F;in float D;` + LIGHT + `
-  void main(){float s=F.w>0.?1.:.05;vec2 q=P.xz*s;vec2 n=texture(texA,vec3(q*.11+time*.012*vec2(1.,.6),15.)).rg+texture(texA,vec3(q*.17-time*.010*vec2(.7,1.),15.)).gr-vec2(.94);vec3 N=normalize(vec3(n.x*.35,1.,n.y*.35));vec3 V=normalize(P-cameraPosition);vec3 R=reflect(V,N);R.y=abs(R.y);
+  void main(){float s=F.w>0.?4.5:.05;vec2 q=P.xz*s;vec2 n=texture(texA,vec3(q*.11+time*.012*vec2(1.,.6),15.)).rg+texture(texA,vec3(q*.17-time*.010*vec2(.7,1.),15.)).gr-vec2(.94);vec3 N=normalize(vec3(n.x*.35,1.,n.y*.35));vec3 V=normalize(P-cameraPosition);vec3 R=reflect(V,N);R.y=abs(R.y);
    vec4 v=texture(vol,(P+vec3(0,1.2,0)-vmin)/vsize);float iv=F.w>0.?1.:0.;float fr=.05+.95*pow(1.-max(0.,dot(-V,N)),4.);float sh=shadow(P,vec3(0,1,0));vec3 deep=C.rgb*2.*(sunCol*.3*sh+skyCol)*.12;vec3 c=mix(deep,skyAt(R),fr*mix(1.,.5+.5*v.a,iv));c+=sunCol*pow(max(0.,dot(R,sunDir)),300.)*4.*sh;c+=v.rgb*v.rgb*.5*iv*(.3+fr);outC=vec4(grade(foggy(c,P)),1.);}`;
   const DF = `precision mediump float;out vec4 o;void main(){o=vec4(1.);}`, DC = `precision highp float;uniform sampler2D atlas;in vec2 T;out vec4 o;void main(){if(texture(atlas,T).a<.45)discard;o=vec4(1.);}`;
   return {
