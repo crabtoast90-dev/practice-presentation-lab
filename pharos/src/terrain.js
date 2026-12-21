@@ -16,7 +16,7 @@ export function height(x, z) {
   const sx = Math.abs(x + Math.sin(z * .02) * 0), land = smooth(158, 170, z + n * 10 - Math.abs(x) * .06); const spur = land * (1 - smooth(30, 120, Math.abs(x) + n * 30)); if (z > 122) { const base = lerp(h, -.25 + n * 3 * smooth(6, 30, sx), spur); h = base; }
   // far country
   const far = smooth(170, 430, R); const hills = -30 + fbm(x * .0042 + 5, z * .0042, 5) * 75 * smooth(230, 700, R) + smooth(700, 1900, R) * (150 + Math.max(0, fbm(x * .0016 + 2, z * .0016 + 9, 6)) * 780 - 60); h = lerp(h, hills, far); const lake = 1 - smooth(150, 420, Math.hypot((x + 330) * .62, (z + 250) * .8)); h = lerp(h, -58, lake * smooth(115, 190, R)); const lk2 = 1 - smooth(120, 300, Math.hypot((x - 420) * .7, z + 120)); h = lerp(h, -56, lk2 * smooth(150, 230, R));
-  const kd = Math.hypot((x + 130) * .9, z - 150); h = lerp(h, 45.6 + n * 2, 1 - smooth(9, 60, kd + n * 14)); if (kd < 14) h = lerp(46.9, h, smooth(8, 14, kd)); // look-out knoll
+  const kd = Math.hypot((x + 130) * .9, z - 150); h = lerp(h, 45.6 + n * 2, 1 - smooth(5, 44, kd + n * 8)); if (kd < 14) h = lerp(46.9, h, smooth(8, 14, kd)); // look-out knoll
   return h;
 }
 export const LAKE_Y = -46;
