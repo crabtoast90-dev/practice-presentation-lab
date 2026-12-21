@@ -9,6 +9,27 @@ Scores come from the SCORE panel (look 1-5, "would I pay for this as a skin?"), 
 - Conclusions are for the anime (Hassaku) style. For realistic art, expect A still safe, video stronger, puppets weaker, Unreal MetaHuman 3D viable.
 - Bought 3D packs (Unity or Unreal) look generic when made to match finished art (Homecoming); they work when characters are designed from the pack and the 2D art is made from the 3D.
 
+## 2D acting test (knight, 2026-12-21)
+Question: can an illustrated hero perform one move at a quality Brian accepts, with the agent doing all the generating? Move: a side palm strike. Tab **F Acting** (knight): "Video take" and "Pose swaps". Bar: look 4.0 per button. Kill rules: Part A fails at more than 3 attempts per keeper, more than $2 per keeper, or a best take with visible identity drift or a seam; Part B fails at more than 3 attempts per pose.
+
+part | attempts | keepers | attempts per keeper | dollars | dollars per keeper | agent min | Brian min | kill rules
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+A video (Kling 4.5) | 6 drafts at 480p + 1 conversion to 1080p | 1 (draft 6) | 6 | $1.98 ($1.19 drafts + $0.80 to 1080p) | $1.98 | ~22 (drafts, screening, cutting out 97 frames) | 0 so far (watching finals only) | **FAIL** on attempts per keeper (6 > 3). Passes on dollars ($1.98 < $2, barely), identity (no visible drift) and seam (1.4/255).
+B pose swaps (Nano Banana 3) | 3 (one per pose) | 3 | 1 per pose | $0.24 | $0.08 per pose | ~8 (prompts, screening, cutout, alignment) | 0 so far | **PASS** (1 attempt per pose, limit 3)
+
+Shared work, not in either part: the Acting tab, smear frames, check steps (~12 agent min, $0).
+
+Why the drafts were rejected (Part A):
+- Draft 1: the palm pushed toward the camera and read as a "stop" hand, not a strike; the hand also touched the frame edge.
+- Drafts 2-4: good strikes, but the arm or cape left the tall (9:16) frame for half a second or more, which would show as a hard cut on a transparent stage. My framing mistake, not the model's; drafts 5-6 used a square frame.
+- Draft 5: the clearest open-palm strike, but the back boot turned into a plain heeled shoe for about 0.75 s (outfit change).
+- Draft 6 (kept): flat-hand side strike, feet planted, both boots stay armoured, face steady, ends on the still. Reads more like a chop than an open palm.
+- Read without my framing mistake, the square-frame drafts gave 1 keeper in 2 attempts ($1.19 per keeper), which would pass. The rule is applied to the raw count.
+
+What looked off in Part B: her expression changes from the still's soft smile to a stern fighting face; the poses are drawn a little crisper than the original art; they came out about 10% larger than the still, fixed by scaling to the still's head-to-belt height and ground line (no extra generation).
+
+Scores: waiting for Brian (look per button, bar 4.0).
+
 ## Test rules
 - Adopt a format at a SHOWCASE look of 4+ on both laptop and phone.
 - A format that costs twice the effort must beat the cheaper one by a full point.

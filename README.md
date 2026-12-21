@@ -1,8 +1,8 @@
 # Presentation Lab
 
-**Open: https://crabtoast90-dev.github.io/practice-presentation-lab/** (`?debug` shows FPS, `?hero=knight`, `?tab=C`, `?size=showcase`, `?take=4` shows another Kling attempt, `?tab=M&clip=sway` another Meshy idle)
+**Open: https://crabtoast90-dev.github.io/practice-presentation-lab/** (`?debug` shows FPS, `?hero=knight`, `?tab=C`, `?size=showcase`, `?take=4` shows another Kling attempt, `?tab=M&clip=sway` another Meshy idle, `?hero=knight&tab=F` the acting test)
 
-Which in-game format sells an adult anime character as attractive and alive, for the least effort? Two heroes, one tab per format (A shader card, B shader puppet, C Kling reveal, D toon 3D, M AI 3D from Meshy), each at CARD and SHOWCASE size, and a SCORE panel.
+Which in-game format sells an adult anime character as attractive and alive, for the least effort? Two heroes, one tab per format (A shader card, B shader puppet, C Kling reveal, D toon 3D, M AI 3D from Meshy, F acting test: one move as a video take or pose swaps), each at CARD and SHOWCASE size, and a SCORE panel.
 
 **Result:** A (shader card) is the default, B (shader puppet) a plus on top where it fits; C viable but inconsistent; D (VRoid) for generic NPCs; M (Meshy) out. Details in `RESULTS.md`.
 

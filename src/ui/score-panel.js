@@ -5,6 +5,7 @@ import { FORMATS, HEROES, SIZES } from '../lab/data.js';
 
 const KEY = 'presentation-lab-scores-v1';
 const DEVICES = ['laptop', 'phone'];
+const LABEL = { card: 'Card', showcase: 'Showcase', video: 'Video take', poses: 'Pose swaps' };
 
 function load() {
   try {
@@ -60,7 +61,7 @@ export function createScorePanel({ $, getHero }) {
       name.className = 'fmt';
       name.textContent = `${f.id} ${f.name}`;
       row.append(name);
-      for (const size of SIZES) {
+      for (const size of f.scoreBy ?? SIZES) {
         const k = key(hero, f.id, size);
         const v = scores[k] ?? {};
         const cell = document.createElement('div');
@@ -68,7 +69,7 @@ export function createScorePanel({ $, getHero }) {
         cell.dataset.size = size;
         const lbl = document.createElement('span');
         lbl.className = 'lbl';
-        lbl.textContent = size === 'card' ? 'Card' : 'Showcase';
+        lbl.textContent = LABEL[size] ?? size;
         cell.append(lbl);
         for (let n = 1; n <= 5; n++) cell.append(button(String(n), v.look === n, () => set(k, 'look', n)));
         const pay = document.createElement('span');
@@ -89,7 +90,7 @@ export function createScorePanel({ $, getHero }) {
     for (const d of DEVICES)
       for (const h of Object.keys(HEROES))
         for (const f of FORMATS)
-          for (const s of SIZES) {
+          for (const s of f.scoreBy ?? SIZES) {
             const v = scores[`${d}|${h}|${f.id}|${s}`];
             if (v?.look || v?.pay) lines.push(`${d} ${h} ${f.id} ${s}: look ${v.look ?? '-'}, pay ${v.pay ?? '-'}`);
           }

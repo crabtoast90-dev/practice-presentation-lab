@@ -68,7 +68,8 @@ button:disabled { cursor: default; opacity: 0.4; }
 .chip { padding: 5px 12px; border: 1px solid #c79a4a; border-radius: 6px; background: rgba(30, 24, 50, 0.9); }
 @media (max-width: 600px) {
   #bar { justify-content: center; padding-left: 6px; padding-right: 6px; }
-  #tabs button { padding: 6px 8px; font-size: 14px; }
+  #tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 3px; }
+  #tabs button { padding: 6px 5px; font-size: 13px; }
   .seg button, .chip { padding: 5px 8px; font-size: 14px; }
 }
 
@@ -92,3 +93,13 @@ button:disabled { cursor: default; opacity: 0.4; }
 #fps { position: fixed; right: 8px; bottom: 30px; z-index: 30; font: 12px/1.3 ui-monospace, monospace; white-space: pre; }
 #credits { position: fixed; left: 50%; transform: translateX(-50%); bottom: 4px; font-size: 10px; opacity: 0.45; pointer-events: none; white-space: nowrap; }
 .size-showcase #credits { display: none; }
+
+/* Format F: acting stage (plain floor, art anchored to it) and its two buttons */
+.framed.acting { background: linear-gradient(#2a2f45 0%, #3a3f58 62%, #23263a 62.2%, #16182a 100%); }
+.framed.acting canvas { position: absolute; left: 0; bottom: 5%; width: 100%; height: auto; aspect-ratio: 900 / 872; }
+.acting-floor { position: absolute; left: 22%; right: 22%; bottom: 3.5%; height: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); }
+.size-showcase .framed.acting { background: transparent; -webkit-mask-image: none; mask-image: none; }
+.size-showcase .framed.acting canvas { bottom: 0; }
+.size-showcase .acting-floor { bottom: -1%; }
+#acting-ui { position: fixed; z-index: 9; left: 50%; transform: translateX(-50%); top: calc(var(--bar-h, 56px) + 8px); display: flex; gap: 8px; }
+#acting-ui .chip { padding: 7px 14px; font-weight: 600; }

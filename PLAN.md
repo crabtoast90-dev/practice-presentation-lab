@@ -32,5 +32,8 @@ Each item can be pasted alone into a fresh session. Every session reads `CLAUDE.
 ## Lane E: Unity lilToon (optional, S4)
 - [ ] ~~**E1. Unity capture.**~~ Skipped 2026-10-19: same VRM as D, so it can't fix likeness, D's blocker (see IDEAS.md). After D1. The same VRM in Unity with lilToon through the official Claude Code Unity plugin; showcase screenshots and a short clip into `public/unity/`, shown in a new E tab (stills + video, like C). SHARED: `FORMATS` in `src/lab/data.js`, `src/main.js`, `scripts/check.mjs`. *Done when:* tab E shows the captures at both sizes and Brian scores it.
 
+## Lane F: 2D acting test (knight), added 2026-12-21
+- [x] **F1. Acting tab.** Part A: Kling 4.5 video of one move (side palm strike), start and end on the still, up to 6 drafts at 480p, keeper to 1080p, background removed per frame (rembg isnet-anime), transparent WebM. Part B: Nano Banana 3 wind-up, strike, recoil at the same scale, at most 4 attempts per pose. `src/formats/acting.js`, `public/acting/`, `hero/acting/`, `tools/fal.py`, `tools/screen.py`, `tools/acting-build.py`. SHARED: `FORMATS`/`HEROES`/`LAB` in `src/lab/data.js`, `src/main.js`, `src/ui/score-panel.js` (score per button), `src/style.css`, `index.html`, `scripts/check.mjs`. *Done when:* both buttons play on laptop and phone at both sizes, RESULTS.md has attempts, keepers, dollars and minutes per part with pass/fail on the kill rules, and Brian scores each button (bar 4.0).
+
 ## Wrap-up
 - [x] **R1. Verdict.** After Brian's scores. Fill `RESULTS.md` (scores, effort, which rules fired), live-site check, README and CREDITS complete. *Done when:* RESULTS.md names the adopted format(s) and the live check passes.

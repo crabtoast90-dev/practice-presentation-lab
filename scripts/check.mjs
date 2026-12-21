@@ -209,6 +209,29 @@ async function otherTake(page, name) {
   else summaries.push(`[${name}] ?take=4 plays ${src}`);
 }
 
+// F: the two buttons play the video take and the pose swaps, freeze on the strike, then return to idle.
+async function acting(page, name, input) {
+  await settle(page);
+  for (const [act, strikeMs, wantShown] of [['video', 1500, 'video'], ['poses', 500, 'strike']]) {
+    await input(`#acting-ui [data-act="${act}"]`);
+    await advance(page, strikeMs);
+    await settle(page);
+    await advance(page, 0);
+    let s = (await state(page)).view;
+    if (s.mode !== act || s.shown !== wantShown) failures.push(`[${name}] ${act}: at ${strikeMs} ms showing ${s.mode}/${s.shown}, expected ${act}/${wantShown}`);
+    await shot(page, name, `${act}-strike`);
+    await advance(page, 4000);
+    await settle(page);
+    s = (await state(page)).view;
+    if (s.mode !== 'idle' || s.shown !== 'idle') failures.push(`[${name}] ${act}: did not return to idle (${s.mode}/${s.shown})`);
+    else summaries.push(`[${name}] ${act} button plays (${s.src}; poses ${s.swapSeconds} s) and returns to idle`);
+  }
+  await input('#score-open');
+  const cells = await page.locator('#score-grid [data-format="F"] .score-cell').evaluateAll((els) => els.map((e) => e.dataset.size).join(','));
+  if (cells !== 'video,poses') failures.push(`[${name}] score panel: F should be scored per button (got ${cells})`);
+  await shot(page, name, 'score-F');
+}
+
 // ?debug shows the FPS overlay.
 async function debugOverlay(page, name) {
   await advance(page, 600);
@@ -227,6 +250,9 @@ for (const [name, [opts, input, touch]] of Object.entries(DEVICES)) {
 await run('phone-speed', DEVICES.phone[0], (page) => speed(page, 'phone-speed'), '');
 await run('laptop-puppet-face', { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 }, (page) => puppetFace(page, 'laptop-puppet-face'), '?test&tab=B&size=showcase');
 await run('laptop-take', DEVICES.laptop[0], (page) => otherTake(page, 'laptop-take'), '?test&tab=C&take=4');
+for (const [name, [opts, input]] of Object.entries(DEVICES)) {
+  for (const size of SIZES) await run(`${name}-acting-${size}`, opts, (page) => acting(page, `${name}-acting-${size}`, input(page)), `?test&hero=knight&tab=F&size=${size}`);
+}
 await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

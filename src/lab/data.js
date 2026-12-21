@@ -19,7 +19,8 @@ export const HEROES = {
     image: 'heroes/knight.jpg',
     fx: 'heroes/knight-fx.png',
     reveal: { file: 'reveal/knight', takes: [1, 3, 4], keep: 3 },
-    formats: ['A', 'C'],
+    formats: ['A', 'C', 'F'],
+    acting: { dir: 'acting/knight', aspect: 900 / 872 }, // F: <dir>-strike.webm/.mp4 (stacked alpha), <dir>-<pose>.webp
     glow: [1.0, 0.84, 0.5],
   },
 };
@@ -31,6 +32,7 @@ export const FORMATS = [
   { id: 'C', name: 'Kling reveal', short: 'C Reveal', status: 'live' },
   { id: 'D', name: 'Toon 3D', short: 'D 3D', status: 'live' },
   { id: 'M', name: 'AI 3D (Meshy)', short: 'M Meshy', status: 'live' },
+  { id: 'F', name: 'Acting', short: 'F Acting', status: 'live', scoreBy: ['video', 'poses'] }, // scored per button, not per size
 ];
 
 export const SIZES = ['card', 'showcase'];
@@ -46,5 +48,7 @@ export const LAB = {
   reveal: { holdSeconds: 2.5 },
   puppet: { parallax: [0.035, 0, 0, 0], breathSeconds: 4.2, breath: 0.007, swaySeconds: 3.6, hairSway: 0.009, cape: 0.01, blinkEvery: 3.8, blinkSeconds: 0.18, mouth: 0.55, talkEvery: 9 }, // B: tilt parallax per plane (backdrop, back hair, body, front hair), idle motion
   toon: { fov: 26, margin: 1.1, ambient: 1.6, key: 1.6, breathSeconds: 4.2, breath: 0.025, shiftSeconds: 7, armDown: 1.2, blinkEvery: 3.5, blinkSeconds: 0.16, swayRad: 0.1 }, // D: camera, lights, hand-made idle, blinks
+  // F: pose swaps on the beat, [image, frames at fps]; smear-* are one-frame in-betweens.
+  acting: { fps: 24, swap: [['smear-idle-windup', 1], ['windup', 6], ['smear-windup-strike-1', 1], ['smear-windup-strike-2', 1], ['strike', 9], ['smear-strike-recoil', 1], ['recoil', 5], ['smear-recoil-idle', 1]] },
   meshy: { clip: 'Idle', fov: 28, margin: 1.12, exposure: 1.15, ambient: 1.5, key: 2.2, rim: 1.6, swayRad: 0.12 }, // M: idle clip by name, camera, lights, slow turn // C: after the clip ends, hold the still card this long, then play again
 };
