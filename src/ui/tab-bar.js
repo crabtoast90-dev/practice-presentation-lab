@@ -33,6 +33,12 @@ export function createTabBar({ $, onTab, onHero }) {
   arena.textContent = 'Arena';
   arena.title = 'Combined battle screen: five against five on an illustrated field';
   tabs.append(arena);
+  const listen = document.createElement('a'); // blind music test: the battlefield with tracks A-D and the Set 2 effects
+  listen.href = 'battle.html?listen';
+  listen.id = 'listen-link';
+  listen.textContent = 'Music';
+  listen.title = 'Blind music test: score tracks A-D under the battlefield';
+  tabs.append(listen);
   for (const [id, h] of Object.entries(HEROES)) {
     const b = document.createElement('button');
     b.dataset.hero = id;

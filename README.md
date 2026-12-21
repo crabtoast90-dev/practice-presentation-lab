@@ -6,6 +6,8 @@
 
 **Battlefield test:** https://crabtoast90-dev.github.io/practice-presentation-lab/battle.html (or **Battle** in the tab bar): five small duels on one field (`?debug` shows FPS, tap for sound).
 
+**Sound and music test:** both pages above have a **Set 1 / Set 2** sound switch and a **Sounds** soundboard (right edge, or bottom on phones). Blind music test: https://crabtoast90-dev.github.io/practice-presentation-lab/battle.html?listen (or **Music** in the tab bar).
+
 Which in-game format sells an adult anime character as attractive and alive, for the least effort? Two heroes, one tab per format (A shader card, B shader puppet, C Kling reveal, D toon 3D, M AI 3D from Meshy, F acting test: one move as a video take or pose swaps), each at CARD and SHOWCASE size, and a SCORE panel.
 
 **Result:** A (shader card) is the default, B (shader puppet) a plus on top where it fits; C viable but inconsistent; D (VRoid) for generic NPCs; M (Meshy) out. Details in `RESULTS.md`.

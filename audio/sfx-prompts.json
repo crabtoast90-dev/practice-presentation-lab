@@ -1,0 +1,24 @@
+{
+ "_note": "ElevenLabs Sound Effects v3 on fal (elevenlabs/sound-effects/v3). Three takes per event; 'layers' are extra pieces mixed under the main take for weight (body) and decay (tail). Words kept neutral for fal's checker.",
+ "events": {
+  "sword_strike":  {"s": 1.0, "text": "Heavy sword slash impact on plate armor, sharp metallic clang with a punchy hit, fantasy action game"},
+  "palm_strike":   {"s": 0.6, "text": "Fast martial arts palm strike impact, punchy slap and thud on an armored body, fantasy action game hit"},
+  "guard_block":   {"s": 0.8, "text": "Magic shield blocks an energy bolt, bright metallic clang with a crystalline ring, fantasy game"},
+  "spell_windup":  {"s": 1.0, "text": "Magic spell charging up, rising shimmering energy hum, fantasy game"},
+  "spell_cast":    {"s": 0.5, "text": "Magic energy bolt launched, quick zap and whoosh, fantasy spell projectile"},
+  "spell_hit":     {"s": 0.6, "text": "Magic energy bolt impact, crackling zap burst on contact, fantasy game"},
+  "flinch":        {"s": 0.5, "text": "Light armor rattle and cloth jolt, quick body flinch reaction, game hit reaction"},
+  "knockout":      {"s": 1.5, "text": "Armored fighter collapses to the ground, heavy thud with armor clatter, final knockout"},
+  "win":           {"s": 2.5, "text": "Short triumphant fantasy victory fanfare sting, brass and bells, game win jingle"},
+  "loss":          {"s": 2.5, "text": "Short somber defeat sting, low strings and a soft bell, game over jingle"},
+  "button":        {"s": 0.5, "text": "Soft UI button click, crisp short wooden tap, game menu"},
+  "swing":         {"s": 0.5, "text": "Fast whoosh of an arm swinging through the air, short and clean"},
+  "shield_up":     {"s": 1.2, "text": "Holy magic barrier forming, warm shimmering chime swell, fantasy game"},
+  "beam":          {"s": 1.0, "text": "Holy light beam blasting down from the sky, bright roaring energy burst, fantasy game"}
+ },
+ "layers": {
+  "body_heavy":    {"s": 1.2, "text": "Deep cinematic impact boom, low sub bass thump, short"},
+  "body_punch":    {"s": 0.5, "text": "Short punchy low thump impact, tight and dry"},
+  "tail_shimmer":  {"s": 1.5, "text": "Bright magic shimmer tail, ringing sparkle decay, fantasy"}
+ }
+}

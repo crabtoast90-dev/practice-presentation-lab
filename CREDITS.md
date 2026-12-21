@@ -14,6 +14,9 @@ Every tool, model and asset, with source and license.
 - **Nano Banana 3 Edit** (Google) through fal: the knight's wind-up, strike and recoil poses in `public/acting/` (format F, 2026-12-21), and every pose of both heroes in `public/fight/` (fight slice v2, 2026-12-21).
 - **rembg** (isnet-anime model, MIT) cut out the fight poses (the battlefield's small outlined copies are made from them by `tools/battle-frames.py`); the fight scene itself (`fight.html`: effects, HUD, sound made in code) came from the 2026-12-20 fight slice chat session.
 - **rembg** 2.0.94 (MIT) with the **isnet-anime** model (Apache-2.0): background removal on every video frame and pose (format F).
+- **ElevenLabs Sound Effects v3** through fal: the Set 2 sound effects in `public/audio/sfx/` (sound test, 2026-12-21). The Set 1 sounds are the pages' own code-made sounds.
+- Music generated through fal for the blind music test (`public/audio/music/`, which track is which is revealed in RESULTS.md after scoring): **Lyria 3 Pro** (Google, outputs carry a SynthID watermark), **MiniMax Music 2.6** (MiniMax), **ElevenLabs Music v2.5** (ElevenLabs).
+- Human-made control tracks (both **CC0**, credited by choice): "Battle Theme A" and "Town Theme RPG" by **cynicmusic**, from OpenGameArt.org (https://opengameart.org/content/battle-theme-a, https://opengameart.org/content/town-theme-rpg). Cut into loops and evened out in loudness by `tools/music-loop.py`, the same as the generated tracks.
 - three.js (MIT): https://threejs.org · Vite (MIT): https://vite.dev · Playwright (Apache-2.0) for the check · FFmpeg (LGPL/GPL) for encoding · Pillow for image prep.
 - Starter, check and log-time scripts: the game kit in crabtoast90-dev/practice-rpg.
 - Lobby, card table, frames and interface: built in code.

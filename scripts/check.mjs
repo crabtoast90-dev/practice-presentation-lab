@@ -377,6 +377,73 @@ async function arena(name, opts) {
   await context.close();
 }
 for (const [name, [opts]] of Object.entries(DEVICES)) await arena(`${name}-arena`, opts);
+
+// Sound (src/audio/sound.js on battle.html and fight.html): silent until a tap; Set 2 plays and never clips (peak
+// after the master limiter under 1.0); mute stops it; Set 1 / Set 2 switch; every soundboard button plays; on the
+// blind music page (battle.html?listen) only one track plays at a time and every loop decodes to its exact length.
+async function sound(name, opts, input) {
+  const context = await browser.newContext(opts);
+  const page = await context.newPage();
+  page.on('console', (msg) => { const line = `[${name}] console.${msg.type()}: ${msg.text()}`; log.push(line); if (msg.type() === 'error') failures.push(line); });
+  page.on('response', (res) => { if (res.status() >= 400) failures.push(`[${name}] HTTP ${res.status()} ${res.url()}`); });
+  page.on('pageerror', (err) => failures.push(`[${name}] page error: ${err.message}`));
+  const S = () => page.evaluate(() => window.Sound.state());
+  const tap = async (sel) => { if (sel) await page.click(sel); else await page.mouse.click(opts.viewport.width / 2, opts.viewport.height * 0.6); };
+  const fail = (m) => failures.push(`[${name}] sound: ${m}`);
+  await page.goto(new URL('battle.html?listen', base).href);
+  await page.waitForFunction(() => window.__state?.().loaded && window.__listenReady && window.Sound, null, { timeout: 30000 });
+  await page.waitForTimeout(1500);
+  let s = await S();
+  if (s.unlocked || s.played) fail(`made sound before any tap (unlocked ${s.unlocked}, played ${s.played})`);
+  await tap();
+  await page.waitForFunction(() => window.Sound.state().loaded, null, { timeout: 30000 });
+  await page.evaluate(() => window.Sound.setSet(2));
+  await page.waitForTimeout(8000);
+  s = await S();
+  if (!s.played) fail('Set 2 played nothing in 8 s of battle after a tap');
+  if (s.peak >= 1) fail(`clipped: peak ${s.peak.toFixed(3)} after the limiter`);
+  if (s.voices > 10) fail(`${s.voices} sounds at once (cap 10)`);
+  const set2 = `Set 2: ${s.played} sounds in 8 s, loudest ${(20 * Math.log10(s.peak || 1e-9)).toFixed(1)} dBFS, ${s.dropped} held back by the cap`;
+  // music: start A then B at once; only B may be playing afterwards
+  await tap('#listen .play[data-id="battleA"]'); await tap('#listen .play[data-id="battleB"]');
+  await page.waitForTimeout(4000);
+  s = await S();
+  if (!s.music || !s.music.file.endsWith('battle-B.mp3')) fail(`music after choosing A then B: ${s.music?.file}`);
+  if (s.peak >= 1) fail(`clipped with music: peak ${s.peak.toFixed(3)}`);
+  await page.screenshot({ path: join(OUT, `${name}-listen.png`) });
+  const loops = await page.evaluate(async () => {
+    const b = await (await fetch('audio/music/blind.json')).json(); const ac = new OfflineAudioContext(2, 44100, 44100); const out = [];
+    for (const t of [...b.battle, ...b.menu]) { const buf = await ac.decodeAudioData(await (await fetch(t.file)).arrayBuffer()); out.push({ f: t.file, d: buf.duration, want: t.samples / 44100 }); }
+    return out; });
+  const bad = loops.filter((l) => l.d + 0.002 < l.want || l.d - l.want > 0.06);
+  if (bad.length) fail(`loop length mismatch: ${bad.map((l) => `${l.f} ${l.d.toFixed(3)} vs ${l.want.toFixed(3)} s`).join('; ')}`);
+  // mute, Set 1, soundboard
+  await tap('#mute'); const p0 = (await S()).played; await page.waitForTimeout(2500); s = await S();
+  if (!s.muted || s.played !== p0) fail(`mute: muted ${s.muted}, ${s.played - p0} sounds while muted`);
+  await tap('#mute');
+  await tap('#set1'); const p1 = (await S()).played; await page.waitForTimeout(2500); s = await S();
+  if (s.set !== 1 || s.played !== p1) fail(`Set 1: set ${s.set}, Set 2 played ${s.played - p1} sounds while Set 1 was on`);
+  await tap('#set2'); await tap('#boardBtn');
+  const p2 = (await S()).played;
+  for (const b of await page.locator('#board button.s2[data-set="2"]').all()) await b.click();
+  for (const b of await page.locator('#board button[data-set="1"]:not([disabled])').all()) await b.click();
+  await page.waitForTimeout(300); s = await S();
+  if (s.played - p2 < 14) fail(`soundboard: ${s.played - p2} of 14 Set 2 buttons played`);
+  await page.screenshot({ path: join(OUT, `${name}-soundboard.png`) });
+  await tap('#lstop'); await page.waitForTimeout(600); s = await S();
+  if (s.music) fail('music still on after Stop');
+  // fight page: a palm strike with Set 2 makes sound, and the switch is there
+  await page.goto(new URL('fight.html', base).href);
+  await page.waitForFunction(() => window.__state?.().loaded && window.Sound, null, { timeout: 30000 });
+  await page.evaluate(() => window.Sound.setSet(2)); await tap('#aSlash');
+  await page.waitForFunction(() => window.Sound.state().loaded, null, { timeout: 30000 });
+  await page.waitForTimeout(3500); s = await S();
+  if (!s.played) fail('fight page: a palm strike made no Set 2 sound');
+  await page.screenshot({ path: join(OUT, `${name}-fight-sound.png`) });
+  if (!failures.some((f) => f.startsWith(`[${name}]`))) summaries.push(`[${name}] sound: silent until a tap; ${set2}; mute, Set 1/Set 2 switch, all 14 soundboard sounds, one music track at a time, 8 loops at exact length; fight page plays Set 2`);
+  await context.close();
+}
+for (const [name, [opts, input]] of Object.entries(DEVICES)) await sound(`${name}-sound`, opts, input);
 await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

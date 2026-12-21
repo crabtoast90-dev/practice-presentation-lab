@@ -135,3 +135,31 @@ Speed fix (2026-12-21, after Brian saw the battlefield lag on his device): same 
 Scores after the speed fix (Brian, 2026-12-21): **runs smoothly** on his device. **Look 4.2 overall** (same as before), **knight 4.4, sorceress 3.4.** Brian: "This matches my expectations, I'd revise the look score to 4.2. It ran smoothly now, I think the Knight looks quite good and I'd give about a 4.4, the Sorceress is more like a 3.4 because her poses are quite muted, but I'm sure we could solve that. Overall this approach meets the bar I'd want for a battlefield for a non-3d game."
 
 Verdict: **adopted as the battlefield approach for a non-3D game**: illustrated heroes acting through model-drawn pose swaps, at battlefield size. The knight clears the bar on her own (4.4); the sorceress does not yet (3.4): her poses are too muted and need bigger, clearer shapes.
+
+## Sound and music test (2026-12-21)
+Question: can generated sound reach the ship bar (4.0) today? Brian finds code-made effects a little below ship quality and found generated music far below it before; he leans toward buying music. Pages: **Fight** and **Battle** both have a **Set 1 / Set 2** switch and a **Sounds** soundboard; the blind music test is **Music** in the tab bar (`battle.html?listen`).
+
+**Part A, effects.** 11 events (sword strike, palm strike, guard block, spell wind-up, spell cast, spell hit, flinch, knockout, win, loss, button press) plus 3 extras that cover Set 1's other moments (swing, shield up, beam).
+- Set 1: the pages' code-made sounds, untouched (no flinch or button sound, and no win/loss on the battlefield, as before).
+- Set 2: ElevenLabs Sound Effects v3 on fal, 3 takes per event, trimmed, faded, evened out, a low boom and a shimmer layered under the sword strike, a thump under the palm strike and spell hit, a boom under the knockout; mixed with a random take and small pitch change, at most 10 sounds at once, far duels quieter and duller, music dipping under big hits, one master level into a limiter.
+
+measure | value
+--- | ---
+tries | 55 takes for 42 kept (14 events x 3 + 9 layer pieces generated once; 4 re-rolls for 3 takes that swelled instead of hitting)
+dollars | $0.115 in all: about $0.003 a kept take, $0.008 an event (3 takes and its share of the layers)
+loudest moment in an 8 s busy battle (check) | -1.3 to -1.8 dBFS after the limiter, no clipping
+
+**Part B, music.** Two briefs (`audio/music-briefs.json`): a driving battle theme (~90 s) and a calm menu theme (~60 s), instrumental, looping. Each on three models, 2 attempts each; of each pair the one with the cleaner loop is in the blind test, beside a human-made CC0 control cut by the same loop cutter (`tools/music-loop.py`). Order shuffled; the key stays encoded until Brian has scored.
+
+model (fal) | price | per brief | lengths it gave (battle / menu) | commercial use on its fal page
+--- | --- | --- | --- | ---
+Lyria 3 Pro (Google) | $0.08 a track | $0.16 for 2 tries | 91 and 89 s / 35 and 58 s (no length setting; asked for 60) | "Commercial use" badge; outputs carry a SynthID watermark
+MiniMax Music 2.6 | $0.15 a track | $0.30 | 119 and 124 s / 144 and 153 s (no length setting) | "Commercial use" badge
+ElevenLabs Music v2.5 | $0.60 per started minute | $2.40 battle, $1.20 menu | 110 s each (asked) / 60 s each | "Commercial use" badge
+Human control | free (CC0) | - | Battle Theme A 96 s / Town Theme RPG 97 s (cynicmusic, OpenGameArt) | CC0, credited in CREDITS.md
+
+Each fal page states only the "Commercial use" licence badge; none spells out further terms on the page itself (the model makers' own terms are not quoted there).
+
+Loop check (`audio/music-check.txt`, each loop decoded and played twice end to end): all 8 loops decode to their exact length (laptop and phone check), no click at any seam, no loudness step over 1 dB, all at -16 LUFS with peaks between -2 and -7 dBFS. Two seams are worth an ear (the beat reads weaker across the seam, or the sound change there is the biggest in the track): menu A and menu B.
+
+Scores (Brian, bar 4.0): pending.

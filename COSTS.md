@@ -2,6 +2,7 @@
 
 Budget $20 total: $10 fal, $10 RunPod (prepaid keys). Every paid call, one line. Ask Brian before any single call over $2 and again at $16 total.
 Prices (acting test, 2026-12-21, fal's model pages): Kling 4.5 Preview image-to-video $0.049/s at 480p (Draft Mode), $0.197/s at 1080p or to convert a draft to 1080p; Nano Banana 3 Edit is billed by tokens (fal reports the cost per call, about $0.08 per 2K image). Acting test budget: $8 of the fal $10, ask at 80% ($6.40).
+Prices (sound test, 2026-12-21, fal's model pages): ElevenLabs Sound Effects v3 $0.002 per second; Lyria 3 Pro $0.08 a track; MiniMax Music 2.6 $0.15 a track; ElevenLabs Music $0.60 per output minute, rounded up to whole minutes. Sound test budget: $6 on top of the earlier spend, ask at $5 or for any call over $2.
 Prices: Kling 3.0 Pro image-to-video on fal, audio off, $0.112/s, so $0.56 per 5 s clip. BiRefNet background removal on fal is billed per compute second (fractions of a cent; listed as an estimate until the fal dashboard confirms).
 
 date | service | what | cost | running total
@@ -28,6 +29,11 @@ date | service | what | cost | running total
 2026-12-21 | fal | Nano Banana 3 Edit, battlefield fix: sorceress cast release attempts 3 and 4 ($0.070, $0.084), attempt 3 kept | $0.15 | $7.37
 2026-12-21 | fal | Nano Banana 3 Edit, battlefield fix: sorceress wind-up attempts 3 and 4 ($0.082, $0.090), attempt 3 kept (Brian named the hand-behind-the-head wind-up as the unnatural pose) | $0.17 | $7.55
 2026-12-21 | fal | Nano Banana 3 Edit, arena (test 5): battlefield backdrop attempt 1, kept ($0.065) | $0.07 | $7.62
+2026-12-21 | fal | Sound test: ElevenLabs Sound Effects v3, 51 takes (14 events x 3 + 9 layer pieces, 53.7 s at $0.002/s) | $0.11 | $7.73
+2026-12-21 | fal | Sound test: ElevenLabs Sound Effects v3, 4 re-rolls (spell hit x2, spell cast x2; 2.2 s) | $0.004 | $7.73
+2026-12-21 | fal | Sound test: Lyria 3 Pro, battle and menu briefs, 2 attempts each ($0.08 a track) | $0.32 | $8.05
+2026-12-21 | fal | Sound test: MiniMax Music 2.6, battle and menu briefs, 2 attempts each ($0.15 a track) | $0.60 | $8.65
+2026-12-21 | fal | Sound test: ElevenLabs Music v2.5, battle brief 2 attempts (110 s = 2 started minutes, $1.20 each), menu brief 2 attempts (60 s = 1 minute, $0.60 each) | $3.60 | $12.25
 
 Meshy (Brian's monthly credits, outside the $20 fal/RunPod budget; ~$0.02 a credit on Meshy's plans, an estimate):
 
@@ -38,4 +44,4 @@ date | service | what | credits | running credits
 2026-10-19 | Meshy | 3 idle clips (Idle, Long Breathe and Look Around, Happy Sway Standing) | 9 | 44 (about $0.88; 405 left this month)
 
 
-**Totals:** fal $7.56 of $10 (+$3 approved for test 5) · RunPod $0.06 of $10 · all $7.62 of $20. Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3.
+**Totals:** fal $12.19 · RunPod $0.06 · all $12.25. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6.

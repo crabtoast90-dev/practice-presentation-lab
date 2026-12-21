@@ -1,0 +1,54 @@
+{
+ "battle": [
+  {
+   "label": "A",
+   "file": "audio/music/battle-A.mp3",
+   "samples": 4044211,
+   "seconds": 91.705
+  },
+  {
+   "label": "B",
+   "file": "audio/music/battle-B.mp3",
+   "samples": 3570893,
+   "seconds": 80.973
+  },
+  {
+   "label": "C",
+   "file": "audio/music/battle-C.mp3",
+   "samples": 3305533,
+   "seconds": 74.955
+  },
+  {
+   "label": "D",
+   "file": "audio/music/battle-D.mp3",
+   "samples": 3477582,
+   "seconds": 78.857
+  }
+ ],
+ "menu": [
+  {
+   "label": "A",
+   "file": "audio/music/menu-A.mp3",
+   "samples": 3354647,
+   "seconds": 76.069
+  },
+  {
+   "label": "B",
+   "file": "audio/music/menu-B.mp3",
+   "samples": 1983943,
+   "seconds": 44.987
+  },
+  {
+   "label": "C",
+   "file": "audio/music/menu-C.mp3",
+   "samples": 1058380,
+   "seconds": 24.0
+  },
+  {
+   "label": "D",
+   "file": "audio/music/menu-D.mp3",
+   "samples": 3338911,
+   "seconds": 75.712
+  }
+ ]
+}

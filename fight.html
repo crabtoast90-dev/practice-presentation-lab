@@ -206,6 +206,12 @@ const sfx = { whoosh:()=>noise(.22,600,5000,.25), hit:()=>{ noise(.16,1800,200,.
   cast:()=>{ tone(300,1200,.45,'triangle',.16); tone(450,1800,.45,'sine',.1,.05); }, zap:()=>{ noise(.1,3000,800,.25); tone(900,200,.14,'square',.08); },
   block:()=>{ tone(1250,1180,.35,'triangle',.25); tone(1870,1800,.3,'sine',.14); noise(.06,4000,2000,.2); }, shield:()=>{ tone(400,800,.3,'sine',.2); tone(600,1200,.35,'sine',.12,.06); },
   beam:()=>{ tone(1600,400,.5,'sawtooth',.1); noise(.5,5000,400,.3); }, win:()=>{ [523,659,784,1047].forEach((f,i)=>tone(f,f,.28,'triangle',.2,i*.11)); }, lose:()=>{ [392,330,262].forEach((f,i)=>tone(f,f*.97,.4,'triangle',.2,i*.2)); } };
+// Sound sets (src/audio/sound.js): Set 1 = the code-made sounds above, unchanged, on the same moments; Set 2 = generated takes.
+// Events with no Set 1 sound stay silent in Set 1, as before.
+const SET1 = {swing:'whoosh', palm_strike:'hit', sword_strike:'big', shield_up:'shield', spell_windup:'cast', spell_cast:'zap', beam:'beam', guard_block:'block', spell_hit:'hit', win:'win', loss:'lose'};
+window.SoundConfig = { muted, isMuted: () => muted, set1: (id, o) => { if(o && o.force) audio(); const f = SET1[id]; if(f) sfx[f](); }, set1Has: id => !!SET1[id] };
+const fx = (id, o) => { if(window.Sound) Sound.play(id, o); else SoundConfig.set1(id); };
+let flinchAt = {k:-9, s:-9};
 
 // ---- HUD helpers
 const hp = {k:100, s:120}, MAX = {k:100, s:120};
@@ -213,7 +219,7 @@ function setHp(){ for(const [id,key] of [['K','k'],['S','s']]){ const w = Math.m
 function pop(x,y,text,col,size){ const d = document.createElement('div'); d.className = 'pop cond'; d.textContent = text; d.style.cssText = `left:${x}px;top:${y}px;font-size:${size||84}px;color:${col}`; $('pops').appendChild(d); setTimeout(()=>d.remove(),1000); }
 function flash(a){ const f = $('flash'); if(reduce) return; f.style.transition = 'none'; f.style.opacity = a; requestAnimationFrame(()=>{ f.style.transition = 'opacity .28s'; f.style.opacity = 0; }); }
 const hits = []; // test hook: what each hero showed on every hit-stop frame
-function hurt(a, dmg, opt){ opt = opt||{}; hp[a===K?'k':'s'] -= dmg; react(a); hits.push({t:+now.toFixed(3), target:a.key, k:K.shown, s:S.shown}); setHp(); a.flash = 1; shake = Math.max(shake, opt.shake||12); hitStop(opt.stop||80);
+function hurt(a, dmg, opt){ opt = opt||{}; hp[a===K?'k':'s'] -= dmg; const who = a===K?'k':'s'; if(now - flinchAt[who] > .25){ flinchAt[who] = now; fx('flinch', {pan: a===K ? -.4 : .4}); } react(a); hits.push({t:+now.toFixed(3), target:a.key, k:K.shown, s:S.shown}); setHp(); a.flash = 1; shake = Math.max(shake, opt.shake||12); hitStop(opt.stop||80);
   const dir = a===K ? -1 : 1; tween(.1, p => { a.x = dir*lerp(0,opt.push||44,out3(p)); a.rot = dir*lerp(0,5,out3(p)); }).then(()=>tween(.36, p => { a.x = dir*lerp(opt.push||44,0,io(p)); a.rot = dir*lerp(5,0,io(p)); }));
   tween(.22, p => { a.flash = 1-p; }); }
 
@@ -222,58 +228,58 @@ let busy = false, judgeCd = 0, guard = false, over = false;
 async function knightPalm(){ $('round').textContent = 'Dawn Palm';
   await swap(K, 'windup', ['idle-windup']);
   await tween(.14, p => { K.x = lerp(0,-20,out3(p)); K.sx = lerp(1,.98,p); });
-  sfx.whoosh();
+  fx('swing', {pan:-.3});
   const reach = K.m.reach.strike*K.s, L = Math.max(0, Math.min(300, 905 - (K.cx + reach)));   // short lunge: the palm ends just at her
   await tween(.12, p => { K.x = lerp(-20,L,in2(p)); K.sx = lerp(.98,1.03,p); show(K, p<.5 ? 'smear-windup-strike-1' : 'smear-windup-strike-2'); });   // smears carry the motion; no ghost trail
   show(K, 'strike');   // the strike drawing lands on the hit-stop frame
   slashFx(930,430,230,-2.2,1.0,'#FFE27A'); burstFx(960,430,'#fff'); spark(960,430,46,'#FFE27A',900,.5,900); ringFx(960,430,30,260,'#FFE27A');
-  sfx.hit(); hurt(S, 34, {shake:16, stop:95}); pop(1010,250,'34','#FFE27A');
+  fx('palm_strike', {pan:.3}); hurt(S, 34, {shake:16, stop:95}); pop(1010,250,'34','#FFE27A');
   await wait(.3);
   await swap(K, 'recoil', ['strike-recoil']);
   await tween(.3, p => { K.x = lerp(L,0,io(p)); K.sx = lerp(1.03,1,p); });
   await swap(K, 'idle', ['recoil-idle']);
 }
-async function knightAegis(){ $('round').textContent = 'Aegis'; guard = true; sfx.shield(); domeFx(2.6); ringFx(470,470,40,320,'#FFE27A',.5,8);
+async function knightAegis(){ $('round').textContent = 'Aegis'; guard = true; fx('shield_up', {pan:-.4}); domeFx(2.6); ringFx(470,470,40,320,'#FFE27A',.5,8);
   await swap(K, 'guard', ['idle-guard']);
   await tween(.3, p => { K.glow = out3(p); K.y = lerp(0,-6,out3(p)); }); await wait(.2); }
 async function knightJudgment(){ $('round').textContent = 'Judgment';
-  sfx.cast(); spark(430,700,30,'#FFE27A',260,.9,-500);
+  fx('spell_windup', {pan:-.4}); spark(430,700,30,'#FFE27A',260,.9,-500);
   await swap(K, 'charge', ['idle-charge']);
   await tween(.5, p => { K.glow = p; K.y = lerp(0,-10,out3(p)); K.sx = K.sy = lerp(1,1.03,out3(p)); });
-  pillarFx(1010); await wait(.22); show(K, 'smear-charge-release'); sfx.beam(); await wait(.05);
+  pillarFx(1010); await wait(.22); show(K, 'smear-charge-release'); fx('beam', {pan:.3}); await wait(.05);
   show(K, 'release');   // the release drawing lands on the hit-stop frame
   flash(.85); burstFx(1010,480,'#fff',14,190); ringFx(1010,640,40,420,'#FFE27A',.6,16); ringFx(1010,640,20,260,'#fff',.45,10); spark(1010,560,90,'#FFE27A',1300,.7,1100); spark(1010,560,40,'#fff',700,.5,600);
-  sfx.big(); hurt(S, 58, {shake:28, stop:150, push:80}); pop(1010,210,'58','#fff',130); pop(1090,330,'Crit!','#FFE27A',54);
+  fx('sword_strike', {pan:.3}); hurt(S, 58, {shake:28, stop:150, push:80}); pop(1010,210,'58','#fff',130); pop(1090,330,'Crit!','#FFE27A',54);
   await wait(.45);
   await tween(.3, p => { K.glow = 1-p; K.y = lerp(-10,0,io(p)); K.sx = K.sy = lerp(1.03,1,p); });
   await swap(K, 'idle', ['release-idle']);
 }
-async function sorcHex(){ $('round').textContent = 'Hex Bolt'; sfx.cast(); runeFx(880,380,.95);
+async function sorcHex(){ $('round').textContent = 'Hex Bolt'; fx('spell_windup', {pan:.4}); runeFx(880,380,.95);
   await swap(S, 'windup', ['idle-windup']);
   await tween(.46, p => { S.glow = p; S.x = lerp(0,10,out3(p)); S.y = lerp(0,-6,out3(p)); S.rot = lerp(0,1.5,out3(p)); if(Math.random()<.5) parts.push({x:880+(Math.random()-.5)*260,y:380+(Math.random()-.5)*260,vx:0,vy:0,l:0,m:.35,s:4,c:'#6FF0E0',g:0,st:0,to:[880,380]}); });
   show(S, 'smear-windup-release-1'); await wait(SMEAR); show(S, 'smear-windup-release-2'); await wait(SMEAR); show(S, 'release');   // release lands as the bolts leave
   tween(.12, p => { S.x = lerp(10,-14,out3(p)); S.rot = lerp(1.5,-2,out3(p)); }).then(()=>tween(.4, p => { S.x = lerp(-14,0,io(p)); S.y = lerp(-6,0,io(p)); S.rot = lerp(-2,0,io(p)); S.glow = 1-p; }));
   const tx = guard ? 690 : 440, ty = guard ? 400 : 430; let hits = 0;
-  await new Promise(res => { [0,1,2].forEach(i => wait(i*.11).then(() => { sfx.zap(); orb(880,380,tx,ty+(i-1)*70,[120,-90,40][i],.3, () => {
-    if(guard){ sfx.block(); burstFx(tx,ty+(i-1)*70,'#FFE27A',7,80); spark(tx,ty+(i-1)*70,16,'#FFE27A',500,.4,600); ringFx(tx,ty+(i-1)*70,10,90,'#fff',.25,6); shake = Math.max(shake,4); }
-    else { sfx.hit(); burstFx(tx,ty+(i-1)*70,'#6FF0E0',8,90); spark(tx,ty+(i-1)*70,22,'#6FF0E0',700,.45,700); hurt(K, 8, {shake:9, stop:45, push:26}); }
+  await new Promise(res => { [0,1,2].forEach(i => wait(i*.11).then(() => { fx('spell_cast', {pan:.3}); orb(880,380,tx,ty+(i-1)*70,[120,-90,40][i],.3, () => {
+    if(guard){ fx('guard_block', {pan:-.2}); burstFx(tx,ty+(i-1)*70,'#FFE27A',7,80); spark(tx,ty+(i-1)*70,16,'#FFE27A',500,.4,600); ringFx(tx,ty+(i-1)*70,10,90,'#fff',.25,6); shake = Math.max(shake,4); }
+    else { fx('spell_hit', {pan:-.4}); burstFx(tx,ty+(i-1)*70,'#6FF0E0',8,90); spark(tx,ty+(i-1)*70,22,'#6FF0E0',700,.45,700); hurt(K, 8, {shake:9, stop:45, push:26}); }
     if(++hits===3){ if(guard){ hp.k -= 4; setHp(); pop(560,260,'Blocked','#FFE27A',70); pop(470,360,'4','#fff',50); } else pop(430,250,'24','#6FF0E0'); res(); } }); })); });
   if(guard){ guard = false; await tween(.3, p => { K.glow = 1-p; K.y = lerp(-6,0,p); }); await swap(K, 'idle', ['guard-idle']); }
   await wait(.2); if(S.p==='release') await swap(S, 'idle', ['release-idle']); await wait(.15);
 }
 async function finish(win){ over = true; $('round').textContent = win ? 'Morwenna falls' : 'Ysolde falls'; const a = win ? S : K;
-  await wait(.25); a.dead = true; await swap(a, 'defeat', [a.p==='recoil' ? 'recoil-defeat' : 'idle-defeat']);
+  await wait(.25); a.dead = true; await swap(a, 'defeat', [a.p==='recoil' ? 'recoil-defeat' : 'idle-defeat']); fx('knockout', {pan: win ? .4 : -.4});
   await tween(.7, p => { a.gray = p*.8; a.alpha = lerp(1,.7,p); });
-  $('endT').textContent = win ? 'Victory' : 'Defeat'; $('end').style.display = 'flex'; win ? sfx.win() : sfx.lose(); if(win) spark(720,380,120,'#FFE27A',900,1.4,500); }
+  $('endT').textContent = win ? 'Victory' : 'Defeat'; $('end').style.display = 'flex'; fx(win ? 'win' : 'loss'); if(win) spark(720,380,120,'#FFE27A',900,1.4,500); }
 function buttons(){ const off = busy || over; $('aSlash').disabled = off; $('aAegis').disabled = off; $('aJudge').disabled = off || judgeCd>0; $('jSub').textContent = judgeCd>0 ? 'Ready next turn' : 'Heavy strike for 58'; }
-async function act(kind){ if(busy || over) return; audio(); busy = true; buttons();
+async function act(kind){ if(busy || over) return; audio(); fx('button'); busy = true; buttons();
   if(kind==='slash') await knightPalm(); else if(kind==='aegis') await knightAegis(); else { await knightJudgment(); }
   judgeCd = kind==='judge' ? 1 : Math.max(0, judgeCd-1);
   if(hp.s<=0){ await finish(true); } else { await wait(.3); await sorcHex(); if(hp.k<=0) await finish(false); else $('round').textContent = 'Your move'; }
   busy = false; buttons(); snap(); }
 function reset(){ hp.k = 100; hp.s = 120; judgeCd = 0; over = false; guard = false; for(const a of [K,S]){ Object.assign(a,{x:0,y:0,rot:0,sx:1,sy:1,flash:0,glow:0,alpha:1,gray:0,dead:false}); show(a,'idle'); } $('end').style.display = 'none'; $('round').textContent = 'Your move'; setHp(); buttons(); snap(); }
-$('aSlash').onclick = () => act('slash'); $('aAegis').onclick = () => act('aegis'); $('aJudge').onclick = () => act('judge'); $('again').onclick = () => { audio(); reset(); };
-$('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? 'Muted' : 'Sound'; };
+$('aSlash').onclick = () => act('slash'); $('aAegis').onclick = () => act('aegis'); $('aJudge').onclick = () => act('judge'); $('again').onclick = () => { audio(); fx('button'); reset(); };
+$('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? 'Muted' : 'Sound'; window.Sound?.setMuted(muted); if(!muted) fx('button'); };
 window.__act = act; window.__reset = reset;
 window.__state = () => ({k:K.shown, s:S.shown, hp:{...hp}, busy, over, round:$('round').textContent, hits:hits.slice(), loaded:!!window.__loaded}); // test hook
 
@@ -304,5 +310,6 @@ function start(d){ if(d && d.k>0 && d.s>0){ hp.k = d.k; hp.s = d.s; judgeCd = d.
 const HP0 = (new URLSearchParams(location.search).get('hp') || '').split(',').map(Number); // test hook: ?hp=30,120 starts the fight at those health values
 Promise.all([loadHero(K), loadHero(S)]).then(() => { window.__loaded = true; start(HP0.length===2 ? {k:HP0[0], s:HP0[1], cd:0} : {}); });
 </script>
+<script type="module" src="./src/audio/sound.js"></script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+Music loop check: each loop decoded and played twice end to end (seam = where the end wraps to the start)
+click = biggest sample jump at the seam / the music's own biggest jumps nearby (under 1 = no click);
+change = how the sound change at the seam ranks among every moment of the track (a seam on a downbeat ranks high, which is fine);
+step = loudness 1 s after the seam minus 1 s before; beat = beat regularity across the seam vs elsewhere (near or above = beat kept).
+
+battle-A:  91.7 s loop  file length off by +0 samples  click 0.40  change 99.1  step -0.04 dB  beat 0.71 vs 0.76  loudness -16.4 LUFS  peak -5.9 dBFS  OK
+battle-B:  81.0 s loop  file length off by +0 samples  click 0.75  change 94.8  step -0.18 dB  beat 0.40 vs 0.57  loudness -16.4 LUFS  peak -6.7 dBFS  OK
+battle-C:  75.0 s loop  file length off by +0 samples  click 0.90  change 86.2  step +0.10 dB  beat 0.57 vs 0.57  loudness -16.5 LUFS  peak -4.4 dBFS  OK
+battle-D:  78.9 s loop  file length off by +0 samples  click 0.92  change 88.1  step +0.07 dB  beat 0.62 vs 0.63  loudness -16.5 LUFS  peak -4.4 dBFS  OK
+menu-A:  76.1 s loop  file length off by +24 samples  click 0.79  change 98.6  step -1.01 dB  beat 0.13 vs 0.61  loudness -16.4 LUFS  peak -3.5 dBFS  OK, listen at the seam
+menu-B:  45.0 s loop  file length off by +0 samples  click 1.18  change 99.9  step -0.57 dB  beat 0.62 vs 0.55  loudness -16.5 LUFS  peak -4.8 dBFS  OK, listen at the seam
+menu-C:  24.0 s loop  file length off by +0 samples  click 0.58  change 96.4  step -0.26 dB  beat 0.44 vs 0.62  loudness -16.4 LUFS  peak -4.4 dBFS  OK
+menu-D:  75.7 s loop  file length off by +0 samples  click 0.89  change 88.8  step -0.03 dB  beat 0.76 vs 0.81  loudness -16.5 LUFS  peak -2.2 dBFS  OK
