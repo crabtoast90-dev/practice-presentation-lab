@@ -14,14 +14,14 @@ export function height(x, z) {
   if (d > -1.5) { const e = d + n * 9 + 1; const cl = smooth(0, 9, e) * 17 + smooth(7, 24, e + fbm(x * .06, z * .06, 3) * 6) * 16 + smooth(20, 110, e) * 24; h -= cl * (1 + n * .3); h += Math.abs(noise2(x * .11, z * .11)) * 3 * smooth(2, 9, e); }
   // approach road spur to the south
   const sx = Math.abs(x + Math.sin(z * .02) * 0), land = smooth(158, 170, z + n * 10 - Math.abs(x) * .06); const spur = land * (1 - smooth(30, 120, Math.abs(x) + n * 30)); if (z > 122) { const base = lerp(h, -.25 + n * 3 * smooth(6, 30, sx), spur); h = base; }
-  // the look-out knoll to the south-west
-  const kd = Math.hypot((x + 130) * .9, z - 150); h = lerp(h, 46 + n * 4, 1 - smooth(14, 66, kd + n * 22)); if (kd < 14) h = lerp(46.9, h, smooth(8, 14, kd));
   // far country
-  const far = smooth(170, 430, R); const hills = -30 + fbm(x * .0042 + 5, z * .0042, 5) * 75 * smooth(230, 700, R) + smooth(700, 1900, R) * (150 + Math.max(0, fbm(x * .0016 + 2, z * .0016 + 9, 6)) * 780 - 60); h = lerp(h, hills, far); const lake = 1 - smooth(150, 420, Math.hypot((x + 330) * .62, (z + 250) * .8)); h = lerp(h, -58, lake * smooth(115, 190, R)); const lk2 = 1 - smooth(120, 300, Math.hypot((x - 420) * .7, z + 120)); h = lerp(h, -56, lk2 * smooth(150, 230, R)); return h;
+  const far = smooth(170, 430, R); const hills = -30 + fbm(x * .0042 + 5, z * .0042, 5) * 75 * smooth(230, 700, R) + smooth(700, 1900, R) * (150 + Math.max(0, fbm(x * .0016 + 2, z * .0016 + 9, 6)) * 780 - 60); h = lerp(h, hills, far); const lake = 1 - smooth(150, 420, Math.hypot((x + 330) * .62, (z + 250) * .8)); h = lerp(h, -58, lake * smooth(115, 190, R)); const lk2 = 1 - smooth(120, 300, Math.hypot((x - 420) * .7, z + 120)); h = lerp(h, -56, lk2 * smooth(150, 230, R));
+  const kd = Math.hypot((x + 130) * .9, z - 150); h = lerp(h, 45.6 + n * 2, 1 - smooth(9, 60, kd + n * 14)); if (kd < 14) h = lerp(46.9, h, smooth(8, 14, kd)); // look-out knoll
+  return h;
 }
 export const LAKE_Y = -46;
 export function makeTerrain(mat, dmat, q, dirt, hide, level) {
-  const grids = [[-130, -150, 260, 340, q > 1 ? 1.6 : 2.2, null], [-420, -420, 840, 840, q > 1 ? 6 : 8, [-128, -148, 128, 188]], [-2600, -2600, 5200, 5200, 52, [-416, -416, 416, 416]]]; const out = [];
+  const grids = [[-150, -150, 280, 340, q > 1 ? 1.6 : 2.2, null], [-420, -420, 840, 840, q > 1 ? 6 : 8, [-148, -148, 128, 188]], [-2600, -2600, 5200, 5200, 52, [-416, -416, 416, 416]]]; const out = [];
   for (const [x0, z0, w, d, s, cut] of grids) {
     const nx = Math.round(w / s) + 1, nz = Math.round(d / s) + 1, P = new Float32Array(nx * nz * 3), N = new Int8Array(nx * nz * 4), C = new Uint8Array(nx * nz * 4), H = new Float32Array((nx + 2) * (nz + 2)); const W = nx + 2;
     for (let j = 0; j < nz + 2; j++) for (let i = 0; i < W; i++) H[j * W + i] = height(x0 + (i - 1) * s, z0 + (j - 1) * s);

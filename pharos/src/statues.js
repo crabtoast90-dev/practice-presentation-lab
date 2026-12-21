@@ -17,7 +17,7 @@ function figure(kind) {
     d = sm(d, cap(x, y, z, [0, 1.42, 0], [0, 1.56, .01], .062), .05); d = min(d, max(abs(hypot(x, z * 1.2) - .19 * W) - .02, abs(y - 1.03) - .035)); // belt
     for (const s of [-1, 1]) d = sm(d, ell(x, y, z, s * .235 * W, 1.41, 0, .105 * W, .085, .11), .035);
     // cloak
-    const ca = max(0, min(1, (1.45 - y) / 1.4)), cr = (.225 + .20 * ca) * W + sin(a * 13 + y * 1.5) * .022 * ca; const ck = max(abs(hypot(x, z * 1.02) - cr) - .022, y - 1.46, .02 - y, z - .02 + ca * .05 - .03); d = sm(d, ck, .03);
+    const ca = max(0, min(1, (1.45 - y) / 1.4)), cr = (.225 + .20 * ca) * W + sin(a * 13 + y * 1.5) * .022 * ca; const ck = max(abs(hypot(x, z * 1.02) - cr) - .036, y - 1.46, .02 - y, z - .02 + ca * .05 - .03); d = sm(d, ck, .03);
     // head
     d = sm(d, ell(x, y, z, 0, 1.68, .015, .085, .115, .1), .02); d = sm(d, cap(x, y, z, [0, 1.69, .11], [0, 1.655, .128], .014, .02), .02);
     if (K.hood) { let h = max(ell(x, y, z, 0, 1.69, -.02, .145, .175, .155), -ell(x, y, z, 0, 1.665, .13, .092, .13, .13)); h = sm(h, cap(x, y, z, [0, 1.8, -.06], [0, 1.72, -.2], .06, .02), .06); d = min(d, h); d = sm(d, max(hypot(x, z) - .19 - (1.56 - y) * .35, abs(y - 1.5) - .05), .05); }
@@ -31,10 +31,11 @@ function figure(kind) {
 export function makeStatues(q = 1) {
   const o = {}; for (const k of ['anvil', 'flame', 'raven']) o[k] = sculpt(figure(k), [-.55, -.04, -.5], [.55, 2.36, .5], .036 * q);
   o.bird = sculpt(raven, [-.25, -.03, -.42], [.25, .6, .35], .02 * q);
-  o.bigbird = sculpt((x, y, z) => { // raven with wings raised, 1.6 wide
-    let d = raven(x, y, z); for (const s of [-1, 1]) { const X = x * s; const u = X - .08, sp = max(0, min(1, u / .75)); const top = .38 + .62 * sp - .28 * sp * sp, len = .42 - .1 * sp, ph = (u * 9) % 1; const v = y - (top - len * .5); let w = max(abs(v) - len * .5 + abs(ph - .5) * .10 * (v < 0 ? 1 : 0), -u, u - .78, abs(z + .06 + .12 * sp) - .022 - .012 * abs(ph - .5)); d = sm(d, w * .7, .04); } return d;
-  }, [-.95, -.03, -.42], [.95, 1.1, .35], .028 * q);
-  o.anvil = sculpt((x, y, z) => { let d = box(x, y, z, 0, .1, 0, .42, .1, .28, .02); d = sm(d, max(box(x, y, z, 0, .34, 0, .17 + abs(y - .34) * .55, .2, .13 + abs(y - .34) * .4, .01)), .03); d = min(d, box(x, y, z, .1, .62, 0, .5, .12, .19, .015)); d = min(d, max(hypot((y - .66) * 1, z) - .17 * max(.02, (x + 1.02) / .64), -.99 - x, x + .38, y - .735)); return d; }, [-1.1, -.04, -.35], [.7, .8, .35], .03 * q);
+  const F = []; for (let i = 0; i < 8; i++) { const t = i / 7, a = 1.32 - t * 1.75, l = .66 - t * .30; F.push([[.15 + .20 * (1 - t), .44 + .12 * (1 - t), -.05], [.15 + .20 * (1 - t) + Math.cos(a) * l * .8, .44 + .12 * (1 - t) + Math.sin(a) * l, -.13 - .05 * t], i]); }
+  o.bigbird = sculpt((x, y, z) => { // raven with raised, feathered wings
+    let d = raven(x, y, z); const X = abs(x); let w = cap(X, y, z * 1.4, [.06, .36, 0], [.36, .58, -.07], .05, .035); for (const [A, B, i] of F) w = sm(w, cap(X, y, (z - A[2]) * 2.2 + A[2] * 1, A, [B[0], B[1], B[2] * 1.5], .05, .034) * .8, .012); return sm(d, w, .03);
+  }, [-.98, -.03, -.42], [.98, 1.3, .35], .021 * q);
+  o.block = sculpt((x, y, z) => { let d = box(x, y, z, 0, .1, 0, .42, .1, .28, .02); d = sm(d, max(box(x, y, z, 0, .34, 0, .17 + abs(y - .34) * .55, .2, .13 + abs(y - .34) * .4, .01)), .03); d = min(d, box(x, y, z, .1, .62, 0, .5, .12, .19, .015)); d = min(d, max(hypot((y - .66) * 1, z) - .17 * max(.02, (x + 1.02) / .64), -.99 - x, x + .38, y - .735)); return d; }, [-1.1, -.04, -.35], [.7, .8, .35], .03 * q);
   o.hammer = sculpt((x, y, z) => min(cap(x, y, z, [0, 0, 0], [0, 1.1, 0], .035), box(x, y, z, 0, 1.12, 0, .3, .13, .13, .03)), [-.36, -.06, -.2], [.36, 1.32, .2], .035 * q);
   for (let i = 0; i < 3; i++) o['rock' + i] = sculpt((x, y, z) => { let d = hypot(x / 1.1, y / .8, z) - .75; const s = i * 7; for (let k = 0; k < 9; k++) { const A = s + k * 2.4, B = sin(s + k * 1.7), c = sqrt(1 - B * B * .9); d = max(d, x * cos(A) * c + y * B + z * sin(A) * c - .5 - .12 * sin(k * 3.1 + s)); } return d + sin(x * 9 + s) * sin(y * 11) * sin(z * 10) * .02; }, [-1, -.8, -1], [1, .8, 1], .11 * q);
   o.lion = null; return o;

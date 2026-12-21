@@ -5,7 +5,7 @@ import { NOISE } from './textures.js';
 export const U = {
   sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Vector3() }, skyCol: { value: new THREE.Vector3() }, gndCol: { value: new THREE.Vector3() }, fogCol: { value: new THREE.Vector3() }, fogSun: { value: new THREE.Vector3() },
   time: { value: 0 }, night: { value: 0 }, expo: { value: 1 }, shadowMap: { value: null }, shadowMat: { value: new THREE.Matrix4() }, shPx: { value: 1 / 4096 }, vol: { value: null }, volDir: { value: null }, vmin: { value: new THREE.Vector3() }, vsize: { value: new THREE.Vector3(1, 1, 1) },
-  texA: { value: null }, texB: { value: null }, atlas: { value: null }, skyDay: { value: null }, skyNight: { value: null }, fogD: { value: .00085 }, detailFar: { value: 130 },
+  texA: { value: null }, texB: { value: null }, atlas: { value: null }, skyDay: { value: null }, skyNight: { value: null }, fogD: { value: .00062 }, detailFar: { value: 130 },
 };
 export const HEAD = `precision highp float;precision highp int;precision highp sampler2DArray;precision highp sampler3D;precision highp sampler2DShadow;
 uniform vec3 sunDir,sunCol,skyCol,gndCol,fogCol,fogSun,vmin,vsize,cameraPosition;uniform float time,night,expo,shPx,fogD;uniform sampler2DShadow shadowMap;uniform mat4 shadowMat;uniform sampler3D vol,volDir;uniform sampler2DArray texA,texB;uniform sampler2D atlas,skyDay,skyNight;
@@ -55,7 +55,7 @@ export function materials() {
    if(glass){float pat=a.g*a.g;vec2 cell=floor(T*1.2*vec2(1.1,.8));float rnd=fract(sin(dot(floor(P.xz*.45)+floor(P.y*.3),vec2(12.99,78.23)))*4375.5);vec3 V=normalize(P-cameraPosition);vec3 R=reflect(V,normalize(mix(g,N,.35)));float fr=.10+.75*pow(1.-max(0.,dot(-V,g)),4.);
     vec4 v=texture(vol,(P+g*1.5-vmin)/vsize);vec3 c=C.rgb*2.*vec3(.030,.034,.040)*(.5+pat)*(sunCol*.25+skyCol)+skyAt(vec3(R.x,abs(R.y)*.8+.12,R.z))*fr*.55*(.35+.65*v.a)*step(.2,pat);
     float on=step(.22,rnd);c+=night*F.y/255.*on*C.rgb*2.*vec3(1.9,1.02,.40)*(.25+pat)*(.55+.6*rnd);outC=vec4(grade(foggy(c,P)),1.);return;}
-   if(l<4.){alb*=.74+.42*clamp(k,0.,1.3);float str=m.b;alb*=mix(1.,.72+.5*str,(1.-abs(g.y))*.7);if(l!=3.){float up=clamp(g.y,0.,1.);alb=mix(alb,alb*vec3(.62,.70,.45),up*.55*smoothstep(.45,.7,m.g));}else alb=mix(alb,vec3(.16,.17,.08),.5*smoothstep(.56,.74,m.g));}
+   if(l<4.){alb*=.66+.55*clamp(k,0.,1.3);float str=m.b;alb*=mix(1.,.58+.72*str,(1.-abs(g.y))*.7);if(l!=3.){float up=clamp(g.y,0.,1.);alb=mix(alb,alb*vec3(.62,.70,.45),up*.34*smoothstep(.5,.75,m.g));}else alb=mix(alb,vec3(.16,.17,.08),.32*smoothstep(.58,.76,m.g));}
    else if(l==4.||l==5.||l==12.)alb*=.72+.5*clamp(k,0.,1.2);
    float ao=C.a*mix(.55,1.,smoothstep(.05,.75,b.z));vec3 c=lit(P,alb,F.w>.5?a.a*.8:a.a,N,g,ao,F.w>.5?1.:0.,l==13.?.25:0.);outC=vec4(grade(foggy(c,P)),1.);}`;
   const cutF = HEAD + `in vec3 P;in vec3 G;in vec2 T;in vec4 C;flat in vec4 F;in float D;` + LIGHT + `
@@ -67,12 +67,12 @@ export function materials() {
    #endif
    vec3 g=normalize(G);vec3 alb=a.rgb*a.rgb*C.rgb*2.;float leaf=F.x;if(leaf<.5&&!gl_FrontFacing)g=-g;
    if(F.y>0.){vec3 V=normalize(P-cameraPosition);vec3 R=reflect(V,g);vec4 v=texture(vol,(P+g*1.5-vmin)/vsize);float fr=.08+.6*pow(1.-max(0.,dot(-V,g)),4.);vec3 c=alb*.40*(sunCol*.10+skyCol)+skyAt(vec3(R.x,abs(R.y),R.z))*fr*.4*(.3+.7*v.a);c+=night*alb*3.6*F.y/255.;outC=vec4(grade(foggy(c,P)),al);return;}
-   vec3 c=lit(P,alb,.85,g,g,C.a,0.,leaf>.5?.75:.35);outC=vec4(grade(foggy(c,P)),al);}`;
+   vec3 c=lit(P,alb,.85,g,g,C.a,0.,leaf>.5?.5:.35);outC=vec4(grade(foggy(c,P)),al);}`;
   const terrF = HEAD + `in vec3 P;in vec3 G;in vec2 T;in vec4 C;flat in vec4 F;in float D;` + LIGHT + `
   void main(){vec3 g=normalize(G);vec3 m=texture(texA,vec3(P.xz*.021,15.)).rgb,m2=texture(texA,vec3(P.xz*.0031,15.)).rgb;float sl=1.-g.y;
-   vec4 a=texture(texA,vec3(P.xz*.25,10.)),b=texture(texB,vec3(P.xz*.25,10.));vec4 a2=texture(texA,vec3(P.xz*.041,10.));vec3 gr=a.rgb*a.rgb*mix(vec3(1),a2.rgb*2.2,.55);gr*=.62*mix(vec3(.80,.90,.72),vec3(1.12,1.0,.74),clamp((m2.r-.3)*2.2,0.,1.));gr=mix(gr,gr*vec3(1.2,1.05,.7),clamp((m.g-.4)*3.,0.,1.)*.5);
+   vec4 a=texture(texA,vec3(P.xz*.25,10.)),b=texture(texB,vec3(P.xz*.25,10.));vec4 a2=texture(texA,vec3(P.xz*.041,10.));vec3 gr=a.rgb*a.rgb*mix(vec3(1),a2.rgb*2.2,.55);gr*=.55*mix(vec3(.80,.90,.72),vec3(1.0,.95,.74),clamp((m2.r-.3)*2.2,0.,1.));gr=mix(gr,gr*vec3(1.2,1.05,.7),clamp((m.g-.4)*3.,0.,1.)*.5);
    vec3 w=abs(g);w=pow(w,vec3(4.));w/=w.x+w.y+w.z;vec2 ux=P.zy/9.,uz=P.xy/9.,uy=P.xz/9.;vec4 r=texture(texA,vec3(ux,11.))*w.x+texture(texA,vec3(uz,11.))*w.z+texture(texA,vec3(uy,11.))*w.y;vec4 r2=texture(texA,vec3((w.x>w.z?P.zy:P.xy)/41.+.3,11.));vec4 rb=texture(texB,vec3(w.x>w.z?ux:uz,11.));
-   vec3 ro=r.rgb*r.rgb*(.45+1.5*r2.g*r2.g*1.6);ro*=mix(.75,1.15,m2.g);ro=mix(ro,ro*vec3(.7,.8,.55),smoothstep(.5,.75,m.r)*.7);
+   vec3 ro=r.rgb*r.rgb*(.55+1.9*r2.g*r2.g);ro*=mix(.75,1.15,m2.g);ro=mix(ro,ro*vec3(.7,.8,.55),smoothstep(.5,.75,m.r)*.7);
    float k=smoothstep(.27,.46,sl+(m.r-.45)*.34+(a.r-.45)*.1);vec3 alb=mix(gr,ro,k);vec4 d=texture(texA,vec3(P.xz/3.,12.));alb=mix(alb,d.rgb*d.rgb,C.r*smoothstep(.35,.6,m.r*.5+C.r*.55));
    vec3 N=bump(P,g,w.x>w.z?P.zy*.11:P.xy*.11,(rb.xy*2.-1.)*k*(1.-smoothstep(80.,400.,D)));vec3 N2=normalize(g+vec3(b.x*2.-1.,0.,b.y*2.-1.)*.6*(1.-k)*(1.-smoothstep(10.,60.,D)));N=normalize(mix(N2,N,k));
    vec3 c=lit(P,alb*C.g*2.,.95,N,g,mix(1.,.6+.4*rb.z,k),0.,0.);outC=vec4(grade(foggy(c,P)),1.);}`;
@@ -87,11 +87,11 @@ export function materials() {
 }
 const SKYF = `${NOISE}
 vec3 sky(vec3 d,float nt,vec3 sd){float y=d.y;vec3 c;float s=max(0.,dot(d,sd));
- if(nt<.5){c=mix(vec3(.74,.78,.80),vec3(.30,.50,.78),smoothstep(-.02,.42,y));c=mix(c,vec3(.13,.29,.60),smoothstep(.3,1.,y));c=mix(c,vec3(1.,.83,.60),pow(s,5.)*.55*(1.-smoothstep(0.,.8,y)*.5));c=mix(c,vec3(.93,.80,.66),exp(-abs(y)*14.)*.45);}
- else{c=mix(vec3(.105,.135,.23),vec3(.030,.045,.105),smoothstep(0.,.6,y));c+=vec3(.10,.12,.17)*pow(s,14.)*.9;c+=vec3(.05,.045,.05)*exp(-abs(y)*9.);}
- if(y>.0){vec2 q=d.xz/(y+.16);float a=fb(q*.055+.21,8.,6),b=fb(q*.055+.21+sd.xz*.012,8.,6);float w=fb(q*.02+.5,8.,5);float m=smoothstep(.47,.66,a*.75+w*.32)*smoothstep(.015,.14,y);float lt=clamp((a-b)*5.+.55,0.,1.);
-  vec3 cc=nt<.5?mix(vec3(.58,.62,.70),vec3(1.12,1.02,.90),lt)*(.9+.35*pow(s,6.)):mix(vec3(.055,.065,.11),vec3(.20,.225,.31),lt)*(.8+1.6*pow(s,8.));c=mix(c,cc,m*.9);
-  float ci=smoothstep(.45,.75,fb(vec2(q.x*.02+q.y*.03,q.y*.11-q.x*.05),8.,6))*smoothstep(.1,.4,y);c=mix(c,nt<.5?vec3(1.,.96,.9):vec3(.14,.16,.23),ci*.28*(1.-m));}
+ if(nt<.5){c=mix(vec3(.66,.74,.80),vec3(.22,.43,.74),smoothstep(-.02,.36,y));c=mix(c,vec3(.075,.21,.52),smoothstep(.3,1.,y));c=mix(c,vec3(1.,.83,.60),pow(s,5.)*.55*(1.-smoothstep(0.,.8,y)*.5));c=mix(c,vec3(.93,.80,.66),exp(-abs(y)*14.)*.45);}
+ else{c=mix(vec3(.060,.095,.215),vec3(.010,.020,.070),smoothstep(0.,.6,y));c+=vec3(.10,.12,.17)*pow(s,14.)*.9;c+=vec3(.030,.034,.05)*exp(-abs(y)*9.);}
+ if(y>.0){vec2 q=d.xz/(y+.22);float a=fb(q*.075+.21,8.,7),b=fb(q*.075+.21+sd.xz*.016,8.,7);float w=fb(q*.02+.5,8.,5);float m=smoothstep(.49,.60,a*.8+w*.27)*smoothstep(.015,.12,y);float lt=clamp((a-b)*9.+.62-(a-.6)*.9,0.,1.);
+  vec3 cc=nt<.5?mix(vec3(.58,.62,.70),vec3(1.12,1.02,.90),lt)*(.9+.35*pow(s,6.)):mix(vec3(.022,.032,.075),vec3(.085,.115,.21),lt)*(.8+2.2*pow(s,8.));c=mix(c,cc,m*.9);
+  float ci=smoothstep(.45,.75,fb(vec2(q.x*.02+q.y*.03,q.y*.11-q.x*.05),8.,6))*smoothstep(.1,.4,y);c=mix(c,nt<.5?vec3(1.,.96,.9):vec3(.06,.08,.15),ci*.28*(1.-m));}
  return c;}`;
 export function makeSky(renderer, size, dayDir, nightDir) {
   const out = []; for (const [n, d] of [[0, dayDir], [1, nightDir]]) {
