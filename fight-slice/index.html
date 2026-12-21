@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2D fight slice</title>
+<meta name="claude:search" content="A one-screen 2D fight between two illustrated anime-style heroes, a knight and a sorceress, in a bold comic-book style. Press one of three ability buttons to play an attack exchange with lunges, slashes, spell bolts, hit flashes, screen shake, damage numbers and health bars. A look test for a turn-based battle screen, like a JRPG or gacha battle scene.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+/* Plan: fixed 1440x900 stage scaled to fit. Layers: backdrop, characters, effects canvas, HUD. */
+:root{--ink:#0A0C24;--gold:#F4C430;--gold2:#FFE27A;--navy:#232B7A;--cream:#FBF5E4}
+html,body{margin:0;height:100%;background:#05061a;overflow:hidden}
+body{font-family:Barlow,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+button{font:inherit;cursor:pointer}
+.cond{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1440px;height:900px;flex:none;overflow:hidden;transform-origin:center;background:#2A1458}
+#shake{position:absolute;inset:0}
+.field{position:absolute;inset:0}
+#fL{clip-path:polygon(0 0,56% 0,44% 100%,0 100%);background-color:#B3202E;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.13) 0 2px,transparent 2px 30px),repeating-linear-gradient(-45deg,rgba(0,0,0,.13) 0 2px,transparent 2px 30px)}
+#fR{background-color:#3B1C7A;background-image:radial-gradient(rgba(255,255,255,.10) 1.6px,transparent 2.2px);background-size:26px 26px}
+#stripe{clip-path:polygon(56% 0,57.6% 0,45.6% 100%,44% 100%);background:var(--gold)}
+#stripe2{clip-path:polygon(58.2% 0,58.7% 0,46.7% 100%,46.2% 100%);background:var(--gold);opacity:.5}
+.halo{position:absolute;width:460px;height:460px;border-radius:50%;box-sizing:border-box}
+#hK{left:200px;top:170px;border:12px solid var(--gold);box-shadow:0 0 0 4px var(--ink),inset 0 0 0 4px var(--ink);background:rgba(10,12,36,.22)}
+#hS{left:780px;top:170px;border:12px solid #2FD6C4;box-shadow:0 0 0 4px var(--ink),inset 0 0 0 4px var(--ink);background:rgba(10,12,36,.30)}
+#floor{position:absolute;left:0;right:0;top:752px;bottom:0;background:linear-gradient(180deg,rgba(10,12,36,0),rgba(10,12,36,.82) 38%,#0A0C24)}
+.shadow{position:absolute;top:772px;height:36px;border-radius:50%;background:rgba(5,6,26,.6)}
+#sK{left:250px;width:360px}#sS{left:820px;width:380px}
+.hero{position:absolute;top:130px;height:660px;transform-origin:50% 92%;will-change:transform,filter;pointer-events:none;
+  filter:drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink))}
+#knight{left:250px}#sorc{left:793px}
+#fx{position:absolute;inset:0;width:1440px;height:900px;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+<div id="fit"><div id="stage"><div id="shake">
+  <div class="field" id="fR"></div><div class="field" id="fL"></div>
+  <div class="field" id="stripe"></div><div class="field" id="stripe2"></div>
+  <div class="halo" id="hK"></div><div class="halo" id="hS"></div>
+  <div id="floor"></div><div class="shadow" id="sK"></div><div class="shadow" id="sS"></div>
+  <img class="hero" id="knight" src="knight.webp" alt="Ysolde, a knight in silver armour and a white cape">
+  <img class="hero" id="sorc" src="sorceress.webp" alt="Morwenna, a sorceress in a black and teal cloak">
+  <canvas id="fx" width="1440" height="900" aria-hidden="true"></canvas>
+  <div id="pops"></div>
+  <div id="flash"></div>
+</div>
+
+<style>
+.plate{position:absolute;top:22px;width:470px}
+#pK{left:26px}#pS{right:26px;text-align:right}
+.name{display:inline-block;padding:2px 26px 4px 16px;border:3px solid var(--ink);background:linear-gradient(180deg,var(--gold2),#F4B91E);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 var(--ink);color:var(--ink);font-size:38px;line-height:1;letter-spacing:.03em;transform:skewX(-8deg)}
+#pS .name{background:linear-gradient(180deg,#6FF0E0,#22BFAE);padding:2px 16px 4px 26px}
+.sub{display:inline-block;margin:8px 8px 0;padding:2px 12px;border:2px solid var(--ink);background:#14183F;font-size:14px;font-weight:600}
+.hp{position:relative;margin-top:10px;height:26px;border:3px solid var(--ink);border-radius:8px;background:var(--ink);box-shadow:0 5px 0 var(--ink);overflow:hidden}
+.hp i{position:absolute;top:0;bottom:0;left:0;width:100%;border-radius:4px}
+#pS .hp i{left:auto;right:0}
+.ghost{background:#fff;transition:width .5s ease-in .35s}
+.bar{transition:width .12s linear;box-shadow:inset 0 4px 0 rgba(255,255,255,.45)}
+#pK .bar{background:linear-gradient(180deg,#8CF2B4,#35C977)}#pS .bar{background:linear-gradient(180deg,#FF9A9A,#E5383B)}
+.hpn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:.08em;text-shadow:0 2px 0 var(--ink),0 -1px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink)}
+#round{position:absolute;left:50%;top:26px;transform:translateX(-50%) skewX(-8deg);padding:4px 22px;border:3px solid var(--ink);background:#14183F;box-shadow:0 5px 0 var(--ink);font-size:24px;letter-spacing:.12em;white-space:nowrap}
+#mute{position:absolute;right:26px;bottom:20px;width:54px;height:54px;border:3px solid var(--ink);border-radius:12px;background:var(--navy);box-shadow:0 4px 0 var(--ink);color:#fff;font-size:15px;font-weight:700}
+</style>
+<div class="plate" id="pK">
+  <div class="name cond">Ysolde</div><div class="sub">Knight of the Dawn</div>
+  <div class="hp"><i class="ghost" id="gK"></i><i class="bar" id="bK"></i><span class="hpn cond" id="nK">100 / 100</span></div>
+</div>
+<div class="plate" id="pS">
+  <div class="sub">Hexweaver</div><div class="name cond">Morwenna</div>
+  <div class="hp"><i class="ghost" id="gS"></i><i class="bar" id="bS"></i><span class="hpn cond" id="nS">120 / 120</span></div>
+</div>
+<div class="cond" id="round">Your move</div>
+<button id="mute" aria-label="Sound on or off">Sound</button>
+
+<style>
+#bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:16px}
+.act{width:214px;height:76px;padding:6px 14px;text-align:left;border:3px solid var(--ink);border-radius:14px;background:linear-gradient(180deg,#3B46B8,#232B7A);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 6px 0 var(--ink);color:#fff;transition:transform .06s,box-shadow .06s,filter .15s}
+.act:first-child{background:linear-gradient(180deg,var(--gold2),#F4B91E);color:var(--ink)}
+.act:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 2px 0 var(--ink)}
+.act:disabled{filter:saturate(.25) brightness(.7);cursor:default}
+.act b{display:block;font-size:26px;line-height:1.05;letter-spacing:.03em;white-space:nowrap}
+.act span{display:block;font-size:14px;font-weight:600}
+.pop{position:absolute;pointer-events:none;font-style:italic;white-space:nowrap;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);animation:pop .95s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{0%{transform:translate(-50%,0) scale(.3) rotate(-10deg);opacity:0}16%{transform:translate(-50%,-26px) scale(1.25) rotate(-6deg);opacity:1}30%{transform:translate(-50%,-34px) scale(1) rotate(-6deg)}75%{opacity:1}100%{transform:translate(-50%,-96px) scale(.96) rotate(-6deg);opacity:0}}
+#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(5,6,26,.55)}
+#endT{padding:6px 54px 10px;border:4px solid var(--ink);background:linear-gradient(180deg,var(--gold2),#F4B91E);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),0 9px 0 var(--ink);color:var(--ink);font-size:120px;line-height:1;letter-spacing:.04em;transform:skewX(-8deg) rotate(-3deg);animation:slam .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes slam{0%{transform:skewX(-8deg) rotate(-3deg) scale(3);opacity:0}100%{transform:skewX(-8deg) rotate(-3deg) scale(1);opacity:1}}
+#again{height:64px;padding:0 40px;border:3px solid var(--ink);border-radius:14px;background:linear-gradient(180deg,#3B46B8,#232B7A);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 6px 0 var(--ink);color:#fff;font-size:28px;letter-spacing:.06em}
+</style>
+<div id="bar">
+  <button class="act" id="aSlash"><b class="cond">Dawn Slash</b><span>Strike for 34</span></button>
+  <button class="act" id="aAegis"><b class="cond">Aegis</b><span>Block the next hex</span></button>
+  <button class="act" id="aJudge"><b class="cond">Judgment</b><span id="jSub">Heavy strike for 58</span></button>
+</div>
+<div id="end"><div class="cond" id="endT">Victory</div><button class="cond" id="again">Rematch</button></div>
+</div></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const stage = $('stage'), shakeEl = $('shake'), cv = $('fx'), g = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- fit the fixed stage to the window
+function fit(){ const s = Math.min(innerWidth/1440, innerHeight/900); stage.style.transform = 'scale('+s+')'; }
+addEventListener('resize', fit); fit();
+
+// ---- clock with hit-stop
+let now = 0, last = performance.now(), stopUntil = 0;
+const SPEED = +(new URLSearchParams(location.search).get('speed') || 1); // test hook: slow motion
+const tweens = [];
+function tween(dur, fn, ease){ return new Promise(res => tweens.push({t:0, dur, fn, ease: ease || (x=>x), res})); }
+const wait = d => tween(d, ()=>{});
+const out3 = x => 1 - Math.pow(1-x, 3), in2 = x => x*x, io = x => x<.5 ? 2*x*x : 1 - Math.pow(-2*x+2,2)/2;
+const back = x => { const c=2.2; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const lerp = (a,b,t) => a + (b-a)*t;
+function hitStop(ms){ stopUntil = performance.now() + (reduce ? 0 : ms); }
+
+// ---- actors
+const K = {el:$('knight'), x:0, y:0, rot:0, sx:1, sy:1, flash:0, glow:0, alpha:1, gray:0, cx:430, cy:430, bob:0};
+const S = {el:$('sorc'),   x:0, y:0, rot:0, sx:1, sy:1, flash:0, glow:0, alpha:1, gray:0, cx:1010, cy:420, bob:1};
+const OUT = 'drop-shadow(2px 0 0 #0A0C24) drop-shadow(-2px 0 0 #0A0C24) drop-shadow(0 2px 0 #0A0C24) drop-shadow(0 -2px 0 #0A0C24)';
+function pose(a, t){
+  const br = reduce ? 0 : Math.sin(t*1.9 + a.bob*1.3);
+  const y = a.y + (a.bob ? -8 + br*6 : 0);
+  a.el.style.transform = `translate(${a.x}px,${y}px) rotate(${a.rot}deg) scale(${a.sx},${a.sy*(1+br*.006)})`;
+  let f = OUT;
+  if (a.glow > .01) f += ` drop-shadow(0 0 ${18*a.glow}px ${a===K?'#FFE27A':'#2FD6C4'})`;
+  if (a.flash > .01) f += ` brightness(${1+a.flash*2.2}) saturate(${1-a.flash*.8})`;
+  if (a.gray > .01) f += ` grayscale(${a.gray}) brightness(${1-a.gray*.45})`;
+  a.el.style.filter = f; a.el.style.opacity = a.alpha;
+}
+
+// ---- particles and drawn effects
+let parts = [], fxs = [], trails = [], shake = 0;
+function spark(x,y,n,col,sp,life,grav){ if(reduce) n = Math.ceil(n/4);
+  for(let i=0;i<n;i++){ const a=Math.random()*6.283, v=sp*(.35+Math.random()*.9);
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,m:life*(.5+Math.random()*.8),s:2+Math.random()*3.5,c:col,g:grav||0,st:1}); } }
+function mote(){ const left = Math.random()<.5; parts.push({x:left?60+Math.random()*640:760+Math.random()*640,y:780+Math.random()*40,vx:(Math.random()-.5)*14,vy:-18-Math.random()*30,l:0,m:5+Math.random()*4,s:1.5+Math.random()*2.5,c:left?'#FFE27A':'#6FF0E0',g:0,st:0}); }
+function addFx(dur, draw){ fxs.push({t:0, dur, draw}); }
+function slashFx(cx,cy,r,a0,a1,col){ addFx(.34, p => { const sw = out3(Math.min(1,p*2.4)), fade = 1 - in2(Math.max(0,(p-.35)/.65));
+  const e = lerp(a0,a1,sw); g.globalAlpha = fade; g.fillStyle = col; g.beginPath(); g.arc(cx,cy,r,a0,e,a1<a0);
+  g.arc(cx + Math.cos((a0+e)/2)*r*.22, cy + Math.sin((a0+e)/2)*r*.22, r*.86, e, a0, a1>a0); g.closePath(); g.fill();
+  g.globalAlpha = fade*.9; g.fillStyle = '#fff'; g.beginPath(); g.arc(cx,cy,r*.985,a0,e,a1<a0);
+  g.arc(cx + Math.cos((a0+e)/2)*r*.10, cy + Math.sin((a0+e)/2)*r*.10, r*.94, e, a0, a1>a0); g.closePath(); g.fill(); }); }
+function ringFx(x,y,r0,r1,col,dur,w){ addFx(dur||.4, p => { g.globalAlpha = 1-p; g.strokeStyle = col; g.lineWidth = (w||10)*(1-p)+1; g.beginPath(); g.arc(x,y,lerp(r0,r1,out3(p)),0,6.283); g.stroke(); }); }
+function burstFx(x,y,col,n,len){ const rays = Array.from({length:n||9},()=>[Math.random()*6.283,.5+Math.random()*.7]);
+  addFx(.22, p => { g.globalAlpha = 1-p; g.strokeStyle = col; g.lineCap = 'round';
+    for(const [a,k] of rays){ const r0 = 20+p*60, r1 = r0+(len||110)*k*(1-p*.5); g.lineWidth = 9*(1-p)+1; g.beginPath(); g.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0); g.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1); g.stroke(); } }); }
+function runeFx(x,y,dur){ addFx(dur, p => { const a = Math.min(1,p*4)*(1-Math.max(0,(p-.85)/.15)), r = 70*out3(Math.min(1,p*2.5));
+  g.globalAlpha = a; g.strokeStyle = '#6FF0E0'; g.lineWidth = 5; g.beginPath(); g.arc(x,y,r,0,6.283); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.arc(x,y,r*.72,0,6.283); g.stroke();
+  for(let i=0;i<6;i++){ const t = p*5 + i*1.047; g.beginPath(); g.moveTo(x+Math.cos(t)*r*.72,y+Math.sin(t)*r*.72); g.lineTo(x+Math.cos(t+2.094)*r*.72,y+Math.sin(t+2.094)*r*.72); g.stroke(); }
+  g.fillStyle = 'rgba(111,240,224,.18)'; g.beginPath(); g.arc(x,y,r,0,6.283); g.fill(); }); }
+function domeFx(dur){ addFx(dur, p => { const a = Math.min(1,p*6)*(1-Math.max(0,(p-.88)/.12)), cx = 470, cy = 470, r = 300;
+  g.globalAlpha = a*.9; g.strokeStyle = '#FFE27A'; g.lineWidth = 14; g.beginPath(); g.arc(cx,cy,r,-1.25,1.05); g.stroke();
+  g.globalAlpha = a*.7; g.lineWidth = 4; for(let i=1;i<5;i++){ g.beginPath(); g.arc(cx,cy,r-i*16,-1.25+i*.05,1.05-i*.05); g.stroke(); }
+  const gr = g.createRadialGradient(cx,cy,r*.55,cx,cy,r); gr.addColorStop(0,'rgba(255,226,122,0)'); gr.addColorStop(1,'rgba(255,226,122,.55)');
+  g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.moveTo(cx,cy); g.arc(cx,cy,r,-1.25,1.05); g.closePath(); g.fill(); }); }
+function pillarFx(x){ addFx(.75, p => { if(p<.33){ g.globalAlpha = p*3; g.fillStyle = '#FFE27A'; g.fillRect(x-3,0,6,800); return; }
+  const q = (p-.33)/.67, w = 190*(1-in2(q))*(q<.12 ? q/.12 : 1); const gr = g.createLinearGradient(x-w,0,x+w,0);
+  gr.addColorStop(0,'rgba(255,226,122,0)'); gr.addColorStop(.35,'rgba(255,226,122,.9)'); gr.addColorStop(.5,'#fff'); gr.addColorStop(.65,'rgba(255,226,122,.9)'); gr.addColorStop(1,'rgba(255,226,122,0)');
+  g.globalAlpha = 1-q*.3; g.fillStyle = gr; g.fillRect(x-w,0,w*2,800); }); }
+function orb(x0,y0,x1,y1,bend,dur,onHit){ let px=x0, py=y0; const o = {t:0}; fxs.push({t:0, dur, draw:p => {
+  const e = in2(p), x = lerp(x0,x1,e), y = lerp(y0,y1,e) - Math.sin(p*3.1416)*bend;
+  parts.push({x,y,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,l:0,m:.4,s:9,c:'#6FF0E0',g:0,st:0});
+  g.globalAlpha = 1; g.fillStyle = 'rgba(47,214,196,.35)'; g.beginPath(); g.arc(x,y,46,0,6.283); g.fill();
+  g.fillStyle = '#6FF0E0'; g.beginPath(); g.arc(x,y,24,0,6.283); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x,y,12,0,6.283); g.fill(); px=x; py=y; }, done:onHit}); }
+
+// ---- sound (made in code, starts on the first button press)
+let ac = null, muted = false;
+function audio(){ if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ac && ac.state==='suspended') ac.resume().catch(()=>{}); }
+function tone(f0,f1,dur,type,vol,delay){ if(!ac||muted) return; const t = ac.currentTime+(delay||0), o = ac.createOscillator(), v = ac.createGain();
+  o.type = type||'sine'; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+  v.gain.setValueAtTime(vol||.2,t); v.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(v).connect(ac.destination); o.start(t); o.stop(t+dur+.02); }
+function noise(dur,f0,f1,vol,delay){ if(!ac||muted) return; const t = ac.currentTime+(delay||0), n = ac.sampleRate*dur|0, b = ac.createBuffer(1,n,ac.sampleRate), d = b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i] = Math.random()*2-1; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = b; f.type = 'bandpass';
+  f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur); v.gain.setValueAtTime(vol||.3,t); v.gain.exponentialRampToValueAtTime(.001,t+dur);
+  s.connect(f).connect(v).connect(ac.destination); s.start(t); }
+const sfx = { whoosh:()=>noise(.22,600,5000,.25), hit:()=>{ noise(.16,1800,200,.5); tone(180,45,.22,'sine',.5); }, big:()=>{ noise(.4,2500,120,.6); tone(140,30,.5,'sine',.7); tone(880,220,.3,'triangle',.2); },
+  cast:()=>{ tone(300,1200,.45,'triangle',.16); tone(450,1800,.45,'sine',.1,.05); }, zap:()=>{ noise(.1,3000,800,.25); tone(900,200,.14,'square',.08); },
+  block:()=>{ tone(1250,1180,.35,'triangle',.25); tone(1870,1800,.3,'sine',.14); noise(.06,4000,2000,.2); }, shield:()=>{ tone(400,800,.3,'sine',.2); tone(600,1200,.35,'sine',.12,.06); },
+  beam:()=>{ tone(1600,400,.5,'sawtooth',.1); noise(.5,5000,400,.3); }, win:()=>{ [523,659,784,1047].forEach((f,i)=>tone(f,f,.28,'triangle',.2,i*.11)); }, lose:()=>{ [392,330,262].forEach((f,i)=>tone(f,f*.97,.4,'triangle',.2,i*.2)); } };
+
+// ---- HUD helpers
+const hp = {k:100, s:120}, MAX = {k:100, s:120};
+function setHp(){ for(const [id,key] of [['K','k'],['S','s']]){ const w = Math.max(0,hp[key])/MAX[key]*100+'%'; $('b'+id).style.width = w; $('g'+id).style.width = w; $('n'+id).textContent = Math.max(0,hp[key])+' / '+MAX[key]; } }
+function pop(x,y,text,col,size){ const d = document.createElement('div'); d.className = 'pop cond'; d.textContent = text; d.style.cssText = `left:${x}px;top:${y}px;font-size:${size||84}px;color:${col}`; $('pops').appendChild(d); setTimeout(()=>d.remove(),1000); }
+function flash(a){ const f = $('flash'); if(reduce) return; f.style.transition = 'none'; f.style.opacity = a; requestAnimationFrame(()=>{ f.style.transition = 'opacity .28s'; f.style.opacity = 0; }); }
+function hurt(a, dmg, opt){ opt = opt||{}; hp[a===K?'k':'s'] -= dmg; setHp(); a.flash = 1; shake = Math.max(shake, opt.shake||12); hitStop(opt.stop||80);
+  const dir = a===K ? -1 : 1; tween(.1, p => { a.x = dir*lerp(0,opt.push||44,out3(p)); a.rot = dir*lerp(0,5,out3(p)); }).then(()=>tween(.36, p => { a.x = dir*lerp(opt.push||44,0,io(p)); a.rot = dir*lerp(5,0,io(p)); }));
+  tween(.22, p => { a.flash = 1-p; }); }
+
+// ---- the moves
+let busy = false, judgeCd = 0, guard = false, over = false;
+async function knightSlash(){ $('round').textContent = 'Dawn Slash';
+  await tween(.16, p => { K.x = lerp(0,-34,out3(p)); K.rot = lerp(0,-5,p); K.sx = lerp(1,.96,p); });
+  sfx.whoosh();
+  await tween(.14, p => { K.x = lerp(-34,285,in2(p)); K.rot = lerp(-5,7,p); K.sx = lerp(.96,1.06,p); K.sy = lerp(1,1.03,p); trails.push({img:K.el,x:K.x,l:0}); });
+  slashFx(930,430,230,-2.2,1.0,'#FFE27A'); slashFx(950,450,180,2.6,-.4,'#fff'); burstFx(960,430,'#fff'); spark(960,430,46,'#FFE27A',900,.5,900); ringFx(960,430,30,260,'#FFE27A');
+  sfx.hit(); hurt(S, 34, {shake:16, stop:95}); pop(1010,250,'34','#FFE27A');
+  await wait(.3);
+  await tween(.34, p => { K.x = lerp(285,0,io(p)); K.rot = lerp(7,0,p); K.sx = lerp(1.06,1,p); K.sy = lerp(1.03,1,p); });
+}
+async function knightAegis(){ $('round').textContent = 'Aegis'; guard = true; sfx.shield(); domeFx(2.6); ringFx(470,470,40,320,'#FFE27A',.5,8);
+  await tween(.3, p => { K.glow = out3(p); K.y = lerp(0,-10,out3(p)); K.sx = K.sy = lerp(1,1.03,out3(p)); }); await wait(.2); }
+async function knightJudgment(){ $('round').textContent = 'Judgment';
+  sfx.cast(); spark(430,700,30,'#FFE27A',260,.9,-500);
+  await tween(.5, p => { K.glow = p; K.y = lerp(0,-26,out3(p)); K.sx = K.sy = lerp(1,1.05,out3(p)); });
+  pillarFx(1010); await wait(.25); sfx.beam();
+  await wait(.02); flash(.85); burstFx(1010,480,'#fff',14,190); ringFx(1010,640,40,420,'#FFE27A',.6,16); ringFx(1010,640,20,260,'#fff',.45,10); spark(1010,560,90,'#FFE27A',1300,.7,1100); spark(1010,560,40,'#fff',700,.5,600);
+  sfx.big(); hurt(S, 58, {shake:28, stop:150, push:80}); pop(1010,210,'58','#fff',130); pop(1090,330,'Crit!','#FFE27A',54);
+  await wait(.45);
+  await tween(.3, p => { K.glow = 1-p; K.y = lerp(-26,0,io(p)); K.sx = K.sy = lerp(1.05,1,p); });
+}
+async function sorcHex(){ $('round').textContent = 'Hex Bolt'; sfx.cast(); runeFx(880,380,.95);
+  await tween(.5, p => { S.glow = p; S.x = lerp(0,16,out3(p)); S.y = lerp(0,-16,out3(p)); S.rot = lerp(0,3,out3(p)); if(Math.random()<.5) parts.push({x:880+(Math.random()-.5)*260,y:380+(Math.random()-.5)*260,vx:0,vy:0,l:0,m:.35,s:4,c:'#6FF0E0',g:0,st:0,to:[880,380]}); });
+  tween(.16, p => { S.x = lerp(16,-22,out3(p)); S.rot = lerp(3,-4,out3(p)); }).then(()=>tween(.4, p => { S.x = lerp(-22,0,io(p)); S.y = lerp(-16,0,io(p)); S.rot = lerp(-4,0,io(p)); S.glow = 1-p; }));
+  const tx = guard ? 690 : 440, ty = guard ? 400 : 430; let hits = 0;
+  await new Promise(res => { [0,1,2].forEach(i => wait(i*.11).then(() => { sfx.zap(); orb(880,380,tx,ty+(i-1)*70,[120,-90,40][i],.3, () => {
+    if(guard){ sfx.block(); burstFx(tx,ty+(i-1)*70,'#FFE27A',7,80); spark(tx,ty+(i-1)*70,16,'#FFE27A',500,.4,600); ringFx(tx,ty+(i-1)*70,10,90,'#fff',.25,6); shake = Math.max(shake,4); }
+    else { sfx.hit(); burstFx(tx,ty+(i-1)*70,'#6FF0E0',8,90); spark(tx,ty+(i-1)*70,22,'#6FF0E0',700,.45,700); hurt(K, 8, {shake:9, stop:45, push:26}); }
+    if(++hits===3){ if(guard){ hp.k -= 4; setHp(); pop(560,260,'Blocked','#FFE27A',70); pop(470,360,'4','#fff',50); } else pop(430,250,'24','#6FF0E0'); res(); } }); })); });
+  if(guard){ guard = false; await tween(.3, p => { K.glow = 1-p; K.y = lerp(-10,0,p); K.sx = K.sy = lerp(1.03,1,p); }); }
+  await wait(.35);
+}
+async function finish(win){ over = true; $('round').textContent = win ? 'Morwenna falls' : 'Ysolde falls'; const a = win ? S : K, dir = win ? 1 : -1;
+  await tween(.7, p => { a.gray = p; a.y = lerp(0,40,in2(p)); a.rot = dir*lerp(0,9,in2(p)); a.alpha = lerp(1,.55,p); });
+  $('endT').textContent = win ? 'Victory' : 'Defeat'; $('end').style.display = 'flex'; win ? sfx.win() : sfx.lose(); if(win) spark(720,380,120,'#FFE27A',900,1.4,500); }
+function buttons(){ const off = busy || over; $('aSlash').disabled = off; $('aAegis').disabled = off; $('aJudge').disabled = off || judgeCd>0; $('jSub').textContent = judgeCd>0 ? 'Ready next turn' : 'Heavy strike for 58'; }
+async function act(kind){ if(busy || over) return; audio(); busy = true; buttons();
+  if(kind==='slash') await knightSlash(); else if(kind==='aegis') await knightAegis(); else { await knightJudgment(); }
+  judgeCd = kind==='judge' ? 1 : Math.max(0, judgeCd-1);
+  if(hp.s<=0){ await finish(true); } else { await wait(.3); await sorcHex(); if(hp.k<=0) await finish(false); else $('round').textContent = 'Your move'; }
+  busy = false; buttons(); snap(); }
+function reset(){ hp.k = 100; hp.s = 120; judgeCd = 0; over = false; guard = false; for(const a of [K,S]) Object.assign(a,{x:0,y:0,rot:0,sx:1,sy:1,flash:0,glow:0,alpha:1,gray:0}); $('end').style.display = 'none'; $('round').textContent = 'Your move'; setHp(); buttons(); snap(); }
+$('aSlash').onclick = () => act('slash'); $('aAegis').onclick = () => act('aegis'); $('aJudge').onclick = () => act('judge'); $('again').onclick = () => { audio(); reset(); };
+$('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? 'Muted' : 'Sound'; };
+window.__act = act; window.__reset = reset;
+
+// ---- frame loop
+let moteT = 0;
+const MANUAL = location.search.includes('manual'); // test hook: frames advanced by window.__tick
+function frame(t){ requestAnimationFrame(frame); if(MANUAL) return; const real = Math.min(.05,(t-last)/1000); last = t; tick(real, t < stopUntil ? 0 : real*SPEED); }
+window.__tick = s => tick(s, s);
+function tick(real, dt){ now += real;
+  for(let i=tweens.length-1;i>=0;i--){ const w = tweens[i]; w.t += dt; const p = Math.min(1, w.t/w.dur); w.fn(w.ease(p)); if(p>=1){ tweens.splice(i,1); w.res(); } }
+  pose(K, now); pose(S, now);
+  shake *= Math.pow(.0009, real); if(shake<.3) shake = 0;
+  shakeEl.style.transform = shake && !reduce ? `translate(${(Math.random()-.5)*2*shake}px,${(Math.random()-.5)*2*shake}px)` : '';
+  g.clearRect(0,0,1440,900); g.globalCompositeOperation = 'lighter';
+  for(let i=trails.length-1;i>=0;i--){ const tr = trails[i]; tr.l += dt; if(tr.l>.16){ trails.splice(i,1); continue; } g.globalAlpha = .22*(1-tr.l/.16); g.drawImage(tr.img, 250+tr.x, 130, 361, 660); }
+  for(let i=fxs.length-1;i>=0;i--){ const f = fxs[i]; f.t += dt; const p = Math.min(1,f.t/f.dur); g.save(); f.draw(p); g.restore(); if(p>=1){ fxs.splice(i,1); if(f.done) f.done(); } }
+  moteT += real; if(!reduce && moteT>.14){ moteT = 0; mote(); }
+  for(let i=parts.length-1;i>=0;i--){ const q = parts[i]; q.l += dt; if(q.l>=q.m){ parts.splice(i,1); continue; }
+    if(q.to){ q.x = lerp(q.x,q.to[0],.16); q.y = lerp(q.y,q.to[1],.16); } else { q.vy += q.g*dt; q.vx *= 1-1.6*dt; q.vy *= 1-1.6*dt; q.x += q.vx*dt; q.y += q.vy*dt; }
+    const a = 1-q.l/q.m; g.globalAlpha = q.st ? a : a*.8; g.fillStyle = g.strokeStyle = q.c;
+    if(q.st){ g.lineWidth = q.s*a+.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(q.x,q.y); g.lineTo(q.x-q.vx*.035,q.y-q.vy*.035); g.stroke(); }
+    else { g.beginPath(); g.arc(q.x,q.y,q.s*(.4+a*.6),0,6.283); g.fill(); } }
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
+
+// ---- keep the fight's state across a page update
+function snap(){ try{ window.claude?.hot?.snapshot(()=>({k:hp.k,s:hp.s,cd:judgeCd})); }catch(e){} }
+function start(d){ if(d && d.k>0 && d.s>0){ hp.k = d.k; hp.s = d.s; judgeCd = d.cd|0; } setHp(); buttons(); requestAnimationFrame(frame); }
+if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
