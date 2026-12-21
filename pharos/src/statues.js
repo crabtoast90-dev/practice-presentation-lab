@@ -20,7 +20,7 @@ function figure(kind) {
     // long robe: crossed pleats falling from the belt, one knee pushing through
     const t = max(0, min(1, (1.04 - y) / 1.04)), pl = tri(a * 7 + sin(y * 2.6 + 1) * .9) * .6 + tri(a * 13 + y * 2.2) * .28, R = (.150 + .13 * t * t + .055 * t) * W; const rob = (hypot(x, z * 1.16) - R - (pl - .4) * .070 * t) * .74;
     let d = max(rob, y - 1.07, -y); d = sm(d, max(cap(x, y, z, [.085, .95, .05], [.115, .52, .165], .085, .075), -y), .07); d = sm(d, max(cap(x, y, z, [.115, .52, .165], [.10, .06, .13], .07, .055), -y), .09);
-    d = sm(d, max(rob - .026, abs(y - .10) - .036, -z - .1), .008);
+    d = sm(d, max(rob - .028, y - .138, -y), .008);
     let tor = ell(x, y, z, 0, 1.115, 0, .168 * W, .16, .125); tor = sm(tor, ell(x, y, z, 0, 1.30, .004, .202 * W, .195, .140), .06); for (const s of [-1, 1]) { tor = sm(tor, cap(x, y, z, [s * .02, 1.53, -.015], [s * .19 * W, 1.435, -.01], .052, .058), .05); tor = sm(tor, sph(x, y, z, s * .215 * W, 1.405, 0, .080), .045); } if (kind !== 'anvil') tor -= (tri(x * 34 + sin(y * 9) * 1.1) - .5) * .026 * max(0, min(1, (1.42 - y) * 8)) * (z > -.05 ? 1 : 0); d = sm(d, tor, .03);
     d = sm(d, cap(x, y, z, [0, 1.45, -.01], [0, 1.60, .005], .054, .050), .035);
     const bt = hypot(x, z * 1.24) - .176 * W; d = min(d, max(abs(bt) - .018, abs(y - 1.045) - .030)); d = min(d, max(abs(bt) - .025, abs(abs(y - 1.045) - .028) - .006)); d = min(d, box(x, y, z, 0, 1.045, .152 * W, .038, .040, .016, .008));
