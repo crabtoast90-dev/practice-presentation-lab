@@ -163,3 +163,18 @@ Each fal page states only the "Commercial use" licence badge; none spells out fu
 Loop check (`audio/music-check.txt`, each loop decoded and played twice end to end): all 8 loops decode to their exact length (laptop and phone check), no click at any seam, no loudness step over 1 dB, all at -16 LUFS with peaks between -2 and -7 dBFS. Two seams are worth an ear (the beat reads weaker across the seam, or the sound change there is the biggest in the track): menu A and menu B.
 
 Scores (Brian, bar 4.0): pending.
+## Arena: combined battle screen (test 5, 2026-12-21)
+Question: the layers each passed alone (pose swaps 4.2 on the battlefield, comic HUD 4.1/4.2). Together on one screen, does the whole still read as good enough to ship (bar 4.0)? Page: **Arena** link in the tab bar (`arena.html`): one 5-vs-5 battle (knights left, sorceresses right, back row of three at 0.27 scale, front row of two at 0.33), an illustrated backdrop with parallax, haze and light in code, the comic interface (top strip with round and timer, a card per fighter with portrait, health and charge, a featured-unit panel, damage numbers, win/loss banner), the existing effects plus a knockout beat (freeze, flash, speed lines, punch-in, K.O.! stamp).
+
+measure | value
+--- | ---
+dollars | $0.07 of the $3 (backdrop: Nano Banana 3 Edit, 1 attempt of 3 allowed, kept)
+agent minutes | ~32 (1 session)
+Brian minutes | scoring only
+check | full battle in 46.5 s on laptop and phone: 40 actions, 64 hits all on the attacker's strike or release drawing with the target in recoil; knockouts 4 knights / 5 sorceresses; victory banner; no interface box overlapping another or a unit's feet. Over 8 seeds the knights win 6, every battle has knockouts on both sides.
+speed | cloud (no GPU, software graphics) over 10 s of fighting: laptop size 59.4-59.7 fps average (worst second 56-57), phone size 60; the page's own work is 0.2 ms of the 16.7 ms frame. Light shafts as a live soft mask cost ~10 fps in software and were replaced by a small pre-made picture. Real laptop number to confirm with `arena.html?debug`.
+
+Score (Brian, 2026-12-21; bar 4.0): **whole screen look 4.2, clears the bar.** Brian: "I'd give the whole screen 4.2, it looks pretty good, with weeks or months to polish this could definitely look appealing and alive!"
+
+Verdict: **the combined screen holds the bar**: the layers do not drag each other down (4.2, the same as the battlefield alone). First thing to change: the sorceress's muted poses (her 3.4 from the battlefield still shows when ten units fight); then a bigger field on a portrait phone.
+
