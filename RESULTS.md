@@ -238,3 +238,12 @@ Notes held back until scoring: Atlas kept the painting style and the layout of t
 
 Verdict against the pass rules: **2D passes narrowly** (both sets clear 4.0; Atlas beats the control by 0.1, one person, one scoring, so close to a tie). **3D passes on looks and the fight area, fails on speed** (laggy on Brian's device; no fps number given; the light version was not scored).
 Recommendation (Claude's, not yet ruled on by Brian): **park both.** 2D: use Nano Banana 3 Edit by default, 2 pictures per keeper against 6 and about $0.09 each. 3D: look again only if a game needs a walkable 3D place, starting with whether the light version runs smoothly.
+
+## Academy UI, Vesper Hall (2026-12-22)
+
+version | look (Brian) | dollars | Claude min | what decided it
+--- | --- | --- | --- | ---
+First draft (`academy/`) | 4.6 (first given as 4.7) | $0 | 28 | loved overall; the payoff "was lacking"
+Second version (`academy-v2/`) | 4.7 | $0 | about 40 (the log tool counted 21) | "This payoff is quite good, I especially liked the class point rankings animation"
+
+A fresh Claude judge, comparing them blind before the last small fixes, gave 3.4 and 4.4: same winner, much wider gap than Brian's.
