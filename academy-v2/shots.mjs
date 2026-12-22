@@ -1,0 +1,20 @@
+// node shots.mjs [url] : plays the flow like a player and saves screenshots (settled and mid-animation) to shots/
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import fs from 'fs';
+const url = process.argv[2] || 'http://localhost:5180/index.html', out = 'shots'; fs.mkdirSync(out, { recursive: true });
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1200 } });
+const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => errs.push('FAILED ' + r.url()));
+const shot = n => p.screenshot({ path: `${out}/${n}.png` }), wait = ms => p.waitForTimeout(ms);
+const idle = () => p.waitForFunction(() => !window.__ui.G.busy && document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity || a.effect?.getTiming().duration > 20000 || a.effect?.target?.closest?.('.astro,.breath') || a.animationName), null, { timeout: 8000 }).catch(() => {});
+await p.goto(url); await p.waitForFunction(() => window.__ui && document.querySelector('.roster')); await wait(1400); await shot('1-house');
+await p.hover('[data-hot=isolde]'); await wait(80); await shot('1b-house-swap-mid'); await wait(700); await shot('1c-house-isolde');
+await p.click('[data-hot=seraphine]'); await wait(110); await shot('2a-wipe-mid'); await wait(230); await shot('2b-enter-mid'); await wait(1200); await shot('2-student');
+await p.keyboard.press('e'); await wait(150); await shot('2c-step-mid'); await wait(900); await shot('2d-student-aurelie');
+await p.keyboard.press('q'); await wait(900);
+await p.keyboard.press('b'); await wait(1500); await shot('3-pair');
+await p.click('[data-b=liane]'); await wait(200); await shot('3b-swapB-mid'); await wait(900); await shot('3c-pair-liane');
+await p.click('[data-b=aurelie]'); await wait(900);
+const s = await p.$('#seal'); const bx = await s.boundingBox(); await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.mouse.down(); await wait(500); await shot('4a-hold'); await wait(480); await shot('4b-pay-flash'); await p.mouse.up(); await wait(250); await shot('4c-pay-350'); await wait(350); await shot('4d-pay-700'); await wait(600); await shot('4e-pay-1300'); await wait(1300); await shot('4f-pay-2600'); await wait(1500); await shot('4g-pay-end');
+await p.keyboard.press('Enter'); await wait(1500); await shot('5-house-after');
+console.log(JSON.stringify(await p.evaluate(() => window.__ui.state())));
+console.log(errs.length ? 'ERRORS\n' + errs.join('\n') : 'no errors'); await b.close();

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper Hall, second version</title>
+<meta name="claude:search" content="A three-screen game interface prototype for a night-time magic academy. Browse a house of ten fellows and its standing, open one fellow's page with stats, abilities and family line, then compare two fellows and seal a bond rite with a big payoff moment. Dark ceremonial look with gold astrolabe rings over a moonlit castle campus; anime character art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=block">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <div id="stage" data-screen="house">
+    <div id="bgs"></div>
+    <canvas id="motes" ></canvas>
+    <div id="view"></div>
+    <header id="top"></header>
+    <div id="hints"></div>
+    <div id="band"></div>
+    <div id="wipe"><div class="sweep"><div class="ink2"></div><div class="ink"><i class="e1"></i><i class="e2"></i><i class="e3"></i></div></div><div class="word"></div></div>
+    <div id="flash"></div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
