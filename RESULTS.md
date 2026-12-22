@@ -240,3 +240,28 @@ Update (Brian, 2026-12-22, with the second Atlas brief): the courtyard scored **
 
 Verdict against the pass rules: **2D passes narrowly** (both sets clear 4.0; Atlas beats the control by 0.1, one person, one scoring, so close to a tie). **3D passes on looks and the fight area, fails on speed** (laggy on Brian's device; no fps number given; the light version was not scored).
 Recommendation (Claude's, not yet ruled on by Brian): **park both.** 2D: use Nano Banana 3 Edit by default, 2 pictures per keeper against 6 and about $0.09 each. 3D: look again only if a game needs a walkable 3D place, starting with whether the light version runs smoothly.
+
+## Atlas test 2: varied, colorful scenes (2026-12-22)
+Question: does Atlas hold the courtyard's quality (look 4.4, 165 fps on Brian's laptop) on varied, colorful scenes? Pages: `world.html?scene=city` and `world.html?scene=valley` (Scene button cycles; C shows the concept picture beside the scene). Same method as the courtyard: concept painting -> camera and depth -> 24 generated views with depth -> draft -> one high-quality scene; light version = the draft; walk map from the depth views.
+
+ | neon city | lakeside valley
+--- | --- | ---
+concept attempts | 2, picked 1 (clearest crossing, most sign colors) | 2, picked 1 (bridge, stream and shrine steps give the most depth)
+Atlas attempts | 1 camera read, 24 views (2 requests), 1 draft, 1 high-quality: no retries | same
+walkable | ~230 m2: the street and crossing, ~10.5 x 22 m | ~235 m2: the meadow, ~17 x 21 m, lake and stream walled off
+file size | sharp 32.3 MB (2,000,000 dots), light 8.5 MB | sharp 33.2 MB, light 8.7 MB
+time | draft ~1.5 min, high-quality ~18 min | draft ~1 min, high-quality ~18 min
+cost | $0.07 fal + $5.50 Atlas + unpriced camera read and views | same
+frame rate | not measurable here (no graphics card); same dot count as the courtyard, so expect about the same | same
+
+What held up: colors match the concepts closely in both (no drift to brown or green); signs stay sharp with abstract symbols and no readable words; balconies, awnings, fruit crates, barrels, lanterns, the bridge railing and the shrine's roof and lantern are crisp at walking distance; looking back past the start and at the far ends the places still hold together (Atlas invented a believable continuation of the street and the meadow); the 1.75 m figure is human-sized against doors and shrine steps.
+
+What broke, and where:
+- City, wet pavement: the concept's colored neon reflections in the puddles are gone. The puddles became dark stains on the cobbles, with only a few specks of color. Splats cannot do mirror reflections that change as you move.
+- City, thin things: the cables and lantern strings are mostly gone, so the lanterns float. The pagoda is darker and less golden than in the concept.
+- Valley, leaves up close: within a metre or two, the pink and yellow trees show dark streaks across the leaves. Flowers at your feet are soft.
+- Valley, distance: the mountains and sky look soft and painterly, like a backdrop. Fine at a glance, flat when you stare.
+- Both: the drafts (light version) are blurry up close; the sharp version is clearly better, as with the courtyard.
+
+Credit: unknown whether paid or free. The API does not report balances, and the usage page (https://atlas.worldlabs.ai/settings/usage/developer) needs Brian's login. No credit was bought and no payment was added. If it was free or trial credit, the licence allows personal, non-commercial use only (see the courtyard section).
+Effort: one agent session, ~1 h 15 min including the two ~18-minute waits; Brian's minutes: none so far.

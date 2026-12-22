@@ -1,0 +1,67 @@
+{
+ "webhookUrl": null,
+ "purgeContentOnOperationCompletion": null,
+ "cameras": {
+  "strategy": "manual_anchors",
+  "anchors": [
+   [
+    0.0,
+    0.9,
+    -5.1
+   ],
+   [
+    -2.0,
+    0.9,
+    -3.5
+   ],
+   [
+    2.0,
+    0.9,
+    -3.5
+   ],
+   [
+    -2.0,
+    0.9,
+    -6.8
+   ],
+   [
+    2.0,
+    0.9,
+    -6.8
+   ],
+   [
+    0.0,
+    2.2,
+    -5.1
+   ],
+   [
+    0.0,
+    0.8,
+    0.0
+   ],
+   [
+    0.0,
+    0.8,
+    2.5
+   ],
+   [
+    0.0,
+    0.8,
+    5.5
+   ]
+  ]
+ },
+ "advancedOptions": null,
+ "orientedBoundingBox": null,
+ "targetFaces": 300000,
+ "textureMode": "image_texture",
+ "textureSize": 4096,
+ "colliderBoxes": {
+  "targetBoxes": 200,
+  "heightAlignVoxels": 1.0
+ },
+ "splatAsset": {
+  "assetId": "asset_c08b297a31fbbbff7a3f1d0963b8ed91",
+  "url": null
+ }
+}

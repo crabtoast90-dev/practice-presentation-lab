@@ -1,0 +1,20 @@
+{
+ "id": "9f33a4ca99e74b45ac98e6e0b20fd7b5",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.posedImages2Splats.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "posedImages2Splats",
+  "taskVersion": "v1"
+ },
+ "response": {
+  "draftSplat": null,
+  "refinedSplats": {
+   "2000000": {
+    "assetId": "asset_c020b81e324591753cff520a2ae36b11",
+    "file": "refinedSplats_2000000.spz"
+   }
+  }
+ }
+}

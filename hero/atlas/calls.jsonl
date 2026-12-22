@@ -8,3 +8,13 @@
 {"at": "2026-12-21 21:18:26", "task": "posedImages2Splats", "id": "eb0b68b53ced4328b3254f59035146a5", "out": "hero/atlas/b/draft-2", "note": "DRAFT $0.50"}
 {"at": "2026-12-21 21:20:17", "task": "posedImages2Splats", "id": "d9a48e516be84aaaa0ed964525d79c24", "out": "hero/atlas/b/refined-1", "note": "REFINED $5.00"}
 {"at": "2026-12-21 21:39:10", "task": "splats2Mesh", "id": "b0b1733ad5044364b435925c01bb48b3", "out": "hero/atlas/b/mesh-1", "note": "mesh of the refined scene"}
+{"at": "2026-12-22 01:08:25", "task": "images2PosedRGBD", "id": "d3ad3d34b0594e4fb782291215a44a54", "out": "hero/atlas/city/pose", "note": "concept camera and depth"}
+{"at": "2026-12-22 01:08:25", "task": "images2PosedRGBD", "id": "1e85e49c6b9249a4b6aa7a156b579364", "out": "hero/atlas/valley/pose", "note": "concept camera and depth"}
+{"at": "2026-12-22 01:09:38", "task": "atlasGenerate", "id": "26350863fd9a45f3918b8cffc2054332", "out": "hero/atlas/city/views-1", "note": "14 views around the fight area with depth"}
+{"at": "2026-12-22 01:09:38", "task": "atlasGenerate", "id": "910fc02dfa6f45df8540be45f97a6758", "out": "hero/atlas/valley/views-1", "note": "14 views around the fight area with depth"}
+{"at": "2026-12-22 01:10:42", "task": "atlasGenerate", "id": "839f5e11a4b54d51b7764a23da116ca4", "out": "hero/atlas/valley/views-2", "note": "10 more views: edges, corners, landmark"}
+{"at": "2026-12-22 01:10:42", "task": "atlasGenerate", "id": "2be5c4bc112f4600b1496d9f12465d5d", "out": "hero/atlas/city/views-2", "note": "10 more views: edges, corners, landmark"}
+{"at": "2026-12-22 01:11:35", "task": "posedImages2Splats", "id": "a12e79a266b24b0fa08bd11579580e9d", "out": "hero/atlas/valley/draft", "note": "DRAFT $0.50"}
+{"at": "2026-12-22 01:11:35", "task": "posedImages2Splats", "id": "dce7390f974c4c6995154cd2542a208c", "out": "hero/atlas/city/draft", "note": "DRAFT $0.50"}
+{"at": "2026-12-22 01:15:22", "task": "posedImages2Splats", "id": "9c1e3b5870a9428582a41e7e3f9fe7c0", "out": "hero/atlas/city/refined", "note": "REFINED $5.00"}
+{"at": "2026-12-22 01:15:22", "task": "posedImages2Splats", "id": "9f33a4ca99e74b45ac98e6e0b20fd7b5", "out": "hero/atlas/valley/refined", "note": "REFINED $5.00"}

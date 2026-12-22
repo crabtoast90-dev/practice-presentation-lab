@@ -1,0 +1,382 @@
+{
+ "contextFrames": [
+  {
+   "imageAsset": {
+    "assetId": "asset_57b4a6033c9a474d84fa3cb014467094"
+   },
+   "camera": {
+    "extrinsics": {
+     "coordinateSystem": "rub",
+     "position": [
+      0.0,
+      2.288297653198242,
+      0.0
+     ],
+     "quaternion": [
+      0.06999318938073769,
+      0.00010562966379230006,
+      -0.001505439040785039,
+      0.9975463277141472
+     ]
+    },
+    "intrinsics": {
+     "cx": 640.0,
+     "cy": 360.0,
+     "fx": 719.4336547851562,
+     "fy": 719.4336547851562,
+     "height": 720,
+     "width": 1280
+    }
+   },
+   "depth": {
+    "depthAsset": {
+     "assetId": "asset_26d174fc1ee1df06c84a159ec869c39c"
+    }
+   }
+  }
+ ],
+ "targetCameras": [
+  {
+   "extrinsics": {
+    "position": [
+     1.1480502970952693,
+     2.3,
+     -14.77163859753386
+    ],
+    "quaternion": [
+     -0.024496681899926234,
+     -0.19502946087036468,
+     -0.0048726929896607445,
+     0.9804793107615974
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     2.77163859753386,
+     2.3,
+     -13.148050297095269
+    ],
+    "quaternion": [
+     -0.020767284143636874,
+     -0.5553969151400463,
+     -0.013876255632378334,
+     0.8312102237652292
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     2.77163859753386,
+     2.3,
+     -10.851949702904731
+    ],
+    "quaternion": [
+     -0.013876255632378338,
+     -0.8312102237652291,
+     -0.02076728414363687,
+     0.5553969151400464
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     1.1480502970952697,
+     2.3,
+     -9.22836140246614
+    ],
+    "quaternion": [
+     -0.004872692989660749,
+     -0.9804793107615974,
+     -0.02449668189992624,
+     0.1950294608703648
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -1.148050297095269,
+     2.3,
+     -9.22836140246614
+    ],
+    "quaternion": [
+     -0.004872692989660742,
+     0.9804793107615974,
+     0.024496681899926234,
+     0.19502946087036457
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -2.7716385975338604,
+     2.3,
+     -10.851949702904731
+    ],
+    "quaternion": [
+     -0.013876255632378343,
+     0.831210223765229,
+     0.020767284143636867,
+     0.5553969151400466
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -2.77163859753386,
+     2.3,
+     -13.14805029709527
+    ],
+    "quaternion": [
+     -0.020767284143636874,
+     0.5553969151400463,
+     0.013876255632378334,
+     0.8312102237652292
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -1.1480502970952686,
+     2.3,
+     -14.77163859753386
+    ],
+    "quaternion": [
+     -0.024496681899926234,
+     0.19502946087036463,
+     0.004872692989660744,
+     0.9804793107615974
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     0.0,
+     5.659999999999999,
+     -5.3999999999999995
+    ],
+    "quaternion": [
+     -0.3387381384592813,
+     0.0,
+     0.0,
+     0.9408806903923264
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     6.6000000000000005,
+     5.659999999999999,
+     -12.0
+    ],
+    "quaternion": [
+     -0.23952403475106548,
+     0.6653031164638944,
+     0.23952403475106543,
+     0.6653031164638945
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     0.0,
+     5.659999999999999,
+     -18.6
+    ],
+    "quaternion": [
+     -2.0741728850664585e-17,
+     0.9408806903923265,
+     0.33873813845928125,
+     5.761232629342572e-17
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -6.6000000000000005,
+     5.659999999999999,
+     -12.0
+    ],
+    "quaternion": [
+     -0.23952403475106548,
+     -0.6653031164638944,
+     -0.23952403475106543,
+     0.6653031164638945
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     0.0,
+     2.3,
+     -8.1
+    ],
+    "quaternion": [
+     -5.515755575574666e-19,
+     0.9999594279335837,
+     0.009007912451843177,
+     6.122985563480409e-17
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     0.0,
+     2.3,
+     -15.9
+    ],
+    "quaternion": [
+     0.0,
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600,
+    "fy": 600,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  }
+ ],
+ "prompt": "A stylized hand-painted fantasy game environment at night just after rain: a wide open cobblestone street crossing, empty, wet stones and puddles reflecting the lights, surrounded on every side by three- and four-storey half-timbered, red lacquered, plaster and brick buildings with green copper roofs, small balconies with plants, glowing shop signs in many colours made only of abstract shapes and symbols, paper lanterns on strings, tangled cables overhead, market stalls with striped awnings and fruit crates. A tall glowing pagoda tower rises above the roofs at the far end. Deep blue night sky. No people, no text.",
+ "enhancePrompt": true,
+ "returnDepth": true,
+ "modelParameters": {
+  "seed": 42
+ }
+}

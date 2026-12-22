@@ -1,0 +1,591 @@
+{
+ "id": "910fc02dfa6f45df8540be45f97a6758",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.atlasGenerate.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "atlasGenerate",
+  "taskVersion": "v1"
+ },
+ "response": {
+  "frames": [
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.5307337294603591,
+       3.2,
+       -18.695518130045148
+      ],
+      "quaternion": [
+       -0.01838003509969943,
+       -0.19505606191352565,
+       -0.003656016294202422,
+       0.980613043236412
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_d3adbe8b59be896bbc6ed0d15553534a",
+      "file": "frames00_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_43c771001cf329671c991746075d1bb4",
+      "file": "frames00_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_de715d88f59adeee87f5e60056e5d968",
+     "file": "frames00_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       2.695518130045147,
+       3.2,
+       -16.53073372946036
+      ],
+      "quaternion": [
+       -0.01558184137120327,
+       -0.5554726685018468,
+       -0.010411453543685178,
+       0.8313235966830411
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_d691c6adb6f59ef9238aa33f66c918d1",
+      "file": "frames01_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_75f5ca326f2e0d85b4a365d5adec6ba2",
+      "file": "frames01_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_f3ece7b5bcfc2abbdafb54046a1595ce",
+     "file": "frames01_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       2.695518130045147,
+       3.2,
+       -13.469266270539642
+      ],
+      "quaternion": [
+       -0.010411453543685181,
+       -0.831323596683041,
+       -0.015581841371203272,
+       0.555472668501847
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_dd0652b5b6d0a0d6d8a51dd77aa82a23",
+      "file": "frames02_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_03a029b3c19ecb3cf0241730a7dcffa7",
+      "file": "frames02_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_012eb96a69cfd52ea8e5de0ac1e67bf2",
+     "file": "frames02_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.5307337294603596,
+       3.2,
+       -11.304481869954852
+      ],
+      "quaternion": [
+       -0.003656016294202423,
+       -0.980613043236412,
+       -0.01838003509969943,
+       0.1950560619135257
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_26d007d2d701b89208bc08d71d44325b",
+      "file": "frames03_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_23ad32ccfc87de57d7bf0f44377adb78",
+      "file": "frames03_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_b977779945ab3d45e79c5405c59ccc2f",
+     "file": "frames03_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -2.5307337294603585,
+       3.2,
+       -11.304481869954852
+      ],
+      "quaternion": [
+       -0.003656016294202422,
+       0.980613043236412,
+       0.018380035099699425,
+       0.1950560619135257
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_d3d00a24437459a5b0c4f26e9d2e6334",
+      "file": "frames04_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_17bc672c54a1d1205f9e4168c5e1a11a",
+      "file": "frames04_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_b0fe9eead3feecf10e9fb1265c10a2c6",
+     "file": "frames04_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -4.695518130045148,
+       3.2,
+       -13.469266270539642
+      ],
+      "quaternion": [
+       -0.010411453543685186,
+       0.8313235966830409,
+       0.015581841371203269,
+       0.5554726685018472
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_c47bc29988fcc5e6d3a518b9b72009af",
+      "file": "frames05_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_15f4751a77f8f2b6e4279f452ef518df",
+      "file": "frames05_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_c46b5ee5870e0d464e040bf24edc88dc",
+     "file": "frames05_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -4.695518130045146,
+       3.2,
+       -16.53073372946036
+      ],
+      "quaternion": [
+       -0.01558184137120327,
+       0.5554726685018468,
+       0.010411453543685178,
+       0.8313235966830411
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_d1e6ace39be6de46c1eeeb714416769d",
+      "file": "frames06_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_5362caa997e4e769c77a33391708514f",
+      "file": "frames06_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_4ecf3dda42d45fb8f81fa7ced8e74e0e",
+     "file": "frames06_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -2.5307337294603585,
+       3.2,
+       -18.695518130045148
+      ],
+      "quaternion": [
+       -0.01838003509969943,
+       0.19505606191352556,
+       0.0036560162942024205,
+       0.980613043236412
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_bf005ef910fe12b7929b5fe61ab42da1",
+      "file": "frames07_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_98b2de82c39296d41e69506624490ba9",
+      "file": "frames07_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_2e33611f4e1e3ac985eefc70da685e1a",
+     "file": "frames07_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.0,
+       7.040000000000001,
+       -6.199999999999999
+      ],
+      "quaternion": [
+       -0.30353509593184647,
+       0.0,
+       0.0,
+       0.9528202587779318
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_fcca332b1b1ee10fc6f23c32a35aa2e5",
+      "file": "frames08_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_5a936907145197728f70225d66d22667",
+      "file": "frames08_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_3ca0db5201c848e56bbbffe9d65de61e",
+     "file": "frames08_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       7.800000000000001,
+       7.040000000000001,
+       -15.0
+      ],
+      "quaternion": [
+       -0.2146317246615179,
+       0.6737456662337965,
+       0.21463172466151786,
+       0.6737456662337966
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_6a60ba34ea896b4d81349884f6fa5ad1",
+      "file": "frames09_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_33e8540aba8b97081399d580f3e78b66",
+      "file": "frames09_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_dc996b8d744199b11ed2efc618e236a1",
+     "file": "frames09_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.0,
+       7.040000000000001,
+       -23.8
+      ],
+      "quaternion": [
+       -1.858616418309103e-17,
+       0.9528202587779318,
+       0.30353509593184647,
+       5.834341400375734e-17
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_8e3f892f21da05b1ba30f21160ad92c3",
+      "file": "frames10_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_e90585834fee3a5414df2d72bf8ec74c",
+      "file": "frames10_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_40117f9720ee5ce36087548435422779",
+     "file": "frames10_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -9.8,
+       7.040000000000001,
+       -15.0
+      ],
+      "quaternion": [
+       -0.2146317246615179,
+       -0.6737456662337965,
+       -0.21463172466151786,
+       0.6737456662337966
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_f44bb7d050fe94ff776de71f37530d7e",
+      "file": "frames11_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_c1117070d439470558e5e63cb95f6819",
+      "file": "frames11_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_00c8d66bc60227ccb3dc5f7e6a5be88f",
+     "file": "frames11_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.0,
+       3.2,
+       -9.8
+      ],
+      "quaternion": [
+       -4.1370369744489026e-19,
+       0.9999771759845204,
+       0.006756294104274423,
+       6.123094238949262e-17
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_ccacc3c8c831cb9ee8c9e4eed96ce5bb",
+      "file": "frames12_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_bf2aee8433a96fde85296fcd787c2ea2",
+      "file": "frames12_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_2cc1a1cc32842fedcd9d7a2dc10894ae",
+     "file": "frames12_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.0,
+       3.2,
+       -20.2
+      ],
+      "quaternion": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_fe67ceb9a53104914ee8511796187c20",
+      "file": "frames13_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_f127090f6ed7c66181608e80ae3afc7b",
+      "file": "frames13_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_951524901098104491015011d55be7fc",
+     "file": "frames13_imageAsset.jpg"
+    },
+    "maskAsset": null
+   }
+  ],
+  "promptUsed": "{\"tags\":[\"hand-painted style\",\"fantasy environment\",\"japanese landscape\",\"autumnal valley\",\"shrine pavilion\"],\"short_caption\":\"A stylized, hand-painted fantasy clearing featuring a vermilion shrine pavilion and a red arched bridge nestled in a vibrant valley of colorful trees and snowy mountains.\",\"long_caption\":\"This stylized hand-painted fantasy scene depicts a broad lakeside meadow in a valley during a warm late afternoon. The open flat clearing is covered in short green grass and surrounded by a dense variety of trees in vivid crimson, gold, pink, and blue-green. A small vermilion shrine pavilion with a teal-tiled roof sits atop a stone platform, with stone steps leading towards the central grassy area. To one side, a turquoise stream flows from a larger lake, crossed by a curved red wooden arched bridge. Patches of purple, white, and orange wildflowers grow near small boulders scattered along the water's edge. In the far distance, blue-violet mountains with snow-capped peaks rise under a soft, cloud-filled sky illuminated by golden hour light. The environment is devoid of people, maintaining a serene and still atmosphere.\",\"style_and_atmosphere\":\"The style is a hand-painted 3D fantasy game environment with clean, illustrative textures and soft outlines. The atmosphere is peaceful and idealistic, characterized by saturated colors and a tranquil nature setting.\",\"lighting\":\"Warm late-afternoon sunlight casts gentle, directional light across the grassy clearing, creating soft shadows and a golden glow. The sky is filled with light orange and yellow hues from the sun low on the horizon.\",\"key_subjects_and_objects\":\"The shrine pavilion is a small wooden structure with bright vermilion pillars and a multi-tiered teal roof, positioned on a raised stone terrace with several steps. A red wooden bridge with a distinct arch and railings spans the turquoise stream. The trees are varied: maples have deep crimson leaves, ginkgos are vibrant yellow-gold, blossom trees are a soft pink, and pines are a dark blue-green. In the meadow, clusters of tall purple lavender-like flowers, white daisies, and orange poppies are scattered in the grass. Large, smooth grey boulders are embedded along the banks of the turquoise water. The distant mountains are jagged and layered in shades of blue and violet with white snow on their upper ridges.\",\"environment_and_layout\":\"The scene is set in a valley clearing with a large, flat grassy meadow at the center. A turquoise lake and connecting stream define one border of the open space. The shrine sits on a stone foundation at the base of a rocky hillside. The entire clearing is enclosed by a ring of colorful deciduous and coniferous trees. Behind the immediate valley, several tiers of mountain ranges extend to the horizon. Ground surfaces include short grass, stone steps, and rocky water banks.\",\"visible_progression\":\"no clear progression is visible across the set.\",\"text_and_ocr\":{\"verbatim_strings\":[],\"notes\":\"none\"},\"artifacts_and_overlays\":\"none\"}",
+  "requestId": "18d8c03f-922e-4cef-89f0-91513de5a8ff"
+ }
+}

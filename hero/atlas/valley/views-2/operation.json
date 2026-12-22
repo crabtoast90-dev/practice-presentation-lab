@@ -1,0 +1,427 @@
+{
+ "id": "839f5e11a4b54d51b7764a23da116ca4",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.atlasGenerate.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "atlasGenerate",
+  "taskVersion": "v1"
+ },
+ "response": {
+  "frames": [
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       3.2,
+       -2.0
+      ],
+      "quaternion": [
+       -6.559478490972339e-19,
+       0.9999426201541863,
+       0.010712441326820603,
+       6.12288264551421e-17
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_7048e34080e0978af78fcafc760e5541",
+      "file": "frames00_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_f8d83fe938087027c4d2698b3f391d3a",
+      "file": "frames00_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_ca1706f1ad61d987c74a7c481f6f0f8e",
+     "file": "frames00_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       4.0,
+       3.2,
+       -4.0
+      ],
+      "quaternion": [
+       -0.004741816517080993,
+       -0.9485766371701683,
+       -0.014225449551242978,
+       0.31619221239005607
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_11c25d73e84bc4ffdddf212753fa7fba",
+      "file": "frames01_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_d55c6f7a341effbdba98cf99f28ecbaa",
+      "file": "frames01_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_73a7e6fe1d75b9e6a5c5e56e8aaadeea",
+     "file": "frames01_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -4.0,
+       3.2,
+       -4.0
+      ],
+      "quaternion": [
+       -0.004741816517080993,
+       0.9485766371701683,
+       0.014225449551242978,
+       0.31619221239005607
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_69b00291ac5938cc004832ba5d1cbc39",
+      "file": "frames02_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_4295ca08fdf2bf62ac802a52a05fcc02",
+      "file": "frames02_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_f3bea7531d7897644ad31d9bc0ca86e0",
+     "file": "frames02_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -6.0,
+       3.2,
+       -12.0
+      ],
+      "quaternion": [
+       -0.06896267230460981,
+       0.4229237343874909,
+       0.032300387915614424,
+       0.9029597718950978
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_f8fa6ccb99561a712852f7d242f82306",
+      "file": "frames03_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_723fa57c38f6e63008198939117480a3",
+      "file": "frames03_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_d6871f9386cf68db31bad686edbaea61",
+     "file": "frames03_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -5.0,
+       3.2,
+       -19.0
+      ],
+      "quaternion": [
+       -0.04985400882793389,
+       0.6449937263058714,
+       0.04223268134262984,
+       0.7613895661594418
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_e28a9c0dbfee563d3b754a7383b3cdae",
+      "file": "frames04_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_7e326888168b8e6f8e25c5f348ef695a",
+      "file": "frames04_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_77d5182af7688e688c03cf94306d0bf5",
+     "file": "frames04_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       5.0,
+       3.2,
+       -10.0
+      ],
+      "quaternion": [
+       -0.027367058111034074,
+       -0.6018415922523476,
+       -0.02064301059608366,
+       0.7978794445773348
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_ebed6c11f2ea5e840f0f3cacce33b0b4",
+      "file": "frames05_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_b511d62098f84ed4e808a902b6c6e1c3",
+      "file": "frames05_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_4cd4dc8efdf891120937c25b50a945d5",
+     "file": "frames05_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       5.0,
+       3.2,
+       -21.0
+      ],
+      "quaternion": [
+       -0.028942778535899456,
+       -0.4239387138144522,
+       -0.01355607233339159,
+       0.9051267952076448
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_905ce05b19df82147d9786547bf7ccee",
+      "file": "frames06_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_cb0cff0ea3fc4120dafa59397cabed5c",
+      "file": "frames06_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_2392224a35fd7a155819398a89343aba",
+     "file": "frames06_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.0,
+       3.2,
+       -22.0
+      ],
+      "quaternion": [
+       0.03120433877773609,
+       0.0,
+       0.0,
+       0.9995130260489076
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_71b601a97acab82a486adcd13a453c9c",
+      "file": "frames07_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_59ae959aada20dd6f5be94f0848f505b",
+      "file": "frames07_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_dfb645254c312185c99c548ffd28626a",
+     "file": "frames07_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       3.0,
+       3.2,
+       -25.0
+      ],
+      "quaternion": [
+       0.0,
+       0.3826834323650898,
+       0.0,
+       0.9238795325112867
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_db99b2c662312bfc2b9856d043be01f0",
+      "file": "frames08_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_0048951bd2bc52ec5ca89a61b2a8f122",
+      "file": "frames08_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_b34d59eeead35a38a2cc12c563f28e37",
+     "file": "frames08_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.0,
+       4.2,
+       -10.0
+      ],
+      "quaternion": [
+       0.006227767483903071,
+       0.03742045786869687,
+       -0.0002332137836599076,
+       0.9992801758547973
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_99bd65927cba9a9db95780e344a8667d",
+      "file": "frames09_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_8617ff8060f6b43ad192334c83a917f9",
+      "file": "frames09_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_96c1241b184504475955a229f7e1c224",
+     "file": "frames09_imageAsset.jpg"
+    },
+    "maskAsset": null
+   }
+  ],
+  "promptUsed": "{\"tags\":[\"stylized game art\",\"fantasy landscape\",\"shrine\",\"vermilion pavilion\",\"blossom trees\",\"autumn foliage\",\"arched wooden bridge\",\"turquoise lake\",\"snowy mountains\",\"late afternoon sun\"],\"short_caption\":\"A stylized fantasy valley features a vermilion shrine, a red arched bridge, and a turquoise lake surrounded by vibrant trees under a golden-hour sky.\",\"long_caption\":\"This stylized hand-painted fantasy environment depicts a serene lakeside valley during the late afternoon. A small vermilion shrine pavilion with a teal curved roof sits atop a stone platform, accessible by short stone steps. Adjacent to a clear turquoise stream, a red wooden arched bridge connects grassy paths. The meadow is ringed by a diverse array of colorful trees, including crimson maples, golden ginkgos, pink blossom trees, and blue-green pines. Flower beds containing purple lupines, white daisies, and orange poppies are scattered across the lush green grass. In the distance, blue-violet mountains with snow-capped peaks rise toward a warm sky filled with soft, sun-drenched clouds. The entire scene is bathed in a consistent golden light that highlights the vibrant, painterly textures of the landscape.\",\"style_and_atmosphere\":\"The style is a hand-painted 3D render typical of modern stylized fantasy video games. The atmosphere is peaceful and ethereal, characterized by saturated colors and a warm, welcoming visual tone.\",\"lighting\":\"Warm, late-afternoon sunlight originates from a low angle, casting soft shadows and bathing the environment in a golden glow. The sky features warm, orange-tinted highlights on the clouds.\",\"key_subjects_and_objects\":\"The shrine is a small, ornate pavilion constructed from vermilion-painted wood with a decorative teal-tiled roof and white accents. A red wooden arched bridge spans the turquoise stream, featuring a slatted walkway and simple railings with dark post caps. Several pink blossom trees in full bloom are positioned near the water's edge, their gnarled brown trunks supporting dense canopies of soft pink flowers. Crimson maples and golden ginkgo trees provide high-contrast splashes of red and yellow foliage throughout the valley. Blue-green pines and darker evergreen trees are interspersed among the deciduous varieties. Stone lanterns stand on the platform of the shrine, while various stone steps and paved paths mark the travelable surfaces of the meadow.\",\"environment_and_layout\":\"The environment is a flat meadow valley surrounded by tiered rocky cliffs and rolling hills. A turquoise lake dominates one area, fed by a stream that winds through the grassy terrain. Snowy, blue-violet mountains form a distant perimeter around the entire valley. The ground is covered in thick green grass, broken up by patches of dirt paths and stone-paved walkways. Clustered flower beds in shades of purple, orange, and white are situated near rocks and at the base of trees. The shrine is positioned on a raised stone foundation at the base of a rocky incline, overlooking the central meadow and stream.\",\"visible_progression\":\"no clear progression is visible across the set.\",\"text_and_ocr\":{\"verbatim_strings\":[],\"notes\":\"none\"},\"artifacts_and_overlays\":\"none\"}",
+  "requestId": "7c9e934d-3cdd-4ca0-9c1a-c18c3638bc6a"
+ }
+}

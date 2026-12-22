@@ -1,0 +1,19 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab7614d/Xkv2q30LKgjEvA2piY_EJ_rg1KGyBC.png",
+   "content_type": "image/png",
+   "file_name": "Xkv2q30LKgjEvA2piY_EJ_rg1KGyBC.png",
+   "file_size": null,
+   "width": 2720,
+   "height": 1530
+  }
+ ],
+ "description": "",
+ "usage": {
+  "input_tokens": 236,
+  "output_text_tokens": 891,
+  "output_image_tokens": 1680,
+  "cost": 0.067571517
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "webhookUrl": null,
+ "purgeContentOnOperationCompletion": null,
+ "base64Outputs": false,
+ "frames": [
+  {
+   "imageAsset": {
+    "assetId": "asset_a42d58f3018349e7b8ace2876b663cee",
+    "url": null
+   },
+   "maskAsset": null,
+   "camera": null,
+   "depth": null
+  }
+ ],
+ "canonicalizeToFirstFrame": false,
+ "targetResolution": [
+  1280,
+  720
+ ],
+ "refinePoses": false
+}

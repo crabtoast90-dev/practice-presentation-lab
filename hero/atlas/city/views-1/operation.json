@@ -1,0 +1,591 @@
+{
+ "id": "26350863fd9a45f3918b8cffc2054332",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.atlasGenerate.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "atlasGenerate",
+  "taskVersion": "v1"
+ },
+ "response": {
+  "frames": [
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       1.1480502970952693,
+       2.3,
+       -14.77163859753386
+      ],
+      "quaternion": [
+       -0.024496681899926234,
+       -0.19502946087036468,
+       -0.0048726929896607445,
+       0.9804793107615974
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_9bd7e41eefa4fd98856519dc2f098d1a",
+      "file": "frames00_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_33d35ea16dd51d0c50d15afac346f6cb",
+      "file": "frames00_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_b52069d4d469264e28f7839773b97b61",
+     "file": "frames00_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       2.77163859753386,
+       2.3,
+       -13.148050297095269
+      ],
+      "quaternion": [
+       -0.020767284143636874,
+       -0.5553969151400463,
+       -0.013876255632378334,
+       0.8312102237652292
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_ab195f033a5a5c11ddd23afccb669503",
+      "file": "frames01_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_5d428b3bb69d88ced1806d79d873efc9",
+      "file": "frames01_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_c3982b822ab92d7f95bc0568bb45d219",
+     "file": "frames01_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       2.77163859753386,
+       2.3,
+       -10.851949702904731
+      ],
+      "quaternion": [
+       -0.013876255632378338,
+       -0.8312102237652291,
+       -0.02076728414363687,
+       0.5553969151400464
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_7b2b04fd23500408fa1e55c72559b285",
+      "file": "frames02_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_0e9ecf4b15bc29afb2299c7c049913e5",
+      "file": "frames02_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_d37e37045dd29a360283c6f93f584260",
+     "file": "frames02_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       1.1480502970952697,
+       2.3,
+       -9.22836140246614
+      ],
+      "quaternion": [
+       -0.004872692989660749,
+       -0.9804793107615974,
+       -0.02449668189992624,
+       0.1950294608703648
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_8e54c49bb333dfba86035675e9044e94",
+      "file": "frames03_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_5fc44f8923400d453d7aec6cd988f8f8",
+      "file": "frames03_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_9d519a93801414746c15d557de373716",
+     "file": "frames03_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.148050297095269,
+       2.3,
+       -9.22836140246614
+      ],
+      "quaternion": [
+       -0.004872692989660742,
+       0.9804793107615974,
+       0.024496681899926234,
+       0.19502946087036457
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_8122d51559145b21c0cf21a695e1ca76",
+      "file": "frames04_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_da9da434face8f8349b9a548d244640e",
+      "file": "frames04_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_448c690c449702918053d5a24cb00b2c",
+     "file": "frames04_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -2.7716385975338604,
+       2.3,
+       -10.851949702904731
+      ],
+      "quaternion": [
+       -0.013876255632378343,
+       0.831210223765229,
+       0.020767284143636867,
+       0.5553969151400466
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_51dfea6ab7dd28dcbc81ebbe8e628301",
+      "file": "frames05_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_18a923b1d39d72eb98d1e76e270f38b8",
+      "file": "frames05_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_e2a1a56cf57c5ddfbcc42ab874816074",
+     "file": "frames05_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -2.77163859753386,
+       2.3,
+       -13.14805029709527
+      ],
+      "quaternion": [
+       -0.020767284143636874,
+       0.5553969151400463,
+       0.013876255632378334,
+       0.8312102237652292
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_3c8191837d3ca114ddccff81738a22eb",
+      "file": "frames06_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_774f48ddf156939a0d2c9963dafe9765",
+      "file": "frames06_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_8053f2e752fac56f0f484f9d1d7464a6",
+     "file": "frames06_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -1.1480502970952686,
+       2.3,
+       -14.77163859753386
+      ],
+      "quaternion": [
+       -0.024496681899926234,
+       0.19502946087036463,
+       0.004872692989660744,
+       0.9804793107615974
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_9b77c7010bc31a6cdfcda2e132531f0d",
+      "file": "frames07_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_8b278105b5577fc0b823d21935c96980",
+      "file": "frames07_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_03a92c3fc515c5c9c8506f08fc427093",
+     "file": "frames07_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       5.659999999999999,
+       -5.3999999999999995
+      ],
+      "quaternion": [
+       -0.3387381384592813,
+       0.0,
+       0.0,
+       0.9408806903923264
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_f5a728b508aed74abdd91f795aa83079",
+      "file": "frames08_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_609862f24e1f62bcbbe5716cc93f566c",
+      "file": "frames08_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_5eb9344cfaca13f4b3ba189f74963b7a",
+     "file": "frames08_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       6.6000000000000005,
+       5.659999999999999,
+       -12.0
+      ],
+      "quaternion": [
+       -0.23952403475106548,
+       0.6653031164638944,
+       0.23952403475106543,
+       0.6653031164638945
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_273a42789c9af9f7f593dba1bca90f73",
+      "file": "frames09_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_147ac8d8c580df341a9353473e552094",
+      "file": "frames09_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_222c5b39f1eb0a45cba3ec9a89ab356a",
+     "file": "frames09_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       5.659999999999999,
+       -18.6
+      ],
+      "quaternion": [
+       -2.0741728850664585e-17,
+       0.9408806903923265,
+       0.33873813845928125,
+       5.761232629342572e-17
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_de038718bc6d1ecaeb1d5208b3478b47",
+      "file": "frames10_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_5aea9af5bd5915cb44bd0951c9220959",
+      "file": "frames10_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_c0e0d84a877876a920cec909836466ed",
+     "file": "frames10_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -6.6000000000000005,
+       5.659999999999999,
+       -12.0
+      ],
+      "quaternion": [
+       -0.23952403475106548,
+       -0.6653031164638944,
+       -0.23952403475106543,
+       0.6653031164638945
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_a129d9cfc3a4c87460561e0c30af73e1",
+      "file": "frames11_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_86f6d553de210e26ce09b71eaf4519c0",
+      "file": "frames11_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_3f0e4d25849d6f7e15002939fed89af8",
+     "file": "frames11_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       2.3,
+       -8.1
+      ],
+      "quaternion": [
+       -5.515755575574666e-19,
+       0.9999594279335837,
+       0.009007912451843177,
+       6.122985563480409e-17
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_238128b426919e2e6cb285aca7a44eb6",
+      "file": "frames12_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_1b4fbf8f4c0908034f338f0ea091e61b",
+      "file": "frames12_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_b458737c26b51d75bd5a13b8b6785f73",
+     "file": "frames12_imageAsset.jpg"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       2.3,
+       -15.9
+      ],
+      "quaternion": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "intrinsics": {
+      "cx": 640.0,
+      "cy": 360.0,
+      "fx": 600.0,
+      "fy": 600.0,
+      "height": 720,
+      "width": 1280
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_665bbae29dd0c9b953a07ab5684341ab",
+      "file": "frames13_depth_confidenceAsset.png"
+     },
+     "depthAsset": {
+      "assetId": "asset_646e2a8b16f9fcd9ebf6cc31b924ef38",
+      "file": "frames13_depth_depthAsset.exr"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_4ff5a243e867f40ef8bdc9fcc97c13d3",
+     "file": "frames13_imageAsset.jpg"
+    },
+    "maskAsset": null
+   }
+  ],
+  "promptUsed": "{\"tags\":[\"fantasy game environment\",\"hand-painted style\",\"cobblestone street\",\"nighttime\",\"after rain\",\"pagoda tower\",\"half-timbered buildings\",\"neon signs\",\"market stalls\",\"wet pavement\"],\"short_caption\":\"A stylized fantasy game environment features a wide, empty cobblestone intersection at night, with wet surfaces reflecting colorful neon signs and paper lanterns.\",\"long_caption\":\"The scene is a hand-painted fantasy game environment at night, moments after a rainfall has left the cobblestone streets slick and reflective. Puddles on the ground mirror the vibrant glow of various neon shop signs and hanging paper lanterns. Tall, three- to four-storey buildings with half-timbered frames, red lacquered accents, and green copper roofs line the intersection. Market stalls with striped awnings are stocked with crates of fruit, situated along the stone sidewalks. A network of tangled cables and strings of lanterns crisscross above the streets. At the far end of the thoroughfare, a massive, multi-tiered pagoda tower rises into the deep blue night sky, its windows glowing with warm light. The atmosphere is quiet and still, with no characters present in the view.\",\"style_and_atmosphere\":\"The style is a hand-painted 3D fantasy game environment with a cinematic quality. The atmosphere is calm and evocative, characterized by the clean, empty streets of a stylized town after a rainstorm.\",\"lighting\":\"The lighting is complex, primarily sourced from colorful neon shop signs in pink, cyan, green, and orange, as well as warm yellow paper lanterns. These multiple light sources create soft pools of color and detailed reflections on the wet cobblestones and buildings.\",\"key_subjects_and_objects\":\"The buildings are constructed from plaster, brick, and half-timbered wood, featuring red lacquer details and weathered green copper roofs. Glowing neon signs attached to the building facades display abstract symbols and geometric shapes rather than readable text. Several market stalls are positioned along the street edges, featuring wooden carts and crates filled with apples and oranges under striped canvas awnings. Tangled black power cables and strings of round, warm-toned paper lanterns hang across the streets between the upper storeys. A tall, central pagoda tower stands as a major landmark, possessing at least eight visible tiers with lit windows and a sharp finial on top. Smaller details include potted plants on balconies, wooden doors with circular handles, and drain pipes on the building exteriors.\",\"environment_and_layout\":\"The layout is a wide cobblestone street intersection in a densely packed town. The ground is paved with irregular gray stones, punctuated by shallow puddles that reflect the surrounding lights. Buildings of varying heights flank the streets, creating a sense of verticality. The sky above is a deep indigo blue with soft, dark clouds. The space is organized into a main central crossing that leads toward the distant pagoda.\",\"visible_progression\":\"no clear progression is visible across the set.\",\"text_and_ocr\":{\"verbatim_strings\":[],\"notes\":\"none\"},\"artifacts_and_overlays\":\"none\"}",
+  "requestId": "c83ba87c-01a2-4c6f-8019-f3059388e2cb"
+ }
+}

@@ -1,0 +1,390 @@
+{
+ "webhookUrl": null,
+ "purgeContentOnOperationCompletion": null,
+ "base64Outputs": false,
+ "contextFrames": [
+  {
+   "imageAsset": {
+    "assetId": "asset_1754011474abcf71a637a67847c1e9f5",
+    "url": null
+   },
+   "maskAsset": null,
+   "camera": {
+    "extrinsics": {
+     "position": [
+      0.0,
+      0.8168075680732727,
+      0.0
+     ],
+     "quaternion": [
+      0.007895583537173937,
+      1.790581141409239e-05,
+      -0.0022677494860998248,
+      0.999966257806861
+     ],
+     "coordinateSystem": "rub"
+    },
+    "intrinsics": {
+     "fx": 630.5475463867188,
+     "fy": 630.5475463867188,
+     "cx": 640.0,
+     "cy": 360.0,
+     "width": 1280,
+     "height": 720
+    }
+   },
+   "depth": {
+    "confidenceAsset": null,
+    "depthAsset": {
+     "assetId": "asset_d2399c5c1853bc0e7ff58a99d2528630",
+     "url": null
+    }
+   }
+  }
+ ],
+ "targetCameras": [
+  {
+   "extrinsics": {
+    "position": [
+     0.8801718944397064,
+     0.85,
+     -2.9750770752240405
+    ],
+    "quaternion": [
+     -0.021306323137936827,
+     0.19504428299118273,
+     0.004238091175522998,
+     0.9805538265949427
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     2.124922924775959,
+     0.85,
+     -4.219828105560293
+    ],
+    "quaternion": [
+     -0.01806262858248615,
+     0.5554391249689686,
+     0.01206906256348779,
+     0.8312733952384355
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     2.124922924775959,
+     0.85,
+     -5.980171894439706
+    ],
+    "quaternion": [
+     -0.012069062563487798,
+     0.8312733952384354,
+     0.018062628582486154,
+     0.5554391249689689
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     0.8801718944397067,
+     0.85,
+     -7.224922924775958
+    ],
+    "quaternion": [
+     -0.004238091175523001,
+     0.9805538265949427,
+     0.021306323137936834,
+     0.1950442829911828
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -0.8801718944397062,
+     0.85,
+     -7.224922924775959
+    ],
+    "quaternion": [
+     -0.004238091175522999,
+     -0.9805538265949427,
+     -0.021306323137936827,
+     0.1950442829911828
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -2.1249229247759596,
+     0.85,
+     -5.980171894439706
+    ],
+    "quaternion": [
+     -0.012069062563487793,
+     -0.8312733952384354,
+     -0.01806262858248615,
+     0.5554391249689689
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -2.124922924775959,
+     0.85,
+     -4.219828105560293
+    ],
+    "quaternion": [
+     -0.01806262858248615,
+     -0.5554391249689686,
+     -0.01206906256348779,
+     0.8312733952384355
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -0.8801718944397059,
+     0.85,
+     -2.97507707522404
+    ],
+    "quaternion": [
+     -0.021306323137936827,
+     -0.19504428299118262,
+     -0.004238091175522996,
+     0.9805538265949427
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     0.0,
+     2.3,
+     -2.8999999999999995
+    ],
+    "quaternion": [
+     -0.36059667677618457,
+     -0.0,
+     -0.0,
+     0.9327218431547382
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     2.6,
+     2.3,
+     -5.1
+    ],
+    "quaternion": [
+     -0.22769278144870989,
+     0.6694445438392563,
+     0.22769278144870983,
+     0.6694445438392564
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     3.1840816777831187e-16,
+     2.3,
+     -7.3
+    ],
+    "quaternion": [
+     -2.2080178299856358e-17,
+     0.9327218431547382,
+     0.36059667677618457,
+     5.711274098571348e-17
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     -2.6,
+     2.3,
+     -5.1
+    ],
+    "quaternion": [
+     -0.22769278144870989,
+     -0.6694445438392563,
+     -0.22769278144870983,
+     0.6694445438392564
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     0.0,
+     1.0,
+     -3.6
+    ],
+    "quaternion": [
+     0.1601822430069672,
+     0.0,
+     -0.0,
+     0.9870874576374967
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "extrinsics": {
+    "position": [
+     0.0,
+     1.0,
+     -6.6
+    ],
+    "quaternion": [
+     3.2662865153698232e-18,
+     0.9985762749834909,
+     -0.05334250687861903,
+     6.114516194315096e-17
+    ],
+    "coordinateSystem": "rub"
+   },
+   "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+   }
+  }
+ ],
+ "prompt": "A stylized hand-painted fantasy game environment: an ancient temple courtyard completely enclosed on all sides by tall sandstone walls, carved pillars and cliff rock. A colossal seated stone lion guardian with a glowing turquoise crystal in its chest stands at one end; opposite it is a tall stone gateway with a closed carved stone door. A broad flat circular flagstone plaza with a carved ring pattern fills the middle, empty. Chunky solid shapes, warm late-afternoon light, a few moss patches and boulders by the walls. No people.",
+ "enhancePrompt": true,
+ "returnDepth": true,
+ "modelParameters": {
+  "seed": 42,
+  "numSteps": null
+ }
+}
