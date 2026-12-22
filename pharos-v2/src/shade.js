@@ -12,6 +12,7 @@ export const HEAD = `precision highp float;precision highp int;precision highp s
 uniform vec3 sunDir,sunCol,skyCol,gndCol,fogCol,fogSun,vmin,vsize,cameraPosition;uniform float time,night,expo,shPx,fogD,bounce,hq;uniform sampler2DShadow shadowMap;uniform mat4 shadowMat;uniform sampler3D vol,volDir;uniform sampler2DArray texA,texB;uniform sampler2D atlas,skyDay,skyNight,nz;
 layout(location=0) out vec4 outC;`;
 export const LIGHT = `
+#define TS vec2(textureSize(texB,0).xy)
 float shadow(vec3 p,vec3 n){vec4 q=shadowMat*vec4(p+n*(.05+.24*(1.-clamp(dot(n,sunDir),0.,1.)))+sunDir*.04,1.);vec3 s=q.xyz*.5+.5;if(s.x<.002||s.y<.002||s.x>.998||s.y>.998||s.z>1.)return 1.;
  float r=shPx*1.15,a=texture(shadowMap,s+vec3(r,.4*r,0.))+texture(shadowMap,s+vec3(-r,-.4*r,0.))+texture(shadowMap,s+vec3(-.4*r,r,0.))+texture(shadowMap,s+vec3(.4*r,-r,0.));return a*.25;}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
@@ -61,7 +62,7 @@ void main(){vec3 p=position;vec3 n=normal.xyz;C=color;
 export function materials() {
   const mk = (fs, defs, o = {}) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, ...(o.u || {}) }, defines: defs, vertexShader: VERT, fragmentShader: fs, side: o.side ?? THREE.FrontSide, alphaToCoverage: !!o.a2c, transparent: false });
   const solidF = HEAD + `in vec3 P;in vec3 G;in vec2 T;in vec4 C;flat in vec4 F;in float D;` + LIGHT + `
-  void main(){vec3 g=normalize(G);float l=mod(floor(F.x+.5),32.);vec2 uv=T,ux=dFdx(T),uy=dFdy(T);vec3 V=P-cameraPosition;V/=D;float occ=1.;
+  void main(){vec3 g=normalize(G);float l=mod(floor(F.x+.5),32.);vec2 uv=T,ux=dFdx(T),uy=dFdy(T);vec3 V=P-cameraPosition;V/=D;float occ=1.;vec2 lx=ux*TS,ly=uy*TS;float l1=dot(lx,lx),l2=dot(ly,ly),lodH=max(0.,.25*log2(max(l1*l2,1e-6))+.15*log2(max(l1,l2)/max(min(l1,l2),1e-6)+1.));
 #ifdef SHINE
    vec3 gu,gv;uvFrame(g,dFdx(P),dFdy(P),ux,uy,gu,gv);vec4 a=texture(texA,vec3(uv,l)),b=texture(texB,vec3(uv,l));vec4 v,w;air(P,g,v,w);vec2 nm=(b.xy*2.-1.)*(1.-smoothstep(40.,160.,D)*.6);
    if(l==14.){vec3 N=normalize(g+normalize(gu)*nm.x+normalize(gv)*nm.y);float pat=a.g*a.g;float rnd=fract(F.w*.61803);vec3 R=reflect(V,normalize(mix(g,N,.35)));float fr=.10+.75*pow(1.-max(0.,dot(-V,g)),4.);
@@ -73,10 +74,11 @@ float on=step(.24,rnd),in2=texture(nz,T*1.15+rnd*7.).g,low=C.g*2.;vec3 hue=mix(v
    bool cut=l<1.5||l==4.||l==5.,stone=l<2.5||l==4.||l==5.||l==12.||l==16.;vec3 gu,gv;uvFrame(g,dFdx(P),dFdy(P),ux,uy,gu,gv);
 #ifdef NEAR
    if((cut||l==3.)&&D<9.){ // close up the joints are really sunk: slide the picture by its own height, then let the stones shade the gaps
-     float k=smoothstep(9.,5.,D),dp=(l==3.?.030:l==5.?.040:.034)*k;vec3 dn=V/max(.38,-dot(V,g));float h=texture(texB,vec3(uv,l)).z;uv+=vec2(dot(gu,dn),dot(gv,dn))*dp*(.75-h);
-     float sl=dot(sunDir,g);if(sl>.05&&hq>.5&&D<7.){vec3 sd=(sunDir-g*sl)/max(sl,.35);h=texture(texB,vec3(uv,l)).z;float h2=texture(texB,vec3(uv+vec2(dot(gu,sd),dot(gv,sd))*dp*.45,l)).z;occ=1.-.75*k*clamp((h2-h-.06)*4.,0.,1.);}}
+     float k=smoothstep(9.,5.,D),dp=(l==3.?.030:l==5.?.040:.034)*k;vec3 dn=V/max(.38,-dot(V,g));float h=textureLod(texB,vec3(uv,l),lodH).z;uv+=vec2(dot(gu,dn),dot(gv,dn))*dp*(.75-h);
+     float sl=dot(sunDir,g);if(sl>.05&&hq>.5&&D<7.){vec3 sd=(sunDir-g*sl)/max(sl,.35);float h2=textureLod(texB,vec3(uv+vec2(dot(gu,sd),dot(gv,sd))*dp*.45,l),lodH).z;occ=1.-.75*k*clamp((h2-h-.06)*4.,0.,1.);}}
 #endif
-   vec4 a=texture(texA,vec3(uv,l)),b=texture(texB,vec3(uv,l));vec3 alb=a.rgb*a.rgb*C.rgb*2.;vec4 v,w;air(P,g,v,w);
+   vec4 a=texture(texA,vec3(uv,l)),b=textureLod(texB,vec3(uv,l),lodH);
+   vec3 alb=a.rgb*a.rgb*C.rgb*2.;vec4 v,w;air(P,g,v,w);
    vec2 nm=(b.xy*2.-1.)*(1.-smoothstep(40.,160.,D)*.6);
    float up=clamp(g.y,0.,1.),wallK=1.-abs(g.y),ha=max((w.a-.25)*12.-1.1*g.y,0.);
    vec3 m=texture(nz,(up>.7?P.xz:vec2(P.x+P.z,P.y))*.045).rgb,m2=texture(nz,up>.7?P.xz*.19:vec2((P.x+P.z)*.23,P.y*.055)).rgb;float k=(m.r-.25)*2.,rough=a.a,ao=C.a;

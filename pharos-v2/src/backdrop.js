@@ -31,14 +31,16 @@ uniform sampler2D farT;
 vec4 nq(vec2 u){vec4 t=texture(nz,u);return t*t;} // the weather map is stored square-rooted
 vec4 tri(vec3 p,vec3 w){return nq(p.zy)*w.x+nq(p.xz)*w.y+nq(p.xy)*w.z;}
 vec3 dent(vec3 p,vec3 n,vec3 w,float k){float e=.0045;vec3 c=(nq(p.zy).rgb*w.x+nq(p.xz).rgb*w.y+nq(p.xy).rgb*w.z);float h=c.r,hx=tri(p+vec3(e,0.,0.),w).r-h,hy=tri(p+vec3(0.,e,0.),w).r-h,hz=tri(p+vec3(0.,0.,e),w).r-h;vec3 g=vec3(hx,hy,hz);g-=n*dot(g,n);return normalize(n-g*k);}
+vec2 dom(vec3 p,vec3 w){return w.x>w.z&&w.x>w.y?p.zy:w.z>w.y?p.xy:p.xz;}
+vec3 dent1(vec3 p,vec3 n,vec3 w,float k){float e=.0045;bool X=w.x>w.z&&w.x>w.y,Z=!X&&w.z>w.y;vec2 u=dom(p,w);float h=nq(u).r,a=nq(u+vec2(e,0.)).r-h,b=nq(u+vec2(0.,e)).r-h;vec3 g=X?vec3(0.,b,a):Z?vec3(a,b,0.):vec3(a,0.,b);g-=n*dot(g,n);return normalize(n-g*k);}
 vec3 farShade(vec3 P,out float fogless){vec4 H=texture(farT,P.xz/${FARS.toFixed(1)}+.5);vec2 q=H.rg*2.-1.;vec3 n=vec3(q.x,sqrt(max(.02,1.-dot(q,q))),q.y);float sh=mix(H.b,H.a,step(.5,night));vec3 g=n;
  vec3 a=nq(P.xz*.0016).rgb,b=nq(P.xz*.0091+.3).rgb,f=nq(P.xz*.036).rgb;vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;
- float st=smoothstep(.86,.66,n.y+(a.b-.47)*.22);n=dent(P*.0031,n,w,mix(2.,9.,st));n=dent(P.zyx*.0143+.2,n,w.zyx,mix(1.2,6.,st));
+ float st=smoothstep(.86,.66,n.y+(a.b-.47)*.22);n=dent(P*.0031,n,w,mix(2.,9.,st));n=dent1(P*.0143+.2,n,w,mix(1.2,6.,st));
  float hi=P.y+(a.r-.47)*150.+(b.g-.47)*60.;
  vec3 gr=mix(vec3(.082,.102,.040),vec3(.235,.205,.098),smoothstep(.38,.60,a.g*.55+b.r*.45))*(.65+.7*b.b);
  float wood=smoothstep(.40,.47,a.b*.50+b.g*.34+f.r*.16+.05*smoothstep(-10.,60.,P.y))*(1.-smoothstep(150.,215.,hi))*smoothstep(.60,.74,g.y);
  vec3 fr=mix(vec3(.018,.034,.020),vec3(.050,.066,.026),smoothstep(.36,.62,f.g))*(.45+1.1*f.b);gr=mix(gr,mix(vec3(.115,.110,.075),vec3(.17,.155,.115),b.r),smoothstep(150.,260.,hi));gr=mix(gr,fr,wood);
- float k3=tri(P*.021+.1,w).g,ch=tri(P*.0095+.6,w).b;float gu=nq(vec2((P.x*.8+P.z*.6)*.0072,P.y*.0013)).g,bd=nq(vec2(P.y*.0105+a.r*.35,.7)).r,k1=tri(P*.0043+.4,w).g;
+ float k3=nq(dom(P*.021+.1,w)).g,ch=nq(dom(P*.0095+.6,w)).b;float gu=nq(vec2((P.x*.8+P.z*.6)*.0072,P.y*.0013)).g,bd=nq(vec2(P.y*.0105+a.r*.35,.7)).r,k1=tri(P*.0043+.4,w).g;
  vec3 rk=mix(vec3(.034,.037,.050),vec3(.168,.138,.112),clamp((a.r*.25+k1*.5+bd*.35-.33)*2.4,0.,1.))*mix(.42,1.28,smoothstep(.36,.58,gu))*mix(.55,1.35,smoothstep(.34,.60,k3))*mix(.60,1.15,smoothstep(.33,.50,ch));
  vec3 c=mix(gr,rk,max(st,smoothstep(250.,350.,hi)));
  float sn=smoothstep(235.,350.,hi+(g.y-.7)*160.)*smoothstep(.54,.66,mix(g.y,n.y,.62)+(gu-.47)*.55+(k3-.47)*.35+smoothstep(480.,850.,hi)*.13);c=mix(c,vec3(.72,.75,.82),sn);
