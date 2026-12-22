@@ -238,3 +238,13 @@ Notes held back until scoring: Atlas kept the painting style and the layout of t
 
 Verdict against the pass rules: **2D passes narrowly** (both sets clear 4.0; Atlas beats the control by 0.1, one person, one scoring, so close to a tie). **3D passes on looks and the fight area, fails on speed** (laggy on Brian's device; no fps number given; the light version was not scored).
 Recommendation (Claude's, not yet ruled on by Brian): **park both.** 2D: use Nano Banana 3 Edit by default, 2 pictures per keeper against 6 and about $0.09 each. 3D: look again only if a game needs a walkable 3D place, starting with whether the light version runs smoothly.
+
+## Quad battle look test (2026-12-22)
+
+Question: do the illustrated 2D heroes belong inside a 3D world? The arena's 5-vs-5 battle staged in the Pharos quad in front of the Great Hall, heroes as flat cards lit by the scene, ground shadows, firelight at night, fixed battle camera with drift and push-ins, gate fly-in, day/night. Private page: https://claude.ai/artifact/4CUfFVVEsVJsZ2DxLPUHtD (branch `claude/quad-battle-look`, folder `quad/`).
+
+| Look 1-5 | Brian's minutes | Agent sessions | Dollars |
+|---|---|---|---|
+| **4.3** (whole screen) | scoring only | 1 | $0 |
+
+Brian: "This definitely works and is viable." Above the arena on its painted backdrop (4.2). Still flat after the critique pass: the art's ink outline, no body shading (cards, not 3D models), subtle firelight, 2D hit effects drawn over the scene. Not measured: frame rate on a real laptop.
