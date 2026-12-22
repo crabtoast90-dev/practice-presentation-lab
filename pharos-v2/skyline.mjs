@@ -1,0 +1,4 @@
+// Prints the mountain skyline (degrees above the horizon) by bearing from the gate, the quad and the Hall steps. node skyline.mjs
+import { build } from 'esbuild'; import path from 'path';
+const o = path.resolve('a/_backdrop.mjs'); await build({ entryPoints: ['src/backdrop.js'], bundle: true, format: 'esm', outfile: o, logLevel: 'error' }); const { hills } = await import('file://' + o + '?' + Date.now());
+for (const [n, x, y, z, c] of [['gate', 0, 1.7, 160, 0], ['quad', 0, 13.7, 17, 0], ['steps', 0, 16, -33, 180]]) { const l = []; for (let a = -48; a <= 48; a += 4) { const t = (a + c) * Math.PI / 180; let m = 0, md = 0; for (let d = 500; d < 2500; d += 20) { const e = (hills(x + Math.sin(t) * d, z - Math.cos(t) * d) - y) / d; if (e > m) { m = e; md = d; } } l.push(a + ':' + Math.round(Math.atan(m) * 57.3) + '@' + md); } console.log(n.padEnd(6), l.join(' ')); }

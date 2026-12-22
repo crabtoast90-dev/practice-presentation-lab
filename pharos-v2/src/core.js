@@ -41,7 +41,7 @@ export class Builder {
   pop() { [this.m, this.det] = this.stack.pop(); return this; }
   at(x, y, z, ry, fn, s = 1, mirror = false) { this.push(x, y, z, ry, s, mirror); fn(this); this.pop(); return this; }
   world(x, y, z) { const M = this.m; return [M[0] * x + M[3] * y + M[6] * z + M[9], M[1] * x + M[4] * y + M[7] * z + M[10], M[2] * x + M[5] * y + M[8] * z + M[11]]; }
-  use(name, tint, k = 1) { const t = T[name] || [1, 1, 1]; this.layer = LAYER[name] ?? L[name]; this.metal = ['iron', 'bronze', 'gold', 'verdigris'].includes(name) ? 1 : 0; const c = tint || [1, 1, 1]; this.tint = [t[0] * c[0] * k, t[1] * c[1] * k, t[2] * c[2] * k]; this.sc = 1 / TILE[this.layer]; this.kind = 's'; return this; }
+  use(name, tint, k = 1) { const t = T[name] || [1, 1, 1]; this.layer = LAYER[name] ?? L[name]; this.metal = ['iron', 'bronze', 'gold', 'verdigris'].includes(name) ? 1 : name === 'glass' ? 1 + (this.pane = ((this.pane || 0) * 73 + 41) % 251) : 0; const c = tint || [1, 1, 1]; this.tint = [t[0] * c[0] * k, t[1] * c[1] * k, t[2] * c[2] * k]; this.sc = 1 / TILE[this.layer]; this.kind = 's'; return this; }
   save() { return { layer: this.layer, metal: this.metal, tint: this.tint, sc: this.sc, kind: this.kind, glow: this.glow }; }
   load(s) { Object.assign(this, s); return this; }
   atlas(rect, tint = [1, 1, 1]) { this.kind = 'c'; this.rect = rect; this.tint = tint; this.layer = 0; this.metal = 0; return this; }
@@ -71,13 +71,13 @@ export class Builder {
   }
   tri(a, b, c) { const n = norm(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [c[0] - a[0], c[1] - a[1], c[2] - a[2]])); return this.mesh([...a, ...b, ...c], [...n, ...n, ...n], [a[0] + a[2], a[1], b[0] + b[2], b[1], c[0] + c[2], c[1]], [0, 1, 2]); }
   // box; skip is a string of faces to leave out: any of x X y Y z Z (lower = min side)
-  box(x0, y0, z0, x1, y1, z1, skip = 'y') {
+  box(x0, y0, z0, x1, y1, z1, skip = 'y') { const O = this.layer === 4 || this.layer === 2 ? .37 : 0; // keeps a joint from running along an edge
     const P = [], N = [], U = [], I = []; const f = (n, q, uv) => { const k = P.length / 3; for (let i = 0; i < 4; i++) { P.push(...q[i]); N.push(...n); U.push(...uv[i]); } I.push(k, k + 1, k + 2, k, k + 2, k + 3); };
     if (!skip.includes('Z')) f([0, 0, 1], [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
     if (!skip.includes('z')) f([0, 0, -1], [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], [[-x1, y0], [-x0, y0], [-x0, y1], [-x1, y1]]);
     if (!skip.includes('X')) f([1, 0, 0], [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], [[-z1, y0], [-z0, y0], [-z0, y1], [-z1, y1]]);
     if (!skip.includes('x')) f([-1, 0, 0], [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], [[z0, y0], [z1, y0], [z1, y1], [z0, y1]]);
-    if (!skip.includes('Y')) f([0, 1, 0], [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], [[x0, -z1], [x1, -z1], [x1, -z0], [x0, -z0]]);
+    if (!skip.includes('Y')) f([0, 1, 0], [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], [[x0 + O, -z1 + O], [x1 + O, -z1 + O], [x1 + O, -z0 + O], [x0 + O, -z0 + O]]);
     if (!skip.includes('y')) f([0, -1, 0], [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]);
     return this.mesh(P, N, U, I);
   }
@@ -89,9 +89,9 @@ export class Builder {
     const V = r => new THREE.Vector2(r[0], r[1]), tri = THREE.ShapeUtils.triangulateShape(O.map(V), H.map(h => h.map(V))), all = [O, ...H].flat();
     const map = o.map || ((x, y, z) => [x, y, z]);
     for (const [z, s] of [[z1, 1], [z0, -1]]) {
-      if (s > 0 ? o.front === false : o.back === false) continue; const P = [], N = [], U = [], I = [];
-      for (const v of all) { P.push(...map(v[0], v[1], z)); N.push(...(o.map ? norm(sub(map(v[0], v[1], z + s), map(v[0], v[1], z))) : [0, 0, s])); U.push(o.uv ? o.uv(v[0], v[1])[0] : v[0] * s, o.uv ? o.uv(v[0], v[1])[1] : v[1]); }
-      for (const t of tri) s > 0 ? I.push(t[0], t[1], t[2]) : I.push(t[0], t[2], t[1]); this.mesh(P, N, U, I);
+      if (s > 0 ? o.front === false : o.back === false) continue; const P = [], N = [], U = [], I = [], K = this.layer === 14 && this.kind === 's' ? [] : null, lo = Math.min(...O.map(v => v[1])), hi = Math.max(...O.map(v => v[1])) + 1e-6;
+      for (const v of all) { K && K.push(1 - .5 * (v[1] - lo) / (hi - lo)); P.push(...map(v[0], v[1], z)); N.push(...(o.map ? norm(sub(map(v[0], v[1], z + s), map(v[0], v[1], z))) : [0, 0, s])); U.push(o.uv ? o.uv(v[0], v[1])[0] : v[0] * s, o.uv ? o.uv(v[0], v[1])[1] : v[1]); }
+      for (const t of tri) s > 0 ? I.push(t[0], t[1], t[2]) : I.push(t[0], t[2], t[1]); this.mesh(P, N, U, I, K);
     }
     const ring = (r, minY) => { let u = 0; for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-6) continue; if (minY !== undefined && Math.abs(a[1] - minY) < 1e-4 && Math.abs(b[1] - minY) < 1e-4) continue;
       this.quad(map(a[0], a[1], z1), map(a[0], a[1], z0), map(b[0], b[1], z0), map(b[0], b[1], z1), Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) ? [z1, a[1], z0, a[1], z0, b[1], z1, b[1]] : [u, z1, u, z0, u + l, z0, u + l, z1]); u += l; } };
