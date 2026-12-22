@@ -140,6 +140,7 @@ export class Builder {
     const n = geo.p.length / 3, uv = uvs || new Float32Array(n * 2); if (!uvs) for (let i = 0; i < n; i++) { uv[2 * i] = geo.p[3 * i] + geo.p[3 * i + 2] * .9; uv[2 * i + 1] = geo.p[3 * i + 1]; } return this.mesh(geo.p, geo.n, uv, geo.i, geo.c);
   }
   light(x, y, z, col, pow = 1, rad = 13) { const w = this.world(x, y, z); this.lights.push({ p: w, col, pow, rad }); }
+  crystal(x, y, z, s, h, m = 5) { (this.crystals ||= []).push({ p: this.world(x, y, z), s, h, m }); }
   flame(x, y, z, s = 1, tint = 0) { this.flames.push([...this.world(x, y, z), s, tint]); }
 }
 export const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

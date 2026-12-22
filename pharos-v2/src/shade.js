@@ -67,7 +67,7 @@ export function materials() {
     vec3 c=C.rgb*2.*vec3(.030,.034,.040)*(.5+pat)*(sunCol*.25+skyCol)+skyAt(vec3(R.x,abs(R.y)*.8+.12,R.z))*fr*.55*(.35+.65*v.a)*step(.2,pat);
     float on=step(.22,rnd);c+=night*F.y/255.*on*C.rgb*2.*vec3(1.25,.60,.19)*(.22+pat*.95)*(.5+.65*rnd)*(1.25-.5*smoothstep(0.,1.,fract(P.y*.21)));outC=vec4(grade(foggy(c,P)),1.);return;}
    vec3 alb=a.rgb*a.rgb*C.rgb*2.;alb*=.75+.5*texture(nz,vec2(P.x+P.z,P.y)*.19).g;vec3 N=normalize(g+normalize(gu)*nm.x+normalize(gv)*nm.y);
-   outC=vec4(grade(foggy(lit(P,alb,a.a*.8,N,g,C.a*mix(.5,1.,smoothstep(.05,.7,b.z)),1.,0.,v,w,1.),P)),1.);
+   vec3 c=lit(P,alb,a.a*.8,N,g,C.a*mix(.5,1.,smoothstep(.05,.7,b.z)),1.,0.,v,w,1.);if(F.y>0.)c+=C.rgb*C.rgb*F.y/255.*mix(.05,.85,night)*(.8+.2*sin(time*.9-length(P.xz)*.7));outC=vec4(grade(foggy(c,P)),1.);
 #else
    bool cut=l<1.5||l==4.||l==5.,stone=l<2.5||l==4.||l==5.||l==12.||l==16.;vec3 gu,gv;uvFrame(g,dFdx(P),dFdy(P),ux,uy,gu,gv);
 #ifdef NEAR
@@ -87,7 +87,7 @@ export function materials() {
     else{ // rain: dark runs down walls; damp and green at the foot; moss where water sits; lichen in the light
      float run=smoothstep(.45,.66,m2.r+.10*(a.r-.5))*wallK*mix(.55,1.,v.a);alb*=mix(vec3(1.),vec3(.50,.49,.50),run*.72);
      float foot=exp(-ha*1.15)*wallK,damp=smoothstep(.36,.86,foot+.55*(m2.g-.42)+.16*(.5-b.z));alb*=mix(vec3(1.),vec3(.52,.50,.46),damp*.70);rough-=.12*damp;
-     float sit=up*.50+foot*.62+(.55-b.z)*(cut?.75:.35)+(m.g-.46)*1.5+(m2.g-.45)*.9-(l==5.||l==4.||l==12.?.56:.36);float moss=smoothstep(.34,.74,sit);alb=mix(alb,mix(l==4.||l==5.?vec3(.060,.056,.036):vec3(.050,.056,.030),l==4.||l==5.?vec3(.118,.112,.070):vec3(.108,.116,.058),a.g)*(.75+.5*m2.b),moss*(l==4.||l==5.?.66:.78));
+     float sit=up*.50+foot*.62+(.55-b.z)*(cut?.75:.35)+(m.g-.46)*1.5+(m2.g-.45)*.9-(l==5.||l==4.||l==12.?.56:.36);float keep=step(F.y,.5);float moss=smoothstep(.34,.74,sit)*keep;alb=mix(alb,mix(l==4.||l==5.?vec3(.060,.056,.036):vec3(.050,.056,.030),l==4.||l==5.?vec3(.118,.112,.070):vec3(.108,.116,.058),a.g)*(.75+.5*m2.b),moss*(l==4.||l==5.?.66:.78));
      float li=smoothstep(.60,.68,m2.g*.62+a.r*.42+(m.b-.5)*.2)*(1.-damp)*(l==4.||l==5.?.25:.55);alb=mix(alb,mix(vec3(.36,.345,.25),vec3(.40,.30,.12),step(.55,m.r))*(.6+.6*a.r),li*.55);
      if(up>.7)alb*=mix(.80,1.06,smoothstep(.30,.60,m2.r));
     }
