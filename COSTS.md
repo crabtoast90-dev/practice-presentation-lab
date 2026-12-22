@@ -50,3 +50,4 @@ date | service | what | credits | running credits
 2026-12-21 | Atlas | 2 camera reads, 36 generated views (4 requests), 1 solid-model export | price not published and not reported by the service | Atlas $6.00 + these; my pessimistic guess for the whole Atlas test is at most ~$15.75; real figure at https://atlas.worldlabs.ai/settings/usage/developer
 
 **Totals:** fal ~$12.61 · RunPod $0.06 · Atlas $6.00 plus the unpriced calls · all ~$18.67 plus the unpriced Atlas calls. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6.
+2026-12-22 | - | Quad battle look test: no paid calls | $0.00 | unchanged
