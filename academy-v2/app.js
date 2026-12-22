@@ -45,7 +45,7 @@ const FELLOWS = [
   { id: 'seraphine', f: 'Seraphine', l: 'Vale', art: 'sorceress-hi', disc: 'Hex Arcanist', year: 'Fifth Year', age: 23, s: S(19, 8, 15, 16, 17, 12),
     ab: [['Nightglass Hex', 'Curse · 2 turns', 'Marks a foe; every spell that lands on it deals <b>+30% damage</b>.'], ['Velvet Eclipse', 'Signature · once per duel', 'Blots out the field. Allies vanish from sight and recover <b>2 Resolve</b>.']],
     fam: { gm: ['Ysolde Vale', 'Flame'], gf: ['Corin Marrow', 'Tide'], m: ['Liria Vale', 'Flame'], fa: ['Aurel Dane', 'Raven'] }, trait: ['Ember-blooded', '+2 Arcana from the Vale line'],
-    need: ['Bond Rite offered', 'House Raven asks for her hand in a rite', '#e9c47c'] },
+    need: ['Bond Rite due', 'Still unsworn, and the Moot is near', '#e9c47c'] },
   { id: 'aurelie', f: 'Aurélie', l: 'Dorne', art: 'knight-hi', disc: 'Warden Knight', year: 'Fifth Year', age: 24, s: S(9, 18, 14, 11, 13, 19),
     ab: [['Oathbound Aegis', 'Ward · 1 turn', 'Takes every blow aimed at a bonded ally and <b>halves</b> it.'], ['Dawnbreak Charge', 'Signature · once per duel', 'Crosses the field in a line of light, striking all foes for <b>Valor ×3</b>.']],
     fam: { gm: ['Maud Dorne', 'Flame'], gf: ['Edric Dorne', 'Flame'], m: ['Ilse Dorne', 'Flame'], fa: ['Garran Holt', 'Thorn'] }, trait: ['Sworn Line', '+2 Resolve; never breaks an oath'] },
@@ -105,11 +105,9 @@ function rite(A, B) {
   return { pct, word, gain, duet, blurb };
 }
 const worst = f => STATS.reduce((b, [k]) => f.s[k] < f.s[b] ? k : b, 'arcana');
-function duetOf(A, B) {
-  const P = { arcana: ['Starfire', 'Arcane'], valor: ['Twin-blade', 'Valiant'], poise: ['Mirror', 'Graceful'], insight: ['Seer’s', 'Far-seeing'], charm: ['Rose', 'Beguiling'], resolve: ['Iron', 'Unbending'] };
-  const N = { arcana: 'Comet', valor: 'Vanguard', poise: 'Waltz', insight: 'Vigil', charm: 'Serenade', resolve: 'Bastion' };
-  const a = best(A), b = best(B);
-  return [`${P[a][0]} ${N[b]}`, `Duet · ${STATS.find(s => s[0] === a)[1]} + ${STATS.find(s => s[0] === b)[1]}`, `${A.f} and ${B.f} act as one: <b>${STATS.find(s => s[0] === a)[1]} + ${STATS.find(s => s[0] === b)[1]}</b> combined, once per duel.`];
+function duetOf(A, B) { // one name per pair, whichever of the two proposes
+  const P = { seraphine: ['Starfire'], aurelie: ['Dawnsworn', 'Bastion'], isolde: ['Tempest', 'Gale'], maelis: ['Thornwall', 'Ward'], corvina: ['Ashen', 'Pyre'], brielle: ['Lionheart', 'Vanguard'], liane: ['Glasswing', 'Mirror'], odette: ['Moonveil', 'Vigil'], rosalind: ['Kestrel', 'Dive'], elowen: ['', 'Lantern'] };
+  const [a, b] = [A, B].sort((x, y) => FELLOWS.indexOf(x) - FELLOWS.indexOf(y)); return [`${P[a.id][0]} ${P[b.id][1]}`];
 }
 
 // ---------- drawn pieces ----------
@@ -170,7 +168,7 @@ function radar(sets, R = 100) { // sets: [[stats, cls]]
 function top() {
   const sc = G.screen, cur = byId[G.cur], step = ['house', 'student', 'pair'].indexOf(sc), names = ['House', cur.f, 'Bond Rite'];
   $('#top').innerHTML = `<div class="lock">${crest()}<div><div class="academy">VESPER HALL</div><div class="trail">${names.map((n, i) => `<button data-go="${['house', 'student', 'pair'][i]}" class="${i === step ? 'on' : i < step ? 'past' : ''}"><i></i>${i === step ? n : ''}</button>`).join('')}</div></div></div>
-  <div class="plaque"><div><b class="num" id="renown">${flame().p.toLocaleString()}</b><span>House standing</span></div><div><b class="num">${G.gold.toLocaleString()}</b><span>Crowns</span></div><div class="wk"><b>Week 9</b><span>Eve of the Moot</span></div>
+  <div class="plaque"><div><b class="num" id="renown">${flame().p.toLocaleString()}</b><span>House standing</span></div><div><b class="num">${G.gold.toLocaleString()}</b><span>Crowns</span></div><div class="wk"><b>Week 9</b><span>3 weeks to the Moot</span></div>
   <button class="mute" id="mute" aria-label="Sound on or off" aria-pressed="${G.muted ? 'true' : 'false'}">${G.muted ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/></svg>'}</button></div>`;
   $('#mute').onclick = () => { G.muted = !G.muted; sfx.mute(G.muted); top(); };
   const H = { house: [['↑ ↓', 'Choose'], ['Enter', 'Open'], ['B', 'Bond Rite']], student: [['Q E', 'Fellows'], ['B', 'Bond Rite'], ['Esc', 'House']], pair: [['Q E', 'Partner'], ['C', 'Compare'], ['Esc', 'Back']] }[sc];
@@ -178,27 +176,28 @@ function top() {
 }
 
 // ---------- screens ----------
-const NEED_ICON = { seraphine: ['rings', 'Rite offered'], isolde: ['drop', 'Exhausted'], corvina: ['book', 'Exam tomorrow'], rosalind: ['swords', 'Duel on Friday'] };
+const NEED_ICON = { seraphine: ['rings', 'Rite due'], isolde: ['drop', 'Exhausted'], corvina: ['book', 'Exam tomorrow'], rosalind: ['swords', 'Duel on Friday'] };
 function house() {
   const hot = byId[G.hot], R = ranked(), rk = R.findIndex(h => h.me) + 1, me = flame();
   const ladder = R.map((h, i) => `<div class="rung ${h.me ? 'me' : ''}" style="--c:${h.c}"><i></i><span class="hn">${h.n}</span><span class="num">${h.p.toLocaleString()}</span>${i < R.length - 1 ? `<em class="gap num">−${(h.p - R[i + 1].p).toLocaleString()}</em>` : ''}</div>`).join('');
   return `<div class="abs h-title" data-in="l"><div class="k">YOUR HOUSE</div><div class="serif">House <em>Flame</em></div></div>
   <div class="abs stand" data-in="l"><div class="medal"><svg viewBox="-100 -100 200 200"><circle r="92" class="o"/><circle r="80" class="d"/><circle r="70" class="i"/></svg><div class="serif num">${rk}<sup>${ord(rk).slice(-2)}</sup></div><span>of four</span></div>
-    <div class="ladder"><div class="label">HOUSE STANDING</div>${ladder}<div class="note">${rk === 1 ? `Leading the Hall by <b>${(me.p - R[1].p).toLocaleString()}</b>` : `<b>${(R[rk - 2].p - me.p).toLocaleString()}</b> behind ${R[rk - 2].n} · 3 weeks to the Moot`}</div></div></div>
+    <div class="ladder"><div class="label">HOUSE STANDING</div>${ladder}<div class="note">${rk === 1 ? `Leading the Hall by <b>${(me.p - R[1].p).toLocaleString()}</b>` : `<b>${(R[rk - 2].p - me.p).toLocaleString()}</b> behind ${R[rk - 2].n} at the top`}</div></div></div>
   <div class="abs attn" data-in="l"><div class="label">NEEDS YOUR WORD</div>
     ${FELLOWS.filter(need).slice(0, 4).map(f => `<button class="task" data-open="${f.id}" style="--c:${f.need[2]}"><span class="ic">${glyph(NEED_ICON[f.id][0], 34)}</span><div><b>${f.need[0]}</b><span>${f.f} · ${f.need[1]}</span></div><i class="face" style="${face(f.art, 58, 6.4)}"></i></button>`).join('')}</div>
   ${astro('feat-astro', 840)}
   <div class="abs feat" data-in="fig"><div class="feat-swap">${fig(hot.art)}</div><i class="cover"></i></div>
   <div class="abs plate" data-in="u">${plate(hot)}</div>
   <div class="abs roster" data-in="r"><div class="label">FELLOWS OF THE HOUSE · 10</div>
-    ${FELLOWS.map((f, i) => { const b = best(f), n = need(f); return `<button class="row ${f.id === G.hot ? 'hot' : ''}" data-hot="${f.id}" data-open="${f.id}" style="--o:${Math.round((i - 4.5) ** 2 * 3.4)}px"><i class="face" style="${face(f.art, 76, 6.4)}"></i>${bonded(f.id) ? `<i class="bondmark">${glyph('rings', 22)}</i>` : ''}<div><div class="nm">${name(f)}</div><div class="ds">${f.disc}${n ? ` <span class="st" style="--c:${n[2]}">${glyph(NEED_ICON[f.id][0], 16)}${NEED_ICON[f.id][1]}</span>` : ''}</div></div><div class="top">${STATS.find(s => s[0] === b)[1]}<b class="num">${f.s[b]}</b></div></button>`; }).join('')}</div>`;
+    ${FELLOWS.map((f, i) => { const b = best(f), n = need(f); return `<button class="row ${f.id === G.hot ? 'hot' : ''}" data-hot="${f.id}" data-open="${f.id}" style="--o:${Math.round((i - 4.5) ** 2 * 1.7)}px"><i class="face" style="${face(f.art, 76, 6.4)}"></i>${bonded(f.id) ? `<i class="bondmark">${glyph('rings', 22)}</i>` : ''}<div><div class="nm">${name(f)}</div><div class="ds">${f.disc}${n ? ` <span class="st" style="--c:${n[2]}">${glyph(NEED_ICON[f.id][0], 16)}${NEED_ICON[f.id][1]}</span>` : ''}</div></div><div class="top">${STATS.find(s => s[0] === b)[1]}<b class="num">${f.s[b]}</b></div></button>`; }).join('')}</div>`;
 }
 const plate = f => `<div class="serif">${f.f}<br><span>${f.l}</span></div><div class="sub"><span>${f.disc}</span><b>${f.year} · ${f.age}</b></div>`;
+const LEAN = { 'sorceress-release': 135, 'knight-charge': 90, 'knight-release': 20, 'knight-guard': 70, 'knight-windup': 60, 'sorceress-windup': 40 }; // poses that reach toward the name stand further right
 function student() {
   const f = byId[G.cur], i = FELLOWS.indexOf(f), b = best(f), F = f.fam;
   const node = (x, y, [n, h], cls = '', rel = '') => `<div class="tn ${cls}" style="left:${x}px;top:${y}px;--c:${HC[h]}"><i class="d"></i><b>${n}</b><span>${rel || 'House ' + h}</span></div>`;
   const mates = FELLOWS.filter(o => o.id !== f.id && !bonded(o.id)).map(o => [o, rite(f, o).pct]).sort((x, y) => y[1] - x[1]).slice(0, 3);
-  return `<div class="abs s-num serif" data-in="l">${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][i]}</div>${astro('s-astro', 980, 1.1)}<div class="abs s-fig" data-in="fig">${fig(f.art)}</div>
+  return `<div class="abs s-num serif" data-in="l">${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][i]}</div>${astro('s-astro', 980, 1.1)}<div class="abs s-fig" data-in="fig" style="margin-left:${LEAN[f.art] || 0}px">${fig(f.art)}</div>
   <div class="abs s-name" data-in="l"><div class="serif">${f.f}</div><div class="serif l2">${f.l}</div><div class="meta"><span class="tag g">${f.disc}</span><span class="tag">${f.year} · age ${f.age}</span></div></div>
   <div class="abs pager" data-in="l"><button data-step="-1" aria-label="Previous fellow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="num">${i + 1} / ${FELLOWS.length}</span><button data-step="1" aria-label="Next fellow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="abs panel family" data-in="l"><div class="label">FAMILY LINE</div>
@@ -210,13 +209,14 @@ function student() {
     <div class="label" style="margin-top:20px">ABILITIES</div>
     ${f.ab.map(([n, k, d]) => `<div class="ab">${sigil(n, 92)}<div><h4>${n}</h4><div class="k">${k}</div><p>${d}</p></div></div>`).join('')}
     <div class="label" style="margin-top:20px">${bonded(f.id) ? 'BOND SEALED' : 'BEST RITE PARTNERS'}</div>
-    <div class="mates">${bonded(f.id) ? `<div class="sealed">${glyph('rings', 30)} Sworn to <b>${name(byId[G.bonds.find(x => x.includes(f.id)).find(x => x !== f.id)])}</b></div>` : mates.map(([o, p]) => `<button class="mate" data-mate="${o.id}"><i class="face" style="${face(o.art, 54, 6.4)}"></i><span>${o.f}</span><b class="num">${p}%</b></button>`).join('')}</div></div>
+    <div class="mates">${bonded(f.id) ? `<div class="sealed">${glyph('rings', 30)} Sworn to <b>${name(byId[G.bonds.find(x => x.includes(f.id)).find(x => x !== f.id)])}</b></div>` : mates.map(([o, p]) => `<button class="mate" data-mate="${o.id}"><i class="face" style="${face(o.art, 58, 6.4)}"></i><span>${o.f}</span><b class="num">${p}%</b></button>`).join('')}</div></div>
   <div class="abs s-act" data-in="u">${bonded(f.id) ? '' : `<button class="btn gold" data-rite="${f.id}">Propose a Bond Rite<kbd>B</kbd></button>`}</div>`;
 }
 // The Bond Rite: one thing to look at. The ring is what the two are together: their affinity, and the better of each attribute, coloured by who brings it.
 const RING = 214, NODE = 276, CIRC = 2 * Math.PI * RING;
 const pairFig = (f, side) => { // the head sits 300 in from the edge; a pose that reaches wide moves out, and shrinks a little rather than losing the face
-  const [w, h, hx] = ART[f.art], r0 = (side ? hx : 1 - hx) * w / h; let H = 1250, x = Math.min(300, 672 - r0 * H); if (x < 165) { H = Math.max(1090, 540 / r0); x = 705 - r0 * H; } return fig(f.art, { x: side ? 1920 - x : x, y: 150, H, flip: !!side && 1 }); };
+  const [w, h, hx] = ART[f.art], r0 = (side ? hx : 1 - hx) * w / h; let H = 1250, x = Math.min(300, 672 - r0 * H); if (x < 230) { H = Math.max(1090, 475 / r0); x = 705 - r0 * H; } return fig(f.art, { x: side ? 1920 - x : x, y: 150, H, flip: !!side && 1 }); };
+const tier = r => r.pct >= 85 ? 'hi' : r.pct >= 50 ? 'mid' : 'low', partners = a => FELLOWS.filter(f => f.id !== a).map(f => [f, rite(byId[a], f).pct]).sort((x, y) => y[1] - x[1]);
 const who = (f, c) => `<div class="serif">${f.f}</div><div class="serif l2">${f.l}</div><div class="sub">${f.disc}</div>`;
 function nodeHTML(A, B, k) { const a = A.s[k], b = B.s[k]; return `<b class="num"><i class="na">${a}</i><i class="nb">${b}</i></b>`; }
 const stake = r => { const R = ranked(), i = R.findIndex(h => h.me), me = R[i], up = R[i - 1], to = me.p + r.gain; return !up ? `Extends your lead over ${R[1].n}` : to > up.p ? `Enough to overtake <em style="--c:${up.c}">${up.n}</em>` : `Still ${(up.p - to).toLocaleString()} short of <em style="--c:${up.c}">${up.n}</em>`; };
@@ -227,11 +227,11 @@ function pair() {
   const ticks = Array.from({ length: 72 }, (_, i) => { const t = i / 72 * Math.PI * 2, q = i % 6 ? 6 : 12; return `M${(Math.cos(t) * 190).toFixed(1)} ${(Math.sin(t) * 190).toFixed(1)}L${(Math.cos(t) * (190 - q)).toFixed(1)} ${(Math.sin(t) * (190 - q)).toFixed(1)}`; }).join('');
   return `<div class="p-a" data-in="figl">${pairFig(A, 0)}</div><div class="p-b" data-in="figr">${pairFig(B, 1)}</div><div class="p-dim"></div>
   <div class="abs p-who a" data-in="l">${who(A)}</div><div class="abs p-who b" data-in="r">${who(B)}</div>
-  <div class="abs ring-wrap" data-in="ring" id="ring"><i class="well"></i><svg viewBox="-330 -330 660 660"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#b48cff"/></linearGradient></defs>
+  <div class="abs ring-wrap ${tier(r)}" data-in="ring" id="ring"><i class="well"></i><svg viewBox="-330 -330 660 660"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#b48cff"/></linearGradient></defs>
       <g class="slow"><path d="${ticks}" class="tk"/></g><circle r="${NODE}" class="orbit"/><circle r="${RING}" class="track"/><circle class="arc" r="${RING}" transform="rotate(-90)" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC * (1 - r.pct / 100)}" style="--c:${CIRC}"/>${thread}</svg>
     <div class="mid"><div class="cap">AFFINITY</div><div class="serif num" id="pct">${r.pct}<small>%</small></div><div class="serif word">${r.word}</div></div>${nodes}</div>
   <div class="abs stake" data-in="u"><div class="serif">${stake(r)}</div><div class="line"><span><b class="num" id="gain">+${r.gain}</b> House standing</span><i></i><span class="lk">${glyph('lock', 24)}<span id="duet">Duet to earn: <b>${r.duet[0]}</b></span></span></div></div>
-  <div class="abs dock" data-in="u"><div class="pick">${FELLOWS.filter(f => f.id !== G.a).map(f => `<button class="${f.id === G.b ? 'on' : ''} ${bonded(f.id) ? 'dis' : ''}" data-b="${f.id}" aria-label="${name(f)}"><i style="${face(f.art, 72, 6.4)}"></i><span class="num">${rite(A, f).pct}%</span></button>`).join('')}</div>
+  <div class="abs dock" data-in="u"><div class="pick">${partners(G.a).map(([f, p], i) => `<button class="${f.id === G.b ? 'on' : ''} ${bonded(f.id) ? 'dis' : ''}" data-b="${f.id}" aria-label="${name(f)}"><i style="${face(f.art, 76, 6.4)}"></i><em>${f.f}</em><span class="num">${i ? '' : '<u></u>'}${p}%</span></button>`).join('')}</div>
   <div class="seal"><button class="btn gold" id="seal"><i class="fill"></i><svg class="ring" viewBox="-20 -20 40 40"><circle r="15" class="bg"/><circle r="15" class="fg" transform="rotate(-90)"/></svg><span>Hold to seal the bond</span><kbd>Enter</kbd></button></div></div>`;
 }
 const SCREENS = { house, student, pair };
@@ -335,7 +335,7 @@ async function step(d) {
 }
 function openRite(id) {
   if (bonded(id)) { sfx.play('deny'); const b = $('[data-rite]'); b?.animate([{ transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'none' }], { duration: 240 }); return; }
-  G.a = id; if (G.b === id || bonded(G.b)) G.b = FELLOWS.find(f => f.id !== id && !bonded(f.id))?.id; go('pair');
+  G.a = id; G.b = partners(id).find(([f]) => !bonded(f.id))?.[0].id; go('pair');
 }
 function setB(id) {
   if (id === G.b || bonded(id) || G.busy) return; sfx.play('swap'); const A = byId[G.a], old = rite(A, byId[G.b]), B = byId[id], r = rite(A, B); G.b = id;
@@ -347,7 +347,7 @@ function setB(id) {
   $$('.node').forEach((n, i) => { const k = n.dataset.k, a = A.s[k], b = B.s[k]; setTimeout(() => { n.className = `node ${a > b ? 'a' : b > a ? 'b' : 'ab'}`; $('.nb', n).textContent = b; }, 90 + i * 35); n.animate([{ scale: 1 }, { scale: .8, offset: .35 }, { scale: 1 }], { duration: 300, delay: 40 + i * 35, easing: BOUNCE }); });
   $('.ring-wrap .arc').style.strokeDashoffset = CIRC * (1 - r.pct / 100); $('.ring-wrap .arc').animate([{ strokeDashoffset: CIRC * (1 - old.pct / 100) }, { strokeDashoffset: CIRC * (1 - r.pct / 100) }], { duration: 700, easing: E });
   count($('#pct'), old.pct, r.pct, 600, v => `${v}<small>%</small>`); count($('#gain'), old.gain, r.gain, 600, v => '+' + v);
-  const word = $('.ring-wrap .word'); if (word.textContent !== r.word) { word.textContent = r.word; word.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 120, easing: E, fill: 'backwards' }); }
+  $('#ring').classList.remove('hi', 'mid', 'low'); $('#ring').classList.add(tier(r)); const word = $('.ring-wrap .word'); if (word.textContent !== r.word) { word.textContent = r.word; word.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 120, easing: E, fill: 'backwards' }); }
   $('.stake .serif').innerHTML = stake(r); $('#duet b').textContent = r.duet[0]; $('.stake').animate([{ opacity: .1, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 100, easing: E, fill: 'backwards' });
 }
 const compare = v => $('#ring')?.classList.toggle('both', v ?? !$('#ring').classList.contains('both'));
@@ -374,7 +374,7 @@ function payoff() {
   if (G.busy || scene) return; G.busy = true;
   const A = byId[G.a], B = byId[G.b], r = rite(A, B), before = ranked().map(h => ({ ...h })); G.bonds.push([G.a, G.b]); flame().p += r.gain;
   $('.seal').classList.add('done');
-  scene = runPayoff({ $, $$, A, B, r, before, after: ranked().map(h => ({ ...h })), stage, fig, ART, smile, sfx, glyph, sigil, GLYPH, HOUSE_GLYPH, STAT_GLYPH, best, ord, motes, E, BOUNCE, onReady: () => { G.busy = false; G.sealed = true; }, onLeave: () => { G.busy = false; G.hot = G.a; G.cur = G.a; G.climbed = before; const s = scene; scene = null; return go('house', { back: true, under: () => s.close() }); } });
+  scene = runPayoff({ $, $$, A, B, r, before, after: ranked().map(h => ({ ...h })), stage, fig, ART, smile, sfx, glyph, sigil, GLYPH, HOUSE_GLYPH, STAT_GLYPH, best, ord, motes, E, BOUNCE, tier: tier(r), onReady: () => { G.busy = false; G.sealed = true; }, onLeave: () => { G.busy = false; G.hot = G.a; G.cur = G.a; G.climbed = before; const s = scene; scene = null; return go('house', { back: true, under: () => s.close() }); } });
 }
 
 // ---------- ambient motes: embers, moon dust, stars ----------
@@ -409,7 +409,7 @@ addEventListener('keydown', e => {
   } else if (sc === 'pair') {
     if (scene) { if (k === 'Enter' || k === ' ' || k === 'Escape') scene.advance(); return; }
     if (k === 'c' && !e.repeat) compare();
-    const L = FELLOWS.filter(f => f.id !== G.a && !bonded(f.id)), i = L.findIndex(f => f.id === G.b);
+    const L = partners(G.a).map(x => x[0]).filter(f => !bonded(f.id)), i = L.findIndex(f => f.id === G.b);
     if (k === 'q' || k === 'ArrowLeft') setB(L[(i - 1 + L.length) % L.length].id); if (k === 'e' || k === 'ArrowRight') setB(L[(i + 1) % L.length].id);
     if (k === 'Escape') { G.cur = G.a; go('student', { back: true }); } if (k === 'Enter') $('#seal')?.hold.down({});
   }
