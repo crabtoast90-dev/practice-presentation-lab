@@ -85,3 +85,4 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-22: Pharos v2: phones draw at a 1.45 pixel ratio (v1: 1.5) to keep the phone level with v1. *(my call)*
 - 2026-12-22: Pharos v2 stays off `main`, like v1. *(my call)*
 - 2026-12-22: Brian scores Pharos Academy v2 4.4 by day and 4.5 by night; the first load is too costly.
+- 2026-12-22: Brian parks the Pharos v2 loading fix: "No need to fix now, I got the read I wanted."
