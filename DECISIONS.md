@@ -77,3 +77,10 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-21: Pharos: the Great Hall's centre door carries the academy's own arms, with the three Houses around it, so no House appears to own the hall; the founders' shrine stands behind it. *(my call)*
 - 2026-12-21: Pharos is kept off `main`, because every push to `main` goes to the public site and the brief asks for a private page. *(my call)*
 - 2026-12-22: Brian scores the Pharos Academy look test 4.3 by day and 4.4 by night.
+- 2026-12-22: Brian on Pharos v1: loves the layout; points off mostly for low-fidelity textures. v2 keeps layout, buildings, viewpoints and House designs.
+- 2026-12-22: Brian: Evenfall v2's mountains are the most impressive thing in it, its sky and birds exceptional; bring all three into the campus, framed from gate, quad and Hall steps.
+- 2026-12-22: Pharos v2 additions from the brief: an inlaid quad floor, magical touches (restrained by day, richer at night), a Raven court centerpiece.
+- 2026-12-22: Pharos v2: the quad floor is the Concord, three House roundels bound by one star; the Raven centerpiece is the Broken Moon, a fallen moon whose horn has come apart in mid-air. *(my call)*
+- 2026-12-22: Pharos v2: hooded statues keep a worn, shadowed stone face; with empty hoods the blind reviewer read them as headless. *(my call)*
+- 2026-12-22: Pharos v2: phones draw at a 1.45 pixel ratio (v1: 1.5) to keep the phone level with v1. *(my call)*
+- 2026-12-22: Pharos v2 stays off `main`, like v1. *(my call)*

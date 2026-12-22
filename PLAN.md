@@ -49,6 +49,8 @@ Each item can be pasted alone into a fresh session. Every session reads `CLAUDE.
 
 ## Lane P: Pharos Academy campus, added 2026-12-21
 - [x] **P1. Walkable campus.** `pharos/` (own build and checks, not part of `npm run check`): gate, processional way, quad, Great Hall, Flame court finished; Anvil and Raven courts simpler; five viewpoints, day and night, laptop and phone. *Done when:* the page is published privately and Brian has the file.
+- [x] **P2. Pharos polish pass (v2).** `pharos-v2/`, v1 untouched: stone, daylight, backdrop (peaks, sky, birds), trees, inlaid quad floor, magic touches, Raven centerpiece, statues; critique, second pass, blind comparison; not slower than v1. *Done when:* the page is created privately and Brian has the file and source zip.
+- [ ] **P3. Score v2.** Brian's look score by day and by night (v1: 4.3 / 4.4; Evenfall v2: 4.6 to 4.7), on the laptop and the phone.
 - [ ] **P2. Verdict.** Look scored 4.3 by day and 4.4 by night (2026-12-22). Still to hear from Brian: how smoothly it runs on his laptop and phone, and whether it is a school worth setting a game in.
 
 ## Wrap-up

@@ -233,3 +233,11 @@ still open | which device he walked it on and how smoothly it ran
 effort | one agent session, $0; Brian's minutes: the brief
 size | one HTML file, about 0.7 MB, no downloads
 not checked | real speed on a laptop or phone (the cloud has no graphics card)
+
+## Pharos Academy v2 polish pass (2026-12-22)
+look | not scored yet by Brian (v1: 4.3 day, 4.4 night)
+outside critique | mid-pass build: 3.8 day, 3.7 night; later blind comparison: v2 preferred in 23 of 24 pairs, v2 4.1 day / 4.2 night against v1 3.3 / 3.6. Its main complaints (empty hoods, cloud streaks, flat summits, blotchy hedges) were fixed afterwards and not re-scored
+speed | software rendering, same machine, sum of five views: v2 about 11% less frame time than v1 on laptop settings by day and 11% by night; level to about 3% less on phone settings (the processional way swings a few percent either side of v1 between runs)
+effort | one agent session, $0
+size | one HTML file, about 0.75 MB, no downloads; loads slower than v1 (sky and mountains are worked out at start)
+not checked | real frame rate on a laptop or phone
