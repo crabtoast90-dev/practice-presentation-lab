@@ -253,6 +253,7 @@ file size | sharp 32.3 MB (2,000,000 dots), light 8.5 MB | sharp 33.2 MB, light 
 time | draft ~1.5 min, high-quality ~18 min | draft ~1 min, high-quality ~18 min
 cost | $0.07 fal + $5.50 Atlas + unpriced camera read and views | same
 frame rate | not measurable here (no graphics card); same dot count as the courtyard, so expect about the same | same
+load time | 4 to 5 min in the cloud check (the courtyard: 2 s in the same run); the cloud check runs many pages at once with no graphics card, so this is unconfirmed: please note how long it takes on the laptop | same
 
 What held up: colors match the concepts closely in both (no drift to brown or green); signs stay sharp with abstract symbols and no readable words; balconies, awnings, fruit crates, barrels, lanterns, the bridge railing and the shrine's roof and lantern are crisp at walking distance; looking back past the start and at the far ends the places still hold together (Atlas invented a believable continuation of the street and the meadow); the 1.75 m figure is human-sized against doors and shrine steps.
 
