@@ -204,7 +204,7 @@ Verdict: **the combined screen holds the bar**: the layers do not drag each othe
 
 
 ## World Labs Atlas: 2D backdrops and a 3D world (2026-12-21)
-Question: is Atlas useful for our games? Pages: `arena.html?backdrops` (Set 1 and Set 2, blind) and `world.html`. **Scores pending.** Which set is which, and notes that would give it away, are added after scoring.
+Question: is Atlas useful for our games? Pages: `arena.html?backdrops` (Set 1 and Set 2, blind) and `world.html`. Scored 2026-12-22; blind key opened after scoring and its SHA-256 matched the one recorded before.
 
 2D backdrops | Atlas | control (Nano Banana 3 Edit)
 --- | --- | ---
@@ -225,3 +225,16 @@ splat vs solid model | the solid model's floor and close surfaces are blurry; th
 effort | ~45 agent minutes for both parts; dollars in COSTS.md
 
 Licence (Atlas Terms of Service dated 12.17.26; my reading, not legal advice): made with **paid** access, we own the output and may use it commercially. Made with **free, trial or promotional** credit, World Labs keeps the rights and only personal, non-commercial use is allowed; paying later does not change that. Whether this test's credit was paid or free is not known here. They may ask for credit, they train on inputs and outputs unless you opt out in account settings, and the terms bar "competitive benchmarking of the Services".
+
+Scores (Brian, 2026-12-22; bar 4.0) | source | look
+--- | --- | ---
+Set 1 | control, Nano Banana 3 Edit | 4.0
+Set 2 | Atlas | 4.1
+3D world | Atlas | 4.3
+
+Brian: Set 1 "looks like good 2d background art. I would be happy to ship this, though I'm fairly confident Claude can create things of similar quality for $0"; Set 2 "same notes as set 1, just slightly better"; 3D world "This was pretty good. The fidelity of the individual pieces of material is a step higher than either Petalwind vale or Ember Lake. It feels like a real 3d environment I'm walking around in from a PS3 or PS4 game. That being said, it took quite a while to load and was pretty laggy, so performance seemed like a potential red flag."
+
+Notes held back until scoring: Atlas kept the painting style and the layout of the place well, but its pictures stop at 1280x720 and it broke when the camera went behind what was painted. The control is higher resolution and got a usable picture at every angle first time, but in one unused angle it mirrored the order of the ruins, and it tends to reuse the original's foreground.
+
+Verdict against the pass rules: **2D passes narrowly** (both sets clear 4.0; Atlas beats the control by 0.1, one person, one scoring, so close to a tie). **3D passes on looks and the fight area, fails on speed** (laggy on Brian's device; no fps number given; the light version was not scored).
+Recommendation (Claude's, not yet ruled on by Brian): **park both.** 2D: use Nano Banana 3 Edit by default, 2 pictures per keeper against 6 and about $0.09 each. 3D: look again only if a game needs a walkable 3D place, starting with whether the light version runs smoothly.
