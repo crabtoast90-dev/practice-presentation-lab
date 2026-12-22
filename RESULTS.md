@@ -265,4 +265,13 @@ What broke, and where:
 - Both: the drafts (light version) are blurry up close; the sharp version is clearly better, as with the courtyard.
 
 Credit: unknown whether paid or free. The API does not report balances, and the usage page (https://atlas.worldlabs.ai/settings/usage/developer) needs Brian's login. No credit was bought and no payment was added. If it was free or trial credit, the licence allows personal, non-commercial use only (see the courtyard section).
-Effort: one agent session, ~1 h 15 min including the two ~18-minute waits; Brian's minutes: none so far.
+Effort: one agent session, ~1 h 15 min including the two ~18-minute waits; Brian's minutes: see LOG.md.
+
+Scores (Brian, 2026-12-22, walking; bar 4.0) | look
+--- | ---
+Neon city | 4.3
+Lakeside valley | 4.6
+
+Brian: city "had some charm and more style to it than I expected. The quality I would describe as "good" not great though, and it had some pain points: Some things like fruit in carts were smeared when I actually got close, and since this is just a picture it appeared like I could walk down multiple streets but there was actually an invisible wall and the play space was pretty small." Valley "quite nice, it has its own easter style aesthetic and does it very well. It did still have some of the fuzzyness/smearing if I actually went up close and examined the leaves on the trees though."
+
+Verdict (Brian): **Atlas is closed as an option for now.** "Evenfall v2 achieved superior scores in less time and with no cost. Atlas took much longer to generate a fraction of the playable space." Both scenes clear the 4.0 bar on looks, so colorful scenes are not the problem; the play space is. Each scene is a ~230 m2 patch that looks bigger than it is (streets and paths you can see but not enter), and close-ups smear.
