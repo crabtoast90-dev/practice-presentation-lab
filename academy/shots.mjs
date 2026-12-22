@@ -7,9 +7,9 @@ const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text()
 const shot = n => p.screenshot({ path: `${out}/${n}.png` }), wait = ms => p.waitForTimeout(ms);
 const idle = () => p.waitForFunction(() => !window.__ui.G.busy && document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity || a.effect?.getTiming().duration > 20000 || a.effect?.target?.closest?.('.astro,.breath') || a.animationName), null, { timeout: 8000 }).catch(() => {});
 await p.goto(url); await p.waitForFunction(() => window.__ui && document.querySelector('.roster')); await wait(1400); await shot('1-house');
-await p.hover('[data-hot=isolde]'); await wait(100); await shot('1b-house-swap-mid'); await wait(700); await shot('1c-house-isolde');
+await p.hover('[data-hot=isolde]'); await wait(80); await shot('1b-house-swap-mid'); await wait(700); await shot('1c-house-isolde');
 await p.click('[data-hot=seraphine]'); await wait(110); await shot('2a-wipe-mid'); await wait(230); await shot('2b-enter-mid'); await wait(1200); await shot('2-student');
-await p.keyboard.press('e'); await wait(140); await shot('2c-step-mid'); await wait(900); await shot('2d-student-aurelie');
+await p.keyboard.press('e'); await wait(150); await shot('2c-step-mid'); await wait(900); await shot('2d-student-aurelie');
 await p.keyboard.press('q'); await wait(900);
 await p.keyboard.press('b'); await wait(1500); await shot('3-pair');
 await p.click('[data-b=liane]'); await wait(200); await shot('3b-swapB-mid'); await wait(900); await shot('3c-pair-liane');

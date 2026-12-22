@@ -20,6 +20,7 @@ const play = (k) => { if (!on || !A || A.state !== 'running') return; const t = 
   if (k === 'swap') { noise(t, .16, { gain: .12, f0: 1500, f1: 6000, q: 1.5 }); tone(1760, t + .1, .12, { type: 'triangle', gain: .06 }); }
   if (k === 'deny') { tone(180, t, .12, { type: 'square', gain: .06 }); tone(150, t + .08, .14, { type: 'square', gain: .06 }); }
   if (k === 'seal') { noise(t, .9, { gain: .35, f0: 200, f1: 8000, q: .5 }); [261.6, 329.6, 392, 523.3, 659.3, 784].forEach((f, i) => { tone(f, t + .02 + i * .035, 2.6, { type: i % 2 ? 'sine' : 'triangle', gain: .12, attack: .01 }); }); tone(65, t, 1.2, { type: 'sine', gain: .5, to: 40 }); }
+  if (k === 'stamp') { noise(t, .18, { gain: .3, f0: 300, f1: 120, q: .7 }); tone(90, t, .3, { type: 'sine', gain: .45, to: 50 }); tone(1800, t + .01, .25, { type: 'triangle', gain: .05 }); }
   if (k === 'count') { tone(1200 + Math.random() * 300, t, .04, { type: 'triangle', gain: .03 }); }
   if (k === 'rise') { [523.3, 659.3, 784, 1046.5].forEach((f, i) => tone(f, t + i * .07, .7, { type: 'triangle', gain: .12 })); }
 };

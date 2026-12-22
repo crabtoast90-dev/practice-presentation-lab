@@ -10,7 +10,7 @@ const ART = { // trimmed cutouts: size and head centre (0..1 across)
   'knight-windup': [884, 1028, .547], 'knight-idle': [841, 1018, .439],
 };
 const src = a => `assets/${a}.webp`;
-const face = (a, s) => { const [w, h, hx] = ART[a], H = s * 4.6, k = H / h, W = w * k; return `background-image:url(${src(a)});background-size:${W.toFixed(1)}px auto;background-position:${(s / 2 - hx * W).toFixed(1)}px ${(-s * .02).toFixed(1)}px`; };
+const face = (a, s, z = 4.6) => { const [w, h, hx] = ART[a], H = s * z, k = H / h, W = w * k; return `background-image:url(${src(a)});background-size:${W.toFixed(1)}px auto;background-position:${(s / 2 - hx * W).toFixed(1)}px ${(z > 5 ? -s * .12 : -s * .02).toFixed(1)}px`; };
 // a figure that fills a box, bottom-centred
 const fig = (a, cls = '') => `<div class="fig ${cls}"><div class="breath"><img src="${src(a)}" alt="" style="object-fit:contain;object-position:50% 0"></div></div>`;
 
@@ -100,6 +100,35 @@ function duetOf(A, B) {
 }
 
 // ---------- drawn pieces ----------
+const GLYPH = {
+  eye: 'M-17 0Q0-15 17 0Q0 15-17 0Z M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0',
+  moon: 'M7-15A16 16 0 1 0 7 15A12 12 0 1 1 7-15Z',
+  shield: 'M0-17L13-12V0C13 9 6 14 0 17C-6 14-13 9-13 0V-12Z M0-10V10M-7-2H7',
+  sun: 'M0-18V-11M0 11V18M-18 0H-11M11 0H18M-13-13L-8-8M8 8L13 13M-13 13L-8 8M8-8L13-13 M6 0A6 6 0 1 1-6 0A6 6 0 1 1 6 0',
+  bolt: 'M5-18L-10 3H0L-5 18L10-3H0Z',
+  mirror: 'M0-17L12 0L0 17L-12 0Z M0-9L6 0L0 9L-6 0Z',
+  flame: 'M0-18C7-9 12-5 12 3A12 12 0 0 1-12 3C-12-2-9-6-6-9C-6-3-3-1 0-1C-2-7-1-13 0-18Z',
+  spiral: 'M0 0A3 3 0 0 1 6 0A6 6 0 0 1-6 0A9 9 0 0 1 12 0A12 12 0 0 1-12 0A15 15 0 0 1 18 0',
+  spear: 'M0-18L5-9H1.5V18H-1.5V-9H-5Z M-8 8H8',
+  banner: 'M-9-17V18M-9-16H12L6-8L12 0H-9',
+  sword: 'M-14 14L10-10L14-14L13-8M10-10L4-13M-10 6L-6 10M-13 10L-10 13',
+  shards: 'M-13-13L-2-4L-9 6Z M2-15L13-6L4 2Z M-4 8L11 4L6 16Z',
+  veil: 'M-16-13Q0-19 16-13V12Q8 6 0 12Q-8 6-16 12Z M-7-7V8M0-8V8M7-7V8',
+  door: 'M-10 16V-6A10 10 0 0 1 10-6V16Z M-10 16H10 M4 4L5 4',
+  feint: 'M-15-5H9M4-10L9-5L4 0M15 6H-9M-4 1L-9 6L-4 11',
+  dive: 'M-16-9L0 5L16-9M-10 1L0 14L10 1',
+  lantern: 'M-7-12H7L9 10H-9Z M-3-17H3V-12M-9 10H9V15H-9Z M0-5A3 4 0 1 0 0 3A3 4 0 1 0 0-5',
+  star: 'M0-17L4.5-4.5L17 0L4.5 4.5L0 17L-4.5 4.5L-17 0L-4.5-4.5Z',
+  pillar: 'M-11-16H11M-11 16H11M-6-16V16M6-16V16M-13-12H13M-13 12H13',
+  heart: 'M0 15S-15 6-15-4A7.5 7.5 0 0 1 0-8A7.5 7.5 0 0 1 15-4C15 6 0 15 0 15Z',
+  rings: 'M2 0A8 8 0 1 1-14 0A8 8 0 1 1 2 0 M14 0A8 8 0 1 1-2 0A8 8 0 1 1 14 0',
+  drop: 'M0-16C6-6 10 0 10 5A10 10 0 0 1-10 5C-10 0-6-6 0-16Z',
+  book: 'M-15-12H-2Q0-12 0-10V14Q0 12-2 12H-15Z M15-12H2Q0-12 0-10V14Q0 12 2 12H15Z',
+  swords: 'M-14-14L14 14M14-14L-14 14M-14-8L-8-14M14-8L8-14M-10 14L-14 10M10 14L14 10',
+};
+const AB_GLYPH = { 'Nightglass Hex': 'eye', 'Velvet Eclipse': 'moon', 'Oathbound Aegis': 'shield', 'Dawnbreak Charge': 'sun', 'Chain Tempest': 'bolt', 'Eye of the Gale': 'spiral', 'Mirror Ward': 'mirror', 'Unbroken': 'pillar', 'Witchfire': 'flame', 'Ashen Waltz': 'spiral', 'Spearline': 'spear', 'Banner Charge': 'banner', 'Glass Riposte': 'sword', 'Shatterstep': 'shards', 'Silken Veil': 'veil', 'Thousand Doors': 'door', 'Feint and Fall': 'feint', 'Kestrel Dive': 'dive', 'Lantern Rite': 'lantern', 'First Light': 'star' };
+const STAT_GLYPH = { arcana: 'star', valor: 'sword', poise: 'feint', insight: 'eye', charm: 'heart', resolve: 'shield' };
+const glyph = (k, sz = 24, cls = '') => `<svg class="gl ${cls}" viewBox="-20 -20 40 40" width="${sz}" height="${sz}"><path d="${GLYPH[k]}"/></svg>`;
 const crest = (c = '#ff6a3d') => `<svg class="crest" viewBox="0 0 60 60"><path d="M30 3l23 8v17c0 14-10 24-23 29C17 52 7 42 7 28V11z" fill="#140a10" stroke="#e9c47c" stroke-width="2.5"/><path d="M30 14c5 7 10 10 10 18a10 10 0 01-20 0c0-4 2-7 4-9 0 4 2 6 4 6-1-6 0-10 2-15z" fill="${c}"/></svg>`;
 function astro(cls, size, k = 1) { // astrolabe rings with degree ticks
   const r = size / 2, ticks = (rad, n, len) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), L = i % (n / 12) === 0 ? len * 2.2 : len; return `M${(c * rad).toFixed(1)} ${(s * rad).toFixed(1)}L${(c * (rad - L)).toFixed(1)} ${(s * (rad - L)).toFixed(1)}`; }).join('');
@@ -107,12 +136,10 @@ function astro(cls, size, k = 1) { // astrolabe rings with degree ticks
   <g class="spin r" style="opacity:${.35 * k}"><circle r="${r * .8}" fill="none" stroke="#e9c47c" stroke-width="1" stroke-dasharray="2 10"/><circle r="${r * .74}" fill="none" stroke="#e9c47c" stroke-width="3"/>${[0, 1, 2, 3, 4, 5].map(i => `<circle r="7" cx="${(Math.cos(i * 1.047) * r * .74).toFixed(1)}" cy="${(Math.sin(i * 1.047) * r * .74).toFixed(1)}" fill="#e9c47c"/>`).join('')}</g>
   <g style="opacity:${.22 * k}"><path d="M0 ${-r * .98}L0 ${r * .98}M${-r * .98} 0L${r * .98} 0" stroke="#e9c47c" stroke-width="1"/><circle r="${r * .5}" fill="none" stroke="#e9c47c" stroke-width="1"/></g></svg></div>`;
 }
-function sigil(seed, size = 96) { // a small ability glyph made from the seed string
-  let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const n = 3 + h % 4, r = size / 2 - 4, pts = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; return [Math.cos(a) * r * .78, Math.sin(a) * r * .78]; });
-  const star = pts.map((p, i) => pts[(i * 2 + (n > 4 ? 0 : 1)) % n]).map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + 'Z';
-  return `<svg class="sig" viewBox="${-size / 2} ${-size / 2} ${size} ${size}"><circle r="${r}" fill="rgba(233,196,124,.08)" stroke="#e9c47c" stroke-width="2"/><circle r="${r * .9}" fill="none" stroke="#e9c47c" stroke-width="1" stroke-dasharray="1 5"/>
-  <path d="${pts.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join('')}Z" fill="none" stroke="#e9c47c" stroke-width="1.5" opacity=".6"/><path d="${star}" fill="none" stroke="#fff0c8" stroke-width="2.2"/><circle r="${r * .16}" fill="#fff0c8"/></svg>`;
+function sigil(name, size = 96, k = null) { // the school ring with the ability's own glyph
+  const g = GLYPH[k || AB_GLYPH[name] || 'star'], r = 44;
+  const ticks = Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2; return `M${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}L${(Math.cos(a) * (r - (i % 6 ? 3 : 7))).toFixed(1)} ${(Math.sin(a) * (r - (i % 6 ? 3 : 7))).toFixed(1)}`; }).join('');
+  return `<svg class="sig" viewBox="-48 -48 96 96" width="${size}" height="${size}"><circle r="${r}" fill="rgba(233,196,124,.1)" stroke="#e9c47c" stroke-width="2"/><path d="${ticks}" stroke="#e9c47c" stroke-width="1.5"/><circle r="31" fill="#120c1e" stroke="rgba(233,196,124,.5)" stroke-width="1"/><path d="${g}" transform="scale(1.25)" fill="none" stroke="#fff0c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 }
 function radar(sets, R = 100) { // sets: [[stats, cls]]
   const ax = STATS.map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [Math.cos(a), Math.sin(a)]; });
@@ -123,36 +150,37 @@ function radar(sets, R = 100) { // sets: [[stats, cls]]
 
 // ---------- top bar & hints ----------
 function top() {
-  const sc = G.screen, cur = byId[G.cur];
-  $('#top').innerHTML = `${crest()}<div class="academy">VESPER HALL<small>House Flame · Autumn Term</small></div>
-  <nav class="crumbs"><button data-go="house" class="${sc === 'house' ? 'on' : ''}">House</button><button data-go="student" class="${sc === 'student' ? 'on' : ''}">${cur.f}</button><button data-go="pair" class="${sc === 'pair' ? 'on' : ''}">Bond Rite</button></nav>
-  <div class="res"><div class="chip"><i>${crest('#ffd27a').replace('class="crest"', 'width="22" height="22"')}</i><b class="num" id="renown">${flame().p.toLocaleString()}</b><span>Standing</span></div>
-  <div class="chip"><i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="#e9c47c"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#7a5418" stroke-width="2"/></svg></i><b class="num">${G.gold.toLocaleString()}</b><span>Crowns</span></div></div>
-  <div class="term"><b>Week 9 · Moonday</b>Eve of the Ember Moot</div><button class="mute" id="mute" aria-label="Sound on or off" aria-pressed="${G.muted ? 'true' : 'false'}">${G.muted ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/></svg>'}</button>`;
+  const sc = G.screen, cur = byId[G.cur], step = ['house', 'student', 'pair'].indexOf(sc), names = ['House', cur.f, 'Bond Rite'];
+  $('#top').innerHTML = `<div class="lock">${crest()}<div><div class="academy">VESPER HALL</div><div class="trail">${names.map((n, i) => `<button data-go="${['house', 'student', 'pair'][i]}" class="${i === step ? 'on' : i < step ? 'past' : ''}"><i></i>${i === step ? n : ''}</button>`).join('')}</div></div></div>
+  <div class="plaque"><div><b class="num" id="renown">${flame().p.toLocaleString()}</b><span>House standing</span></div><div><b class="num">${G.gold.toLocaleString()}</b><span>Crowns</span></div><div class="wk"><b>Week 9</b><span>Eve of the Moot</span></div>
+  <button class="mute" id="mute" aria-label="Sound on or off" aria-pressed="${G.muted ? 'true' : 'false'}">${G.muted ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/></svg>'}</button></div>`;
   $('#mute').onclick = () => { G.muted = !G.muted; sfx.mute(G.muted); top(); };
-  const H = { house: [['↑↓', 'Choose'], ['Enter', 'Open'], ['B', 'Bond Rite']], student: [['Q E', 'Prev / next'], ['B', 'Bond Rite'], ['Esc', 'House']], pair: [['Q E', 'Partner'], ['Hold Enter', 'Seal'], ['Esc', 'Back']] }[sc];
+  const H = { house: [['↑ ↓', 'Choose'], ['Enter', 'Open'], ['B', 'Bond Rite']], student: [['Q E', 'Fellows'], ['B', 'Bond Rite'], ['Esc', 'House']], pair: [['Q E', 'Partner'], ['Hold Enter', 'Seal'], ['Esc', 'Back']] }[sc];
   $('#hints').innerHTML = H.map(([k, t]) => `<span><b>${k}</b>${t}</span>`).join('');
 }
 
 // ---------- screens ----------
+const NEED_ICON = { seraphine: ['rings', 'Rite offered'], isolde: ['drop', 'Exhausted'], corvina: ['book', 'Exam tomorrow'], rosalind: ['swords', 'Duel on Friday'] };
 function house() {
-  const hot = byId[G.hot], R = ranked(), max = R[0].p, rk = R.findIndex(h => h.me) + 1, needs = FELLOWS.filter(f => f.need && !bonded(f.id) || (f.need && f.id !== 'seraphine'));
+  const hot = byId[G.hot], R = ranked(), rk = R.findIndex(h => h.me) + 1, me = flame();
+  const ladder = R.map((h, i) => `<div class="rung ${h.me ? 'me' : ''}" style="--c:${h.c}"><i></i><span class="hn">${h.n}</span><span class="num">${h.p.toLocaleString()}</span>${i < R.length - 1 ? `<em class="gap num">−${(h.p - R[i + 1].p).toLocaleString()}</em>` : ''}</div>`).join('');
   return `<div class="abs h-title" data-in="l"><div class="k">THE HOUSE OF</div><div class="serif">House <em>Flame</em></div></div>
-  <div class="abs panel stand" data-in="l"><div class="label">HOUSE STANDING</div>
-    <div class="rank"><div class="serif">${rk}<sup>${ord(rk).slice(-2)}</sup></div><div><b>${rk === 1 ? 'Leading the Hall' : `${(R[0].p - flame().p).toLocaleString()} behind ${R[0].n}`}</b>of four Houses, 3 weeks to the Moot</div></div>
-    ${R.map(h => `<div class="hrow ${h.me ? 'me' : ''}"><i class="dot" style="background:${h.c}"></i><span>${h.n}</span><span class="bar"><i style="width:${h.p / max * 100}%;background:${h.c}"></i></span><span class="num">${h.p.toLocaleString()}</span></div>`).join('')}</div>
+  <div class="abs stand" data-in="l"><div class="medal"><svg viewBox="-100 -100 200 200"><circle r="92" class="o"/><circle r="80" class="d"/><circle r="70" class="i"/></svg><div class="serif num">${rk}<sup>${ord(rk).slice(-2)}</sup></div><span>of four</span></div>
+    <div class="ladder"><div class="label">HOUSE STANDING</div>${ladder}<div class="note">${rk === 1 ? `Leading the Hall by <b>${(me.p - R[1].p).toLocaleString()}</b>` : `<b>${(R[rk - 2].p - me.p).toLocaleString()}</b> behind ${R[rk - 2].n} · 3 weeks to the Moot`}</div></div></div>
   <div class="abs attn" data-in="l"><div class="label">NEEDS YOUR WORD</div>
-    ${FELLOWS.filter(need).slice(0, 3).map(f => `<button class="task" data-open="${f.id}" style="--c:${f.need[2]}"><i class="face" style="${face(f.art, 58)}"></i><div><b>${f.need[0]}</b><span>${f.f} ${f.l} · ${f.need[1]}</span></div><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div>
+    ${FELLOWS.filter(need).slice(0, 4).map(f => `<button class="task" data-open="${f.id}" style="--c:${f.need[2]}"><span class="ic">${glyph(NEED_ICON[f.id][0], 34)}</span><div><b>${f.need[0]}</b><span>${f.f} · ${f.need[1]}</span></div><i class="face" style="${face(f.art, 58, 6.4)}"></i></button>`).join('')}</div>
   ${astro('feat-astro', 840)}
   <div class="abs feat" data-in="fig"><div class="feat-swap">${fig(hot.art, 'rim')}</div><i class="cover"></i></div>
-  <div class="abs plate" data-in="u"><div class="serif" id="pl-n">${name(hot)}</div><div class="sub" id="pl-s"><span>${hot.disc}</span><b>${hot.year} · ${hot.age}</b></div>${need(hot) ? `<div class="need">◆ ${need(hot)[0]}</div>` : ''}</div>
+  <div class="abs plate" data-in="u">${plate(hot)}</div>
   <div class="abs roster" data-in="r"><div class="label">FELLOWS OF THE HOUSE · 10</div>
-    ${FELLOWS.map((f, i) => { const b = best(f); return `<button class="row ${f.id === G.hot ? 'hot' : ''}" data-hot="${f.id}" data-open="${f.id}" style="--o:${Math.round((i - 4.5) ** 2 * 3.4)}px"><i class="face" style="${face(f.art, 66)}"></i><div><div class="nm">${name(f)}</div><div class="ds">${f.disc} · ${f.year}</div></div><div class="top">${STATS.find(s => s[0] === b)[1]}<b class="num">${f.s[b]}</b></div>${need(f) ? `<i class="flag" style="--c:${f.need[2]}"></i>` : ''}${bonded(f.id) ? `<svg class="bonded" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" fill="none" stroke="#e9c47c" stroke-width="2.4"/><circle cx="15" cy="12" r="6" fill="none" stroke="#fff0c8" stroke-width="2.4"/></svg>` : ''}</button>`; }).join('')}</div>`;
+    ${FELLOWS.map((f, i) => { const b = best(f), n = need(f); return `<button class="row ${f.id === G.hot ? 'hot' : ''}" data-hot="${f.id}" data-open="${f.id}" style="--o:${Math.round((i - 4.5) ** 2 * 3.4)}px"><i class="face" style="${face(f.art, 76, 6.4)}"></i>${bonded(f.id) ? `<i class="bondmark">${glyph('rings', 22)}</i>` : ''}<div><div class="nm">${name(f)}</div><div class="ds">${f.disc}${n ? ` <span class="st" style="--c:${n[2]}">${glyph(NEED_ICON[f.id][0], 16)}${NEED_ICON[f.id][1]}</span>` : ''}</div></div><div class="top">${STATS.find(s => s[0] === b)[1]}<b class="num">${f.s[b]}</b></div></button>`; }).join('')}</div>`;
 }
+const plate = f => `<div class="serif">${f.f}<br><span>${f.l}</span></div><div class="sub"><span>${f.disc}</span><b>${f.year} · ${f.age}</b></div>`;
 function student() {
   const f = byId[G.cur], i = FELLOWS.indexOf(f), b = best(f), F = f.fam;
   const node = (x, y, [n, h], cls = '', rel = '') => `<div class="tn ${cls}" style="left:${x}px;top:${y}px;--c:${HC[h]}"><i class="d"></i><b>${n}</b><span>${rel || 'House ' + h}</span></div>`;
-  return `<div class="abs s-num serif" data-in="l">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][i]}</div>${astro('s-astro', 980, 1.1)}<div class="abs s-fig" data-in="fig">${fig(f.art, 'rim')}</div>
+  const mates = FELLOWS.filter(o => o.id !== f.id && !bonded(o.id)).map(o => [o, rite(f, o).pct]).sort((x, y) => y[1] - x[1]).slice(0, 3);
+  return `<div class="abs s-num serif" data-in="l">${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][i]}</div>${astro('s-astro', 980, 1.1)}<div class="abs s-fig" data-in="fig">${fig(f.art, 'rim')}</div>
   <div class="abs s-name" data-in="l"><div class="serif">${f.f}</div><div class="serif l2">${f.l}</div><div class="meta"><span class="tag g">${f.disc}</span><span class="tag">${f.year} · age ${f.age}</span></div></div>
   <div class="abs pager" data-in="l"><button data-step="-1" aria-label="Previous fellow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="num">${i + 1} / ${FELLOWS.length}</span><button data-step="1" aria-label="Next fellow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="abs panel family" data-in="l"><div class="label">FAMILY LINE</div>
@@ -161,23 +189,25 @@ function student() {
     <div class="trait">Inherited: <b>${f.trait[0]}</b> · ${f.trait[1]}</div></div>
   <div class="abs panel sheet" data-in="r"><div class="label">ATTRIBUTES</div>
     <div class="statwrap">${radar([[f.s, '']])}<div>${STATS.map(([k, n]) => `<div class="srow ${k === b ? 'best' : ''}">${icon(k)}<span>${n}</span><span class="v num">${f.s[k]}</span><span class="pip"><i style="width:${f.s[k] / 20 * 100}%"></i></span></div>`).join('')}</div></div>
-    <div class="label" style="margin-top:22px">ABILITIES</div>
-    ${f.ab.map(([n, k, d]) => `<div class="ab">${sigil(n)}<div><h4>${n}</h4><div class="k">${k}</div><p>${d}</p></div></div>`).join('')}</div>
-  <div class="abs s-act" data-in="u"><button class="btn ghost" data-go="house"><kbd>Esc</kbd>House</button><button class="btn gold" data-rite="${f.id}">${bonded(f.id) ? 'Already bonded' : 'Propose a Bond Rite'}<kbd>B</kbd></button></div>`;
+    <div class="label" style="margin-top:20px">ABILITIES</div>
+    ${f.ab.map(([n, k, d]) => `<div class="ab">${sigil(n, 92)}<div><h4>${n}</h4><div class="k">${k}</div><p>${d}</p></div></div>`).join('')}
+    <div class="label" style="margin-top:20px">${bonded(f.id) ? 'BOND SEALED' : 'BEST RITE PARTNERS'}</div>
+    <div class="mates">${bonded(f.id) ? `<div class="sealed">${glyph('rings', 30)} Sworn to <b>${name(byId[G.bonds.find(x => x.includes(f.id)).find(x => x !== f.id)])}</b></div>` : mates.map(([o, p]) => `<button class="mate" data-mate="${o.id}"><i class="face" style="${face(o.art, 54, 6.4)}"></i><span>${o.f}</span><b class="num">${p}%</b></button>`).join('')}</div></div>
+  <div class="abs s-act" data-in="u"><button class="btn gold" data-rite="${f.id}">${bonded(f.id) ? 'Already bonded' : 'Propose a Bond Rite'}<kbd>B</kbd></button></div>`;
 }
 function pair() {
   const A = byId[G.a], B = byId[G.b], r = rite(A, B), C = 2 * Math.PI * 104;
   return `<div class="abs p-a" data-in="figl">${fig(A.art, 'rim')}</div><div class="abs p-b" data-in="figr">${fig(B.art, 'rim')}</div>
   <div class="abs p-who a" data-in="l"><div class="serif">${A.f}<br>${A.l}</div><div class="sub">${A.disc} · <b>${STATS.find(s => s[0] === best(A))[1]} ${A.s[best(A)]}</b></div></div>
   <div class="abs p-who b" data-in="r"><div class="serif">${B.f}<br>${B.l}</div><div class="sub">${B.disc} · <b>${STATS.find(s => s[0] === best(B))[1]} ${B.s[best(B)]}</b></div></div>
-  <div class="abs panel p-core" data-in="u"><div class="head"><div class="serif">The Bond Rite</div><span>Two fellows sworn as partners for the rest of their studies</span></div>
+  <div class="abs p-core" data-in="u"><div class="head"><div class="serif">The Bond Rite</div><span>Sworn partners for the rest of their studies</span></div>
     <div class="compat"><div class="dial"><svg viewBox="-125 -125 250 250"><circle r="104" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/><circle class="arc" r="104" fill="none" stroke="url(#dg)" stroke-width="14" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - r.pct / 100)}" style="--c:${C}"/><circle r="118" fill="none" stroke="#e9c47c" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/><defs><linearGradient id="dg"><stop offset="0" stop-color="#b48cff"/><stop offset="1" stop-color="#ffe7b0"/></linearGradient></defs></svg><div class="serif num" id="pct">${r.pct}<small>%</small></div><div class="cap">AFFINITY</div></div>
-      <div class="verdict"><div class="serif">${r.word}</div><p>${r.blurb}</p><p style="margin-top:12px">House Flame gains <b style="color:var(--gold2)">+${r.gain}</b> standing.</p></div></div>
-    <div class="cmp">${STATS.map(([k, n]) => { const a = A.s[k], b = B.s[k]; return `<div class="crow"><span class="va num ${a > b ? 'win' : ''}">${a}</span><span class="ba"><i style="width:${a / 20 * 100}%"></i></span>${icon(k)}<span class="nm">${n}</span>${icon(k)}<span class="bb"><i style="width:${b / 20 * 100}%"></i></span><span class="vb num ${b > a ? 'win' : ''}" style="padding-left:12px">${b}</span></div>`; }).join('')}</div>
-    <div class="duet">${sigil(r.duet[0], 84)}<div><h4>${r.duet[0]}</h4><div class="k">${r.duet[1]}</div><p>${r.duet[2]}</p></div></div></div>
-  <div class="abs pick" data-in="u">${FELLOWS.filter(f => f.id !== G.a).map(f => `<button class="${f.id === G.b ? 'on' : ''} ${bonded(f.id) ? 'dis' : ''}" data-b="${f.id}" aria-label="${name(f)}" style="${face(f.art, 60)}"></button>`).join('')}</div>
-  <div class="abs pick-l" id="pick-l" data-in="u">Choose a partner · <b>${name(B)}</b></div>
-  <div class="seal" data-in="u"><button class="btn gold" id="seal"><i class="fill"></i><span>Hold to seal the rite</span><kbd>Enter</kbd></button></div>`;
+      <div class="verdict"><div class="serif">${r.word}</div><p>${r.blurb}</p><p class="gainp">House Flame <b>+${r.gain}</b> standing</p></div></div>
+    <div class="cmp">${STATS.map(([k, n]) => { const a = A.s[k], b = B.s[k]; return `<div class="crow"><span class="va num ${a > b ? 'win' : ''}">${a}</span><span class="ba ${a >= b ? 'w' : ''}"><i style="width:${a / 20 * 100}%"></i></span><span class="nm">${icon(k)}${n}</span><span class="bb ${b >= a ? 'w' : ''}"><i style="width:${b / 20 * 100}%"></i></span><span class="vb num ${b > a ? 'win' : ''}">${b}</span></div>`; }).join('')}</div>
+    <div class="duet">${sigil('', 80, STAT_GLYPH[best(A)])}<div><div class="k">DUET UNLOCKED</div><h4>${r.duet[0]}</h4><p>${r.duet[2]}</p></div></div></div>
+  <div class="abs dock" data-in="u"><div class="pick">${FELLOWS.filter(f => f.id !== G.a).map(f => `<button class="${f.id === G.b ? 'on' : ''} ${bonded(f.id) ? 'dis' : ''}" data-b="${f.id}" aria-label="${name(f)}" style="${face(f.art, 66, 6.4)}"></button>`).join('')}</div>
+  <div class="pick-l" id="pick-l">Partner · <b>${name(B)}</b></div>
+  <div class="seal"><button class="btn gold" id="seal"><i class="fill"></i><svg class="ring" viewBox="-20 -20 40 40"><circle r="15" class="bg"/><circle r="15" class="fg" transform="rotate(-90)"/></svg><span>Hold to seal the rite</span><kbd>Enter</kbd></button></div></div>`;
 }
 const SCREENS = { house, student, pair };
 
@@ -234,7 +264,7 @@ async function setHot(id) {
   pl.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateX(-30px)' }], { duration: 90, fill: 'forwards' });
   await wait(115); if (n !== swapN) return;
   box.innerHTML = fig(f.art, 'rim');
-  pl.innerHTML = `<div class="serif">${name(f)}</div><div class="sub"><span>${f.disc}</span><b>${f.year} · ${f.age}</b></div>${need(f) ? `<div class="need">◆ ${need(f)[0]}</div>` : ''}`;
+  pl.innerHTML = plate(f);
   cov.animate([{ transform: 'translateX(0) skewX(-14deg)' }, { transform: 'translateX(-1100px) skewX(-14deg)' }], { duration: 170, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
   box.firstElementChild.animate([{ opacity: 0, transform: 'translateX(90px)', filter: 'brightness(2.6)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 300, easing: BOUNCE });
   pl.getAnimations().forEach(a => a.cancel());
@@ -242,23 +272,32 @@ async function setHot(id) {
   $('.feat-astro svg').animate([{ transform: 'rotate(-10deg) scale(.97)' }, { transform: 'none' }], { duration: 500, easing: BOUNCE });
 }
 function bind() {
-  $$('.btn, .task, .pager button, .crumbs button, .pick button, .swap').forEach(b => b.addEventListener('mouseenter', () => sfx.play('tick')));
+  $$('.btn, .task, .pager button, .trail button, .pick button, .mate').forEach(b => b.addEventListener('mouseenter', () => sfx.play('tick')));
   $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go, { back: ['house', 'student', 'pair'].indexOf(b.dataset.go) < ['house', 'student', 'pair'].indexOf(G.screen) }));
   $$('[data-hot]').forEach(b => { b.onmouseenter = () => setHot(b.dataset.hot); b.onfocus = () => setHot(b.dataset.hot); });
   $$('[data-open]').forEach(b => b.onclick = () => { G.cur = b.dataset.open; G.hot = b.dataset.open; go('student'); });
   $$('[data-step]').forEach(b => b.onclick = () => step(+b.dataset.step));
   $$('[data-rite]').forEach(b => b.onclick = () => openRite(b.dataset.rite));
-  $$('[data-b]').forEach(b => { b.onclick = () => setB(b.dataset.b); b.onmouseenter = () => { const f = byId[b.dataset.b]; $('#pick-l').innerHTML = bonded(f.id) ? `${name(f)} · already bonded` : `${name(f)} · ${f.disc} · affinity <b>${rite(byId[G.a], f).pct}%</b>`; }; b.onmouseleave = () => { $('#pick-l').innerHTML = `Choose a partner · <b>${name(byId[G.b])}</b>`; }; });
+  $$('[data-mate]').forEach(b => b.onclick = () => { G.a = G.cur; G.b = b.dataset.mate; go('pair'); });
+  $$('[data-b]').forEach(b => { b.onclick = () => setB(b.dataset.b); b.onmouseenter = () => { const f = byId[b.dataset.b]; $('#pick-l').innerHTML = bonded(f.id) ? `${name(f)} · already bonded` : `${name(f)} · ${f.disc} · affinity <b>${rite(byId[G.a], f).pct}%</b>`; }; b.onmouseleave = () => { $('#pick-l').innerHTML = `Partner · <b>${name(byId[G.b])}</b>`; }; });
   const s = $('#seal'); if (s) holdable(s);
 }
-function step(d) {
-  sfx.play('swap');
+async function step(d) {
+  if (G.stepping) return; G.stepping = true; sfx.play('swap');
   const i = (FELLOWS.findIndex(f => f.id === G.cur) + d + FELLOWS.length) % FELLOWS.length; G.cur = FELLOWS[i].id; G.hot = G.cur;
-  // quick in-place swap: figure slides through, panels refresh with a short stagger
+  // a gold-edged band cuts across the portrait and name; panels stay put and only their values change
+  const band = $('#band'); band.style.visibility = 'visible'; band.getAnimations().forEach(a => a.cancel());
+  const x0 = d > 0 ? 1500 : -1500;
+  band.animate([{ transform: `translateX(${x0}px) skewX(-14deg)` }, { transform: 'translateX(0) skewX(-14deg)' }], { duration: 120, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
+  $$('.sheet .srow, .sheet .ab, .family .tree, .family .trait', view).forEach(e => e.animate([{ opacity: 1 }, { opacity: .15 }], { duration: 100, fill: 'forwards' }));
+  await wait(125);
   view.innerHTML = student(); top(); bind();
-  const f = $('.s-fig'); f.animate([{ transform: `translateX(${d * 260}px)`, opacity: 0, filter: 'brightness(2.4)' }, { transform: 'none', opacity: 1, filter: 'none' }], { duration: 560, easing: BOUNCE });
-  $$('.s-name, .sheet, .family', view).forEach((e, k) => e.animate([{ transform: `translateX(${d * 40}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: k * 50, easing: E, fill: 'backwards' }));
-  $$('.radar .shape', view).forEach(s => s.animate([{ transform: 'scale(.3)' }, { transform: 'scale(1)' }], { duration: 600, easing: BOUNCE }));
+  band.animate([{ transform: 'translateX(0) skewX(-14deg)' }, { transform: `translateX(${-x0}px) skewX(-14deg)` }], { duration: 200, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished.then(() => band.style.visibility = 'hidden');
+  $('.s-fig').animate([{ transform: `translateX(${d * 110}px)`, filter: 'brightness(2.2)' }, { transform: 'none', filter: 'none' }], { duration: 340, easing: BOUNCE });
+  $$('.s-name, .s-num', view).forEach((e, k) => e.animate([{ transform: `translateX(${d * 60}px)` }, { transform: 'none' }], { duration: 260, delay: 0, easing: E }));
+  $$('.sheet .srow, .sheet .ab, .family .tree, .family .trait', view).forEach((e, k) => e.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 220, delay: 60 + k * 18, fill: 'backwards' }));
+  $$('.radar .shape', view).forEach(s => s.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 420, easing: BOUNCE }));
+  G.stepping = false;
 }
 function openRite(id) {
   if (bonded(id)) { sfx.play('deny'); const b = $('[data-rite]'); b?.animate([{ transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'none' }], { duration: 240 }); return; }
@@ -279,72 +318,79 @@ function count(el, a, b, ms, fmt = v => v.toLocaleString(), tick) { const t0 = p
 
 // hold-to-confirm: the gold fill sweeps across; letting go early drains it
 function holdable(btn) {
-  let t0 = 0, raf = 0, k = 0; const fill = $('.fill', btn), need = 900;
-  const charge = k => { const a = $('.p-a'), b = $('.p-b'), e = k * k; if (a) { a.style.transform = `translateX(${e * 40}px)`; b.style.transform = `translateX(${-e * 40}px)`; a.style.filter = b.style.filter = k ? `brightness(${1 + e * .5}) drop-shadow(0 0 ${e * 30}px rgba(255,220,150,${e * .8}))` : ''; } const d = $('.dial'); if (d) d.style.transform = `scale(${1 + e * .08}) rotate(${e * 8}deg)`; stage.style.setProperty('--charge', e); sfx.charge(k >= 1 ? 0 : k); };
-  const tick = t => { k = Math.min(1, (t - t0) / need); fill.style.width = k * 100 + '%'; btn.style.transform = `scale(${1 + k * .04})`; charge(k); if (k >= 1) { done(); return; } raf = requestAnimationFrame(tick); };
+  let t0 = 0, raf = 0, k = 0; const fill = $('.fill', btn), fg = $('.ring .fg', btn), need = 900, L = 2 * Math.PI * 15;
+  fg.style.strokeDasharray = L; fg.style.strokeDashoffset = L;
+  const charge = k => { const a = $('.p-a'), b = $('.p-b'), e = k * k; if (a) { a.style.transform = `translateX(${e * 40}px) scale(${1 + e * .02})`; b.style.transform = `translateX(${-e * 40}px) scale(${1 + e * .02})`; a.style.filter = b.style.filter = k ? `brightness(${1 + e * .5}) drop-shadow(0 0 ${e * 30}px rgba(255,220,150,${e * .8}))` : ''; } const d = $('.dial'); if (d) d.style.transform = `scale(${1 + e * .08}) rotate(${e * 8}deg)`; const c = $('.p-core'); if (c) c.style.opacity = 1 - k * .5; sfx.charge(k >= 1 ? 0 : k); };
+  const paint = k => { fill.style.width = k * 100 + '%'; fg.style.strokeDashoffset = L * (1 - k); btn.classList.toggle('holding', k > 0); const j = k > .78 ? (Math.random() - .5) * 2.4 : 0; btn.style.transform = `translate(${j}px, ${j * .6}px) scale(${1 + k * .04})`; charge(k); };
+  const tick = t => { k = Math.min(1, (t - t0) / need); paint(k); if (k >= 1) { done(); return; } raf = requestAnimationFrame(tick); };
   const down = e => { if (G.busy) return; e.preventDefault?.(); t0 = performance.now() - k * need; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
-  const up = () => { if (k >= 1) return; cancelAnimationFrame(raf); fill.animate([{ width: fill.style.width }, { width: '0%' }], { duration: 220, easing: 'ease-out' }); fill.style.width = '0%'; btn.style.transform = ''; k = 0; charge(0); };
+  const up = () => { if (k >= 1 || !k) return; cancelAnimationFrame(raf); const k0 = k, s0 = performance.now(); const drain = t => { const q = Math.min(1, (t - s0) / 150); k = k0 * (1 - q); paint(k); if (q < 1) raf = requestAnimationFrame(drain); else { k = 0; paint(0); btn.style.transform = ''; } }; raf = requestAnimationFrame(drain); };
   const done = () => { btn.style.transform = ''; [$('.p-a'), $('.p-b')].forEach(e => e.style.filter = ''); payoff(); };
   btn.onpointerdown = down; btn.onpointerup = btn.onpointerleave = up; btn.hold = { down, up };
 }
-
 // ---------- the payoff ----------
 async function payoff() {
   if (G.busy) return; G.busy = true;
   const A = byId[G.a], B = byId[G.b], r = rite(A, B), before = ranked().findIndex(h => h.me) + 1, from = flame().p;
-  $('.seal').classList.add('done'); $('#hints').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
-  // 1. impact: the screen jolts and floods white-gold
-  const fl = $('#flash'), T = stage.style.transform;
-  stage.animate([{ transform: T }, { transform: T + ' translate(-9px,6px)' }, { transform: T + ' translate(7px,-5px)' }, { transform: T + ' translate(-3px,2px)' }, { transform: T }], { duration: 300 });
-  fl.getAnimations().forEach(a => a.cancel());
-  fl.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.6)' }], { duration: 140, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+  $('.seal').classList.add('done');
+  const chrome = [$('#top'), $('#hints')]; chrome.forEach((c, i) => c.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${i ? 80 : -120}px)`, opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.5,0,.8,.2)', fill: 'forwards' }));
+  // 1. impact: a hard white-gold hit, a jolt
+  const fl = $('#flash'), T = stage.style.transform; fl.getAnimations().forEach(a => a.cancel());
+  fl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 60, fill: 'forwards' });
+  stage.animate([{ transform: T }, { transform: T + ' translate(-10px,6px)' }, { transform: T + ' translate(8px,-5px)' }, { transform: T + ' translate(-3px,2px)' }, { transform: T }], { duration: 260 });
   motes.burst(960, 560, 260); sfx.charge(0); sfx.play('seal');
-  await wait(170);
-  // 2. under the flash: clear the panels, set the tableau
-  $$('.p-core, .p-who, .pick, .seal', view).forEach(e => e.remove());
+  await wait(150);
+  // 2. under the flash: clear the panels and frame the pair waist-up, overlapping
+  $$('.p-core, .p-who, .dock', view).forEach(e => e.remove());
   stage.dataset.rite = '1';
-  const pa = $('.p-a'), pb = $('.p-b');
-  pa.style.transform = 'translateX(330px) translateY(-20px) scale(1.04)'; pb.style.transform = 'translateX(-330px) translateY(-20px) scale(1.04)';
+  const pa = $('.p-a'), pb = $('.p-b'), FA = 'translateX(360px) translateY(250px) scale(1.3)', FB = 'translateX(-360px) translateY(250px) scale(1.3)';
+  pa.style.transform = FA; pb.style.transform = FB; pa.style.filter = pb.style.filter = '';
   const back = document.createElement('div'); back.className = 'pay-back';
   const R = 470, spokes = Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12, r0 = i % 2 ? 300 : 250; return `<line x1="${(Math.cos(a) * r0).toFixed(1)}" y1="${(Math.sin(a) * r0).toFixed(1)}" x2="${(Math.cos(a) * (R - 30)).toFixed(1)}" y2="${(Math.sin(a) * (R - 30)).toFixed(1)}"/>`; }).join('');
   const star = Array.from({ length: 8 }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 7 * 3; return `${(Math.cos(a) * 410).toFixed(1)} ${(Math.sin(a) * 410).toFixed(1)}`; });
-  back.innerHTML = `<div class="rays"></div><svg class="sigil" viewBox="-500 -500 1000 1000"><g class="sg"><circle r="${R}" stroke-width="3"/><circle r="${R - 16}" stroke-dasharray="2 10" stroke-width="6"/><circle r="250"/><circle r="160" stroke-width="5"/>${spokes}<path d="M${star.join('L')}" stroke-width="3"/></g></svg>`;
+  back.innerHTML = `<div class="rays"></div><div class="shafts"><i></i><i></i><i></i></div><svg class="sigil" viewBox="-500 -500 1000 1000"><g class="sg"><circle r="${R}" stroke-width="3"/><circle r="${R - 16}" stroke-dasharray="2 10" stroke-width="6"/><circle r="250"/><circle r="160" stroke-width="5"/>${spokes}<path d="M${star.join('L')}" stroke-width="3"/></g></svg>`;
   view.insertBefore(back, view.firstChild);
+  const rkTxt = n => `${n}<sup>${ord(n).slice(-2)}</sup>`;
   const pay = document.createElement('div'); pay.className = 'pay';
-  pay.innerHTML = `<div class="shade"></div><div class="names">${A.f.toUpperCase()} &amp; ${B.f.toUpperCase()}</div><h1>${'Bond Sealed'.split('').map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</h1>
-  <div class="gain"><div class="card panel up"><div class="k">HOUSE STANDING</div><div class="v num" id="g-st">${from.toLocaleString()}</div><div class="s" id="g-rk">${ord(before)} of four Houses</div></div>
-  <div class="card panel"><div class="k">DUET UNLOCKED</div><div class="v serif" style="font-size:46px">${r.duet[0]}</div><div class="s">${r.duet[1]}</div></div>
-  <div class="card panel"><div class="k">AFFINITY</div><div class="v num">${r.pct}%</div><div class="s">${r.word}</div></div></div>
+  pay.innerHTML = `<div class="shade"></div><div class="names">${A.f.toUpperCase()} &amp; ${B.f.toUpperCase()}</div><h1>Bond Sealed</h1>
+  <div class="gain"><div class="card l"><div class="k">HOUSE STANDING</div><div class="v num" id="g-st">${from.toLocaleString()}</div><div class="s">+${r.gain} from the rite</div></div>
+  <div class="card r"><div class="k">DUET UNLOCKED</div><div class="v serif">${r.duet[0]}</div><div class="s">${r.duet[1]}</div></div>
+  <div class="card l rk"><div class="k">HALL RANK</div><div class="v"><span class="old serif num">${rkTxt(before)}</span><span class="new serif num"></span></div><div class="s" id="g-rk">of four Houses</div></div></div>
   <div class="out"><button class="btn gold" id="to-house">Return to the House<kbd>Enter</kbd></button></div>`;
   view.append(pay);
-  // 3. the flash recedes, revealing the pair lit from behind, the sigil drawing itself
-  fl.animate([{ opacity: 1, transform: 'scale(1.6)' }, { opacity: 0, transform: 'scale(2.4)' }], { duration: 700, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'forwards' });
-  [pa, pb].forEach(p => p.firstElementChild.animate([{ filter: 'brightness(4) saturate(0)' }, { filter: 'brightness(1.6) saturate(.6)', offset: .3 }, { filter: 'none' }], { duration: 1000, easing: 'ease-out' }));
+  // 3. the hit clears: the pair slams in from the edges, the sigil draws itself behind them
+  fl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'forwards' });
+  pa.animate([{ transform: 'translateX(-120px) translateY(250px) scale(1.38)' }, { transform: 'translateX(400px) translateY(250px) scale(1.29)', offset: .7 }, { transform: FA }], { duration: 340, easing: 'cubic-bezier(.2,.9,.3,1)' });
+  pb.animate([{ transform: 'translateX(120px) translateY(250px) scale(1.38)' }, { transform: 'translateX(-400px) translateY(250px) scale(1.29)', offset: .7 }, { transform: FB }], { duration: 340, easing: 'cubic-bezier(.2,.9,.3,1)' });
+  [pa, pb].forEach(p => p.firstElementChild.animate([{ filter: 'brightness(3.2) saturate(0)' }, { filter: 'brightness(1.4) saturate(.7)', offset: .35 }, { filter: 'none' }], { duration: 800, easing: 'ease-out' }));
   const sg = $('.sigil', back);
-  $$('circle, line, path', sg).forEach((p, i) => { const L = Math.ceil(p.getTotalLength()); p.animate([{ strokeDasharray: `0 ${L}` }, { strokeDasharray: `${L} 0` }], { duration: 520, delay: 60 + i * 14, easing: E, fill: 'backwards' }); });
-  sg.animate([{ transform: 'scale(.55) rotate(-50deg)', opacity: 0 }, { transform: 'scale(1) rotate(0)', opacity: 1 }], { duration: 900, easing: E });
+  $$('circle, line, path', sg).forEach((p, i) => { const L = Math.ceil(p.getTotalLength()); p.animate([{ strokeDasharray: `0 ${L}` }, { strokeDasharray: `${L} 0` }], { duration: 350, delay: 150 + i * 8, easing: E, fill: 'backwards' }); });
+  sg.animate([{ transform: 'scale(.7) rotate(-40deg)', opacity: 0 }, { transform: 'scale(1) rotate(0)', opacity: 1 }], { duration: 700, delay: 150, easing: E, fill: 'backwards' });
   $('.sg', sg).animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 80000, iterations: Infinity });
-  $('.rays', back).animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 900, easing: E, fill: 'backwards' });
-  $('.shade', pay).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 200, fill: 'backwards' });
-  $$('h1 span', pay).forEach((s, i) => s.animate([{ opacity: 0, transform: 'translateY(-50px) scale(2.2)', filter: 'blur(12px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 380, delay: 220 + i * 38, easing: BOUNCE, fill: 'backwards' }));
-  $('h1', pay).animate([{ textShadow: '0 0 90px rgba(255,230,170,1), 0 0 4px rgba(120,60,0,.6)' }, {}], { duration: 900, delay: 650, easing: 'ease-out', fill: 'backwards' });
-  $('.names', pay).animate([{ opacity: 0, letterSpacing: '.9em' }, { opacity: 1 }], { duration: 800, delay: 500, easing: E, fill: 'backwards' });
-  $$('.card', pay).forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(50px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 900 + i * 90, easing: BOUNCE, fill: 'backwards' }));
-  $('.out', pay).animate([{ opacity: 0, transform: 'translate(-50%, 24px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], { duration: 400, delay: 2300, easing: E, fill: 'backwards' });
+  $('.rays', back).animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 800, delay: 100, easing: E, fill: 'backwards' });
+  $('.shade', pay).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 200, fill: 'backwards' });
+  // 4. the title stamps down at 450 ms with its own jolt and a glint sweeping across
+  const h1 = $('h1', pay);
+  h1.animate([{ opacity: 0, transform: 'scale(1.45)', filter: 'blur(6px) drop-shadow(0 0 0 transparent)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0) drop-shadow(0 0 40px rgba(255,220,150,.9))' }], { duration: 130, delay: 450, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'backwards' });
+  h1.animate([{ backgroundPosition: '120% 0' }, { backgroundPosition: '-60% 0' }], { duration: 700, delay: 620, easing: 'ease-in-out', fill: 'backwards' });
+  setTimeout(() => { stage.animate([{ transform: T }, { transform: T + ' translate(0,6px)' }, { transform: T + ' translate(0,-4px)' }, { transform: T }], { duration: 110 }); motes.burst(960, 820, 140); sfx.play('stamp'); }, 580);
+  $('.names', pay).animate([{ opacity: 0, letterSpacing: '.9em' }, { opacity: 1 }], { duration: 700, delay: 560, easing: E, fill: 'backwards' });
+  $$('.card', pay).forEach((c, i) => c.animate([{ opacity: 0, transform: `translateX(${c.classList.contains('l') ? -260 : 260}px) skewX(-10deg)` }, { opacity: 1, transform: 'skewX(-10deg)' }], { duration: 300, delay: 760 + i * 120, easing: 'cubic-bezier(.2,.9,.3,1.15)', fill: 'backwards' }));
+  $('.out', pay).animate([{ opacity: 0, transform: 'translate(-50%, 24px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], { duration: 360, delay: 2500, easing: E, fill: 'backwards' });
   motes.burst(960, 480, 380);
-  // 4. the House climbs, and if it overtakes, says so
+  // 5. standing counts up, then the rank gets its own beat
   G.bonds.push([G.a, G.b]); flame().p += r.gain; const after = ranked().findIndex(h => h.me) + 1;
   await wait(1150);
-  count($('#g-st', pay), from, flame().p, 1000, undefined, 1); count($('#renown'), from, flame().p, 1000);
-  $('.card.up', pay).animate([{ boxShadow: '0 0 0 0 rgba(255,220,150,0)' }, { boxShadow: '0 0 40px 6px rgba(255,220,150,.55)' }, { boxShadow: '0 0 0 0 rgba(255,220,150,0)' }], { duration: 1200 });
-  await wait(1050);
-  const rk = $('#g-rk', pay);
-  if (after < before) { const bn = document.createElement('div'); bn.className = 'banner'; bn.innerHTML = `<span>House Flame takes ${ord(after)} place</span><small>${(flame().p - ranked()[1].p).toLocaleString()} ahead of ${ranked()[1].n}</small>`; pay.append(bn);
-    bn.animate([{ transform: 'translateX(2200px) skewX(-14deg)' }, { transform: 'translateX(-20px) skewX(-14deg)', offset: .7 }, { transform: 'translateX(0) skewX(-14deg)' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
-    $('span', bn).animate([{ letterSpacing: '.5em', opacity: 0 }, { letterSpacing: '.12em', opacity: 1 }], { duration: 500, delay: 120, easing: E, fill: 'backwards' });
-    rk.innerHTML = `<b class="rise">Now ${ord(after)} of four</b>`; rk.animate([{ transform: 'scale(2)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: BOUNCE }); motes.burst(700, 1000, 160); sfx.play('rise'); }
-  else rk.textContent = `${ord(after)} of four Houses`;
-  $('#to-house').onclick = () => { delete stage.dataset.rite; $('#hints').getAnimations().forEach(a => a.cancel()); G.hot = G.a; go('house', { back: true }); };
+  count($('#g-st', pay), from, flame().p, 800, undefined, 1); count($('#renown'), from, flame().p, 800);
+  await wait(900);
+  const rk = $('.card.rk', pay), old = $('.old', rk), nu = $('.new', rk);
+  if (after < before) {
+    old.classList.add('x'); old.animate([{ opacity: 1 }, { opacity: .45 }], { duration: 160, fill: 'forwards' });
+    nu.innerHTML = rkTxt(after); nu.animate([{ opacity: 0, transform: 'scale(2.4) rotate(-12deg)' }, { opacity: 1, transform: 'scale(1) rotate(-6deg)' }], { duration: 140, delay: 160, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'backwards' });
+    setTimeout(() => { sfx.play('stamp'); sfx.play('rise'); motes.burst(1360, 1020, 160); rk.animate([{ boxShadow: '0 0 60px 10px rgba(255,220,150,.7)' }, { boxShadow: '0 0 0 0 rgba(255,220,150,0)' }], { duration: 900 }); }, 300);
+    $('#g-rk', pay).innerHTML = `<b class="rise">House Flame leads the Hall</b>`;
+  } else { nu.innerHTML = ''; $('#g-rk', pay).textContent = `still ${ord(after)} of four`; }
+  $('#to-house').onclick = () => { delete stage.dataset.rite; chrome.forEach(c => c.getAnimations().forEach(a => a.cancel())); G.hot = G.a; go('house', { back: true }); };
   G.busy = false; G.sealed = true;
 }
 
