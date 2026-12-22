@@ -15,13 +15,14 @@ export function height(x, z) {
   // approach road spur to the south
   const sx = Math.abs(x + Math.sin(z * .02) * 0), land = smooth(158, 170, z + n * 10 - Math.abs(x) * .06); const spur = land * (1 - smooth(30, 120, Math.abs(x) + n * 30)); if (z > 122) { const base = lerp(h, -.25 + n * 3 * smooth(6, 30, sx), spur); h = base; }
   // far country
-  const far = smooth(170, 430, R); const hills = -30 + fbm(x * .0042 + 5, z * .0042, 5) * 75 * smooth(230, 700, R) + smooth(700, 1900, R) * (150 + Math.max(0, fbm(x * .0016 + 2, z * .0016 + 9, 6)) * 780 - 60); h = lerp(h, hills, far); const lake = 1 - smooth(150, 420, Math.hypot((x + 330) * .62, (z + 250) * .8)); h = lerp(h, -58, lake * smooth(115, 190, R)); const lk2 = 1 - smooth(120, 300, Math.hypot((x - 420) * .7, z + 120)); h = lerp(h, -56, lk2 * smooth(150, 230, R));
+  const far = smooth(170, 430, R); const hills = -30 + fbm(x * .0042 + 5, z * .0042, 5) * 75 * smooth(230, 700, R) + smooth(700, 1900, R) * (20 + Math.max(0, fbm(x * .0016 + 2, z * .0016 + 9, 3)) * 640 + ridge(x * .0019 + 4, z * .0019 + 7) * 250); h = lerp(h, hills, far); const lake = 1 - smooth(150, 420, Math.hypot((x + 330) * .62, (z + 250) * .8)); h = lerp(h, -58, lake * smooth(115, 190, R)); const lk2 = 1 - smooth(120, 300, Math.hypot((x - 420) * .7, z + 120)); h = lerp(h, -56, lk2 * smooth(150, 230, R));
   const kd = Math.hypot((x + 130) * .9, z - 150); { const ka = Math.atan2(z - 150, x + 130), lob = Math.sin(ka * 3 + 1) * 7 + Math.sin(ka * 5 + 2.2) * 4, t = 1 - smooth(5, 78, kd + (n * 26 + lob) * smooth(8, 34, kd)); let k = lerp(h, 45.6, t); const cr = smooth(12, 26, kd) * smooth(80, 50, kd); k += (Math.abs(noise2(x * .085 + 4, z * .085)) * 7 - 2.6 + Math.abs(noise2(x * .2, z * .2)) * 2.4) * cr; h = kd < 92 ? k : h; } if (kd < 11) h = lerp(46.9, h, smooth(6.4, 11, kd)); // look-out knoll
   return h;
 }
+const ridge = (x, y) => { let s = 0, a = .5, w = 1; for (let i = 0; i < 6; i++) { let n = 1 - Math.abs(noise2(x, y)) * 1.25; n = Math.max(0, n); n *= n * w; w = Math.min(1, n * 1.8); s += n * a; const X = x * 1.62 + y * 1.2 + 13; y = y * 1.62 - x * 1.2 + 29; x = X; a *= .5; } return s; };
 export const LAKE_Y = -46;
 export function makeTerrain(mat, dmat, q, dirt, hide, level) {
-  const grids = [[-150, -150, 280, 340, q > 1 ? 1.6 : 2.2, null], [-420, -420, 840, 840, q > 1 ? 6 : 8, [-148, -148, 128, 188]], [-2600, -2600, 5200, 5200, 52, [-416, -416, 416, 416]]]; const out = [];
+  const grids = [[-150, -150, 280, 340, q > 1 ? 1.6 : 2.2, null], [-420, -420, 840, 840, q > 1 ? 6 : 8, [-148, -148, 128, 188]], [-2600, -2600, 5200, 5200, q > 1 ? 32 : 52, [-416, -416, 416, 416]]]; const out = [];
   for (const [x0, z0, w, d, s, cut] of grids) {
     const nx = Math.round(w / s) + 1, nz = Math.round(d / s) + 1, P = new Float32Array(nx * nz * 3), N = new Int8Array(nx * nz * 4), C = new Uint8Array(nx * nz * 4), H = new Float32Array((nx + 2) * (nz + 2)); const W = nx + 2;
     for (let j = 0; j < nz + 2; j++) for (let i = 0; i < W; i++) H[j * W + i] = height(x0 + (i - 1) * s, z0 + (j - 1) * s);
