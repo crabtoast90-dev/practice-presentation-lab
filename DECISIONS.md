@@ -76,3 +76,4 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-21: Pharos: Flame is the fully finished House court; Anvil and Raven are the simpler two. House colours and crests: Anvil steel blue with anvil and hammer, Flame red and gold with a flame, Raven violet and silver with a raven. *(my call)*
 - 2026-12-21: Pharos: the Great Hall's centre door carries the academy's own arms, with the three Houses around it, so no House appears to own the hall; the founders' shrine stands behind it. *(my call)*
 - 2026-12-21: Pharos is kept off `main`, because every push to `main` goes to the public site and the brief asks for a private page. *(my call)*
+- 2026-12-22: Brian scores the Pharos Academy look test 4.3 by day and 4.4 by night.

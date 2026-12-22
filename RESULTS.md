@@ -227,7 +227,9 @@ effort | ~45 agent minutes for both parts; dollars in COSTS.md
 Licence (Atlas Terms of Service dated 12.17.26; my reading, not legal advice): made with **paid** access, we own the output and may use it commercially. Made with **free, trial or promotional** credit, World Labs keeps the rights and only personal, non-commercial use is allowed; paying later does not change that. Whether this test's credit was paid or free is not known here. They may ask for credit, they train on inputs and outputs unless you opt out in account settings, and the terms bar "competitive benchmarking of the Services".
 
 ## Pharos Academy look test (2026-12-21)
-Question: can the web give us a school worth setting a game in? Not scored yet by Brian.
+Question: can the web give us a school worth setting a game in?
+look (Brian, 2026-12-22) | 4.3 by day, 4.4 by night; his words: "great job"
+still open | which device he walked it on and how smoothly it ran
 effort | one agent session, $0; Brian's minutes: the brief
 size | one HTML file, about 0.7 MB, no downloads
 not checked | real speed on a laptop or phone (the cloud has no graphics card)

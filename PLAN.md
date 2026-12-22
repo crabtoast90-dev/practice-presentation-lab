@@ -49,7 +49,7 @@ Each item can be pasted alone into a fresh session. Every session reads `CLAUDE.
 
 ## Lane P: Pharos Academy campus, added 2026-12-21
 - [x] **P1. Walkable campus.** `pharos/` (own build and checks, not part of `npm run check`): gate, processional way, quad, Great Hall, Flame court finished; Anvil and Raven courts simpler; five viewpoints, day and night, laptop and phone. *Done when:* the page is published privately and Brian has the file.
-- [ ] **P2. Verdict.** Brian walks it on his laptop and phone and says whether it is a school worth setting a game in.
+- [ ] **P2. Verdict.** Look scored 4.3 by day and 4.4 by night (2026-12-22). Still to hear from Brian: how smoothly it runs on his laptop and phone, and whether it is a school worth setting a game in.
 
 ## Wrap-up
 - [x] **R1. Verdict.** After Brian's scores. Fill `RESULTS.md` (scores, effort, which rules fired), live-site check, README and CREDITS complete. *Done when:* RESULTS.md names the adopted format(s) and the live check passes.
