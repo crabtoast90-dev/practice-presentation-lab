@@ -45,7 +45,7 @@ const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
 });
 
-const shot = (page, name, step) => page.screenshot({ path: join(OUT, `${name}-${step}.png`) });
+const shot = (page, name, step, timeout = 30000) => page.screenshot({ path: join(OUT, `${name}-${step}.png`), timeout });
 const state = (page) => page.evaluate(() => window.__game.state());
 const advance = (page, ms) => page.evaluate((t) => window.__game.advance(t), ms);
 const settle = (page) => page.waitForFunction(() => { const v = window.__game.state().view; return v && (v.ready ?? true); }, null, { timeout: 30000 });
@@ -489,7 +489,7 @@ async function atlasPages(name, opts) {
   for (const v of ['light', 'mesh']) {   // the other two versions load and draw
     await page.evaluate(async (k) => { const w = window.__world; await w.show(k); w.view(0, 1.7, -4.4, 0, 0); for (let i = 0; i < 3; i++) { w.render(); await new Promise((z) => setTimeout(z, 250)); } w.render(); }, v);
     if (await page.evaluate(() => window.__world.state().version) !== v) failures.push(`[${name}] world: version ${v} did not load`);
-    await shot(page, name, `world-${v}`);
+    await shot(page, name, `world-${v}`, 180000);   // the solid model is 16 MB and draws slowly without a graphics card, above all from the live site
   }
   for (const sc of await page.evaluate(() => window.__worldScenes)) {
     t = Date.now();
