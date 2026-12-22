@@ -85,3 +85,4 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-22: Figures move by leaning three stacked slices of the cutout, with painted eyelids for blinks; baked glows replace live ones, which is where the speed came back. *(my call)*
 - 2026-12-22: After the fresh critique: portrait poses that reach toward text stand further off, partners are listed best match first, one duet name per pair in either order, and "House Raven asks for her hand" became "Bond Rite due" because the rite only offers fellow housemates. *(my call)*
 - 2026-12-22: Brian scores the second version of the academy UI 4.7, and revises the first draft from 4.7 to 4.6 because its payoff "was lacking". The payoff is "a big improvement"; the House standings animation (the banners) was "a really nice touch". On his scale a 5 means "basically perfect/state of the art".
+- 2026-12-22: Brian on the second academy UI: "I like the characters breathing a lot as well."
