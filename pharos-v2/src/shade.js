@@ -43,7 +43,11 @@ in vec4 ia;in vec4 ib;
 uniform mat4 modelViewMatrix,projectionMatrix,viewMatrix,shadowMat;uniform float time;uniform vec3 cameraPosition;out vec3 P;out vec3 G;out vec2 T;out vec4 C;flat out vec4 F;out float D;
 void main(){vec3 p=position;vec3 n=normal.xyz;C=color;
 #ifdef INST
- float c=cos(ia.w),s=sin(ia.w);p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z)*ib.w;n=vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z);p+=ia.xyz;C.rgb*=ib.rgb;
+ float c=cos(ia.w),s=sin(ia.w);p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z)*ib.w;n=vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z);
+#ifdef SHRINK
+ p*=1.-smoothstep(20.,38.,distance(ia.xyz,cameraPosition));
+#endif
+ p+=ia.xyz;C.rgb*=ib.rgb;
 #endif
  float w=flags.z/255.;if(w>0.){float t=time*1.5+p.x*.35+p.z*.3+p.y*.2;p+=vec3(sin(t)+.4*sin(t*2.3+1.),.15*sin(t*1.7),cos(t*.83)+.4*sin(t*1.9))*w*.16;}
  P=p;G=n;T=uv;F=flags;D=distance(p,cameraPosition);
@@ -83,7 +87,7 @@ export function materials() {
     else{ // rain: dark runs down walls; damp and green at the foot; moss where water sits; lichen in the light
      float run=smoothstep(.45,.66,m2.r+.10*(a.r-.5))*wallK*mix(.55,1.,v.a);alb*=mix(vec3(1.),vec3(.50,.49,.50),run*.72);
      float foot=exp(-ha*1.15)*wallK,damp=smoothstep(.36,.86,foot+.55*(m2.g-.42)+.16*(.5-b.z));alb*=mix(vec3(1.),vec3(.52,.50,.46),damp*.70);rough-=.12*damp;
-     float sit=up*.50+foot*.62+(.55-b.z)*(cut?.75:.35)+(m.g-.46)*1.5+(m2.g-.45)*.9-(l==5.||l==4.||l==12.?.50:.32);float moss=smoothstep(.34,.74,sit);alb=mix(alb,mix(vec3(.050,.058,.022),vec3(.128,.132,.050),a.g)*(.75+.5*m2.b),moss*(l==4.||l==5.?.66:.78));
+     float sit=up*.50+foot*.62+(.55-b.z)*(cut?.75:.35)+(m.g-.46)*1.5+(m2.g-.45)*.9-(l==5.||l==4.||l==12.?.56:.36);float moss=smoothstep(.34,.74,sit);alb=mix(alb,mix(l==4.||l==5.?vec3(.060,.056,.036):vec3(.050,.056,.030),l==4.||l==5.?vec3(.118,.112,.070):vec3(.108,.116,.058),a.g)*(.75+.5*m2.b),moss*(l==4.||l==5.?.66:.78));
      float li=smoothstep(.60,.68,m2.g*.62+a.r*.42+(m.b-.5)*.2)*(1.-damp)*(l==4.||l==5.?.25:.55);alb=mix(alb,mix(vec3(.36,.345,.25),vec3(.40,.30,.12),step(.55,m.r))*(.6+.6*a.r),li*.55);
      if(up>.7)alb*=mix(.80,1.06,smoothstep(.30,.60,m2.r));
     }
@@ -105,6 +109,7 @@ export function materials() {
    if(al<.45)discard;al=1.;
    #endif
    vec3 g=normalize(G);vec3 alb=a.rgb*a.rgb*C.rgb*2.;float leaf=F.x;if(leaf<.5&&!gl_FrontFacing)g=-g;
+   if(leaf>.5){float bk=max(0.,dot(P-cameraPosition,sunDir)/D);alb*=mix(vec3(1.),vec3(1.7,1.5,.75),bk*bk*(1.-night*.8));alb*=.70+.75*texture(nz,(P.xz+P.y*.7)*.11).g;}
 #ifdef SHINE
    if(F.y>0.){vec3 V=normalize(P-cameraPosition);vec3 R=reflect(V,g);vec4 v=texture(vol,(P+g*1.5-vmin)/vsize);float fr=.08+.6*pow(1.-max(0.,dot(-V,g)),4.);vec3 c=alb*.40*(sunCol*.10+skyCol)+skyAt(vec3(R.x,abs(R.y),R.z))*fr*.4*(.3+.7*v.a);c+=night*(alb*2.1+alb*alb*1.4)*F.y/255.;outC=vec4(grade(foggy(c,P)),al);return;}
 #endif
@@ -126,7 +131,7 @@ export function materials() {
   const DF = `precision mediump float;out vec4 o;void main(){o=vec4(1.);}`, DC = `precision highp float;uniform sampler2D atlas;in vec2 T;out vec4 o;void main(){if(texture(atlas,T).a<.45)discard;o=vec4(1.);}`;
   const pre = mk('precision mediump float;out vec4 o;void main(){o=vec4(1.);}', {}); pre.colorWrite = false;
   return {
-    pre, solid: mk(solidF, {}), near: mk(solidF, { NEAR: 1 }), shine: mk(solidF, { SHINE: 1 }), win: mk(cutF, { A2C: 1, SHINE: 1 }, { side: THREE.DoubleSide, a2c: true }), cut: mk(cutF, { A2C: 1 }, { side: THREE.DoubleSide, a2c: true }), cutI: mk(cutF, { A2C: 1, INST: 1 }, { side: THREE.DoubleSide, a2c: true }), solidI: mk(solidF, { INST: 1 }), terrain: mk(terrF, {}), water: mk(waterF, {}, { side: THREE.DoubleSide }),
+    pre, solid: mk(solidF, {}), near: mk(solidF, { NEAR: 1 }), shine: mk(solidF, { SHINE: 1 }), win: mk(cutF, { A2C: 1, SHINE: 1 }, { side: THREE.DoubleSide, a2c: true }), cut: mk(cutF, { A2C: 1 }, { side: THREE.DoubleSide, a2c: true }), cutI: mk(cutF, { A2C: 1, INST: 1 }, { side: THREE.DoubleSide, a2c: true }), cutS: mk(cutF, { A2C: 1, INST: 1, SHRINK: 1 }, { side: THREE.DoubleSide, a2c: true }), solidI: mk(solidF, { INST: 1 }), terrain: mk(terrF, {}), water: mk(waterF, {}, { side: THREE.DoubleSide }),
     dSolid: mk(DF, { DEPTH: 1 }, { side: THREE.DoubleSide }), dCut: mk(DC, { DEPTH: 1 }, { side: THREE.DoubleSide }), dCutI: mk(DC, { DEPTH: 1, INST: 1 }, { side: THREE.DoubleSide }), dSolidI: mk(DF, { DEPTH: 1, INST: 1 }, { side: THREE.DoubleSide }),
   };
 }
