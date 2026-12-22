@@ -9,6 +9,7 @@ import { build } from './campus.js';
 import { treeVariants, toGeo, fill, plant } from './flora.js';
 import { bake } from './bake.js';
 import { createBattle, GROUND } from './battle.js';
+import { HU } from './heroes.js';
 // Quad battle: the Pharos campus with the arena's 5-against-5 fight staged in front of the Great Hall.
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), phone = Q.has('q') ? Q.get('q') === '1' : matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 500, q = phone ? 1 : 2, test = Q.has('test');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +47,8 @@ async function start() {
   cam = new THREE.PerspectiveCamera(CAM.fov, 1, .16, 4200); refCam = cam.clone(); const sz = phone ? 2048 : 4096;
   for (let i = 0; i < 2; i++) { const dt = new THREE.DepthTexture(sz, sz, THREE.UnsignedIntType); dt.compareFunction = THREE.LessEqualCompare; dt.minFilter = dt.magFilter = THREE.LinearFilter; sh.push({ rt: new THREE.WebGLRenderTarget(sz, sz, { depthTexture: dt }), m: new THREE.Matrix4() }); }
   U.shPx.value = 1 / sz; shadowCam = new THREE.Camera(); shadows(dDir, sh[0]); shadows(nDir, sh[1]);
-  await say('Calling the champions', .92); battle = createBattle({ scene, view: { toStage, push: pushIn, burst } }); await battle.load();
+  await say('Calling the champions', .92); { const C = new THREE.Vector3(0, GROUND + 1, -30.8), F = b.flames.map(f => [f, C.distanceTo(new THREE.Vector3(f[0], f[1], f[2]))]).filter(([f, d]) => d < 16 && f[1] < GROUND + 4).sort((x, y) => x[1] - y[1]).slice(0, 4); F.forEach(([f], i) => HU.fires.value[i].set(f[0], f[1] + .5, f[2], 1.6 * Math.max(.6, f[3]))); stats.fires = F.map(([f]) => f.slice(0, 4).map(v => +v.toFixed(1))); }
+  battle = createBattle({ scene, view: { toStage, push: pushIn, burst } }); await battle.load();
   size(); addEventListener('resize', size); setLight(Q.get('night') === '1' ? 1 : 0); target = night; controls(); lap('ready');
   frame(0); await say('', 1); document.body.classList.add('on'); if (fly >= 1) landed(); stats.load = Math.round(performance.now() - t0); console.log('QUAD ' + JSON.stringify(stats)); window.__quad.ready = true; if (!test) { last = performance.now(); requestAnimationFrame(loop); }
 }

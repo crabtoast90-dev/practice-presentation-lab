@@ -100,7 +100,7 @@ export function createBattle({ scene, view }) {
     log.kos[a.side]++; a.card.classList.add('dead'); pips();
     await swap(a, 'defeat', [a.p === 'recoil' ? 'recoil-defeat' : 'idle-defeat']);
     const U = a.h.u; U.map2.value = tex[a.key + '-defeat-ko'];
-    await tween(.7, p => { U.mixK.value = p; a.alpha = lerp(1, .8, p); }); show(a, 'defeat-ko'); U.mixK.value = 0; checkEnd();
+    await tween(.7, p => { U.mixK.value = p; }); show(a, 'defeat-ko'); U.mixK.value = 0; checkEnd();
   }
   function pips() { for (const [side, id] of [['k', 'tK'], ['s', 'tS']]) { const box = $(id).querySelector('.pips'); if (!box.children.length) for (let i = 0; i < 5; i++) box.appendChild(document.createElement('i')); units.filter(u => u.side === side).forEach((u, i) => box.children[i].classList.toggle('out', u.dead)); } }
   const alive = side => units.filter(u => u.side === side && !u.dead);
