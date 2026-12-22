@@ -215,7 +215,6 @@ function student() {
 }
 // The Bond Rite: one thing to look at. The ring is what the two are together: their affinity, and the better of each attribute, coloured by who brings it.
 const RING = 214, NODE = 276, CIRC = 2 * Math.PI * RING;
-const FRAME = { 'knight-charge': [-10, 0], 'knight-idle': [-20, 0] }; // small nudges outward for arms that reach toward the ring
 const pairFig = (f, side) => { const [w, h, hx] = ART[f.art], reach = (side ? hx : 1 - hx) * 1250 * w / h; return fig(f.art, { x: side ? 1920 - Math.min(300, 672 - reach) : Math.min(300, 672 - reach), y: 150, H: 1250, flip: !!side && 1 }); };
 const who = (f, c) => `<div class="serif">${f.f}</div><div class="serif l2">${f.l}</div><div class="sub">${f.disc}</div>`;
 function nodeHTML(A, B, k) { const a = A.s[k], b = B.s[k]; return `<b class="num"><i class="na">${a}</i><i class="nb">${b}</i></b>`; }
@@ -223,7 +222,7 @@ const stake = r => { const R = ranked(), i = R.findIndex(h => h.me), me = R[i], 
 function pair() {
   const A = byId[G.a], B = byId[G.b], r = rite(A, B);
   const nodes = STATS.map(([k, n], i) => { const t = -Math.PI / 2 + i * Math.PI / 3, x = Math.cos(t) * NODE, y = Math.sin(t) * NODE, a = A.s[k], b = B.s[k]; return `<div class="node ${a > b ? 'a' : b > a ? 'b' : 'ab'}" data-k="${k}" style="left:${(330 + x).toFixed(1)}px;top:${(330 + y).toFixed(1)}px;--i:${i}"><i class="disc"></i>${icon(k)}${nodeHTML(A, B, k)}<span>${n}</span></div>`; }).join('');
-  const thread = STATS.map((_, i) => { const t = -Math.PI / 2 + i * Math.PI / 3; return `<line class="thread" x1="${(Math.cos(t) * NODE).toFixed(1)}" y1="${(Math.sin(t) * NODE).toFixed(1)}" x2="${(Math.cos(t) * 40).toFixed(1)}" y2="${(Math.sin(t) * 40).toFixed(1)}" pathLength="1"/>`; }).join('');
+  const thread = STATS.map((_, i) => { const t = -Math.PI / 2 + i * Math.PI / 3; return `<line class="thread" x1="${(Math.cos(t) * NODE).toFixed(1)}" y1="${(Math.sin(t) * NODE).toFixed(1)}" x2="${(Math.cos(t) * 205).toFixed(1)}" y2="${(Math.sin(t) * 205).toFixed(1)}" pathLength="1"/>`; }).join('');
   const ticks = Array.from({ length: 72 }, (_, i) => { const t = i / 72 * Math.PI * 2, q = i % 6 ? 6 : 12; return `M${(Math.cos(t) * 190).toFixed(1)} ${(Math.sin(t) * 190).toFixed(1)}L${(Math.cos(t) * (190 - q)).toFixed(1)} ${(Math.sin(t) * (190 - q)).toFixed(1)}`; }).join('');
   return `<div class="p-a" data-in="figl">${pairFig(A, 0)}</div><div class="p-b" data-in="figr">${pairFig(B, 1)}</div><div class="p-dim"></div>
   <div class="abs p-who a" data-in="l">${who(A)}</div><div class="abs p-who b" data-in="r">${who(B)}</div>
@@ -355,7 +354,7 @@ function count(el, a, b, ms, fmt = v => v.toLocaleString(), tick) { const t0 = p
 
 // hold-to-confirm: the gold fill sweeps across; letting go early drains it
 function holdable(btn) {
-  let t0 = 0, raf = 0, k = 0; const fill = $('.fill', btn), fg = $('.ring .fg', btn), need = 900, L = 2 * Math.PI * 15;
+  let t0 = 0, raf = 0, k = 0; const fill = $('.fill', btn), fg = $('.ring .fg', btn), need = 900 / (window.__rate || 1), L = 2 * Math.PI * 15;
   fg.style.strokeDasharray = L; fg.style.strokeDashoffset = L;
   // the pair leans in, the six attributes light one after another and run into the ring, and the hall dims around them
   const charge = k => { const a = $('.p-a'), b = $('.p-b'), r = $('#ring'), e = k * k; if (!r) return; a.style.transform = k ? `translateX(${e * 60}px) scale(${1 + e * .03})` : ''; b.style.transform = k ? `translateX(${-e * 60}px) scale(${1 + e * .03})` : '';
