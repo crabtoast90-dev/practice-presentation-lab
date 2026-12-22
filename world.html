@@ -15,12 +15,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,7,5,.45);cursor:pointer;text-align:center}
 #start div{background:rgba(16,12,10,.85);border-radius:14px;padding:26px 34px;max-width:420px;margin:0 16px}#start b{display:block;font-size:22px;margin-bottom:8px}
 #start.off{display:none}#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);opacity:.85;white-space:nowrap}
+#concept{position:fixed;display:none;object-fit:contain;background:#000;pointer-events:none}#concept.side{display:block;right:12px;top:12px;width:42vw;max-height:calc(100vh - 80px);border:1px solid rgba(255,255,255,.3);border-radius:8px}#concept.full{display:block;inset:0;width:100%;height:100%}
 @media (max-width:700px){#hint{white-space:normal;width:80%}}
 </style>
 </head>
 <body>
-<div id="hud"><a href="./">Lab</a><div class="box" id="fps">-- fps</div><button id="ver" hidden></button><button id="fig">Figure: on</button><button id="walls">Walls: on</button></div>
-<div class="box" id="hint">WASD to walk · mouse to look · Shift to run · Esc to free the mouse</div>
+<div id="hud"><a href="./">Lab</a><div class="box" id="fps">-- fps</div><button id="scene" hidden></button><button id="ver" hidden></button><button id="cbtn">Concept (C): off</button><button id="fig">Figure: on</button><button id="walls">Walls: on</button></div>
+<div class="box" id="hint">WASD to walk · mouse to look · Shift to run · C concept picture · Esc to free the mouse</div>
+<img id="concept" alt="concept picture">
 <div id="start"><div><b id="title">Loading the place…</b><span id="sub">One picture turned into a 3D place</span></div></div>
 <script type="module" src="./src/world/world.js"></script>
 </body>

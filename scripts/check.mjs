@@ -480,14 +480,38 @@ async function atlasPages(name, opts) {
   });
   if (!(r.moved > 2)) failures.push(`[${name}] world: one second of W moved ${r.moved.toFixed(2)} m`);
   if (r.out) failures.push(`[${name}] world: walked off the walk map ${r.out} times`);
-  for (const [label, v] of [['start', [0, 1.7, -4.4, 0, 0]], ['gateway', [0, 1.7, -10.3, Math.PI, 0]]]) {
+  for (const [label, v] of Object.entries(await page.evaluate(() => window.__world.views))) {
     await page.evaluate(async (a) => { for (let i = 0; i < 4; i++) { window.__world.view(...a); window.__world.render(); await new Promise((z) => setTimeout(z, 250)); } window.__world.render(); }, v);
     await shot(page, name, `world-${label}`);
   }
+  await page.evaluate(() => window.__world.showConcept(1)); await page.waitForFunction(() => { const i = document.getElementById('concept'); return i.complete && i.naturalWidth > 0; }, null, { timeout: 15000 }).catch(() => failures.push(`[${name}] world: the courtyard concept picture did not show`));
+  await shot(page, name, 'world-concept'); await page.evaluate(() => window.__world.showConcept(0));
   for (const v of ['light', 'mesh']) {   // the other two versions load and draw
     await page.evaluate(async (k) => { const w = window.__world; await w.show(k); w.view(0, 1.7, -4.4, 0, 0); for (let i = 0; i < 3; i++) { w.render(); await new Promise((z) => setTimeout(z, 250)); } w.render(); }, v);
     if (await page.evaluate(() => window.__world.state().version) !== v) failures.push(`[${name}] world: version ${v} did not load`);
     await shot(page, name, `world-${v}`);
+  }
+  for (const sc of await page.evaluate(() => window.__worldScenes)) {
+    t = Date.now();
+    await page.goto(at(`world.html?test&scene=${sc}`));
+    const ok = await page.waitForFunction(() => window.__world?.state().ready, null, { timeout: 90000 }).catch(() => null);
+    if (!ok) { failures.push(`[${name}] world ${sc}: never got ready`); continue; }
+    const q = await page.evaluate(() => {
+      const w = window.__world, a = w.state(); w.press('KeyW', 1); const b = w.state(); let out = 0;
+      for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyS', 'KeyA', 'KeyW']) { w.press(k, 12); if (!w.state().free) out++; }
+      return { scene: a.scene, splats: a.splats, moved: Math.hypot(b.me.x - a.me.x, b.me.z - a.me.z), out };
+    });
+    if (q.scene !== sc) failures.push(`[${name}] world: asked for ${sc}, got ${q.scene}`);
+    if (!(q.moved > 2)) failures.push(`[${name}] world ${sc}: one second of W moved ${q.moved.toFixed(2)} m`);
+    if (q.out) failures.push(`[${name}] world ${sc}: walked off the walk map ${q.out} times`);
+    for (const [label, v] of Object.entries(await page.evaluate(() => window.__world.views))) {
+      await page.evaluate(async (a) => { for (let i = 0; i < 4; i++) { window.__world.view(...a); window.__world.render(); await new Promise((z) => setTimeout(z, 250)); } window.__world.render(); }, v);
+      await shot(page, name, `world-${sc}-${label}`);
+    }
+    await page.evaluate(() => window.__world.showConcept(1));
+    if (!await page.waitForFunction(() => { const i = document.getElementById('concept'); return i.complete && i.naturalWidth > 0; }, null, { timeout: 15000 }).catch(() => null)) failures.push(`[${name}] world ${sc}: concept picture did not show`);
+    await shot(page, name, `world-${sc}-concept`);
+    summaries.push(`[${name}] world ${sc}: ${q.splats} splats ready in ${((Date.now() - t) / 1000).toFixed(1)} s, stays on the walk map, concept picture shows`);
   }
   await page.goto(at('world.html'));
   const fps = await page.waitForFunction(() => window.__world?.state().ready && /^\d/.test(document.getElementById('fps').textContent) && document.getElementById('fps').textContent, null, { timeout: 90000 }).then((h) => h.jsonValue()).catch(() => null);

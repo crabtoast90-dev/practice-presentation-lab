@@ -236,5 +236,7 @@ Brian: Set 1 "looks like good 2d background art. I would be happy to ship this, 
 
 Notes held back until scoring: Atlas kept the painting style and the layout of the place well, but its pictures stop at 1280x720 and it broke when the camera went behind what was painted. The control is higher resolution and got a usable picture at every angle first time, but in one unused angle it mirrored the order of the ruins, and it tends to reuse the original's foreground.
 
+Update (Brian, 2026-12-22, with the second Atlas brief): the courtyard scored **4.4** and ran at **165 fps** on his laptop, so the 3D world clears the speed bar after all.
+
 Verdict against the pass rules: **2D passes narrowly** (both sets clear 4.0; Atlas beats the control by 0.1, one person, one scoring, so close to a tie). **3D passes on looks and the fight area, fails on speed** (laggy on Brian's device; no fps number given; the light version was not scored).
 Recommendation (Claude's, not yet ruled on by Brian): **park both.** 2D: use Nano Banana 3 Edit by default, 2 pictures per keeper against 6 and about $0.09 each. 3D: look again only if a game needs a walkable 3D place, starting with whether the light version runs smoothly.

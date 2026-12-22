@@ -1,15 +1,21 @@
-// First-person walk through a place Atlas built from one concept image (world.html).
-// The splat (or the mesh made from it) is shown in metres; walk.json (tools/atlas-walkmap.py) holds the floor height and the walls.
-//   Versions: sharp (refined splat), light (draft splat), mesh.
+// First-person walk through places Atlas built from one concept image each (world.html).
+// The splat (or the mesh made from it) is shown in metres; each scene's walk map (tools/atlas-walkmap.py) holds the floor height and the walls.
+//   Scenes (data.js): ?scene=courtyard | city | valley; the Scene button reloads the page on the next one.
+//   Versions: sharp (refined splat), light (draft splat), mesh, whichever the scene has.
+//   C (or the Concept button): the concept picture beside the scene, then over the whole screen, then off.
 //   ?test: no loop and no start screen, drive it with window.__world.   ?version=light or mesh: start with that version
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
-import { WORLD as N } from './data.js';
+import { WORLD, SCENES } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const TEST = Q.has('test');
+const READY = Object.keys(SCENES).filter((k) => SCENES[k].splat);
+const SCENE = READY.includes(Q.get('scene')) ? Q.get('scene') : 'courtyard';
+const N = { ...WORLD, ...SCENES[SCENE] };
+window.__worldScenes = READY.filter((k) => k !== 'courtyard');
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: TEST });
 renderer.setPixelRatio(Math.min(devicePixelRatio, N.maxPixelRatio));
 document.body.prepend(renderer.domElement);
@@ -19,7 +25,7 @@ const camera = new THREE.PerspectiveCamera(N.fov, 1, 0.05, 400);
 camera.rotation.order = 'YXZ';
 const spark = new SparkRenderer({ renderer });
 scene.add(spark);
-scene.add(new THREE.HemisphereLight('#ffe9c9', '#7a5a40', 2.2));
+scene.add(new THREE.HemisphereLight(N.hemi[0], N.hemi[1], 2.2));
 const sun = new THREE.DirectionalLight('#fff0d0', 2.2);
 sun.position.set(-4, 8, 3);
 scene.add(sun);
@@ -28,7 +34,7 @@ addEventListener('resize', resize);
 resize();
 
 // ---- the ground
-const map = await (await fetch('world/walk.json')).json();
+const map = await (await fetch(`world/${N.walkMap}`)).json();
 const cellOf = (x, z) => { const i = Math.floor((x / N.scale - map.x0) / map.cell), j = Math.floor((z / N.scale - map.z0) / map.cell); return i < 0 || j < 0 || i >= map.w || j >= map.h ? -1 : j * map.w + i; };
 const floorY = (x, z) => { const c = cellOf(x, z); return c < 0 ? 0 : map.y[c] * N.scale; };
 const free = (x, z) => { const c = cellOf(x, z); return c >= 0 && map.free[c] === '1'; };
@@ -56,14 +62,14 @@ figure.rotation.y = N.figureYaw;
 scene.add(figure);
 
 // ---- the place in three versions; the lighter splat and the mesh load only when asked for
-const NAMES = { sharp: 'sharp (2 million dots)', light: 'light (half a million dots)', mesh: 'solid model' };
+const NAMES = Object.fromEntries([['sharp', 'splat', 'sharp (2 million dots)'], ['light', 'light', 'light (half a million dots)'], ['mesh', 'mesh', 'solid model']].filter((v) => N[v[1]]).map((v) => [v[0], v[2]]));
 const made = {};
 const load = {
   sharp: () => new SplatMesh({ url: `world/${N.splat}` }),
   light: () => new SplatMesh({ url: `world/${N.light}` }),
   mesh: async () => { const m = (await new GLTFLoader().loadAsync(`world/${N.mesh}`)).scene; m.traverse((o) => { if (o.isMesh) { o.material.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); o.material = new THREE.MeshBasicMaterial({ map: o.material.map, side: THREE.DoubleSide }); } }); return m; },
 };
-let version = NAMES[Q.get('version')] ? Q.get('version') : 'sharp', busy = false;
+let version = NAMES[Q.get('version')] ? Q.get('version') : Object.keys(NAMES)[0], busy = false;
 async function show(v) {
   if (busy) return;
   busy = true;
@@ -101,6 +107,15 @@ function lock() { const p = cv.requestPointerLock?.(); p?.catch?.(() => {}); }
 $('start').addEventListener('click', () => { if (made[version]) { $('start').classList.add('off'); lock(); } });
 $('fig').onclick = () => { figure.visible = !figure.visible; $('fig').textContent = `Figure: ${figure.visible ? 'on' : 'off'}`; };
 $('walls').onclick = () => { walls = !walls; $('walls').textContent = `Walls: ${walls ? 'on' : 'off'}`; };
+$('scene').textContent = `Scene: ${N.name}`;
+$('scene').onclick = () => { const k = READY[(READY.indexOf(SCENE) + 1) % READY.length]; const q = new URLSearchParams(location.search); q.set('scene', k); q.delete('version'); location.search = q; };
+$('scene').hidden = READY.length < 2;
+// the concept picture: off -> beside the scene -> whole screen -> off
+const CONCEPT = ['', 'side', 'full'];
+let concept = 0;
+function showConcept(i) { concept = i % 3; const el = $('concept'); el.className = CONCEPT[concept]; if (concept && !el.src) el.src = `world/${N.concept}`; $('cbtn').textContent = `Concept (C): ${['off', 'beside', 'full'][concept]}`; }
+$('cbtn').onclick = () => showConcept(concept + 1);
+addEventListener('keydown', (e) => { if (e.code === 'KeyC' && !e.repeat) showConcept(concept + 1); });
 $('ver').onclick = () => { const k = Object.keys(NAMES); show(k[(k.indexOf(version) + 1) % k.length]); };
 for (const b of document.querySelectorAll('#hud button')) b.addEventListener('click', () => b.blur());
 
@@ -115,8 +130,8 @@ function frame(t) {
 }
 place();
 window.__world = {
-  state: () => ({ ready: !!made[version] && !busy, splats: made[version]?.numSplats || 0, version, me: { ...me }, eye, free: free(me.x, me.z) }),
-  show, figure, scene,
+  state: () => ({ scene: SCENE, ready: !!made[version] && !busy, splats: made[version]?.numSplats || 0, version, me: { ...me }, eye, free: free(me.x, me.z) }),
+  show, figure, scene, sceneName: SCENE, views: N.views, showConcept, concept: () => CONCEPT[concept],
   view(x, y, z, yaw, pitch) { camera.position.set(x, y, z); camera.rotation.set(pitch, yaw, 0); },
   render() { renderer.render(scene, camera); },
   press(code, sec) { keys.add(code); for (let t = 0; t < sec; t += 1 / 60) walk(1 / 60); keys.delete(code); },

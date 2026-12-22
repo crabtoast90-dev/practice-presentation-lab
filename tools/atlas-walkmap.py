@@ -1,11 +1,14 @@
 # Walk map for world.html from the posed depth views: floor height and walls on a grid (Atlas units).
-#   python3 tools/atlas-walkmap.py <task folder> [<task folder>...]  -> public/world/walk.json + a preview picture (last argument --preview=<png>)
+#   python3 tools/atlas-walkmap.py <task folder> [<task folder>...] [--out=public/world/walk.json] [--box=x0,x1,z0,z1] [--seed=x,z] [--preview=<png>]
+#   --box: the area mapped (Atlas units, default the courtyard's); --seed: a point inside the walkable area (default the courtyard's centre)
 import json, sys
 import numpy as np
 from scipy import ndimage as nd
 import atlas_cam as C
-prev = [a[10:] for a in sys.argv[1:] if a.startswith('--preview=')]; dirs = [a for a in sys.argv[1:] if not a.startswith('--')]
-X0, X1, Z0, Z1, CELL = -7.0, 7.0, -13.0, 8.0, .1
+opt = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--')); dirs = [a for a in sys.argv[1:] if not a.startswith('--')]
+prev = [opt['preview']] if 'preview' in opt else []
+X0, X1, Z0, Z1 = map(float, opt.get('box', '-7,7,-13,8').split(',')); CELL = .1
+SX, SZ = map(float, opt.get('seed', '0,-5.1').split(','))
 W, H = round((X1 - X0) / CELL), round((Z1 - Z0) / CELL)
 pts = []
 for d in dirs:
@@ -21,9 +24,9 @@ wall = body > 12
 known = ~np.isnan(floor)
 idx = nd.distance_transform_edt(~known, return_distances=False, return_indices=True); fill = nd.gaussian_filter(nd.median_filter(floor[tuple(idx)], 5), 1.2)
 free = nd.binary_fill_holes(nd.binary_closing(known, iterations=3) | wall) & ~nd.binary_dilation(wall, iterations=2)   # keep a body's width off the walls
-lab, _ = nd.label(free); mid = lab[round((-5.1 - Z0) / CELL), round((0 - X0) / CELL)]; free = lab == mid
+lab, _ = nd.label(free); mid = lab[round((SZ - Z0) / CELL), round((SX - X0) / CELL)]; free = lab == mid
 print('walkable area (units^2)', free.sum() * CELL**2, 'x', X0 + np.where(free.any(0))[0][[0, -1]] * CELL, 'z', Z0 + np.where(free.any(1))[0][[0, -1]] * CELL, 'floor height range', fill[free].min(), fill[free].max())
-json.dump({'x0': X0, 'z0': Z0, 'cell': CELL, 'w': W, 'h': H, 'free': ''.join('1' if v else '0' for v in free.ravel()), 'y': [round(float(v), 3) for v in fill.ravel()]}, open('public/world/walk.json', 'w'), separators=(',', ':'))
+json.dump({'x0': X0, 'z0': Z0, 'cell': CELL, 'w': W, 'h': H, 'free': ''.join('1' if v else '0' for v in free.ravel()), 'y': [round(float(v), 3) for v in fill.ravel()]}, open(opt.get('out', 'public/world/walk.json'), 'w'), separators=(',', ':'))
 if prev:
     from PIL import Image
     im = np.zeros((H, W, 3), np.uint8); im[known] = (70, 70, 90); im[free] = (90, 200, 90); im[wall] = (200, 90, 60); Image.fromarray(im).resize((W * 5, H * 5), 0).save(prev[0])
