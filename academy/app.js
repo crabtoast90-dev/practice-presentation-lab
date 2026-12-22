@@ -434,7 +434,7 @@ addEventListener('keydown', e => {
   }
 });
 addEventListener('keyup', e => { if (e.key === 'Enter' && G.screen === 'pair') $('#seal')?.hold?.up(); });
-function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1200); stage.style.transform = `scale(${s})`; }
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1200); stage.style.transform = `translate(-50%, -50%) scale(${s})`; }
 addEventListener('resize', fit); fit();
 addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); stage.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
 

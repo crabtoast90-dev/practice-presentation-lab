@@ -3,7 +3,7 @@
 html, body { margin: 0; height: 100%; background: #050409; overflow: hidden; }
 body { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; color: var(--paper); -webkit-font-smoothing: antialiased; user-select: none; }
 #frame { position: fixed; inset: 0; display: grid; place-items: center; }
-#stage { position: relative; width: 1920px; height: 1200px; overflow: hidden; transform-origin: 50% 50%; flex: none;
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1200px; overflow: hidden; transform-origin: 50% 50%; flex: none;
   --main: #c8323a; --deep: #1e0507; --glow: #ff8a4a; --mx: 0; --my: 0; background: var(--deep); }
 #stage[data-screen=student] { --main: #3e6fd6; --deep: #060f26; --glow: #a8ccff; }
 #stage[data-screen=pair] { --main: #7c4ad8; --deep: #10061f; --glow: #e2c4ff; }
