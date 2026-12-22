@@ -107,7 +107,7 @@ function rite(A, B) {
 const worst = f => STATS.reduce((b, [k]) => f.s[k] < f.s[b] ? k : b, 'arcana');
 function duetOf(A, B) { // one name per pair, whichever of the two proposes
   const P = { seraphine: ['Starfire'], aurelie: ['Dawnsworn', 'Bastion'], isolde: ['Tempest', 'Gale'], maelis: ['Thornwall', 'Ward'], corvina: ['Ashen', 'Pyre'], brielle: ['Lionheart', 'Vanguard'], liane: ['Glasswing', 'Mirror'], odette: ['Moonveil', 'Vigil'], rosalind: ['Kestrel', 'Dive'], elowen: ['', 'Lantern'] };
-  const [a, b] = [A, B].sort((x, y) => FELLOWS.indexOf(x) - FELLOWS.indexOf(y)); return [`${P[a.id][0]} ${P[b.id][1]}`];
+  const [a, b] = [A, B].sort((x, y) => FELLOWS.indexOf(x) - FELLOWS.indexOf(y)); const st = f => STATS.find(x => x[0] === best(f))[1]; return [`${P[a.id][0]} ${P[b.id][1]}`, st(a) === st(b) ? `Doubles their ${st(a)}, once per duel` : `Joins ${st(a)} and ${st(b)}, once per duel`];
 }
 
 // ---------- drawn pieces ----------
@@ -171,7 +171,7 @@ function top() {
   <div class="plaque"><div><b class="num" id="renown">${flame().p.toLocaleString()}</b><span>House standing</span></div><div><b class="num">${G.gold.toLocaleString()}</b><span>Crowns</span></div><div class="wk"><b>Week 9</b><span>3 weeks to the Moot</span></div>
   <button class="mute" id="mute" aria-label="Sound on or off" aria-pressed="${G.muted ? 'true' : 'false'}">${G.muted ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/></svg>'}</button></div>`;
   $('#mute').onclick = () => { G.muted = !G.muted; sfx.mute(G.muted); top(); };
-  const H = { house: [['↑ ↓', 'Choose'], ['Enter', 'Open'], ['B', 'Bond Rite']], student: [['Q E', 'Fellows'], ['B', 'Bond Rite'], ['Esc', 'House']], pair: [['Q E', 'Partner'], ['C', 'Compare'], ['Esc', 'Back']] }[sc];
+  const H = { house: [['↑ ↓', 'Choose'], ['Enter', 'Open'], ['B', 'Bond Rite']], student: [['Q E', 'Fellows'], ['B', 'Bond Rite'], ['Esc', 'House']], pair: [['Q E', 'Partner'], ['C', 'Both scores'], ['Esc', 'Back']] }[sc];
   $('#hints').innerHTML = H.map(([k, t]) => `<span><b>${k}</b>${t}</span>`).join('');
 }
 
@@ -203,7 +203,7 @@ function student() {
   <div class="abs panel family" data-in="l"><div class="label">FAMILY LINE</div>
     <div class="tree"><svg><path d="M125 11H295M210 11V90H105V110M125 121H295M210 121V188"/></svg>
     ${node(105, 0, F.gm, '', 'Grandmother')}${node(315, 0, F.gf, '', 'Grandfather')}${node(105, 110, F.m, '', 'Mother · ' + F.m[1])}${node(315, 110, F.fa, '', 'Father · ' + F.fa[1])}${node(210, 186, [name(f), 'Flame'], 'me', 'House Flame')}</div>
-    <div class="trait">Inherited: <b>${f.trait[0]}</b> · ${f.trait[1]}</div></div>
+    <div class="trait"><b>${f.trait[0]}</b> · ${f.trait[1]}</div></div>
   <div class="abs panel sheet" data-in="r"><div class="label">ATTRIBUTES</div>
     <div class="statwrap">${radar([[f.s, '']])}<div>${STATS.map(([k, n]) => `<div class="srow ${k === b ? 'best' : ''}">${icon(k)}<span>${n}</span><span class="v num">${f.s[k]}</span><span class="pip"><i style="width:${f.s[k] / 20 * 100}%"></i></span></div>`).join('')}</div></div>
     <div class="label" style="margin-top:20px">ABILITIES</div>
@@ -326,7 +326,7 @@ async function step(d) {
   $$('.sheet .srow, .sheet .ab, .family .tree, .family .trait', view).forEach(e => e.animate([{ opacity: 1 }, { opacity: .15 }], { duration: 100, fill: 'forwards' }));
   await wait(125);
   view.innerHTML = student(); top(); bind();
-  band.animate([{ transform: 'translateX(0) skewX(-14deg)' }, { transform: `translateX(${-x0}px) skewX(-14deg)` }], { duration: 200, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished.then(() => band.style.visibility = 'hidden');
+  band.animate([{ transform: 'translateX(0) skewX(-14deg)' }, { transform: `translateX(${-x0}px) skewX(-14deg)` }], { duration: 200, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished.then(() => band.style.visibility = 'hidden').catch(() => {});
   $('.s-fig').animate([{ transform: `translateX(${d * 110}px)`, filter: 'brightness(2.2)' }, { transform: 'none', filter: 'none' }], { duration: 340, easing: BOUNCE });
   $$('.s-name, .s-num', view).forEach((e, k) => e.animate([{ transform: `translateX(${d * 60}px)` }, { transform: 'none' }], { duration: 260, delay: 0, easing: E }));
   $$('.sheet .srow, .sheet .ab, .family .tree, .family .trait', view).forEach((e, k) => e.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 220, delay: 60 + k * 18, fill: 'backwards' }));

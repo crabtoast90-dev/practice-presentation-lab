@@ -341,7 +341,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold2)
 .hall.true, .hall.raven, .hall.ours { visibility: hidden; } .hall.lights { opacity: .3; } .hall.lights img { animation: push 26s ease-in-out infinite alternate, flicker 2.7s linear infinite; }
 @keyframes flicker { 0%, 100% { opacity: .85; } 13% { opacity: 1; } 27% { opacity: .72; } 41% { opacity: .95; } 58% { opacity: .78; } 74% { opacity: 1; } 88% { opacity: .82; } }
 .vig { background: radial-gradient(ellipse 62% 70% at 50% 42%, transparent 30%, rgba(8,2,16,.55) 78%, rgba(6,1,12,.88) 100%); }
-.floor { background: linear-gradient(180deg, transparent 48%, rgba(14,4,18,.62) 66%, rgba(10,2,12,.95) 88%); opacity: .9; pointer-events: none; }
+.floor { background: linear-gradient(180deg, transparent 46%, rgba(14,4,18,.72) 66%, rgba(10,2,12,.97) 83%); opacity: .9; pointer-events: none; }
 .rays { left: 60px; top: -400px; width: 1800px; height: 1800px; opacity: 0; animation: turn 80s linear infinite; } @keyframes turn { to { rotate: 360deg; } }
 .pay .sigil { left: 440px; top: -30px; width: 1040px; height: 1040px; overflow: visible; } .sigil * { fill: none; stroke: #ffe8b8; stroke-width: 2; } .sigil .sg { transform-origin: 0 0; animation: spin 90s linear infinite; }
 .flags { inset: 0; visibility: hidden; } .bn { position: absolute; left: 0; top: 0; transform-origin: 50% 0; will-change: transform; } .bn canvas { display: block; margin-top: -4px; }
@@ -385,3 +385,6 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold2)
 .tn span { font-size: 18px; } .plaque > div span { font-size: 16px; letter-spacing: .06em; } .medal span { font-size: 16px; bottom: 32px; } .rung.me .hn::after { font-size: 17px; } .radar text { font-size: 18px; } .node span { font-size: 18px; } .task span:not(.ic), .row .ds { font-size: 19px; }
 #hints::before { content: ''; position: absolute; z-index: -1; inset: -46px -140px -60px -260px; background: radial-gradient(closest-side, rgba(6,4,14,.9), rgba(6,4,14,.55) 60%, transparent); }
 .pay { transform-origin: 50% 25%; }
+.node .disc { left: -57px; top: -57px; width: 114px; height: 114px; } .node .ic { top: -50px; } .node b { top: -24px; } .node span { top: 18px; } .both .node b { top: -17px; }
+.earned p { margin: 6px 0 0; font-size: 23px; color: var(--paper); } .earned { top: 916px; }
+.medal .serif { margin-top: -34px; } .medal span { bottom: 40px; } .plaque .wk b { margin-bottom: 4px; } .trait { font-size: 19px; white-space: nowrap; }
