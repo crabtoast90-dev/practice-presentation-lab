@@ -84,3 +84,4 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-22: Pharos v2: hooded statues keep a worn, shadowed stone face; with empty hoods the blind reviewer read them as headless. *(my call)*
 - 2026-12-22: Pharos v2: phones draw at a 1.45 pixel ratio (v1: 1.5) to keep the phone level with v1. *(my call)*
 - 2026-12-22: Pharos v2 stays off `main`, like v1. *(my call)*
+- 2026-12-22: Brian scores Pharos Academy v2 4.4 by day and 4.5 by night; the first load is too costly.
