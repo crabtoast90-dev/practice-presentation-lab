@@ -5,14 +5,14 @@ import * as THREE from 'three';
 import { fbm, noise2, smooth, lerp, clamp, rng } from './core.js';
 const D2R = Math.PI / 180;
 // [bearing from due north (the Great Hall's axis), clockwise, distance, height, reach]
-const PEAKS = [[-31, 1480, 640, 620, 1.55], [-50, 1560, 480, 560, 1.0], [31, 1540, 700, 740, .35], [50, 1420, 460, 600], [-3, 2050, 640, 700], [78, 1800, 460, 620], [-82, 1850, 480, 640], [112, 1950, 400, 640], [-118, 1950, 430, 640], [157, 1500, 560, 700, .35], [180, 2050, 520, 640], [205, 1560, 620, 640, .35]]
+const PEAKS = [[-31, 1480, 640, 620, 1.55], [-50, 1560, 480, 560, 1.0], [31, 1540, 700, 740, .35], [50, 1420, 460, 600], [-3, 2050, 640, 700], [78, 1800, 460, 620], [-82, 1850, 480, 640], [112, 1950, 400, 640], [-118, 1950, 430, 640], [151, 1500, 560, 700, .35], [180, 2050, 520, 640], [205, 1560, 620, 640, .35]]
   .map(([a, d, h, r, k = .2]) => [Math.sin(a * D2R) * d, -Math.cos(a * D2R) * d, h, r, k]); // k = how much of it is a peak in its own right
 // eroded ridges: later octaves fade where the slope is already steep, so gullies gather and crests stay sharp
 function eroded(x, y, o) { let s = 0, a = .55, w = 1; for (let i = 0; i < o; i++) { let n = Math.max(0, 1 - Math.abs(noise2(x, y)) * 1.25); n *= n * w; w = Math.min(1, n * 1.9); s += n * a; a *= .48; const X = x * 1.66 + y * 1.24 + 13.7; y = y * 1.66 - x * 1.24 + 29.1; x = X; } return s; }
 export function hills(x, z, o = 7) {
   const R = Math.hypot(x, z); let h = -30 + fbm(x * .0042 + 5, z * .0042, 5) * 75 * smooth(230, 700, R);
   const t = smooth(620, 1500, R); if (t <= 0) return h;
-  let e = 0, own = 0; for (const [px, pz, H, r, k] of PEAKS) { const d = Math.hypot(x - px, z - pz) / r; if (d < 1.5) { const v = H * Math.exp(-d * d * 3.1) * (1 - smooth(1.1, 1.5, d)); e += v; own += k * H * Math.max(0, 1 - d * 1.25) ** 1.35; } }
+  let e = 0, own = 0; for (const [px, pz, H, r, k] of PEAKS) { const d = Math.hypot(x - px, z - pz) / r; if (d < 1.5) { const v = H * Math.exp(-d * d * 3.1) * (1 - smooth(1.1, 1.5, d)); e += v; own += k * H * Math.max(0, 1 - d * 1.25) ** 1.35 + H * .09 * Math.max(0, 1 - d * 4.2) ** 1.2; } }
   const wx = x + fbm(x * .002 + 3, z * .002, 3) * 150, wz = z + fbm(x * .002, z * .002 + 11, 3) * 150, n = eroded(wx * .00165 + 4.3, wz * .00165 + 7.1, o);
   const amp = 230 * t + e; const n2 = eroded(wx * .0062 + 1.7, wz * .0062 + 3.9, o - 3); h += amp * (.06 + .86 * Math.pow(n, 1.45)) + own * (.72 + .5 * n) + (n2 - .42) * (40 * t + e * .30) + fbm(x * .0021, z * .0021, 3) * 90 * t; return h;
 }
@@ -37,7 +37,7 @@ vec3 farShade(vec3 P,out float fogless){vec4 H=texture(farT,P.xz/${FARS.toFixed(
  vec3 a=nq(P.xz*.0016).rgb,b=nq(P.xz*.0091+.3).rgb,f=nq(P.xz*.036).rgb;vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;
  float st=smoothstep(.86,.66,n.y+(a.b-.47)*.22);n=dent(P*.0031,n,w,mix(2.,9.,st));n=dent1(P*.0143+.2,n,w,mix(1.2,6.,st));
  float hi=P.y+(a.r-.47)*150.+(b.g-.47)*60.;
- vec3 gr=mix(vec3(.082,.102,.040),vec3(.235,.205,.098),smoothstep(.38,.60,a.g*.55+b.r*.45))*(.65+.7*b.b);
+ vec3 gr=mix(vec3(.082,.102,.040),vec3(.190,.178,.085),smoothstep(.38,.60,a.g*.55+b.r*.45))*(.65+.7*b.b);
  float wood=smoothstep(.40,.47,a.b*.50+b.g*.34+f.r*.16+.05*smoothstep(-10.,60.,P.y))*(1.-smoothstep(150.,215.,hi))*smoothstep(.60,.74,g.y);
  vec3 fr=mix(vec3(.018,.034,.020),vec3(.050,.066,.026),smoothstep(.36,.62,f.g))*(.45+1.1*f.b);gr=mix(gr,mix(vec3(.115,.110,.075),vec3(.17,.155,.115),b.r),smoothstep(150.,260.,hi));gr=mix(gr,fr,wood);
  float k3=nq(dom(P*.021+.1,w)).g,ch=nq(dom(P*.0095+.6,w)).b;float gu=nq(vec2((P.x*.8+P.z*.6)*.0072,P.y*.0013)).g,bd=nq(vec2(P.y*.0105+a.r*.35,.7)).r,k1=tri(P*.0043+.4,w).g;
@@ -59,7 +59,8 @@ vec4 nq(vec2 u){vec4 t=textureLod(nz,u,0.);return t*t;}
 float prof(float h,float ty){return smoothstep(0.,.10,h)*(1.-smoothstep(mix(.28,.8,ty),mix(.45,1.,ty),h));}
 float dens(vec3 p,float h,bool hi){vec3 w=textureLod(nz,p.xz/23000.+vec2(.33,.18),3.).rgb,w2=textureLod(nz,p.xz/8200.+.7,4.).rgb;w*=w;w2*=w2;float cv=w.g*.70+w2.r*.38+cover;float d=smoothstep(.485,.70,cv)*prof(h,smoothstep(.35,.6,w2.b));if(d<=0.)return 0.;
  float b=textureLod(t3,p/3100.,0.).r;d-=(1.-b)*.60;if(d<=0.)return 0.;if(hi){d-=(1.-textureLod(t3,p/830.+.4,0.).r)*.30;d-=(1.-textureLod(t3,p/260.,0.).r)*.14;}return clamp(d*2.6,0.,1.);}
-void main(){float a=(v.x-.5)*6.2831853,y=v.y*v.y,c=sqrt(max(0.,1.-y*y));vec3 d=vec3(sin(a)*c,y,-cos(a)*c);float b=R0*d.y,t0=sqrt(b*b+2.*R0*H0+H0*H0)-b,t1=sqrt(b*b+2.*R0*H1+H1*H1)-b,dt=min((t1-t0)/steps,430.),t=t0+dt*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583))));
+float bay(vec2 p){p=mod(p,2.);return p.x*.5+abs(p.x-p.y)*.25;}
+void main(){float a=(v.x-.5)*6.2831853,y=v.y*v.y,c=sqrt(max(0.,1.-y*y));vec3 d=vec3(sin(a)*c,y,-cos(a)*c);float b=R0*d.y,t0=sqrt(b*b+2.*R0*H0+H0*H0)-b,t1=sqrt(b*b+2.*R0*H1+H1*H1)-b,dt=min((t1-t0)/steps,430.),t=t0+dt*(bay(gl_FragCoord.xy)*.25+bay(floor(gl_FragCoord.xy*.5)));
  float T=1.,sun=0.,amb=0.,mu=dot(d,L),ph=mix(.62,1.,.5+.5*mu)*.85+.55*pow(max(mu,0.),6.)+1.6*pow(max(mu,0.),40.);
  for(int i=0;i<96;i++){if(float(i)>=steps||T<.02||t>t1)break;vec3 p=d*t;float hh=(length(p+vec3(0.,R0,0.))-R0-H0)/(H1-H0),q=dens(p,hh,true);
   if(q>.001){float od=0.,ls=70.;vec3 lp=p;for(int j=0;j<5;j++){lp+=L*ls;od+=dens(lp,(length(lp+vec3(0.,R0,0.))-R0-H0)/(H1-H0),j<2)*ls;ls*=1.75;}
@@ -78,7 +79,7 @@ export async function clouds(renderer, nz, dirs, sizes, tick) {
 }
 // how the marched light is coloured; m = cos of the angle to the sun or moon
 export const CLOUDG = `
-vec3 cloudy(vec3 c,vec3 d,float nt,vec3 sd,sampler2D t){if(d.y<=.002)return c;vec2 u=vec2(atan(d.x,-d.z)/6.2831853+.5,sqrt(d.y)),e=.8/vec2(textureSize(t,0));vec4 q=(textureLod(t,u+e,0.)+textureLod(t,u-e,0.)+textureLod(t,u+vec2(e.x,-e.y),0.)+textureLod(t,u-vec2(e.x,-e.y),0.))*.25;q.rg*=q.rg*vec2(4.,1.5);float m=dot(d,sd),s=max(m,0.);
+vec3 cloudy(vec3 c,vec3 d,float nt,vec3 sd,sampler2D t){if(d.y<=.002)return c;vec2 u=vec2(atan(d.x,-d.z)/6.2831853+.5,sqrt(d.y)),e=1./vec2(textureSize(t,0));vec4 q=(textureLod(t,u+e,0.)+textureLod(t,u-e,0.)+textureLod(t,u+vec2(e.x,-e.y),0.)+textureLod(t,u-vec2(e.x,-e.y),0.))*.25;q.rg*=q.rg*vec2(4.,1.5);float m=dot(d,sd),s=max(m,0.);
  vec3 sl=nt<.5?mix(vec3(1.62,1.02,.70),vec3(2.0,1.22,.62),s*s*s):vec3(.135,.180,.300),al=nt<.5?mix(vec3(.36,.38,.52),vec3(.52,.42,.46),.5+.5*m):vec3(.018,.030,.070);float hz=smoothstep(.012,.10,d.y);return mix(c,c*q.a+sl*q.r+al*q.g*1.1,hz);}`;
 // ---------- birds: every wingbeat happens in the vertex shader. at = [x, y, z, radius], sp = seconds per lap
 const FLOCKS = [

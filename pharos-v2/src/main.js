@@ -67,7 +67,7 @@ const fr = new THREE.Vector3(); function frame(dt) {
   if (free) { cam.position.set(...free.p); cam.rotation.set(free.pitch, free.yaw, 0, 'YXZ'); } else { cam.position.set(walker.x, walker.sy + walker.eye, walker.z); cam.rotation.set(pitch, yaw, 0, 'YXZ'); }
   const far = cam.position.x < -110 && cam.position.z > 120; const nr = far ? .6 : .16; if (cam.near !== nr) { cam.near = nr; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); const dd = phone ? 50 : 84, ds = phone ? 26 : 40; for (const o of dyn) { const b = o.geometry.boundingSphere; o.visible = b.center.distanceTo(cam.position) - b.radius < (o.userData.small ? ds : dd); }
   for (const o of lods) { const b = o.geometry.boundingSphere, d = b.center.distanceTo(cam.position) - Math.max(0, b.radius - 9); o.visible = (d < (phone ? 18 : 30)) === (o.userData.lod === 0); }
-  for (const o of figures) { const b = o.geometry.boundingSphere; o.visible = (b.center.distanceTo(cam.position) - b.radius < (phone ? 14 : 22)) === (o.userData.st === 1); }
+  for (const o of figures) { const b = o.geometry.boundingSphere; o.visible = (b.center.distanceTo(cam.position) - b.radius < (phone ? 7 : 22)) === (o.userData.st === 1); }
   for (const o of masonry) o.material = o.geometry.boundingBox.distanceToPoint(cam.position) < 9 ? M.near : M.solid; // close-up detail only where someone is close
   for (const o of pres) o.visible = o.geometry.boundingBox.distanceToPoint(cam.position) < PRE; // depth first, but only for the walls near enough to hide the rest
   renderer.info.reset(); renderer.render(scene, cam);
