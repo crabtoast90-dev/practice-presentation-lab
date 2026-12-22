@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Quad battle look test</title>
+<meta name="claude:search" content="A look test that stages a 5-against-5 battle of flat illustrated anime heroes, knights against sorceresses, inside a real-time 3D castle courtyard in front of a Gothic great hall. The camera flies in from the gate, then holds a battle view with comic-book effects, damage numbers and unit cards. Switch day and night to see torchlight and moonlight on the heroes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+/* Arena (test 5): one 5-vs-5 battle on an illustrated backdrop with the comic interface on top.
+   Same drawings, timing and effects as battle.html; fixed 1440x900 stage scaled to fit
+   (portrait screens get a taller stage with the featured panel and cards under the field). */
+:root{--ink:#0A0C24;--gold:#F4C430;--gold2:#FFE27A;--navy:#232B7A;--teal:#2FD6C4;--teal2:#6FF0E0;--red:#E5383B}
+html,body{margin:0;height:100%;background:#161c26;overflow:hidden}
+body{font-family:Barlow,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+.cond{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase}
+#stage{position:fixed;left:0;top:0;width:1440px;height:900px;overflow:visible;transform-origin:0 0;pointer-events:none}
+#view{position:absolute;left:0;top:0;width:1440px;height:900px;overflow:hidden;z-index:0}   /* own layer: units never draw over the interface */
+#fxw{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0}
+/* backdrop: ground layer still, far layer (sky, hills, ruins) drifts a little: parallax; haze and light drift over it */
+#fx{position:absolute;left:0;top:0;width:1440px;height:900px;pointer-events:none;z-index:1500}   /* effects and numbers over every unit (units sort by row up to ~720) */
+#pops{position:absolute;inset:0;pointer-events:none;z-index:1600}
+.pop{position:absolute;pointer-events:none;font-style:italic;white-space:nowrap;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;text-shadow:0 .1em 0 var(--ink);animation:pop .95s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{0%{transform:translate(-50%,0) scale(.3) rotate(-10deg);opacity:0}16%{transform:translate(-50%,-26px) scale(1.25) rotate(-6deg);opacity:1}30%{transform:translate(-50%,-34px) scale(1) rotate(-6deg)}75%{opacity:1}100%{transform:translate(-50%,-80px) scale(.96) rotate(-6deg);opacity:0}}
+.kos{position:absolute;pointer-events:none;font-style:italic;font-size:96px;color:var(--gold2);-webkit-text-stroke:16px var(--ink);paint-order:stroke fill;text-shadow:8px 10px 0 var(--ink);animation:kos 1.3s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes kos{0%{transform:translate(-50%,-50%) scale(3) rotate(-14deg);opacity:0}12%{transform:translate(-50%,-50%) scale(.9) rotate(-8deg);opacity:1}22%{transform:translate(-50%,-50%) scale(1.05) rotate(-8deg)}80%{opacity:1}100%{transform:translate(-50%,-70%) scale(1) rotate(-8deg);opacity:0}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+
+/* ---- interface: loud diagonal shapes, thick ink outlines, hard shadows (fight.html's HUD) ---- */
+#top{position:absolute;left:0;right:0;top:0;height:84px;pointer-events:none}
+#top::before{content:'';position:absolute;inset:0 0 auto 0;height:70px;background:linear-gradient(180deg,rgba(10,12,36,.7),rgba(10,12,36,0))}
+.team{position:absolute;top:16px;display:flex;align-items:center;gap:10px}
+#tK{left:96px}#tS{right:150px;flex-direction:row-reverse}
+.tname{padding:2px 22px 4px;border:3px solid var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 var(--ink);color:var(--ink);font-size:30px;line-height:1.05;letter-spacing:.03em;transform:skewX(-10deg)}
+#tK .tname{background:linear-gradient(180deg,var(--gold2),#F4B91E)}#tS .tname{background:linear-gradient(180deg,var(--teal2),#22BFAE)}
+.pips{display:flex;gap:5px;transform:skewX(-10deg)}
+.pips i{width:16px;height:24px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:#fff}
+#tK .pips i{background:var(--gold2)}#tS .pips i{background:var(--teal2)}.pips i.out{background:#3a3d5c!important}
+#clock{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:stretch}
+#round{padding:6px 16px 0;border:3px solid var(--ink);border-right:0;background:#14183F;box-shadow:0 5px 0 var(--ink);font-size:22px;letter-spacing:.12em;transform:skewX(-10deg);white-space:nowrap}
+#timer{min-width:70px;padding:0 14px;border:3px solid var(--ink);background:linear-gradient(180deg,#fff,#E8E2D0);box-shadow:0 5px 0 var(--ink);color:var(--ink);font-size:46px;line-height:56px;text-align:center;transform:skewX(-10deg)}
+#timer.low{background:linear-gradient(180deg,#FF9A9A,var(--red));color:#fff}
+.nav{position:absolute;top:16px;width:62px;height:44px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink);border-radius:10px;background:var(--navy);box-shadow:0 4px 0 var(--ink);color:#fff;font:700 15px Barlow,system-ui,sans-serif;text-decoration:none;pointer-events:auto}
+#dn{right:18px;width:auto;padding:0 14px;cursor:pointer;gap:8px}#dn kbd{font:inherit;opacity:.6;font-size:13px}
+
+/* featured unit: one big panel that follows whoever is acting; slides in on that unit's side */
+#feat{position:absolute;top:96px;width:500px;height:176px;pointer-events:none;opacity:0}
+#feat.k{left:22px}#feat.s{right:22px}
+#feat.in{opacity:1;animation:featK .32s cubic-bezier(.2,1.3,.4,1)}#feat.s.in{animation-name:featS}
+@keyframes featK{0%{transform:translateX(-120%) skewX(-10deg)}100%{transform:none}}
+@keyframes featS{0%{transform:translateX(120%) skewX(10deg)}100%{transform:none}}
+.fbg{position:absolute;inset:0;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:skewX(-10deg);overflow:hidden}
+#feat.k .fbg{background:#B3202E repeating-linear-gradient(45deg,rgba(0,0,0,.13) 0 2px,transparent 2px 22px)}
+#feat.s .fbg{background:#3B1C7A radial-gradient(rgba(255,255,255,.12) 1.6px,transparent 2.2px) 0 0/20px 20px}
+.fpic{position:absolute;top:-22px;bottom:4px;width:210px;overflow:hidden}
+#feat.k .fpic{left:8px;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}#feat.s .fpic{right:8px;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
+.fpic img{position:absolute;left:-14px;bottom:0;width:238px}
+.fstripe{position:absolute;top:0;bottom:0;width:14px;background:var(--gold);transform:skewX(-10deg);border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+#feat.k .fstripe{left:212px}#feat.s .fstripe{right:212px;background:var(--teal)}
+.fname{position:absolute;top:18px;font-size:44px;line-height:1;letter-spacing:.02em;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+.fname b{color:var(--gold2)}#feat.s .fname b{color:var(--teal2)}
+.fmove{position:absolute;top:82px;padding:4px 18px 6px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);color:var(--ink);font-size:34px;line-height:1;transform:skewX(-10deg);white-space:nowrap}
+#feat.k .fname,#feat.k .fmove{left:248px}#feat.s .fname,#feat.s .fmove{right:248px}
+#feat.k .fmove{background:linear-gradient(180deg,var(--gold2),#F4B91E)}#feat.s .fmove{background:linear-gradient(180deg,var(--teal2),#22BFAE)}
+.fmove.big{background:linear-gradient(180deg,#fff,#FFD0D0)!important;color:var(--red)}
+
+/* unit cards: portrait, health, charge meter; one per fighter */
+#cards{position:absolute;left:0;right:0;top:770px;height:130px}
+#cards::before{content:'';position:absolute;left:0;right:0;top:-24px;bottom:0;background:linear-gradient(180deg,rgba(10,12,36,0),rgba(10,12,36,.88) 34%)}
+.card{position:absolute;top:8px;width:124px;height:110px;transition:transform .18s}
+.card .cb{position:absolute;inset:0;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);transform:skewX(-10deg);overflow:hidden}
+.card.k .cb{background:#B3202E repeating-linear-gradient(45deg,rgba(0,0,0,.13) 0 2px,transparent 2px 16px)}
+.card.s .cb{background:#3B1C7A radial-gradient(rgba(255,255,255,.12) 1.4px,transparent 2px) 0 0/14px 14px}
+.card .pf{position:absolute;left:0;right:0;top:0;height:70px;overflow:hidden;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.card .pf img{position:absolute;left:50%;top:-6px;width:116px;transform:translateX(-50%)}
+.card .num{position:absolute;left:-6px;top:-10px;width:30px;height:30px;border:3px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);font-size:20px;line-height:30px;text-align:center;box-shadow:0 3px 0 var(--ink)}
+.card .hpb,.card .ch{position:absolute;left:8px;right:8px;border:3px solid var(--ink);background:var(--ink);overflow:hidden;transform:skewX(-10deg)}
+.card .hpb{top:74px;height:12px}.card .ch{top:93px;height:7px}
+.card i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 0;transition:transform .12s linear}
+.card .hpb i{background:linear-gradient(180deg,#8CF2B4,#35C977);box-shadow:inset 0 3px 0 rgba(255,255,255,.45)}
+.card.s .hpb i{background:linear-gradient(180deg,#FF9A9A,var(--red))}
+.card .ch i{background:var(--gold2)}.card.s .ch i{background:var(--teal2)}
+.card.full .ch{box-shadow:0 0 0 3px #fff}.card.full .ch i{background:#fff}
+.card.act{transform:translateY(-14px)}.card.act .cb{border-color:#fff;box-shadow:5px 6px 0 var(--ink),0 0 0 3px var(--ink)}
+.card.dead .cb,.card.dead .num{filter:grayscale(1) brightness(.55)}
+.card .ko{position:absolute;left:50%;top:22px;transform:translateX(-50%) rotate(-12deg);padding:0 10px;border:3px solid var(--ink);background:var(--red);box-shadow:3px 4px 0 var(--ink);font-size:30px;line-height:36px;display:none}
+.card.dead .ko{display:block}
+#vs{position:absolute;left:50%;top:26px;transform:translateX(-50%) rotate(-8deg);font-size:58px;font-style:italic;color:var(--gold2);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:5px 6px 0 var(--ink)}
+
+/* win / loss banner, round call */
+#banner{position:absolute;left:0;right:0;top:300px;height:230px;display:none;pointer-events:none}
+#banner.on{display:block}
+#banner .bb{position:absolute;left:-60px;right:-60px;top:30px;height:170px;border-top:6px solid var(--ink);border-bottom:6px solid var(--ink);transform:skewY(-4deg);box-shadow:0 12px 0 var(--ink);animation:slab .45s cubic-bezier(.2,1.3,.4,1)}
+#banner.win .bb{background:#B3202E repeating-linear-gradient(45deg,rgba(0,0,0,.13) 0 3px,transparent 3px 34px)}
+#banner.loss .bb{background:#3B1C7A radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.8px) 0 0/30px 30px}
+#banner.call .bb{background:var(--navy)}
+#banner .bt{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:168px;line-height:1;font-style:italic;letter-spacing:.03em;-webkit-text-stroke:22px var(--ink);paint-order:stroke fill;text-shadow:10px 12px 0 var(--ink);transform:rotate(-4deg);animation:bt .55s cubic-bezier(.2,1.6,.4,1)}
+#banner.win .bt{color:var(--gold2)}#banner.loss .bt{color:var(--teal2)}#banner.call .bt{color:#fff;font-size:130px;top:36px}
+#banner .bs{position:absolute;left:50%;top:186px;transform:translateX(-50%) rotate(-4deg);padding:2px 20px;border:3px solid var(--ink);background:#14183F;box-shadow:0 5px 0 var(--ink);font-size:24px;letter-spacing:.12em;white-space:nowrap}
+#banner.call .bs{display:none}
+@keyframes slab{0%{transform:skewY(-4deg) scaleY(0)}100%{transform:skewY(-4deg)}}
+@keyframes bt{0%{transform:rotate(-4deg) scale(2.6);opacity:0}100%{transform:rotate(-4deg)}}
+
+/* ?backdrops: blind backdrop test, a switcher over the battle */
+/* tall (portrait) layout: field on top, featured panel and cards under it, bigger */
+@media (prefers-reduced-motion:reduce){.pop,.kos,#banner *{animation:none!important}}
+
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#view{overflow:hidden}
+#top,#feat,#cards,#banner{transition:opacity .8s}body:not(.ui) #top,body:not(.ui) #cards{opacity:0}body:not(.ui) #feat{visibility:hidden}
+#load{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;gap:16px;background:#161c26;transition:opacity .9s;text-align:center;padding:24px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;color:#f2ead8}
+#load h1{font-size:clamp(34px,7vw,56px);font-weight:800;margin:0;line-height:1.05;text-transform:uppercase;font-style:italic;letter-spacing:.02em}#load p{margin:0;min-height:1.3em;color:#c9bfa6;font:500 16px Barlow,system-ui,sans-serif}
+#track{width:min(280px,70vw);height:4px;background:#39424f}#bar{height:4px;width:0;background:#F4C430;transition:width .3s}
+.on #load{opacity:0;pointer-events:none}
+#skip{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;padding:8px 16px;border-radius:8px;background:rgba(10,12,36,.6);color:#fff;font:600 15px Barlow,system-ui,sans-serif;opacity:0;transition:opacity .6s;pointer-events:none}.on:not(.ui) #skip{opacity:1}
+</style></head><body>
+<canvas id="c" aria-label="3D view of the quad in front of the Great Hall, with the battle"></canvas>
+<div id="stage">
+  <div id="view"><div id="fxw"><canvas id="fx" width="2016" height="1260" aria-hidden="true"></canvas><div id="pops"></div></div><div id="flash"></div></div>
+  <div id="top">
+    <div class="team" id="tK"><div class="tname cond">Dawn Knights</div><div class="pips"></div></div>
+    <div id="clock"><div class="cond" id="round">Round 1</div><div class="cond" id="timer">99</div></div>
+    <div class="team" id="tS"><div class="tname cond">Hexweavers</div><div class="pips"></div></div>
+    <button class="nav" id="dn" aria-pressed="false" aria-label="Switch day and night"><i id="dnl" style="font-style:normal">Day</i><kbd>N</kbd></button>
+  </div>
+  <div id="feat" class="k"><div class="fbg"></div><div class="fstripe"></div><div class="fpic"><img alt=""></div><div class="fname cond"></div><div class="fmove cond"></div></div>
+  <div id="cards"><div class="cond" id="vs">VS</div></div>
+  <div id="banner"><div class="bb"></div><div class="bt cond"></div><div class="bs cond"></div></div>
+</div>
+<div id="skip">Click or press Space to skip to the battle</div>
+<div id="load"><h1>Quad battle</h1><div id="track"><div id="bar"></div></div><p id="what">Loading</p></div>
+<script type="module">/*APP*/</script></body></html>

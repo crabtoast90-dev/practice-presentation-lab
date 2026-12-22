@@ -1,0 +1,6 @@
+node_modules/
+dist/
+shots/
+a/
+*.log
+src/assets.js
