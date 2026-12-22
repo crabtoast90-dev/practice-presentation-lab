@@ -215,7 +215,8 @@ function student() {
 }
 // The Bond Rite: one thing to look at. The ring is what the two are together: their affinity, and the better of each attribute, coloured by who brings it.
 const RING = 214, NODE = 276, CIRC = 2 * Math.PI * RING;
-const pairFig = (f, side) => { const [w, h, hx] = ART[f.art], reach = (side ? hx : 1 - hx) * 1250 * w / h; return fig(f.art, { x: side ? 1920 - Math.min(300, 672 - reach) : Math.min(300, 672 - reach), y: 150, H: 1250, flip: !!side && 1 }); };
+const pairFig = (f, side) => { // the head sits 300 in from the edge; a pose that reaches wide moves out, and shrinks a little rather than losing the face
+  const [w, h, hx] = ART[f.art], r0 = (side ? hx : 1 - hx) * w / h; let H = 1250, x = Math.min(300, 672 - r0 * H); if (x < 165) { H = Math.max(1090, 540 / r0); x = 705 - r0 * H; } return fig(f.art, { x: side ? 1920 - x : x, y: 150, H, flip: !!side && 1 }); };
 const who = (f, c) => `<div class="serif">${f.f}</div><div class="serif l2">${f.l}</div><div class="sub">${f.disc}</div>`;
 function nodeHTML(A, B, k) { const a = A.s[k], b = B.s[k]; return `<b class="num"><i class="na">${a}</i><i class="nb">${b}</i></b>`; }
 const stake = r => { const R = ranked(), i = R.findIndex(h => h.me), me = R[i], up = R[i - 1], to = me.p + r.gain; return !up ? `Extends your lead over ${R[1].n}` : to > up.p ? `Enough to overtake <em style="--c:${up.c}">${up.n}</em>` : `Still ${(up.p - to).toLocaleString()} short of <em style="--c:${up.c}">${up.n}</em>`; };
@@ -424,4 +425,4 @@ addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); 
 const start = Q.get('screen') || location.hash.slice(1) || 'house';
 if (Q.get('a')) G.a = Q.get('a'); if (Q.get('b')) G.b = Q.get('b'); if (Q.get('cur')) G.cur = G.hot = Q.get('cur');
 document.fonts.ready.then(() => { bg(SCREENS[start] ? start : 'house', true); render(SCREENS[start] ? start : 'house', 200); });
-window.__ui = { redraw: () => { view.innerHTML = pair(); bind(); }, t: () => scene?.t, get scene() { return scene; }, G, go, setHot, step, setB, payoff, state: () => ({ screen: G.screen, busy: G.busy, bonds: G.bonds, flame: flame().p }) };
+window.__ui = { redraw: () => { view.innerHTML = pair(); bind(); }, t: () => scene?.t, get scene() { return scene; }, G, go, setHot, step, setB, payoff, state: () => ({ screen: G.screen, busy: G.busy, bonds: G.bonds, flame: flame().p, cur: G.cur, rank: ranked().findIndex(h => h.me) + 1 }) };

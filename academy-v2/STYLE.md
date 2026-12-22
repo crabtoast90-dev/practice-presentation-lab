@@ -1,4 +1,6 @@
-# Vesper Hall: UI style for a formal magic academy
+# Vesper Hall, second version: UI style for a formal magic academy
+
+The first draft is in `academy/`. Its five principles and its look carry over; what the second version adds is at the end.
 
 ## Why the bars feel good (five principles)
 
@@ -30,3 +32,18 @@ A night academy run like an observatory. Formal, ceremonial, a little dangerous.
   tabular numbers for every figure.
 - **Panels:** ink-dark glass with a single gold hairline and clipped corners, like a lectern plate.
 - **Character:** always the largest thing on screen, overlapping panels and the screen edge.
+
+## What the second version adds
+
+- **One question per screen.** House: who needs me? Student: who is she? Bond Rite: is this the right pair?
+  The Bond Rite answers with one ring and one sentence. The six numbers sit on the ring and show only the
+  pair's better score; both scores appear on request (point at the ring, or C).
+- **Characters are never still, and never in the way.** Figures shift their weight, breathe and blink. No hand,
+  cape or sleeve may cover a number, and names never sit on white armour without shade behind them.
+- **Shade has no edges.** Darkening behind text is a soft falloff across the whole screen, never a strip.
+- **Nothing is announced before it happens.** A duet is "to earn" with a lock until the lock opens on screen.
+- **The payoff is a scene, not a dialog.** Full screen, three beats on one clock: the vow, the hoist (each
+  House's banner hangs at the height of its standing, so rank is something you see), the break (ours tears through
+  the leader's line, the hall changes colour, the pair reacts). Then it keeps living until the player leaves.
+- **Honest results.** If the bond does not change the rank, the banner stops short and the scene stays smaller.
+- **Skippable.** Any press jumps to the settled picture.

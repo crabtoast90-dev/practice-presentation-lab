@@ -57,8 +57,8 @@ export function runPayoff(C) {
     d.innerHTML = `<i class="rope"></i><div class="tag"><span>${h.n}</span><b class="num">${h.p.toLocaleString()}</b></div><i class="bar"></i><canvas width="${W + 60}" height="${H + 14}"></canvas>`; flags.append(d);
     const o = { h, el: d, cv: $('canvas', d), x: $('canvas', d).getContext('2d'), num: $('b', d), W, H, tex: cloth(h, W, H, rank), P: { ...p }, tracks: [], ph: Math.random() * 6, gust: 0, val: h.p }; BN[h.id] = o; return o; };
   const LINE = 270, others2 = [...others].sort((a, b) => b.p - a.p);
-  const oB = others2.map((h, i) => mk(h, 0, first ? { x: i ? 430 : 1262, y: i ? 1500 : 690, s: .9 } : { x: i ? 628 : 1372, y: i ? 760 : 690, s: .8 }, before.indexOf(h) + 1));
-  const rB = mk(rival, 1, first ? { x: 690, y: 470, s: .8 } : { x: 842, y: LINE, s: .88 }, before.indexOf(rival) + 1);
+  const oB = others2.map((h, i) => mk(h, 0, first ? { x: i ? 430 : 1262, y: i ? 1500 : 690, s: .9 } : { x: i ? 610 : 1372, y: i ? 760 : 690, s: .8 }, before.indexOf(h) + 1));
+  const rB = mk(rival, 1, first ? { x: 690, y: 470, s: .8 } : { x: 850, y: LINE, s: .88 }, before.indexOf(rival) + 1);
   const fB = mk(me, 1, first ? { x: 960, y: 270, s: 1.05 } : { x: 1122, y: 575, s: .92 }, first ? 0 : rk0);
   const move = (b, to, t0, dur, ez = EZ.out) => b.tracks.push({ to, t0, dur, ez });
   const drawFlag = (b, t) => {
