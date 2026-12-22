@@ -1,3 +1,4 @@
+import { sfx } from './sfx.js';
 // Vesper Hall: three-screen academy UI. Fixed 1920x1200 stage, scaled to fit the window.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const stage = $('#stage'), view = $('#view'), Q = new URLSearchParams(location.search);
@@ -117,7 +118,7 @@ function radar(sets, R = 100) { // sets: [[stats, cls]]
   const ax = STATS.map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [Math.cos(a), Math.sin(a)]; });
   const poly = (f) => ax.map(([c, s], i) => `${(c * R * f(i)).toFixed(1)},${(s * R * f(i)).toFixed(1)}`).join(' ');
   return `<svg class="radar" viewBox="${-R - 34} ${-R - 30} ${2 * R + 68} ${2 * R + 60}">${[.25, .5, .75, 1].map(k => `<polygon class="grid" points="${poly(() => k)}"/>`).join('')}${ax.map(([c, s]) => `<line class="axis" x2="${c * R}" y2="${s * R}"/>`).join('')}
-  ${sets.map(([st, cls]) => `<polygon class="shape ${cls}" points="${poly(i => st[STATS[i][0]] / 20)}"/>`).join('')}${ax.map(([c, s], i) => `<text x="${c * (R + 20)}" y="${s * (R + 16)}">${STATS[i][2]}</text>`).join('')}</svg>`;
+  ${sets.map(([st, cls]) => `<g class="shape ${cls}"><polygon points="${poly(i => st[STATS[i][0]] / 20)}"/>${ax.map(([c, s], i) => `<circle r="5" cx="${(c * R * st[STATS[i][0]] / 20).toFixed(1)}" cy="${(s * R * st[STATS[i][0]] / 20).toFixed(1)}"/>`).join('')}</g>`).join('')}${ax.map(([c, s], i) => `<text x="${c * (R + 20)}" y="${s * (R + 16)}">${STATS[i][2]}</text>`).join('')}</svg>`;
 }
 
 // ---------- top bar & hints ----------
@@ -127,7 +128,8 @@ function top() {
   <nav class="crumbs"><button data-go="house" class="${sc === 'house' ? 'on' : ''}">House</button><button data-go="student" class="${sc === 'student' ? 'on' : ''}">${cur.f}</button><button data-go="pair" class="${sc === 'pair' ? 'on' : ''}">Bond Rite</button></nav>
   <div class="res"><div class="chip"><i>${crest('#ffd27a').replace('class="crest"', 'width="22" height="22"')}</i><b class="num" id="renown">${flame().p.toLocaleString()}</b><span>Standing</span></div>
   <div class="chip"><i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="#e9c47c"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#7a5418" stroke-width="2"/></svg></i><b class="num">${G.gold.toLocaleString()}</b><span>Crowns</span></div></div>
-  <div class="term"><b>Week 9 · Moonday</b>Eve of the Ember Moot</div>`;
+  <div class="term"><b>Week 9 · Moonday</b>Eve of the Ember Moot</div><button class="mute" id="mute" aria-label="Sound on or off" aria-pressed="${G.muted ? 'true' : 'false'}">${G.muted ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/></svg>'}</button>`;
+  $('#mute').onclick = () => { G.muted = !G.muted; sfx.mute(G.muted); top(); };
   const H = { house: [['↑↓', 'Choose'], ['Enter', 'Open'], ['B', 'Bond Rite']], student: [['Q E', 'Prev / next'], ['B', 'Bond Rite'], ['Esc', 'House']], pair: [['Q E', 'Partner'], ['Hold Enter', 'Seal'], ['Esc', 'Back']] }[sc];
   $('#hints').innerHTML = H.map(([k, t]) => `<span><b>${k}</b>${t}</span>`).join('');
 }
@@ -145,7 +147,7 @@ function house() {
   <div class="abs feat" data-in="fig"><div class="feat-swap">${fig(hot.art, 'rim')}</div><i class="cover"></i></div>
   <div class="abs plate" data-in="u"><div class="serif" id="pl-n">${name(hot)}</div><div class="sub" id="pl-s"><span>${hot.disc}</span><b>${hot.year} · ${hot.age}</b></div>${need(hot) ? `<div class="need">◆ ${need(hot)[0]}</div>` : ''}</div>
   <div class="abs roster" data-in="r"><div class="label">FELLOWS OF THE HOUSE · 10</div>
-    ${FELLOWS.map(f => { const b = best(f); return `<button class="row ${f.id === G.hot ? 'hot' : ''}" data-hot="${f.id}" data-open="${f.id}"><i class="face" style="${face(f.art, 66)}"></i><div><div class="nm">${name(f)}</div><div class="ds">${f.disc} · ${f.year}</div></div><div class="top">${STATS.find(s => s[0] === b)[1]}<b class="num">${f.s[b]}</b></div>${need(f) ? `<i class="flag" style="--c:${f.need[2]}"></i>` : ''}${bonded(f.id) ? `<svg class="bonded" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" fill="none" stroke="#e9c47c" stroke-width="2.4"/><circle cx="15" cy="12" r="6" fill="none" stroke="#fff0c8" stroke-width="2.4"/></svg>` : ''}</button>`; }).join('')}</div>`;
+    ${FELLOWS.map((f, i) => { const b = best(f); return `<button class="row ${f.id === G.hot ? 'hot' : ''}" data-hot="${f.id}" data-open="${f.id}" style="--o:${Math.round((i - 4.5) ** 2 * 3.4)}px"><i class="face" style="${face(f.art, 66)}"></i><div><div class="nm">${name(f)}</div><div class="ds">${f.disc} · ${f.year}</div></div><div class="top">${STATS.find(s => s[0] === b)[1]}<b class="num">${f.s[b]}</b></div>${need(f) ? `<i class="flag" style="--c:${f.need[2]}"></i>` : ''}${bonded(f.id) ? `<svg class="bonded" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" fill="none" stroke="#e9c47c" stroke-width="2.4"/><circle cx="15" cy="12" r="6" fill="none" stroke="#fff0c8" stroke-width="2.4"/></svg>` : ''}</button>`; }).join('')}</div>`;
 }
 function student() {
   const f = byId[G.cur], i = FELLOWS.indexOf(f), b = best(f), F = f.fam;
@@ -174,6 +176,7 @@ function pair() {
     <div class="cmp">${STATS.map(([k, n]) => { const a = A.s[k], b = B.s[k]; return `<div class="crow"><span class="va num ${a > b ? 'win' : ''}">${a}</span><span class="ba"><i style="width:${a / 20 * 100}%"></i></span>${icon(k)}<span class="nm">${n}</span>${icon(k)}<span class="bb"><i style="width:${b / 20 * 100}%"></i></span><span class="vb num ${b > a ? 'win' : ''}" style="padding-left:12px">${b}</span></div>`; }).join('')}</div>
     <div class="duet">${sigil(r.duet[0], 84)}<div><h4>${r.duet[0]}</h4><div class="k">${r.duet[1]}</div><p>${r.duet[2]}</p></div></div></div>
   <div class="abs pick" data-in="u">${FELLOWS.filter(f => f.id !== G.a).map(f => `<button class="${f.id === G.b ? 'on' : ''} ${bonded(f.id) ? 'dis' : ''}" data-b="${f.id}" aria-label="${name(f)}" style="${face(f.art, 60)}"></button>`).join('')}</div>
+  <div class="abs pick-l" id="pick-l" data-in="u">Choose a partner · <b>${name(B)}</b></div>
   <div class="seal" data-in="u"><button class="btn gold" id="seal"><i class="fill"></i><span>Hold to seal the rite</span><kbd>Enter</kbd></button></div>`;
 }
 const SCREENS = { house, student, pair };
@@ -202,7 +205,7 @@ function render(sc, base) {
 const WC = { house: '#2c0609', student: '#081634', pair: '#170830' }, WORD = { house: 'House Flame', student: null, pair: 'The Bond Rite' };
 async function go(sc, opt = {}) {
   if (G.busy || (sc === G.screen && !opt.force)) return;
-  G.busy = true; const w = $('#wipe'), ink = $('.ink', w), word = $('.word', w), back = !!opt.back;
+  G.busy = true; sfx.play(opt.back ? 'back' : 'select'); sfx.play('wipe'); const w = $('#wipe'), ink = $('.ink', w), word = $('.word', w), back = !!opt.back;
   w.classList.toggle('back', back); w.style.visibility = 'visible'; w.style.setProperty('--wc', WC[sc]);
   word.textContent = WORD[sc] || byId[G.cur].f;
   const X = back ? -1 : 1;
@@ -223,7 +226,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 let swapN = 0;
 async function setHot(id) {
   if (G.hot === id || G.screen !== 'house') return; G.hot = id; const f = byId[id], n = ++swapN;
-  $$('.row').forEach(r => r.classList.toggle('hot', r.dataset.hot === id));
+  $$('.row').forEach(r => r.classList.toggle('hot', r.dataset.hot === id)); sfx.play('tick'); setTimeout(() => sfx.play('swap'), 20);
   const box = $('.feat-swap'), cov = $('.feat .cover'), pl = $('.plate');
   // a gold-edged panel cuts across the portrait, the new fellow snaps in behind it (about 0.4s in all)
   cov.getAnimations().forEach(a => a.cancel());
@@ -239,15 +242,17 @@ async function setHot(id) {
   $('.feat-astro svg').animate([{ transform: 'rotate(-10deg) scale(.97)' }, { transform: 'none' }], { duration: 500, easing: BOUNCE });
 }
 function bind() {
+  $$('.btn, .task, .pager button, .crumbs button, .pick button, .swap').forEach(b => b.addEventListener('mouseenter', () => sfx.play('tick')));
   $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go, { back: ['house', 'student', 'pair'].indexOf(b.dataset.go) < ['house', 'student', 'pair'].indexOf(G.screen) }));
   $$('[data-hot]').forEach(b => { b.onmouseenter = () => setHot(b.dataset.hot); b.onfocus = () => setHot(b.dataset.hot); });
   $$('[data-open]').forEach(b => b.onclick = () => { G.cur = b.dataset.open; G.hot = b.dataset.open; go('student'); });
   $$('[data-step]').forEach(b => b.onclick = () => step(+b.dataset.step));
   $$('[data-rite]').forEach(b => b.onclick = () => openRite(b.dataset.rite));
-  $$('[data-b]').forEach(b => b.onclick = () => setB(b.dataset.b));
+  $$('[data-b]').forEach(b => { b.onclick = () => setB(b.dataset.b); b.onmouseenter = () => { const f = byId[b.dataset.b]; $('#pick-l').innerHTML = bonded(f.id) ? `${name(f)} · already bonded` : `${name(f)} · ${f.disc} · affinity <b>${rite(byId[G.a], f).pct}%</b>`; }; b.onmouseleave = () => { $('#pick-l').innerHTML = `Choose a partner · <b>${name(byId[G.b])}</b>`; }; });
   const s = $('#seal'); if (s) holdable(s);
 }
 function step(d) {
+  sfx.play('swap');
   const i = (FELLOWS.findIndex(f => f.id === G.cur) + d + FELLOWS.length) % FELLOWS.length; G.cur = FELLOWS[i].id; G.hot = G.cur;
   // quick in-place swap: figure slides through, panels refresh with a short stagger
   view.innerHTML = student(); top(); bind();
@@ -256,11 +261,11 @@ function step(d) {
   $$('.radar .shape', view).forEach(s => s.animate([{ transform: 'scale(.3)' }, { transform: 'scale(1)' }], { duration: 600, easing: BOUNCE }));
 }
 function openRite(id) {
-  if (bonded(id)) { const b = $('[data-rite]'); b?.animate([{ transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'none' }], { duration: 240 }); return; }
+  if (bonded(id)) { sfx.play('deny'); const b = $('[data-rite]'); b?.animate([{ transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'none' }], { duration: 240 }); return; }
   G.a = id; if (G.b === id || bonded(G.b)) G.b = FELLOWS.find(f => f.id !== id && !bonded(f.id))?.id; go('pair');
 }
 function setB(id) {
-  if (id === G.b || bonded(id)) return; const old = rite(byId[G.a], byId[G.b]).pct; G.b = id;
+  if (id === G.b || bonded(id)) return; sfx.play('swap'); const old = rite(byId[G.a], byId[G.b]).pct; G.b = id;
   view.innerHTML = pair(); bind();
   $('.p-b').animate([{ transform: 'translateX(200px)', opacity: 0, filter: 'brightness(2.5)' }, { transform: 'none', opacity: 1, filter: 'none' }], { duration: 560, easing: BOUNCE });
   $('.p-who.b').animate([{ transform: 'translateX(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 400, easing: E });
@@ -270,15 +275,16 @@ function setB(id) {
   $$('.crow, .verdict, .duet', view).forEach((e, k) => e.animate([{ opacity: .2, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: k * 30, easing: E }));
   $('.pick').animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1 });
 }
-function count(el, a, b, ms, fmt = v => v.toLocaleString()) { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - (1 - k) ** 3; el.innerHTML = fmt(Math.round(a + (b - a) * e)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function count(el, a, b, ms, fmt = v => v.toLocaleString(), tick) { const t0 = performance.now(); let n = 0; const f = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - (1 - k) ** 3; el.innerHTML = fmt(Math.round(a + (b - a) * e)); if (tick && ++n % 4 === 0 && k < 1) sfx.play('count'); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 
 // hold-to-confirm: the gold fill sweeps across; letting go early drains it
 function holdable(btn) {
   let t0 = 0, raf = 0, k = 0; const fill = $('.fill', btn), need = 900;
-  const tick = t => { k = Math.min(1, (t - t0) / need); fill.style.width = k * 100 + '%'; btn.style.transform = `scale(${1 + k * .04})`; if (k >= 1) { done(); return; } raf = requestAnimationFrame(tick); };
+  const charge = k => { const a = $('.p-a'), b = $('.p-b'), e = k * k; if (a) { a.style.transform = `translateX(${e * 40}px)`; b.style.transform = `translateX(${-e * 40}px)`; a.style.filter = b.style.filter = k ? `brightness(${1 + e * .5}) drop-shadow(0 0 ${e * 30}px rgba(255,220,150,${e * .8}))` : ''; } const d = $('.dial'); if (d) d.style.transform = `scale(${1 + e * .08}) rotate(${e * 8}deg)`; stage.style.setProperty('--charge', e); sfx.charge(k >= 1 ? 0 : k); };
+  const tick = t => { k = Math.min(1, (t - t0) / need); fill.style.width = k * 100 + '%'; btn.style.transform = `scale(${1 + k * .04})`; charge(k); if (k >= 1) { done(); return; } raf = requestAnimationFrame(tick); };
   const down = e => { if (G.busy) return; e.preventDefault?.(); t0 = performance.now() - k * need; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
-  const up = () => { if (k >= 1) return; cancelAnimationFrame(raf); fill.animate([{ width: fill.style.width }, { width: '0%' }], { duration: 220, easing: 'ease-out' }); fill.style.width = '0%'; btn.style.transform = ''; k = 0; };
-  const done = () => { btn.style.transform = ''; payoff(); };
+  const up = () => { if (k >= 1) return; cancelAnimationFrame(raf); fill.animate([{ width: fill.style.width }, { width: '0%' }], { duration: 220, easing: 'ease-out' }); fill.style.width = '0%'; btn.style.transform = ''; k = 0; charge(0); };
+  const done = () => { btn.style.transform = ''; [$('.p-a'), $('.p-b')].forEach(e => e.style.filter = ''); payoff(); };
   btn.onpointerdown = down; btn.onpointerup = btn.onpointerleave = up; btn.hold = { down, up };
 }
 
@@ -292,7 +298,7 @@ async function payoff() {
   stage.animate([{ transform: T }, { transform: T + ' translate(-9px,6px)' }, { transform: T + ' translate(7px,-5px)' }, { transform: T + ' translate(-3px,2px)' }, { transform: T }], { duration: 300 });
   fl.getAnimations().forEach(a => a.cancel());
   fl.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.6)' }], { duration: 140, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
-  motes.burst(960, 560, 260);
+  motes.burst(960, 560, 260); sfx.charge(0); sfx.play('seal');
   await wait(170);
   // 2. under the flash: clear the panels, set the tableau
   $$('.p-core, .p-who, .pick, .seal', view).forEach(e => e.remove());
@@ -329,11 +335,14 @@ async function payoff() {
   // 4. the House climbs, and if it overtakes, says so
   G.bonds.push([G.a, G.b]); flame().p += r.gain; const after = ranked().findIndex(h => h.me) + 1;
   await wait(1150);
-  count($('#g-st', pay), from, flame().p, 1000); count($('#renown'), from, flame().p, 1000);
+  count($('#g-st', pay), from, flame().p, 1000, undefined, 1); count($('#renown'), from, flame().p, 1000);
   $('.card.up', pay).animate([{ boxShadow: '0 0 0 0 rgba(255,220,150,0)' }, { boxShadow: '0 0 40px 6px rgba(255,220,150,.55)' }, { boxShadow: '0 0 0 0 rgba(255,220,150,0)' }], { duration: 1200 });
   await wait(1050);
   const rk = $('#g-rk', pay);
-  if (after < before) { rk.innerHTML = `<b class="rise">House Flame rises to ${ord(after)}</b>`; rk.animate([{ transform: 'scale(2)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: BOUNCE }); motes.burst(700, 1000, 160); }
+  if (after < before) { const bn = document.createElement('div'); bn.className = 'banner'; bn.innerHTML = `<span>House Flame takes ${ord(after)} place</span><small>${(flame().p - ranked()[1].p).toLocaleString()} ahead of ${ranked()[1].n}</small>`; pay.append(bn);
+    bn.animate([{ transform: 'translateX(2200px) skewX(-14deg)' }, { transform: 'translateX(-20px) skewX(-14deg)', offset: .7 }, { transform: 'translateX(0) skewX(-14deg)' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
+    $('span', bn).animate([{ letterSpacing: '.5em', opacity: 0 }, { letterSpacing: '.12em', opacity: 1 }], { duration: 500, delay: 120, easing: E, fill: 'backwards' });
+    rk.innerHTML = `<b class="rise">Now ${ord(after)} of four</b>`; rk.animate([{ transform: 'scale(2)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: BOUNCE }); motes.burst(700, 1000, 160); sfx.play('rise'); }
   else rk.textContent = `${ord(after)} of four Houses`;
   $('#to-house').onclick = () => { delete stage.dataset.rite; $('#hints').getAnimations().forEach(a => a.cancel()); G.hot = G.a; go('house', { back: true }); };
   G.busy = false; G.sealed = true;
