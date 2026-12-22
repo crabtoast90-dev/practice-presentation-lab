@@ -15,7 +15,7 @@ const Q = new URLSearchParams(location.search), $ = id => document.getElementByI
 export const VIEWS = [
   { n: 'The gate', p: [0, 0, 160], yaw: 0, pitch: .17 }, { n: 'Processional way', p: [0, 4, 86.2], yaw: 0, pitch: .16 }, { n: 'The quad', p: [0, 12, 17.4], yaw: 0, pitch: .2 }, { n: 'House Flame', p: [47.6, 12, -3.6], yaw: -Math.PI / 2 + .2, pitch: .14 }, { n: 'From afar', p: [-127.5, 47, 146.5], yaw: -.62, pitch: -.06 },
 ];
-const DAY = { sun: [3.45, 2.52, 1.70], sky: [.74, .83, 1.16], gnd: [.34, .315, .33], fog: [.36, .42, .56], fs: [1.02, .66, .38], ex: .67 }, NIGHT = { sun: [.33, .47, .82], sky: [.105, .16, .32], gnd: [.065, .08, .125], fog: [.022, .042, .105], fs: [.055, .085, .17], ex: 1.2 };
+const DAY = { sun: [3.35, 2.52, 1.80], sky: [.74, .83, 1.16], gnd: [.34, .315, .33], fog: [.36, .42, .56], fs: [1.02, .66, .38], ex: .67 }, NIGHT = { sun: [.33, .47, .82], sky: [.105, .16, .32], gnd: [.065, .08, .125], fog: [.022, .042, .105], fs: [.055, .085, .17], ex: 1.2 };
 const dDir = new THREE.Vector3(-.58, .53, .64).normalize(), nDir = new THREE.Vector3(.52, .66, .62).normalize();
 const PRE = +(Q.get('pre') ?? 22);
 const paveR = [[-23, 31, 23, 118], [-46, -40, 46, 34], [44, -38, 92, 20], [-92, -38, -44, 20], [-32, -124, 32, -38], [-77, -105, -38, -55], [38.4, -98, 86, -53.8], [-5, 112, 5, 200], [-136, 144, -124, 156]];

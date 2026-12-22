@@ -57,8 +57,8 @@ function cloudNoise() {
 const CLOUDF = `precision highp float;precision highp sampler3D;in vec2 v;out vec4 o;uniform sampler3D t3;uniform sampler2D nz;uniform vec3 L;uniform float steps,cover;const float R0=70000.,H0=1050.,H1=3200.;
 vec4 nq(vec2 u){vec4 t=textureLod(nz,u,0.);return t*t;}
 float prof(float h,float ty){return smoothstep(0.,.10,h)*(1.-smoothstep(mix(.28,.8,ty),mix(.45,1.,ty),h));}
-float dens(vec3 p,float h,bool hi){vec3 w=nq(p.xz/23000.+vec2(.33,.18)).rgb,w2=nq(p.xz/8200.+.7).rgb;float cv=w.g*.70+w2.r*.38+cover;float d=smoothstep(.485,.70,cv)*prof(h,smoothstep(.35,.6,w2.b));if(d<=0.)return 0.;
- float b=textureLod(t3,p/3100.,0.).r;d-=(1.-b)*.60;if(d<=0.)return 0.;if(hi){d-=(1.-textureLod(t3,p/830.+.4,0.).r)*.30;d-=(1.-textureLod(t3,p/260.,0.).r)*.12;}return clamp(d*2.6,0.,1.);}
+float dens(vec3 p,float h,bool hi){vec3 w=textureLod(nz,p.xz/23000.+vec2(.33,.18),3.).rgb,w2=textureLod(nz,p.xz/8200.+.7,4.).rgb;w*=w;w2*=w2;float cv=w.g*.70+w2.r*.38+cover;float d=smoothstep(.485,.70,cv)*prof(h,smoothstep(.35,.6,w2.b));if(d<=0.)return 0.;
+ float b=textureLod(t3,p/3100.,0.).r;d-=(1.-b)*.60;if(d<=0.)return 0.;if(hi){d-=(1.-textureLod(t3,p/830.+.4,0.).r)*.30;d-=(1.-textureLod(t3,p/260.,0.).r)*.14;}return clamp(d*2.6,0.,1.);}
 void main(){float a=(v.x-.5)*6.2831853,y=v.y*v.y,c=sqrt(max(0.,1.-y*y));vec3 d=vec3(sin(a)*c,y,-cos(a)*c);float b=R0*d.y,t0=sqrt(b*b+2.*R0*H0+H0*H0)-b,t1=sqrt(b*b+2.*R0*H1+H1*H1)-b,dt=min((t1-t0)/steps,430.),t=t0+dt*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583))));
  float T=1.,sun=0.,amb=0.,mu=dot(d,L),ph=mix(.62,1.,.5+.5*mu)*.85+.55*pow(max(mu,0.),6.)+1.6*pow(max(mu,0.),40.);
  for(int i=0;i<96;i++){if(float(i)>=steps||T<.02||t>t1)break;vec3 p=d*t;float hh=(length(p+vec3(0.,R0,0.))-R0-H0)/(H1-H0),q=dens(p,hh,true);

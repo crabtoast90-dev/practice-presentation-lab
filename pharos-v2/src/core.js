@@ -137,7 +137,7 @@ export class Builder {
   // square or n-sided loft with flat faces, rot in radians; r is the half-width of the flat (apothem)
   ngon(n, prof, rot = 0) { const k = 1 / Math.cos(Math.PI / n); return this.at(0, 0, 0, rot + Math.PI / n, () => this.lathe(prof.map(([r, y]) => [r * k, y]), n, { flat: true })); }
   put(geo, uvs) { // prebuilt mesh {p,n,i}
-    const n = geo.p.length / 3, uv = uvs || new Float32Array(n * 2); if (!uvs) for (let i = 0; i < n; i++) { uv[2 * i] = geo.p[3 * i] + geo.p[3 * i + 2] * .9; uv[2 * i + 1] = geo.p[3 * i + 1]; } return this.mesh(geo.p, geo.n, uv, geo.i, geo.c);
+    const n = geo.p.length / 3, uv = uvs || new Float32Array(n * 2); if (!uvs) for (let i = 0; i < n; i++) { uv[2 * i] = geo.cyl ? Math.atan2(geo.p[3 * i], geo.p[3 * i + 2]) * .32 + Math.hypot(geo.p[3 * i], geo.p[3 * i + 2]) * .9 : geo.p[3 * i] + geo.p[3 * i + 2] * .9; uv[2 * i + 1] = geo.p[3 * i + 1]; } return this.mesh(geo.p, geo.n, uv, geo.i, geo.c);
   }
   light(x, y, z, col, pow = 1, rad = 13) { const w = this.world(x, y, z); this.lights.push({ p: w, col, pow, rad }); }
   crystal(x, y, z, s, h, m = 5) { (this.crystals ||= []).push({ p: this.world(x, y, z), s, h, m }); }
