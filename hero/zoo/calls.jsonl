@@ -150,3 +150,6 @@
 {"out": "hero/zoo/sheets/greatwhite-move-a1", "note": "greatwhite move (try 1)", "usd": 0.091168752, "usage": {"input_tokens": 1504, "output_text_tokens": 3312, "output_image_tokens": 1680, "cost": 0.091168752}, "secs": 32}
 {"out": "hero/zoo/sheets/greatwhite-attack-a1", "note": "greatwhite attack (try 1)", "usd": 0.088984203, "usage": {"input_tokens": 1461, "output_text_tokens": 3073, "output_image_tokens": 1680, "cost": 0.088984203}, "secs": 35}
 {"out": "hero/zoo/sheets/greatwhite-defeat-a1", "note": "greatwhite defeat (try 1)", "usd": 0.090129411, "usage": {"input_tokens": 1490, "output_text_tokens": 3197, "output_image_tokens": 1680, "cost": 0.090129411}, "secs": 29}
+{"out": "hero/zoo/sheets/turtle-attack-a2", "note": "turtle attack (try 2)", "usd": 0.073393941, "usage": {"input_tokens": 1496, "output_text_tokens": 1299, "output_image_tokens": 1680, "cost": 0.073393941}, "secs": 17}
+{"out": "hero/zoo/sheets/lion-defeat-a2", "note": "lion defeat (try 2)", "usd": 0.084657363, "usage": {"input_tokens": 1529, "output_text_tokens": 2569, "output_image_tokens": 1680, "cost": 0.084657363}, "secs": 20}
+{"out": "hero/zoo/sheets/crab-move-a2", "note": "crab move (try 2)", "usd": 0.109559382, "usage": {"input_tokens": 1556, "output_text_tokens": 5386, "output_image_tokens": 1680, "cost": 0.109559382}, "secs": 51}

@@ -14,7 +14,7 @@ export function fight(units, seed) {   // units: [{ id, side, kind, stats, edge 
     const foes = alive(1 - u.side); if (!foes.length) return null; const can = foes.filter((f) => plain(u, f) >= f.hp);   // finish someone off if it can, otherwise whoever
     if (can.length) return can.sort((a, b) => b.stats[0] - a.stats[0])[0]; return foes[Math.floor(r() * foes.length)];
   }
-  function venom(u, out) { if (!u.ven.length) return true; const d = u.ven.reduce((n, v) => n + v.d, 0); u.ven = u.ven.map((v) => ({ ...v, n: v.n - 1 })).filter((v) => v.n > 0); u.hp = Math.max(0, u.hp - Math.round(d)); out.push({ at: u.id, dmg: Math.round(d), hp: u.hp, ko: u.hp <= 0 }); return u.hp > 0; }
+  function venom(u, out) { if (!u.ven.length) return true; const d = u.ven.reduce((n, v) => n + v.d, 0), by = u.ven[0].by; u.ven = u.ven.map((v) => ({ ...v, n: v.n - 1 })).filter((v) => v.n > 0); u.hp = Math.max(0, u.hp - Math.round(d)); out.push({ at: u.id, dmg: Math.round(d), hp: u.hp, ko: u.hp <= 0, by }); return u.hp > 0; }
   function act(u, f) {   // one blow or signature move
     u.done = true; u.n++; const sig = u.n % F.every === 0, S = F.sig, kind = SPECIES[u.kind].sig.kind, hits = []; let heal = 0;
     if (!sig) hit(u, f, plain(u, f) * jig(), hits);
@@ -22,7 +22,7 @@ export function fight(units, seed) {   // units: [{ id, side, kind, stats, edge 
     else if (kind === 'flurry') { for (let i = 0; i < S.flurry[0]; i++) if (f.hp > 0) hit(u, f, sigDmg(u, f) * S.flurry[1] * jig(), hits); }
     else if (kind === 'sweep') { for (const e of [f, ...alive(1 - u.side).filter((x) => x !== f)]) hit(u, e, sigDmg(u, e) * S.sweep * jig(), hits); }
     else if (kind === 'drain') { const was = f.hp; hit(u, f, sigDmg(u, f) * S.drain[0] * jig(), hits); heal = Math.min(u.max - u.hp, Math.round((was - f.hp) * S.drain[1])); u.hp += heal; }
-    else if (kind === 'venom') { hit(u, f, sigDmg(u, f) * S.venom[0] * jig(), hits); if (f.hp > 0) f.ven.push({ n: S.venom[1], d: sigDmg(u, f) * S.venom[2] }); }
+    else if (kind === 'venom') { hit(u, f, sigDmg(u, f) * S.venom[0] * jig(), hits); if (f.hp > 0) f.ven.push({ by: u.id, n: S.venom[1], d: sigDmg(u, f) * S.venom[2] }); }
     return { by: u.id, at: f.id, sig, kind: sig ? kind : null, hits, heal, hp: u.hp };
   }
   let round = 0;

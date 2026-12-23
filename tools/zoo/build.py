@@ -72,6 +72,8 @@ for a in names: body[a] = config(a)[1]; r = subprocess.run(['python3', '-I', 'to
 subprocess.run(['python3', '-I', 'tools/sprites/shadows.py', T], check=True)
 for a in names:
     f = f'{T}/{a}-pixel-blue'; m = json.load(open(f + '.json')); im = np.asarray(Image.open(f + '.webp').convert('RGBA'))
+    if TWEAK.get(a, {}).get('clean'):   # stray marks floating beside the body
+        im = im.copy(); lab, n = nd.label(im[..., 3] > 0, np.ones((3, 3))); sz = nd.sum(im[..., 3] > 0, lab, range(1, n + 1)); im[np.isin(lab, 1 + np.nonzero(sz < TWEAK[a]['clean'])[0])] = 0
     if TALL[a] / m['stand'] > 2.45:
         im = split(im)
         for k in ('w', 'h', 'anchorX', 'groundY', 'stand'): m[k] *= 2

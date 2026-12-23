@@ -132,3 +132,5 @@ export const SHOW = {   // the playback, in seconds and stage pixels
   pace: 1.3, answer: 0.2, next: 0.06, ko: 0.5, flurry: 0.16, walkOn: 1.3, venom: 0.6, end: 1.6, fast: 3.5,
   dim: 0.4, field: 0.12, zoom: 1.12, stop: { hit: 0.05, crit: 0.11, ko: 0.16 }, shake: { hit: 2.5, crit: 7, ko: 9 }, depth: [0.92, 1], depthY: [600, 760],
 };
+for (const k of ['dog', 'boar', 'horse', 'crab', 'wolf', 'bear', 'bat', 'bull', 'stag', 'turtle', 'shark', 'lion', 'rhino', 'komodo', 'orca', 'polarbear', 'hippo', 'greatwhite']) LOOK[k].plain = true;   // their dark parts are manes, saddles and noses, not a pattern that may fade
+LOOK.polarbear.pale = true;   // stays a white bear

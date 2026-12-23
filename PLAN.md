@@ -106,3 +106,11 @@ Does a second song land, and do heroes with different jobs change how you play? 
 - [x] **J4. Fresh review and a pass on its notes.**
 - [x] **J5. Overnight polish (his permission):** a third song and boss, drawn bosses and backdrops, sound pass, phone view.
 - [x] **J6. Brian scores:** 4.7 in general; new songs 4.5 (Nephra) and 4.7 (Yorune); jobs add about 0.1. No job changed how he played. Played on Medium. Closed for now.
+
+## Zoo loop, first playable (Brian, 2026-12-23)
+Does the hand now give a real decision, and is the loop of brew, fight, reward fun? Page `zoo.html`; design in KellyNToast1 `prototypes/2026-12-23-animal-genes-hand/DESIGN.md`. Scored for fun first.
+- [x] **Z1. The whole loop with name tokens:** brew, birth, squad, fight, reward, eight fights, result.
+- [x] **Z2. Automatic players** (`npm run zoo-sim`, `BALANCE-zoo.md`): the one that weighs everything is clearly ahead.
+- [x] **Z3. Twenty-five new animals drawn,** commons to epics, and a drawn wave for the sea animals.
+- [x] **Z4. Two fresh reviewers** (one played a run, one looked at every animal in motion) and one more pass on their notes.
+- [ ] **Z5. Brian scores:** fun (one decimal), then a look score for the new animals as a set.

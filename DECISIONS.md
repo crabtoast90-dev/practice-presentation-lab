@@ -163,3 +163,12 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-23: Strike H *(my call)*: stopped after round 3 under Brian's rule about compressed memory. First-time-player help was only a draft that did not run, so it is saved as a patch and is not on the page.
 - 2026-12-23: Brian lifted rule 9 of the Strike polish: memory compression is not a reason to stop. The rest of the 8 hours goes on D, E and F, without waiting for a score.
 - 2026-12-23: Strike H *(my call)*: the first-fight cue is the key's own name, growing with the closing square, not a word that appears on the beat. Reacting to a word that late would teach a new player to press late.
+- 2026-12-23: Brian's kickoff for the zoo loop: the first playable run of the animal-genes auto-battler on its own page, scored for fun first; all thirty animals drawn; $20 of fal. Breeding must matter more than answering the coming enemy.
+- 2026-12-23: Zoo loop *(my call)*: the starting deck is two of every body part except Fins, plus three nature traits that differ every run (Fins come with Aquatic). With every trait in the deck, epics came in round one and gene cards opened nothing new.
+- 2026-12-23: Zoo loop *(my call)*: carrying a trait the enemy is weak to gives 20% more damage and nothing else.
+- 2026-12-23: Zoo loop *(my call)*: one of your two best animals is always among the three parents, so a line can go on.
+- 2026-12-23: Zoo loop *(my call)*: a gene card won or a card raised is in the very next hand. In a deck of 26 the reviewer hardly ever saw what they had won.
+- 2026-12-23: Zoo loop *(my call)*: your five strongest are ticked for the fight without looking at the enemy, so bringing the right animals is the player's job.
+- 2026-12-23: Zoo loop *(my call)*: after every fight the page says who did the damage, who fell when and where the biggest gap was.
+- 2026-12-23: Zoo loop *(my call)*: shark, orca and great white ride a drawn wave across the grass. Hippo and crocodile walk; they do so in life.
+- 2026-12-23: Zoo loop *(my call)*: on the new animals a top gene gilds only the outline. Gilded markings turned black manes and saddles yellow.

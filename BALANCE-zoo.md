@@ -4,33 +4,33 @@ Written by `npm run zoo-sim`. 300 runs each, the same seeds for all, the same re
 
 | Player | Cleared the run | Fights won of 8 | Species discovered of 30 | Average gene of a birth | Average rarity of a birth |
 |---|---|---|---|---|---|
-| Highest grades | **5%** | 4.8 | 6.2 | 1.24 (0 = C, 3 = S) | 0.49 (0 = common, 3 = epic) |
-| Rarest animal | **28%** | 6.1 | 7.3 | 0.81 (0 = C, 3 = S) | 1.61 (0 = common, 3 = epic) |
-| Weighs everything | **46%** | 6.8 | 7.5 | 1.27 (0 = C, 3 = S) | 1.30 (0 = common, 3 = epic) |
-| Weighs all but the enemy | **47%** | 6.9 | 7.5 | 1.29 (0 = C, 3 = S) | 1.30 (0 = common, 3 = epic) |
-| Weighs, but never breeds on | **14%** | 5.4 | 7.6 | 1.01 (0 = C, 3 = S) | 0.98 (0 = common, 3 = epic) |
+| Highest grades | **11%** | 5.1 | 6.3 | 1.30 (0 = C, 3 = S) | 0.51 (0 = common, 3 = epic) |
+| Rarest animal | **34%** | 6.2 | 7.5 | 0.83 (0 = C, 3 = S) | 1.64 (0 = common, 3 = epic) |
+| Weighs everything | **61%** | 7.2 | 7.6 | 1.35 (0 = C, 3 = S) | 1.35 (0 = common, 3 = epic) |
+| Weighs all but the enemy | **62%** | 7.2 | 7.5 | 1.37 (0 = C, 3 = S) | 1.35 (0 = common, 3 = epic) |
+| Weighs, but never breeds on | **23%** | 5.7 | 7.6 | 1.08 (0 = C, 3 = S) | 0.98 (0 = common, 3 = epic) |
 
 ## Is the hand a decision? (the player that weighs everything)
 
-- Played a lower-grade card while holding a higher one: **53%** of hands.
-- Its cards were as good as simply playing the five highest grades: 45% of hands.
+- Played a lower-grade card while holding a higher one: **54%** of hands.
+- Its cards were as good as simply playing the five highest grades: 44% of hands.
 - It made the rarest animal that hand allowed: 87% of hands.
-- More than one animal was possible when it committed: 5% of hands. Cards played: 4.8.
+- More than one animal was possible when it committed: 4% of hands. Cards played: 4.8.
 
 ## Fight by fight (the player that weighs everything)
 
 | Fight | Won | Blows | Births: common / uncommon / rare / epic |
 |---|---|---|---|
 | 1 | 100% | 23 | 8% / 60% / 24% / 8% |
-| 2 | 100% | 29 | 11% / 57% / 23% / 9% |
-| 3 | 100% | 29 | 10% / 56% / 22% / 11% |
-| 4 | 94% | 37 | 8% / 62% / 22% / 8% |
-| 5 | 87% | 37 | 11% / 55% / 25% / 9% |
-| 6 | 79% | 37 | 17% / 52% / 22% / 10% |
-| 7 | 77% | 36 | 14% / 52% / 24% / 10% |
-| 8 | 49% | 39 | 19% / 46% / 25% / 10% |
+| 2 | 100% | 29 | 11% / 56% / 26% / 7% |
+| 3 | 100% | 28 | 12% / 61% / 18% / 10% |
+| 4 | 96% | 36 | 9% / 57% / 25% / 9% |
+| 5 | 88% | 36 | 8% / 52% / 29% / 11% |
+| 6 | 86% | 35 | 11% / 49% / 24% / 16% |
+| 7 | 85% | 34 | 16% / 47% / 25% / 11% |
+| 8 | 64% | 38 | 12% / 51% / 26% / 11% |
 
-Born most often: Bear 501, Turtle 271, Bull 174, Lion 156, Cheetah 147, Scorpion 128. Never born: none.
+Born most often: Bear 467, Turtle 257, Bull 203, Lion 170, Cheetah 157, Tiger 122. Never born: none.
 
 ## The thing to protect
 

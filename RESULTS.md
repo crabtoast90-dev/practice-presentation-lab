@@ -468,3 +468,53 @@ What slowed the songs down: Lyria's tempo is steady but often not the one asked 
 Two fresh reviewers (agents, pictures only, no sound) played fights two and three with two line-ups each. Both named the Marksman clearest and the Spark least clear, and both prompted a pass: see `DECISIONS.md`. 
 
 **Scores (Brian, 2026-12-23, on Medium):** 4.7 in general. Nephra 4.5, Yorune 4.7. Jobs: "add about .1 score", and "No job changed how I played no". "I'm satisfied with this prototype for now, I've learned what I needed to". So the songs repeat, and automatic jobs matter to the win rate but hardly to the player.
+
+## Zoo loop, first playable (2026-12-23)
+
+Question: does the hand now give a real decision, and is the loop of brew, fight, reward fun? Page `zoo.html`. Design: KellyNToast1 `prototypes/2026-12-23-animal-genes-hand/DESIGN.md`. Not yet scored by Brian.
+
+**Automatic players** (300 runs each, full numbers in `BALANCE-zoo.md`):
+
+| Player | Cleared the run | Fights won of 8 | Species discovered of 30 | Average gene of a birth | Average rarity of a birth |
+|---|---|---|---|---|---|
+| Highest grades | **11%** | 5.1 | 6.3 | 1.30 (0 = C, 3 = S) | 0.51 (0 = common, 3 = epic) |
+| Rarest animal | **34%** | 6.2 | 7.5 | 0.83 (0 = C, 3 = S) | 1.64 (0 = common, 3 = epic) |
+| Weighs everything | **61%** | 7.2 | 7.6 | 1.35 (0 = C, 3 = S) | 1.35 (0 = common, 3 = epic) |
+| Weighs all but the enemy | **62%** | 7.2 | 7.5 | 1.37 (0 = C, 3 = S) | 1.35 (0 = common, 3 = epic) |
+| Weighs, but never breeds on | **23%** | 5.7 | 7.6 | 1.08 (0 = C, 3 = S) | 0.98 (0 = common, 3 = epic) |
+
+The best play used a lower-grade card while holding a higher one in 54% of hands. It made the rarest animal the hand allowed 87% of the time. Ignoring the enemy costs it nothing; not breeding costs it most of its wins.
+
+**Fresh reviewer who played a run** (an agent, before the last pass; 6 of 8 won): the game asked it to "find the rarest animal this hand can make, then use the parent with the S". Three of eight rounds were real choices, a fourth a mild one. The enemy decided one brew. Rewards did not feel like deck building. Losing taught it nothing. The last pass added a recap after each fight, real numbers in the enemy preview, won and raised cards in the next hand, and a squad that is no longer matched to the enemy for you.
+
+**Fresh reviewer who looked at every new animal in motion** (an agent, before the last pass): none look like a different set from the first five; the wave works, keep it. Faults it found and that were fixed: gold marker flooding dark fur, a backwards shark frame, the turtle's vanishing scarf, a sliding crab, a pink polar bear.
+
+Animal | Tries per kept animation | Cost, reference and misses included | Note
+--- | --- | --- | ---
+Dog (common) | 1.0 | $0.40 | 
+Cat (common) | 1.0 | $0.40 | 
+Goat (common) | 1.0 | $0.41 | 
+Boar (common) | 1.0 | $0.41 | 
+Horse (common) | 1.0 | $0.39 | 
+Crab (common) | 1.2 | $0.56 | walk redrawn, legs hardly moved
+Lizard (common) | 1.0 | $0.43 | 
+Wolf (uncommon) | 1.0 | $0.39 | 
+Bear (uncommon) | 1.0 | $0.40 | 
+Bat (uncommon) | 1.0 | $0.41 | one defeat frame left out
+Owl (uncommon) | 1.0 | $0.45 | one defeat frame left out
+Bull (uncommon) | 1.0 | $0.40 | 
+Stag (uncommon) | 1.0 | $0.39 | 
+Turtle (uncommon) | 1.2 | $0.48 | attack redrawn, scarf vanished
+Scorpion (uncommon) | 1.0 | $0.43 | 
+Shark (uncommon) | 1.2 | $0.48 | swim redrawn, tail hardly moved; one backwards attack frame left out
+Lion (rare) | 1.2 | $0.50 | defeat redrawn, scarf lost in the mane
+Rhino (rare) | 1.0 | $0.40 | 
+Crocodile (rare) | 1.0 | $0.44 | 
+Komodo dragon (rare) | 1.0 | $0.42 | 
+Orca (rare) | 1.0 | $0.40 | 
+Tiger (epic) | 1.0 | $0.43 | 
+Polar bear (epic) | 1.0 | $0.42 | 
+Hippo (epic) | 1.0 | $0.41 | 
+Great white shark (epic) | 1.0 | $0.45 | 
+
+The wave: one try, $0.07. fal in total: $10.78 of $20, 155 calls. No animal is a token.
