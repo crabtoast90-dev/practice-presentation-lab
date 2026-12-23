@@ -462,4 +462,6 @@ All win-rate targets are met on every fight and difficulty (`BALANCE-rhythm.md`)
 
 What slowed the songs down: Lyria's tempo is steady but often not the one asked for, and several tries had swung parts, a loose beat, shouted words or a repeated drop. `tools/rhythm-measure.py` now tells a steady track from a loose one, so the next song only needs its stages read off and a boss.
 
-Two fresh reviewers (agents, pictures only, no sound) played fights two and three with two line-ups each. Both named the Marksman clearest and the Spark least clear, and both prompted a pass: see `DECISIONS.md`. Scores: waiting for Brian.
+Two fresh reviewers (agents, pictures only, no sound) played fights two and three with two line-ups each. Both named the Marksman clearest and the Spark least clear, and both prompted a pass: see `DECISIONS.md`. 
+
+**Scores (Brian, 2026-12-23, on Medium):** 4.7 in general. Nephra 4.5, Yorune 4.7. Jobs: "add about .1 score", and "No job changed how I played no". "I'm satisfied with this prototype for now, I've learned what I needed to". So the songs repeat, and automatic jobs matter to the win rate but hardly to the player.

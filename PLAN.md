@@ -100,4 +100,4 @@ Does a second song land, and do heroes with different jobs change how you play? 
 - [x] **J3. Balance:** all targets met on every fight and difficulty (`BALANCE-rhythm.md`).
 - [x] **J4. Fresh review and a pass on its notes.**
 - [x] **J5. Overnight polish (his permission):** a third song and boss, drawn bosses and backdrops, sound pass, phone view.
-- [ ] **J6. Brian scores:** fun on the new song, and fun of playing with jobs compared with without. Did any job change how he played? Which difficulty?
+- [x] **J6. Brian scores:** 4.7 in general; new songs 4.5 (Nephra) and 4.7 (Yorune); jobs add about 0.1. No job changed how he played. Played on Medium. Closed for now.
