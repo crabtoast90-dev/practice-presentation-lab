@@ -53,3 +53,10 @@ Each item can be pasted alone into a fresh session. Every session reads `CLAUDE.
   - [x] Page ready: scene choice, concept picture on C, walk-map tool takes any area, check covers every scene (no money spent).
   - [x] Concepts, Atlas scenes, walk maps, records (2026-12-22: city and valley live, draft + high-quality each, $11.00 Atlas priced + unpriced views, $0.27 fal).
   - [x] Brian walks both scenes and gives one look score each: city 4.3, valley 4.6. Atlas closed for now (2026-12-22).
+
+## Sprite pipeline test (2026-12-23)
+- [x] **S1. Research note.** `RESEARCH-sprites.md`, a source for every claim.
+- [x] **S2. One knight by three routes plus one extra, two finishes, five animations.** `sprites.html`. Dedicated tool skipped (sign-up needed). Anime swordswoman added on Brian's request.
+- [x] **S3. Sprite battlefield.** `spritebattle.html`: ten units, switch between sprite sets and the pose-swap heroes; second unit type is a mage. Shared files touched: `scripts/check.mjs` (new `sprites` group), `vite.config.js`.
+- [x] **S4. Blind review and one more pass.**
+- [ ] **S5. Brian scores looks in motion:** one per route, one for the battlefield, one for the anime unit. Scores go in `RESULTS.md`.

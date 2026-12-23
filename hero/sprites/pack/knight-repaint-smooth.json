@@ -1,0 +1,159 @@
+{
+ "unit": "knight-repaint",
+ "stand": 232,
+ "pixel": false,
+ "red": [
+  200,
+  240,
+  354,
+  0.33,
+  1.02
+ ],
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/sprites/repaint/smooth-idle-a2.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "guide": "hero/sprites/repaint/guide-idle.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/knight-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/k3/frames.json",
+   "idx3d": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "loop": 1,
+   "ms": 230
+  },
+  "walk": {
+   "sheets": [
+    "hero/sprites/repaint/smooth-walk-a2.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "guide": "hero/sprites/repaint/guide-walk.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/knight-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/k3/frames.json",
+   "idx3d": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "loop": 1,
+   "ms": 95
+  },
+  "run": {
+   "sheets": [
+    "hero/sprites/repaint/smooth-run-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "guide": "hero/sprites/repaint/guide-run.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/knight-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/k3/frames.json",
+   "idx3d": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "loop": 1,
+   "ms": 70
+  },
+  "attack": {
+   "sheets": [
+    "hero/sprites/repaint/smooth-attack-a2.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "guide": "hero/sprites/repaint/guide-attack.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/knight-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/k3/frames.json",
+   "idx3d": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "hit": 3,
+   "ms": [
+    90,
+    60,
+    240,
+    45,
+    130,
+    90,
+    80,
+    80
+   ]
+  },
+  "flinch": {
+   "sheets": [
+    "hero/sprites/repaint/smooth-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "guide": "hero/sprites/repaint/guide-flinch.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/knight-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/k3/frames.json",
+   "idx3d": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "ms": [
+    45,
+    120,
+    90,
+    80
+   ]
+  },
+  "defeat": {
+   "sheets": [
+    "hero/sprites/repaint/smooth-defeat-a3.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "guide": "hero/sprites/repaint/guide-defeat.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/knight-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/k3/frames.json",
+   "idx3d": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "ms": [
+    60,
+    55,
+    55,
+    55,
+    120,
+    70,
+    70,
+    400
+   ]
+  }
+ }
+}

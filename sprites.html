@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sprite routes side by side</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+:root{--ink:#0A0C24;--gold:#F4C430}
+body{margin:0;background:#171B45;color:#fff;font-family:Barlow,system-ui,sans-serif}
+.cond{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 20px;background:#10133A;border-bottom:3px solid var(--ink)}
+h1{margin:0 auto 0 0;font-size:28px}h2{margin:22px 0 8px;font-size:26px;color:#FFE27A}
+header button,header a{height:38px;padding:0 14px;display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:9px;background:#232B7A;box-shadow:0 3px 0 var(--ink);color:#fff;font:700 14px Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink)}.blind header a{display:none}
+main{max-width:1400px;margin:0 auto;padding:0 20px 40px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:center;margin-bottom:12px}
+.lab b{display:block;font-size:23px;line-height:1.05;margin-bottom:6px}.lab span{display:block;font-size:14px;opacity:.8}
+.cells{display:grid;grid-template-columns:1fr 1fr 1.7fr 1fr 1.2fr;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:url(arena/bg-ground.webp) 50% 74%/1500px auto}
+.cell{position:relative;height:290px;min-width:0}.cell canvas{position:absolute;left:-50%;top:0;width:200%;height:100%;pointer-events:none}
+.tall .cell{height:440px}.cell i{z-index:2;position:absolute;left:0;right:0;bottom:5px;text-align:center;font:600 14px Barlow,system-ui,sans-serif;text-transform:capitalize;text-shadow:0 1px 3px #000,0 0 6px #000}
+.large .cells{grid-template-columns:repeat(6,1fr)}.large .cell{grid-column:span 2}.large .cell:nth-child(n+4){grid-column:span 3}.large .cell{height:450px}.large .tall .cell{height:680px}
+#note{max-width:760px;font-size:15px;line-height:1.5;opacity:.85;margin:16px 0 0}
+@media (max-width:760px){main{padding:0 10px 30px}.row{grid-template-columns:1fr;gap:5px}.lab{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.lab b{margin:0}header{padding:8px 10px;gap:8px}header button,header a{height:34px;padding:0 10px;font-size:13px}h1{width:100%;font-size:24px}
+.cells,.large .cells{grid-template-columns:repeat(6,1fr)}.cell,.large .cell,.large .cell:nth-child(n+4){height:180px;grid-column:span 2}.cell:nth-child(3),.cell:nth-child(5){grid-column:span 3;order:1}
+.large .cell{height:260px;grid-column:span 6!important;order:0!important}.tall .cell{height:270px}.large .tall .cell{height:400px}}
+</style>
+</head>
+<body>
+<header><h1 class="cond" id="title">Sprite routes side by side</h1><button id="slow">Slow motion</button><button id="big">Larger</button><a href="spritebattle.html">Battlefield</a><a href="./">Lab</a></header>
+<main><p id="note">The same knight made three ways, shown at battlefield size, then new units by the best way. Dedicated sprite tools were skipped because every good one needs a sign-up.</p><div id="rows"></div></main>
+<script type="module" src="./src/sprites/compare.js"></script>
+</body>
+</html>

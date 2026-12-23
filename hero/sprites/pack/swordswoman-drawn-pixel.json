@@ -1,0 +1,182 @@
+{
+ "unit": "swordswoman-drawn",
+ "stand": 85,
+ "pixel": true,
+ "colours": 40,
+ "blue": [
+  165,
+  215,
+  216,
+  0.3,
+  1.18
+ ],
+ "red": [
+  165,
+  215,
+  350,
+  0.3,
+  1.18
+ ],
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/sprites/anime/idle-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "loop": 1,
+   "ms": 190,
+   "align": "feet"
+  },
+  "walk": {
+   "sheets": [
+    "hero/sprites/anime/walk-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "loop": 1,
+   "ms": 140,
+   "standing": 2,
+   "cells": [
+    0,
+    2,
+    1,
+    3
+   ]
+  },
+  "run": {
+   "sheets": [
+    "hero/sprites/anime/run-g1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "loop": 1,
+   "ms": 95,
+   "height": 427,
+   "cells": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "up": [
+    4,
+    0,
+    0,
+    4
+   ]
+  },
+  "attack": {
+   "sheets": [
+    "hero/sprites/anime/attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "hit": 7,
+   "standing": 15,
+   "ms": [
+    90,
+    260,
+    60,
+    60,
+    70,
+    190,
+    40,
+    70,
+    260,
+    130,
+    90,
+    80,
+    80,
+    80,
+    80,
+    80
+   ],
+   "dx": [
+    -3,
+    -8,
+    6,
+    14,
+    22,
+    26,
+    44,
+    58,
+    60,
+    60,
+    52,
+    42,
+    32,
+    18,
+    6,
+    0
+   ],
+   "up": [
+    0,
+    0,
+    10,
+    26,
+    36,
+    40,
+    20,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0
+   ]
+  },
+  "flinch": {
+   "sheets": [
+    "hero/sprites/anime/flinch-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "standing": 3,
+   "ms": [
+    50,
+    140,
+    90,
+    70
+   ],
+   "dx": [
+    -6,
+    -14,
+    -9,
+    -2
+   ]
+  },
+  "defeat": {
+   "sheets": [
+    "hero/sprites/anime/defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "standing": 0,
+   "standScale": 0.97,
+   "ms": [
+    90,
+    110,
+    170,
+    220,
+    110,
+    90,
+    90,
+    400
+   ],
+   "dx": [
+    -8,
+    -8,
+    -6,
+    -6,
+    0,
+    2,
+    4,
+    4
+   ]
+  }
+ }
+}
