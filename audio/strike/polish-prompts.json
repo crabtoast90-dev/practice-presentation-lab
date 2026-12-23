@@ -1,0 +1,8 @@
+[
+ {"name":"scratch-1","input":{"text":"DJ vinyl record scratch, one quick backwards needle skip that stops dead, dry, close, no music","duration_seconds":0.6}},
+ {"name":"scratch-2","input":{"text":"Turntable needle dragged across a vinyl record, short sharp scratch then silence, dry, no music","duration_seconds":0.6}},
+ {"name":"scratch-3","input":{"text":"Vinyl record skip, short scratch and stop, dry studio recording, no music","duration_seconds":0.6}},
+ {"name":"break-1","input":{"text":"Crystal bar shatters, bright glass break with a punchy crack and falling shards, action game","duration_seconds":1.2}},
+ {"name":"break-2","input":{"text":"Magic crystal gauge cracks and bursts into shards, bright, punchy, short tail, action game","duration_seconds":1.2}},
+ {"name":"break-3","input":{"text":"Thick glass plate snapping and shattering, sharp attack, short sparkling tail, game sound effect","duration_seconds":1.2}}
+]

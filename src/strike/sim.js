@@ -7,7 +7,7 @@ export function rand(state) {
 }
 export const createFight = (D, seed = D.seed) => ({ rng: seed, hero: D.hero.hp, enemy: D.enemy.hp, turn: 0, over: null, ...(D.power ? { energy: 0 } : D.parts ? { energy: D.startEnergy, part: 0 } : {}) });
 // Version F fights by its own rules: a tougher enemy, and energy that makes every hit stronger.
-export const rulesFor = (D, version) => ('FG'.includes(version) ? { ...D, ...D.flow2[version].rules, hero: { ...D.hero, ...D.flow2[version].rules.hero }, enemy: { ...D.enemy, ...D.flow2[version].rules.enemy } } : D);
+export const rulesFor = (D, version) => ('FGH'.includes(version) ? { ...D, ...D.flow2[version].rules, hero: { ...D.hero, ...D.flow2[version].rules.hero }, enemy: { ...D.enemy, ...D.flow2[version].rules.enemy } } : D);
 // Version G: her health is six bars. An ordinary combo chips the one in play; the big combo's last blow takes the rest of it.
 function partDamage(D, state, id, big) {
   const size = D.enemy.hp / D.parts, line = size * (D.parts - 1 - state.part), floor = line + (big ? 1 : size * D.chipFloor); let left = state.enemy;

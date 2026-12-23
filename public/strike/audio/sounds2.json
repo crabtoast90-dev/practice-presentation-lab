@@ -71,6 +71,27 @@
   },
   "g_slam": {
    "pack": "long"
+  },
+  "h_scratch1": {
+   "pack": "polish"
+  },
+  "h_scratch2": {
+   "pack": "polish"
+  },
+  "h_break1": {
+   "pack": "polish"
+  },
+  "h_break2": {
+   "pack": "polish"
+  },
+  "h_break3": {
+   "pack": "polish"
+  },
+  "h_hat": {
+   "pack": "polish"
+  },
+  "h_ohat": {
+   "pack": "polish"
   }
  }
 }

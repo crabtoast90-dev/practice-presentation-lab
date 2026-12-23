@@ -3,7 +3,7 @@
 const lerp = (a, b, t) => a + (b - a) * t, cl = (x) => Math.max(0, Math.min(1, x));
 export const out3 = (x) => 1 - (1 - x) ** 3, in2 = (x) => x * x, io = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 
-export function createView(D, now) {
+export function createView(D, now, P = { on: () => false }) {
   const $ = (id) => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let L = D.stage.wide, tall = false, fxr = 1;
@@ -28,7 +28,7 @@ export function createView(D, now) {
     let n = 0; JOBS.forEach((j) => j.then(() => progress(++n / JOBS.length))); await Promise.all(JOBS); for (const [i, src] of LATER) i.src = src;
     layout(); for (const u of Object.values(units)) show(u, 'idle');
   }
-  const cutArt = {};
+  let barsEnd = 0; const cutArt = {}; // barsEnd: where the health bars stop, so a damage number never slides under them
   let lookNow = null; const look = (id) => ({ ...D.combos[id], ...lookNow?.[id] }); // colours a fighter brings with her
   function setLook(l, partner) { lookNow = l; const u = units.hero; u.tint = partner ? 'sepia(.45) saturate(1.7) hue-rotate(-22deg) brightness(.9)' : ''; $('cut').classList.toggle('partner', !!partner); $('cut').classList.toggle('neon', !!l); document.body.classList.toggle('neon', !!l); units.hero.aura.style.background = `radial-gradient(closest-side,rgba(${l ? l.five.glow : '255,226,122'},.75),transparent)`; }
   let energyNow = 0, energyGlow = 0; // round 3: how far the fight has lifted the song. n = null hides it
@@ -69,7 +69,7 @@ export function createView(D, now) {
     for (const id of ['bgGround', 'bgFar']) Object.assign($(id).style, { left: (tall ? W / 2 - bw * 0.42 : (W - bw) / 2) + 'px', top: (tall ? H - bw * 0.5623 + 10 : (H - bw * 0.5623) / 2) + 'px', width: bw + 'px', height: id === 'bgGround' ? bw * 0.5623 + 'px' : 'auto' });
     const k = tall ? 1.05 : 1, hudTop = (tall ? 142 : innerHeight < 480 ? (innerWidth < 800 ? 108 : 74) : 100) / s;
     const bw2 = tall ? W * 0.44 : 430;
-    for (const [id, side] of [['barH', 'left'], ['barE', 'right']]) { const b = $(id); b.style.cssText = `${side}:${tall ? 24 : 40}px;top:${hudTop}px;width:${bw2}px`; b.querySelector('.nm').style.fontSize = 34 * k + 'px'; b.querySelector('.hp').style.height = 30 * k + 'px'; }
+    for (const [id, side] of [['barH', 'left'], ['barE', 'right']]) { const b = $(id); b.style.cssText = `${side}:${tall ? 24 : 40}px;top:${hudTop}px;width:${bw2}px`; b.querySelector('.nm').style.fontSize = 34 * k + 'px'; b.querySelector('.hp').style.height = 30 * k + 'px'; } barsEnd = hudTop + 70 * k;
     const c = $('cut'); c.style.top = (tall ? H * 0.2 : H * 0.17) + 'px'; c.style.height = (tall ? 330 : 330) + 'px'; c.querySelector('.cn').style.fontSize = (tall ? 104 : 132) + 'px';
     const [tx, ty] = target(); $('pips').style.cssText = `left:${tx}px;top:${ty + L.square * 0.5 + 66}px`;
     for (const u of Object.values(units)) { u.el.style.left = homeX(u) + 'px'; u.el.style.top = L.groundY + 'px'; u.sh.style.left = homeX(u) + 'px'; u.sh.style.top = L.groundY + 'px'; }
@@ -86,7 +86,7 @@ export function createView(D, now) {
   function speedLines(x, y, a = 0.75, ms = 480) { const rays = Array.from({ length: 36 }, (_, i) => [(i / 36) * 6.283 + Math.random() * 0.12, 0.6 + Math.random() * 0.4]); addFx(ms, (p) => { g.globalAlpha = a * (1 - in2(p)); g.fillStyle = '#fff'; for (const [an, k] of rays) { const r0 = lerp(230, 330, p), r1 = 1900, w = 0.02 * k; g.beginPath(); g.moveTo(x + Math.cos(an) * r0, y + Math.sin(an) * r0); g.lineTo(x + Math.cos(an - w) * r1, y + Math.sin(an - w) * r1); g.lineTo(x + Math.cos(an + w) * r1, y + Math.sin(an + w) * r1); g.closePath(); g.fill(); } }, true); }
   function pillar(x, y, glow) { addFx(620, (p) => { const col = (c, a) => { const gr = g.createLinearGradient(0, -100, 0, y); gr.addColorStop(0, `rgba(${c},.1)`); gr.addColorStop(1, `rgba(${c},${a})`); return gr; }; const w = 230 * (1 - in2(p)) * Math.min(1, p / 0.05 + 0.4); g.globalAlpha = 1 - p * 0.4; for (const [k, c, a] of [[1, glow, 0.35], [0.55, glow, 0.8], [0.22, '255,255,255', 1]]) { g.fillStyle = col(c, a); g.fillRect(x - w * k, -100, w * k * 2, y + 100); } }); }
   function orb(x0, y0, x1, y1, ms) { addFx(ms, (p) => { const e = in2(p) * 0.5 + p * 0.5, x = lerp(x0, x1, e), y = lerp(y0, y1, e) - Math.sin(p * 3.14) * 70; parts.push({ x, y, vx: (Math.random() - 0.5) * 60, vy: (Math.random() - 0.5) * 60, l: 0, m: 0.3, s: 9, c: '#6FF0E0', g: 0, dot: 1 }); for (const [r, c] of [[34, 'rgba(47,214,196,.4)'], [21, '#6FF0E0'], [10, '#fff']]) { g.globalAlpha = 1; g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); } }); }
-  function pop(x, y, text, col, size, ms = 850) { const d = document.createElement('div'); d.className = 'pop cond'; d.textContent = text; d.style.cssText = `left:${x}px;top:${y}px;font-size:${size}px;color:${col}`; $('pops').append(d); tween(ms, (p) => { const inn = cl(p / 0.14), sc = lerp(0.4, 1, out3(inn)) * (1 + 0.25 * Math.sin(Math.PI * cl(p / 0.24))); d.style.transform = `translate(-50%,${-(20 + 60 * out3(p))}px) rotate(-5deg) scale(${sc.toFixed(3)})`; d.style.opacity = p > 0.7 ? (1 - p) / 0.3 : 1; }).then(() => d.remove()); return d; }
+  function pop(x, y, text, col, size, ms = 850, from = 0.4) { const d = document.createElement('div'); d.className = 'pop cond'; d.textContent = text; d.style.cssText = `left:${x}px;top:${y}px;font-size:${size}px;color:${col}`; $('pops').append(d); tween(ms, (p) => { const inn = cl(p / 0.14), sc = lerp(from, 1, out3(inn)) * (1 + 0.25 * Math.sin(Math.PI * cl(p / 0.24))); d.style.transform = `translate(-50%,${-(20 + 60 * out3(p))}px) rotate(-5deg) scale(${sc.toFixed(3)})`; d.style.opacity = p > 0.7 ? (1 - p) / 0.3 : 1; }).then(() => d.remove()); return d; }
 
   // ---- the attack. Each press has a wind-up drawing shown before it and a strike drawing shown the instant it lands.
   const MOVES = {
@@ -125,21 +125,30 @@ export function createView(D, now) {
     if (!last) wait(330).then(() => { if (e.hit === tok && !e.down) swap(e, 'idle', 'recoil-idle'); });
     shake = Math.max(shake, last ? 20 : 4 + k * 2.5); hold = Math.max(hold, reduce ? 0 : last ? 150 : 45); cam.kick = last ? 0.2 : 0.028 + 0.012 * k; heat = lift;
     for (const d of $('pops').querySelectorAll('.num')) d.classList.add('old'); // one damage number at a time
-    pop(hx + (k % 2 ? 90 : 20) * q, hy - (150 + 10 * k) * q, String(dmg), last ? '#fff' : c.color, (last ? 130 : 58 + 7 * k) * (tall ? 1.05 : 1), last ? 1200 : 700).classList.add('num');
-    if (verdict === 'perfect') pop(hx - 150 * q, hy - 90 * q, 'Perfect', '#fff', tall ? 46 : 36, 380);
+    pop(hx + (k % 2 ? 90 : 20) * q, P.on('grade') ? Math.max(barsEnd + (last ? 150 : 105), hy - (150 + 10 * k) * q) : hy - (150 + 10 * k) * q, String(dmg), last ? '#fff' : c.color, (last ? 130 : 58 + 7 * k) * (tall ? 1.05 : 1), last ? 1200 : 700).classList.add('num');
+    if (P.on('grade')) (last && big && gradePop?.remove(), last && big ? wait(520) : Promise.resolve()).then(() => grade(verdict)); else if (verdict === 'perfect') pop(hx - 150 * q, hy - 90 * q, 'Perfect', '#fff', tall ? 46 : 36, 380);
     if (last) {
       speedLines(hx, hy, 0.42); glowFlash(hx, hy, 380 * q, 0.45, 300); burst(hx, hy, c.color, 22, 330 * q, 1.4 * q); spark(hx, hy, 90, '#fff', 1500 * q, 700, 1100); ring(L.enemyX, L.groundY - 6, 40, 620 * q, c.color, 700, 22, 0.24); ring(hx, hy, 60, 520 * q, '#fff', 560, 20);
       if (m.fin === 'pillar') pillar(L.enemyX, L.groundY + 8, c.glow); else { spark(L.enemyX, L.groundY - 20, 70, c.color, 900 * q, 800, 1500); glowFlash(L.enemyX, L.groundY - 40, 420 * q, 0.6, 500); }
       $('dim').style.opacity = 0.72; tween(900, (p) => { $('dim').style.opacity = 0.72 * (1 - in2(p)); }); $('flash').style.opacity = reduce ? 0.05 : 0.09; tween(150, (p) => { $('flash').style.opacity = (reduce ? 0.05 : 0.09) * (1 - p); });
     }
     if (last && big) { riding = null; release(hx, hy, c, q); }
-    pip(k, 'hit'); squareFlash(verdict); if (last) hideSquare(); run.k = k + 1; run.lastHit = now();
+    pip(k, 'hit'); if (P.on('grade')) $('pips').children[k]?.classList.add(verdict); squareFlash(verdict); if (last) hideSquare(); run.k = k + 1; run.lastHit = now();
   }
+  // version H: the grade of a press, always in the same place (under the square), one word at a time
+  let gradePop = null; function grade(v, text) {
+    const [x, y] = target(), S = L.square, q = L.size / 0.42, [t, col, size, ms] = { perfect: ['Perfect!', '#fff', tall ? 70 : 56, 480], good: ['Good', '#FFC44D', tall ? 54 : 44, 420], miss: [text, '#FF6B6B', tall ? 82 : 72, 950] }[v];
+    gradePop?.remove(); gradePop = pop(x, y + S * 0.5 + 150, t, col, size, ms, 0.8); gradePop.classList.add('grade', v);
+    if (v === 'perfect') { const r = S * 0.72; addFx(260, (p) => { g.globalAlpha = 1 - p; g.strokeStyle = '#FFE27A'; g.lineCap = 'round'; for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, r0 = r + 60 * q * out3(p), r1 = r0 + (i % 2 ? 26 : 48) * q * (1 - p * 0.6); g.lineWidth = 9 * q * (1 - p) + 1; g.beginPath(); g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); g.stroke(); } }); }
+    return gradePop;
+  }
+  // the count-in: a big word on the last beats before the song starts
+  function count(ms) { const b = D.beatMs, x = L.W / 2, y = L.H * 0.42; wait(ms - 4 * b).then(() => pop(x, y, 'Ready', '#fff', tall ? 120 : 130, 2 * b)); wait(ms - b * 1.6).then(() => pop(x, y, 'Fight!', '#FFE27A', tall ? 160 : 190, 900)); }
   let missPop = null; const word = (t) => { if (missPop) missPop.textContent = t; };
   function miss(k, word) {
     unride();
     const u = units.hero, [x, y] = target(); pip(k, 'miss'); squareFlash('miss'); run.ended = true; heat = 0; u.dash = false; u.fromX = null;
-    missPop = pop(x, y - 120, word, '#FF8A8A', tall ? 76 : 70, 900); set(u, 'recoil'); const x0 = u.x, y0 = u.y;
+    if (P.on('grade')) { missPop = grade('miss', word); } else missPop = pop(x, y - 120, word, '#FF8A8A', tall ? 76 : 70, 900); set(u, 'recoil'); const x0 = u.x, y0 = u.y;
     tween(260, (p) => { u.x = x0 - 60 * L.size * p; u.y = y0 * (1 - p); u.rot = -4 * Math.sin(p * 3.14); u.glow = 0; }, out3);
   }
   async function home(fast) { const u = units.hero, x0 = u.x; run && (run.ended = true); $('pips').innerHTML = ''; hideSquare(); heat = heat > 0.9 ? 0.45 : 0; if (u.pose === 'release') await swap(u, 'idle', 'release-idle'); else set(u, 'recoil');
@@ -224,5 +233,5 @@ export function createView(D, now) {
     }
   }
   const boxes = () => Object.fromEntries(Object.entries(units).map(([k, u]) => { const r = u.cur.getBoundingClientRect(); return [k, { x: r.x, y: r.y, w: r.width, h: r.height, shown: u.shown }]; }));
-  return { mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
+  return { count, mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
 }

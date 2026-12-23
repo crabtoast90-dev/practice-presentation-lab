@@ -76,7 +76,7 @@ export const STRIKE = {
   },
 
   // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
-  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through']], startOn: 'G',
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished']], startOn: 'H',
   tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
   looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
   flow2: {
@@ -147,4 +147,22 @@ export const STRIKE = {
     tall: { w: 820, h: 1460, heroX: 215, enemyX: 600, groundY: 940, size: 0.43, square: 112, bgW: 2200, bgX: -760, bgY: -60 },
   },
   squareStartScale: 3, squareTurnDeg: 90, flashMs: 200,
+};
+
+// Version H plays by version G's numbers; the polish has its own (each group is one switch in polish.js).
+STRIKE.flow2.H = STRIKE.flow2.G;
+STRIKE.polish = {
+  tight: { makeup: 1.2413 },                                   // the limiter lifts everything a little; a hit that skips it needs the same lift
+  mix: { foe: 0.5, miss: 0.6, dip: { to: 0.74, holdMs: 70, backMs: 150 } }, // her sounds and the miss, against version G; the song's lean under a press
+  // what a repeated phrase wears, in turn. thin = the low end stays out for the first bars; hat / ohat / clap = beats inside a bar
+  loops: { looks: {
+    hats: { ohat: [0.5, 1.5, 2.5, 3.5], air: 3 },
+    thin: { thinFrom: 0, thinBars: 1, high: 200, hat: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5] },
+    claps: { clap: [1, 3], hat: [0.75, 1.75, 2.75, 3.5, 3.75] },
+    breath: { thinFrom: -1, thinBars: 1, high: 200, ohat: [1.5, 3.5] },   // the last bar leans out, so the next phrase lands
+    drive: { hat: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75], clap: [1, 3], air: 3 },
+  }, gain: { hat: 1, ohat: 1.1, clap: 0.6 } },
+  skip: { gain: 0.75, dip: { to: 0.3, holdMs: 330, backMs: 500 } },
+  ends: { countBeats: 4, count: 0.5, windMs: 1500, sting: [[0, 0], [0.5, 1], [1, 2], [1.5, 3], [2, 4]], stingGain: 0.5 }, // [beat, step up the song's own notes]
+  grade: { ting: 0.5 },                                      // the bright note only a perfect press adds
 };
