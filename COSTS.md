@@ -48,9 +48,17 @@ date | service | what | credits | running credits
 2026-12-21 | Atlas | 2 draft 3D scenes at $0.50 | $1.00 | Atlas $1.00
 2026-12-21 | Atlas | 1 high-quality 3D scene | $5.00 | Atlas $6.00
 2026-12-21 | Atlas | 2 camera reads, 36 generated views (4 requests), 1 solid-model export | price not published and not reported by the service | Atlas $6.00 + these; my pessimistic guess for the whole Atlas test is at most ~$15.75; real figure at https://atlas.worldlabs.ai/settings/usage/developer
-2026-12-22 | fal | Atlas test 2: 4 concept paintings, 2 per scene (Nano Banana 3: $0.067, $0.068, $0.069, $0.068) | $0.272 | fal ~$12.88
+2026-12-22 | fal | Atlas test 2: 4 concept paintings, 2 per scene (Nano Banana 3: $0.067, $0.068, $0.069, $0.068) | $0.272 | fal ~$14.85
 2026-12-22 | Atlas | Atlas test 2: 2 draft 3D scenes (city, valley) at $0.50 | $1.00 | Atlas $7.00
 2026-12-22 | Atlas | Atlas test 2: 2 high-quality 3D scenes (city, valley) at $5.00 | $10.00 | Atlas $17.00
 2026-12-22 | Atlas | Atlas test 2: 2 camera reads, 48 generated views (4 requests) | price not published and not reported by the service | Atlas $17.00 + these; this test's priced part is $11.00 of its $15 cap
+2026-12-23 | fal | Strike test: MiniMax Music 2.6, 3 tries (tempo drifted, not used) | $0.45 | strike $0.45
+2026-12-23 | fal | Strike test: Lyria 3 Pro, 5 tries at $0.08 (not used) | $0.40 | strike $0.85
+2026-12-23 | fal | Strike test: ACE-Step 1.5, 2 tries (tempo off, not used) | ~$0.10 | strike ~$0.95
+2026-12-23 | fal | Strike test: Lyria 3.5, 2 tries at $0.10 (try 1 is the battle track) | $0.20 | strike ~$1.15
+2026-12-23 | fal | Strike test: Nano Banana 3 Edit, 4 knight poses, one try each | $0.33 | strike ~$1.48
+2026-12-23 | fal | Strike test: Demucs, the track separated into parts (a first call was refused, no charge) | ~$0.06 | strike ~$1.53
+2026-12-23 | fal | Strike test: ElevenLabs Sound Effects v3, 48 takes of single notes, drums and finishers | ~$0.15 | strike ~$1.68
+2026-12-23 | fal | Strike test: an audio model (Gemini) describing the tracks, notes and recordings of the page | ~$0.29 | strike ~$1.97
 
-**Totals:** fal ~$12.88 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$29.94 plus the unpriced Atlas calls. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6.
+**Totals:** fal ~$12.88 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$31.91 plus the unpriced Atlas calls. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$1.97 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6.
