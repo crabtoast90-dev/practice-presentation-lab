@@ -4,7 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,strike   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight or real)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,strike,rhythm   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight or real)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { HEROES, SIZES } from '../src/lab/data.js';
 import { STRIKE } from '../src/strike/data.js';
 import * as strikeRules from '../src/strike/sim.js';
+import { rhythmCheck } from './rhythm-check.mjs';
 
 const RUNS = 'check-output';
 const KEEP = 10;
@@ -817,6 +818,7 @@ async function animalPages(name, opts) {
   notes.push(`[${name}] animal battlefield runs at ${live.fps.toFixed(0)} fps (cloud, no graphics card)`); await context.close();
 }
 if (want('animals')) for (const [name, [opts]] of Object.entries(DEVICES)) await animalPages(`${name}-animals`, opts);
+if (want('rhythm')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await rhythmCheck({ browser, base, name: `${name}-rhythm`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

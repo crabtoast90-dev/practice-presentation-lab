@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rhythm fight: play the song, the party fights</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/src/rhythm/rhythm.css">
+</head>
+<body>
+<canvas id="cv" aria-label="Rhythm fight"></canvas>
+<div id="hud">
+  <a href="./">Lab</a>
+  <div class="seg" id="gLayout" role="group" aria-label="Layout"><button data-v="split">Split screen</button><button data-v="under">Notes under the fight</button></div>
+  <div class="seg" id="gStats" role="group" aria-label="Stats"><button data-v="even">Even fight</button><button data-v="over">Over-levelled</button></div>
+  <span class="gap"></span>
+  <button id="again">Restart</button><button id="timing">Timing check</button><button id="mute" aria-pressed="false">Sound on</button>
+</div>
+<div id="panel"><div class="card" id="card"><h1>Loading</h1></div></div>
+<script type="module" src="/src/rhythm/main.js"></script>
+</body>
+</html>
