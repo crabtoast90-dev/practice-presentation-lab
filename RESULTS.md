@@ -317,10 +317,23 @@ https://crabtoast90-dev.github.io/practice-presentation-lab/strike.html
 
 Version | Whole attack with sound (Brian) | What it is
 --- | --- | ---
-A, plain | not yet scored | good effects and a battle track, nothing synced
-B, integrated | not yet scored | presses on the beat, music that builds, hits as notes, a signature per combo
+A, plain | 3.9 | good effects and a battle track, nothing synced
+B, integrated | 3.9 | presses on the beat, music that builds, hits as notes, a signature per combo
 
 Effort: one agent session, ~$1.97 fal. Music route: one generated track (Lyria 3.5) that holds an exact tempo, separated into parts, plus single generated notes placed by code. Of four music makers tried, only Lyria 3.5 held the asked tempo.
+
+Brian (2026-12-23): "These both had promise but didn't quite get there for me."
+- A: "Worked well, didn't feel like it was really doing anything new. A solid execution on existing gameplay in the genre."
+- B: "I did sense that it was doing some new things, some things were working, some weren't." Scored level with A because "the integration of the music for each attack into the overall music wasn't really working. It felt off that using the attack took me out of the flow of the overarching combat music and into it's own, especially B which had a very different almost country-esque vibe to it which was a jarring mismatch".
+
+Idea | Felt? | Brian's words
+--- | --- | ---
+Music builds | yes, worked well | "The dip built anticipation, and having the music louder and triumphant after the successful combo (especially the 5 hit) was enjoyable."
+Hits are notes | tentative like | "Added something special to the normal hit SFX of version A... more stylized music and accompanying SFX could make this sing."
+Signature | instruments not noticed | "I did notice reward SFX for completing the combos, and it was satisfying."
+On the beat | no | "Didn't notice this."
+
+Likely causes in the build *(my read)*: when a combo starts, the page jumps the track to its quiet section and drops most of the band, so the battle music really does stop; the 5-press tune is a fast solo violin run, which reads as a country fiddle against a rock and orchestra track.
 
 Battlefield, look in motion (Brian, 2026-12-23; bar 4.0) | look
 --- | ---
