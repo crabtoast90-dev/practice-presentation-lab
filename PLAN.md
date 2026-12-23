@@ -89,5 +89,5 @@ Is a rhythm game where an RPG party fights as well as you play fun, and where sh
 - [x] **Y1. Song and chart.** Bars 19 to 103 of songB2 uncut, five builds and drops; the notes are measured from the song (`tools/rhythm-song.py`, `tools/rhythm-chart.py`).
 - [x] **Y2. Rules and balance.** `src/rhythm/sim.js`, `npm run rhythm-sim`, `BALANCE-rhythm.md`.
 - [x] **Y3. Two layouts, one switch,** a stats switch, a timing check, a result card. SHARED files touched: `vite.config.js`, `package.json`, `scripts/check.mjs` (new `rhythm` group).
-- [ ] **Y4. Fresh review and one more pass.**
+- [x] **Y4. Fresh review and one more pass.**
 - [ ] **Y5. Brian scores fun twice:** split screen, and notes under the fight. And answers: at the drops, did I watch the payoff?

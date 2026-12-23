@@ -5,7 +5,7 @@ const FILES = { punch: 'strike/audio/g_punch.mp3', clap: 'strike/audio/g_clap.mp
   sword0: 'audio/sfx/sword_strike-1.mp3', sword1: 'audio/sfx/sword_strike-2.mp3', spell0: 'audio/sfx/spell_hit-1.mp3', spell1: 'audio/sfx/spell_hit-2.mp3', cast: 'audio/sfx/spell_cast-1.mp3', hurt0: 'audio/sfx/flinch-1.mp3', hurt1: 'audio/sfx/flinch-2.mp3', stomp: 'audio/sfx/palm_strike-1.mp3', ko: 'audio/sfx/knockout-1.mp3', loss: 'audio/sfx/loss-1.mp3' };
 const PITCH = { pluck: 76, saw: 69 }, MARKED = /strike\/audio|rhythm\//;
 export function createAudio(D, { silent, clock }) {
-  const S = D.sound, buf = {}, log = []; let ac, master, sfx, music, hp, lp, duckG, K = silent ? 0 : null, t0 = null, src = null, muted = false; const readings = [];
+  const S = D.sound, buf = {}, log = []; let ac, master, sfx, music, hp, lp, duckG, K = silent ? 0 : null, t0 = null, src = null, muted = false; const readings = []; let clicks = [];
   if (!silent) {
     ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     const lim = ac.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.12;
@@ -41,9 +41,10 @@ export function createAudio(D, { silent, clock }) {
     for (const p of [hp.frequency, lp.frequency, duckG.gain]) p.cancelScheduledValues(0); hp.frequency.setValueAtTime(20, now); lp.frequency.setValueAtTime(20000, now); duckG.gain.setValueAtTime(1, now);
     for (const s of D.song.stages) { const d = t0 + ((s.drop - D.song.fromBar) * D.barMs) / 1000; for (const [beats, hz] of S.sweep) { const w = d - (beats * D.beatMs) / 1000; if (w > now) hp.frequency.setTargetAtTime(hz, w, 0.2); } if (d > now) hp.frequency.setTargetAtTime(20, d, 0.003); } // the low end thins out under a build and comes back on the drop
   }
-  function stop() { if (src) { const s = src, t = aNow(); s.g.gain.cancelScheduledValues(t); s.g.gain.setTargetAtTime(0, t, 0.03); s.stop(t + 0.25); src = null; } }
+  const fade = () => { if (!src) return; const s = src, t = aNow(); s.g.gain.setTargetAtTime(0, t, 0.6); s.stop(t + 3); src = null; }; // the song dies away under a defeat
+  function stop() { for (const o of clicks) try { o.stop(); } catch { /* already over */ } clicks = []; if (src) { const s = src, t = aNow(); s.g.gain.cancelScheduledValues(t); s.g.gain.setTargetAtTime(0, t, 0.03); s.stop(t + 0.25); src = null; } }
   function muffle() { if (silent) return; const t = aNow(); lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime(380, t, 0.25); duckG.gain.setTargetAtTime(0.5, t, 0.4); }
-  function click(at, strong) { if (silent) return log.push({ name: 'click', t: at }); const o = ac.createOscillator(), g = ac.createGain(), t = Math.max(at, ac.currentTime); o.frequency.value = strong ? 1320 : 990; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + 0.001); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07); o.connect(g); g.connect(sfx); o.start(t); o.stop(t + 0.08); }
-  return { load, sync, play, hit, start, stop, muffle, click, toAudio, heardT, log, now: aNow, get ready() { return silent || (ac.state === 'running' && K !== null); }, get t0() { return t0; },
+  function click(at, strong) { if (silent) return log.push({ name: 'click', t: at }); const o = ac.createOscillator(), g = ac.createGain(), t = Math.max(at, ac.currentTime); o.frequency.value = strong ? 1320 : 990; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + 0.001); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07); o.connect(g); g.connect(sfx); o.start(t); o.stop(t + 0.08); clicks.push(o); o.onended = () => { clicks = clicks.filter((q) => q !== o); }; }
+  return { fade, get clicks() { return clicks.length; }, load, sync, play, hit, start, stop, muffle, click, toAudio, heardT, log, now: aNow, get ready() { return silent || (ac.state === 'running' && K !== null); }, get t0() { return t0; },
     async unlock() { if (!silent && ac.state !== 'running') await ac.resume(); }, pause() { stop(); }, setMuted(m) { muted = m; if (!silent) master.gain.setTargetAtTime(m ? 0 : S.master, ac.currentTime, 0.01); }, get muted() { return muted; }, get ctx() { return ac; }, peak: () => master };
 }

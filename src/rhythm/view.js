@@ -11,7 +11,7 @@ export function createView(D, cv) {
   const g = cv.getContext('2d'), V = D.view, R = matchMedia('(prefers-reduced-motion: reduce)').matches, fx = createFx(g, R);
   let U, bg, L = null, layout = 'split', S = 1, W = 1440, H = 810, tall = false, shake = 0, kick = 0, flash = 0, emb = [], lastBeat = -1; const drops = D.song.stages.map((s) => (s.drop - D.song.fromBar) * D.barMs), builds = D.song.stages.map((s) => (s.build - D.song.fromBar) * D.barMs);
   let v = null; // what the picture remembers of this fight
-  const reset = () => { v = { hitAt: [-1e9, -1e9, -1e9, -1e9], hitN: [0, 0, 0, 0], hurtAt: [-1e9, -1e9, -1e9, -1e9], word: [], pressed: [-1e9, -1e9, -1e9, -1e9], strayAt: [-1e9, -1e9, -1e9, -1e9], bossLit: 0, bossHitAt: -1e9, bossBig: -1e9, pay: null, fell: null, hp: 1, lagHp: 1, lagBoss: 1, blows: 0, held: [0, 0, 0, 0] }; fx.clear(); emb = []; shake = kick = flash = 0; lastBeat = -99; };
+  const reset = () => { v = { brk: null, hitAt: [-1e9, -1e9, -1e9, -1e9], hitN: [0, 0, 0, 0], hurtAt: [-1e9, -1e9, -1e9, -1e9], word: [], pressed: [-1e9, -1e9, -1e9, -1e9], strayAt: [-1e9, -1e9, -1e9, -1e9], bossLit: 0, bossHitAt: -1e9, bossBig: -1e9, pay: null, fell: null, hp: 1, lagHp: 1, lagBoss: 1, blows: 0, held: [0, 0, 0, 0] }; fx.clear(); emb = []; shake = kick = flash = 0; lastBeat = -99; };
   reset();
   async function load() { [U, ...bg] = await Promise.all([loadUnits(D), picture('arena/bg-ground.webp'), picture('arena/bg-far.webp')]); }
 
@@ -28,7 +28,7 @@ export function createView(D, cv) {
     L.px = (L.lane.end - L.lane.hit) / D.approachMs; L.split = split;
   }
   const laneX = (l) => L.lane.x + (l + 0.5) * L.lane.w, tileY = (q, T) => L.lane.hit + (q.t - T) * L.px;
-  const laneAt = (px) => cl(Math.floor((px / S - L.lane.x) / L.lane.w), 0, 3);
+  const laneAt = (px, py, finger) => { const x = (px / S - L.lane.x) / L.lane.w, room = finger ? 0.6 : 0.05; return x < -room || x > 4 + room || py / S < L.lane.hit - (finger ? 160 : 40) ? -1 : cl(Math.floor(x), 0, 3); }; // a click on the battlefield is not a press
 
   // ---- things that happen
   const chest = (i) => [i * V.spacing + 20, -95];
@@ -44,16 +44,16 @@ export function createView(D, cv) {
   function payoff(p) { v.pay = p; } // { stage, tier, leader, T, win, damage, acc }: known just before the drop, damage once it lands
   function land(T) { // the drop itself
     const p = v.pay, x = V.bossX - 60, y = -150, big = p.tier === 2; shake = V.shake[p.tier]; flash = R ? 0 : [0, 0.25, 0.55][p.tier]; v.bossLit = 1; v.bossBig = T; const c = D.party[p.leader].color;
-    fx.burst(x, y, '#fff', big ? 18 : 9, big ? 150 : 70); fx.spark(x, y, [26, 60, 120][p.tier], big ? '#FFE27A' : c, big ? 620 : 380, 0.7, 420);
+    fx.burst(x, y, '#fff', big ? 14 : 9, big ? 100 : 70); fx.spark(x, y, [26, 60, 120][p.tier], big ? '#FFE27A' : c, big ? 620 : 380, 0.7, 420);
     if (p.tier) { fx.ring(x, y, 20, big ? 760 : 330, '#FFF1C4', big ? 0.8 : 0.5, big ? 18 : 11); fx.ring(x, y, 12, big ? 520 : 220, c, big ? 0.65 : 0.45, 10); } if (big) { fx.ring(x, y, 5, 1100, '#fff', 1, 12); for (let i = 0; i < 4; i++) fx.slash(x + (i - 1.5) * 26, y + (i % 2 ? 24 : -24), 150 + i * 16, i % 2 ? 1 : -1, D.party[i].color); } else fx.slash(x, y, p.tier ? 110 : 70, 1, c);
-    for (let i = -4; i < 5; i++) fx.dust(V.bossX + i * 40, 4); fx.pop(V.bossX - 400, -248, String(Math.round(p.damage * V.showDamage)), big ? '#FFE27A' : '#fff', [44, 64, 96][p.tier]);
+    for (let i = -4; i < 5; i++) fx.dust(V.bossX + i * 40, 4); v.brk = { T, from: p.from }; fx.pop(V.bossX - 330, big ? -212 : -190, String(p.damage), big ? '#FFE27A' : '#fff', [44, 64, 96][p.tier]);
   }
   function blow(k, T) { for (const i of V.bigBlows[k][1]) { const [sx, sy] = spot(i), x = mixv(sx, V.bossX, 0.55), y = sy - 80; fx.slash(x, y, 84, i === 3 ? -1 : 1, D.party[i].color); fx.burst(x, y, '#fff', 9, 60); fx.spark(x, y, 24, D.party[i].color, 360, 0.5, 420); } if (k === 3) { fx.ring(V.bossX, -140, 10, 520, '#FFE27A', 0.7, 14); flash = R ? 0 : 0.25; } shake = Math.max(shake, k === 3 ? 12 : 5); v.bossLit = 0.8; v.bossBig = T; }
   function fall(T) { v.fell = T; shake = 10; }
-  const calm = () => { for (const k of ['hitAt', 'hurtAt', 'pressed', 'strayAt']) v[k] = [-1e9, -1e9, -1e9, -1e9]; v.word = []; v.streaks = []; v.bossHitAt = v.bossBig = -1e9; if (v.fell === null && v.pay && !v.pay.win) v.pay = null; }; // after a pause the song steps back, so forget what just happened
+  const calm = (to = -1e9) => { v.brk = null; for (const k of ['hitAt', 'hurtAt', 'pressed', 'strayAt']) v[k] = [-1e9, -1e9, -1e9, -1e9]; v.word = []; v.streaks = []; v.bossHitAt = v.bossBig = -1e9; if (v.fell === null && v.pay && !v.pay.win && v.pay.T > to) v.pay = null; }; // after a pause the song steps back, so forget what just happened
 
   // ---- where a unit is and which drawing it shows
-  const backOf = (p) => V.backAt[p.tier] - (p.win && p.tier === 2 ? 700 : 0);
+  const backOf = (p) => V.backAt[p.tier], fallAt = (p) => (p.tier === 2 ? V.bigBlows[3][0] : 160); // on a winning burst the boss goes down with the last blow
   const spot = (i) => [[V.bossX - 268, -104], [V.bossX - 208, 4], [V.bossX - 40, -150], [V.bossX + 188, 8]][i];
   const strike = (a, t) => a.anims.attack.first + (t < 90 ? a.anims.attack.hit : t < 200 ? a.anims.attack.hit + 1 : a.anims.attack.hit + 2);
   const anim = (a, n, ms) => frameAt(a, n, ms / 1000), wind = (a, p) => frameAt(a, 'attack', p * a.anims.attack.hitT * 0.98);
@@ -63,17 +63,18 @@ export function createView(D, cv) {
     const p = v.pay; if (p) { const t = T - p.T, IN = V.payIn, back = backOf(p), end = back + V.backMs, solo = p.tier === 0 && i !== p.leader; if (t > -IN && t < end && !solo) {
       const sword = D.party[i].kind === 'sword', fz = V.freeze[p.tier]; let to = p.tier === 2 ? spot(i) : sword ? (p.tier && i === 1 ? [V.bossX - 236, 10] : [V.bossX - (p.tier ? 150 : 215), p.tier ? -96 : 6]) : [home + 34, 0]; const move = to[0] - home > 60, flip = p.tier === 2 && i === 3;
       if (t < 0) { const k = cl((t + IN) / (IN - 70)), e = io(k), arc = move ? Math.sin(3.1416 * k) * (p.tier === 2 ? 84 : to[1] < 0 ? 8 : 40) : 0; return { x: mixv(home, to[0], e), y: mixv(0, to[1], e) - arc, fr: wind(a, cl((t + IN) / IN)), rim: 1, front: move, flip: flip && k > 0.7 }; }
-      if (t < back) { if (p.tier === 2 && !p.win) { for (const [bt, who] of V.bigBlows) if (who.includes(i)) { if (t > bt - 170 && t < bt) return { x: to[0], y: to[1] - 6, fr: wind(a, cl((t - bt + 170) / 170) * 0.6 + 0.4), rim: 1, front: true, flip }; if (t >= bt && t < bt + 210) return { x: to[0] + (flip ? -12 : 12), y: to[1], fr: strike(a, t - bt), rim: 1, front: true, flip }; } }
+      if (t < back) { if (p.tier === 2) { for (const [bt, who] of V.bigBlows) if (who.includes(i)) { if (t > bt - 170 && t < bt) return { x: to[0], y: to[1] - 6, fr: wind(a, cl((t - bt + 170) / 170) * 0.6 + 0.4), rim: 1, front: true, flip }; if (t >= bt && t < bt + 210) return { x: to[0] + (flip ? -12 : 12), y: to[1], fr: strike(a, t - bt), rim: 1, front: true, flip }; } }
         return { x: to[0], y: to[1] + Math.sin(t / 130 + i) * (to[1] < -50 ? 5 : 0), fr: t < 90 + fz ? strike(a, 0) : t < 330 + fz ? strike(a, 120) : p.tier === 2 ? wind(a, 0.35) : strike(a, 300), rim: 1, front: move, flip }; }
       const k = cl((t - back) / V.backMs), e = io(k); return { x: mixv(to[0], home, e), y: mixv(to[1], 0, e) - (move ? Math.sin(3.1416 * k) * 60 : 0), fr: move ? anim(a, 'walk', T) : anim(a, 'idle', T), rim: 0.8, front: k < 0.6 && move, flip: move && k < 0.9 && !flip };
     } }
     if (T >= v.hurtAt[i] && T - v.hurtAt[i] < 340) return { x: home - 14 * Math.sin((3.1416 * (T - v.hurtAt[i])) / 340), y: 0, fr: anim(a, 'flinch', T - v.hurtAt[i]), rim: 0.4 };
+    if (p?.win && T > p.T) { const k = (((T - p.T) / 400 + (i % 2) * 0.5) % 1), up = R ? 0 : Math.abs(Math.sin(3.1416 * k)); return { x: home, y: -34 * up, fr: wind(a, 0.3 + 0.3 * up), rim: 1 }; } // the party cheers on the beat
     const h = T - v.hitAt[i]; if (h >= 0 && h < V.strikeMs) { const fr = strike(a, h); return { x: home + V.lunge * (1 - (h / V.strikeMs) ** 2) - Math.max(0, a.shadow[fr][0]) * V.unitZoom * 0.85, y: 0, fr, rim: 1 }; } // the drawn lunge steps far forward; keep the feet in their own lane
     const q = notes.find((n) => n.lane === i && !res[n.id] && n.t > T - 60); if (q && q.t - T < V.windupMs) return { x: home - 6, y: 0, fr: wind(a, 0.45 + 0.5 * cl(1 - (q.t - T) / V.windupMs)), rim: 0.7 };
     return idle();
   }
   function bossPose(T, f) {
-    const a = U.boss, won = f.over === 'win' && v.pay && T >= v.pay.T; if (won) return { x: V.bossX + 26, y: 0, fr: anim(a, 'defeat', Math.max(0, T - v.pay.T - 160)) }; if (T - v.bossBig < 330 && T >= v.bossBig) return { x: V.bossX + 26 * Math.sin((3.1416 * (T - v.bossBig)) / 330), y: 0, fr: anim(a, 'flinch', T - v.bossBig) };
+    const a = U.boss, won = f.over === 'win' && v.pay && T >= v.pay.T + fallAt(v.pay); if (won) return { x: V.bossX + 26, y: 0, fr: anim(a, 'defeat', T - v.pay.T - fallAt(v.pay)) }; if (T - v.bossBig < 330 && T >= v.bossBig) return { x: V.bossX + 26 * Math.sin((3.1416 * (T - v.bossBig)) / 330), y: 0, fr: anim(a, 'flinch', T - v.bossBig) };
     const t = T - v.bossHitAt; if (t > -340 && t < 460) return { x: V.bossX - 26 * cl((t + 340) / 340) * cl((460 - t) / 200), y: 0, fr: frameAt(a, 'attack', (t + 340) / 1000, 0.34, 0.8) };
     return { x: V.bossX + v.bossLit * 5, y: 0, fr: anim(a, 'idle', T + 9000) };
   }
@@ -90,7 +91,7 @@ export function createView(D, cv) {
     const F = L.f, pay = v.pay, tp = pay ? T - pay.T : 1e9, inPay = pay && tp > -V.payIn && tp < backOf(pay) + 200, payK = inPay ? cl((tp + V.payIn) / 300) * cl((backOf(pay) + 200 - tp) / 300) : 0;
     const dim = live ? mixv(P.build ? mixv(V.dim.groove, V.dim.build, P.p) : V.dim.groove, V.dim.pay, payK * (pay?.tier ?? 0) / 2) : 0.3, zoom = R ? 1 : 1 + (P.build ? 0.035 * P.p : 0) + kick + (inPay ? (V.zoom[pay.tier] - 1) * payK : 0);
     g.save(); g.beginPath(); g.rect(F.x, F.y, F.w, F.h); g.clip();
-    const jx = R ? 0 : (Math.random() - 0.5) * 2 * shake, jy = R ? 0 : (Math.random() - 0.5) * 2 * shake, cx = mixv(F.ox + 330 * F.s, F.ox + (V.bossX - 90) * F.s, payK * 0.7), cy = F.gy - 100 * F.s, Z = zoom, pan = payK * cl(F.x + F.w / 2 - (F.ox + (V.bossX - 60) * F.s), -260, 0) * [0.3, 0.6, 1][pay?.tier ?? 0];
+    const jx = R ? 0 : (Math.random() - 0.5) * 2 * shake, jy = R ? 0 : (Math.random() - 0.5) * 2 * shake, cx = mixv(F.ox + 330 * F.s, F.ox + (V.bossX - 90) * F.s, payK * 0.7), cy = F.gy - 100 * F.s, Z = zoom, keep = F.x + 84 * F.s - cx - (F.ox - cx) * Z, pan0 = payK * cl(F.x + F.w / 2 - (F.ox + (V.bossX - 60) * F.s), -260, 0) * [0.3, 0.6, 1][pay?.tier ?? 0], pan = inPay && pay.tier < 2 ? Math.max(pan0, Math.min(0, keep)) : pan0;
     g.translate(cx + jx + pan, cy + jy); g.scale(Z, Z); g.translate(-cx, -cy);
     // the painted field: its open ground sits under the feet
     const bh = Math.max((H - F.gy) / 0.3, F.gy / 0.7, (F.w * 1.08 + 300) / 1.7778), bw = bh * 1.7778, bx = F.x - Math.min(30, (bw - F.w) / 2), by = F.gy - bh * 0.7; g.imageSmoothingEnabled = true; g.drawImage(bg[1], bx + (R ? 0 : Math.sin(T / 9000) * 7), by, bw, (bw * 600) / 1920); g.drawImage(bg[0], bx, by, bw, bh);
@@ -108,12 +109,14 @@ export function createView(D, cv) {
     for (const s of v.streaks || []) { const a = 1 - (T - s.T) / 130; if (a <= 0 || a > 1) continue; g.globalAlpha = a; g.strokeStyle = s.c; g.lineCap = 'round'; g.lineWidth = 9 * a; g.beginPath(); g.moveTo(mixv(s.x0, s.x, 1 - a), mixv(s.y0, s.y, 1 - a)); g.lineTo(s.x, s.y); g.stroke(); g.globalAlpha = 1; }
     if (pay && tp > -270 && tp < 0) for (const i of [0, 2]) if (pay.tier === 1 || (pay.tier === 0 && pay.leader === i)) { const p = (tp + 270) / 270, [x0, y0] = chest(i); fx.bolt(mixv(x0 + 60, V.bossX - 90, p), mixv(y0, -150, p) - Math.sin(p * 3.14) * 60, D.party[i].color, '#fff'); }
     fx.draw(dt / 1000); g.setTransform(k, 0, 0, k, 0, 0);
+    if (inPay && tp < -40) text('Watch!', F.x + F.w * (L.split || tall ? 0.5 : 0.72), F.gy + (L.split || tall ? 56 * F.s : 190), 62 * Math.min(1, F.w / 760), '#fff', { alpha: cl((tp + V.payIn) / 80) * cl((-40 - tp) / 60) });
     if (inPay && tp > -60) { const t = cl((tp + 60) / 160), tier = D.rules.tiers[pay.tier], sz = [44, 62, 88][pay.tier] * (tall ? 0.9 : Math.min(1, F.w / 760)); text(tier.name + (pay.tier === 2 ? '!' : ''), F.x + F.w * (L.split || tall ? 0.5 : 0.72), F.gy + (L.split || tall ? 56 * F.s : 190), sz * mixv(1.7, 1, out3(t)), ['#E8ECFF', '#FFF3B0', '#FFD24D'][pay.tier], { alpha: t * cl((backOf(pay) + 200 - tp) / 250), max: F.w * (L.split || tall ? 0.92 : 0.5) }); }
     if (flash > 0.02) { const q = g.createRadialGradient(F.x + F.w / 2, F.gy - 100, 60, F.x + F.w / 2, F.gy - 100, F.w * 0.75); q.addColorStop(0, `rgba(255,244,214,${flash * 0.15})`); q.addColorStop(1, `rgba(255,214,120,${flash})`); g.fillStyle = q; g.fillRect(F.x, F.y, F.w, F.h); } // bright at the edges only, so nobody is hidden
-    hud(f, F, dt); g.restore(); lanes(T, notes, res, P, live, phaseName); gauge(T, f, P, live);
+    hud(f, F, dt, T); g.restore(); lanes(T, notes, res, P, live, phaseName); gauge(T, f, P, live);
   }
-  function hud(f, F, dt) {
-    const b = barsLeft(f), pf = f.party / f.partyMax, y = L.top + 22, gap = 24, wB = Math.min(440, (F.w - gap * 3) * 0.55), wP = Math.min(340, (F.w - gap * 3) * 0.45), xB = F.x + F.w - gap - wB, xP = F.x + gap, e = cl(dt / 260); v.lagHp += (pf - v.lagHp) * e; const bn = b.left ? b.left - 1 + b.fill : 0; v.lagBoss = Math.abs(v.lagBoss - bn) > 4 ? bn : v.lagBoss + (bn - v.lagBoss) * e;
+  function hud(f, F, dt, T) {
+    // when a drop breaks a bar, first show that bar emptying, then the next one filling
+    const now = barsLeft(f), K = v.brk, broke = K && K.from.left > now.left && T >= K.T, since = broke ? T - K.T : 1e9, b = since < V.breakMs ? { left: K.from.left, fill: 0 } : since < V.breakMs + 300 && now.left ? { left: now.left, fill: now.fill * cl((since - V.breakMs) / 300) } : now, pf = f.party / f.partyMax, y = L.top + 22, gap = 24, wB = Math.min(440, (F.w - gap * 3) * 0.55), wP = Math.min(340, (F.w - gap * 3) * 0.45), xB = F.x + F.w - gap - wB, xP = F.x + gap, e = cl(dt / 260); v.lagHp += (pf - v.lagHp) * e; const bn = b.left ? b.left - 1 + b.fill : 0; v.lagBoss = Math.abs(v.lagBoss - bn) > 4 || (broke && since >= V.breakMs && since < V.breakMs + 300) ? bn : v.lagBoss + (bn - v.lagBoss) * e;
     const bar = (x, w, now, lag, col) => { g.fillStyle = 'rgba(10,12,36,.88)'; box(x - 4, y + 8, w + 8, 26, 8); g.fill(); g.fillStyle = '#fff'; box(x, y + 12, Math.max(0, w * cl(lag)), 18, 5); g.fill(); g.fillStyle = col; box(x, y + 12, Math.max(0, w * cl(now)), 18, 5); g.fill(); };
     bar(xP, wP, pf, v.lagHp, pf < 0.3 ? '#FF6B5E' : '#59D98C'); text('Party', xP, y - 6, 24, '#fff', { align: 'left' }); if (pf < 0.3) text('Danger', xP + wP, y - 6, 22, '#FF9A8F', { align: 'right' });
     bar(xB, wB, b.left ? b.fill : 0, b.left ? cl(v.lagBoss - (b.left - 1)) : 0, '#EE5A57'); text(D.boss.name, xB + wB, y - 6, 24, '#fff', { align: 'right' });
@@ -129,17 +132,16 @@ export function createView(D, cv) {
     for (let b = Math.ceil(T / 400); b * 400 < T + D.approachMs; b++) { if (b < 0) continue; const y = A.hit + (b * 400 - T) * L.px; g.fillStyle = b % 4 ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.2)'; g.fillRect(A.x, y - 1, w4, 2); }
     // the targets, then the notes rising to them
     for (let l = 0; l < 4; l++) { const x = laneX(l), c = D.party[l].color, h = cl(1 - (T - v.hitAt[l]) / 200), on = Math.max(v.held[l], cl(1 - (T - v.pressed[l]) / 120)), w = A.w - 18 + h * 10; g.lineWidth = 4 + h * 4; g.strokeStyle = c; g.fillStyle = on ? c : 'rgba(10,12,36,.9)'; box(x - w / 2, A.hit - 20 - h * 3, w, 40 + h * 6, 10); g.globalAlpha = dimmed * (on ? 0.9 : 1); g.fill(); g.stroke(); g.globalAlpha = dimmed; text(D.keyNames[l], x, A.hit + 2, 28, on ? '#0A0C24' : '#fff', { edge: 0, italic: false, alpha: dimmed }); g.globalAlpha = dimmed; }
-    g.globalAlpha = 1; for (const w of v.word) { const t = T - w.T; if (t < 0 || t > 420) continue; text(w.text, laneX(w.lane), A.hit + 52 - 8 * out3(cl(t / 120)), 27, w.col, { alpha: cl((420 - t) / 160), max: A.w }); }
-    if (live && v.combo > 4 && !(rest && T > 0)) text(v.combo + ' in a row', A.x + w4 / 2, A.end - 34, 30, '#fff', { edge: 0.15, alpha: 0.6 });
+    g.globalAlpha = 1; for (const w of v.word) { const t = T - w.T; if (t < 0 || t > 420) continue; text(w.text, laneX(w.lane), A.hit - 38 - 8 * out3(cl(t / 120)), 27, w.col, { alpha: cl((420 - t) / 160), max: A.w }); }
+    if (live && v.combo > 4 && !(rest && T > 0)) { text(String(v.combo), A.x + w4 / 2, A.hit + (A.end - A.hit) * 0.5, 120, '#fff', { edge: 0, alpha: 0.2 }); text('in a row', A.x + w4 / 2, A.hit + (A.end - A.hit) * 0.5 + 66, 30, '#fff', { edge: 0, alpha: 0.28 }); } // behind the notes
+    const cx = A.x + w4 / 2, my = A.hit + (A.end - A.hit) * 0.5; 
+    if (!live) { /* no words */ } else if (T < 0) { const n = Math.ceil(-T / 400); text(n > 4 ? 'Get ready' : n === 4 ? 'Ready' : String(n), cx, my, n > 4 ? 54 : 96, '#fff'); }
+    else if (P.build && T - builds[P.s] < 1100) { const t = T - builds[P.s]; text(P.s === 4 ? 'Final build' : 'Build', cx, A.hit + 120, 62 * mixv(1.5, 1, out3(cl(t / 180))), '#FFC36B', { alpha: 0.9 * cl((1100 - t) / 300) }); }
+    else if (rest && ready > 0 && prev !== undefined) text('Ready', cx, A.hit + 120, 54, '#fff', { alpha: 0.9 * ready });
     g.globalAlpha = 1; let pair = null;
     for (const q of notes) { if (q.t < T - 260) continue; if (q.t > T + D.approachMs + 40) break; const r = res[q.id]; if (r && r.v !== 'miss') continue; const y = tileY(q, T), x = laneX(q.lane), w = A.w - 24, gone = r || q.t < T - D.press.goodMs, a = gone ? cl(1 - (T - q.t - 60) / 200) * 0.5 : 1, hh = V.noteH; g.globalAlpha = a;
       if (pair && pair.t === q.t && !gone) { g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(laneX(pair.lane) + w / 2, y - 2.5, Math.max(0, x - laneX(pair.lane) - w), 5); } pair = gone ? null : q;
       g.fillStyle = '#0A0C24'; box(x - w / 2 - 4, y - hh / 2 - 4, w + 8, hh + 8, 11); g.fill(); g.fillStyle = gone ? '#7A7C94' : D.party[q.lane].color; box(x - w / 2, y - hh / 2, w, hh, 8); g.fill(); g.fillStyle = 'rgba(255,255,255,.78)'; box(x - w / 2 + 6, y - hh / 2 + 5, w - 12, 7, 4); g.fill(); if (q.build && !gone) { g.strokeStyle = '#FFF3B0'; g.lineWidth = 3; box(x - w / 2, y - hh / 2, w, hh, 8); g.stroke(); } }
-    const cx = A.x + w4 / 2, my = A.hit + (A.end - A.hit) * 0.5; if (!live) return;
-    if (T < 0) { const n = Math.ceil(-T / 400); text(n > 4 ? 'Get ready' : n === 4 ? 'Ready' : String(n), cx, my, n > 4 ? 54 : 96, '#fff'); }
-    else if (P.build && T - builds[P.s] < 1100) { const t = T - builds[P.s]; text(P.s === 4 ? 'Final build' : 'Build', cx, A.hit + 120, 62 * mixv(1.5, 1, out3(cl(t / 180))), '#FFC36B', { alpha: 0.9 * cl((1100 - t) / 300) }); }
-    else if (P.pay && P.since < 1300 && phaseName === 'play') text(L.split ? (tall ? 'Watch!' : 'Watch!') : 'Watch!', cx, A.hit + 120, 54, '#FFF3B0', { alpha: 0.85 * cl((P.since + V.payIn) / 200) * cl((1300 - P.since) / 300) });
-    else if (rest && ready > 0 && prev !== undefined) text('Ready', cx, A.hit + 120, 54, '#fff', { alpha: 0.9 * ready });
   }
   function gauge(T, f, P, live) { // how clean this build has been so far, and what it has earned
     const G = L.gauge, st = f.stages[P.s], tiers = D.rules.tiers, acc = st.buildHit / st.build, possible = 1 - st.buildMiss / st.build, on = P.build || (P.since >= 0 && P.since < 1600), y = (a) => G.y + G.h * (1 - a); g.globalAlpha = on ? 1 : 0.4;

@@ -425,6 +425,8 @@ Verdict (Brian, 2026-12-23): **the animal pipeline passes on all five body shape
 ## Rhythm fight, first playable (2026-12-23)
 Page: `rhythm.html`. $0. One agent session. Song: songB2 bars 19 to 103, uncut; 109 s to the last drop. Each rest at a drop: about 3.8 s without notes to play, 3.2 s of it after the drop.
 
-Simulated wins (4,000 fights each, `BALANCE-rhythm.md`): even fight at 90% of notes 100%, 75% 57%, 55% 0%; over-levelled at 55% 76%. All inside Brian's targets.
+Simulated wins (4,000 fights each, `BALANCE-rhythm.md`): even fight at 90% of notes 100%, 75% 59%, 55% 0%; over-levelled at 55% 85%. All inside Brian's targets.
+
+Fresh reviewer (an agent, judging from pictures and real-time play, without sound): split screen, could watch the drop and its blows, only just the wind-up, not the ordinary hits or either health bar. Notes under the fight: could watch the wind-up, drop and return, and saw ordinary hits at the edge of vision, but the notes sit twice as close together and builds are harder to read. Verdict: notes under the fight serves the goal better, split is easier to play.
 
 Score (Brian): fun, split screen: - / fun, notes under the fight: - / did he watch the payoff: -

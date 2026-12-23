@@ -21,9 +21,10 @@ export const RHYTHM = {
 
   // ---- the fight. Damage = stats x performance. Every stage's health and payoff grow with the number of notes in it.
   rules: {
+    hit: 0.5,                                      // an ordinary hit, small on purpose: the payoffs take the big bites
     good: 0.85,                                    // a good hit does this much of a perfect one
-    tiers: [{ id: 'basic', name: 'Quick strike', from: 0, power: 0.75 }, { id: 'solid', name: 'Team strike', from: 0.6, power: 0.9 }, { id: 'big', name: 'FULL BURST', from: 0.88, power: 1.5 }],
-    bossBar: 1.55, floor: 0.08,                     // one health bar = this x the stage's notes; ordinary hits stop short of breaking a bar, only a payoff can
+    tiers: [{ id: 'basic', name: 'Quick strike', from: 0, power: 0.72 }, { id: 'solid', name: 'Team strike', from: 0.6, power: 0.9 }, { id: 'big', name: 'FULL BURST', from: 0.88, power: 1.5 }],
+    bossBar: 1.21, floor: 0.08,                     // one health bar = this x the stage's notes; ordinary hits stop short of breaking a bar, only a payoff can
     bossHit: 1, strayHit: 0.35, partyHp: 120,      // health lost per missed note, and per press in an empty lane
   },
   stats: { even: { name: 'Even fight', atk: 1, hp: 1, def: 1 }, over: { name: 'Over-levelled', atk: 1.3, hp: 1.3, def: 1.3 } },
@@ -40,11 +41,11 @@ export const RHYTHM = {
 
   // ---- the picture. World units: party stands on y 0 with one unit above each lane; the boss is to the right.
   view: {
-    spacing: 124, bossX: 700, unitZoom: 2.15, bossZoom: 1.72, showDamage: 12, noteH: 30,
+    spacing: 124, bossX: 700, unitZoom: 2.15, bossZoom: 1.72, showDamage: 1000, breakMs: 650, noteH: 30,
     windupMs: 170, strikeMs: 300, lunge: 30,                       // ordinary hits
     payIn: 470, freeze: [40, 90, 160], shake: [4, 9, 17], zoom: [1.02, 1.07, 1.12],
     bigBlows: [[400, [1, 3]], [800, [0, 2]], [1200, [1, 3]], [1600, [0, 1, 2, 3]]], backAt: [420, 620, 1780], backMs: 480,
-    bossWait: 260, resultMs: 3000, dim: { groove: 0.12, build: 0.5, pay: 0.62 },
+    bossWait: 260, resultMs: 3000, bigWinMs: 4300, dim: { groove: 0.12, build: 0.5, pay: 0.62 },
   },
 
   // ---- timing check

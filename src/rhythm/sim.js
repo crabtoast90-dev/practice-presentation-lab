@@ -16,7 +16,7 @@ export function note(D, f, q, v) { // one note settled: perfect, good, or anythi
   const st = f.stages[q.stage], S = D.stats[f.mode];
   if (v === 'perfect' || v === 'good') {
     f[v]++; f.streak++; f.best = Math.max(f.best, f.streak); st.hit++; st.lanes[q.lane]++; if (q.build) st.buildHit++;
-    const stop = left(f, q.stage) + f.bars[q.stage] * D.rules.floor, damage = Math.max(0, Math.min(S.atk * (v === 'perfect' ? 1 : D.rules.good), f.boss - stop)); f.boss -= damage; return { damage, hurt: 0 };
+    const stop = left(f, q.stage) + f.bars[q.stage] * D.rules.floor, damage = Math.max(0, Math.min(S.atk * D.rules.hit * (v === 'perfect' ? 1 : D.rules.good), f.boss - stop)); f.boss -= damage; return { damage, hurt: 0 };
   }
   f.miss++; f.streak = 0; st.miss++; if (q.build) st.buildMiss++;
   const hurt = D.rules.bossHit / S.def; f.party = Math.max(0, f.party - hurt); if (f.party <= 1e-9) { f.party = 0; f.over = 'fell'; } return { damage: 0, hurt };
