@@ -161,3 +161,5 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-23: Strike H *(my call)*: ten switches, all on by default. Fresh repeats keep the song's course and only dress it (hats, claps, low end held out for a bar), because anything that moves the song risks cutting it mid-phrase.
 - 2026-12-23: Strike H *(my call)*: on an upright phone the enemy's knock-back at the drop is smaller than on a laptop, so she stays on screen.
 - 2026-12-23: Strike H *(my call)*: stopped after round 3 under Brian's rule about compressed memory. First-time-player help was only a draft that did not run, so it is saved as a patch and is not on the page.
+- 2026-12-23: Brian lifted rule 9 of the Strike polish: memory compression is not a reason to stop. The rest of the 8 hours goes on D, E and F, without waiting for a score.
+- 2026-12-23: Strike H *(my call)*: the first-fight cue is the key's own name, growing with the closing square, not a word that appears on the beat. Reacting to a word that late would teach a new player to press late.

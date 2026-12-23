@@ -24,6 +24,7 @@ export function createPolishedSong(D, A, now, P) {
     if (lead) { for (let i = 0; i < X.ends.countBeats; i++) A.play('g_clap', { when: at - (X.ends.countBeats - i) * A.beat, gain: X.ends.count, vary: false, tag: 'count' }); for (const [q, g] of [[1, 0.5], [0.75, 0.6], [0.5, 0.75], [0.25, 0.9]]) A.play('e_snare', { when: at - q * A.beat, gain: G.fill * g, vary: false, tag: 'count' }); A.play('g_slam', { when: at, gain: 0.5, vary: false, tag: 'count' }); }
     return lead * 1000;
   }
+  const left = (ms) => (stage < G.stages.length && !over ? beatsToDrop(A.toAudio(ms)) : null);
   const beatsToDrop = (t) => toDrop(G, stage, pos(t)) * 4;
   function pick(def, t) { const at = A.toAudio(t), b = A.songAt(at); return choose(G, { ready: full() && stage < G.stages.length, drop: stage < G.stages.length ? beatsToDrop(at) : Infinity, bar4: Math.ceil(b / 4 - 1e-6) * 4 - b, beats: def.beats, minLead: G.minLeadBeats, bigLead: G.bigLeadBeats, fits: G.fitsBeats }); }
   function plan(def, t) { const r = pick(def, t), end = t + r.end * D.beatMs; return { t0: end - def.beats.at(-1) * D.beatMs, end, big: r.big }; }
@@ -74,5 +75,5 @@ export function createPolishedSong(D, A, now, P) {
   function wind() { over = true; high = false; A.drop(extras, 0); A.windDown(X.ends.windMs / 1000); }
   const lament = () => { for (const m of [41, 53, 56, 60]) A.note('choir', m + 12, { gain: 0.32, tag: 'loss' }); A.play('g_slam', { gain: 0.45, vary: false }); }; // F minor, the song's home chord
   const finale = (win) => { over = true; A.drop(extras, 0); if (!win) { high = false; A.mix({ f_long: 0.35, high: 300 }, 0, 0.3); } };
-  return { get energy() { return energy; }, steps: G.need, get stage() { return stage; }, get ready() { return full(); }, kit: G.kit, get high() { return high; }, get pos() { return pos(); }, bigNow: (id, t) => full() && pick(D.combos[id], t).big, staggered, who: 0, band: false, arrangement: 'straight', reset, open, plan, start, hit, fail, finale, sting, wind, lament, tick };
+  return { toDrop: left, get energy() { return energy; }, steps: G.need, get stage() { return stage; }, get ready() { return full(); }, kit: G.kit, get high() { return high; }, get pos() { return pos(); }, bigNow: (id, t) => full() && pick(D.combos[id], t).big, staggered, who: 0, band: false, arrangement: 'straight', reset, open, plan, start, hit, fail, finale, sting, wind, lament, tick };
 }
