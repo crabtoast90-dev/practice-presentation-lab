@@ -23,7 +23,7 @@ function frame(c) {
   return frameAt(at, 'defeat', t);
 }
 const unit = () => { const w = document.querySelector('main').clientWidth; return (large ? 1.6 : 1) * (w < 700 ? (large ? 0.62 : 0.62) : Math.min(1, w / 1460)); };
-function size() { const z = unit(); for (const c of cells) { const H = heightOf(c.kind) * z; c.d.style.setProperty('--h', Math.round(c.kind === 'eagle' ? H * 1.55 + 50 : c.kind === 'elephant' ? H * 1.25 + 40 : c.a === 'show' ? H * 1.3 + 74 : Math.max(120, H * (c.kind === 'frog' ? 1.6 : 1.15) + 44)) + 'px'); } }
+function size() { const z = unit(); for (const c of cells) { const H = heightOf(c.kind) * z; c.d.style.setProperty('--h', Math.round(c.kind === 'eagle' ? H * 1.55 + 50 : c.kind === 'elephant' ? H * 1.25 + 40 : c.a === 'show' ? H * (c.kind === 'frog' ? 2.05 : 1.3) + 74 : Math.max(120, H * (c.kind === 'frog' ? 1.95 : 1.15) + 44)) + 'px'); } }
 function draw(force) {
   const dpr = Math.min(3, devicePixelRatio || 1), z = unit();
   for (const c of cells) {
@@ -39,4 +39,6 @@ $('slow').onclick = () => { speed = speed === 1 ? 0.25 : 1; press($('slow'), spe
 addEventListener('resize', size); size();
 let last = performance.now(); requestAnimationFrame(function loop(t) { requestAnimationFrame(loop); const dt = Math.min(0.05, (t - last) / 1000); last = t; if (!Q.has('manual')) { T += dt * speed; draw(); } });
 window.__tick = (dt) => { T += dt; draw(true); };
+// for the check: how far a standing animal sticks out of its cell, as a share of the cell's width
+window.__spill = () => Math.max(...cells.filter((c) => c.at && c.a !== 'attack').map((c) => (c.at.w * 0.8 * c.k * unit()) / c.d.clientWidth));
 window.__state = () => ({ loaded: loaded === total, cells: cells.map((c) => ({ sheet: c.key, anim: c.a, frame: c.at ? frame(c) : null })) });

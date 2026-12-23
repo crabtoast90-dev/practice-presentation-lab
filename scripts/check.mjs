@@ -719,6 +719,7 @@ async function animalPages(name, opts) {
   const seen = await page.evaluate(() => { const m = {}; for (let i = 0; i < 110; i++) { window.__tick(1 / 20); for (const c of window.__state().cells) (m[c.sheet + ' ' + c.anim] ||= new Set()).add(c.frame); } return Object.entries(m).map(([k, v]) => [k, v.size]); });
   if (seen.length !== 42) failures.push(`[${name}] ${seen.length} animations on the page, expected 42`); for (const [k, n] of seen) if (n < 4) failures.push(`[${name}] ${k}: only ${n} different frames played`);
   await page.screenshot({ path: join(OUT, `${name}-side-by-side.png`), fullPage: true });
+  const spill = await page.evaluate(() => window.__spill()); if (spill > 1.5) failures.push(`[${name}] an animal is ${spill.toFixed(1)} times as wide as its cell`);
   await page.click('#big'); await page.evaluate(() => window.__tick(0.4)); await page.screenshot({ path: join(OUT, `${name}-side-by-side-larger.png`) });
   if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) failures.push(`[${name}] animals side by side scrolls sideways`);
   t0 = Date.now(); await page.goto(at('animalbattle.html?manual&seed=1')); await ready(); const l2 = Date.now() - t0, f2 = await page.evaluate(() => window.__long); limit('animal battlefield', l2);
