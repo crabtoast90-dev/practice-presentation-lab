@@ -1,12 +1,13 @@
 # Polish log: Strike version H
 
-## Handoff (2026-12-23, end of round 3)
+## Handoff (kept current, last updated at the end of round 4, 2026-12-23)
 
-The session stopped here because Claude's memory of it was being compressed (Brian's rule 9), not because the polish ran out.
+**The rule for this file (Brian, 2026-12-23, replacing rule 9):** memory compression is not a reason to stop. Keep this handoff current and update it at the end of every round. After a compression, re-read this handoff, the ground rules in `prototypes/2026-12-23-strike-polish/KICKOFF.md` in KellyNToast1, and `RULES.md` there, then start the next round. Stop only when the worthwhile polish runs out (rule 8), the 8 hours are up (about 05:50 UTC on 2026-12-24), or something cannot be worked around. Do not wait for a score: Brian scores whatever is live at the end.
 
-- **Done:** rounds 1 to 3, backlog A, B and C, ten switches, all live. G is proven unchanged on the final code.
-- **In progress, not on the page:** backlog D (first-fight tips, bigger energy meter with a road to the drop, result card). A first draft is saved as `tools/drafts/strike-first-time-player.patch`. It applies to the round 3 code but **does not run yet**: the page stops loading with "toDrop is not a function". Nobody has seen it working.
-- **Next:** 1. Brian scores H. 2. Fix the draft, look at it on laptop and phone, blind review, then ship D. 3. E: play H itself in real time and count dropped frames at the drop. 4. F.
+- **Done and live:** rounds 1 to 4, backlog A, B, C and D.
+- **In progress:** nothing half-built.
+- **Next:** round 5, E (H in real time: load, dropped frames at the drop, sound after the first touch, phone layouts), then F (idle motion, interface spacing, tidier version picker).
+- **At the end:** update README.md and REPORT.md in that prototype folder and the Timed-press row of `prototypes/BOARD.md`; report as the kickoff says.
 
 Version H is version G plus the changes below, each behind a switch in the page's **Polish** panel. G is frozen: `node scripts/strike-same.mjs` plays the same fights in the build Brian scored and in today's, and compares sound and picture. H with every switch off must match G too.
 
@@ -17,6 +18,7 @@ Version H is version G plus the changes below, each behind a switch in the page'
 - **Round 1** (21:00 to 21:20 UTC): test bench, G proven frozen, switches *Instant press*, *Hits on top*, *Clear grades*, *Clear square*. A blind reviewer kept H; its five defects were fixed. Live.
 - **Round 2** (21:20 to 21:33 UTC): *Fresh repeats*, *Record skip*, *Start, win, loss*. $0.01 of sound effects. No reviewer for this one: it is all sound and none of us can hear, so it stands on measurements only. Live.
 - **Round 3** (21:33 to 21:50 UTC): *Build on the beat*, *Hero in the light*, *She feels it*. A blind reviewer kept H. The phone check failed once (at the drop her new knock-back took her off the edge of an upright phone); fixed with a smaller knock-back there, made after the review. Live.
+- **Round 4** (22:53 to 23:15 UTC): *Energy and build*, *First-fight tips*, *Result card* (`src/strike/hud.js`). A reviewer playing a first-timer, not told which was which, kept H: "explains better: X, by a lot". Its faults were fixed: the key's name covered her face, two tips misled, "100% perfect" after a miss. Live.
 
 ## Changes
 
@@ -32,6 +34,9 @@ Version H is version G plus the changes below, each behind a switch in the page'
 | Build on the beat | One camera push on each beat, growing; the edge light and embers beat too; the field darkens sooner. | Measured: G's "kick on every beat" is really about five small kicks a beat | Camera push on the beat against off it: 1.4 to 1. Edge light flat. Darkness half way, three quarters, end: 0.30, 0.45, 0.60 | 8.1 to 1. Edge light 0.63 falling to 0.40 each beat. 0.37, 0.53, 0.68 | High that it is on the beat, medium that it is liked |
 | Hero in the light | The flash of a finisher is held back from the hero. | Recipe: "the hero stays visible" | Share of the hero whited out at the drop: up to 37%; ordinary finisher up to 51% | 3%; up to 9%. Blind reviewer: "the blow has a source" | High that she is visible. The reviewer also saw a "smoky grey fade by her hands" |
 | She feels it | The enemy is knocked back on the frame of the hit, further on ordinary hits, leaning a different way each time. After a drop the lost health bar stays white, then shatters one beat later. | Backlog C | She slides back over 90 ms; the bar just empties | Three quarters of the way back on the first frame; the bar breaks. Blind reviewer preferred both | Medium to high |
+| Energy and build | A bigger energy meter, and once it is full a bar that fills over the last 16 beats and ends exactly at the drop. The words are "Build coming", then "Build". | Backlog D | Reviewer on G: "A small FULL... Slow to notice, and I wouldn't know what is coming"; time to the big moment: "No idea" | "Seen instantly"; read the bar as two thirds, then three quarters full | High |
+| First-fight tips | One sentence at a time about what you are doing now, and the key's name under the square, swelling as it closes and gold on the beat. Gone after one fight or on Skip. Turning the switch on again brings them back. | Backlog D | Reviewer on G's first screen: "Click one of two buttons, as a guess" | "Clear"; when to press: "Unmistakable". One doubt: a grey "SPACE" while waiting "could bait an early press" | High for a new player, no effect after the first fight |
+| Result card | Combos finished, presses perfect, drops landed, longest streak. The check plays a fight and compares all four numbers. | Backlog D | "I won with under half health. Nothing else." | Read back all four numbers | High |
 
 ## Checked and left alone
 

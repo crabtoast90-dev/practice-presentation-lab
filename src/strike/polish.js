@@ -9,6 +9,9 @@ export const SWITCHES = [
   { id: 'drop', name: 'Hero in the light', what: 'The flash of a finisher is held back from the hero, so you see her land it' },
   { id: 'enemy', name: 'She feels it', what: 'A sharper flinch on every hit, and her health bar shatters on each drop' },
   { id: 'loops', name: 'Fresh repeats', what: 'When the song repeats a phrase, it comes back dressed differently each time' },
+  { id: 'meter', name: 'Energy and build', what: 'A bigger energy meter, and a road to the drop once the energy is full' },
+  { id: 'guide', name: 'First-fight tips', what: 'One short tip at a time in your first fight, then never again' },
+  { id: 'result', name: 'Result card', what: 'Combos, perfects and drops at the end of a fight' },
   { id: 'skip', name: 'Record skip', what: 'A missed press scratches the record (Kelly\'s idea)' },
   { id: 'ends', name: 'Start, win, loss', what: 'A count-in, a victory phrase in the song\'s own notes, and a loss that winds the song down' },
 ];

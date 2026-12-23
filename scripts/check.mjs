@@ -702,6 +702,18 @@ async function strike(name, opts, touch) {
     }
     await start(`?test&noguide&v=${ver}`); for (let i = 0; i < 40 && (await S()).phase === 'choose'; i++) await combo('three', [null]); if ((await S()).over !== 'loss') fail(`${ver}: never pressing did not lose`);
     await click('[data-v=F]'); await adv(300); await page.waitForFunction(() => window.__game.state().phase === 'choose'); if ((await S()).rules.enemyHp !== D.flow2.F.rules.enemy.hp || (await page.locator('#barE u').count()) || (await page.locator('#energy b').count()) !== 5) fail(`switching from ${ver} to F kept its rules or meters`); }
+  // H: help for a first fight. The tips show, follow what the player does, go for good after one fight or on Skip, and never catch a press; the road to the drop fills; the result card counts right
+  if (part('polish')) {
+    const vis = (q) => page.locator(q).isVisible(), forget = () => page.evaluate(() => localStorage.removeItem('strike.learned')).catch(() => {});
+    await start('?test&v=H'); await forget(); await start('?test&v=H'); await adv(600); if (!(await vis('#tip'))) fail('H: no tip at the start of a first fight'); await shot(page, name, 'H-tip');
+    const D2 = { three: [0, 0, 0], five: [0, 0, 0, 0, 0] }; let n = 0, whole = 0, hits = 0, due = 0, road = 0, run = 0, best = 0;
+    for (; n < 45 && (await S()).phase === 'choose'; n++) { const id = n % 3 === 1 ? 'five' : 'three', s0 = await S(), aims = [...D2[id]]; if (n === 3) aims[1] = null; if (s0.bigNow.some(Boolean)) { await adv(17); if (await vis('#road')) road++; else fail(`H: the build is on at combo ${n} and the road to the drop is not there`); }
+      const r = await combo(id, aims, null); if (!r) break; for (const x of aims) { due++; if (x === null) break; hits++; } if (r.complete) { whole++; run++; best = Math.max(best, run); } else run = 0; }
+    await adv(500); if (!road) fail('H: the road to the drop never showed'); if (await vis('#tip')) fail('H: a tip is still up after the fight'); const card = (await page.locator('#card b').allTextContents()).map((x) => x.replace(/\s/g, '')); if (card.join() !== [`${whole}/${n}`, `${Math.floor((100 * hits) / due)}%`, '6/6', `${best}`].join()) fail(`H: the result card says ${card.join()}, the fight was ${whole}/${n}, best run ${best}`); await shot(page, name, 'H-card');
+    await page.keyboard.press('Enter'); await adv(2000); if (await vis('#card') || await vis('#tip')) fail('H: the card or a tip is there in the second fight');
+    await forget(); await start('?test&v=H'); await adv(600); await click('#tip button'); await adv(50); if (await vis('#tip')) fail('H: Skip tips did not work'); await start('?test&v=H'); await adv(600); if (await vis('#tip')) fail('H: tips came back after Skip');
+    await start('?test&v=G'); await adv(50); if (await vis('#tip') || await vis('#road') || await vis('#card')) fail('G shows something that belongs to H'); summaries.push(`[${name}] strike: H first fight: tips, road and card fine, ${whole} of ${n} combos on the card`);
+  }
   // ---- real time, real sound
   if (part('real')) {
   // F: a song that fails to load says so and can be tried again; switching version just after choosing leaves only one song playing
