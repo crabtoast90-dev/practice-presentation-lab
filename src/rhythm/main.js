@@ -48,7 +48,7 @@ function robot(skill, seed) { const r = rng(seed), out = []; player(notes, skill
 
 // ---- the cards
 const card = (html) => { $('card').innerHTML = html; $('panel').hidden = false; }, on = (id, fn) => { $(id).onclick = fn; };
-const keysLine = () => (touch ? 'Tap the four lanes.' : 'Keys: <kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd>, one per hero.');
+const keysLine = () => (touch ? 'Tap the four lanes.' : 'Keys, one per hero: <kbd>A</kbd><kbd>S</kbd><kbd>W</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>↓</kbd><kbd>↑</kbd><kbd>→</kbd>. Use either, or both hands.');
 function gate() {
   phase = 'gate'; card(`<h1>Rhythm fight</h1><p>Notes rise to the targets. Hit each one on the beat and that hero attacks. ${keysLine()}</p><p>A <b>build</b> brings more notes. Play it cleanly and the whole party lands a bigger move on the drop. The tall gauge by the lanes shows which move you have earned so far. Then you get a few seconds without notes, so watch it.</p><p>Missed notes let ${D.boss.name} hit back. He has five health bars, one for each drop: empty them all by the end of the song.${touch ? '' : ' <kbd>Esc</kbd>pauses.'}</p><div class="row"><button class="go" id="first">Timing check, then fight</button><button id="skip">${offset ? `Fight (timing saved: ${Math.round(offset)} ms)` : 'Skip the check'}</button></div>`);
   on('first', () => unlock(() => calibrate(true))); on('skip', () => unlock(begin));
@@ -78,11 +78,12 @@ function pause() { if (phase !== 'play') return; T0 = T(); phase = 'paused'; A.p
 
 // ---- input
 const stampOf = (e) => (TEST ? vt : e.timeStamp > 0 && Math.abs(performance.now() - e.timeStamp) < 1000 ? e.timeStamp : performance.now());
+const laneOf = (code) => D.keys.findIndex((k) => k.includes(code));
 addEventListener('keydown', (e) => {
-  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const l = D.keys.indexOf(e.code); if (phase === 'calib' && cal && !cal.done && e.code !== 'Escape' && e.code !== 'Tab') { e.preventDefault(); return tapCal(stampOf(e)); }
+  const l = laneOf(e.code); if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) { if (e.repeat && l >= 0) e.preventDefault(); return; } if (phase === 'calib' && cal && !cal.done && e.code !== 'Escape' && e.code !== 'Tab') { e.preventDefault(); return tapCal(stampOf(e)); }
   if (e.code === 'Escape' && phase === 'calib') return $('quit')?.click(); if (e.code === 'Escape') return phase === 'paused' ? $('go')?.click() : pause(); if (l < 0) return; e.preventDefault(); V.held(l, true); pressLane(l, T(stampOf(e)), stampOf(e));
 });
-addEventListener('keyup', (e) => { const l = D.keys.indexOf(e.code); if (l >= 0) V.held(l, false); }); addEventListener('blur', () => { for (let l = 0; l < 4; l++) V.held(l, false); });
+addEventListener('keyup', (e) => { const l = laneOf(e.code); if (l >= 0) V.held(l, false); }); addEventListener('blur', () => { for (let l = 0; l < 4; l++) V.held(l, false); });
 const fingers = new Map(); $('cv').addEventListener('pointerdown', (e) => { e.preventDefault(); if (e.pointerType === 'touch') touch = true; const l = V.laneAt(e.clientX, e.clientY, e.pointerType === 'touch'); if (l < 0) return; fingers.set(e.pointerId, l); V.held(l, true); pressLane(l, T(stampOf(e)), stampOf(e)); });
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, (e) => { const l = fingers.get(e.pointerId); if (l !== undefined) { V.held(l, false); fingers.delete(e.pointerId); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden && !TEST) pause(); });

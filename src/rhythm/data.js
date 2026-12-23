@@ -30,7 +30,8 @@ export const RHYTHM = {
   stats: { even: { name: 'Even fight', atk: 1, hp: 1, def: 1 }, over: { name: 'Over-levelled', atk: 1.3, hp: 1.3, def: 1.3 } },
 
   // ---- the party: one unit per lane
-  keys: ['KeyD', 'KeyF', 'KeyJ', 'KeyK'], keyNames: ['D', 'F', 'J', 'K'],
+  // left, down, up, right, as in Dance Dance Revolution; both sets of keys always work
+  keys: [['KeyA', 'ArrowLeft'], ['KeyS', 'ArrowDown'], ['KeyW', 'ArrowUp'], ['KeyD', 'ArrowRight']], keyNames: ['A', 'S', 'W', 'D'], arrows: [180, 90, -90, 0],
   party: [
     { name: 'Vesper', kind: 'mage', color: '#B58CFF', coat: 268, cape: 325, hair: null },
     { name: 'Wren', kind: 'sword', color: '#5CC8FF', coat: 205, cape: null, hair: 225 },
