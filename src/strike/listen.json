@@ -1,0 +1,302 @@
+{
+ "five": {
+  "length": 108.6,
+  "marks": [
+   {
+    "t": 0.0,
+    "len": 9.6,
+    "kind": "wait",
+    "song": 1,
+    "label": "Fight starts",
+    "skip": false
+   },
+   {
+    "t": 9.6,
+    "len": 3.2,
+    "kind": "combo",
+    "song": 1,
+    "label": "Combo 1",
+    "skip": false,
+    "presses": [
+     11.2,
+     12.0,
+     12.8
+    ]
+   },
+   {
+    "t": 12.8,
+    "len": 12.8,
+    "kind": "drop",
+    "song": 1,
+    "label": "Drop 1",
+    "skip": false,
+    "enemy": 17.6
+   },
+   {
+    "t": 25.6,
+    "len": 3.2,
+    "kind": "wait",
+    "song": 1,
+    "label": "Choosing",
+    "skip": true
+   },
+   {
+    "t": 28.8,
+    "len": 4.8,
+    "kind": "combo",
+    "song": 2,
+    "label": "Combo 2",
+    "skip": true,
+    "presses": [
+     31.6,
+     32.4,
+     32.8,
+     33.2,
+     33.6
+    ]
+   },
+   {
+    "t": 33.6,
+    "len": 12.8,
+    "kind": "drop",
+    "song": 2,
+    "label": "Drop 2",
+    "skip": false,
+    "enemy": 38.4
+   },
+   {
+    "t": 46.4,
+    "len": 6.4,
+    "kind": "wait",
+    "song": 2,
+    "label": "Choosing",
+    "skip": true
+   },
+   {
+    "t": 52.8,
+    "len": 3.2,
+    "kind": "combo",
+    "song": 3,
+    "label": "Combo 3",
+    "skip": true,
+    "presses": [
+     54.4,
+     55.2,
+     56.0
+    ]
+   },
+   {
+    "t": 56.0,
+    "len": 9.6,
+    "kind": "drop",
+    "song": 3,
+    "label": "Drop 3, cut short",
+    "skip": false,
+    "enemy": 60.8
+   },
+   {
+    "t": 65.6,
+    "len": 3.2,
+    "kind": "combo",
+    "song": 4,
+    "label": "Combo 4",
+    "skip": true,
+    "presses": [
+     67.2,
+     68.0,
+     68.8
+    ]
+   },
+   {
+    "t": 68.8,
+    "len": 12.8,
+    "kind": "drop",
+    "song": 4,
+    "label": "Drop 4",
+    "skip": false,
+    "enemy": 73.6
+   },
+   {
+    "t": 81.6,
+    "len": 6.4,
+    "kind": "wait",
+    "song": 4,
+    "label": "Choosing",
+    "skip": true
+   },
+   {
+    "t": 88.0,
+    "len": 4.8,
+    "kind": "combo",
+    "song": 5,
+    "label": "Combo 5",
+    "skip": true,
+    "presses": [
+     90.8,
+     91.6,
+     92.0,
+     92.4,
+     92.8
+    ]
+   },
+   {
+    "t": 92.8,
+    "len": 12.8,
+    "kind": "drop",
+    "song": 5,
+    "label": "Final drop",
+    "skip": false
+   }
+  ]
+ },
+ "one": {
+  "length": 116.6,
+  "marks": [
+   {
+    "t": 0.0,
+    "len": 9.6,
+    "kind": "wait",
+    "song": 4,
+    "label": "Fight starts",
+    "skip": false
+   },
+   {
+    "t": 9.6,
+    "len": 3.2,
+    "kind": "combo",
+    "song": 1,
+    "label": "Combo 1",
+    "skip": true,
+    "presses": [
+     11.2,
+     12.0,
+     12.8
+    ]
+   },
+   {
+    "t": 12.8,
+    "len": 12.8,
+    "kind": "drop",
+    "song": 1,
+    "label": "Drop 1",
+    "skip": false,
+    "enemy": 17.6
+   },
+   {
+    "t": 25.6,
+    "len": 3.2,
+    "kind": "wait",
+    "song": 1,
+    "label": "Choosing",
+    "skip": true
+   },
+   {
+    "t": 28.8,
+    "len": 4.8,
+    "kind": "combo",
+    "song": 2,
+    "label": "Combo 2",
+    "skip": true,
+    "presses": [
+     31.6,
+     32.4,
+     32.8,
+     33.2,
+     33.6
+    ]
+   },
+   {
+    "t": 33.6,
+    "len": 12.8,
+    "kind": "drop",
+    "song": 2,
+    "label": "Drop 2",
+    "skip": true,
+    "enemy": 38.4
+   },
+   {
+    "t": 46.4,
+    "len": 6.4,
+    "kind": "wait",
+    "song": 2,
+    "label": "Choosing",
+    "skip": true
+   },
+   {
+    "t": 52.8,
+    "len": 3.2,
+    "kind": "combo",
+    "song": 3,
+    "label": "Combo 3",
+    "skip": true,
+    "presses": [
+     54.4,
+     55.2,
+     56.0
+    ]
+   },
+   {
+    "t": 56.0,
+    "len": 6.4,
+    "kind": "drop",
+    "song": 3,
+    "label": "Drop 3, cut short",
+    "skip": false,
+    "enemy": 60.8
+   },
+   {
+    "t": 62.4,
+    "len": 3.2,
+    "kind": "combo",
+    "song": 4,
+    "label": "Combo 4",
+    "skip": true,
+    "presses": [
+     64.0,
+     64.8,
+     65.6
+    ]
+   },
+   {
+    "t": 65.6,
+    "len": 12.8,
+    "kind": "drop",
+    "song": 4,
+    "label": "Drop 4",
+    "skip": false,
+    "enemy": 70.4
+   },
+   {
+    "t": 78.4,
+    "len": 6.4,
+    "kind": "wait",
+    "song": 4,
+    "label": "Choosing",
+    "skip": true
+   },
+   {
+    "t": 84.8,
+    "len": 4.8,
+    "kind": "combo",
+    "song": 5,
+    "label": "Combo 5",
+    "skip": true,
+    "presses": [
+     87.6,
+     88.4,
+     88.8,
+     89.2,
+     89.6
+    ]
+   },
+   {
+    "t": 89.6,
+    "len": 24.0,
+    "kind": "drop",
+    "song": 5,
+    "label": "Final drop",
+    "skip": false
+   }
+  ]
+ }
+}

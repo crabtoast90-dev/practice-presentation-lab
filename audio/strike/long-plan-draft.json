@@ -1,0 +1,88 @@
+{
+ "base": [
+  "melodic dubstep and future bass, 150 BPM",
+  "E major and C sharp minor",
+  "instrumental, no vocals",
+  "heroic anime boss fight music",
+  "strict 4/4 locked to a click at exactly 150 BPM",
+  "tight punchy drums",
+  "polished loud commercial game mix"
+ ],
+ "avoid": [
+  "vocals",
+  "tempo change",
+  "key change",
+  "ambient breakdown",
+  "silence",
+  "fade out",
+  "rubato",
+  "half-tempo intro"
+ ],
+ "ref": {
+  "file": "audio/strike/edm-raw/dub.mp3",
+  "start_ms": 12900,
+  "end_ms": 25700,
+  "strength": "medium"
+ },
+ "sections": [
+  [
+   "Groove 1",
+   8,
+   [
+    "driving steady groove, full drums and bass from the first beat",
+    "crisp synth plucks, no lead melody",
+    "medium energy"
+   ],
+   "high"
+  ],
+  [
+   "Build 1",
+   4,
+   [
+    "build-up that keeps getting louder and fuller",
+    "drums and bass never stop",
+    "accelerating snare roll, rising synth"
+   ],
+   "high"
+  ],
+  [
+   "Drop A",
+   8,
+   [
+    "huge beat drop",
+    "bright heroic supersaw lead melody",
+    "sidechained wide chords, heavy bass"
+   ],
+   "high"
+  ],
+  [
+   "Groove 2",
+   4,
+   [
+    "driving groove straight after the drop, still high energy",
+    "full drums and bass, arpeggiated synth, no lead melody"
+   ],
+   "high"
+  ],
+  [
+   "Build 2",
+   4,
+   [
+    "build-up that keeps getting louder and fuller, a new rising riff",
+    "drums and bass never stop",
+    "accelerating snare roll"
+   ],
+   "high"
+  ],
+  [
+   "Drop B",
+   8,
+   [
+    "a different, harder beat drop with a new rhythm and no lead melody from before",
+    "aggressive growling bass call and response, chopped synth stabs",
+    "heavier drums, higher energy than the first drop"
+   ],
+   "medium"
+  ]
+ ]
+}

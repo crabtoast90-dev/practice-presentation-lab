@@ -671,6 +671,20 @@ async function strike(name, opts, touch) {
   await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 20000 }); await click('[data-v=D]'); await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 20000 }); await click('#mute'); await page.evaluate(() => { window.__peak = 0; }); await page.waitForTimeout(900); const own = await page.evaluate(() => window.__peak); if (!(own > 0.03)) fail('version D: her track made no sound'); if (own > 1.05) fail('version D: clipped');
   await context.close();
 }
+// The listening test (listen.html): both recordings load and play, the timeline follows, jumping and switching work.
+async function listenPage(name, opts, touch) {
+  const ctx = await browser.newContext(opts), page = await ctx.newPage(), bad = (m) => failures.push(`[${name}] listen: ${m}`);
+  page.on('pageerror', (e) => bad(e.message)); page.on('console', (m) => m.type() === 'error' && bad(m.text())); page.on('response', (r) => r.status() >= 400 && bad(`${r.status()} ${r.url()}`));
+  await page.goto(new URL('listen.html', base).href); const S = () => page.evaluate(() => window.__listen.state()), tap = (q) => (touch ? page.tap(q) : page.click(q));
+  for (const v of ['one', 'five']) {
+    if ((await S()).which !== v) await tap(`[data-k=${v}]`); await page.waitForFunction(() => window.__listen.au.readyState >= 2, null, { timeout: 20000 });
+    if ((await S()).paused) await tap('#play'); const box = await page.locator('#line').boundingBox(); await page.mouse.click(box.x + box.width * 0.9, box.y + 40); await page.waitForTimeout(1500);
+    const s = await S(), len = await page.evaluate(() => window.__listen.au.duration); if (s.paused || s.t < len * 0.9 || s.label !== 'Final drop') bad(`${v}: after jumping near the end it showed ${JSON.stringify(s)}`); await shot(page, name, `listen-${v}`);
+  }
+  await tap('#hits'); await page.waitForTimeout(800); const s = await S(); if (s.hits || s.t < 80) bad(`hit sounds off lost the place: ${JSON.stringify(s)}`);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) bad('the page scrolls sideways'); await ctx.close();
+}
+if (want('strike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await listenPage(name, opts, touch);
 if (want('strike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await strike(`${name}-strike`, opts, touch);
 
 // The two sprite pages: every sheet plays every animation, the battlefield's art switch keeps the fight going, blows land on the drawn hit frame.

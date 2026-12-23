@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strike listening test: one fight, five drops</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/src/strike/listen.css">
+</head>
+<body>
+<main>
+  <header><a href="strike.html">Strike</a><h1>One fight, five drops</h1></header>
+  <p>A recorded fight, not a playable one. The bars show what the player is doing. Click anywhere on them to jump.</p>
+  <div class="row" id="which" role="group" aria-label="Recording"></div>
+  <p id="about"></p>
+  <div id="now"><b>Ready</b><span></span></div>
+  <div id="line"></div>
+  <div class="row"><button id="play">Play</button><button id="hits" aria-pressed="true">Hit sounds on</button><span id="time">0:00</span></div>
+  <ul id="key"><li class="wait">Choosing</li><li class="combo">Combo: the build-up</li><li class="drop">Drop: the finisher landed</li><li class="skip">The song skips here</li></ul>
+</main>
+<script type="module" src="/src/strike/listen.js"></script>
+</body>
+</html>

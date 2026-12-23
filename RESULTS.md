@@ -347,6 +347,11 @@ E, it builds (round 3) | 4.1 | not asked | ~$0.06 fal
 
 The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
 
+Listening test (listen.html, 2026-12-23): a recorded fight with five combos and five different drops, two ways. Not yet judged by Brian. Cost ~$2.08 fal.
+- One long song (Lyria 3.5, $0.10): five drops with different melodies (likeness 0.21 to 0.56 on a scale where a repeat scores 0.7 to 0.9), one key.
+- Five songs in one tempo and matching keys, one per energy level: likeness 0.20 to 0.43.
+- Every join in both is within about 10 ms of the beat. The AI listener found the five songs less joined-up than the one song, but its scores swung from 7 to 2 on nearly the same file, so it was not used to decide.
+
 Brian on E (2026-12-23), 4.1:
 - "I actually liked the energy bar visualization you added and think this would be cool for gameplay, you could get more powerful as the energy escalates to match the music."
 - "The dimming of the music during the combo was too much and really hurt the feeling of the energy building/escalating."
