@@ -48,10 +48,72 @@ date | service | what | credits | running credits
 2026-12-21 | Atlas | 2 draft 3D scenes at $0.50 | $1.00 | Atlas $1.00
 2026-12-21 | Atlas | 1 high-quality 3D scene | $5.00 | Atlas $6.00
 2026-12-21 | Atlas | 2 camera reads, 36 generated views (4 requests), 1 solid-model export | price not published and not reported by the service | Atlas $6.00 + these; my pessimistic guess for the whole Atlas test is at most ~$15.75; real figure at https://atlas.worldlabs.ai/settings/usage/developer
-2026-12-22 | fal | Atlas test 2: 4 concept paintings, 2 per scene (Nano Banana 3: $0.067, $0.068, $0.069, $0.068) | $0.272 | fal ~$14.85
+2026-12-22 | fal | Atlas test 2: 4 concept paintings, 2 per scene (Nano Banana 3: $0.067, $0.068, $0.069, $0.068) | $0.272 | fal ~$12.88
 2026-12-22 | Atlas | Atlas test 2: 2 draft 3D scenes (city, valley) at $0.50 | $1.00 | Atlas $7.00
 2026-12-22 | Atlas | Atlas test 2: 2 high-quality 3D scenes (city, valley) at $5.00 | $10.00 | Atlas $17.00
 2026-12-22 | Atlas | Atlas test 2: 2 camera reads, 48 generated views (4 requests) | price not published and not reported by the service | Atlas $17.00 + these; this test's priced part is $11.00 of its $15 cap
+2026-12-23 | fal | Sprite test, call 1: route 1 reference, pixel (ref-pixel-a1) (Nano Banana 3 Edit) | $0.052 | this test $0.05 · fal ~$12.93
+2026-12-23 | fal | Sprite test, call 2: route 1 reference, drawn (ref-smooth-a1) (Nano Banana 3 Edit) | $0.050 | this test $0.10 · fal ~$12.98
+2026-12-23 | fal | Sprite test, call 3: drawn smooth idle (smooth-idle-a1) (Nano Banana 3 Edit) | $0.052 | this test $0.15 · fal ~$13.03
+2026-12-23 | fal | Sprite test, call 4: drawn smooth flinch (smooth-flinch-a1) (Nano Banana 3 Edit) | $0.057 | this test $0.21 · fal ~$13.09
+2026-12-23 | fal | Sprite test, call 5: drawn smooth defeat (smooth-defeat-a1) (Nano Banana 3 Edit) | $0.079 | this test $0.29 · fal ~$13.17
+2026-12-23 | fal | Sprite test, call 6: repaint smooth idle (smooth-idle-a1) (Nano Banana 3 Edit) | $0.076 | this test $0.37 · fal ~$13.25
+2026-12-23 | fal | Sprite test, call 7: drawn smooth walk (smooth-walk-a1) (Nano Banana 3 Edit) | $0.088 | this test $0.45 · fal ~$13.33
+2026-12-23 | fal | Sprite test, call 8: repaint smooth walk (smooth-walk-a1) (Nano Banana 3 Edit) | $0.077 | this test $0.53 · fal ~$13.41
+2026-12-23 | fal | Sprite test, call 9: drawn smooth attack (smooth-attack-a1) (Nano Banana 3 Edit) | $0.087 | this test $0.62 · fal ~$13.50
+2026-12-23 | fal | Sprite test, call 10: repaint smooth attack (smooth-attack-a1) (Nano Banana 3 Edit) | $0.076 | this test $0.69 · fal ~$13.57
+2026-12-23 | fal | Sprite test, call 11: repaint smooth flinch (smooth-flinch-a1) (Nano Banana 3 Edit) | $0.059 | this test $0.75 · fal ~$13.63
+2026-12-23 | fal | Sprite test, call 12: repaint smooth defeat (smooth-defeat-a1) (Nano Banana 3 Edit) | $0.076 | this test $0.83 · fal ~$13.71
+2026-12-23 | fal | Sprite test, call 13: anime hero reference (ref-a2) (Nano Banana 3 Edit) | $0.053 | this test $0.88 · fal ~$13.76
+2026-12-23 | fal | Sprite test, call 14: anime hero reference (ref-a1) (Nano Banana 3 Edit) | $0.065 | this test $0.95 · fal ~$13.83
+2026-12-23 | fal | Sprite test, call 15: anime idle (idle-a1) (Nano Banana 3 Edit) | $0.065 | this test $1.01 · fal ~$13.89
+2026-12-23 | fal | Sprite test, call 16: drawn smooth walk (smooth-walk-a2) (Nano Banana 3 Edit) | $0.086 | this test $1.10 · fal ~$13.98
+2026-12-23 | fal | Sprite test, call 17: anime attack (attack-a1) (Nano Banana 3 Edit) | $0.079 | this test $1.18 · fal ~$14.06
+2026-12-23 | fal | Sprite test, call 18: anime walk (walk-a1) (Nano Banana 3 Edit) | $0.088 | this test $1.26 · fal ~$14.14
+2026-12-23 | fal | Sprite test, call 19: repaint smooth idle (smooth-idle-a2) (Nano Banana 3 Edit) | $0.058 | this test $1.32 · fal ~$14.20
+2026-12-23 | fal | Sprite test, call 20: repaint smooth defeat (smooth-defeat-a2) (Nano Banana 3 Edit) | $0.071 | this test $1.39 · fal ~$14.27
+2026-12-23 | fal | Sprite test, call 21: repaint smooth attack (smooth-attack-a2) (Nano Banana 3 Edit) | $0.085 | this test $1.48 · fal ~$14.36
+2026-12-23 | fal | Sprite test, call 22: drawn pixel attack (pixel-attack-a1) (Nano Banana 3 Edit) | $0.081 | this test $1.56 · fal ~$14.44
+2026-12-23 | fal | Sprite test, call 23: anime defeat (defeat-a1) (Nano Banana 3 Edit) | $0.076 | this test $1.63 · fal ~$14.51
+2026-12-23 | fal | Sprite test, call 24: drawn pixel idle (pixel-idle-a1) (Nano Banana 3 Edit) | $0.053 | this test $1.69 · fal ~$14.57
+2026-12-23 | fal | Sprite test, call 25: drawn pixel flinch (pixel-flinch-a1) (Nano Banana 3 Edit) | $0.051 | this test $1.74 · fal ~$14.62
+2026-12-23 | fal | Sprite test, call 26: drawn pixel defeat (pixel-defeat-a1) (Nano Banana 3 Edit) | $0.075 | this test $1.81 · fal ~$14.69
+2026-12-23 | fal | Sprite test, call 27: drawn pixel walk (pixel-walk-a1) (Nano Banana 3 Edit) | $0.085 | this test $1.90 · fal ~$14.78
+2026-12-23 | fal | Sprite test, call 28: anime walkB (walkB-a1) (Nano Banana 3 Edit) | $0.081 | this test $1.98 · fal ~$14.86
+2026-12-23 | fal | Sprite test, call 29: drawn smooth-walkB (smooth-walkB-a1) (Nano Banana 3 Edit) | $0.137 | this test $2.12 · fal ~$15.00
+2026-12-23 | fal | Sprite test, call 30: anime flinch (flinch-a1) (Nano Banana 3 Edit) | $0.060 | this test $2.18 · fal ~$15.06
+2026-12-23 | fal | Sprite test, call 31: mage repaint walk (walk-a1) (Nano Banana 3 Edit) | $0.078 | this test $2.26 · fal ~$15.14
+2026-12-23 | fal | Sprite test, call 32: repaint smooth run (smooth-run-a1) (Nano Banana 3 Edit) | $0.077 | this test $2.33 · fal ~$15.21
+2026-12-23 | fal | Sprite test, call 33: mage repaint idle (idle-a1) (Nano Banana 3 Edit) | $0.058 | this test $2.39 · fal ~$15.27
+2026-12-23 | fal | Sprite test, call 34: mage repaint defeat (defeat-a1) (Nano Banana 3 Edit) | $0.079 | this test $2.47 · fal ~$15.35
+2026-12-23 | fal | Sprite test, call 35: mage repaint flinch (flinch-a1) (Nano Banana 3 Edit) | $0.065 | this test $2.53 · fal ~$15.41
+2026-12-23 | fal | Sprite test, call 36: mage repaint attack (attack-a1) (Nano Banana 3 Edit) | $0.082 | this test $2.62 · fal ~$15.50
+2026-12-23 | fal | Sprite test, call 37: mage repaint run (run-a1) (Nano Banana 3 Edit) | $0.088 | this test $2.70 · fal ~$15.58
+2026-12-23 | fal | Sprite test, call 38: anime walk guided (walk-g1) (Nano Banana 3 Edit) | $0.108 | this test $2.81 · fal ~$15.69
+2026-12-23 | fal | Sprite test, call 39: mage repaint defeat (defeat-a2) (Nano Banana 3 Edit) | $0.084 | this test $2.90 · fal ~$15.78
+2026-12-23 | fal | Sprite test, call 40: anime run guided (run-g1) (Nano Banana 3 Edit) | $0.116 | this test $3.01 · fal ~$15.89
+2026-12-23 | fal | Sprite test, call 41: mage repaint walk (walk-a2) (Nano Banana 3 Edit) | $0.081 | this test $3.09 · fal ~$15.97
+2026-12-23 | fal | Sprite test, call 42: repaint smooth walk (smooth-walk-a2) (Nano Banana 3 Edit) | $0.083 | this test $3.18 · fal ~$16.06
+2026-12-23 | fal | Sprite test, call 43: drawn mage reference, drawn (ref-smooth) (Nano Banana 3 Edit) | $0.057 | this test $3.23 · fal ~$16.11
+2026-12-23 | fal | Sprite test, call 44: drawn mage reference, pixel (ref-pixel) (Nano Banana 3 Edit) | $0.050 | this test $3.28 · fal ~$16.16
+2026-12-23 | fal | Sprite test, call 45: anime mage reference (ref-a1) (Nano Banana 3 Edit) | $0.071 | this test $3.35 · fal ~$16.23
+2026-12-23 | fal | Sprite test, call 46: drawn mage pixel idle (pixel-idle-a1) (Nano Banana 3 Edit) | $0.051 | this test $3.40 · fal ~$16.28
+2026-12-23 | fal | Sprite test, call 47: drawn mage smooth idle (smooth-idle-a1) (Nano Banana 3 Edit) | $0.052 | this test $3.46 · fal ~$16.34
+2026-12-23 | fal | Sprite test, call 48: anime-mage idle (idle-a1) (Nano Banana 3 Edit) | $0.054 | this test $3.51 · fal ~$16.39
+2026-12-23 | fal | Sprite test, call 49: drawn mage pixel walk (pixel-walk-a1) (Nano Banana 3 Edit) | $0.088 | this test $3.60 · fal ~$16.48
+2026-12-23 | fal | Sprite test, call 50: anime-mage walk (walk-a1) (Nano Banana 3 Edit) | $0.095 | this test $3.69 · fal ~$16.57
+2026-12-23 | fal | Sprite test, call 51: drawn mage smooth walk (smooth-walk-a1) (Nano Banana 3 Edit) | $0.090 | this test $3.78 · fal ~$16.66
+2026-12-23 | fal | Sprite test, call 52: drawn mage smooth attack (smooth-attack-a1) (Nano Banana 3 Edit) | $0.085 | this test $3.87 · fal ~$16.75
+2026-12-23 | fal | Sprite test, call 53: anime-mage attack (attack-a1) (Nano Banana 3 Edit) | $0.073 | this test $3.94 · fal ~$16.82
+2026-12-23 | fal | Sprite test, call 54: drawn mage pixel attack (pixel-attack-a1) (Nano Banana 3 Edit) | $0.067 | this test $4.01 · fal ~$16.89
+2026-12-23 | fal | Sprite test, call 55: drawn mage pixel flinch (pixel-flinch-a1) (Nano Banana 3 Edit) | $0.053 | this test $4.06 · fal ~$16.94
+2026-12-23 | fal | Sprite test, call 56: anime-mage flinch (flinch-a1) (Nano Banana 3 Edit) | $0.057 | this test $4.12 · fal ~$17.00
+2026-12-23 | fal | Sprite test, call 57: drawn mage smooth flinch (smooth-flinch-a1) (Nano Banana 3 Edit) | $0.065 | this test $4.18 · fal ~$17.06
+2026-12-23 | fal | Sprite test, call 58: drawn mage pixel defeat (pixel-defeat-a1) (Nano Banana 3 Edit) | $0.074 | this test $4.26 · fal ~$17.14
+2026-12-23 | fal | Sprite test, call 59: drawn mage smooth defeat (smooth-defeat-a1) (Nano Banana 3 Edit) | $0.078 | this test $4.34 · fal ~$17.22
+2026-12-23 | fal | Sprite test, call 60: drawn pixel defeat (pixel-defeat-a2) (Nano Banana 3 Edit) | $0.075 | this test $4.41 · fal ~$17.29
+2026-12-23 | fal | Sprite test, call 61: anime-mage defeat (defeat-a1) (Nano Banana 3 Edit) | $0.097 | this test $4.51 · fal ~$17.39
+2026-12-23 | fal | Sprite test, call 62: repaint smooth defeat (smooth-defeat-a3) (Nano Banana 3 Edit) | $0.081 | this test $4.59 · fal ~$17.47
 2026-12-23 | fal | Strike test: MiniMax Music 2.6, 3 tries (tempo drifted, not used) | $0.45 | strike $0.45
 2026-12-23 | fal | Strike test: Lyria 3 Pro, 5 tries at $0.08 (not used) | $0.40 | strike $0.85
 2026-12-23 | fal | Strike test: ACE-Step 1.5, 2 tries (tempo off, not used) | ~$0.10 | strike ~$0.95
@@ -61,4 +123,4 @@ date | service | what | credits | running credits
 2026-12-23 | fal | Strike test: ElevenLabs Sound Effects v3, 48 takes of single notes, drums and finishers | ~$0.15 | strike ~$1.68
 2026-12-23 | fal | Strike test: an audio model (Gemini) describing the tracks, notes and recordings of the page | ~$0.29 | strike ~$1.97
 
-**Totals:** fal ~$12.88 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$31.91 plus the unpriced Atlas calls. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$1.97 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6.
+**Totals:** fal ~$19.44 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$36.50 plus the unpriced Atlas calls. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$1.97 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used.

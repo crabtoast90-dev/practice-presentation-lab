@@ -1,0 +1,159 @@
+{
+ "unit": "mage-repaint",
+ "stand": 72,
+ "pixel": true,
+ "red": [
+  200,
+  240,
+  354,
+  0.33,
+  1.02
+ ],
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/sprites/mage/idle-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "guide": "hero/sprites/mage/guide-idle.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/mage-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/m3/frames.json",
+   "idx3d": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "loop": 1,
+   "ms": 230
+  },
+  "walk": {
+   "sheets": [
+    "hero/sprites/mage/walk-a2.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "guide": "hero/sprites/mage/guide-walk.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/mage-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/m3/frames.json",
+   "idx3d": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "loop": 1,
+   "ms": 95
+  },
+  "run": {
+   "sheets": [
+    "hero/sprites/mage/run-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "guide": "hero/sprites/mage/guide-run.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/mage-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/m3/frames.json",
+   "idx3d": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "loop": 1,
+   "ms": 70
+  },
+  "attack": {
+   "sheets": [
+    "hero/sprites/mage/attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "guide": "hero/sprites/mage/guide-attack.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/mage-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/m3/frames.json",
+   "idx3d": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "hit": 3,
+   "ms": [
+    110,
+    80,
+    260,
+    50,
+    150,
+    90,
+    80,
+    80
+   ]
+  },
+  "flinch": {
+   "sheets": [
+    "hero/sprites/mage/flinch-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "guide": "hero/sprites/mage/guide-flinch.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/mage-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/m3/frames.json",
+   "idx3d": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "ms": [
+    45,
+    120,
+    90,
+    80
+   ]
+  },
+  "defeat": {
+   "sheets": [
+    "hero/sprites/mage/defeat-a2.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "guide": "hero/sprites/mage/guide-defeat.webp",
+   "ns": "/tmp/claude-0/s/363565143730/scratchpad/w/ns/mage-3d-smooth-blue.json",
+   "frames3d": "/tmp/claude-0/s/363565143730/scratchpad/w/m3/frames.json",
+   "idx3d": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "ms": [
+    60,
+    55,
+    55,
+    55,
+    120,
+    70,
+    70,
+    400
+   ]
+  }
+ }
+}

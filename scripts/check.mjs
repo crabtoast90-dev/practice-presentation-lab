@@ -4,7 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas,strike   some groups only (add --no-build to share one build and run groups side by side)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,strike   some groups only (add --no-build to share one build and run groups side by side)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -642,6 +642,41 @@ async function strike(name, opts, touch) {
   await context.close();
 }
 if (want('strike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) await strike(`${name}-strike`, opts, touch);
+
+// The two sprite pages: every sheet plays every animation, the battlefield's art switch keeps the fight going, blows land on the drawn hit frame.
+async function spritePages(name, opts, phone) {
+  const context = await browser.newContext(opts), page = await context.newPage(), at = (q) => new URL(q, base).href;
+  page.on('console', (m) => { log.push(`[${name}] console.${m.type()}: ${m.text()}`); if (m.type() === 'error') failures.push(`[${name}] console.error: ${m.text()}`); });
+  page.on('pageerror', (e) => failures.push(`[${name}] page error: ${e.message}`));
+  page.on('response', (r) => { if (r.status() >= 400) failures.push(`[${name}] HTTP ${r.status()} ${r.url()}`); });
+  const ready = () => page.waitForFunction(() => window.__state?.().loaded, null, { timeout: 60000 }), limit = (what, ms) => { if (ms > TARGET.loadMs) failures.push(`[${name}] ${what} took ${(ms / 1000).toFixed(1)} s to load`); };
+  let t0 = Date.now(); await page.goto(at('sprites.html?manual')); await ready(); const l1 = Date.now() - t0; limit('side by side', l1);
+  const seen = await page.evaluate(() => { const m = {}; for (let i = 0; i < 110; i++) { window.__tick(1 / 30); for (const c of window.__state().cells) (m[c.sheet + ' ' + c.anim] ||= new Set()).add(c.frame); } return Object.entries(m).map(([k, v]) => [k, v.size]); });
+  for (const [k, n] of seen) if (n < 4) failures.push(`[${name}] ${k}: only ${n} different frames played`);
+  await page.evaluate(() => window.__tick(3.6 * 40 + 1.23 - (110 / 30)));
+  await page.screenshot({ path: join(OUT, `${name}-side-by-side.png`), fullPage: true });
+  await page.click('#big'); await page.evaluate(() => window.__tick(0)); await page.screenshot({ path: join(OUT, `${name}-side-by-side-larger.png`) });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) failures.push(`[${name}] side by side scrolls sideways`);
+  t0 = Date.now(); await page.goto(at('spritebattle.html?manual&seed=3')); await ready(); const l2 = Date.now() - t0; limit('battlefield', l2);
+  const run = (s) => page.evaluate((n) => { for (let i = 0; i < n; i++) window.__tick(1 / 60); return window.__state(); }, Math.round(s * 60));
+  let s = await run(4), t = s.t; await page.screenshot({ path: join(OUT, `${name}-battle-drawn.png`) });
+  for (const [what, sel] of [['pixel', '#gFin [data-v=pixel]'], ['repaint', '#gArt [data-v=repaint]'], ['3d', '#gArt [data-v="3d"]'], ['pose', '#gArt [data-v=pose]']]) {
+    const before = await page.evaluate(() => window.__state()); await page.click(sel); await page.waitForTimeout(300); await page.waitForLoadState('networkidle'); s = await page.evaluate(() => window.__state());
+    if (s.t !== before.t || JSON.stringify(s.units.map((u) => u.hp)) !== JSON.stringify(before.units.map((u) => u.hp))) failures.push(`[${name}] switching to ${what} changed the fight`);
+    if (what === 'pixel' ? s.opt.finish !== 'pixel' : s.opt.art !== what) failures.push(`[${name}] ${what} switch did nothing`);
+    s = await run(1.2); await page.screenshot({ path: join(OUT, `${name}-battle-${what}.png`) });
+  }
+  await page.click('#gArt [data-v=drawn]'); await page.waitForTimeout(300); s = await run(40);
+  if (!s.ends.length) failures.push(`[${name}] no winner after 45 s`); if (s.round < 2) failures.push(`[${name}] the next round did not start`);
+  const bad = s.hits.filter((h) => h.kind !== 'mage' && /^attack/.test(h.drew) && +h.drew.match(/attack(\d+)/)[1] !== +h.drew.split('/')[1]); if (bad.length) failures.push(`[${name}] ${bad.length} blows landed off the drawn hit frame: ${bad[0].drew}`);
+  const n1 = s.hits.length; await page.click('#gArt [data-v=anime]'); await page.waitForTimeout(500); await page.waitForLoadState('networkidle'); s = await run(3.3); await page.screenshot({ path: join(OUT, `${name}-battle-swordswomen.png`) });
+  if (!s.units.some((u) => u.kind === 'sword')) failures.push(`[${name}] swordswomen did not take the field`);
+  await page.goto(at('spritebattle.html')); await ready(); await page.waitForTimeout(4000); const live = await page.evaluate(() => window.__state());
+  if (live.t < 0.5) failures.push(`[${name}] battlefield is frozen when live`);
+  summaries.push(`[${name}] side by side ${(l1 / 1000).toFixed(1)} s, battlefield ${(l2 / 1000).toFixed(1)} s to load; ${seen.length} animations play; ${n1} blows, all on the drawn hit frame; art switch keeps the fight`);
+  notes.push(`[${name}] sprite battlefield runs at ${live.fps.toFixed(0)} fps (cloud, no graphics card)`); await context.close();
+}
+if (want('sprites')) for (const [name, [opts]] of Object.entries(DEVICES)) await spritePages(`${name}-sprites`, opts, name !== 'laptop');
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

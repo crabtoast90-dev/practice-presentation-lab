@@ -276,6 +276,41 @@ Brian: city "had some charm and more style to it than I expected. The quality I 
 
 Verdict (Brian): **Atlas is closed as an option for now.** "Evenfall v2 achieved superior scores in less time and with no cost. Atlas took much longer to generate a fraction of the playable space." Both scenes clear the 4.0 bar on looks, so colorful scenes are not the problem; the play space is. Each scene is a ~230 m2 patch that looks bigger than it is (streets and paths you can see but not enter), and close-ups smear.
 
+## Sprite pipeline test (2026-12-23)
+
+Question: can we make small 2D units with real frame-by-frame motion that clear 4.0 on a battlefield, at a cost and number of tries a whole cast can bear? Pages: `sprites.html` (side by side), `spritebattle.html` (5 against 5). Research: `RESEARCH-sprites.md`. fal spend $4.59 of $10, 62 calls.
+
+Unit, route, finish | Tries per kept animation | Cost with misses | Blind reviewer, before the last pass | Brian
+--- | --- | --- | --- | ---
+Knight, drawn frames, smooth | 1.4 (7 sheets for 5) | $0.64 | 3.7 | not yet scored
+Knight, drawn frames, pixel | 1.2 | $0.48 | 3.8 | not yet scored
+Knight, 3D render, smooth | no paid tries | $0 | 2.6 | not yet scored
+Knight, 3D render, pixel | no paid tries | $0 | 2.7 | not yet scored
+Knight, repainted 3D, smooth | 2.0 | $0.87 | 3.3 | not yet scored
+Knight, repainted 3D, pixel | converted from the smooth one | $0 more | 3.4 | not yet scored
+Anime swordswoman, drawn frames, pixel | 1.4 | $0.79 | 4.3 | not yet scored
+Mage, drawn frames, smooth | 1.0 | $0.43 | made after the review | not yet scored
+Mage, drawn frames, pixel | 1.0 | $0.38 | made after the review | not yet scored
+Anime mage, drawn frames, pixel | 1.0 | $0.45 | made after the review | not yet scored
+Dedicated sprite tool | skipped: every good one needs a sign-up | about $1 *(my estimate)* | - | -
+
+The repainted mage (made before the review) cost $0.62. The runs of the swordswoman and the repainted knight are a sixth animation, inside their cost.
+
+What we learned *(my read)*:
+- **Drawn frames win.** Once the prompts were settled, three new units came out on their first try, 15 of 15 sheets, about $0.40 to $0.45 each and roughly five minutes per unit, drawing time included.
+- One whole animation per picture keeps the character the same from frame to frame. Separate pictures would drift.
+- Slim anime proportions show motion better than the squat kit body: longer limbs, clearer poses, more room for cloth and hair.
+- The two finishes cost the same to draw. Pixel art hides small drift better.
+- The 3D render has the most accurate motion and costs nothing, but the kit's squat body and simple face look like a toy next to the painted field.
+
+What failed:
+- Walks: the image model draws the steps of a walk out of order. Four paid tries were spent asking for better legs before finding that reordering the frames fixes it for free.
+- Repainting the 3D frames: figures came back too big twice, and the helmet turned into a hood in two defeats. It needed the most tries for a middling look.
+- First 3D walk: the sword arm swung a big blade across the face. Holding that arm steady fixed it.
+- First defeat of the drawn pixel knight broke into noise and floated. Redrawn once.
+- The anime look by 3D render was not made: the kit body cannot give those proportions.
+- First battlefield: too many attacks at once made a pile. At most three swings and two casts now run together.
+
 ## Strike test (2026-12-23): music built into a timed-press attack
 
 https://crabtoast90-dev.github.io/practice-presentation-lab/strike.html
