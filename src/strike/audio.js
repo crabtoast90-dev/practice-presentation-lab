@@ -2,14 +2,14 @@
 // "Heard time": a sound asked for at audio time x is heard later by the machine's output delay. toHeard / toAudio convert
 // between the page clock (ms) and audio time so that what you HEAR lines up with what you see and when you press.
 // Silent mode (?test): nothing plays; every sound is written to the log with its time, so the check can read the score.
-const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop'], LAYERS = ['v_drums', 'v_bass', 'v_music', 'd_drums', 'd_bass', 'd_music', 'x_hat', 'x_arp', 'x_choir']; // the battle track; version D's song in two arrangements
+const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop'], LAYERS = ['v_drums', 'v_bass', 'v_music', 'd_drums', 'd_bass', 'd_music', 'x_hat', 'x_arp', 'x_choir'], LONG = ['f_song']; // the battle track; version D's song in two arrangements, version F's long song
 const SFX = { palm: 'palm_strike', sword: 'sword_strike', swing: 'swing', flinch: 'flinch', windup: 'spell_windup', cast: 'spell_cast', spellhit: 'spell_hit', ko: 'knockout', win: 'win', loss: 'loss', button: 'button', beam: 'beam' };
 
 export function createAudio(D, { silent, clock }) {
   const S = D.sound, beat = D.beatMs / 1000, bar = beat * D.beatsPerBar;
   const buf = {}, log = [], last = {};
   let ac = null, lim, hallIn, master, sfxBus, musicBus, duckG, meta = null, muted = false, K = null, loaded = false;
-  const gains = {}, filters = {}, target = { ...S.full }; let own = null, ownReady = false;
+  const gains = {}, filters = {}, target = { ...S.full }; const packs = {}, got = new Set();
   let song = null;            // { t0: audio time of loop position 0, srcs }
   let pending = [];           // notes scheduled for a combo, so a miss can take back the ones not yet heard
   const live = new Set();
@@ -31,7 +31,7 @@ export function createAudio(D, { silent, clock }) {
     for (const p of PARTS) { gains[p] = ac.createGain(); gains[p].connect(musicBus); }
     const lp = filters.drums = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 20000; lp.Q.value = 0.5; gains.drums.disconnect(); gains.drums.connect(lp); lp.connect(musicBus);
     const hp = filters.own = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 20; hp.Q.value = 0.7; hp.connect(musicBus); // the build of version D thins the low end out
-    for (const p of [...OWN, ...LAYERS]) { gains[p] = ac.createGain(); gains[p].gain.value = 0; gains[p].connect(hp); }
+    for (const p of [...OWN, ...LAYERS, ...LONG]) { gains[p] = ac.createGain(); gains[p].gain.value = 0; gains[p].connect(hp); }
   }
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older phones: the ring switch still mutes the page */ }
   const aNow = () => (silent ? clock() / 1000 : ac.currentTime);
@@ -70,12 +70,14 @@ export function createAudio(D, { silent, clock }) {
     }));
     chorusLoop(); loaded = true;
   }
-  // version D's sounds come after the page is ready, so they cost the first load nothing
-  const loadOwn = () => (own ??= (async () => {
-    if (!silent) { const m = await (await fetch('strike/audio/sounds2.json')).json();
-      await Promise.all(Object.keys(m.files).map(async (n) => { const r = await fetch(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await r.arrayBuffer()); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
-    ownReady = true;
-  })());
+  // her electronic sounds come after the page is ready, so they cost the first load nothing: the hits, then the song a version needs
+  const packOf = (v) => (v === 'F' ? 'song' : 'stems');
+  const loadPack = (pack) => (packs[pack] ??= (async () => {
+    if (!silent) { const m = await (await fetch('strike/audio/sounds2.json')).json(), kind = (f) => f.pack || (f.loop ? 'stems' : 'hit');
+      await Promise.all(Object.keys(m.files).filter((n) => kind(m.files[n]) === pack).map(async (n) => { const r = await fetch(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await r.arrayBuffer()); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
+    got.add(pack);
+  })().catch((e) => { packs[pack] = null; throw e; }));
+  const loadOwn = (v) => Promise.all([loadPack('hit'), loadPack(packOf(v))]);
   // round 2's battle loop: only the two chorus sections, joined end to end, so strings and brass are always there to bring out
   function chorusLoop() {
     for (const p of PARTS) { const { b, off } = buf[p], r = b.sampleRate, n = Math.round(8 * bar * r), f = Math.round(0.01 * r), o = ac.createBuffer(b.numberOfChannels, 2 * n + f, r), from = S.chorusBars.map((k) => Math.round((off + k * bar) * r));
@@ -125,6 +127,10 @@ export function createAudio(D, { silent, clock }) {
   }
 
   // ---- the band
+  // every music source still sounding, so a second change of song before the first has happened leaves nothing behind
+  const music = new Set();
+  function track(s) { music.add(s); s.src.onended = () => music.delete(s); return s; }
+  function retire(t, fade) { for (const s of music) if (!(s.until <= t)) { s.until = t; s.g.gain.cancelScheduledValues(t); fade(s); } }
   function songAt(t) { return song ? (t - song.t0) / beat : 0; }                 // beats since the loop's start (not wrapped)
   function nextBar(t, beats = D.beatsPerBar) { const u = beats * beat; return song ? song.t0 + Math.ceil((t - song.t0) / u - 1e-6) * u : t; } // or the next beat
   function playFrom(barNo, at, quick = 0.012, set = 'band') { // all four parts start together at audio time `at`, on loop bar `barNo`
@@ -133,20 +139,31 @@ export function createAudio(D, { silent, clock }) {
     const old = song; song = { set, t0: at - barNo * bar, srcs: [], at: t };
     log.push({ name: 'section', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), bar: barNo, set, late: +late.toFixed(4) });
     if (silent) return;
-    for (const s of old?.srcs || []) { s.g.gain.cancelScheduledValues(t); s.g.gain.setValueAtTime(1, t); s.g.gain.linearRampToValueAtTime(0, t + quick); s.src.stop(t + quick + 0.01); }
+    retire(t, (s) => { s.g.gain.setValueAtTime(s.g.gain.value || 1, t); s.g.gain.linearRampToValueAtTime(0, t + quick); s.src.stop(t + quick + 0.01); });
     for (const p of set === 'own' ? OWN : set === 'layers' ? LAYERS : PARTS) {
       const { b, off, loop = meta.loopSeconds } = buf[set === 'chorus' ? 'c_' + p : p], src = ac.createBufferSource(), g = ac.createGain();
       src.buffer = b; src.loop = true; src.loopStart = off; src.loopEnd = off + loop;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + (old ? quick * 0.5 : 0.004)); src.connect(g); g.connect(gains[p]);
-      src.start(t, off + ((barNo * bar + late) % loop)); song.srcs.push({ src, g });
+      src.start(t, off + ((barNo * bar + late) % loop)); song.srcs.push(track({ src, g }));
     }
   }
-  function stopSong() { if (!song) return; const t = aNow(); for (const s of song.srcs) { s.g.gain.setTargetAtTime(0, t, 0.05); s.src.stop(t + 0.4); } song = null; }
+  // version F: skip to a block of the long song. It begins at audio time `at`; asked for late (or with `from`), it joins where it should be by then.
+  function jump(m, at, { gain = 1, from = 0, tail = 0.004, name = '' } = {}) {
+    const t = Math.max(at + from, aNow() + (silent ? 0 : 0.002)), late = t - at; song = { set: 'long', t0: at - m.bar * bar, srcs: [], at: t };
+    log.push({ name: 'section', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), block: name, bar: m.bar, set: 'long', late: +late.toFixed(4), gain: +gain.toFixed(3) });
+    if (silent) return;
+    retire(t, (s) => { s.g.gain.setTargetAtTime(0, t, tail); s.src.stop(t + tail * 6); });
+    const { b, off } = buf.f_song, src = ac.createBufferSource(), g = ac.createGain(), z = off + m.bar * bar, len = m.bars * bar; src.buffer = b;
+    if (m.loop) { src.loop = true; src.loopStart = z; src.loopEnd = z + len; }
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.006); src.connect(g); g.connect(gains.f_song);
+    src.start(t, z + (m.loop ? late % len : late)); if (!m.loop) src.stop(at + len + 0.02); song.srcs.push(track({ src, g }));
+  }
+  function stopSong() { if (!song) return; const t = aNow(); retire(t, (s) => { s.g.gain.setTargetAtTime(0, t, 0.05); s.src.stop(t + 0.4); }); song = null; }
   function mix(level, at = 0, tau = 0.012) {
     const t = Math.max(at, aNow());
     log.push({ name: 'mix', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), level: { ...level } });
     Object.assign(target, level); if (silent) return;
-    for (const p of [...PARTS, ...OWN, ...LAYERS]) if (level[p] !== undefined) { gains[p].gain.cancelScheduledValues(t); gains[p].gain.setTargetAtTime(level[p], t, tau); }
+    for (const p of [...PARTS, ...OWN, ...LAYERS, ...LONG]) if (level[p] !== undefined) { gains[p].gain.cancelScheduledValues(t); gains[p].gain.setTargetAtTime(level[p], t, tau); }
     if (level.lowpass) { filters.drums.frequency.cancelScheduledValues(t); filters.drums.frequency.setTargetAtTime(level.lowpass, t, tau); }
     if (level.high) { filters.own.frequency.cancelScheduledValues(t); filters.own.frequency.setTargetAtTime(level.high, t, level.high > 30 ? Math.max(tau, 0.15) : tau); }
   }
@@ -157,12 +174,12 @@ export function createAudio(D, { silent, clock }) {
   }
   function unduck(at = 0) { const t = Math.max(at, aNow()); log.push({ name: 'unduck', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1) }); if (silent) return; duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(1, t, 0.004); }
   return {
-    load, loadOwn, unduck, get ownReady() { return ownReady; }, sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
+    load, loadOwn, unduck, jump, ownReady: (v) => silent || (got.has('hit') && got.has(packOf(v))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
     now: aNow,
     async unlock() { if (!silent && ac.state !== 'running') await ac.resume(); },
     pause() { if (!silent) ac.suspend(); }, resume() { readings.length = 0; if (!silent) ac.resume(); },
     setMuted(m) { muted = m; if (!silent) master.gain.setTargetAtTime(m ? 0 : S.master, ac.currentTime, 0.01); },
     get muted() { return muted; }, get ctx() { return ac; }, get out() { return lim; }, get loaded() { return loaded; }, get ready() { return silent || (loaded && ac.state === 'running' && K !== null); },
-    state: () => ({ running: silent ? 'silent' : ac.state, K, lagMs: +lagMs().toFixed(1), base: ac?.baseLatency, output: ac?.outputLatency, song: song ? +songAt(aNow()).toFixed(2) : null, mix: { ...target }, voices: live.size }),
+    state: () => ({ running: silent ? 'silent' : ac.state, K, lagMs: +lagMs().toFixed(1), base: ac?.baseLatency, output: ac?.outputLatency, song: song ? +songAt(aNow()).toFixed(2) : null, mix: { ...target }, voices: live.size, music: music.size }),
   };
 }

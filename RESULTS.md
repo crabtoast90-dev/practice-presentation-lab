@@ -347,6 +347,11 @@ E, it builds (round 3) | 4.1 | not asked | ~$0.06 fal
 
 The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
 
+Round 4, version F, "One long song" (2026-12-23): the listening test's song in the playable fight. Not yet scored. $0: no new music.
+- Five finished combos in a row win, each with a different drop; the song's last drop only plays on the winning blow. Skips land on bar lines, and a miss returns to the earlier groove on the same beat.
+- Energy gives power: x1 to x1.8 damage over four levels. The enemy has 750 health here (550 in A to E). Simulated wins: perfect play 100%, good play about 85%, sloppy about 1%.
+- Measured from real-time recordings: each drop is louder than the last, and each build starts at most about 1.5 dB under the music it replaces (E dipped far more).
+
 Listening test (listen.html, 2026-12-23): a recorded fight with five combos and five different drops, two ways. Brian picked one long song: "Both sounded decent, but I think the narrative of the fight makes more sense as one long song". Cost ~$2.08 fal.
 - One long song (Lyria 3.5, $0.10): five drops with different melodies (likeness 0.21 to 0.56 on a scale where a repeat scores 0.7 to 0.9), one key.
 - Five songs in one tempo and matching keys, one per energy level: likeness 0.20 to 0.43.
