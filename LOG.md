@@ -2,7 +2,7 @@
 
 The user never edits this file. Claude writes one row per session (a look score only when the session was a scored test, otherwise `-`; and the answer to "Anything annoy you this session?" in the notes); `npm run log-time` fills the three time columns and the totals line.
 
-<!-- time-totals: written by npm run log-time -->All sessions: **591 min** in total (Claude 486 min, you 114 min). Time when several sessions ran at once is counted once.
+<!-- time-totals: written by npm run log-time -->All sessions: **605 min** in total (Claude 499 min, you 115 min). Time when several sessions ran at once is counted once.
 
 date | session | start time | end time | Claude min | you min | total min | shipped/killed | usage cap hit | fun 1-5 | look 1-5 | notes
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -21,4 +21,4 @@ date | session | start time | end time | Claude min | you min | total min | ship
 2026-12-23 | 12 Strike round 2 | - | - | 24 | 0 | 24 | shipped: strike.html versions C (accents over a song that never stops) and D (her own electronic track, with a tag-team test); ~$2.04 fal; fresh reviewer played them, final pass done | no | - | 4.5 | 4.5 is D, her own track: "The buildup during combo into beat drop on succeed REALLY worked." C accents 4.2 ("solid", but the crescendo "doesn't really get to shine"). Tag team 3.6 ("the second track felt like it was fighting the first one"). fal ran out of credit mid-session; Brian added $25. Annoyed by: not answered beyond that.
 2026-12-23 | 13 Strike round 3 | - | - | 10 | 25 | 35 | shipped: strike.html version E, the fight builds the music (finished combos add parts for the whole fight, a miss costs a step, the enemy never touches it); ~$0.06 fal; fresh reviewer played it | no | - | 4.1 | E 4.1, below D's 4.5. Liked the energy bar. The dimming during the combo "was too much", the higher energy levels "felt like they were clashing", and the drop "got repetitive having it be the same every time".
 2026-12-23 | 14 Strike listening test | - | - | 23 | 18 | 41 | shipped: listen.html, a recorded fight with five different beat drops, as one long song and as five songs; ~$2.08 fal | no | - | - | Brian asked whether a long adaptive song is feasible; this tests the music before building it into the game. Brian picked "One long song" over five songs. Annoyed by: not yet answered.
-2026-12-23 | 15 Strike round 4 | - | - | - | - | - | shipped: strike.html version F, one long song the fight skips through, five different drops, energy gives power; $0; fresh reviewer checked it | no | - | - | Look score to compare with D 4.5: not yet answered. Annoyed by: not yet answered.
+2026-12-23 | 15 Strike round 4 | - | - | 13 | 1 | 14 | shipped: strike.html version F, one long song the fight skips through, five different drops, energy gives power; $0; fresh reviewer checked it | no | - | - | Look score to compare with D 4.5: not yet answered. Annoyed by: not yet answered.
