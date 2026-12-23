@@ -347,7 +347,11 @@ E, it builds (round 3) | 4.1 | not asked | ~$0.06 fal
 
 The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
 
-Round 4, version F, "One long song" (2026-12-23): the listening test's song in the playable fight. Not yet scored. $0: no new music.
+Round 4, version F, "One long song" (2026-12-23): the listening test's song in the playable fight. **Brian: 4.5**, level with D. $0: no new music.
+- Brian: "The drops do hit pretty hard, that part feels mostly fixed." The wait before the first square: "I didn't really notice or mind this". With misses it "Stayed relatively fresh". "Most of the issues with the structure were solved."
+- What is left, the flow: "there was just a lot of skipping in order to account for reacting to the player actions, so it didn't really feel like the song had any flow to it. It felt like I was listening to a bunch of clips of different parts of the same song being skipped around, instead of having the real flow of a song, which made it a lot less pleasant to listen to."
+- Best moment: "at max energy the hit feel of the Dawnbreak attack was great. The timing of the hits matched the beat perfectly, this was a really satisfying payoff."
+- Why it sounds like clips: a quick player cuts each drop after about 3 bars, and the song's phrases run 4 to 8, so the song is cut mid-phrase about every 8 seconds.
 - Five finished combos in a row win, each with a different drop; the song's last drop only plays on the winning blow. Skips land on bar lines, and a miss returns to the earlier groove on the same beat.
 - Energy gives power: x1 to x1.8 damage over four levels. The enemy has 750 health here (550 in A to E). Simulated wins: perfect play 100%, good play about 85%, sloppy about 1%.
 - Measured from real-time recordings: each drop is louder than the last, and each build starts at most about 2 dB under the music it replaces. A build runs nearly as loud as its drop, so the drop opens up through its bass, crash and boom more than through volume.
