@@ -76,7 +76,7 @@ export const STRIKE = {
   },
 
   // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
-  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track']], startOn: 'C',
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds']], startOn: 'E',
   tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
   looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
   flow2: {
@@ -95,6 +95,26 @@ export const STRIKE = {
     e: { rest: { e_verse: 0.95 }, start: { e_verse: 0.88, high: 60 }, startTau: 0.06, climb: [{ e_verse: 0.92, high: 160 }, { e_verse: 0.92, high: 320 }, { e_verse: 0.92, high: 620 }], top: { e_drop: 1.4 }, low: { e_verse: 0.45, high: 300 }, gap: { to: 0.12, beats: 0.5 } },
     r: { rest: { r_verse: 0.6, e_verse: 0.6 }, start: { r_verse: 0.55, e_verse: 0.52 }, startTau: 0.12, climb: [{ r_verse: 0.62, e_verse: 0.55 }, { r_verse: 0.75, e_verse: 0.58 }], top: { r_drop: 0.85, e_drop: 0.8 }, low: { r_verse: 0.3, e_verse: 0.2, high: 300 }, gap: { to: 0.5, beats: 0.5 } },
     // r = the partner: Ysolde's track keeps running underneath and the partner's band plays on top, so the song stays one song
+    // E = round 3: D's song in parts, and the fight's energy decides how many of them play. Only the player moves it: a finished
+    // combo adds a step, a missed press takes one, the enemy never touches it. v_ = verse parts, d_ = drop parts, x_ = added on top.
+    E: {
+      steps: 3, holdBars: 3, afterMiss: 0.85,   // the highest step before the winning blow; a drop always plays 3 bars, and on until you act; after a miss the lower step's drop plays on, a little softer
+      rest: [ // what a combo builds from at each step; the first is also how the fight opens
+        { v_drums: 0.85, v_bass: 0.9, v_music: 0.85 },
+        { v_drums: 0.92, v_bass: 0.92, v_music: 0.92, x_hat: 0.4 },
+        { v_drums: 1, v_bass: 1, v_music: 1, x_hat: 0.55, x_arp: 0.4 },
+        { v_drums: 1.1, v_bass: 1.05, v_music: 1.05, x_hat: 0.75, x_arp: 0.65 },
+      ],
+      top: [ // the drop a finished combo opens, by the step it reaches; the last one is the winning blow
+        null,
+        { d_drums: 1.3, d_bass: 1.3, d_music: 1.3 },
+        { d_drums: 1.5, d_bass: 1.45, d_music: 1.55, x_hat: 1, x_arp: 1 },
+        { d_drums: 1.75, d_bass: 1.6, d_music: 1.8, x_hat: 1.3, x_arp: 1.3, x_choir: 0.9 },
+        { d_drums: 2, d_bass: 1.8, d_music: 2.05, x_hat: 1.5, x_arp: 1.5, x_choir: 2.2 },
+      ],
+      buildLean: 0.9, high: [60, 160, 320, 620], startTau: 0.06, gap: [{ to: 0.12, beats: 0.5 }, { to: 0.12, beats: 0.5 }, { to: 0.1, beats: 0.75 }, { to: 0.08, beats: 1 }],
+      low: { v_bass: 0.4, v_music: 0.3, high: 300 }, rise: [0.85, 1, 1.15, 1.3], // the build's own roll and riser also grow
+    },
     enterBars: 2, // a partner steps in at full height for this long, then the song settles
     blow: 0.6, zap: 0.45, hitGain: 0.85, brass: 0.42, saw: 0.42, reward: 0.5, answer: 0.42, pickup: 0.38, rollGain: 0.26, riser: 0.3, roll: [1, 0.5, 0.25], gapBeats: 0.5,
     missDip: { to: 0.45, holdMs: 180, backMs: 700 },

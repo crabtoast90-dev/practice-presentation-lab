@@ -3,7 +3,7 @@
 # Loops: e_* = the electronic track (dub.mp3), r_* = a band playing the same chords on the same beat (tools/strike-guide.py wrote it,
 # a restyler polished it: guide-50-s4b.mp3) with a little of the battle track's real drum kit. All start together and any one can take over.
 # Hits: made here in code, so they are exactly in tune. No paid calls. Files carry the same start marker as strike-build.py's.
-import json, os, sys
+import importlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from scipy.signal import butter, sosfilt, resample_poly
@@ -69,3 +69,26 @@ for k, (x, m, l) in E.items():
     if pk > .85: x = np.tanh(x / .85) * .85
     write(k, x, '96k'); man[k] = {'midi': m} if m else {}; print(k, round(len(x) / SR, 2), 's peak', round(float(np.abs(x).max()), 2))
 json.dump({'files': man}, open(f'{OUT}/sounds2.json', 'w'), indent=1)
+# ---- round 3 (version E): the same song in parts, so the fight can add them one by one. Needs dub.mp3's Demucs stems as argv[2].
+if len(sys.argv) > 2:
+    st = {k: load(f'{sys.argv[2]}/htdemucs_6s-{k}.wav') for k in 'drums bass other vocals piano guitar'.split()}
+    P = {'drums': st['drums'], 'bass': st['bass'], 'music': st['other'] + st['vocals'] + st['piano'] + st['guitar']}
+    VS, soft = [(20, 23), (19, 20), (20, 21), (5, 7), (3, 4)], lambda x: sosfilt(butter(2, 1100, 'low', fs=SR, output='sos'), x, axis=0)
+    D3 = {k: cut(x, .103, [(8, 16)]) for k, x in P.items()}; V3 = {k: cut(x, .103, VS) * .85 + (soft(D3[k]) * .75 if k != 'music' else 0) for k, x in P.items()}
+    gv, gd = db(-18.5 - lufs(sum(V3.values()))['I']), db(-14.5 - lufs(sum(D3.values()))['I'])
+    N8 = int(8 * BAR * SR); X = {k: np.zeros((N8 + 2 * SR, 2)) for k in ('hat', 'arp', 'choir')}
+    def at(k, t, y, g=1): i = int(round(t * SR)); X[k][i:i + len(y)] += y * g
+    for k in ('v_music', 'd_music'): write(k, V3['music'] * gv if k[0] == 'v' else D3['music'] * gd, '96k')
+    fit_ = importlib.import_module('strike-fit'); TONES = fit_.table([load(f'{OUT}/v_music.mp3'), load(f'{OUT}/d_music.mp3')], fit_.CHART)   # 16 half bars, notes the track really holds
+    up = lambda pcs, lo, n: [m for m in range(lo, lo + 40) if m % 12 in pcs][:n]
+    for i in range(128):                                       # sixteenths: closed hats, an open one between the beats
+        op = i % 4 == 2; s = .13 if op else .05; t = T(s); y = hp(nz(s), 7000, 4) * np.exp(-t / (.05 if op else .014))[:, None]; at('hat', i * BEAT / 4, y, (1 if op else .55 if i % 4 else .3) * rng.uniform(.85, 1))
+    for h in range(16):
+        n4 = up(TONES[h], 73, 4); pat = [0, 1, 2, 3, 2, 1, 2, 3]
+        for i in range(8): at('arp', h * 2 * BEAT + i * BEAT / 4, pluck(n4[pat[i]], .5), .9 if i % 4 == 0 else .6)
+        n = int(2 * BEAT * SR); t = np.arange(n) / SR; pump = np.clip((t % BEAT) / (.55 * BEAT), 0, 1) ** 1.3; edge = np.minimum(1, np.minimum(t, t[-1] - t) / .008)
+        for m in up(TONES[h], 61, 3) + up(TONES[h], 73, 2): at('choir', h * 2 * BEAT, supersaw(m, 2 * BEAT, 9)[:n] * (pump * edge)[:, None], .8)
+    out3 = {**{'v_' + k: x * gv for k, x in V3.items()}, **{'d_' + k: x * gd for k, x in D3.items()}}
+    for k, l in (('hat', -29), ('arp', -25), ('choir', -21)): y = X[k][:N8].copy(); y[:2 * SR] += X[k][N8:N8 + 2 * SR]; out3['x_' + k] = y * db(l - lufs(y)['I'])
+    for k, x in out3.items(): write(k, x, '96k'); man[k] = {'loop': len(x) / SR}; print(k, round(lufs(x)['I'], 1), 'LUFS')
+    json.dump({'files': man}, open(f'{OUT}/sounds2.json', 'w'), indent=1)

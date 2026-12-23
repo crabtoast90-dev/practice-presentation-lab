@@ -31,6 +31,8 @@ export function createView(D, now) {
   const cutArt = {};
   let lookNow = null; const look = (id) => ({ ...D.combos[id], ...lookNow?.[id] }); // colours a fighter brings with her
   function setLook(l, partner) { lookNow = l; const u = units.hero; u.tint = partner ? 'sepia(.45) saturate(1.7) hue-rotate(-22deg) brightness(.9)' : ''; $('cut').classList.toggle('partner', !!partner); $('cut').classList.toggle('neon', !!l); document.body.classList.toggle('neon', !!l); units.hero.aura.style.background = `radial-gradient(closest-side,rgba(${l ? l.five.glow : '255,226,122'},.75),transparent)`; }
+  let energyNow = 0; // round 3: how far the fight has lifted the song. n = null hides it
+  function mood(n, max) { const el = $('energy'); el.hidden = n === null; $('note').classList.toggle('show', n !== null); const up = n > energyNow; energyNow = n || 0; [...el.querySelectorAll('b')].forEach((b, i) => { b.classList.toggle('on', i < energyNow); b.classList.toggle('new', up && i === energyNow - 1); }); $('mood').style.opacity = (energyNow / max) * 0.75; }
   // tag team: out with a hop, in again as the other fighter, landing on the bar line at half time
   async function tagIn(ms, change, text) { const u = units.hero, gone = -(L.heroX + 330); set(u, 'charge'); await tween(ms / 2, (p) => { u.x = gone * p; u.y = -60 * L.size * Math.sin(p * 3.14); }, in2); change(); pop(Math.max(L.heroX, tall ? 210 : 0), L.groundY - 1090 * L.size, text, '#fff', tall ? 52 : 50, 1300); set(u, 'leap'); await tween(ms / 2, (p) => { u.x = gone * (1 - p); u.y = -120 * L.size * Math.sin(p * 3.14); }, out3); u.x = u.y = 0; set(u, 'idle'); const c = look('three').color; ring(L.heroX, L.groundY, 30, 320, c, 420, 12, 0.22); spark(L.heroX, L.groundY - 200 * L.size, 26, c, 620, 500, 500); }
   function make(id, m, key, smears, extra) {
@@ -194,7 +196,7 @@ export function createView(D, now) {
     shake *= Math.exp(-d / 140); if (shake < 0.3) shake = 0; const z = cam.z + (reduce ? 0 : cam.kick), j = reduce ? 0 : shake;
     const cxx = Math.min(0, Math.max(L.W * (1 - z), (1 - z) * cam.x)), cyy = (1 - z) * cam.y;
     $('cam').style.transform = `translate(${(cxx + (Math.random() - 0.5) * 2 * j).toFixed(1)}px,${(cyy + (Math.random() - 0.5) * 2 * j).toFixed(1)}px) scale(${z.toFixed(4)})`;
-    heatNow += (heat - heatNow) * (1 - Math.exp(-dt / 120)); const pulse = high && beatPos !== null ? (reduce ? 0.25 : 0.65 * Math.exp(-3 * (((beatPos % 1) + 1) % 1))) : 0; $('heat').style.opacity = Math.max(heatNow * 0.5, pulse).toFixed(2); if (pulse) $('heat').style.setProperty('--heat', look(Math.floor(beatPos) % 2 ? 'five' : 'three').color); else if (run) $('heat').style.setProperty('--heat', look(run.id).color);
+    heatNow += (heat - heatNow) * (1 - Math.exp(-dt / 120)); const pulse = high && beatPos !== null ? (reduce ? 0.25 : (0.65 + 0.08 * energyNow) * Math.exp(-3 * (((beatPos % 1) + 1) % 1))) : 0; $('heat').style.opacity = Math.max(heatNow * 0.5, pulse).toFixed(2); if (pulse) $('heat').style.setProperty('--heat', look(Math.floor(beatPos) % 2 ? 'five' : 'three').color); else if (run) $('heat').style.setProperty('--heat', look(run.id).color);
     if (fxs.length || parts.length || dirty) {
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, FX.width, FX.height); g.setTransform(fxr, 0, 0, fxr, 0, 0);
       for (let i = fxs.length - 1; i >= 0; i--) { const f = fxs[i]; f.t += hold > 0 ? dt * 0.25 : d; const p = Math.min(1, f.t / f.ms); g.globalCompositeOperation = f.over ? 'source-over' : 'lighter'; g.save(); f.draw(p); g.restore(); if (p >= 1) fxs.splice(i, 1); }
@@ -204,5 +206,5 @@ export function createView(D, now) {
     }
   }
   const boxes = () => Object.fromEntries(Object.entries(units).map(([k, u]) => { const r = u.cur.getBoundingClientRect(); return [k, { x: r.x, y: r.y, w: r.width, h: r.height, shown: u.shown }]; }));
-  return { setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
+  return { mood, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
 }

@@ -2,7 +2,7 @@
 // "Heard time": a sound asked for at audio time x is heard later by the machine's output delay. toHeard / toAudio convert
 // between the page clock (ms) and audio time so that what you HEAR lines up with what you see and when you press.
 // Silent mode (?test): nothing plays; every sound is written to the log with its time, so the check can read the score.
-const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop']; // the battle track; version D's song in two arrangements
+const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop'], LAYERS = ['v_drums', 'v_bass', 'v_music', 'd_drums', 'd_bass', 'd_music', 'x_hat', 'x_arp', 'x_choir']; // the battle track; version D's song in two arrangements
 const SFX = { palm: 'palm_strike', sword: 'sword_strike', swing: 'swing', flinch: 'flinch', windup: 'spell_windup', cast: 'spell_cast', spellhit: 'spell_hit', ko: 'knockout', win: 'win', loss: 'loss', button: 'button', beam: 'beam' };
 
 export function createAudio(D, { silent, clock }) {
@@ -31,7 +31,7 @@ export function createAudio(D, { silent, clock }) {
     for (const p of PARTS) { gains[p] = ac.createGain(); gains[p].connect(musicBus); }
     const lp = filters.drums = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 20000; lp.Q.value = 0.5; gains.drums.disconnect(); gains.drums.connect(lp); lp.connect(musicBus);
     const hp = filters.own = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 20; hp.Q.value = 0.7; hp.connect(musicBus); // the build of version D thins the low end out
-    for (const p of OWN) { gains[p] = ac.createGain(); gains[p].gain.value = 0; gains[p].connect(hp); }
+    for (const p of [...OWN, ...LAYERS]) { gains[p] = ac.createGain(); gains[p].gain.value = 0; gains[p].connect(hp); }
   }
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older phones: the ring switch still mutes the page */ }
   const aNow = () => (silent ? clock() / 1000 : ac.currentTime);
@@ -134,7 +134,7 @@ export function createAudio(D, { silent, clock }) {
     log.push({ name: 'section', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), bar: barNo, set, late: +late.toFixed(4) });
     if (silent) return;
     for (const s of old?.srcs || []) { s.g.gain.cancelScheduledValues(t); s.g.gain.setValueAtTime(1, t); s.g.gain.linearRampToValueAtTime(0, t + quick); s.src.stop(t + quick + 0.01); }
-    for (const p of set === 'own' ? OWN : PARTS) {
+    for (const p of set === 'own' ? OWN : set === 'layers' ? LAYERS : PARTS) {
       const { b, off, loop = meta.loopSeconds } = buf[set === 'chorus' ? 'c_' + p : p], src = ac.createBufferSource(), g = ac.createGain();
       src.buffer = b; src.loop = true; src.loopStart = off; src.loopEnd = off + loop;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + (old ? quick * 0.5 : 0.004)); src.connect(g); g.connect(gains[p]);
@@ -146,7 +146,7 @@ export function createAudio(D, { silent, clock }) {
     const t = Math.max(at, aNow());
     log.push({ name: 'mix', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), level: { ...level } });
     Object.assign(target, level); if (silent) return;
-    for (const p of [...PARTS, ...OWN]) if (level[p] !== undefined) { gains[p].gain.cancelScheduledValues(t); gains[p].gain.setTargetAtTime(level[p], t, tau); }
+    for (const p of [...PARTS, ...OWN, ...LAYERS]) if (level[p] !== undefined) { gains[p].gain.cancelScheduledValues(t); gains[p].gain.setTargetAtTime(level[p], t, tau); }
     if (level.lowpass) { filters.drums.frequency.cancelScheduledValues(t); filters.drums.frequency.setTargetAtTime(level.lowpass, t, tau); }
     if (level.high) { filters.own.frequency.cancelScheduledValues(t); filters.own.frequency.setTargetAtTime(level.high, t, level.high > 30 ? Math.max(tau, 0.15) : tau); }
   }

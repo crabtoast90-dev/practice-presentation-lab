@@ -343,6 +343,7 @@ B, round 1 | 3.9 | 1 | (round 1)
 C, accents | 4.2 | 10 | round 2 in all: ~$2.04 fal
 D, her own track | 4.5 | 10 |
 D, tag team | 3.6 | 10 (2 when the two bands swapped outright) |
+E, it builds (round 3) | not yet scored | not asked | ~$0.06 fal
 
 The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
 

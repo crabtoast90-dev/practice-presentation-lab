@@ -93,3 +93,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (max-width:640px){#mute{grid-column:3}#note{display:none}#extra{min-height:0}#tag{min-height:36px}}
 @media (max-height:480px){#extra{min-height:0;font-size:13px}#tag{padding:4px 8px;font-size:12px}}
 #cut.partner img{filter:sepia(.45) saturate(1.7) hue-rotate(-22deg) brightness(.9)}
+/* round 3: the energy meter and the light that comes up with it */
+#mood{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s;background:linear-gradient(180deg,rgba(60,10,120,.75),rgba(120,16,120,.28) 45%,rgba(8,60,120,.45))}
+#energy{display:flex;gap:7px;align-items:center;margin-top:12px;font-size:25px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}#energy span{margin-right:5px;position:relative;z-index:1}
+#energy b{width:44px;height:15px;transform:skewX(-14deg);border:3px solid var(--ink);background:#2a2d50}#energy b.last{width:64px}
+#energy b.on{background:linear-gradient(90deg,#5CF2FF,#FF6BE6)}#energy b.new{animation:lit .5s}@keyframes lit{0%{transform:skewX(-14deg) scale(1.9);background:#fff}}
+@media (max-width:640px){#ver button{padding:7px 7px 8px}#ver small{display:none}#ver button[aria-pressed=true] small{display:inline}#ver button{min-width:44px;justify-content:center}}
+@media (max-width:640px){#note.show{display:block;font-size:min(13px,3.5vw);white-space:nowrap}}

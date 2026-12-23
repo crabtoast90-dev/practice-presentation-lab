@@ -26,6 +26,33 @@
   "e_boom": {},
   "e_zap1": {},
   "e_zap2": {},
-  "e_zap3": {}
+  "e_zap3": {},
+  "v_drums": {
+   "loop": 12.8
+  },
+  "v_bass": {
+   "loop": 12.8
+  },
+  "v_music": {
+   "loop": 12.8
+  },
+  "d_drums": {
+   "loop": 12.8
+  },
+  "d_bass": {
+   "loop": 12.8
+  },
+  "d_music": {
+   "loop": 12.8
+  },
+  "x_hat": {
+   "loop": 12.8
+  },
+  "x_arp": {
+   "loop": 12.8
+  },
+  "x_choir": {
+   "loop": 12.8
+  }
  }
 }
