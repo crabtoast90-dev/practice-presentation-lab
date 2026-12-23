@@ -70,7 +70,7 @@ for an, A in U['anims'].items():
     H = A.get('height')
     if H is None:
         f = src[A.get('standing', 0)]; ys = np.nonzero((f[..., 3] > 120).sum(1) > 3)[0]; H = (ys.max() - ys.min()) / A.get('standScale', 1)
-    if PIX and 'guide' not in A: p = pitch(src, H / STAND); print(an, 'height', round(H), 'pixel', round(p, 2), 'wanted', round(H / STAND, 2))
+    if PIX and 'guide' not in A: p = A.get('pitch') or pitch(src, H / STAND); print(an, 'height', round(H), 'pixel', round(p, 2), 'wanted', round(H / STAND, 2))
     bottoms = {}
     for i in range(len(src)):
         ys = np.nonzero((src[i][..., 3] > 120).sum(1) > 6)[0]; bottoms.setdefault(i // A['cols'], []).append(ys.max() if len(ys) else 0)
@@ -87,7 +87,8 @@ for an, A in U['anims'].items():
             else: im = shrink(f, kk)
             ax, gy = ax * kk, gy * kk
         else:
-            body = f[..., 3] > 120; ground = float(np.median(bottoms[i // A['cols']])) + 1; cx = P + cw / 2
+            body = f[..., 3] > 120; ground = float(np.median(bottoms[i // A['cols']])) + 1; ga = A.get('groundAt'); ga = ga[n] if isinstance(ga, list) else ga   # groundAt: a fixed line in the cell for flyers and hoppers, 'own' for a frame that lies on its own lowest point
+            ground = float(bottoms[i // A['cols']][i % A['cols']]) + 1 if ga == 'own' else P + ga * ch if ga else ground; cx = P + cw / 2
             if A.get('align') == 'feet':
                 b = body[int(ground - H * .1):int(ground)].any(0); xs = np.nonzero(b)[0]; cx = (xs.min() + xs.max()) / 2
             elif A.get('align', 'mass') == 'mass': c = np.cumsum(body.sum(0)); cx = float(np.searchsorted(c, c[-1] / 2))

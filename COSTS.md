@@ -127,5 +127,50 @@ date | service | what | credits | running credits
 2026-12-23 | fal | Strike round 2: Stable Audio 2.5 and ACE-Step restyles, 3 tries (not used) | ~$0.22 | strike ~$3.51
 2026-12-23 | fal | Strike round 2: an audio model (Gemini) describing tracks and recordings of the page, about 33 clips | ~$0.50 | strike ~$4.01
 2026-12-23 | fal | Strike round 3: Demucs, Ysolde's track separated into parts; everything else in round 3 made in code | ~$0.06 | strike ~$4.07
+2026-12-23 | fal | Animal test, call 1: cheetah reference, style C (Nano Banana 3) | $0.059 | this test $0.06 · fal ~$21.60
+2026-12-23 | fal | Animal test, call 2: cheetah reference, style D (Nano Banana 3) | $0.059 | this test $0.12 · fal ~$21.66
+2026-12-23 | fal | Animal test, call 3: cheetah reference, style A (Nano Banana 3) | $0.059 | this test $0.18 · fal ~$21.72
+2026-12-23 | fal | Animal test, call 4: cheetah reference, style B (Nano Banana 3) | $0.060 | this test $0.24 · fal ~$21.78
+2026-12-23 | fal | Animal test, call 5: cheetah reference, style D, redraw (Nano Banana 3) | $0.060 | this test $0.30 · fal ~$21.84
+2026-12-23 | fal | Animal test, call 6: cheetah reference, style B, redraw (Nano Banana 3) | $0.077 | this test $0.37 · fal ~$21.91
+2026-12-23 | fal | Animal test, call 7: zoo backdrop (Nano Banana 3) | $0.070 | this test $0.44 · fal ~$21.98
+2026-12-23 | fal | Animal test, call 8: elephant reference (Nano Banana 3) | $0.051 | this test $0.49 · fal ~$22.03
+2026-12-23 | fal | Animal test, call 9: cobra reference (Nano Banana 3) | $0.051 | this test $0.55 · fal ~$22.09
+2026-12-23 | fal | Animal test, call 10: eagle reference (Nano Banana 3) | $0.050 | this test $0.60 · fal ~$22.14
+2026-12-23 | fal | Animal test, call 11: frog reference (Nano Banana 3) | $0.051 | this test $0.65 · fal ~$22.19
+2026-12-23 | fal | Animal test, call 12: elephant idle (try 1) (Nano Banana 3) | $0.051 | this test $0.70 · fal ~$22.24
+2026-12-23 | fal | Animal test, call 13: cheetah idle (try 1) (Nano Banana 3) | $0.051 | this test $0.75 · fal ~$22.29
+2026-12-23 | fal | Animal test, call 14: cheetah flinch (try 1) (Nano Banana 3) | $0.058 | this test $0.81 · fal ~$22.35
+2026-12-23 | fal | Animal test, call 15: cheetah attack (try 1) (Nano Banana 3) | $0.074 | this test $0.88 · fal ~$22.42
+2026-12-23 | fal | Animal test, call 16: cheetah move (try 1) (Nano Banana 3) | $0.076 | this test $0.96 · fal ~$22.50
+2026-12-23 | fal | Animal test, call 17: elephant move (try 1) (Nano Banana 3) | $0.087 | this test $1.04 · fal ~$22.58
+2026-12-23 | fal | Animal test, call 18: elephant attack (try 1) (Nano Banana 3) | $0.087 | this test $1.13 · fal ~$22.67
+2026-12-23 | fal | Animal test, call 19: cheetah defeat (try 1) (Nano Banana 3) | $0.085 | this test $1.22 · fal ~$22.76
+2026-12-23 | fal | Animal test, call 20: elephant flinch (try 1) (Nano Banana 3) | $0.061 | this test $1.28 · fal ~$22.82
+2026-12-23 | fal | Animal test, call 21: eagle idle (try 1) (Nano Banana 3) | $0.078 | this test $1.36 · fal ~$22.90
+2026-12-23 | fal | Animal test, call 22: eagle move (try 1) (Nano Banana 3) | $0.073 | this test $1.43 · fal ~$22.97
+2026-12-23 | fal | Animal test, call 23: eagle flinch (try 1) (Nano Banana 3) | $0.054 | this test $1.48 · fal ~$23.02
+2026-12-23 | fal | Animal test, call 24: elephant defeat (try 1) (Nano Banana 3) | $0.087 | this test $1.57 · fal ~$23.11
+2026-12-23 | fal | Animal test, call 25: cobra idle (try 1) (Nano Banana 3) | $0.054 | this test $1.62 · fal ~$23.16
+2026-12-23 | fal | Animal test, call 26: eagle attack (try 1) (Nano Banana 3) | $0.090 | this test $1.71 · fal ~$23.25
+2026-12-23 | fal | Animal test, call 27: frog idle (try 1) (Nano Banana 3) | $0.051 | this test $1.76 · fal ~$23.30
+2026-12-23 | fal | Animal test, call 28: cobra attack (try 1) (Nano Banana 3) | $0.074 | this test $1.84 · fal ~$23.38
+2026-12-23 | fal | Animal test, call 29: cobra flinch (try 1) (Nano Banana 3) | $0.065 | this test $1.90 · fal ~$23.44
+2026-12-23 | fal | Animal test, call 30: cobra move (try 1) (Nano Banana 3) | $0.084 | this test $1.99 · fal ~$23.53
+2026-12-23 | fal | Animal test, call 31: cobra defeat (try 1) (Nano Banana 3) | $0.086 | this test $2.07 · fal ~$23.61
+2026-12-23 | fal | Animal test, call 32: frog flinch (try 1) (Nano Banana 3) | $0.055 | this test $2.13 · fal ~$23.67
+2026-12-23 | fal | Animal test, call 33: eagle defeat (try 1) (Nano Banana 3) | $0.100 | this test $2.23 · fal ~$23.77
+2026-12-23 | fal | Animal test, call 34: cheetah reference, smooth finish (Nano Banana 3) | $0.049 | this test $2.28 · fal ~$23.82
+2026-12-23 | fal | Animal test, call 35: frog defeat (try 1) (Nano Banana 3) | $0.073 | this test $2.35 · fal ~$23.89
+2026-12-23 | fal | Animal test, call 36: frog attack (try 1) (Nano Banana 3) | $0.091 | this test $2.44 · fal ~$23.98
+2026-12-23 | fal | Animal test, call 37: frog move (try 1) (Nano Banana 3) | $0.090 | this test $2.53 · fal ~$24.07
+2026-12-23 | fal | Animal test, call 38: cheetah-smooth idle (try 1) (Nano Banana 3) | $0.052 | this test $2.58 · fal ~$24.12
+2026-12-23 | fal | Animal test, call 39: cheetah-smooth move (try 1) (Nano Banana 3) | $0.075 | this test $2.66 · fal ~$24.20
+2026-12-23 | fal | Animal test, call 40: cheetah-smooth flinch (try 1) (Nano Banana 3) | $0.065 | this test $2.72 · fal ~$24.26
+2026-12-23 | fal | Animal test, call 41: cobra move (try 2) (Nano Banana 3) | $0.085 | this test $2.81 · fal ~$24.35
+2026-12-23 | fal | Animal test, call 42: cheetah-smooth attack (try 1) (Nano Banana 3) | $0.084 | this test $2.89 · fal ~$24.43
+2026-12-23 | fal | Animal test, call 43: elephant move (try 2) (Nano Banana 3) | $0.084 | this test $2.97 · fal ~$24.51
+2026-12-23 | fal | Animal test, call 44: cheetah-smooth defeat (try 1) (Nano Banana 3) | $0.093 | this test $3.07 · fal ~$24.61
+2026-12-23 | fal | Animal test, call 45: elephant reference on a finer pixel grid (Nano Banana 3) | $0.054 | this test $3.12 · fal ~$24.66
 
 **Totals:** fal ~$21.54 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$38.60 plus the unpriced Atlas calls. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$4.07 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used.

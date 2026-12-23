@@ -1,0 +1,130 @@
+{
+ "unit": "cheetah",
+ "stand": 79,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "rows": 1,
+   "ms": [
+    260,
+    220,
+    260,
+    220
+   ],
+   "sheets": [
+    "hero/animals/sheets/cheetah-idle-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316,
+   "loop": 1
+  },
+  "move": {
+   "ms": 62,
+   "sheets": [
+    "hero/animals/sheets/cheetah-move-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316,
+   "loop": 1
+  },
+  "attack": {
+   "hit": 3,
+   "ms": [
+    90,
+    130,
+    60,
+    60,
+    140,
+    90,
+    80,
+    80
+   ],
+   "dx": [
+    -6,
+    -12,
+    10,
+    26,
+    30,
+    20,
+    8,
+    0
+   ],
+   "up": [
+    0,
+    0,
+    8,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/cheetah-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316
+  },
+  "flinch": {
+   "rows": 1,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -5,
+    -14,
+    -8,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/cheetah-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316
+  },
+  "defeat": {
+   "ms": [
+    90,
+    90,
+    110,
+    130,
+    120,
+    100,
+    90,
+    400
+   ],
+   "dx": [
+    -8,
+    -8,
+    -6,
+    -6,
+    -6,
+    -4,
+    -4,
+    -4
+   ],
+   "sheets": [
+    "hero/animals/sheets/cheetah-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316
+  }
+ }
+}

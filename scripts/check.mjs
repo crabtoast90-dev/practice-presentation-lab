@@ -4,7 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,strike   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,strike   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -707,6 +707,32 @@ async function spritePages(name, opts, phone) {
   notes.push(`[${name}] sprite battlefield runs at ${live.fps.toFixed(0)} fps (cloud, no graphics card)`); await context.close();
 }
 if (want('sprites')) for (const [name, [opts]] of Object.entries(DEVICES)) await spritePages(`${name}-sprites`, opts, name !== 'laptop');
+// The two animal pages: every animal plays every animation, individuals differ, every duel lands on the drawn hit frame, only the cobra fights from range, the round ends and restarts.
+async function animalPages(name, opts) {
+  const context = await browser.newContext(opts), page = await context.newPage(), at = (q) => new URL(q, base).href;
+  page.on('console', (m) => { log.push(`[${name}] console.${m.type()}: ${m.text()}`); if (m.type() === 'error') failures.push(`[${name}] console.error: ${m.text()}`); });
+  page.on('pageerror', (e) => failures.push(`[${name}] page error: ${e.message}`));
+  page.on('response', (r) => { if (r.status() >= 400) failures.push(`[${name}] HTTP ${r.status()} ${r.url()}`); });
+  await page.addInitScript(() => { window.__long = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long = Math.max(window.__long, e.duration); }).observe({ entryTypes: ['longtask'] }); });
+  const ready = () => page.waitForFunction(() => window.__state?.().loaded, null, { timeout: 60000 }), limit = (what, ms) => { if (ms > TARGET.loadMs) failures.push(`[${name}] ${what} took ${(ms / 1000).toFixed(1)} s to load`); };
+  let t0 = Date.now(); await page.goto(at('animals.html?manual')); await ready(); const l1 = Date.now() - t0, f1 = await page.evaluate(() => window.__long); limit('animals side by side', l1);
+  const seen = await page.evaluate(() => { const m = {}; for (let i = 0; i < 110; i++) { window.__tick(1 / 20); for (const c of window.__state().cells) (m[c.sheet + ' ' + c.anim] ||= new Set()).add(c.frame); } return Object.entries(m).map(([k, v]) => [k, v.size]); });
+  if (seen.length !== 42) failures.push(`[${name}] ${seen.length} animations on the page, expected 42`); for (const [k, n] of seen) if (n < 4) failures.push(`[${name}] ${k}: only ${n} different frames played`);
+  await page.screenshot({ path: join(OUT, `${name}-side-by-side.png`), fullPage: true });
+  await page.click('#big'); await page.evaluate(() => window.__tick(0.4)); await page.screenshot({ path: join(OUT, `${name}-side-by-side-larger.png`) });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) failures.push(`[${name}] animals side by side scrolls sideways`);
+  t0 = Date.now(); await page.goto(at('animalbattle.html?manual&seed=1')); await ready(); const l2 = Date.now() - t0, f2 = await page.evaluate(() => window.__long); limit('animal battlefield', l2);
+  const run = (s) => page.evaluate((n) => { for (let i = 0; i < n; i++) window.__tick(1 / 30); return window.__state(); }, Math.round(s * 30));
+  let s; for (const [i, sec] of [3.2, 3, 4, 5].entries()) { s = await run(sec); await page.screenshot({ path: join(OUT, `${name}-battle-${i + 1}.png`) }); }
+  s = await run(32); if (!s.ends.length) failures.push(`[${name}] no winner after 47 s`); if (s.round < 2) failures.push(`[${name}] the next round did not start`);
+  for (const k of ['cheetah', 'elephant', 'eagle', 'cobra', 'frog']) if (!s.hits.some((h) => h.kind === k)) failures.push(`[${name}] the ${k} never landed a hit`);
+  const bad = s.hits.filter((h) => h.kind !== 'cobra' && /^attack/.test(h.drew) && +h.drew.match(/attack(\d+)/)[1] !== +h.drew.split('/')[1]); if (bad.length) failures.push(`[${name}] ${bad.length} blows landed off the drawn hit frame: ${bad[0].kind} ${bad[0].drew}`);
+  if (s.hits.some((h) => h.kind !== 'cobra' && h.gap > 420)) failures.push(`[${name}] a close fighter hit from far away`);
+  await page.goto(at('animalbattle.html')); await ready(); await page.waitForTimeout(3000); const live = await page.evaluate(() => window.__state()); if (live.t < 0.5) failures.push(`[${name}] animal battlefield is frozen when live`);
+  summaries.push(`[${name}] animals side by side ${(l1 / 1000).toFixed(1)} s, battlefield ${(l2 / 1000).toFixed(1)} s to load, longest freeze while loading ${Math.round(Math.max(f1, f2))} ms; ${seen.length} animations play; ${s.hits.length} blows, close ones all on the drawn hit frame`);
+  notes.push(`[${name}] animal battlefield runs at ${live.fps.toFixed(0)} fps (cloud, no graphics card)`); await context.close();
+}
+if (want('animals')) for (const [name, [opts]] of Object.entries(DEVICES)) await animalPages(`${name}-animals`, opts);
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

@@ -1,0 +1,156 @@
+{
+ "unit": "frog",
+ "stand": 72,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "rows": 1,
+   "ms": [
+    380,
+    160,
+    260,
+    200
+   ],
+   "sheets": [
+    "hero/animals/sheets/frog-idle-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 288,
+   "loop": 1
+  },
+  "move": {
+   "groundAt": 0.884,
+   "ms": [
+    70,
+    70,
+    60,
+    80,
+    90,
+    80,
+    60,
+    70
+   ],
+   "up": [
+    0,
+    0,
+    0,
+    22,
+    32,
+    16,
+    0,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/frog-move-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 288,
+   "loop": 1
+  },
+  "attack": {
+   "hit": 3,
+   "ms": [
+    80,
+    130,
+    60,
+    50,
+    110,
+    60,
+    110,
+    80
+   ],
+   "dx": [
+    -8,
+    -12,
+    6,
+    10,
+    10,
+    8,
+    2,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/frog-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 288
+  },
+  "flinch": {
+   "rows": 1,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -8,
+    -20,
+    -10,
+    0
+   ],
+   "up": [
+    0,
+    6,
+    0,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/frog-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 288
+  },
+  "defeat": {
+   "ms": [
+    80,
+    80,
+    110,
+    90,
+    90,
+    90,
+    100,
+    400
+   ],
+   "dx": [
+    -10,
+    -20,
+    -34,
+    -40,
+    -42,
+    -42,
+    -42,
+    -42
+   ],
+   "up": [
+    0,
+    4,
+    22,
+    0,
+    4,
+    0,
+    0,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/frog-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 288
+  }
+ }
+}

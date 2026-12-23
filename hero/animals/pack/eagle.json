@@ -1,0 +1,174 @@
+{
+ "unit": "eagle",
+ "stand": 80,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "groundAt": 1.08,
+   "ms": [
+    90,
+    70,
+    70,
+    70,
+    80,
+    70,
+    70,
+    70
+   ],
+   "sheets": [
+    "hero/animals/sheets/eagle-idle-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320,
+   "loop": 1
+  },
+  "move": {
+   "groundAt": 1.08,
+   "ms": 65,
+   "sheets": [
+    "hero/animals/sheets/eagle-move-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320,
+   "loop": 1
+  },
+  "attack": {
+   "groundAt": 1.08,
+   "hit": 3,
+   "ms": [
+    150,
+    110,
+    90,
+    60,
+    170,
+    130,
+    110,
+    100
+   ],
+   "dx": [
+    -16,
+    -8,
+    22,
+    46,
+    48,
+    34,
+    14,
+    0
+   ],
+   "up": [
+    14,
+    12,
+    -8,
+    -24,
+    -24,
+    -12,
+    -3,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/eagle-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320
+  },
+  "flinch": {
+   "rows": 1,
+   "groundAt": 1.08,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -6,
+    -16,
+    -8,
+    0
+   ],
+   "up": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/eagle-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320
+  },
+  "defeat": {
+   "cells": [
+    0,
+    1,
+    3,
+    3,
+    4,
+    6,
+    7,
+    7
+   ],
+   "groundAt": [
+    1.08,
+    1.08,
+    1.08,
+    1.08,
+    "own",
+    "own",
+    "own",
+    "own"
+   ],
+   "ms": [
+    80,
+    90,
+    90,
+    90,
+    110,
+    110,
+    100,
+    400
+   ],
+   "dx": [
+    -10,
+    -16,
+    -16,
+    -14,
+    -12,
+    -10,
+    -10,
+    -10
+   ],
+   "up": [
+    0,
+    2,
+    -14,
+    -32,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/eagle-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320
+  }
+ }
+}

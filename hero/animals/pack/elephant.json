@@ -1,0 +1,129 @@
+{
+ "unit": "elephant",
+ "stand": 90,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "rows": 1,
+   "ms": [
+    420,
+    340,
+    420,
+    340
+   ],
+   "sheets": [
+    "hero/animals/sheets/elephant-idle-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 360,
+   "loop": 1
+  },
+  "move": {
+   "sheets": [
+    "hero/animals/sheets/elephant-move-a1.webp",
+    "hero/animals/sheets/elephant-move-a2.webp"
+   ],
+   "rows": 2,
+   "cells": [
+    15,
+    12,
+    10,
+    13,
+    8,
+    0
+   ],
+   "ms": 150,
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 360,
+   "loop": 1
+  },
+  "attack": {
+   "hit": 3,
+   "ms": [
+    120,
+    130,
+    260,
+    60,
+    240,
+    130,
+    110,
+    100
+   ],
+   "dx": [
+    -4,
+    -8,
+    -4,
+    14,
+    16,
+    12,
+    6,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/elephant-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 360
+  },
+  "flinch": {
+   "rows": 1,
+   "ms": [
+    60,
+    140,
+    90,
+    70
+   ],
+   "dx": [
+    -2,
+    -5,
+    -3,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/elephant-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 360
+  },
+  "defeat": {
+   "ms": [
+    120,
+    130,
+    150,
+    150,
+    130,
+    130,
+    110,
+    400
+   ],
+   "dx": [
+    -3,
+    -3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/elephant-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 360
+  }
+ }
+}

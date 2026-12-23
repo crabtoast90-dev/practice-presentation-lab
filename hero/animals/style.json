@@ -1,0 +1,4 @@
+{"ref": "hero/animals/refs/cheetah.webp",
+ "look": "Semi-realistic, like the animals in a high-end 16-bit nature game: true anatomy and proportions, natural muted colours, fine subtle shading, thin dark brown outline, serious calm expression. Real pixel art: hard square pixels on one even grid, no anti-aliasing, no blur.",
+ "line": "Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur.",
+ "smooth": "Keep the reference's exact art style: hand-painted semi-realistic game art, clean thin dark ink outline, soft natural shading, fine detail, no pixels."}

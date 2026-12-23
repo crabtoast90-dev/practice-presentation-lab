@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animal battlefield</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+:root{--ink:#0A0C24;--gold2:#FFE27A;--navy:#232B7A;--blue:#5B8CF0;--red:#EE5A57}
+html,body{margin:0;height:100%;background:#05061a;overflow:hidden}
+body{font-family:Barlow,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}
+.cond{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase}
+#fit{position:relative;flex:1;min-height:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1440px;height:810px;overflow:hidden;transform-origin:0 0}
+.bg{position:absolute;left:0;top:0;width:1440px;height:810px}
+#rays{position:absolute;left:-200px;top:-200px;width:1100px;height:900px;opacity:.45}
+#shade{position:absolute;left:0;right:0;top:500px;bottom:0;background:linear-gradient(180deg,rgba(20,24,8,0),rgba(20,24,8,.2) 45%,rgba(10,12,36,.5))}
+#cv{position:absolute;left:0;top:0;width:1440px;height:810px}
+#top{position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center;align-items:flex-start;gap:14px;pointer-events:none}
+.team{display:flex;align-items:center;gap:10px}.tname{padding:2px 20px 4px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-size:28px;transform:skewX(-10deg);color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.team.b .tname{background:linear-gradient(180deg,#7FA6FF,#2F5FD0)}.team.r .tname{background:linear-gradient(180deg,#FF8A80,#C9302C)}
+.pips{display:flex;gap:5px;transform:skewX(-10deg)}.pips i{width:15px;height:23px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}.b .pips i{background:#9DBBFF}.r .pips i{background:#FFA49C}.pips i.out{background:#3a3d5c!important}
+#round{padding:4px 18px 6px;border:3px solid var(--ink);background:#14183F;box-shadow:0 5px 0 var(--ink);font-size:26px;transform:skewX(-10deg)}
+#banner{position:absolute;left:0;right:0;top:215px;height:120px;display:flex;align-items:center;justify-content:center;font-size:86px;font-style:italic;color:var(--gold2);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink);opacity:0;pointer-events:none}
+#banner.on{opacity:1;animation:ban .35s cubic-bezier(.2,1.5,.4,1)}@keyframes ban{0%{transform:scale(2.2) rotate(-4deg);opacity:0}100%{transform:none}}
+#bar{flex:none;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;padding:9px 12px 11px;background:#10133A;border-top:3px solid var(--ink)}
+.grp{display:flex;align-items:center;gap:5px}.grp span{font-size:13px;font-weight:600;opacity:.75;margin-right:2px}
+#bar button,#bar a{height:38px;padding:0 13px;display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:9px;background:var(--navy);box-shadow:0 3px 0 var(--ink);color:#fff;font:700 14px Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+#bar button[aria-pressed=true]{background:#F4C430;color:var(--ink)}#bar button:disabled{opacity:.35;cursor:default}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;background:#05061acc}
+@media (max-width:640px){#bar{gap:6px 10px}#bar button,#bar a{height:32px;padding:0 8px;font-size:12.5px}.grp{gap:4px}.grp{flex-wrap:wrap;justify-content:center}}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+  <img class="bg" id="bgGround" src="animals/zoo.webp" alt=""><img id="rays" src="arena/rays.webp" alt=""><div id="shade"></div>
+  <canvas id="cv"></canvas>
+  <div id="top"><div class="team b"><div class="tname cond">Blue</div><div class="pips"></div></div><div id="round" class="cond">Round 1</div><div class="team r"><div class="pips"></div><div class="tname cond">Red</div></div></div>
+  <div id="banner" class="cond"></div>
+</div><div id="load" class="cond">Loading</div></div>
+<div id="bar">
+  <div class="grp"><button id="slow">Slow motion</button><button id="again">New fight</button><button id="mute">Sound off</button><a href="animals.html">Side by side</a><a href="./">Lab</a></div>
+</div>
+<script type="module" src="./src/animals/battle.js"></script>
+</body>
+</html>

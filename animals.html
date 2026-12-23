@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animals side by side</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+:root{--ink:#1d150c;--gold:#F4C430}
+body{margin:0;background:#33462b;color:#fff;font-family:Barlow,system-ui,sans-serif}
+.cond{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 20px;background:#22301d;border-bottom:3px solid var(--ink)}
+h1{margin:0 auto 0 0;font-size:28px}h2{margin:26px 0 8px;font-size:28px;color:#FFE27A}
+header button,header a{height:38px;padding:0 14px;display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:9px;background:#5a3d22;box-shadow:0 3px 0 var(--ink);color:#fff;font:700 14px Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+main{max-width:1500px;margin:0 auto;padding:0 20px 40px}main>p{max-width:760px;font-size:16px;line-height:1.5;margin:0 0 10px}
+.row{margin-bottom:16px}.lab{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap;margin-bottom:5px}.lab b{font-size:24px}.lab span{font-size:15px;opacity:.85}
+.cells{display:grid;grid-template-columns:1fr 1.05fr 1.25fr 1fr 1.05fr;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:url(animals/zoo.webp) 50% 96%/1500px auto}
+.cell{position:relative;min-width:0;height:var(--h)}.cell canvas{position:absolute;left:-50%;top:0;width:200%;height:100%;pointer-events:none}
+.cell i,.herd i{z-index:2;position:absolute;left:0;right:0;bottom:5px;text-align:center;font:600 15px Barlow,system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 6px #000;text-transform:capitalize}
+.herd{display:grid;grid-template-columns:repeat(6,1fr);border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:url(animals/zoo.webp) 50% 96%/1500px auto}
+.herd .cell i{text-transform:none;bottom:7px;line-height:1.25;font-weight:500;font-size:14px;padding:0 6px}.herd .cell i b{display:block;font-size:19px;font-weight:700}.herd .top i b{color:#FFE27A}
+.large .cells,.wide .cells{grid-template-columns:repeat(6,1fr)}.large .cell,.wide .cell{grid-column:span 2}.large .cells .cell:nth-child(n+4),.wide .cells .cell:nth-child(n+4){grid-column:span 3}.large .herd .cell{grid-column:auto}.large .herd{grid-template-columns:repeat(3,1fr)}
+.wide .cells{background-size:3000px auto;background-position:50% 100%}
+@media (max-width:760px){main{padding:0 10px 30px}header{padding:8px 10px;gap:8px}header button,header a{height:36px;padding:0 10px;font-size:13px}h1{width:100%;font-size:24px}
+.cells,.large .cells{grid-template-columns:repeat(6,1fr)}.cells .cell,.large .cells .cell:nth-child(n){grid-column:span 2}.cells .cell:nth-child(3),.cells .cell:nth-child(5){grid-column:span 3;order:1}.large .cells .cell:nth-child(n){grid-column:span 6;order:0}.herd,.large .herd .cell{grid-column:auto}.large .herd{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><h1 class="cond">Animals side by side</h1><button id="slow">Slow motion</button><button id="big">Larger</button><a href="animalbattle.html">Battlefield</a><a href="./">Lab</a></header>
+<main><h2 class="cond">Five body shapes, five animations</h2><p>Shown at battlefield size, so you can compare how big they look next to each other.</p><div id="rows"></div>
+<h2 class="cond">Six cheetahs from one drawing</h2><p>Coat, spots and size are changed in code. Gold outline and shining markings mean a top-grade gene.</p><div class="herd" id="herd-cheetah"></div>
+<h2 class="cond">Six frogs from one drawing</h2><p>The same genes on the smallest animal.</p><div class="herd" id="herd-frog"></div></main>
+<script type="module" src="./src/animals/compare.js"></script>
+</body>
+</html>

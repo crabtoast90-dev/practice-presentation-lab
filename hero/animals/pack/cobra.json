@@ -1,0 +1,110 @@
+{
+ "unit": "cobra",
+ "stand": 77,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "rows": 1,
+   "ms": [
+    300,
+    260,
+    300,
+    260
+   ],
+   "sheets": [
+    "hero/animals/sheets/cobra-idle-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 308,
+   "loop": 1
+  },
+  "move": {
+   "sheets": [
+    "hero/animals/sheets/cobra-move-code.webp"
+   ],
+   "ms": 85,
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 308,
+   "loop": 1
+  },
+  "attack": {
+   "hit": 3,
+   "ms": [
+    110,
+    190,
+    110,
+    60,
+    210,
+    120,
+    110,
+    90
+   ],
+   "dx": [
+    -2,
+    -4,
+    0,
+    4,
+    4,
+    2,
+    0,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/cobra-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 308
+  },
+  "flinch": {
+   "rows": 1,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -3,
+    -7,
+    -3,
+    0
+   ],
+   "sheets": [
+    "hero/animals/sheets/cobra-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "align": "cell",
+   "pitch": 4,
+   "height": 308
+  },
+  "defeat": {
+   "ms": [
+    90,
+    110,
+    110,
+    110,
+    100,
+    100,
+    90,
+    400
+   ],
+   "sheets": [
+    "hero/animals/sheets/cobra-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 308
+  }
+ }
+}
