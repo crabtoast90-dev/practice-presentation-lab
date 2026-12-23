@@ -21,6 +21,7 @@ main{max-width:1500px;margin:0 auto;padding:0 20px 40px}main>p{max-width:760px;f
 .cell i,.herd i{z-index:2;position:absolute;left:0;right:0;bottom:5px;text-align:center;font:600 15px Barlow,system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 6px #000;text-transform:capitalize}
 .herd{display:grid;grid-template-columns:repeat(6,1fr);border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:url(animals/zoo.webp) 50% 96%/1500px auto}
 .herd .cell i{text-transform:none;bottom:7px;line-height:1.25;font-weight:500;font-size:14px;padding:0 6px}.herd .cell i b{display:block;font-size:19px;font-weight:700}.herd .top i b{color:#FFE27A}
+@media (min-width:700px){#herd-cheetah{grid-template-columns:repeat(3,1fr);background-size:2900px auto}}
 .large .cells,.wide .cells{grid-template-columns:repeat(6,1fr)}.large .cell,.wide .cell{grid-column:span 2}.large .cells .cell:nth-child(n+4),.wide .cells .cell:nth-child(n+4){grid-column:span 3}.large .herd .cell{grid-column:auto}.large .herd{grid-template-columns:repeat(3,1fr)}
 .wide .cells{background-size:3000px auto;background-position:50% 100%}
 @media (max-width:760px){main{padding:0 10px 30px}header{padding:8px 10px;gap:8px}header button,header a{height:36px;padding:0 10px;font-size:13px}h1{width:100%;font-size:24px}
