@@ -343,9 +343,15 @@ B, round 1 | 3.9 | 1 | (round 1)
 C, accents | 4.2 | 10 | round 2 in all: ~$2.04 fal
 D, her own track | 4.5 | 10 |
 D, tag team | 3.6 | 10 (2 when the two bands swapped outright) |
-E, it builds (round 3) | not yet scored | not asked | ~$0.06 fal
+E, it builds (round 3) | 4.1 | not asked | ~$0.06 fal
 
 The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
+
+Brian on E (2026-12-23), 4.1:
+- "I actually liked the energy bar visualization you added and think this would be cool for gameplay, you could get more powerful as the energy escalates to match the music."
+- "The dimming of the music during the combo was too much and really hurt the feeling of the energy building/escalating."
+- "The higher energy levels didn't sound good on top of each other, they felt like they were clashing similarly to the tag team, though not as unpleasantly."
+- "The drop on combo complete is cool, but it got repetitive having it be the same every time. We'd need songs that are longer and have different beat drop potential moments". "the dimming but also the repetitive beat drop melody undermined the building of energy."
 
 Brian (2026-12-23):
 - C: "It's solid, and the music parts adds onto the known formula. One issue identified here is that while the sound crescendo on combo completion is satisfying, it doesn't really get to shine because the volume of the track resets back to default immediately after any other action."
