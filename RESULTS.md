@@ -282,16 +282,16 @@ Question: can we make small 2D units with real frame-by-frame motion that clear 
 
 Unit, route, finish | Tries per kept animation | Cost with misses | Blind reviewer, before the last pass | Brian
 --- | --- | --- | --- | ---
-Knight, drawn frames, smooth | 1.4 (7 sheets for 5) | $0.64 | 3.7 | not yet scored
-Knight, drawn frames, pixel | 1.2 | $0.48 | 3.8 | not yet scored
-Knight, 3D render, smooth | no paid tries | $0 | 2.6 | not yet scored
-Knight, 3D render, pixel | no paid tries | $0 | 2.7 | not yet scored
-Knight, repainted 3D, smooth | 2.0 | $0.87 | 3.3 | not yet scored
-Knight, repainted 3D, pixel | converted from the smooth one | $0 more | 3.4 | not yet scored
-Anime swordswoman, drawn frames, pixel | 1.4 | $0.79 | 4.3 | not yet scored
-Mage, drawn frames, smooth | 1.0 | $0.43 | made after the review | not yet scored
-Mage, drawn frames, pixel | 1.0 | $0.38 | made after the review | not yet scored
-Anime mage, drawn frames, pixel | 1.0 | $0.45 | made after the review | not yet scored
+Knight, drawn frames, smooth | 1.4 (7 sheets for 5) | $0.64 | 3.7 | **4.3**
+Knight, drawn frames, pixel | 1.2 | $0.48 | 3.8 | **4.3**
+Knight, 3D render, smooth | no paid tries | $0 | 2.6 | 3.7
+Knight, 3D render, pixel | no paid tries | $0 | 2.7 | 3.6
+Knight, repainted 3D, smooth | 2.0 | $0.87 | 3.3 | **4.3**
+Knight, repainted 3D, pixel | converted from the smooth one | $0 more | 3.4 | **4.0**
+Anime swordswoman, drawn frames, pixel | 1.4 | $0.79 | 4.3 | **4.1**
+Mage, drawn frames, smooth | 1.0 | $0.43 | made after the review | not scored alone
+Mage, drawn frames, pixel | 1.0 | $0.38 | made after the review | not scored alone
+Anime mage, drawn frames, pixel | 1.0 | $0.45 | made after the review | not scored alone
 Dedicated sprite tool | skipped: every good one needs a sign-up | about $1 *(my estimate)* | - | -
 
 The repainted mage (made before the review) cost $0.62. The runs of the swordswoman and the repainted knight are a sixth animation, inside their cost.
@@ -321,3 +321,16 @@ A, plain | not yet scored | good effects and a battle track, nothing synced
 B, integrated | not yet scored | presses on the beat, music that builds, hits as notes, a signature per combo
 
 Effort: one agent session, ~$1.97 fal. Music route: one generated track (Lyria 3.5) that holds an exact tempo, separated into parts, plus single generated notes placed by code. Of four music makers tried, only Lyria 3.5 held the asked tempo.
+
+Battlefield, look in motion (Brian, 2026-12-23; bar 4.0) | look
+--- | ---
+Drawn knights, pixel | **4.3**
+Drawn knights, smooth | **4.1**
+Drawn anime | **4.1**
+Repainted 3D | knights **4.3**, mages 3.9
+Pose-swap heroes | 3.7
+3D render | not scored
+
+Brian: repainted 3D, smooth: "I can't really tell the difference between this and Drawn Frames". Swordswoman: "Solid quality, the individual aesthetical design could be better (the character could be more appealing), but the quality is good." Drawn knights, smooth: "My biggest issue with the Smooth finish was the mages face, which looked very low personality, otherwise I thought it was generally on par and in some cases better than the pixel." Pose-swap heroes: 3.7 "because the sorceress animation/poses are poor".
+
+Verdict: **the sprite route passes.** Drawn frames cleared 4.0 in every version scored, and beat the pose-swap heroes on the same field (4.1 to 4.3 against 3.7). The 3D render alone does not pass. Repainted 3D matches drawn frames on the smooth knight but costs more tries, so drawn frames is the one to build with *(my read)*. What is left is character design, not the pipeline: the smooth mage's face and the swordswoman's appeal *(my read)*.

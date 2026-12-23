@@ -59,7 +59,7 @@ Each item can be pasted alone into a fresh session. Every session reads `CLAUDE.
 - [x] **S2. One knight by three routes plus one extra, two finishes, five animations.** `sprites.html`. Dedicated tool skipped (sign-up needed). Anime swordswoman added on Brian's request.
 - [x] **S3. Sprite battlefield.** `spritebattle.html`: ten units, switch between sprite sets and the pose-swap heroes; second unit type is a mage. Shared files touched: `scripts/check.mjs` (new `sprites` group), `vite.config.js`.
 - [x] **S4. Blind review and one more pass.**
-- [ ] **S5. Brian scores looks in motion:** one per route, one for the battlefield, one for the anime unit. Scores go in `RESULTS.md`.
+- [x] **S5. Brian scores looks in motion (done 2026-12-23):** one per route, one for the battlefield, one for the anime unit. Scores go in `RESULTS.md`.
 
 ## Lane T: timed presses with the music built in, added 2026-12-23
 - [ ] **T1. Strike page (major).** `strike.html`, `src/strike/` (numbers, rules, sound, picture), `public/strike/`, `audio/strike/`, `tools/strike-*.py`. SHARED: tab bar link `src/ui/tab-bar.js`, `src/style.css`, `vite.config.js`, `package.json`, `scripts/check.mjs` (strike steps). Route note in DECISIONS.md. Budget: fal $10, ask at $8. *Done when:* the page is live on laptop and phone, both versions play start to finish, each of the four ideas switches on and off, the check passes with real key presses and its screenshots are opened, a fresh reviewer has played both versions and its notes got one more pass, and Brian gives two scores (version A, version B).
