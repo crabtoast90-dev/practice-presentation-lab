@@ -48,7 +48,7 @@ export function createPolishedSong(D, A, now, P) {
     if (P.on('grade') && v === 'perfect') { const pc = held(at)[0]; let m = 84; while (m % 12 !== pc) m++; A.note('pluck', m, { when: late, gain: X.grade.ting, dur: 0.5, tag: 'ting' }); }
     if (k < n - 1) { A.answer(G.answer.hit, late); if (k === n - 2) fill(c); return; }
     live = null;
-    if (c.big) { big = null; energy = 0; repeats = 0; through = false; stage++; high = true; over = wins; A.play('crash', { when: late, gain: 0.55 }); return; } // the drop is already playing: the song simply went on
+    if (c.big) { big = null; energy = 0; repeats = 0; through = false; stage++; high = true; over = wins; A.play('crash', { when: late, gain: 0.55 }); if (P.on('enemy')) A.play('h_break' + (1 + ((stage - 1) % 3)), { when: beatT(c, c.def.beats[k] + 1), gain: X.enemy.break, vary: false, tag: 'break' }); return; } // the drop is already playing: the song simply went on
     energy = Math.min(G.need, energy + 1); A.answer(G.answer.finish, late); A.play('crash', { when: late, gain: 0.3 });
   }
   function fail() {

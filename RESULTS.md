@@ -393,6 +393,9 @@ Brian: repainted 3D, smooth: "I can't really tell the difference between this an
 
 Verdict: **the sprite route passes.** Drawn frames cleared 4.0 in every version scored, and beat the pose-swap heroes on the same field (4.1 to 4.3 against 3.7). The 3D render alone does not pass. Repainted 3D matches drawn frames on the smooth knight but costs more tries, so drawn frames is the one to build with *(my read)*. What is left is character design, not the pipeline: the smooth mage's face and the swordswoman's appeal *(my read)*.
 
+### Strike version H: the polish of G (2026-12-23)
+Ten switchable changes on top of G, same fight, same song; `strike.html` opens on H. Not yet scored (G is 4.7). Every change, measurement and doubt: `POLISH-LOG.md`. Effort: one session, no minutes from Brian, $0.01.
+
 ## Animal sprite test (2026-12-23)
 
 Question: can the drawn-frame recipe make animal units that clear 4.0 on a battlefield, across five body shapes, with individuals of a species looking different? Pages: `animals.html` (side by side), `animalbattle.html` (5 against 5). fal spend $3.37 of $10, 48 calls.

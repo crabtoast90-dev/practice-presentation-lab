@@ -117,7 +117,7 @@ function hit(c, k, v, t) {
   if (!fin && !flows()) A.duck(S.hitDip, 0);
   if (!flows()) tune(c, k + 1);
   // 2. then the picture
-  V.land(k, v, c.damage[k], c.big); shown -= c.damage[k]; bars(); if (fin) mood();
+  V.land(k, v, c.damage[k], c.big); shown -= c.damage[k]; if (fin && c.big && P.on('enemy')) { V.holdBar(Math.max(0, shown) / G.enemy.hp); const mine = session; until(c.times[k] + D.beatMs).then(() => mine === session && V.breakBar()); } bars(); if (fin) mood();
   if (fin) { c.ended = true; c.done(); }
 }
 function fail(c, k, v) {

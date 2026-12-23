@@ -119,8 +119,12 @@ export function createView(D, now, P = { on: () => false }) {
     spark(hx, hy, 20 + 14 * k, c.color, (620 + 420 * lift) * q, 480, 900); ring(hx, hy, 24 * q, (150 + 150 * lift) * q, c.color, 380, 12 * q);
     if (verdict === 'perfect') ring(hx, hy, 10 * q, 300 * q, '#fff', 300, 7 * q);
     ring(...[L.heroX + u.x, L.groundY], 30, 190 * q, '#fff', 380, 6, 0.22);
-    set(e, 'recoil'); e.flash = last ? 0.45 : 0.8; const push = (last ? 150 : 34 + 12 * k) * L.size, tok = (e.hit = (e.hit || 0) + 1);
-    tween(90, (p) => { if (e.hit === tok) { e.x = push * p; e.rot = (last ? 9 : 4) * p; e.y = last ? -46 * p : 0; } }, out3).then(() => tween(last ? 620 : 300, (p) => { if (e.hit === tok) { e.x = push * (1 - p); e.rot = (last ? 9 : 4) * (1 - p); e.y = last ? -46 * (1 - p) : 0; } }, io));
+    set(e, 'recoil'); e.flash = last ? 0.45 : 0.8; const F = P.on('enemy') ? D.polish.enemy : null, push = (last ? 150 : 34 + 12 * k) * (F ? (last ? (tall ? F.lastTall : F.last) : F.push) : 1) * L.size, tok = (e.hit = (e.hit || 0) + 1);
+    if (F) { // version H: she is already knocked back on the very frame of the hit, leaning a different way each time, and squashed for a moment
+      const lean = (last ? (tall ? 6 : 13) : F.lean) * (k % 2 && !last ? -0.55 : 1), lift = last ? -46 : 0; e.x = push * 0.75; e.rot = lean;
+      tween(60, (p) => { if (e.hit === tok) { e.x = push * (0.75 + 0.25 * p); e.rot = lean; e.y = lift * p; } }, out3).then(() => tween(last ? 620 : 270, (p) => { if (e.hit === tok) { e.x = push * (1 - p); e.rot = lean * (1 - p); e.y = lift * (1 - p); } }, io));
+      tween(170, (p) => { if (e.hit === tok) { e.sx = 1 - F.squash * (1 - p); e.sy = 1 + F.squash * 0.6 * (1 - p); } }, out3);
+    } else tween(90, (p) => { if (e.hit === tok) { e.x = push * p; e.rot = (last ? 9 : 4) * p; e.y = last ? -46 * p : 0; } }, out3).then(() => tween(last ? 620 : 300, (p) => { if (e.hit === tok) { e.x = push * (1 - p); e.rot = (last ? 9 : 4) * (1 - p); e.y = last ? -46 * (1 - p) : 0; } }, io));
     tween(200, (p) => { e.flash = Math.min(e.flash, 1 - p); });
     if (!last) wait(330).then(() => { if (e.hit === tok && !e.down) swap(e, 'idle', 'recoil-idle'); });
     shake = Math.max(shake, last ? 20 : 4 + k * 2.5); hold = Math.max(hold, reduce ? 0 : last ? 150 : 45); cam.kick = last ? 0.2 : 0.028 + 0.012 * k; heat = lift;
@@ -133,9 +137,11 @@ export function createView(D, now, P = { on: () => false }) {
       $('dim').style.opacity = 0.72; tween(900, (p) => { $('dim').style.opacity = 0.72 * (1 - in2(p)); }); $('flash').style.opacity = reduce ? 0.05 : 0.09; tween(150, (p) => { $('flash').style.opacity = (reduce ? 0.05 : 0.09) * (1 - p); });
     }
     if (last && big) { riding = null; release(hx, hy, c, q); }
+    if (last && P.on('drop')) clear = { t: 0, ms: 900 };
     pip(k, 'hit'); if (P.on('grade')) $('pips').children[k]?.classList.add(verdict); squareFlash(verdict); if (last) hideSquare(); run.k = k + 1; run.lastHit = now();
   }
   // version H: the grade of a press, always in the same place (under the square), one word at a time
+  let clear = null; // version H: how long the light still keeps off the hero
   let gradePop = null; function grade(v, text) {
     const [x, y] = target(), S = L.square, q = L.size / 0.42, [t, col, size, ms] = { perfect: ['Perfect!', '#fff', tall ? 70 : 56, 480], good: ['Good', '#FFC44D', tall ? 54 : 44, 420], miss: [text, '#FF6B6B', tall ? 82 : 72, 950] }[v];
     gradePop?.remove(); gradePop = pop(x, y + S * 0.5 + 150, t, col, size, ms, 0.8); gradePop.classList.add('grade', v);
@@ -186,15 +192,33 @@ export function createView(D, now, P = { on: () => false }) {
   const put = (e, x, y, z, deg) => { e.style.width = e.style.height = z + 'px'; e.style.transform = `translate(${x - z / 2}px,${y - z / 2}px) rotate(${deg}deg)`; };
   function pips(n) { $('pips').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i === n - 1 ? 'last ' : ''}${i ? '' : 'next'}"></i>`).join(''); }
   function pip(k, kind) { const all = $('pips').children; all[k]?.classList.remove('next'); all[k]?.classList.add(kind); if (kind === 'hit') all[k + 1]?.classList.add('next'); }
-  function bars(h, e, names) { for (const [id, v, n] of [['barH', h, names?.[0]], ['barE', e, names?.[1]]]) { const b = $(id); if (n) b.querySelector('.nm').textContent = n; b.querySelector('.now').style.transform = `scaleX(${v})`; const lag = b.querySelector('.lag'), from = +(lag.dataset.v || 1); lag.dataset.v = v; wait(260).then(() => tween(300, (p) => { if (+lag.dataset.v === v) lag.style.transform = `scaleX(${lerp(from, v, p)})`; }, io)); } }
+  function bars(h, e, names) { for (const [id, v, n] of [['barH', h, names?.[0]], ['barE', e, names?.[1]]]) { const b = $(id); if (n) b.querySelector('.nm').textContent = n; b.querySelector('.now').style.transform = `scaleX(${v})`; const lag = b.querySelector('.lag'), from = +(lag.dataset.v || 1); if (breaking && id === 'barE') continue; lag.dataset.v = v; wait(260).then(() => tween(300, (p) => { if (+lag.dataset.v === v) lag.style.transform = `scaleX(${lerp(from, v, p)})`; }, io)); } }
+  // version H: one of her health bars is gone. The empty piece stays white, then shatters on the next beat
+  let breaking = null;
+  function holdBar(v) { breaking = { from: +($('barE').querySelector('.lag').dataset.v || 1), v }; }
+  function breakBar() {
+    if (!breaking) return; const { from, v } = breaking, b = $('barE'), hp = b.querySelector('.hp'), lag = b.querySelector('.lag'), W = hp.offsetWidth, H = hp.offsetHeight, x0 = W * (1 - from), x1 = W * (1 - v); breaking = null; lag.dataset.v = v; lag.style.transform = `scaleX(${v})`;
+    const n = reduce ? 6 : 14, box = document.createElement('div'); box.className = 'shards'; box.style.cssText = `left:0;top:${hp.offsetTop}px;width:${W}px;height:${H}px`; b.append(box);
+    const S = Array.from({ length: n }, (_, i) => { const e = document.createElement('i'), w = (x1 - x0) / n * (1.1 + Math.random()), h = H * (0.45 + 0.7 * Math.random()); e.style.cssText = `left:${x0 + ((x1 - x0) * i) / n}px;top:${H * 0.4 * Math.random()}px;width:${w}px;height:${h}px;background:${i % 3 ? '#fff' : '#FF8A8A'};clip-path:polygon(${Math.random() * 40}% 0,100% ${Math.random() * 50}%,${60 + Math.random() * 40}% 100%,0 ${50 + Math.random() * 50}%)`; box.append(e); return [e, (Math.random() - 0.5) * 260, -120 - 220 * Math.random(), (Math.random() - 0.5) * 700]; });
+    tween(820, (p) => { const s = p * 0.82; for (const [e, vx, vy, r] of S) e.style.transform = `translate(${vx * s}px,${vy * s + 700 * s * s}px) rotate(${r * s}deg)`; box.style.opacity = p > 0.6 ? (1 - p) / 0.4 : 1; }).then(() => box.remove());
+    tween(260, (p) => { hp.style.translate = `${(reduce ? 0 : 9 * (1 - p) * Math.sin(p * 40)).toFixed(1)}px 0`; hp.style.filter = p < 1 ? `brightness(${2 - p})` : ''; });
+  }
   const banner = (kind, text) => { const b = $('banner'); b.hidden = !kind; if (kind) { b.dataset.k = kind; b.querySelector('.bt').textContent = text; const t = b.querySelector('.bt'), s = b.querySelector('.bb'); tween(420, (p) => { t.style.transform = `rotate(-4deg) scale(${lerp(2.4, 1, p)})`; t.style.opacity = p; s.style.transform = `skewY(-4deg) scaleY(${p})`; }, out3); } };
-  function reset() { tweens.length = 0; fxs = []; parts = []; dirty = true; hold = 0; shake = 0; $('pops').innerHTML = ''; run = null; heat = 0; hideSquare(); $('pips').innerHTML = ''; $('cut').hidden = true; $('pips').style.visibility = ''; cutIn.tok = (cutIn.tok || 0) + 1; for (const u of Object.values(units)) { u.hit = (u.hit || 0) + 1; Object.assign(u, { x: 0, y: 0, rot: 0, flash: 0, glow: 0, down: false, dash: false, fromX: null }); set(u, 'idle'); } banner(); $('dim').style.opacity = 0; }
+  function reset() { tweens.length = 0; fxs = []; parts = []; dirty = true; hold = 0; shake = 0; $('pops').innerHTML = ''; run = null; heat = 0; hideSquare(); $('pips').innerHTML = ''; $('cut').hidden = true; $('pips').style.visibility = ''; cutIn.tok = (cutIn.tok || 0) + 1; for (const u of Object.values(units)) { u.hit = (u.hit || 0) + 1; Object.assign(u, { x: 0, y: 0, rot: 0, sx: 1, sy: 1, flash: 0, glow: 0, down: false, dash: false, fromX: null }); set(u, 'idle'); } banner(); $('dim').style.opacity = 0; clear = breaking = null; for (const e of document.querySelectorAll('.shards')) e.remove(); $('barE').querySelector('.hp').style.filter = ''; }
 
   // version G: riding the build. From picking the combo to the drop the scene tightens: darker field, brighter hero, embers, camera in
+  let beatPush = 0, beatGlow = 0; // version H: the push and the edge light of the beat now sounding
   let riding = null; const ride = (t0, end) => { riding = { t0: Math.min(t0, end - 3200), end, beat: D.beatMs }; };
   function unride() { if (!riding) return; riding = null; $('dim').style.opacity = 0; units.hero.glow = 0; }
   function rideFrame(d) {
     const t = now(), p = cl((t - riding.t0) / (riding.end - riding.t0)), e = p * p, u = units.hero, q = L.size / 0.42, thump = reduce ? 0 : Math.exp(-5 * ((((t - riding.end) / riding.beat) % 1) + 1) % 1);
+    if (P.on('build')) { // on the beat for real: one push a beat, growing; the field closes in from the start, a step darker every bar; the edges beat too
+      const B = D.polish.build, left = (riding.end - t) / riding.beat, ph = (((-left) % 1) + 1) % 1, beatHit = reduce ? 0 : Math.exp(-B.snap * ph), bars = Math.max(0, 1 - left / 8), step = 0.5 * p + 0.5 * bars;
+      $('dim').style.opacity = (B.dark * step ** 1.25).toFixed(3); u.glow = Math.max(u.glow, 0.35 + 0.45 * p + 0.2 * beatHit); heat = Math.max(heat, 0.35 + 0.65 * p); beatPush = hold > 0 ? beatPush : B.push * (0.35 + 0.65 * p) * beatHit; beatGlow = (0.15 + 0.35 * p) * beatHit;
+      if (!reduce) { shake = Math.max(shake, 4 * e * p); const n0 = Math.floor(-left), puff = n0 !== riding.beatNo; riding.beatNo = n0;
+        for (let n = (d / 1000) * (30 + 120 * e) + Math.random() + (puff ? 10 + 26 * p : 0); n >= 1; n--) parts.push({ x: L.W * Math.random(), y: L.groundY + (60 - 160 * Math.random()) * q, vx: (Math.random() - 0.5) * 120, vy: -(300 + 900 * e + (puff ? 260 : 0)) * (0.5 + Math.random()), l: 0, m: 0.7 + 0.6 * Math.random(), s: (2 + 4 * p) * q, c: Math.random() < 0.3 ? '#fff' : look(run?.id || 'three').color, g: 0, dot: Math.random() < 0.4 }); }
+      return p;
+    }
     $('dim').style.opacity = (0.62 * e).toFixed(2); u.glow = Math.max(u.glow, 0.35 + 0.65 * p); heat = Math.max(heat, 0.35 + 0.65 * p);
     if (!reduce) { shake = Math.max(shake, 5 * e * p); if (hold <= 0) cam.kick = Math.max(cam.kick, 0.035 * p * thump);
       for (let n = (d / 1000) * (20 + 130 * e) + Math.random(); n >= 1; n--) parts.push({ x: L.W * Math.random(), y: L.groundY + (60 - 160 * Math.random()) * q, vx: (Math.random() - 0.5) * 120, vy: -(260 + 900 * e) * (0.5 + Math.random()), l: 0, m: 0.7 + 0.6 * Math.random(), s: (2 + 4 * p) * q, c: Math.random() < 0.3 ? '#fff' : look(run?.id || 'three').color, g: 0, dot: Math.random() < 0.4 }); }
@@ -210,28 +234,33 @@ export function createView(D, now, P = { on: () => false }) {
     let d = dt; if (hold > 0) { const h = Math.min(hold, dt); hold -= h; d = dt - h; } vt += d;
     for (let i = tweens.length - 1; i >= 0; i--) { const w = tweens[i]; w.t += d; const p = Math.min(1, w.t / w.ms); w.fn(w.ease(p)); if (p >= 1) { tweens.splice(tweens.indexOf(w), 1); w.res(); } }
     if (run && !run.ended && run.k < run.times.length) windupFor(run.k, run.times[run.k] - now());
-    square(frameMs, beatPos); const rp = riding ? rideFrame(d) : 0;
+    square(frameMs, beatPos); beatPush = beatGlow = 0; const rp = riding ? rideFrame(d) : 0;
     for (const u of Object.values(units)) {
       const calm = u.down || reduce ? 0 : 1, br = calm * (beatPos === null ? Math.sin(vt * 0.0021 + (u.id === 'enemy' ? 1 : 0)) : -Math.cos(beatPos * Math.PI)), S = L.size * u.base;
-      u.el.style.transform = `translate(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px) rotate(${u.rot.toFixed(2)}deg) scale(${(S * (1 - br * 0.003)).toFixed(4)},${(S * (1 + br * 0.007)).toFixed(4)})`;
+      u.el.style.transform = `translate(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px) rotate(${u.rot.toFixed(2)}deg) scale(${(S * u.sx * (1 - br * 0.003)).toFixed(4)},${(S * u.sy * (1 + br * 0.007)).toFixed(4)})`;
       u.sh.style.transform = `translateX(${u.x.toFixed(1)}px) scale(${((L.size / 0.42) * (1 + Math.min(0, u.y) / 500)).toFixed(3)})`; u.aura.style.opacity = u.glow > 0.01 ? u.glow.toFixed(2) : 0;
       const f = u.flash > 0.01 ? `brightness(${(1 + u.flash * 2).toFixed(2)}) saturate(${(1 - u.flash * 0.8).toFixed(2)}) ${u.tint || ''}` : u.tint || 'none'; if (f !== u.f) { u.el.style.filter = f; u.f = f; }
     }
     // camera: leans in while a combo runs, kicks on hits, always settles
     const live = run && !run.ended; cam.tz = live ? 1.07 + 0.05 * heat + 0.13 * rp * rp : 1; cam.tx = live ? L.enemyX - 110 : L.W / 2; cam.ty = L.groundY - 330 * (L.size / 0.42);
     const s = 1 - Math.exp(-dt / 170); cam.z += (cam.tz - cam.z) * s; cam.x = cam.x ? cam.x + (cam.tx - cam.x) * s : cam.tx; cam.y = cam.ty; if (hold <= 0) cam.kick *= Math.exp(-dt / 120);
-    shake *= Math.exp(-d / 140); if (shake < 0.3) shake = 0; const z = cam.z + (reduce ? 0 : cam.kick), j = reduce ? 0 : shake;
+    shake *= Math.exp(-d / 140); if (shake < 0.3) shake = 0; const z = cam.z + (reduce ? 0 : cam.kick) + beatPush, j = reduce ? 0 : shake;
     const cxx = Math.min(0, Math.max(L.W * (1 - z), (1 - z) * cam.x)), cyy = (1 - z) * cam.y;
     $('cam').style.transform = `translate(${(cxx + (Math.random() - 0.5) * 2 * j).toFixed(1)}px,${(cyy + (Math.random() - 0.5) * 2 * j).toFixed(1)}px) scale(${z.toFixed(4)})`;
-    heatNow += (heat - heatNow) * (1 - Math.exp(-dt / 120)); const pulse = high && beatPos !== null ? (reduce ? 0.25 : (0.65 + 0.08 * Math.min(4, energyGlow)) * Math.exp(-3 * (((beatPos % 1) + 1) % 1))) : 0; $('heat').style.opacity = Math.max(heatNow * 0.5, pulse).toFixed(2); if (pulse) $('heat').style.setProperty('--heat', look(Math.floor(beatPos) % 2 ? 'five' : 'three').color); else if (run) $('heat').style.setProperty('--heat', look(run.id).color);
+    heatNow += (heat - heatNow) * (1 - Math.exp(-dt / 120)); const pulse = high && beatPos !== null ? (reduce ? 0.25 : (0.65 + 0.08 * Math.min(4, energyGlow)) * Math.exp(-3 * (((beatPos % 1) + 1) % 1))) : 0; $('heat').style.opacity = Math.max(heatNow * 0.5 + beatGlow, pulse).toFixed(2); if (pulse) $('heat').style.setProperty('--heat', look(Math.floor(beatPos) % 2 ? 'five' : 'three').color); else if (run) $('heat').style.setProperty('--heat', look(run.id).color);
     if (fxs.length || parts.length || dirty) {
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, FX.width, FX.height); g.setTransform(fxr, 0, 0, fxr, 0, 0);
       for (let i = fxs.length - 1; i >= 0; i--) { const f = fxs[i]; f.t += hold > 0 ? dt * 0.25 : d; const p = Math.min(1, f.t / f.ms); g.globalCompositeOperation = f.over ? 'source-over' : 'lighter'; g.save(); f.draw(p); g.restore(); if (p >= 1) fxs.splice(i, 1); }
       g.globalCompositeOperation = 'lighter'; const ds = d / 1000;
       for (let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; q.l += ds; if (q.l >= q.m) { parts.splice(i, 1); continue; } q.vy += q.g * ds; q.vx *= 1 - 1.6 * ds; q.vy *= 1 - 1.6 * ds; q.x += q.vx * ds; q.y += q.vy * ds; const a = 1 - q.l / q.m; g.globalAlpha = a; g.fillStyle = g.strokeStyle = q.c; g.beginPath(); if (q.dot) { g.arc(q.x, q.y, q.s * (0.4 + a * 0.6), 0, 6.283); g.fill(); } else { g.lineWidth = q.s * a + 0.6; g.lineCap = 'round'; g.moveTo(q.x, q.y); g.lineTo(q.x - q.vx * 0.035, q.y - q.vy * 0.035); g.stroke(); } }
       g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; dirty = fxs.length || parts.length;
+      if (clear) { // version H: at the big moment the light is held back from the hero, so the pose that lands the blow is what you see
+        clear.t += dt; const h = units.hero, q = L.size / 0.42, x = L.heroX + h.x - 6 * q, y = L.groundY + h.y - 215 * q, a = D.polish.drop.clear * cl((clear.ms - clear.t) / 250);
+        g.save(); g.globalCompositeOperation = 'destination-out'; g.translate(x, y); g.scale(1, 1.55); const r = 165 * q, gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, `rgba(0,0,0,${a})`); gr.addColorStop(0.62, `rgba(0,0,0,${a * 0.9})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore();
+        if (clear.t >= clear.ms) clear = null;
+      }
     }
   }
   const boxes = () => Object.fromEntries(Object.entries(units).map(([k, u]) => { const r = u.cur.getBoundingClientRect(); return [k, { x: r.x, y: r.y, w: r.width, h: r.height, shown: u.shown }]; }));
-  return { count, mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
+  return { holdBar, breakBar, count, mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
 }

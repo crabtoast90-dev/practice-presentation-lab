@@ -23,3 +23,7 @@ Anything beyond the current scope goes here, not into the build. The user decide
 - Animals in the smooth finish for the whole cast: it scored 4.9 against 4.6 on the cheetah; the other four are untested in it.
 - Rhythm fight follow-ups (2026-12-23): give the Spark and the Guardian their own body shapes (they share figures with the Marksman and the Striker, so only color tells them apart); let a party's line-up change how the full burst looks or what it is worth; a drawn backdrop for fight one, whose field is plain next to the other two; boss moves tied to a certain bar of the song; progression between fights.
 - If jobs return (2026-12-23): automatic jobs did not change how Brian played. Test jobs that change the notes in their lane or ask for a choice during the song.
+
+## Strike
+- Longer or second groove phrases in the song itself, so a player who misses hears new music instead of a dressed-up repeat (needs new song material, out of scope for the polish).
+- The enemy's spells land on the beat with a note of the song, so her turn belongs to the music too.

@@ -118,3 +118,5 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .p-square #sqT:not([data-kind=miss]){box-shadow:0 0 0 5px var(--ink),inset 0 0 0 5px var(--ink),0 0 34px 34px rgba(8,9,30,.6);background:rgba(8,9,30,.6)}
 .p-square #sqO{border-width:9px;box-shadow:0 0 0 5px var(--ink),inset 0 0 0 5px var(--ink),0 0 16px 8px rgba(8,9,30,.45),inset 0 0 16px 8px rgba(8,9,30,.45)}
 .p-square #sqT[data-kind=perfect],.p-square #sqT[data-kind=good]{box-shadow:0 0 0 5px var(--ink),inset 0 0 0 5px var(--ink),0 0 26px 14px rgba(8,9,30,.35);background:rgba(8,9,30,.25)}
+/* She feels it: pieces of a broken health bar */
+.shards{position:absolute;pointer-events:none}.shards i{position:absolute;inset:auto;transform-origin:50% 50%;filter:drop-shadow(0 0 3px #0A0C24)}
