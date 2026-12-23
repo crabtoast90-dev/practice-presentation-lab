@@ -29,6 +29,10 @@ export function createView(D, now) {
     layout(); for (const u of Object.values(units)) show(u, 'idle');
   }
   const cutArt = {};
+  let lookNow = null; const look = (id) => ({ ...D.combos[id], ...lookNow?.[id] }); // colours a fighter brings with her
+  function setLook(l, partner) { lookNow = l; const u = units.hero; u.tint = partner ? 'sepia(.45) saturate(1.7) hue-rotate(-22deg) brightness(.9)' : ''; $('cut').classList.toggle('partner', !!partner); $('cut').classList.toggle('neon', !!l); document.body.classList.toggle('neon', !!l); units.hero.aura.style.background = `radial-gradient(closest-side,rgba(${l ? l.five.glow : '255,226,122'},.75),transparent)`; }
+  // tag team: out with a hop, in again as the other fighter, landing on the bar line at half time
+  async function tagIn(ms, change, text) { const u = units.hero, gone = -(L.heroX + 330); set(u, 'charge'); await tween(ms / 2, (p) => { u.x = gone * p; u.y = -60 * L.size * Math.sin(p * 3.14); }, in2); change(); pop(Math.max(L.heroX, tall ? 210 : 0), L.groundY - 1090 * L.size, text, '#fff', tall ? 52 : 50, 1300); set(u, 'leap'); await tween(ms / 2, (p) => { u.x = gone * (1 - p); u.y = -120 * L.size * Math.sin(p * 3.14); }, out3); u.x = u.y = 0; set(u, 'idle'); const c = look('three').color; ring(L.heroX, L.groundY, 30, 320, c, 420, 12, 0.22); spark(L.heroX, L.groundY - 200 * L.size, 26, c, 620, 500, 500); }
   function make(id, m, key, smears, extra) {
     const u = { id, m, x: 0, y: 0, rot: 0, sx: 1, sy: 1, flash: 0, glow: 0, imgs: {}, reach: { ...m.reach }, base: 1000 / m.height.idle };
     u.el = document.createElement('div'); u.el.className = 'unit';
@@ -60,7 +64,7 @@ export function createView(D, now) {
     fxr = Math.min(2, Math.max(1, s * Math.min(2, devicePixelRatio || 1))); FX.width = W * fxr; FX.height = H * fxr; FX.style.width = W + 'px'; FX.style.height = H + 'px';
     const cover = Math.max(1, (W + 120) / L.bgW, (H + 60) / (L.bgW * 0.5623)), bw = L.bgW * cover; // painting 16:9
     for (const id of ['bgGround', 'bgFar']) Object.assign($(id).style, { left: (tall ? W / 2 - bw * 0.42 : (W - bw) / 2) + 'px', top: (tall ? H - bw * 0.5623 + 10 : (H - bw * 0.5623) / 2) + 'px', width: bw + 'px', height: id === 'bgGround' ? bw * 0.5623 + 'px' : 'auto' });
-    const k = tall ? 1.05 : 1, hudTop = (tall ? 128 : innerHeight < 480 ? (innerWidth < 800 ? 108 : 74) : 100) / s;
+    const k = tall ? 1.05 : 1, hudTop = (tall ? 142 : innerHeight < 480 ? (innerWidth < 800 ? 108 : 74) : 100) / s;
     const bw2 = tall ? W * 0.44 : 430;
     for (const [id, side] of [['barH', 'left'], ['barE', 'right']]) { const b = $(id); b.style.cssText = `${side}:${tall ? 24 : 40}px;top:${hudTop}px;width:${bw2}px`; b.querySelector('.nm').style.fontSize = 34 * k + 'px'; b.querySelector('.hp').style.height = 30 * k + 'px'; }
     const c = $('cut'); c.style.top = (tall ? H * 0.2 : H * 0.17) + 'px'; c.style.height = (tall ? 330 : 330) + 'px'; c.querySelector('.cn').style.fontSize = (tall ? 104 : 132) + 'px';
@@ -101,10 +105,10 @@ export function createView(D, now) {
     const p = cl((since - holdMs) / Math.max(80, gap - holdMs - 60)); if (u.pose !== m.wind) set(u, m.wind);
     u.fromX ??= u.x; u.x = lerp(u.fromX, back, out3(p)); u.glow = m.glow ? p : 0;
     if (m.leap) { u.y = -190 * L.size * Math.sin(Math.min(1, p) * 1.9); } else u.y = -10 * Math.sin(p * 3.14);
-    if (m.glow && Math.random() < 0.5) { const [hx, hy] = [at(u)[0] + 60 * L.size, at(u)[1] - 590 * L.size], a = Math.random() * 6.28, r = 110 * L.size; parts.push({ x: hx + Math.cos(a) * r, y: hy + Math.sin(a) * r, vx: -Math.cos(a) * r * 3, vy: -Math.sin(a) * r * 3, l: 0, m: 0.3, s: 3, c: D.combos[run.id].color, g: 0 }); }
+    if (m.glow && Math.random() < 0.5) { const [hx, hy] = [at(u)[0] + 60 * L.size, at(u)[1] - 590 * L.size], a = Math.random() * 6.28, r = 110 * L.size; parts.push({ x: hx + Math.cos(a) * r, y: hy + Math.sin(a) * r, vx: -Math.cos(a) * r * 3, vy: -Math.sin(a) * r * 3, l: 0, m: 0.3, s: 3, c: look(run.id).color, g: 0 }); }
   }
   function land(k, verdict, dmg) {
-    const u = units.hero, e = units.enemy, c = D.combos[run.id], m = MOVES[run.id][k], n = c.damage.length, last = k === n - 1, lift = (k + 1) / n, q = L.size / 0.42;
+    const u = units.hero, e = units.enemy, c = look(run.id), m = MOVES[run.id][k], n = c.damage.length, last = k === n - 1, lift = (k + 1) / n, q = L.size / 0.42;
     set(u, m.hit); u.dash = false; u.fromX = null; u.x = contactX(u, m.hit); u.y = 0; u.glow = 0;
     const [hx, hy] = [L.enemyX + e.x - 30 * L.size, L.groundY - (m.hit === 'slam' ? 560 : m.hit === 'rising' ? 760 : 640) * L.size];
     const A = { strike: [-2.2, 1], rising: [1.6, -1.2], backfist: [2.8, 6.0], release: [-1.4, 1.4], slam: [-2.6, 1.2] }[m.hit];
@@ -162,7 +166,7 @@ export function createView(D, now) {
     const T = $('sqT'), O = $('sqO'), t = now() + frameMs, [x, y] = target(), S = L.square; const flashing = sqFlash && now() < sqFlash.until;
     if (!run || run.ended || run.k >= run.times.length) { O.hidden = true; T.hidden = !flashing; } else {
       const left = run.times[run.k] - t, lead = D.press.squareLeadMs, first = run.k === 0; T.hidden = first && left > lead + 120 && !flashing; O.hidden = left > lead;
-      if (!O.hidden) { const f = Math.max(0, left / lead), z = S * (1 + (D.squareStartScale - 1) * f); put(O, x, y, z, D.squareTurnDeg * f); O.style.borderColor = Math.abs(left) <= D.press.halfWindowMs ? '#fff' : D.combos[run.id].color; } }
+      if (!O.hidden) { const f = Math.max(0, left / lead), z = S * (1 + (D.squareStartScale - 1) * f); put(O, x, y, z, D.squareTurnDeg * f); O.style.borderColor = Math.abs(left) <= D.press.halfWindowMs ? '#fff' : look(run.id).color; } }
     T.dataset.kind = flashing ? sqFlash.kind : ''; if (!T.hidden) put(T, x, y, S * (flashing ? 1 + 0.35 * cl((sqFlash.until - now()) / D.flashMs) : beatPos === null ? 1 : 1 + 0.16 * Math.exp(-5 * (((beatPos % 1) + 1) % 1))), 0); // the target beats with the drum
   }
   const put = (e, x, y, z, deg) => { e.style.width = e.style.height = z + 'px'; e.style.transform = `translate(${x - z / 2}px,${y - z / 2}px) rotate(${deg}deg)`; };
@@ -173,7 +177,7 @@ export function createView(D, now) {
   function reset() { tweens.length = 0; fxs = []; parts = []; dirty = true; hold = 0; shake = 0; $('pops').innerHTML = ''; run = null; heat = 0; hideSquare(); $('pips').innerHTML = ''; $('cut').hidden = true; $('pips').style.visibility = ''; cutIn.tok = (cutIn.tok || 0) + 1; for (const u of Object.values(units)) { u.hit = (u.hit || 0) + 1; Object.assign(u, { x: 0, y: 0, rot: 0, flash: 0, glow: 0, down: false, dash: false, fromX: null }); set(u, 'idle'); } banner(); $('dim').style.opacity = 0; }
 
   // ---- one frame. beatPos: beats of music heard so far (the figures breathe with it in version B), or null
-  function frame(dt, frameMs, beatPos) {
+  function frame(dt, frameMs, beatPos, high) { // high = her song is at its peak: the edges pulse on the beat
     let d = dt; if (hold > 0) { const h = Math.min(hold, dt); hold -= h; d = dt - h; } vt += d;
     for (let i = tweens.length - 1; i >= 0; i--) { const w = tweens[i]; w.t += d; const p = Math.min(1, w.t / w.ms); w.fn(w.ease(p)); if (p >= 1) { tweens.splice(tweens.indexOf(w), 1); w.res(); } }
     if (run && !run.ended && run.k < run.times.length) windupFor(run.k, run.times[run.k] - now());
@@ -182,7 +186,7 @@ export function createView(D, now) {
       const calm = u.down || reduce ? 0 : 1, br = calm * (beatPos === null ? Math.sin(vt * 0.0021 + (u.id === 'enemy' ? 1 : 0)) : -Math.cos(beatPos * Math.PI)), S = L.size * u.base;
       u.el.style.transform = `translate(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px) rotate(${u.rot.toFixed(2)}deg) scale(${(S * (1 - br * 0.003)).toFixed(4)},${(S * (1 + br * 0.007)).toFixed(4)})`;
       u.sh.style.transform = `translateX(${u.x.toFixed(1)}px) scale(${((L.size / 0.42) * (1 + Math.min(0, u.y) / 500)).toFixed(3)})`; u.aura.style.opacity = u.glow > 0.01 ? u.glow.toFixed(2) : 0;
-      const f = u.flash > 0.01 ? `brightness(${(1 + u.flash * 2).toFixed(2)}) saturate(${(1 - u.flash * 0.8).toFixed(2)})` : 'none'; if (f !== u.f) { u.el.style.filter = f; u.f = f; }
+      const f = u.flash > 0.01 ? `brightness(${(1 + u.flash * 2).toFixed(2)}) saturate(${(1 - u.flash * 0.8).toFixed(2)}) ${u.tint || ''}` : u.tint || 'none'; if (f !== u.f) { u.el.style.filter = f; u.f = f; }
     }
     // camera: leans in while a combo runs, kicks on hits, always settles
     const live = run && !run.ended; cam.tz = live ? 1.07 + 0.05 * heat : 1; cam.tx = live ? L.enemyX - 110 : L.W / 2; cam.ty = L.groundY - 330 * (L.size / 0.42);
@@ -190,7 +194,7 @@ export function createView(D, now) {
     shake *= Math.exp(-d / 140); if (shake < 0.3) shake = 0; const z = cam.z + (reduce ? 0 : cam.kick), j = reduce ? 0 : shake;
     const cxx = Math.min(0, Math.max(L.W * (1 - z), (1 - z) * cam.x)), cyy = (1 - z) * cam.y;
     $('cam').style.transform = `translate(${(cxx + (Math.random() - 0.5) * 2 * j).toFixed(1)}px,${(cyy + (Math.random() - 0.5) * 2 * j).toFixed(1)}px) scale(${z.toFixed(4)})`;
-    heatNow += (heat - heatNow) * (1 - Math.exp(-dt / 120)); $('heat').style.opacity = (heatNow * 0.5).toFixed(2); if (run) $('heat').style.setProperty('--heat', D.combos[run.id].color);
+    heatNow += (heat - heatNow) * (1 - Math.exp(-dt / 120)); const pulse = high && beatPos !== null ? (reduce ? 0.25 : 0.65 * Math.exp(-3 * (((beatPos % 1) + 1) % 1))) : 0; $('heat').style.opacity = Math.max(heatNow * 0.5, pulse).toFixed(2); if (pulse) $('heat').style.setProperty('--heat', look(Math.floor(beatPos) % 2 ? 'five' : 'three').color); else if (run) $('heat').style.setProperty('--heat', look(run.id).color);
     if (fxs.length || parts.length || dirty) {
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, FX.width, FX.height); g.setTransform(fxr, 0, 0, fxr, 0, 0);
       for (let i = fxs.length - 1; i >= 0; i--) { const f = fxs[i]; f.t += hold > 0 ? dt * 0.25 : d; const p = Math.min(1, f.t / f.ms); g.globalCompositeOperation = f.over ? 'source-over' : 'lighter'; g.save(); f.draw(p); g.restore(); if (p >= 1) fxs.splice(i, 1); }
@@ -200,5 +204,5 @@ export function createView(D, now) {
     }
   }
   const boxes = () => Object.fromEntries(Object.entries(units).map(([k, u]) => { const r = u.cur.getBoundingClientRect(); return [k, { x: r.x, y: r.y, w: r.width, h: r.height, shown: u.shown }]; }));
-  return { load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
+  return { setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
 }

@@ -75,6 +75,31 @@ export const STRIKE = {
     },
   },
 
+  // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track']], startOn: 'C',
+  tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
+  looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
+  flow2: {
+    minLeadMs: 1000,                       // shortest wait from choosing a combo to its first press; the last press always opens a bar
+    topBars: { C: 2, e: 4, r: 4 },                            // how long the song stays at full height after a finisher
+    tones: { Em: [4, 7, 11], G: [7, 11, 2], Am: [9, 0, 4], D: [2, 6, 9], Fsm: [6, 9, 1], E: [4, 8, 11], B: [11, 3, 6], Gsm: [8, 11, 3], Csm: [1, 4, 8], A: [9, 1, 4], AB: [11, 4, 6] }, // AB = the notes that fit both chords the track blends there
+    chords: { // one per half bar, read off the tracks
+      C: ['Em', 'Em', 'G', 'G', 'Am', 'Am', 'Am', 'Am', 'Em', 'Em', 'G', 'G', 'Am', 'Am', 'D', 'D'],
+      e: ['Fsm', 'B', 'B', 'Gsm', 'Csm', 'A', 'A', 'AB'], r: ['E', 'B', 'B', 'Gsm', 'Csm', 'A', 'A', 'B'],
+    },
+    climb: { three: [66, 71, 76], five: [62, 66, 69, 73, 78] },   // how high each press reaches; the chord picks the exact note
+    // the mix: resting, combo starts (leans back), each press climbs, the finisher tops it, and a lost fight.
+    // C loops the battle track's two chorus sections; their strings and brass wait low until a finisher brings them out.
+    C: { rest: { drums: 0.95, bass: 0.95, guitar: 0.7, melody: 0.4, lowpass: 20000 }, start: { drums: 0.86, bass: 0.9, guitar: 0.5, melody: 0.3, lowpass: 20000 }, startTau: 0.12,
+      climb: [{ drums: 0.94, bass: 0.95, guitar: 0.65, melody: 0.38, lowpass: 20000 }, { drums: 1.05, bass: 1.05, guitar: 0.9, melody: 0.5, lowpass: 20000 }], top: { drums: 1.6, bass: 1.45, guitar: 1.6, melody: 1.9, lowpass: 20000 }, low: { drums: 0.3, bass: 0.5, guitar: 0.2, melody: 0.4, lowpass: 900 }, gap: { to: 0.4, beats: 0.75 } },
+    e: { rest: { e_verse: 0.95 }, start: { e_verse: 0.88, high: 60 }, startTau: 0.06, climb: [{ e_verse: 0.92, high: 160 }, { e_verse: 0.92, high: 320 }, { e_verse: 0.92, high: 620 }], top: { e_drop: 1.4 }, low: { e_verse: 0.45, high: 300 }, gap: { to: 0.12, beats: 0.5 } },
+    r: { rest: { r_verse: 0.6, e_verse: 0.6 }, start: { r_verse: 0.55, e_verse: 0.52 }, startTau: 0.12, climb: [{ r_verse: 0.62, e_verse: 0.55 }, { r_verse: 0.75, e_verse: 0.58 }], top: { r_drop: 0.85, e_drop: 0.8 }, low: { r_verse: 0.3, e_verse: 0.2, high: 300 }, gap: { to: 0.5, beats: 0.5 } },
+    // r = the partner: Ysolde's track keeps running underneath and the partner's band plays on top, so the song stays one song
+    enterBars: 2, // a partner steps in at full height for this long, then the song settles
+    blow: 0.6, zap: 0.45, hitGain: 0.85, brass: 0.42, saw: 0.42, reward: 0.5, answer: 0.42, pickup: 0.38, rollGain: 0.26, riser: 0.3, roll: [1, 0.5, 0.25], gapBeats: 0.5,
+    missDip: { to: 0.45, holdMs: 180, backMs: 700 },
+  },
+
   // ---- picture (stage units; the stage scales to the screen)
   stage: {
     wide: { w: 1440, h: 900, heroX: 445, enemyX: 950, groundY: 712, size: 0.42, square: 80, bgW: 1620, bgX: -90, bgY: 0 },

@@ -1,0 +1,31 @@
+{
+ "files": {
+  "e_verse": {
+   "loop": 12.8
+  },
+  "e_drop": {
+   "loop": 12.8
+  },
+  "r_verse": {
+   "loop": 12.8
+  },
+  "r_drop": {
+   "loop": 12.8
+  },
+  "e_saw_lo": {
+   "midi": 57
+  },
+  "e_saw_hi": {
+   "midi": 69
+  },
+  "e_pluck": {
+   "midi": 76
+  },
+  "e_snare": {},
+  "e_riser": {},
+  "e_boom": {},
+  "e_zap1": {},
+  "e_zap2": {},
+  "e_zap3": {}
+ }
+}

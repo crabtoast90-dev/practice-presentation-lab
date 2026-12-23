@@ -2,14 +2,14 @@
 // "Heard time": a sound asked for at audio time x is heard later by the machine's output delay. toHeard / toAudio convert
 // between the page clock (ms) and audio time so that what you HEAR lines up with what you see and when you press.
 // Silent mode (?test): nothing plays; every sound is written to the log with its time, so the check can read the score.
-const PARTS = ['drums', 'bass', 'guitar', 'melody'];
+const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop']; // the battle track; version D's song in two arrangements
 const SFX = { palm: 'palm_strike', sword: 'sword_strike', swing: 'swing', flinch: 'flinch', windup: 'spell_windup', cast: 'spell_cast', spellhit: 'spell_hit', ko: 'knockout', win: 'win', loss: 'loss', button: 'button', beam: 'beam' };
 
 export function createAudio(D, { silent, clock }) {
   const S = D.sound, beat = D.beatMs / 1000, bar = beat * D.beatsPerBar;
   const buf = {}, log = [], last = {};
   let ac = null, lim, hallIn, master, sfxBus, musicBus, duckG, meta = null, muted = false, K = null, loaded = false;
-  const gains = {}, filters = {}, target = { ...S.full };
+  const gains = {}, filters = {}, target = { ...S.full }; let own = null, ownReady = false;
   let song = null;            // { t0: audio time of loop position 0, srcs }
   let pending = [];           // notes scheduled for a combo, so a miss can take back the ones not yet heard
   const live = new Set();
@@ -30,6 +30,8 @@ export function createAudio(D, { silent, clock }) {
     musicBus = ac.createGain(); musicBus.gain.value = S.music; duckG = ac.createGain(); musicBus.connect(duckG); duckG.connect(master);
     for (const p of PARTS) { gains[p] = ac.createGain(); gains[p].connect(musicBus); }
     const lp = filters.drums = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 20000; lp.Q.value = 0.5; gains.drums.disconnect(); gains.drums.connect(lp); lp.connect(musicBus);
+    const hp = filters.own = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 20; hp.Q.value = 0.7; hp.connect(musicBus); // the build of version D thins the low end out
+    for (const p of OWN) { gains[p] = ac.createGain(); gains[p].gain.value = 0; gains[p].connect(hp); }
   }
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older phones: the ring switch still mutes the page */ }
   const aNow = () => (silent ? clock() / 1000 : ac.currentTime);
@@ -66,7 +68,19 @@ export function createAudio(D, { silent, clock }) {
       buf[n] = { b, off: marked ? start(b) : lead(b), midi: meta.files[n]?.midi };
       progress(++done / jobs.length);
     }));
-    loaded = true;
+    chorusLoop(); loaded = true;
+  }
+  // version D's sounds come after the page is ready, so they cost the first load nothing
+  const loadOwn = () => (own ??= (async () => {
+    if (!silent) { const m = await (await fetch('strike/audio/sounds2.json')).json();
+      await Promise.all(Object.keys(m.files).map(async (n) => { const r = await fetch(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await r.arrayBuffer()); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
+    ownReady = true;
+  })());
+  // round 2's battle loop: only the two chorus sections, joined end to end, so strings and brass are always there to bring out
+  function chorusLoop() {
+    for (const p of PARTS) { const { b, off } = buf[p], r = b.sampleRate, n = Math.round(8 * bar * r), f = Math.round(0.01 * r), o = ac.createBuffer(b.numberOfChannels, 2 * n + f, r), from = S.chorusBars.map((k) => Math.round((off + k * bar) * r));
+      for (let c = 0; c < b.numberOfChannels; c++) { const x = b.getChannelData(c), y = o.getChannelData(c); for (let s = 0; s < 2; s++) { const a = from[s], z = from[1 - s]; for (let i = 0; i < n; i++) { const w = Math.max(0, i - (n - f)) / f; y[s * n + i] = x[a + i] * (1 - w) + (w ? x[z - n + i] * w : 0); } } y.copyWithin(2 * n, 0, f); }
+      buf['c_' + p] = { b: o, off: 0, loop: (2 * n) / r }; }
   }
   function start(b) { // find the marker click, then the content a fixed step after it
     const d = b.getChannelData(0), n = Math.floor(0.12 * b.sampleRate); let k = 0;
@@ -99,12 +113,12 @@ export function createAudio(D, { silent, clock }) {
     const now = aNow();
     for (const e of pending) {
       if (e.t > now + 0.004) { e.cancelled = true; try { e.src?.stop(0); } catch { /* not started */ } }
-      else if (e.src && e.tag === 'motif') { e.g.gain.cancelScheduledValues(now); e.g.gain.setTargetAtTime(0, now, 0.04); }
+      else if (e.src && (e.tag === 'motif' || e.tag === 'riser')) { e.g.gain.cancelScheduledValues(now); e.g.gain.setTargetAtTime(0, now, 0.04); }
     }
     pending = [];
   }
-  const VOICES = { horn: ['horn_b', 'horn_e'], brass: ['brass_e', 'brass_a'], str: ['str_b', 'str_e'], bell: ['bell_b', 'bell_e'], choir: ['choir_e'] };
-  const BASE = { horn_b: 59, horn_e: 64, brass_e: 64, brass_a: 69, str_b: 71, str_e: 76, bell_b: 83, bell_e: 88, choir_e: 64 };
+  const VOICES = { horn: ['horn_b', 'horn_e'], brass: ['brass_e', 'brass_a'], str: ['str_b', 'str_e'], bell: ['bell_b', 'bell_e'], choir: ['choir_e'], saw: ['e_saw_lo', 'e_saw_hi'], pluck: ['e_pluck'] };
+  const BASE = { horn_b: 59, horn_e: 64, brass_e: 64, brass_a: 69, str_b: 71, str_e: 76, bell_b: 83, bell_e: 88, choir_e: 64, e_saw_lo: 57, e_saw_hi: 69, e_pluck: 76 };
   function note(voice, midi, opts = {}) { // the recorded pitch nearest to the note wanted
     const n = VOICES[voice].reduce((a, c) => (Math.abs(BASE[c] - midi) < Math.abs(BASE[a] - midi) ? c : a));
     return play(n, { ...opts, midi });
@@ -113,18 +127,18 @@ export function createAudio(D, { silent, clock }) {
   // ---- the band
   function songAt(t) { return song ? (t - song.t0) / beat : 0; }                 // beats since the loop's start (not wrapped)
   function nextBar(t, beats = D.beatsPerBar) { const u = beats * beat; return song ? song.t0 + Math.ceil((t - song.t0) / u - 1e-6) * u : t; } // or the next beat
-  function playFrom(barNo, at, quick = 0.012) { // all four parts start together at audio time `at`, on loop bar `barNo`
+  function playFrom(barNo, at, quick = 0.012, set = 'band') { // all four parts start together at audio time `at`, on loop bar `barNo`
     if (!at) at = aNow(); // 0 = now
     const t = Math.max(at, aNow() + (silent ? 0 : 0.002)), late = t - at; // asked for late: join the bar where it should be by now
-    const old = song; song = { t0: at - barNo * bar, srcs: [], at: t };
-    log.push({ name: 'section', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), bar: barNo, late: +late.toFixed(4) });
+    const old = song; song = { set, t0: at - barNo * bar, srcs: [], at: t };
+    log.push({ name: 'section', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), bar: barNo, set, late: +late.toFixed(4) });
     if (silent) return;
     for (const s of old?.srcs || []) { s.g.gain.cancelScheduledValues(t); s.g.gain.setValueAtTime(1, t); s.g.gain.linearRampToValueAtTime(0, t + quick); s.src.stop(t + quick + 0.01); }
-    for (const p of PARTS) {
-      const { b, off } = buf[p], src = ac.createBufferSource(), g = ac.createGain();
-      src.buffer = b; src.loop = true; src.loopStart = off; src.loopEnd = off + meta.loopSeconds;
+    for (const p of set === 'own' ? OWN : PARTS) {
+      const { b, off, loop = meta.loopSeconds } = buf[set === 'chorus' ? 'c_' + p : p], src = ac.createBufferSource(), g = ac.createGain();
+      src.buffer = b; src.loop = true; src.loopStart = off; src.loopEnd = off + loop;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + (old ? quick * 0.5 : 0.004)); src.connect(g); g.connect(gains[p]);
-      src.start(t, off + ((barNo * bar + late) % meta.loopSeconds)); song.srcs.push({ src, g });
+      src.start(t, off + ((barNo * bar + late) % loop)); song.srcs.push({ src, g });
     }
   }
   function stopSong() { if (!song) return; const t = aNow(); for (const s of song.srcs) { s.g.gain.setTargetAtTime(0, t, 0.05); s.src.stop(t + 0.4); } song = null; }
@@ -132,16 +146,18 @@ export function createAudio(D, { silent, clock }) {
     const t = Math.max(at, aNow());
     log.push({ name: 'mix', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), level: { ...level } });
     Object.assign(target, level); if (silent) return;
-    for (const p of PARTS) { gains[p].gain.cancelScheduledValues(t); gains[p].gain.setTargetAtTime(level[p], t, tau); }
-    filters.drums.frequency.cancelScheduledValues(t); filters.drums.frequency.setTargetAtTime(level.lowpass, t, tau);
+    for (const p of [...PARTS, ...OWN]) if (level[p] !== undefined) { gains[p].gain.cancelScheduledValues(t); gains[p].gain.setTargetAtTime(level[p], t, tau); }
+    if (level.lowpass) { filters.drums.frequency.cancelScheduledValues(t); filters.drums.frequency.setTargetAtTime(level.lowpass, t, tau); }
+    if (level.high) { filters.own.frequency.cancelScheduledValues(t); filters.own.frequency.setTargetAtTime(level.high, t, level.high > 30 ? Math.max(tau, 0.15) : tau); }
   }
   function duck({ to, holdMs, backMs }, at = 0) {
     const t = Math.max(at, aNow());
     log.push({ name: 'duck', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), to }); if (silent) return;
     duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(to, t, 0.006); duckG.gain.setTargetAtTime(1, t + holdMs / 1000, backMs / 3000);
   }
+  function unduck(at = 0) { const t = Math.max(at, aNow()); log.push({ name: 'unduck', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1) }); if (silent) return; duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(1, t, 0.004); }
   return {
-    load, sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
+    load, loadOwn, unduck, get ownReady() { return ownReady; }, sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
     now: aNow,
     async unlock() { if (!silent && ac.state !== 'running') await ac.resume(); },
     pause() { if (!silent) ac.suspend(); }, resume() { readings.length = 0; if (!silent) ac.resume(); },

@@ -335,6 +335,17 @@ On the beat | no | "Didn't notice this."
 
 Likely causes in the build *(my read)*: when a combo starts, the page jumps the track to its quiet section and drops most of the band, so the battle music really does stop; the 5-press tune is a fast solo violin run, which reads as a country fiddle against a rock and orchestra track.
 
+### Strike round 2: attacks that stay inside the music (2026-12-23)
+
+Version | Brian's score | AI listener: stays in the song (0 to 10, not told which version) | Cost
+--- | --- | --- | ---
+B, round 1 | 3.9 | 1 | (round 1)
+C, accents | not yet scored | 10 | round 2 in all: ~$2.04 fal
+D, her own track | not yet scored | 10 |
+D, tag team | not yet scored | 10 (2 when the two bands swapped outright) |
+
+The listener is weak evidence: it gave B the same complaint Brian did, but it has contradicted itself before.
+
 Battlefield, look in motion (Brian, 2026-12-23; bar 4.0) | look
 --- | ---
 Drawn knights, pixel | **4.3**

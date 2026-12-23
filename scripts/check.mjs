@@ -4,7 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,strike   some groups only (add --no-build to share one build and run groups side by side)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,strike   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -16,9 +16,10 @@ import * as strikeRules from '../src/strike/sim.js';
 const RUNS = 'check-output';
 const KEEP = 10;
 const ONLY_TAG = process.argv.find((a) => a.startsWith('--only='))?.slice(7).replace(/,/g, '+');
-const OUT = join(RUNS, new Date().toISOString().replace(/[:.]/g, '-') + (ONLY_TAG ? `-${ONLY_TAG}` : '')); // one folder per run
+const OUT = join(RUNS, new Date().toISOString().replace(/[:.]/g, '-') + (ONLY_TAG ? `-${ONLY_TAG}` : '') + (process.argv.find((a) => a.startsWith('--device='))?.replace('--device=', '-') ?? '')); // one folder per run
 const URL_ARG = process.argv.find((a) => a.startsWith('--url='))?.slice(6);
 const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
+const DEVICE = process.argv.find((a) => a.startsWith('--device='))?.slice(9); // strike only: laptop or phone, so the two can run side by side
 const want = (group) => !ONLY || ONLY.includes(group);
 const TARGET = { fps: 30, loadMs: 5000, stallFps: 0.5 }; // phone pass
 
@@ -570,7 +571,7 @@ async function strike(name, opts, touch) {
 
   await page.goto(base); if (!await page.waitForSelector('#strike-link', { timeout: 30000 }).catch(() => null)) fail("no Strike link in the lab's tab bar");
   // ---- version B, everything on
-  await start('?test'); await seen('start'); await shot(page, name, 'start');
+  await start('?test&v=B'); await seen('start'); await shot(page, name, 'start');
   let r = await combo('three', [0, 60, -60], 'B3');
   if (r) {
     if (!r.complete || r.total !== D.combos.three.damage.reduce((a, b) => a + b)) fail(`B three: damage ${r.total}`);
@@ -594,7 +595,7 @@ async function strike(name, opts, touch) {
   await replay('B part fight');
   // ---- each idea alone (switched with its own button), then all off
   const kinds = (x) => ({ beat: x.sounds.some((e) => e.tag === 'pulse') && x.times.every((t, k) => near(t, x.t0 + D.combos.three.beats[k] * D.beatMs)), build: x.sounds.some((e) => e.name === 'duck' && e.to === D.sound.duck.to) && x.sounds.some((e) => e.name === 'section' && D.sound.chorusBars.includes(e.bar)), notes: x.sounds.some((e) => e.tag === 'hit'), motif: x.sounds.some((e) => e.tag === 'motif') });
-  await start('?test&ideas=');
+  await start('?test&v=B&ideas=');
   for (const id of ['beat', 'build', 'notes', 'motif', null]) {
     if (id) await click(`[data-i=${id}]`); r = await combo('three', [0, 0, 0]); if (!r) break;
     if (r.sounds.some((e) => e.name === 'section' && e.late > 0.1)) fail(`with only "${id}" on, the music jumped to a random spot`);
@@ -603,18 +604,37 @@ async function strike(name, opts, touch) {
     if (id) await click(`[data-i=${id}]`);
   }
   // ideas switched off during a combo count from the next one, and leave the band at full
-  await start('?test'); await (touch ? page.tap('#pick [data-c=three]') : page.keyboard.press('1')); await adv(700); await press(); // a press before any square shows is not a miss
+  await start('?test&v=B'); await (touch ? page.tap('#pick [data-c=three]') : page.keyboard.press('1')); await adv(700); await press(); // a press before any square shows is not a miss
   if ((await S()).combo.ended) fail('a press before the first square ended the combo');
   for (const i of D.ideas) await click(`[data-i=${i.id}]`); for (let i = 0; i < 80 && (await S()).phase === 'combo'; i++) await adv(100);
   { const m = (await S()).sound.mix; if (D.sound.full.drums !== m.drums || D.sound.full.melody !== m.melody || D.sound.full.guitar !== m.guitar) fail(`ideas switched off mid-combo left the band at ${JSON.stringify(m)}`); }
   // ---- both versions start to finish: a win, and a loss for a player who never presses
   let wins = '';
   for (const v of ['A', 'B']) {
-    await start('?test'); if (v === 'A') { await click('[data-v=A]'); await adv(200); }
+    await start('?test&v=B'); if (v === 'A') { await click('[data-v=A]'); await adv(200); }
     let n = 0; for (; n < 9 && (await S()).phase === 'choose'; n++) { r = await combo(n % 2 ? 'three' : 'five', n % 2 ? [0, 5, 0] : [0, 5, 0, -5, 0], v === 'A' && n < 2 ? `A${n % 2 ? 3 : 5}` : null); if (v === 'A' && r && r.sounds.some((e) => e.tag || e.name === 'section')) fail('version A played synced music'); }
     let s = await replay(`${v} win`); if (s.over !== 'win') fail(`${v}: perfect play did not win (${s.over})`); await adv(500); await seen(`${v} win`); await shot(page, name, `${v}-win`); wins += `${v} won in ${n} turns, `;
     await click('[data-again]'); await adv(200); for (n = 0; n < 12 && (await S()).phase === 'choose'; n++) await combo('three', [null]); s = await S(); if (s.over !== 'loss') fail(`${v}: never pressing did not lose`); if (v === 'B') await shot(page, name, 'B-loss');
   }
+  // ---- round 2. C: accents over a band that never jumps or stops. D: her own song; in a tag team two bands share it.
+  const F = D.flow2, sum = (l) => Object.entries(l).reduce((a, [k, v]) => a + (['lowpass', 'high'].includes(k) ? 0 : v), 0);
+  const inSong = (label, r) => { // every rule of "stays inside the music", read from the sound log
+    const T = r.times.at(-1), from = r.sounds.filter((e) => e.name === 'section'); if (from.length) fail(`${label}: the song jumped`);
+    const beatOf = (ms) => r.song + (ms - r.t0) / D.beatMs, off = (x, u) => Math.abs(x / u - Math.round(x / u)) * u;
+    if (off(beatOf(T), D.beatsPerBar) > 0.01) fail(`${label}: the finisher is not on a bar line`);
+    if (r.times.some((t) => off(beatOf(t), 1) > 0.01)) fail(`${label}: a press is off the beat`);
+    const tab = F.chords[label[0] === 'C' ? 'C' : r.by ? 'r' : 'e'], notes = r.sounds.filter((e) => e.midi && !e.cancelled); if (notes.length < 4 * r.verdicts.filter((x) => strikeRules.landed(x)).length) fail(`${label}: only ${notes.length} notes`);
+    for (const e of notes) if (['hit', 'reward', 'answer'].includes(e.tag)) { const i = Math.floor((beatOf(e.ms) + 0.05) / 2) % tab.length; if (!F.tones[tab[i]].includes(e.midi % 12)) fail(`${label}: hit note ${e.midi} is not in the chord ${tab[i]}`); }
+    const quiet = r.sounds.filter((e) => e.name === 'mix' && sum(e.level) < 0.7 * sum(F[label[0] === 'C' ? 'C' : r.by ? 'r' : 'e'].rest)); if (quiet.length) fail(`${label}: the band dropped out`);
+    const top = r.sounds.find((e) => e.name === 'mix' && near(e.ms, T, 80)); if (r.complete && !(top && r.sounds.some((e) => e.tag === 'reward'))) fail(`${label}: no return at full height, or no reward`);
+  };
+  for (const [v, list] of [['C', [['three', [0, 60, -60]], ['five', [0, -20, 20, 0, 10]], ['five', [0, 0, null]], ['three', [0, 0, 0]], ['five', [0, 0, 0, 0, 0]]]], ['D', [['three', [0, 0, 60]], ['five', [0, 0, 0, 0, -40]], ['three', [0, null]], ['five', [0, 0, 0, 0, 0]], ['three', [0, 0, 0]]]], ['D&tag', [['three', [0, 0, 0]], ['five', [0, 0, 0, 0, 0]], ['three', [0, 0, 0]], ['five', [0, 0, 0, 0, null]]]]]) {
+    await start(`?test&v=${v}`); await seen(`${v} start`); await shot(page, name, `${v}-start`); const order = [];
+    for (const [i, [id, aims]] of list.entries()) { if ((await S()).phase !== 'choose') break; const wait = await S(); r = await combo(id, aims, i === 0 || (v === 'D&tag' && i === 1) ? `${v}${i}` : null); if (!r) break; inSong(`${v} ${id}`, r); order.push(r.by); if (r.times[0] - wait.now > 2700 || r.times[0] - wait.now < F.minLeadMs - 5) fail(`${v} ${id}: first press ${Math.round(r.times[0] - wait.now)} ms after choosing`); if (aims.includes(null)) { const late = r.sounds.filter((e) => ['fill', 'riser'].includes(e.tag) && !e.cancelled && e.ms > r.times[aims.indexOf(null)] + 90); if (late.length) fail(`${v}: the build carried on after a miss`); } }
+    if (v === 'D&tag' && order.join() !== '0,1,0,1') fail(`tag team: turns went ${order}`); if (v !== 'D&tag' && order.some(Boolean)) fail(`${v}: a partner appeared`); await replay(`${v} fight`);
+    if ((await S()).phase === 'choose') { for (let n = 0; n < 9 && (await S()).phase === 'choose'; n++) await combo('five', [0, 0, 0, 0, 0]); if ((await S()).over !== 'win') fail(`${v}: did not end in a win`); }
+  }
+  await click('[data-v=B]'); await adv(200); if ((await S()).version !== 'B' || !(await page.isVisible('#ideas'))) fail('switching from D back to B'); await click('[data-v=D]'); await page.waitForFunction(() => window.__game.state().phase === 'choose'); { const was = (await S()).tag; await click('#tag'); if ((await S()).tag === was) fail('the Tag team button did nothing'); }
   // ---- real time, real sound
   const t0 = Date.now(); await open('?v=B&debug'); const load = Date.now() - t0; if (load > TARGET.loadMs) fail(`load ${load} ms`);
   await page.evaluate(() => { const g = window.__game, an = g.audio.ctx.createAnalyser(); an.fftSize = 2048; g.audio.out.connect(an); const b = new Float32Array(2048); window.__peak = 0; window.__loud = 0; setInterval(() => { an.getFloatTimeDomainData(b); for (const x of b) window.__peak = Math.max(window.__peak, Math.abs(x)); }, 20); });
@@ -639,9 +659,11 @@ async function strike(name, opts, touch) {
   if (!(peak > 0.05)) fail('real time: no sound came out'); if (peak > 1.05) fail(`real time: clipped (${peak.toFixed(2)})`);
   if (!(worst < out + (touch ? 45 : 20))) /* a simulated tap reaches the page one or two screen frames late */ fail(`real time: ${worst.toFixed(0)} ms from press to sound, output delay ${out.toFixed(0)} ms`);
   summaries.push(`[${name}] strike: ${wins}no-press play lost both; each idea switches alone; real time: ${errs.length} presses within ${Math.max(...errs.map((x) => Math.abs(x ?? 999))).toFixed(0)} ms, press to sound ${worst.toFixed(0)} ms, slowest ${slowest.toFixed(0)} (${out.toFixed(0)} of it is this machine's own output delay), loudest ${peak.toFixed(2)}, loaded in ${(load / 1000).toFixed(1)} s, ${e.slow} slow frames of ${e.frames}`);
+  // D's sounds arrive after the page: switch to it at once, and it must play
+  await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 20000 }); await click('[data-v=D]'); await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 20000 }); await click('#mute'); await page.evaluate(() => { window.__peak = 0; }); await page.waitForTimeout(900); const own = await page.evaluate(() => window.__peak); if (!(own > 0.03)) fail('version D: her track made no sound'); if (own > 1.05) fail('version D: clipped');
   await context.close();
 }
-if (want('strike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) await strike(`${name}-strike`, opts, touch);
+if (want('strike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await strike(`${name}-strike`, opts, touch);
 
 // The two sprite pages: every sheet plays every animation, the battlefield's art switch keeps the fight going, blows land on the drawn hit frame.
 async function spritePages(name, opts, phone) {
