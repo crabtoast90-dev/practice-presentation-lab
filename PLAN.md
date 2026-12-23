@@ -83,3 +83,11 @@ Can the drawn-frame recipe make animal units that clear 4.0, across five body sh
 - [x] **T3d. Strike round 5: the song plays straight through (Brian: "Build round 5", 2026-12-23).** Version G, live next to A to F. The song runs in its own order. Ordinary combos fill the energy; at full energy the song moves into its own build and the big combo lands the drop. Short of energy, the groove repeats whole phrases. *Done when* Brian scores it against D and F (4.5 each), above all on flow. Scored 4.6: "YES!!! This worked really well!!!!"
 - [x] **T3e. Fast polish of version G, then close (Brian, 2026-12-23).** More energy while riding the build and on its drop; hit sounds tuned to the song. **Scored 4.7. The Strike test is closed: G is the version that works.**
 - [ ] **T4. Tag team, second try (proposed 2026-12-23, after T3).** One song written as parts that share one drum kit, one bass and one set of chords, with a separate lead for each fighter, and only one lead playing at a time. The parts are written as actual notes, not generated audio, so every pairing can be checked exactly, note by note, for clashes, crowded pitch ranges and rhythm before it reaches Brian; an AI listener is a rough extra opinion at most (Brian, 2026-12-23).
+
+## Rhythm fight, first playable (Brian, 2026-12-23)
+Is a rhythm game where an RPG party fights as well as you play fun, and where should the notes sit? `rhythm.html`, `src/rhythm/`.
+- [x] **Y1. Song and chart.** Bars 19 to 103 of songB2 uncut, five builds and drops; the notes are measured from the song (`tools/rhythm-song.py`, `tools/rhythm-chart.py`).
+- [x] **Y2. Rules and balance.** `src/rhythm/sim.js`, `npm run rhythm-sim`, `BALANCE-rhythm.md`.
+- [x] **Y3. Two layouts, one switch,** a stats switch, a timing check, a result card. SHARED files touched: `vite.config.js`, `package.json`, `scripts/check.mjs` (new `rhythm` group).
+- [ ] **Y4. Fresh review and one more pass.**
+- [ ] **Y5. Brian scores fun twice:** split screen, and notes under the fight. And answers: at the drops, did I watch the payoff?

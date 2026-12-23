@@ -421,3 +421,10 @@ What we learned *(my read)*: gallop, flap, swoop, hop, tongue lash and spit all 
 Verdict (Brian, 2026-12-23): **the animal pipeline passes on all five body shapes**, 4.6 to 4.9 per animal, above every sprite unit scored before. The smooth finish beat pixel art on the cheetah (4.9 against 4.6). The field clears the bar on looks, but **the fight cannot be followed**: that is the next thing to solve, and it is a design problem, not a drawing one *(my read)*.
 
 **Readable fight (2026-12-23):** the same animals taking turns, no new drawings, $0. A fresh viewer given only still pictures named attacker and target correctly for all 14 blows it was shown, and gave 4 of 5 for following it and 4 of 5 for looks, before the last pass. Brian: **4.7** for looks, "it's good. It feels very minorly unnatural, but it works well." On following it: "I can 100% tell what's going on now." The first version scored 4.2.
+
+## Rhythm fight, first playable (2026-12-23)
+Page: `rhythm.html`. $0. One agent session. Song: songB2 bars 19 to 103, uncut; 109 s to the last drop. Each rest at a drop: about 3.8 s without notes to play, 3.2 s of it after the drop.
+
+Simulated wins (4,000 fights each, `BALANCE-rhythm.md`): even fight at 90% of notes 100%, 75% 57%, 55% 0%; over-levelled at 55% 76%. All inside Brian's targets.
+
+Score (Brian): fun, split screen: - / fun, notes under the fight: - / did he watch the payoff: -
