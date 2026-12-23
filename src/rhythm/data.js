@@ -67,7 +67,7 @@ const BASE = {
   // ---- timing check
   calib: { beatMs: 500, listen: 4, taps: 12, key: 'rhythm-timing-ms', maxMs: 300 },
 
-  sound: { master: 0.62, music: 1.45, punch: 0.42, clap: 0.2, note: 0.2, crit: 0.5, streak: 0.3, charge: 0.28, block: 0.5, drumRate: 1, slam: [0.45, 0.75, 1], crash: [0, 0.35, 0.6], sweep: [[8, 110], [4, 230], [2, 380]] },
+  sound: { master: 0.62, music: 1.45, punch: 0.42, clap: 0.2, note: 0.2, crit: 0.34, streak: 0.24, charge: 0.26, boom: [0.35, 0.7, 1], room: 0.55, shelf: -4, under: -4.5, block: 0.5, drumRate: 1, slam: [0.45, 0.75, 1], crash: [0, 0.35, 0.6], sweep: [[8, 110], [4, 230], [2, 380]] },
 };
 
 // ---- the fights. Fight one is the base above, untouched. Fight two changes only what its song and its boss need.
