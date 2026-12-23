@@ -6,11 +6,11 @@ export const heightOf = (k) => SIZE.cheetah * Math.max(SIZE.floor, Math.pow(SIZE
 export const scaleOf = (k, gene) => (heightOf(k) / DRAWN[k]) * (gene?.size || 1);   // stage pixels per sheet pixel
 
 export const UNITS = {   // hit / total: seconds to the blow and to being free again; reach + the other's half: how far apart they fight, in stage pixels; chest, top, mouth: sheet pixels from the feet
-  cheetah: { name: 'Cheetah', hp: 125, dmg: 20, hit: 0.42, total: 0.85, rest: [0.35, 0.8], reach: 135, half: 78, speed: 430, chest: 46, top: 82 },
-  elephant: { name: 'Elephant', hp: 300, dmg: 32, hit: 0.72, total: 1.4, rest: [0.9, 1.5], reach: 128, half: 118, speed: 125, chest: 96, top: 190, bar: 104 },
-  eagle: { name: 'Eagle', hp: 105, dmg: 24, hit: 0.6, total: 1.25, rest: [0.6, 1.1], reach: 130, half: 48, speed: 330, chest: 62, top: 116, dust: false },
-  cobra: { name: 'Cobra', hp: 100, dmg: 19, hit: 0.62, total: 1.12, rest: [0.8, 1.5], ranged: true, half: 72, speed: 120, bolt: 0.42, chest: 44, top: 82, mouth: [48, 74], dust: false },
-  frog: { name: 'Frog', hp: 95, dmg: 15, hit: 0.36, total: 0.8, rest: [0.3, 0.7], reach: 78, half: 36, speed: 230, chest: 36, top: 78, bar: 58, hop: { period: 0.58, from: 0.35, to: 0.86 }, dust: false },
+  cheetah: { name: 'Cheetah', hp: 125, dmg: 20, hit: 0.42, total: 0.85, rest: [0.35, 0.8], reach: 135, half: 78, speed: 430, chest: 46, top: 82, sig: { name: 'Full Sprint', pre: 1.15 } },
+  elephant: { name: 'Elephant', hp: 300, dmg: 32, hit: 0.72, total: 1.4, rest: [0.9, 1.5], reach: 128, half: 118, speed: 125, chest: 96, top: 190, bar: 104, sig: { name: 'Earth Stomp', pre: 0.75 } },
+  eagle: { name: 'Eagle', hp: 105, dmg: 24, hit: 0.6, total: 1.25, rest: [0.6, 1.1], reach: 130, half: 48, speed: 330, chest: 62, top: 116, dust: false, sig: { name: 'Sky Dive', pre: 1.05 } },
+  cobra: { name: 'Cobra', hp: 100, dmg: 19, hit: 0.62, total: 1.12, rest: [0.8, 1.5], ranged: true, half: 72, speed: 120, bolt: 0.42, chest: 44, top: 82, mouth: [48, 74], dust: false, sig: { name: 'Venom Burst', pre: 0.7 } },
+  frog: { name: 'Frog', hp: 95, dmg: 15, hit: 0.36, total: 0.8, rest: [0.3, 0.7], reach: 78, half: 36, speed: 230, chest: 36, top: 78, bar: 58, hop: { period: 0.58, from: 0.35, to: 0.86 }, dust: false, sig: { name: 'Big Leap', pre: 0.75 } },
 };
 export const TEAMS = [['cheetah', 'elephant', 'frog', 'eagle', 'cobra'], ['cheetah', 'elephant', 'frog', 'eagle', 'cobra']];
 export const BATTLE = {   // the sprite battlefield's rules with wider places for wider bodies
@@ -20,6 +20,9 @@ export const BATTLE = {   // the sprite battlefield's rules with wider places fo
   ],
   lanes: [0, 46, -46, 78, -78],
 };
+// The readable fight: one blow at a time, answered by the animal that was hit, then the next pair. Seconds, except dmg (times stronger blows, as there are fewer) and every (each animal's nth turn is its signature move). run: slowest charge, stage pixels a second.
+export const FOCUS = { dmg: 2.7, every: 2, answer: 0.4, next: 0.6, ko: 1.2, after: 0.3, run: 330 };
+export const CLEAR = { dim: 0.4, field: 0.12, zoom: 1.14, ease: 7 };   // dim: how dark the animals that are not acting get
 export const VIEW = { depth: [0.92, 1], depthY: [600, 760], stop: { hit: 0.05, crit: 0.11, ko: 0.16 }, shake: { hit: 2.5, crit: 7, ko: 9 } };
 
 // Individuals. coat, mark, pale: colours; pattern: 0 none, 1 as drawn, 2 heavy; size: 1 as drawn; top: carries a top-grade gene (gold outline, markings that shine gold)

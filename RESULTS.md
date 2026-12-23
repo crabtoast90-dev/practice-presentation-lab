@@ -407,3 +407,5 @@ What fought back:
 What we learned *(my read)*: gallop, flap, swoop, hop, tongue lash and spit all came out on the first try. The model draws every animal on the same pixel grid, so a big one shows chunkier pixels; the elephant's were split in code. Colours, patterns, size and the gold marker cost nothing per individual, once each sheet has a map of coat, marks and scarf.
 
 Verdict (Brian, 2026-12-23): **the animal pipeline passes on all five body shapes**, 4.6 to 4.9 per animal, above every sprite unit scored before. The smooth finish beat pixel art on the cheetah (4.9 against 4.6). The field clears the bar on looks, but **the fight cannot be followed**: that is the next thing to solve, and it is a design problem, not a drawing one *(my read)*.
+
+**Readable fight (2026-12-23):** the same animals taking turns, no new drawings, $0. A fresh viewer given only still pictures named attacker and target correctly for all 14 blows it was shown, and gave 4 of 5 for following it and 4 of 5 for looks, before the last pass. Brian's score: not yet given.
