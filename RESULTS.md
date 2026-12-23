@@ -340,11 +340,16 @@ Likely causes in the build *(my read)*: when a combo starts, the page jumps the 
 Version | Brian's score | AI listener: stays in the song (0 to 10, not told which version) | Cost
 --- | --- | --- | ---
 B, round 1 | 3.9 | 1 | (round 1)
-C, accents | not yet scored | 10 | round 2 in all: ~$2.04 fal
-D, her own track | not yet scored | 10 |
-D, tag team | not yet scored | 10 (2 when the two bands swapped outright) |
+C, accents | 4.2 | 10 | round 2 in all: ~$2.04 fal
+D, her own track | 4.5 | 10 |
+D, tag team | 3.6 | 10 (2 when the two bands swapped outright) |
 
-The listener is weak evidence: it gave B the same complaint Brian did, but it has contradicted itself before.
+The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
+
+Brian (2026-12-23):
+- C: "It's solid, and the music parts adds onto the known formula. One issue identified here is that while the sound crescendo on combo completion is satisfying, it doesn't really get to shine because the volume of the track resets back to default immediately after any other action."
+- D: "The buildup during combo into beat drop on succeed REALLY worked. I think combined with the potential fixes I identified for C above, this has real promise."
+- Tag team: "The idea here is cool, but it will require really deliberate and meticulous musical design to make all the possible track combinations sound good together. These two did not, the second track felt like it was fighting the first one in quite an unpleasant manner." He does not want to write it off: "this seems like the type of task AI can do better than a human through meticulous analysis of the music."
 
 Battlefield, look in motion (Brian, 2026-12-23; bar 4.0) | look
 --- | ---
