@@ -76,7 +76,7 @@ export const STRIKE = {
   },
 
   // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
-  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds']], startOn: 'E',
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song']], startOn: 'F',
   tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
   looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
   flow2: {
@@ -114,6 +114,14 @@ export const STRIKE = {
       ],
       buildLean: 0.9, high: [60, 160, 320, 620], startTau: 0.06, gap: [{ to: 0.12, beats: 0.5 }, { to: 0.12, beats: 0.5 }, { to: 0.1, beats: 0.75 }, { to: 0.08, beats: 1 }],
       low: { v_bass: 0.4, v_music: 0.3, high: 300 }, rise: [0.85, 1, 1.15, 1.3], // the build's own roll and riser also grow
+    },
+    // F = round 4: one long song with five drops of its own. A combo skips to the build of a drop you have not heard yet; the last
+    // drop is kept for the winning blow. Nothing plays on top of the song. Energy also gives power. Blocks: tools/strike-long.py.
+    F: {
+      rules: { enemy: { hp: 750 }, power: [1, 1.2, 1.4, 1.6, 1.8] }, // damage at each energy level: five finished combos in a row win; a miss makes it take longer
+      gain: [1.1, 1.26, 1.41, 1.58, 1.74], win: 1.9, afterMiss: 0.85,  // how loud the song is at each level, and for the winning drop
+      buildBars: 2, swell: 0.5, crash: 0.3, tail: 0.09, zap: 0.5,
+      low: { f_song: 0.35, high: 300 },
     },
     enterBars: 2, // a partner steps in at full height for this long, then the song settles
     blow: 0.6, zap: 0.45, hitGain: 0.85, brass: 0.42, saw: 0.42, reward: 0.5, answer: 0.42, pickup: 0.38, rollGain: 0.26, riser: 0.3, roll: [1, 0.5, 0.25], gapBeats: 0.5,

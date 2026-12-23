@@ -4,7 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,strike   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,strike   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long or real)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -16,10 +16,11 @@ import * as strikeRules from '../src/strike/sim.js';
 const RUNS = 'check-output';
 const KEEP = 10;
 const ONLY_TAG = process.argv.find((a) => a.startsWith('--only='))?.slice(7).replace(/,/g, '+');
-const OUT = join(RUNS, new Date().toISOString().replace(/[:.]/g, '-') + (ONLY_TAG ? `-${ONLY_TAG}` : '') + (process.argv.find((a) => a.startsWith('--device='))?.replace('--device=', '-') ?? '')); // one folder per run
+const OUT = join(RUNS, new Date().toISOString().replace(/[:.]/g, '-') + (ONLY_TAG ? `-${ONLY_TAG}` : '') + (process.argv.find((a) => a.startsWith('--device='))?.replace('--device=', '-') ?? '') + (process.argv.find((a) => a.startsWith('--part='))?.replace('--part=', '-') ?? '')); // one folder per run
 const URL_ARG = process.argv.find((a) => a.startsWith('--url='))?.slice(6);
 const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
 const DEVICE = process.argv.find((a) => a.startsWith('--device='))?.slice(9); // strike only: laptop or phone, so the two can run side by side
+const PART = process.argv.find((a) => a.startsWith('--part='))?.slice(7);
 const want = (group) => !ONLY || ONLY.includes(group);
 const TARGET = { fps: 30, loadMs: 5000, stallFps: 0.5 }; // phone pass
 
@@ -540,7 +541,7 @@ async function strike(name, opts, touch) {
   const open = async (q) => { await page.goto(at(q)); await page.waitForFunction(() => window.__game?.state().loaded, null, { timeout: 60000 }); };
   const S = () => page.evaluate(() => window.__game.state()), adv = (ms) => page.evaluate((t) => window.__game.advance(t), ms);
   const to = async (t) => { const n = (await S()).now; if (t > n) await adv(t - n); };
-  const sounds = (from) => page.evaluate((n) => window.__game.audioLog.slice(n).map(({ name, t, ms, tag, midi, bar, level, cancelled, to, late }) => ({ name, t, ms, tag, midi, bar, level, cancelled, to, late })), from);
+  const sounds = (from) => page.evaluate((n) => window.__game.audioLog.slice(n).map(({ name, t, ms, tag, midi, bar, level, cancelled, to, late, block, gain }) => ({ name, t, ms, tag, midi, bar, level, cancelled, to, late, block, gain })), from);
   const seen = async (label) => { // figures and buttons on screen
     await page.waitForTimeout(250); // the buttons slide in
     const s = await S(), b = s.boxes; for (const [k, r] of Object.entries(b)) if (r.x + r.w * 0.5 < 0 || r.x + r.w * 0.5 > vw || r.y + r.h > vh + r.h * 0.12 || r.h > vh * 1.1) fail(`${label}: ${k} out of frame (${[r.x, r.y, r.w, r.h].map(Math.round)})`);
@@ -569,10 +570,12 @@ async function strike(name, opts, touch) {
   const start = async (q) => { await open(q); await click('#go'); await adv(300); await page.waitForFunction(() => window.__game.state().phase === 'choose'); };
   const bar = D.beatMs * D.beatsPerBar;
 
+  const part = (p) => !PART || PART === p, F = D.flow2; let r, wins = '';
+  if (part('early')) { // versions A to E on the test clock
   await page.goto(base); if (!await page.waitForSelector('#strike-link', { timeout: 30000 }).catch(() => null)) fail("no Strike link in the lab's tab bar");
   // ---- version B, everything on
   await start('?test&v=B'); await seen('start'); await shot(page, name, 'start');
-  let r = await combo('three', [0, 60, -60], 'B3');
+  r = await combo('three', [0, 60, -60], 'B3');
   if (r) {
     if (!r.complete || r.total !== D.combos.three.damage.reduce((a, b) => a + b)) fail(`B three: damage ${r.total}`);
     if (!r.times.every((t, k) => near(t, r.t0 + D.combos.three.beats[k] * D.beatMs))) fail('B three: a press window is off the beat');
@@ -609,7 +612,6 @@ async function strike(name, opts, touch) {
   for (const i of D.ideas) await click(`[data-i=${i.id}]`); for (let i = 0; i < 80 && (await S()).phase === 'combo'; i++) await adv(100);
   { const m = (await S()).sound.mix; if (D.sound.full.drums !== m.drums || D.sound.full.melody !== m.melody || D.sound.full.guitar !== m.guitar) fail(`ideas switched off mid-combo left the band at ${JSON.stringify(m)}`); }
   // ---- both versions start to finish: a win, and a loss for a player who never presses
-  let wins = '';
   for (const v of ['A', 'B']) {
     await start('?test&v=B'); if (v === 'A') { await click('[data-v=A]'); await adv(200); }
     let n = 0; for (; n < 9 && (await S()).phase === 'choose'; n++) { r = await combo(n % 2 ? 'three' : 'five', n % 2 ? [0, 5, 0] : [0, 5, 0, -5, 0], v === 'A' && n < 2 ? `A${n % 2 ? 3 : 5}` : null); if (v === 'A' && r && r.sounds.some((e) => e.tag || e.name === 'section')) fail('version A played synced music'); }
@@ -617,7 +619,7 @@ async function strike(name, opts, touch) {
     await click('[data-again]'); await adv(200); for (n = 0; n < 12 && (await S()).phase === 'choose'; n++) await combo('three', [null]); s = await S(); if (s.over !== 'loss') fail(`${v}: never pressing did not lose`); if (v === 'B') await shot(page, name, 'B-loss');
   }
   // ---- round 2. C: accents over a band that never jumps or stops. D: her own song; in a tag team two bands share it.
-  const F = D.flow2, sum = (l) => Object.entries(l).reduce((a, [k, v]) => a + (['lowpass', 'high'].includes(k) ? 0 : v), 0);
+  const sum = (l) => Object.entries(l).reduce((a, [k, v]) => a + (['lowpass', 'high'].includes(k) ? 0 : v), 0);
   const inSong = (label, r) => { // every rule of "stays inside the music", read from the sound log
     const T = r.times.at(-1), from = r.sounds.filter((e) => e.name === 'section'); if (from.length) fail(`${label}: the song jumped`);
     const beatOf = (ms) => r.song + (ms - r.t0) / D.beatMs, off = (x, u) => Math.abs(x / u - Math.round(x / u)) * u;
@@ -643,7 +645,40 @@ async function strike(name, opts, touch) {
     if ((await S()).phase === 'choose') { for (let n = 0; n < 9 && (await S()).phase === 'choose'; n++) await combo('five', [0, 0, 0, 0, 0]); if ((await S()).over !== 'win') fail(`${v}: did not end in a win`); }
   }
   await click('[data-v=B]'); await adv(200); if ((await S()).version !== 'B' || !(await page.isVisible('#ideas'))) fail('switching from D back to B'); await click('[data-v=D]'); await page.waitForFunction(() => window.__game.state().phase === 'choose'); { const was = (await S()).tag; await click('#tag'); if ((await S()).tag === was) fail('the Tag team button did nothing'); }
+  }
+  // ---- round 4, version F: one long song. Skips only on bar lines, never the same drop twice until all are heard, the last drop only for the win.
+  if (part('long')) { const G = strikeRules.rulesFor(D, 'F'), O = [0, 0, 0], P = [0, 0, 0, 0, 0], M = [0, null];
+    for (const [label, list] of [['F perfect', [['three', O], ['five', P], ['three', O], ['three', O], ['three', O]]], ['F misses', [['three', [null]], ['five', P], ['three', [0, 5, -5]], ['three', M], ['five', P], ['three', O], ['five', [0, 0, 0, 0, null]], ['five', P], ['five', P], ['five', P]]]]) {
+      await start('?test&v=F'); await seen(`${label} start`); if (label === 'F perfect') await shot(page, name, 'F-start');
+      let f = strikeRules.createFight(G), drops = [], lastGain = 0;
+      for (const [i, [id, aims]] of list.entries()) {
+        if ((await S()).phase !== 'choose') break; if (i === 1) await adv(41000); // a long think: the music must loop and stay on the beat
+        const wait = await S(), r = await combo(id, aims, label === 'F perfect' && i === 0 ? 'F0' : null); if (!r) break; const was = f, res = strikeRules.resolveCombo(G, f, id, aims); f = res.state; if (!f.over) f = strikeRules.enemyTurn(G, f).state;
+        const s = await S(), jumps = r.sounds.filter((e) => e.name === 'section'), T = r.times.at(-1), beat = (ms) => r.song + (ms - r.t0) / D.beatMs, build = jumps[0], out = jumps[1];
+        if (r.total !== res.total || s.energy !== f.energy || s.hero !== f.hero || s.enemy !== f.enemy) fail(`${label} ${i}: damage ${r.total}, energy ${s.energy}, health ${s.hero}/${s.enemy}; expected ${res.total}, ${f.energy}, ${f.hero}/${f.enemy}`);
+        if (Math.abs(beat(r.t0) / 4 - Math.round(beat(r.t0) / 4)) > 0.003 || r.times[0] - wait.now < 1100 || r.times[0] - wait.now > 3350) fail(`${label} ${i}: the combo starts off the bar, or its first press is ${Math.round(r.times[0] - wait.now)} ms away`);
+        if (jumps.length !== 2 || !near(build.ms, r.t0) || !/^b/.test(build.block)) { fail(`${label} ${i}: skips ${JSON.stringify(jumps)}`); continue; }
+        if (r.sounds.some((e) => e.midi)) fail(`${label} ${i}: a note was played on top of the song`);
+        if (r.complete) { const n = +out.block.slice(1), won = f.over === 'win'; if (!near(out.ms, T, 80) || build.block !== `b${n}`) fail(`${label} ${i}: the drop ${out.block} did not land on the finisher`); if (won !== (n === 5)) fail(`${label} ${i}: the last drop played at the wrong time (${out.block})`);
+          if (drops.includes(n)) fail(`${label} ${i}: drop ${n} was heard twice`); if (!won && f.energy > was.energy && f.energy > 1 && label === 'F perfect' && out.gain <= lastGain) fail(`${label} ${i}: no louder than the drop before`); drops.push(n); lastGain = out.gain; }
+        else { const at = r.times[aims.indexOf(null)] + D.press.halfWindowMs; if (out.ms - at > 60) fail(`${label} ${i}: the song came back ${Math.round(out.ms - at)} ms after the miss`); if (/^b|5$/.test(out.block)) fail(`${label} ${i}: a miss went to ${out.block}`); }
+        const lit = await page.locator('#energy b.on').count(); if (lit !== (f.over === 'win' ? 5 : f.energy) || !(await page.isVisible('#energy')) || (await page.textContent('#power')) !== `Power x${G.power[f.energy]}`) fail(`${label} ${i}: the energy meter shows ${lit}, ${await page.textContent('#power')}`);
+        if (f.energy === 3 && label === 'F perfect') { await seen('F high'); await shot(page, name, 'F-high'); }
+      }
+      if (label === 'F perfect') { if ((await S()).over !== 'win' || drops.join() !== '1,2,3,4,5') fail(`F: five finished combos played drops ${drops}, ${(await S()).over}`); await adv(500); await shot(page, name, 'F-win'); }
+      summaries.push(`[${name}] strike: ${label}: drops ${drops.join(' ')}`);
+    }
+    // the presses before a missed finisher already won: the last drop must come in at once, with no hole
+    { const K = [0, 0, null], Q = [0, 0, 0, 0, null], play = (l) => { let f = strikeRules.createFight(G); for (const [id, a] of l) { if (f.over) return null; f = strikeRules.resolveCombo(G, f, id, a).state; if (!f.over) f = strikeRules.enemyTurn(G, f).state; } return f; };
+      let plan = null; const opts4 = [['three', O], ['five', P], ['five', Q]]; for (let n = 0; n < 3 ** 5 && !plan; n++) for (const len of [4, 5]) { const l = Array.from({ length: len }, (_, i) => opts4[Math.floor(n / 3 ** i) % 3]), full = play(l); if (full && !full.over && play([...l, ['three', K]])?.over === 'win') { plan = [...l, ['three', K]]; break; } }
+      if (!plan) fail('F: no fight found that is won before a missed finisher'); else { await start('?test&v=F'); let r; for (const [id, a] of plan) r = await combo(id, a); const T = r.times[2], d = r.sounds.filter((e) => e.name === 'section').at(-1); if ((await S()).over !== 'win' || d.block !== 'd5' || d.ms - T > 180) fail(`F: winning before a missed finisher: ${d.block} came ${Math.round(d.ms - T)} ms after the beat`); } }
+    await start('?test&v=F'); await click('[data-v=E]'); await adv(300); await page.waitForFunction(() => window.__game.state().phase === 'choose'); if ((await S()).rules.enemyHp !== D.enemy.hp || (await page.locator('#energy b').count()) !== F.E.steps + 1 || await page.textContent('#power')) fail('switching from F back to E kept F rules or meter'); }
   // ---- real time, real sound
+  if (part('real')) {
+  // F: a song that fails to load says so and can be tried again; switching version just after choosing leaves only one song playing
+  { let block = true; const quiet = failures.length; await page.route('**/f_song.mp3', (x) => (block ? x.abort() : x.continue())); await open('?v=F'); await click('#go'); await page.waitForFunction(() => window.__game.state().phase === 'over', null, { timeout: 15000 }).catch(() => fail('F: no way on when the song does not load'));
+    failures.splice(0, failures.length, ...failures.filter((x, i) => i < quiet || !/ERR_FAILED|Failed to fetch/.test(x))); block = false; await click('[data-again]'); await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 15000 }); await page.unroute('**/f_song.mp3'); await page.waitForTimeout(600);
+    await click('#pick [data-c=three]'); await click('[data-v=A]'); await page.waitForTimeout(350); const m = (await S()).sound.music; if (m !== 4) fail(`switching from F to A mid-choice left ${m} music tracks playing, expected 4`); }
   const t0 = Date.now(); await open('?v=B&debug'); const load = Date.now() - t0; if (load > TARGET.loadMs) fail(`load ${load} ms`);
   await page.evaluate(() => { const g = window.__game, an = g.audio.ctx.createAnalyser(); an.fftSize = 2048; g.audio.out.connect(an); const b = new Float32Array(2048); window.__peak = 0; window.__loud = 0; setInterval(() => { an.getFloatTimeDomainData(b); for (const x of b) window.__peak = Math.max(window.__peak, Math.abs(x)); }, 20); });
   await click('#go'); await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 15000 }); await page.waitForTimeout(800);
@@ -669,6 +704,7 @@ async function strike(name, opts, touch) {
   summaries.push(`[${name}] strike: ${wins}no-press play lost both; each idea switches alone; real time: ${errs.length} presses within ${Math.max(...errs.map((x) => Math.abs(x ?? 999))).toFixed(0)} ms, press to sound ${worst.toFixed(0)} ms, slowest ${slowest.toFixed(0)} (${out.toFixed(0)} of it is this machine's own output delay), loudest ${peak.toFixed(2)}, loaded in ${(load / 1000).toFixed(1)} s, ${e.slow} slow frames of ${e.frames}`);
   // D's sounds arrive after the page: switch to it at once, and it must play
   await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 20000 }); await click('[data-v=D]'); await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 20000 }); await click('#mute'); await page.evaluate(() => { window.__peak = 0; }); await page.waitForTimeout(900); const own = await page.evaluate(() => window.__peak); if (!(own > 0.03)) fail('version D: her track made no sound'); if (own > 1.05) fail('version D: clipped');
+  }
   await context.close();
 }
 // The listening test (listen.html): both recordings load and play, the timeline follows, jumping and switching work.
@@ -684,7 +720,7 @@ async function listenPage(name, opts, touch) {
   await tap('#hits'); await page.waitForTimeout(800); const s = await S(); if (s.hits || s.t < 80) bad(`hit sounds off lost the place: ${JSON.stringify(s)}`);
   if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) bad('the page scrolls sideways'); await ctx.close();
 }
-if (want('strike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await listenPage(name, opts, touch);
+if (want('strike') && (!PART || PART === 'real')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await listenPage(name, opts, touch);
 if (want('strike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await strike(`${name}-strike`, opts, touch);
 
 // The two sprite pages: every sheet plays every animation, the battlefield's art switch keeps the fight going, blows land on the drawn hit frame.

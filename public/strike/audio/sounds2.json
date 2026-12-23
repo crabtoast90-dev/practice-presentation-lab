@@ -53,6 +53,12 @@
   },
   "x_choir": {
    "loop": 12.8
+  },
+  "f_song": {
+   "pack": "song"
+  },
+  "f_swell": {
+   "pack": "song"
   }
  }
 }

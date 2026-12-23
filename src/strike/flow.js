@@ -81,5 +81,5 @@ export function createFlow(D, A, now) {
   }
   function tick() { if (dropUntil && A.now() > dropUntil - 0.06) { mix(cfg().rest, dropUntil, 0.05); dropUntil = null; } }
   const finale = (win) => { dropUntil = null; mix(win ? (kind === 'E' ? E.top.at(-1) : cfg().top) : cfg().low, 0, win ? 0.05 : 0.3); };
-  return { get energy() { return kind === 'E' ? energy : null; }, reset, open, plan, start, hit, fail, handover, tick, finale, chord, get who() { return who; }, get band() { return band(); }, get arrangement() { return arr(); }, get high() { return !!dropUntil; } };
+  return { steps: E.steps, get energy() { return kind === 'E' ? energy : null; }, reset, open, plan, start, hit, fail, handover, tick, finale, chord, get who() { return who; }, get band() { return band(); }, get arrangement() { return arr(); }, get high() { return !!dropUntil; } };
 }
