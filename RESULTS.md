@@ -347,10 +347,10 @@ E, it builds (round 3) | 4.1 | not asked | ~$0.06 fal
 
 The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
 
-Round 5, version G, "Straight through" (2026-12-23): the same song in its own order, for flow. **Brian: 4.6, the best of the test.** $0: no new music.
+Round 5, version G, "Straight through" (2026-12-23): the same song in its own order, for flow. **Brian: 4.6, then 4.7 after the polish: the best of the test.** $0: no new music.
 - Brian: "YES!!! This worked really well!!!! I'd give it a 4.6 for now, but I think if we polish up the high moments we can get it even higher!" "we found the version that works!!"
 - **Answer of the Strike test:** let one song play in its own order and make the fight ride it. Ordinary combos earn the song's next build; the big combo is that build, and its last blow is the song's own drop. Jumping around in a song (F, 4.5) or stacking layers on it (E, 4.1) both lost to this.
-- Polish after the score (not scored): "The ride the build moment felt like it could use more energy, and the hit SFX could match the music better." The build now darkens the field, adds embers and a camera push, thins the low end step by step and gives it all back on the drop. The old orchestral hits, tuned to other notes than the song's F minor, became electronic ones that play the note the song is holding.
+- Polish after the 4.6, scored **4.7** ("Great job, we can increase this score to 4.7"): "The ride the build moment felt like it could use more energy, and the hit SFX could match the music better." The build now darkens the field, adds embers and a camera push, thins the low end step by step and gives it all back on the drop. The old orchestral hits, tuned to other notes than the song's F minor, became electronic ones that play the note the song is holding.
 - A perfect fight lasts about 2.5 minutes and plays the song almost from start to end: 17 or 18 combos, 6 drops, and 2 repeats of a phrase as the only departures. Version F skipped every 8 seconds.
 - Simulated "good" player: wins 96 to 100%, 3 to 4 minutes, about 6 to 12 phrase repeats. That is where it could still sound loopy.
 - Ordinary combos get no added notes: the song itself brightens on each hit and throws an echo on the finisher.
