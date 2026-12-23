@@ -15,7 +15,7 @@ function colour(a, p) { // coat = the blue cloth, cape = the orange cloth, hair 
 }
 function shape(im, color) { const [c, g] = sheet(im); g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height); return c; }
 function rim(im, color) { const s = shape(im, color), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) g.drawImage(s, x, y); return c; }
-const made = {}, once = (k, f) => (made[k] ||= f());
+const made = {}, once = (k, f) => (made[k] ||= f().catch((e) => { delete made[k]; throw e; })); // a failed download may be tried again
 export async function loadUnits(D) {
   const base = { sword: 'swordswoman-drawn-pixel-blue', mage: 'animemage-drawn-pixel-blue' };
   const [boss, ...party] = await Promise.all([once(D.boss.name, async () => { const b = D.boss.drawn ? await loadAtlas('../rhythm/' + D.boss.drawn) : await individual(D.boss.kind, { coat: D.boss.coat, mark: D.boss.mark }, true); return { ...b, rim: rim(b.im, '#FF5A4D'), lit: shape(b.im, '#fff') }; }), ...D.party.map((p) => once(p.kind + p.color, async () => { const a = await loadAtlas(base[p.kind]), im = colour(a, p); return { ...a, im, rim: rim(im, p.color), lit: shape(im, '#fff') }; }))]);

@@ -5,7 +5,7 @@ export function loadAtlas(name) {
   return (cache[name] ||= Promise.all([fetch(`sprites/${name}.json`).then((r) => { if (!r.ok) throw new Error('missing sprite data: ' + name); return r.json(); }), img(`sprites/${name}.webp`)]).then(([m, im]) => {
     for (const a of Object.values(m.anims)) { a.len = a.ms.reduce((x, y) => x + y, 0) / 1000; a.hitT = a.hit == null ? 0 : a.ms.slice(0, a.hit).reduce((x, y) => x + y, 0) / 1000; }
     return { ...m, name, im };
-  }));
+  }).catch((e) => { delete cache[name]; throw e; })); // a failed download may be tried again
 }
 export function frameAt(atlas, anim, t, hit, total) {
   const a = atlas.anims[anim];

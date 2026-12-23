@@ -16,9 +16,10 @@ export function createView(D, cv) {
   let v = null; // what the picture remembers of this fight
   const reset = () => { v = { brk: null, hitAt: [-1e9, -1e9, -1e9, -1e9], hitN: [0, 0, 0, 0], hurtAt: [-1e9, -1e9, -1e9, -1e9], word: [], pressed: [-1e9, -1e9, -1e9, -1e9], strayAt: [-1e9, -1e9, -1e9, -1e9], bossLit: 0, bossHitAt: -1e9, bossBig: -1e9, pay: null, fell: null, hp: 1, lagHp: 1, lagBoss: 1, blows: 0, held: [0, 0, 0, 0], jobAt: [-1e9, -1e9, -1e9, -1e9], did: [{}, {}, {}, {}], guard: 0, guardAt: -1e9, blockAt: -1e9, critAt: -1e9, chargeAt: -1e9, charge: 0, blow: [], brokeAt: [-1e9, -1e9, -1e9, -1e9], owed: 0, soft: [], shieldGone: -1e9, soak: false, lift: -1e9 }; fx.clear(); emb = []; shake = kick = flash = 0; lastBeat = -99; };
   reset();
-  const pics = {}, scene = (d) => Promise.all(d.view.bg.map((s) => (pics[s] ||= picture(s))));
+  const pics = {}, scene = (d) => Promise.all(d.view.bg.map((s) => (pics[s] ||= picture(s).catch((e) => { delete pics[s]; throw e; }))));
   async function load() { [U, bg] = await Promise.all([loadUnits(D), scene(D)]); }
-  async function use(d) { const [u, b] = await Promise.all([loadUnits(d), scene(d)]); D = d; U = u; bg = b; times(); reset(); }
+  let asked = 0; // only the fight asked for last is put on
+  async function use(d) { const mine = ++asked, [u, b] = await Promise.all([loadUnits(d), scene(d)]); if (mine !== asked) return; D = d; U = u; bg = b; times(); reset(); }
 
   // ---- where things sit
   function fit(which = layout) {
@@ -64,7 +65,7 @@ export function createView(D, cv) {
   function fall(T) { v.fell = T; v.owed = 0; shake = 10; }
   const shrug = (T) => { v.bossHitAt = T; v.blow = []; v.soak = false; v.shrugAt = T; shake = R ? 0 : 5; fx.ring(V.bossX, -150, 20, 330, V.ember, 0.5, 8); for (let i = -3; i < 4; i++) fx.dust(V.bossX + i * 50, 4); }; // a weak payoff: the boss roars it off
   const lift = (T) => { v.lift = T; v.bossHitAt = T; v.blow = []; shake = R ? 0 : 10; v.bossLit = 0.6; fx.ring(V.bossX, -150, 20, 700, V.ember, 0.8, 14); fx.ring(V.bossX, -150, 10, 420, '#fff', 0.5, 8); fx.spark(V.bossX, -150, 60, V.ember, 520, 0.8, 200); for (let i = -5; i < 6; i++) fx.dust(V.bossX + i * 40, 4); }; // the boss rears up where a long verse lifts
-  const calm = (to = -1e9) => { v.brk = null; v.owed = 0; v.shieldGone = -1e9; v.guardAt = v.blockAt = v.critAt = -1e9; v.motes = []; for (const k of ['hitAt', 'hurtAt', 'pressed', 'strayAt', 'jobAt', 'brokeAt']) v[k] = [-1e9, -1e9, -1e9, -1e9]; v.word = []; v.streaks = []; v.bossHitAt = v.bossBig = -1e9; if (v.fell === null && v.pay && !v.pay.win && v.pay.T > to) v.pay = null; }; // after a pause the song steps back, so forget what just happened
+  const calm = (to = -1e9) => { v.brk = null; v.owed = 0; v.shieldGone = -1e9; v.guardAt = v.blockAt = v.critAt = v.chargeAt = -1e9; v.motes = []; for (const k of ['hitAt', 'hurtAt', 'pressed', 'strayAt', 'jobAt', 'brokeAt']) v[k] = [-1e9, -1e9, -1e9, -1e9]; v.word = []; v.streaks = []; v.bossHitAt = v.bossBig = -1e9; if (v.fell === null && v.pay && !v.pay.win && v.pay.T > to) v.pay = null; }; // after a pause the song steps back, so forget what just happened
 
   // ---- where a unit is and which drawing it shows
   const backOf = (p) => (p.tier === 1 && plus() ? 2 * D.beatMs + 260 : V.backAt[p.tier]), fallAt = (p) => (p.tier === 2 ? V.bigBlows[3][0] : p.tier === 1 && plus() ? 2 * D.beatMs : 160); // on a winning burst the boss goes down with the last blow
