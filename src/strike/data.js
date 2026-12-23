@@ -1,0 +1,80 @@
+// Strike test numbers: every number the page uses lives here; ask for changes by name.
+// Times in milliseconds unless they say beats. One beat = 400 ms (150 BPM).
+export const STRIKE = {
+  beatMs: 400, beatsPerBar: 4,
+
+  // ---- the press (kept from practice-rpg's duel, fun 4.1)
+  press: { halfWindowMs: 75, perfectMs: 35, squareLeadMs: 800, ignoreBeforeMs: 380, bounceMs: 110, lookAheadFrames: 1 },
+
+  // ---- the two combos. beats: when each press lands, counted from the bar the combo starts on (the last is a bar's first beat).
+  // plainMs: the same presses with no music to follow (the duel's own spacing), used by version A and when "On the beat" is off.
+  combos: {
+    three: { name: 'Dawnbreak', beats: [4, 6, 8], plainMs: [1150, 1900, 2650], damage: [22, 28, 60], color: '#FFE27A', glow: '255,226,122' },
+    five: { name: 'Sunfall Rush', beats: [3, 5, 6, 7, 8], plainMs: [1150, 1900, 2300, 2700, 3100], damage: [14, 16, 20, 25, 65], color: '#FFB26B', glow: '255,150,90' },
+  },
+
+  hero: { name: 'Ysolde', hp: 100 },
+  enemy: { name: 'Morwenna', hp: 550, damage: [13, 17] },
+  seed: 7,
+
+  // ---- pacing
+  flow: { startLeadMs: 380, plainLeadMs: 380, afterFinishMs: 1500, afterMissMs: 900, enemyWindupMs: 800, enemyFlightMs: 400, afterEnemyMs: 650, koMs: 1700 },
+
+  // ---- the four ideas (version B). Version A is all of them off.
+  ideas: [
+    { id: 'beat', label: 'On the beat', hint: 'every press window lands on a beat' },
+    { id: 'build', label: 'Music builds', hint: 'each press adds a layer, a miss strips it, the finisher ducks it' },
+    { id: 'notes', label: 'Hits are notes', hint: 'the hits play a phrase in the track\'s key' },
+    { id: 'motif', label: 'Signature', hint: 'each combo has its own tune' },
+  ],
+
+  // ---- sound
+  sound: {
+    master: 0.58, music: 0.85, hall: 0.55,
+    thump: 0.8, hitDip: { to: 0.62, holdMs: 70, backMs: 160 }, // every hit, both versions: a low thump, and the band leans back for a blink
+    // the track (bars counted in its 32-bar loop): quiet sections stay on E minor, choruses bring strings and brass in
+    quietBars: [0, 16], chorusBars: [8, 24], loopBars: 32,
+    full: { drums: 1, bass: 1, guitar: 1, melody: 1, lowpass: 20000 },
+    between: { drums: 0.85, bass: 0.8, guitar: 0.55, melody: 0.9, lowpass: 20000 }, // between combos, music built
+    afterMiss: { drums: 0.7, bass: 0, guitar: 0, melody: 0, lowpass: 420 },
+    recover: { drums: 0.8, bass: 0.75, guitar: 0, melody: 0, lowpass: 5000 }, // the bar after a miss
+    // level 0 = combo starts, level n = after press n (the last press launches the chorus at full)
+    levels: {
+      three: [
+        { drums: 0.75, bass: 0.55, guitar: 0, melody: 0, lowpass: 900 },
+        { drums: 0.95, bass: 0.95, guitar: 0.6, melody: 0, lowpass: 20000 },
+        { drums: 1.05, bass: 1, guitar: 1.35, melody: 0, lowpass: 20000 },
+      ],
+      five: [
+        { drums: 0.75, bass: 0, guitar: 0, melody: 0, lowpass: 900 },
+        { drums: 0.8, bass: 0.9, guitar: 0, melody: 0, lowpass: 2600 },
+        { drums: 0.95, bass: 0.95, guitar: 0.5, melody: 0, lowpass: 20000 },
+        { drums: 1.05, bass: 1, guitar: 1.1, melody: 0, lowpass: 20000 },
+        { drums: 1.1, bass: 1, guitar: 1.45, melody: 0, lowpass: 20000 },
+      ],
+    },
+    chorus: { drums: 1.05, bass: 1, guitar: 1.1, melody: 1.25, lowpass: 20000 },
+    // idea 4 without idea 2: the band still makes room for the tune (and more room when nothing is on the beat)
+    motifBed: { drums: 0.8, bass: 0.75, guitar: 0, melody: 0, lowpass: 20000 }, motifBedLoose: { drums: 0.28, bass: 0.35, guitar: 0, melody: 0, lowpass: 900 },
+    duck: { to: 0.06, holdMs: 420, backMs: 240 },        // idea 2's finisher: the music gets out of the way, then slams back
+    plainDuck: { to: 0.4, holdMs: 250, backMs: 300 },    // the sound recipe's ordinary dip under a big hit
+    // drums built from single taiko hits, added by level (idea 2): beats inside one beat, and loudness
+    taiko: { three: [[], [0, 0.5], [0, 0.5, 0.75]], five: [[], [0], [0, 0.5], [0, 0.5], [0, 0.25, 0.5, 0.75]], gain: 0.5 },
+    // idea 3: the note each hit plays (MIDI; the track is in E minor). three: B D E. five: E G A B E.
+    hitNotes: { three: [71, 74, 76], five: [64, 67, 69, 71, 76] },
+    hitGain: { brass: 0.62, bell: 0.62, perfectBell: 0.85 },
+    finisherChord: [52, 59, 64, 71, 76],
+    // idea 4: [beat, MIDI, length in beats, loudness]. Dawnbreak = a broad horn call. Sunfall Rush = a racing violin run.
+    motif: {
+      three: { voice: 'horn', gain: 0.75, notes: [[0, 64, 1.4, 1], [1.5, 64, 0.45, 0.8], [2, 67, 0.95, 1], [3, 69, 0.95, 1], [4, 71, 1.4, 1], [5.5, 69, 0.45, 0.8], [6, 74, 1.4, 1], [7.5, 71, 0.45, 0.9], [8, 76, 3, 1.1], [8, 71, 3, 0.8]] },
+      five: { voice: 'str', gain: 0.72, run: [[0, [76, 71, 76, 67]], [1, [76, 71, 76, 69]], [2, [76, 71, 79, 83]], [3, [76, 74, 71, 74]], [4, [71, 69, 71, 74]], [5, [79, 74, 79, 81]], [6, [81, 76, 81, 83]], [7, [83, 79, 83, 86]]], notes: [[8, 88, 0.5, 1.1], [8, 83, 0.5, 1]], brass: [[2.5, 71, 0.4, 0.55], [4.5, 74, 0.4, 0.55]] },
+    },
+  },
+
+  // ---- picture (stage units; the stage scales to the screen)
+  stage: {
+    wide: { w: 1440, h: 900, heroX: 445, enemyX: 950, groundY: 712, size: 0.42, square: 80, bgW: 1620, bgX: -90, bgY: 0 },
+    tall: { w: 820, h: 1460, heroX: 215, enemyX: 600, groundY: 940, size: 0.43, square: 112, bgW: 2200, bgX: -760, bgY: -60 },
+  },
+  squareStartScale: 3, squareTurnDeg: 90, flashMs: 200,
+};

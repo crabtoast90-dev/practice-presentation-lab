@@ -42,6 +42,7 @@ export function createTabBar({ $, onTab, onHero }) {
   for (const [href, id, text, title] of [   // Atlas test: blind backdrop sets behind the arena, and the walkable 3D place
     ['arena.html?backdrops', 'backdrops-link', 'Backdrops', 'Blind backdrop test: set 1 and set 2 behind the battle'],
     ['world.html', 'world-link', 'World', 'Walk around a 3D place made from one picture'],
+    ['strike.html', 'strike-link', 'Strike', 'Timed-press attack with the music built in'],
   ]) {
     const a = document.createElement('a');
     Object.assign(a, { href, id, textContent: text, title });

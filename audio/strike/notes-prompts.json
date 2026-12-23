@@ -1,0 +1,69 @@
+{
+ "_note": "Single notes for the tuned hits and the two signatures (ElevenLabs Sound Effects v3 on fal, 3 takes each). tools/strike-build.py measures each take's pitch and corrects it to the exact note.",
+ "notes": {
+  "horn": {
+   "s": 2.0,
+   "text": "One single sustained heroic French horn section note, E4, strong attack, orchestral sample, dry studio recording, no melody, no drums"
+  },
+  "brass": {
+   "s": 1.2,
+   "text": "One single short staccato brass section stab, one note E4, trumpets and trombones in unison, powerful orchestral sample, no melody, no drums"
+  },
+  "strings": {
+   "s": 0.8,
+   "text": "One single short staccato violin section note, E5, aggressive spiccato bow, orchestral sample, dry, no melody"
+  },
+  "bell": {
+   "s": 2.0,
+   "text": "One single clear ringing struck metal bell note, E5, bright glockenspiel and anvil, pure pitch, musical sample, no melody"
+  },
+  "blade": {
+   "s": 1.5,
+   "text": "A single ringing steel blade strike that sings one clear musical pitch, bright metallic resonance, clean decay, one hit"
+  },
+  "taiko": {
+   "s": 1.2,
+   "text": "One single huge taiko drum hit, deep, tight, punchy, orchestral percussion sample, one hit only"
+  },
+  "choir": {
+   "s": 2.5,
+   "text": "One single short epic choir hit, mixed choir singing Ah on one note E4, powerful, cinematic, no melody, no drums"
+  },
+  "crash": {
+   "s": 3.0,
+   "text": "One single big orchestral crash cymbal with a deep bass drum hit, cinematic finale accent, long natural decay"
+  },
+  "riser": {
+   "s": 1.6,
+   "text": "Short cinematic riser, reversed cymbal swelling quickly to a sudden stop, tension build"
+  },
+  "finisher": {
+   "s": 2.0,
+   "text": "Massive holy energy explosion impact, deep sub boom with bright shimmering light burst, fantasy game finishing move, one hit"
+  },
+  "impact": {
+   "s": 0.8,
+   "text": "Tight heavy armoured punch impact, dry deep thud with a crisp crack, fighting game heavy hit, one hit"
+  },
+  "stop": {
+   "s": 1.2,
+   "text": "Music tape stop effect, pitch dropping down quickly to silence, one shot"
+  },
+  "horn_hi": {
+   "s": 2.0,
+   "text": "One single sustained heroic French horn section note, B4, strong attack, orchestral sample, dry studio recording, no melody, no drums"
+  },
+  "brass_hi": {
+   "s": 1.2,
+   "text": "One single short staccato brass section stab, one note A4, trumpets and trombones in unison, powerful orchestral sample, no melody, no drums"
+  },
+  "strings_hi": {
+   "s": 0.8,
+   "text": "One single short staccato violin section note, B5, aggressive spiccato bow, orchestral sample, dry, no melody"
+  },
+  "bell_lo": {
+   "s": 2.0,
+   "text": "One single clear ringing struck metal bell note, B4, bright chime and anvil, pure pitch, musical sample, no melody"
+  }
+ }
+}

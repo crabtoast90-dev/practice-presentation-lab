@@ -1,0 +1,24 @@
+{
+ "audio": {
+  "url": "https://v3b.fal.media/files/b/0ab78332/c2vVbIlNqhF5KQdC-_cCx.bin",
+  "content_type": "audio/flac",
+  "file_name": "c2vVbIlNqhF5KQdC-_cCx.bin",
+  "file_size": 9532047
+ },
+ "audios": [
+  {
+   "audio": {
+    "url": "https://v3b.fal.media/files/b/0ab78332/c2vVbIlNqhF5KQdC-_cCx.bin",
+    "content_type": "audio/flac",
+    "file_name": "c2vVbIlNqhF5KQdC-_cCx.bin",
+    "file_size": 9532047
+   },
+   "seed": 2310868682
+  }
+ ],
+ "bpm": 150,
+ "duration": 80.0,
+ "key_scale": "D Minor",
+ "time_signature": "4",
+ "enhanced_prompt": ""
+}

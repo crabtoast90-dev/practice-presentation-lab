@@ -1,0 +1,48 @@
+{
+ "loopSeconds": 51.2,
+ "content": 0.06,
+ "click": 0.03,
+ "files": {
+  "drums": {},
+  "bass": {},
+  "guitar": {},
+  "melody": {},
+  "horn_e": {
+   "midi": 63.99
+  },
+  "horn_b": {
+   "midi": 59
+  },
+  "brass_e": {
+   "midi": 64.1
+  },
+  "brass_a": {
+   "midi": 69.05
+  },
+  "str_e": {
+   "midi": 76.1
+  },
+  "str_b": {
+   "midi": 70.95
+  },
+  "bell_e": {
+   "midi": 88.09
+  },
+  "bell_b": {
+   "midi": 83
+  },
+  "choir_e": {
+   "midi": 63.97
+  },
+  "taiko1": {},
+  "taiko2": {},
+  "crash": {},
+  "riser": {},
+  "finisher1": {},
+  "finisher2": {},
+  "impact1": {},
+  "impact2": {},
+  "impact3": {},
+  "stop": {}
+ }
+}

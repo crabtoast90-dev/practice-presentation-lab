@@ -1,0 +1,24 @@
+{
+ "audio": {
+  "url": "https://v3b.fal.media/files/b/0ab78330/TIMIYTLbFF_x-WZZ03etW.bin",
+  "content_type": "audio/flac",
+  "file_name": "TIMIYTLbFF_x-WZZ03etW.bin",
+  "file_size": 9124624
+ },
+ "audios": [
+  {
+   "audio": {
+    "url": "https://v3b.fal.media/files/b/0ab78330/TIMIYTLbFF_x-WZZ03etW.bin",
+    "content_type": "audio/flac",
+    "file_name": "TIMIYTLbFF_x-WZZ03etW.bin",
+    "file_size": 9124624
+   },
+   "seed": 1701813786
+  }
+ ],
+ "bpm": 150,
+ "duration": 80.0,
+ "key_scale": "D Minor",
+ "time_signature": "4",
+ "enhanced_prompt": ""
+}

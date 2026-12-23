@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "node scripts/check.mjs",
+    "sim": "node scripts/strike-sim.mjs",
     "log-time": "node scripts/log-time.mjs"
   },
   "dependencies": {

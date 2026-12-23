@@ -4,12 +4,14 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas   some groups only (add --no-build to share one build and run groups side by side)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,strike   some groups only (add --no-build to share one build and run groups side by side)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { HEROES, SIZES } from '../src/lab/data.js';
+import { STRIKE } from '../src/strike/data.js';
+import * as strikeRules from '../src/strike/sim.js';
 
 const RUNS = 'check-output';
 const KEEP = 10;
@@ -521,6 +523,112 @@ async function atlasPages(name, opts) {
   await context.close();
 }
 if (want('atlas')) await Promise.all(Object.entries(DEVICES).map(([name, [opts]]) => atlasPages(`${name}-atlas`, opts)));
+// Strike (strike.html): the timed-press test. First on the test clock with real Space / tap input: presses graded as aimed,
+// a miss ends the combo and takes the booked music back, the four ideas each change the sound and only their own part, the
+// finisher lands on a bar line, both versions play to a win, a player who never presses loses, and the same presses give
+// the same fight in Node. Then in real time with real sound: grading, key-to-sound delay, load time, clipping.
+async function strike(name, opts, touch) {
+  const fail = (m) => failures.push(`[${name}] strike: ${m}`), D = STRIKE, near = (a, b, e = 1.5) => Math.abs(a - b) <= e;
+  const context = await browser.newContext(opts), page = await context.newPage();
+  page.on('console', (msg) => { const line = `[${name}] console.${msg.type()}: ${msg.text()}`; log.push(line); if (msg.type() === 'error') failures.push(line); });
+  page.on('response', (res) => { if (res.status() >= 400) failures.push(`[${name}] HTTP ${res.status()} ${res.url()}`); });
+  page.on('pageerror', (err) => failures.push(`[${name}] page error: ${err.message}`));
+  const at = (q) => new URL('strike.html' + q, base).href, { width: vw, height: vh } = opts.viewport;
+  const press = () => (touch ? page.touchscreen.tap(vw * 0.5, vh * 0.55) : page.keyboard.press('Space'));
+  const click = (sel) => (touch ? page.tap(sel) : page.click(sel));
+  const open = async (q) => { await page.goto(at(q)); await page.waitForFunction(() => window.__game?.state().loaded, null, { timeout: 60000 }); };
+  const S = () => page.evaluate(() => window.__game.state()), adv = (ms) => page.evaluate((t) => window.__game.advance(t), ms);
+  const to = async (t) => { const n = (await S()).now; if (t > n) await adv(t - n); };
+  const sounds = (from) => page.evaluate((n) => window.__game.audioLog.slice(n).map(({ name, t, ms, tag, midi, bar, level, cancelled, to, late }) => ({ name, t, ms, tag, midi, bar, level, cancelled, to, late })), from);
+  const seen = async (label) => { // figures and buttons on screen
+    await page.waitForTimeout(250); // the buttons slide in
+    const s = await S(), b = s.boxes; for (const [k, r] of Object.entries(b)) if (r.x + r.w * 0.5 < 0 || r.x + r.w * 0.5 > vw || r.y + r.h > vh + r.h * 0.12 || r.h > vh * 1.1) fail(`${label}: ${k} out of frame (${[r.x, r.y, r.w, r.h].map(Math.round)})`);
+    const off = await page.evaluate(() => [...document.querySelectorAll('#hud button,#hud a,#pick:not(.off) button')].filter((e) => { const r = e.getBoundingClientRect(); return e.offsetParent !== null && (r.left < 0 || r.right > innerWidth + 0.5 || r.top < 0 || r.bottom > innerHeight + 0.5); }).map((e) => e.textContent)); if (off.length) fail(`${label}: buttons off screen: ${off}`);
+  };
+  // one combo with real input; aims in ms from the perfect moment, null = no press. Returns what happened.
+  async function combo(id, aims, shots) {
+    const n0 = await page.evaluate(() => window.__game.audioLog.length);
+    if (touch) await page.tap(`#pick [data-c=${id}]`); else await page.keyboard.press(id === 'three' ? '1' : '2');
+    const c = (await S()).combo; if (!c) { fail(`${id}: the combo did not start`); return null; }
+    if (shots) { await to(c.t0 - 60); await shot(page, name, `${shots}-cutin`); }
+    for (let k = 0; k < aims.length; k++) {
+      if (aims[k] === null) break;
+      if (shots && !k) { await to(c.times[k] - 160); await shot(page, name, `${shots}-square`); }
+      await to(c.times[k] + aims[k]); await press();
+      if (shots) { await to(c.times[k] + Math.max(0, aims[k]) + 50); await seen(`${shots} press ${k + 1}`); await shot(page, name, `${shots}-press${k + 1}`); }
+      if (Math.abs(aims[k]) > D.press.halfWindowMs) break;
+    }
+    if (shots) { await adv(330); await shot(page, name, `${shots}-after`); }
+    for (let i = 0; i < 80 && (await S()).phase === 'combo'; i++) { await adv(100); if (shots && i === 21) await shot(page, name, `${shots}-enemy`); }
+    const r = await page.evaluate(() => { const g = window.__game, l = g.log.combos.at(-1); return { ...l, state: g.state() }; });
+    const want = []; for (const a of aims) { let v = strikeRules.judge(D, a); if (v === 'late') v = 'missed'; /* the window closes by itself */ want.push(v); if (!strikeRules.landed(v)) break; }
+    if (r.verdicts.join() !== want.join()) fail(`${id}: aimed ${aims.join('/')} ms, expected ${want}, got ${r.verdicts}`);
+    return { ...r, sounds: await sounds(n0) };
+  }
+  const start = async (q) => { await open(q); await click('#go'); await adv(300); await page.waitForFunction(() => window.__game.state().phase === 'choose'); };
+  const bar = D.beatMs * D.beatsPerBar;
+
+  await page.goto(base); if (!await page.waitForSelector('#strike-link', { timeout: 30000 }).catch(() => null)) fail("no Strike link in the lab's tab bar");
+  // ---- version B, everything on
+  await start('?test'); await seen('start'); await shot(page, name, 'start');
+  let r = await combo('three', [0, 60, -60], 'B3');
+  if (r) {
+    if (!r.complete || r.total !== D.combos.three.damage.reduce((a, b) => a + b)) fail(`B three: damage ${r.total}`);
+    if (!r.times.every((t, k) => near(t, r.t0 + D.combos.three.beats[k] * D.beatMs))) fail('B three: a press window is off the beat');
+    const jump = r.sounds.filter((e) => e.name === 'section'), fin = r.times.at(-1); if (jump.length !== 2 || !near(jump[0].ms, r.t0) || !near(jump[1].ms, fin) || !D.sound.chorusBars.includes(jump[1].bar)) fail(`B three: the music did not jump on the bar lines (${JSON.stringify(jump)})`);
+    if (!r.sounds.some((e) => e.name === 'duck' && e.to === D.sound.duck.to)) fail('B three: no duck under the finisher');
+    const hits = r.sounds.filter((e) => e.tag === 'hit' && e.name.startsWith('bell')); if (hits.map((e) => e.midi - 12).join() !== D.sound.hitNotes.three.join()) fail(`B three: hit phrase ${hits.map((e) => e.midi)}`);
+    if (!near(hits[2].ms, fin)) fail('B three: an early press played its note off the beat');
+    const scale = [4, 6, 7, 9, 11, 0, 2], out = r.sounds.filter((e) => e.midi && !scale.includes(e.midi % 12)); if (out.length) fail(`B three: notes outside E minor: ${out.map((e) => e.midi)}`);
+    const blow = r.sounds.filter((e) => e.name.startsWith('impact')); if (blow.length !== 3 || !near(blow[1].ms, r.times[1] + 60, 2)) fail('B three: a hit sound did not start on its press');
+    const lv = r.sounds.filter((e) => e.name === 'mix' && e.ms <= fin + 1).map((e) => e.level.drums + e.level.bass + e.level.guitar + e.level.melody); if (lv.length < 4 || lv.slice(0, 4).some((v, i) => i && v <= lv[i - 1])) fail(`B three: the music did not build press by press (${lv})`);
+  }
+  r = await combo('five', [0, -20, 20, 0, 10], 'B5'); if (r && !r.complete) fail('B five: did not complete');
+  if (r && r.sounds.filter((e) => e.tag === 'motif' && e.name.startsWith('str')).length < 20) fail('B five: its violin tune is missing');
+  r = await combo('five', [0, 0, 110], 'Bmiss');
+  if (r) { const cut = r.sounds.filter((e) => e.tag === 'motif' && !e.cancelled && e.ms > r.times[2] + 115); if (cut.length) fail(`miss: ${cut.length} notes of the tune carried on after it`); if (r.total !== D.combos.five.damage[0] + D.combos.five.damage[1]) fail(`miss: damage ${r.total}`); }
+  await combo('three', [-110]); await combo('three', [null]); // an early press, and no press at all
+  // the same presses in Node give the same fight
+  const replay = async (label) => { const { list, end } = await page.evaluate(() => { const g = window.__game, i = g.log.combos.findLastIndex((c) => c.first); return { list: g.log.combos.slice(Math.max(0, i)).map((c) => [c.id, c.presses]), end: g.state() }; });
+    let f = strikeRules.createFight(D); for (const [id, p] of list) { f = strikeRules.resolveCombo(D, f, id, p).state; if (!f.over) f = strikeRules.enemyTurn(D, f).state; } if (f.hero !== end.hero || f.enemy !== end.enemy || f.over !== end.over) fail(`${label}: browser fight ${end.hero}/${end.enemy}/${end.over}, Node ${f.hero}/${f.enemy}/${f.over}`); return end; };
+  await replay('B part fight');
+  // ---- each idea alone (switched with its own button), then all off
+  const kinds = (x) => ({ beat: x.times.every((t, k) => near(t, x.t0 + D.combos.three.beats[k] * D.beatMs)), build: x.sounds.some((e) => e.name === 'duck' && e.to === D.sound.duck.to) && x.sounds.some((e) => e.name === 'section' && D.sound.chorusBars.includes(e.bar)), notes: x.sounds.some((e) => e.tag === 'hit'), motif: x.sounds.some((e) => e.tag === 'motif') });
+  await start('?test&ideas=');
+  for (const id of ['beat', 'build', 'notes', 'motif', null]) {
+    if (id) await click(`[data-i=${id}]`); r = await combo('three', [0, 0, 0]); if (!r) break;
+    const k = kinds(r); for (const [i, v] of Object.entries(k)) if (v !== (i === id)) fail(`with only "${id}" on, idea "${i}" was ${v ? 'heard' : 'missing'}`);
+    if ((await S()).phase === 'over') { await click('[data-again]'); await adv(200); }
+    if (id) await click(`[data-i=${id}]`);
+  }
+  // ---- both versions start to finish: a win, and a loss for a player who never presses
+  let wins = '';
+  for (const v of ['A', 'B']) {
+    await start('?test'); if (v === 'A') { await click('[data-v=A]'); await adv(200); }
+    let n = 0; for (; n < 9 && (await S()).phase === 'choose'; n++) { r = await combo(n % 2 ? 'three' : 'five', n % 2 ? [0, 5, 0] : [0, 5, 0, -5, 0], v === 'A' && n < 2 ? `A${n % 2 ? 3 : 5}` : null); if (v === 'A' && r && r.sounds.some((e) => e.tag || e.name === 'section')) fail('version A played synced music'); }
+    let s = await replay(`${v} win`); if (s.over !== 'win') fail(`${v}: perfect play did not win (${s.over})`); await adv(500); await seen(`${v} win`); await shot(page, name, `${v}-win`); wins += `${v} won in ${n} turns, `;
+    await click('[data-again]'); await adv(200); for (n = 0; n < 12 && (await S()).phase === 'choose'; n++) await combo('three', [null]); s = await S(); if (s.over !== 'loss') fail(`${v}: never pressing did not lose`); if (v === 'B') await shot(page, name, 'B-loss');
+  }
+  // ---- real time, real sound
+  const t0 = Date.now(); await open('?v=B&debug'); const load = Date.now() - t0; if (load > TARGET.loadMs) fail(`load ${load} ms`);
+  await page.evaluate(() => { const g = window.__game, an = g.audio.ctx.createAnalyser(); an.fftSize = 2048; g.audio.out.connect(an); const b = new Float32Array(2048); window.__peak = 0; window.__loud = 0; setInterval(() => { an.getFloatTimeDomainData(b); for (const x of b) window.__peak = Math.max(window.__peak, Math.abs(x)); }, 20); });
+  await click('#go'); await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 15000 }); await page.waitForTimeout(800);
+  const errs = [], delays = [];
+  for (const id of ['three', 'five']) {
+    await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 20000 }); await page.waitForTimeout(300);
+    if (touch) await page.tap(`#pick [data-c=${id}]`); else await page.keyboard.press(id === 'three' ? '1' : '2');
+    for (const t of (await S()).combo.times) { await page.evaluate((x) => new Promise((res) => { const f = () => (performance.now() >= x - 6 ? res() : setTimeout(f, 1)); f(); }), t); await press(); }
+    const got = await page.evaluate(() => { const g = window.__game, l = g.log.combos.length - 1, p = g.log.presses.filter((x) => x.combo === l); return p.map((x) => ({ ms: x.ms, v: x.v, heard: (g.audioLog.findLast((e) => e.name.startsWith('impact') && Math.abs(e.asked - x.t) < 80)?.ms ?? NaN) - x.t })); });
+    for (const g of got) { errs.push(g.ms); if (!strikeRules.landed(g.v)) fail(`real time ${id}: a press aimed at the moment was ${g.v} (${g.ms} ms)`); else delays.push(g.heard); }
+  }
+  await page.waitForTimeout(400); await shot(page, name, 'realtime');
+  const e = await S(), peak = await page.evaluate(() => window.__peak), worst = [...delays].sort((a, b) => a - b)[delays.length >> 1], slowest = Math.max(...delays), out = e.sound.output * 1000 || e.sound.lagMs;
+  if (!(peak > 0.05)) fail('real time: no sound came out'); if (peak > 1.05) fail(`real time: clipped (${peak.toFixed(2)})`);
+  if (!(worst < out + (touch ? 45 : 20))) /* a simulated tap reaches the page one or two screen frames late */ fail(`real time: ${worst.toFixed(0)} ms from press to sound, output delay ${out.toFixed(0)} ms`);
+  summaries.push(`[${name}] strike: ${wins}no-press play lost both; each idea switches alone; real time: ${errs.length} presses within ${Math.max(...errs.map((x) => Math.abs(x ?? 999))).toFixed(0)} ms, press to sound ${worst.toFixed(0)} ms, slowest ${slowest.toFixed(0)} (${out.toFixed(0)} of it is this machine's own output delay), loudest ${peak.toFixed(2)}, loaded in ${(load / 1000).toFixed(1)} s, ${e.slow} slow frames of ${e.frames}`);
+  await context.close();
+}
+if (want('strike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) await strike(`${name}-strike`, opts, touch);
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
 await browser.close();

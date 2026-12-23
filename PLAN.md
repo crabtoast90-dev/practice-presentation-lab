@@ -53,3 +53,6 @@ Each item can be pasted alone into a fresh session. Every session reads `CLAUDE.
   - [x] Page ready: scene choice, concept picture on C, walk-map tool takes any area, check covers every scene (no money spent).
   - [x] Concepts, Atlas scenes, walk maps, records (2026-12-22: city and valley live, draft + high-quality each, $11.00 Atlas priced + unpriced views, $0.27 fal).
   - [x] Brian walks both scenes and gives one look score each: city 4.3, valley 4.6. Atlas closed for now (2026-12-22).
+
+## Lane T: timed presses with the music built in, added 2026-12-23
+- [ ] **T1. Strike page (major).** `strike.html`, `src/strike/` (numbers, rules, sound, picture), `public/strike/`, `audio/strike/`, `tools/strike-*.py`. SHARED: tab bar link `src/ui/tab-bar.js`, `src/style.css`, `vite.config.js`, `package.json`, `scripts/check.mjs` (strike steps). Route note in DECISIONS.md. Budget: fal $10, ask at $8. *Done when:* the page is live on laptop and phone, both versions play start to finish, each of the four ideas switches on and off, the check passes with real key presses and its screenshots are opened, a fresh reviewer has played both versions and its notes got one more pass, and Brian gives two scores (version A, version B).
