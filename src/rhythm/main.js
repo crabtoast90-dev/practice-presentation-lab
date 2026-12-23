@@ -49,6 +49,7 @@ function step(t) {
   }
   const p = V.busy; if (p && t >= p.T) while (blows < V.blowsOf(p).length && t >= p.T + V.blowsOf(p)[blows][0]) { V.blow(blows, t); A.play(blows === 3 ? 'slam' : 'punch', { gain: blows === 3 ? 0.7 : 0.7 }); A.play(blows % 2 ? 'spell1' : 'sword1', { gain: 0.35 }); blows++; }
   if (phase === 'play' && lifted < (D.song.lifts || []).length && t >= (D.song.lifts[lifted] - D.song.fromBar) * D.barMs) { lifted++; if (t - (D.song.lifts[lifted - 1] - D.song.fromBar) * D.barMs < 200) { V.lift(t); A.play('crash', { gain: 0.4 }); if (D.boss.shot) A.play(D.boss.shot.sound, { gain: 0.6 }); } }
+  if (phase === 'play' && p && p.tier === 0 && V.plus() && !p.shrugged && t >= p.T + 3 * D.beatMs) { p.shrugged = true; if (t < p.T + 3 * D.beatMs + 200) { V.shrug(t); A.play('stomp', { gain: 0.4 }); if (D.boss.shot) A.play(D.boss.shot.sound, { gain: 0.4 }); } }
   // missed notes: the boss answers on the next beat it can
   if (phase === 'play') { if (queue.size && bossAt === null) { const b = Math.ceil((t + D.view.bossWait) / D.beatMs) * D.beatMs, d = dropT.find((x) => x > t); if (b < d - 700) { bossAt = b; V.bossHits(b, [...queue], soaked > 0); if (D.boss.shot) A.play(D.boss.shot.sound, { gain: 0.5, at: A.now() + Math.max(0, b - t - 260) / 1000 }); } else queue.clear(); } else if (bossAt !== null && t >= bossAt) { V.hurt([...queue], t, soaked > 0); if (soaked > 0) A.play('block', { gain: D.sound.block }); soaked = 0; A.play('stomp', { gain: D.boss.shot ? 0.25 : 0.5 }); A.play('hurt' + (events.length % 2), { gain: 0.3 }); queue.clear(); bossAt = null; } }
   if (phase === 'over' && t >= overAt + (f.over === 'fell' ? 2400 : V.busy?.win && V.busy.tier === 2 ? D.view.bigWinMs : D.view.resultMs)) results();
@@ -56,18 +57,19 @@ function step(t) {
 function robot(skill, seed) { const r = rng(seed), out = []; player(notes, skill, r).forEach((v, i) => { const q = notes[i], s = r() < 0.5 ? -1 : 1; if (v === 'perfect') out.push({ t: q.t + s * r() * 30, lane: q.lane }); else if (v === 'good') out.push({ t: q.t + s * (55 + r() * 40), lane: q.lane }); else if (v === 'slip') out.push({ t: q.t, lane: (q.lane + 1) % 4 }); }); return out.sort((a, b) => a.t - b.t); }
 
 // ---- the cards
-const card = (html) => { $('card').innerHTML = html; $('panel').hidden = false; }, on = (id, fn) => { $(id).onclick = fn; };
+const card = (html) => { $('card').innerHTML = html; $('panel').hidden = false; $('panel').scrollTop = 0; }, on = (id, fn) => { $(id).onclick = fn; };
 const bpm = (F) => Math.round(60000 / F.beatMs), NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six'], cap = (s) => s[0].toUpperCase() + s.slice(1);
 function gate() { // before the first fight, and whenever the player wants another fight or party
+  const was = phase === 'gate' ? $('panel').scrollTop : 0;
   phase = 'gate'; A.stop(); T0 = -D.song.lead; f = createFight(D, notes, stats, jobs); res = []; V.reset(); $('panel').hidden = false;
   card(`<h1>Rhythm fight</h1><p>Each hero has a lane. Hit its notes on the beat and that hero attacks. ${touch ? 'Tap the lanes.' : 'Use the letters or the arrows, one hand or both.'} Play a build cleanly and the drop after it hits harder. Miss, and the boss hits back.</p>
-<h2>Fight</h2><div class="fights" id="pickFight">${Object.values(FIGHTS).map((F) => `<button data-v="${F.id}" aria-pressed="${F.id === fid}"><canvas data-boss="${F.id}" width="150" height="104"></canvas><span><b>${F.name}: ${F.boss.name}</b><small>${F.title}<i>. ${bpm(F)} beats a minute, ${NUM[F.song.stages.length]} drops</i></small>${bestLine(F.id)}</span></button>`).join('')}</div>
+<h2>Fight</h2><div class="fights" id="pickFight">${Object.values(FIGHTS).map((F) => `<button data-v="${F.id}" aria-pressed="${F.id === fid}"><canvas data-boss="${F.id}" width="150" height="104"></canvas><span><b>${F.name}: ${F.boss.name}</b><small>${F.title}<i>. ${bpm(F)} beats a minute, ${NUM[F.song.stages.length]} drops</i></small>${bestLine(F.id)}</span></button>`).join('')}</div>${jobs ? `<p class="tip">${D.boss.name}: ${D.boss.tip}</p>` : ''}
 <h2>Party <button class="flat" id="classic" aria-pressed="${!jobs}">${jobs ? 'Play without jobs' : 'Use jobs'}</button></h2>${jobs ? `<div class="party" id="pickParty">${jobs.map((j, l) => `<div class="hero" style="--c:${LOOK[j].color}"><canvas data-hero="${j}" width="150" height="150"></canvas><div class="key">${touch ? '' : `<kbd>${D.keyNames[l]}</kbd>`}<kbd>${'←↓↑→'[l]}</kbd></div><div class="jobs" role="group" aria-label="Lane ${l + 1}">${JOB_IDS.map((k) => `<button data-l="${l}" data-j="${k}" style="--c:${LOOK[k].color}" aria-pressed="${k === j}">${JOBS[k].name}</button>`).join('')}</div></div>`).join('')}</div>
 <ul class="what">${JOB_IDS.map((k) => `<li class="${jobs.includes(k) ? '' : 'off'}" style="--c:${LOOK[k].color}"><b>${JOBS[k].name}</b> ${JOBS[k].does}</li>`).join('')}</ul>` : '<p>Four heroes who all do the same thing, as in the first test.</p>'}
 <div class="row stick"><button class="go" id="skip">Fight</button><button id="first">${offset ? `Check timing again (saved: ${Math.round(offset)} ms)` : 'Timing check first (15 seconds)'}</button></div>`);
   on('first', () => unlock(() => calibrate(true))); on('skip', () => unlock(begin)); on('classic', () => setParty(jobs ? null : lastJobs));
   $('pickFight').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.v !== fid) setFight(b.dataset.v); }; if (jobs) $('pickParty').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const p = [...jobs]; p[+b.dataset.l] = b.dataset.j; setParty(p); };
-  portraits(); busy(); hudRoom();
+  $('panel').scrollTop = was; portraits(); busy(); hudRoom();
 }
 async function portraits() { for (const c of document.querySelectorAll('#card canvas')) portrait(c, c.dataset.boss ? FIGHTS[c.dataset.boss] : cast(FIGHTS.one, [c.dataset.hero, 'spark', 'spark', 'spark']), !!c.dataset.boss); }
 let dressing = 0;

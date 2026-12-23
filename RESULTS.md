@@ -434,3 +434,32 @@ Fresh reviewer (an agent, judging from pictures and real-time play, without soun
 "This is REALLY promising, the notes under the screen moment and playing it was an immediate Aha! Seeing your units attack right above your successful timing hits is an awesome feedback plus. I did not mind the downtime to watch the big attacks and get a breather. This rhythm difficulty was a bit much for me, though I did adjust and get better, would be nice to have a difficulty toggle for the rhythm aspect here. But overall I am completely sold on this being something worth building. Excellent job."
 
 Scored on what is now called Hard (341 notes). Easy (164) and Medium (254) were added after and are not scored. All three meet his win-rate targets in simulation (`BALANCE-rhythm.md`).
+
+## Rhythm fight, songs and jobs (2026-12-23)
+Page: `rhythm.html`. One agent session, overnight polish included. Cost in `COSTS.md`. Three fights, three difficulties each, four jobs, a party picker. Fight one without jobs is the scored one, unchanged.
+
+| | Fight two (Nephra) | Fight three (Yorune) |
+|---|---|---|
+| Song tries | 6 | 9 |
+| First try to playable chart | 11 minutes | about 14 minutes |
+| Asked for | 110 BPM, D minor, four drops | 130 BPM |
+| Measured | 110.0 BPM, E flat minor, drops at 22, 48, 74 and 114 s | 130.0 BPM, centred on D, six usable drops, last at 118 s |
+| Rests at the drops | 3.8 s | 3.5 to 3.7 s |
+
+All win-rate targets are met on every fight and difficulty (`BALANCE-rhythm.md`). Wins at 75% of notes for some line-ups:
+
+| Party | Fight one, Easy | Fight one, Medium | Fight one, Hard | Fight two, Easy | Fight two, Medium | Fight two, Hard | Fight three, Easy | Fight three, Medium | Fight three, Hard |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 Striker, Guardian | **90** | **92** | **94** | 81 | 88 | 91 | 68 | 76 | 80 |
+| Guardian, 3 Spark | 82 | 87 | 90 | **94** | **96** | **98** | 75 | 77 | 82 |
+| 3 Marksman, Guardian | 45 | 44 | 45 | 31 | 27 | 28 | **80** | **86** | **90** |
+| 2 Striker, Marksman, Guardian | 82 | 85 | 87 | 73 | 80 | 85 | 73 | 80 | 84 |
+| 4 Striker | 68 | 70 | 69 | 56 | 57 | 57 | 59 | 64 | 64 |
+| Striker, Marksman, Guardian, Spark | 62 | 60 | 60 | 66 | 65 | 68 | 56 | 55 | 56 |
+| 4 Marksman | 58 | 61 | 62 | 46 | 51 | 52 | 62 | 65 | 66 |
+| 3 Guardian, Spark | 20 | 21 | 16 | 53 | 48 | 55 | 17 | 14 | 13 |
+| 4 Guardian | 2 | 1 | 0 | 12 | 4 | 4 | 1 | 0 | 1 |
+
+What slowed the songs down: Lyria's tempo is steady but often not the one asked for, and several tries had swung parts, a loose beat, shouted words or a repeated drop. `tools/rhythm-measure.py` now tells a steady track from a loose one, so the next song only needs its stages read off and a boss.
+
+Two fresh reviewers (agents, pictures only, no sound) played fights two and three with two line-ups each. Both named the Marksman clearest and the Spark least clear, and both prompted a pass: see `DECISIONS.md`. Scores: waiting for Brian.

@@ -51,7 +51,7 @@ const BASE = {
     { name: 'Orin', kind: 'mage', color: '#6FE59A', coat: 150, cape: 50, hair: null },
     { name: 'Ember', kind: 'sword', color: '#FFB347', coat: 24, cape: 178, hair: null },
   ],
-  boss: { name: 'Gorrath', kind: 'elephant', coat: [88, 72, 96], pronoun: 'He', zoom: 1.72 },
+  boss: { name: 'Gorrath', tip: 'Big and slow: every steady hit counts. Strikers do well here.', kind: 'elephant', coat: [88, 72, 96], pronoun: 'He', zoom: 1.72 },
 
   // ---- the picture. World units: party stands on y 0 with one unit above each lane; the boss is to the right.
   view: {
@@ -81,7 +81,7 @@ const two = {
   },
   // slower beats, so it may use sixteenths: only on Hard, and never more than three notes in a row that close
   chart: { groove: [5, 5.5, 6, 6.5], build: [[6, 7, 8, 7], [7, 8, 9, 8], [7, 8, 10, 9], [8, 9, 10, 9]], lastBeforeDrop: 1, sameLaneMs: 400, levels: [0.5, 0.75], sixteenths: true, fixedRest: true },
-  boss: { name: 'Nephra', kind: 'serpent', drawn: 'nephra', pronoun: 'She', zoom: 1.55, shot: { from: [-120, -250], color: '#C6F03C', core: '#F6FFD0', sound: 'spit' }, body: [[-62, -150], [-38, -205], [-80, -105], [-24, -262], [45, -105], [-60, -60]] }, // body: where hits may land on the drawing
+  boss: { name: 'Nephra', tip: 'Her scales turn most hits aside, so the drops decide it. Sparks do well here.', kind: 'serpent', drawn: 'nephra', pronoun: 'She', zoom: 1.55, shot: { from: [-120, -250], color: '#C6F03C', core: '#F6FFD0', sound: 'spit' }, body: [[-62, -150], [-38, -205], [-80, -105], [-24, -262], [45, -105], [-60, -60]] }, // body: where hits may land on the drawing
   rules: { bossBar: 1.22 }, jobs: { rules: { bossBar: 1.22, bossHit: 1.25, hits: 0.88 } },
   view: { bg: ['rhythm/crypt.webp'], heat: '255,64,120', ember: '#FF7DB0', payIn: 420, bigBlows: [[545, [1, 3]], [1091, [0, 2]], [1636, [1, 3]], [2182, [0, 1, 2, 3]]], backAt: [420, 620, 2362], bigWinMs: 5000 }, sound: { drumRate: 0.891 },                                    // the drums are tuned to song one's F; this song sits two semitones lower
 };
@@ -95,8 +95,8 @@ const three = {
     lead: 2700,
   },
   chart: { groove: [4.5, 5, 5, 5.5, 5.5, 6], build: [[5, 6, 7, 6], [6, 7, 8, 7], [6, 7, 8, 7], [6, 8, 9, 8], [7, 8, 9, 8], [7, 9, 10, 9]], lastBeforeDrop: 1.5, sameLaneMs: 400, levels: [0.5, 0.75], sixteenths: true, fixedRest: true },
-  boss: { name: 'Yorune', kind: 'fox', drawn: 'yorune', pronoun: 'She', zoom: 1.6, shot: { from: [-30, -290], color: '#6CC8FF', core: '#F0FBFF', sound: 'fire' }, body: [[-54, -130], [13, -117], [-120, -140], [66, -143], [30, -235], [-20, -90]] },
-  rules: { bossBar: 1.2 }, jobs: { rules: { bossBar: 1.23, bossHit: 1.2, hits: 1 } },
+  boss: { name: 'Yorune', tip: 'Quick, with a weak spot: critical hits do double. Marksmen do well here.', kind: 'fox', drawn: 'yorune', pronoun: 'She', zoom: 1.6, shot: { from: [-30, -290], color: '#6CC8FF', core: '#F0FBFF', sound: 'fire' }, body: [[-54, -130], [13, -117], [-120, -140], [66, -143], [30, -235], [-20, -90]] },
+  rules: { bossBar: 1.2 }, jobs: { rules: { bossBar: 1.235, bossHit: 1.17, hits: 0.82, weak: 2.1 } },
   view: { bg: ['rhythm/shrine.webp'], heat: '255,90,60', ember: '#FFB36B', payIn: 440, bigBlows: [[462, [1, 3]], [923, [0, 2]], [1385, [1, 3]], [1846, [0, 1, 2, 3]]], backAt: [420, 620, 2040], bigWinMs: 4700 }, sound: { drumRate: 0.841 },
 };
 const merge = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = v && typeof v === 'object' && !Array.isArray(v) && a[k] && !Array.isArray(a[k]) ? merge(a[k], v) : v; return o; };

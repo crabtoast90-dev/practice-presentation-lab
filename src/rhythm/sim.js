@@ -27,7 +27,7 @@ export function note(D, f, q, v) { // one note settled: perfect, good, or anythi
 function work(D, f, st, lane, job, v) { // what one hit does, by the job of the lane it was in
   const J = D.jobs[job], S = D.stats[f.mode], fine = (v === 'perfect' ? 1 : D.rules.good) * f.R.hits; let power = S.atk * J.hit * fine;
   if (job === 'striker') { const run = Math.min(f.run[lane] - 1, J.cap); f.bestRun = Math.max(f.bestRun, f.run[lane]); return { power: S.atk * (J.hit + J.step * run) * fine, run: f.run[lane], full: run === J.cap }; }
-  if (job === 'marksman') { const crit = v === 'perfect'; if (crit) { f.crits++; power *= J.crit; } return { power, crit }; }
+  if (job === 'marksman') { const crit = v === 'perfect'; if (crit) { f.crits++; power *= J.crit * (f.R.weak || 1); } return { power, crit }; }
   if (job === 'guardian') { f.guard = Math.min(f.guardMax, f.guard + J.guard * S.def * f.weight); return { power, guard: f.guard }; }
   st.charge += J.charge * S.mag * f.weight; return { power, charge: st.charge };
 }

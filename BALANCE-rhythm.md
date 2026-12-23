@@ -18,9 +18,9 @@
 | Fight two | Easy (155) | No jobs | 99% | 51% | 0% | 77% | pass |
 | Fight two | Medium (227) | No jobs | 100% | 57% | 0% | 78% | pass |
 | Fight two | Hard (310) | No jobs | 100% | 60% | 0% | 83% | pass |
-| Fight three | Easy (180) | One of each | 99% | 57% | 0% | 63% | pass |
-| Fight three | Medium (262) | One of each | 100% | 54% | 0% | 58% | pass |
-| Fight three | Hard (353) | One of each | 100% | 50% | 0% | 58% | pass |
+| Fight three | Easy (180) | One of each | 100% | 60% | 0% | 62% | pass |
+| Fight three | Medium (262) | One of each | 100% | 64% | 0% | 59% | pass |
+| Fight three | Hard (353) | One of each | 100% | 62% | 0% | 58% | pass |
 | Fight three | Easy (180) | No jobs | 100% | 53% | 0% | 76% | pass |
 | Fight three | Medium (262) | No jobs | 100% | 58% | 0% | 82% | pass |
 | Fight three | Hard (353) | No jobs | 100% | 61% | 0% | 85% | pass |
@@ -35,45 +35,45 @@
 
 ## Every line-up at 75% of notes, even fight
 
-Win rate, averaged over every order of the four lanes. Bold is the best in its column. Best and worst differ by 87, 91, 94, 83, 92, 94, 84, 88, 91 points (want 15 or more). The best line-up is not the same everywhere (pass).
+Win rate, averaged over every order of the four lanes. Bold is the best in its column. Best and worst differ by 87, 91, 94, 83, 92, 94, 79, 86, 89 points (want 15 or more). The best line-up is not the same everywhere (pass).
 
 | Party | Fight one, Easy | Fight one, Medium | Fight one, Hard | Fight two, Easy | Fight two, Medium | Fight two, Hard | Fight three, Easy | Fight three, Medium | Fight three, Hard |
 |---|---|---|---|---|---|---|---|---|---|
-| 3 Striker, Guardian | **90** | **92** | **94** | 81 | 88 | 91 | **85** | **89** | **92** |
-| Guardian, 3 Spark | 82 | 87 | 90 | **94** | **96** | **98** | 75 | 78 | 82 |
-| 2 Striker, Marksman, Guardian | 82 | 85 | 87 | 73 | 80 | 85 | 77 | 83 | 86 |
-| 2 Striker, Guardian, Spark | 79 | 81 | 84 | 79 | 81 | 84 | 71 | 75 | 81 |
-| Striker, Guardian, 2 Spark | 77 | 74 | 78 | 88 | 90 | 94 | 63 | 60 | 64 |
-| Marksman, Guardian, 2 Spark | 70 | 69 | 74 | 87 | 90 | 94 | 58 | 56 | 60 |
-| Striker, 2 Marksman, Guardian | 69 | 73 | 74 | 59 | 63 | 69 | 62 | 70 | 74 |
-| 2 Guardian, 2 Spark | 57 | 60 | 60 | 86 | 88 | 93 | 49 | 49 | 51 |
-| 4 Striker | 68 | 70 | 69 | 56 | 57 | 57 | 56 | 60 | 60 |
-| 3 Striker, Spark | 67 | 69 | 69 | 56 | 57 | 57 | 54 | 60 | 60 |
-| 3 Striker, Marksman | 67 | 70 | 68 | 55 | 56 | 57 | 55 | 59 | 60 |
-| 4 Spark | 66 | 69 | 69 | 56 | 57 | 57 | 53 | 59 | 59 |
-| 2 Striker, Marksman, Spark | 66 | 69 | 68 | 56 | 57 | 57 | 53 | 59 | 59 |
-| 2 Striker, 2 Marksman | 66 | 68 | 68 | 53 | 55 | 56 | 53 | 58 | 59 |
-| Striker, Marksman, Guardian, Spark | 62 | 60 | 60 | 66 | 65 | 68 | 53 | 50 | 51 |
-| 2 Striker, 2 Spark | 66 | 67 | 67 | 56 | 57 | 57 | 52 | 56 | 58 |
-| 2 Striker, 2 Guardian | 61 | 65 | 65 | 52 | 53 | 59 | 53 | 61 | 65 |
-| Striker, 3 Spark | 65 | 67 | 67 | 56 | 57 | 57 | 49 | 55 | 56 |
-| Striker, 2 Marksman, Spark | 63 | 67 | 67 | 54 | 55 | 56 | 50 | 57 | 58 |
-| Marksman, 3 Spark | 65 | 67 | 67 | 56 | 57 | 57 | 48 | 55 | 56 |
-| Striker, 3 Marksman | 64 | 66 | 65 | 50 | 53 | 55 | 50 | 57 | 58 |
-| Striker, Marksman, 2 Spark | 62 | 63 | 63 | 55 | 56 | 57 | 47 | 50 | 51 |
-| 4 Marksman | 58 | 61 | 62 | 46 | 51 | 52 | 47 | 54 | 56 |
-| 2 Marksman, 2 Spark | 57 | 57 | 59 | 54 | 55 | 56 | 40 | 44 | 44 |
-| 3 Marksman, Spark | 55 | 57 | 58 | 46 | 46 | 48 | 43 | 48 | 48 |
-| Striker, 2 Guardian, Spark | 45 | 42 | 40 | 62 | 57 | 61 | 37 | 31 | 30 |
-| 2 Marksman, Guardian, Spark | 44 | 42 | 41 | 60 | 56 | 60 | 37 | 31 | 30 |
-| Marksman, 2 Guardian, Spark | 32 | 32 | 30 | 61 | 57 | 60 | 28 | 23 | 22 |
-| 3 Marksman, Guardian | 45 | 44 | 45 | 31 | 27 | 28 | 40 | 42 | 42 |
-| Striker, Marksman, 2 Guardian | 37 | 32 | 32 | 29 | 21 | 23 | 31 | 30 | 28 |
-| 3 Guardian, Spark | 20 | 21 | 16 | 53 | 48 | 55 | 18 | 15 | 14 |
-| Striker, 3 Guardian | 18 | 9 | 7 | 19 | 7 | 7 | 15 | 9 | 6 |
-| 2 Marksman, 2 Guardian | 18 | 9 | 7 | 18 | 6 | 7 | 15 | 8 | 5 |
-| Marksman, 3 Guardian | 8 | 4 | 2 | 17 | 6 | 6 | 7 | 3 | 2 |
-| 4 Guardian | 2 | 1 | 0 | 12 | 4 | 4 | 2 | 0 | 1 |
+| Guardian, 3 Spark | 82 | 87 | 90 | **94** | **96** | **98** | 75 | 77 | 82 |
+| 3 Striker, Guardian | **90** | **92** | **94** | 81 | 88 | 91 | 68 | 76 | 80 |
+| 2 Striker, Marksman, Guardian | 82 | 85 | 87 | 73 | 80 | 85 | 73 | 80 | 84 |
+| Striker, Guardian, 2 Spark | 77 | 74 | 78 | 88 | 90 | 94 | 59 | 56 | 61 |
+| Marksman, Guardian, 2 Spark | 70 | 69 | 74 | 87 | 90 | 94 | 60 | 58 | 62 |
+| Striker, 2 Marksman, Guardian | 69 | 73 | 74 | 59 | 63 | 69 | 78 | 83 | 87 |
+| 2 Striker, Guardian, Spark | 79 | 81 | 84 | 79 | 81 | 84 | 51 | 47 | 46 |
+| 2 Guardian, 2 Spark | 57 | 60 | 60 | 86 | 88 | 93 | 48 | 48 | 50 |
+| 4 Striker | 68 | 70 | 69 | 56 | 57 | 57 | 59 | 64 | 64 |
+| 3 Striker, Marksman | 67 | 70 | 68 | 55 | 56 | 57 | 60 | 65 | 65 |
+| 4 Spark | 66 | 69 | 69 | 56 | 57 | 57 | 59 | 64 | 64 |
+| 3 Striker, Spark | 67 | 69 | 69 | 56 | 57 | 57 | 57 | 64 | 64 |
+| 2 Striker, Marksman, Spark | 66 | 69 | 68 | 56 | 57 | 57 | 58 | 64 | 64 |
+| 2 Striker, 2 Marksman | 66 | 68 | 68 | 53 | 55 | 56 | 61 | 65 | 65 |
+| Striker, 2 Marksman, Spark | 63 | 67 | 67 | 54 | 55 | 56 | 59 | 65 | 65 |
+| Striker, Marksman, Guardian, Spark | 62 | 60 | 60 | 66 | 65 | 68 | 56 | 55 | 56 |
+| Striker, 3 Spark | 65 | 67 | 67 | 56 | 57 | 57 | 54 | 60 | 61 |
+| Striker, 3 Marksman | 64 | 66 | 65 | 50 | 53 | 55 | 61 | 65 | 66 |
+| Marksman, 3 Spark | 65 | 67 | 67 | 56 | 57 | 57 | 54 | 60 | 61 |
+| 2 Striker, 2 Spark | 66 | 67 | 67 | 56 | 57 | 57 | 52 | 53 | 54 |
+| 4 Marksman | 58 | 61 | 62 | 46 | 51 | 52 | 62 | 65 | 66 |
+| Striker, Marksman, 2 Spark | 62 | 63 | 63 | 55 | 56 | 57 | 53 | 56 | 56 |
+| 2 Marksman, 2 Spark | 57 | 57 | 59 | 54 | 55 | 56 | 55 | 59 | 59 |
+| 3 Marksman, Spark | 55 | 57 | 58 | 46 | 46 | 48 | 59 | 65 | 65 |
+| 2 Marksman, Guardian, Spark | 44 | 42 | 41 | 60 | 56 | 60 | 62 | 63 | 67 |
+| 3 Marksman, Guardian | 45 | 44 | 45 | 31 | 27 | 28 | **80** | **86** | **90** |
+| 2 Striker, 2 Guardian | 61 | 65 | 65 | 52 | 53 | 59 | 28 | 26 | 22 |
+| Striker, 2 Guardian, Spark | 45 | 42 | 40 | 62 | 57 | 61 | 30 | 24 | 24 |
+| Marksman, 2 Guardian, Spark | 32 | 32 | 30 | 61 | 57 | 60 | 33 | 27 | 27 |
+| Striker, Marksman, 2 Guardian | 37 | 32 | 32 | 29 | 21 | 23 | 34 | 34 | 33 |
+| 3 Guardian, Spark | 20 | 21 | 16 | 53 | 48 | 55 | 17 | 14 | 13 |
+| 2 Marksman, 2 Guardian | 18 | 9 | 7 | 18 | 6 | 7 | 41 | 44 | 45 |
+| Striker, 3 Guardian | 18 | 9 | 7 | 19 | 7 | 7 | 9 | 5 | 3 |
+| Marksman, 3 Guardian | 8 | 4 | 2 | 17 | 6 | 6 | 11 | 6 | 4 |
+| 4 Guardian | 2 | 1 | 0 | 12 | 4 | 4 | 1 | 0 | 1 |
 
 ## What each job asks of the player
 
@@ -81,18 +81,18 @@ One of each, Medium. "Skipping" a lane means never pressing it while hitting 90%
 
 | | Fight one | Fight two | Fight three |
 |---|---|---|---|
-| Striker: damage lost from one miss in the middle of a perfect song, counted in ordinary hits of a fresh Striker | 7.3 | 5.3 | 6.1 |
+| Striker: damage lost from one miss in the middle of a perfect song, counted in ordinary hits of a fresh Striker | 7.3 | 5.3 | 5.0 |
 | Striker: lane damage with 1 miss in 4, spread out, against none | 45% | 46% | 45% |
-| Marksman: lane damage when every hit is Good instead of Perfect | 39% | 39% | 39% |
+| Marksman: lane damage when every hit is Good instead of Perfect | 39% | 39% | 18% |
 | Any other job, for comparison: the same | 85% | 85% | 85% |
-| Guardian: share of the boss's blows soaked, at 75% of notes | 45% | 41% | 40% |
+| Guardian: share of the boss's blows soaked, at 75% of notes | 45% | 41% | 41% |
 | Skipping no lane: wins | 100% | 99% | 100% |
-| Skipping the Guardian's lane: wins (party falls) | 0% (100%) | 0% (100%) | 6% (94%) |
-| Skipping the Spark's lane: wins (party falls) | 58% (0%) | 68% (0%) | 67% (0%) |
-| Skipping the Marksman's lane: wins (party falls) | 13% (0%) | 0% (4%) | 16% (5%) |
-| Skipping the Striker's lane: wins (party falls) | 65% (0%) | 38% (0%) | 14% (0%) |
+| Skipping the Guardian's lane: wins (party falls) | 0% (100%) | 0% (100%) | 11% (89%) |
+| Skipping the Spark's lane: wins (party falls) | 58% (0%) | 68% (0%) | 75% (0%) |
+| Skipping the Marksman's lane: wins (party falls) | 13% (0%) | 0% (4%) | 9% (2%) |
+| Skipping the Striker's lane: wins (party falls) | 65% (0%) | 38% (0%) | 32% (0%) |
 | Spark: full bursts at 85% of notes, with one / with a Striker in its place | 67% / 37% | 72% / 34% | 62% / 35% |
-| Guardian: party falls at 70% of notes, with one / with a Striker in its place | 4% / 75% | 11% / 85% | 10% / 82% |
+| Guardian: party falls at 70% of notes, with one / with a Striker in its place | 4% / 75% | 11% / 85% | 8% / 77% |
 
 ## Fight one, Easy, one of each
 
@@ -423,25 +423,25 @@ Hammering all four keys without looking, over-levelled party: always loses.
 | Fight | Notes hit | Wins | Party fell | Boss still standing | Quick / team / burst payoffs | Party health left on a win |
 |---|---|---|---|---|---|---|
 | Even fight | 95% (95%) | 100% | 0% | 0% | 0% / 7% / 93% | 91% |
-| Even fight | 90% (90%) | 99% | 0% | 1% | 0% / 22% / 78% | 81% |
-| Even fight | 85% (85%) | 94% | 0% | 6% | 2% / 37% / 61% | 71% |
-| Even fight | 80% (80%) | 78% | 0% | 22% | 6% / 50% / 43% | 60% |
-| Even fight | 75% (75%) | 57% | 2% | 42% | 12% / 58% / 30% | 48% |
-| Even fight | 70% (70%) | 35% | 11% | 54% | 20% / 60% / 20% | 34% |
-| Even fight | 65% (64%) | 13% | 43% | 44% | 31% / 57% / 12% | 23% |
-| Even fight | 60% (59%) | 3% | 81% | 16% | 44% / 50% / 6% | 18% |
-| Even fight | 55% (54%) | 0% | 97% | 3% | 57% / 39% / 4% | 17% |
+| Even fight | 90% (90%) | 100% | 0% | 0% | 0% / 22% / 78% | 81% |
+| Even fight | 85% (85%) | 96% | 0% | 4% | 2% / 37% / 61% | 72% |
+| Even fight | 80% (80%) | 81% | 0% | 19% | 6% / 50% / 43% | 61% |
+| Even fight | 75% (75%) | 59% | 1% | 40% | 12% / 58% / 30% | 50% |
+| Even fight | 70% (70%) | 37% | 8% | 55% | 20% / 60% / 20% | 35% |
+| Even fight | 65% (64%) | 15% | 37% | 48% | 31% / 57% / 12% | 24% |
+| Even fight | 60% (59%) | 4% | 76% | 20% | 44% / 50% / 6% | 18% |
+| Even fight | 55% (54%) | 0% | 96% | 4% | 57% / 39% / 4% | 20% |
 | Even fight | 45% (44%) | 0% | 100% | 0% | 81% / 18% / 1% | 0% |
 | Over-levelled | 95% (95%) | 100% | 0% | 0% | 0% / 6% / 94% | 95% |
 | Over-levelled | 90% (90%) | 100% | 0% | 0% | 0% / 19% / 80% | 89% |
-| Over-levelled | 85% (85%) | 100% | 0% | 0% | 2% / 33% / 65% | 83% |
-| Over-levelled | 80% (80%) | 100% | 0% | 0% | 5% / 47% / 48% | 77% |
+| Over-levelled | 85% (85%) | 100% | 0% | 0% | 2% / 33% / 65% | 84% |
+| Over-levelled | 80% (80%) | 100% | 0% | 0% | 5% / 47% / 48% | 78% |
 | Over-levelled | 75% (75%) | 99% | 0% | 1% | 10% / 56% / 35% | 72% |
-| Over-levelled | 70% (70%) | 97% | 0% | 3% | 17% / 59% / 24% | 65% |
-| Over-levelled | 65% (65%) | 90% | 0% | 10% | 27% / 59% / 14% | 56% |
-| Over-levelled | 60% (60%) | 81% | 0% | 19% | 39% / 53% / 8% | 45% |
-| Over-levelled | 55% (55%) | 61% | 2% | 37% | 53% / 42% / 5% | 34% |
-| Over-levelled | 45% (44%) | 17% | 44% | 39% | 77% / 22% / 1% | 17% |
+| Over-levelled | 70% (70%) | 97% | 0% | 3% | 17% / 59% / 24% | 66% |
+| Over-levelled | 65% (65%) | 91% | 0% | 9% | 27% / 59% / 14% | 57% |
+| Over-levelled | 60% (60%) | 81% | 0% | 19% | 39% / 53% / 8% | 46% |
+| Over-levelled | 55% (55%) | 60% | 1% | 39% | 53% / 42% / 5% | 36% |
+| Over-levelled | 45% (45%) | 15% | 37% | 48% | 77% / 23% / 1% | 19% |
 
 Hammering all four keys without looking, over-levelled party (one of each, and four Guardians): always loses.
 
@@ -451,24 +451,24 @@ Hammering all four keys without looking, over-levelled party (one of each, and f
 |---|---|---|---|---|---|---|
 | Even fight | 95% (95%) | 100% | 0% | 0% | 0% / 5% / 95% | 91% |
 | Even fight | 90% (90%) | 100% | 0% | 0% | 0% / 17% / 82% | 82% |
-| Even fight | 85% (85%) | 96% | 0% | 4% | 1% / 37% / 62% | 72% |
-| Even fight | 80% (80%) | 82% | 0% | 18% | 3% / 55% / 42% | 61% |
-| Even fight | 75% (75%) | 54% | 0% | 45% | 8% / 66% / 26% | 49% |
-| Even fight | 70% (70%) | 27% | 11% | 61% | 16% / 69% / 15% | 35% |
-| Even fight | 65% (65%) | 8% | 46% | 46% | 27% / 65% / 8% | 21% |
-| Even fight | 60% (60%) | 1% | 86% | 13% | 40% / 56% / 4% | 10% |
-| Even fight | 55% (55%) | 0% | 98% | 2% | 56% / 42% / 2% | 7% |
+| Even fight | 85% (85%) | 99% | 0% | 1% | 1% / 37% / 62% | 72% |
+| Even fight | 80% (80%) | 89% | 0% | 11% | 3% / 55% / 42% | 61% |
+| Even fight | 75% (75%) | 63% | 0% | 36% | 8% / 66% / 26% | 49% |
+| Even fight | 70% (70%) | 33% | 8% | 58% | 16% / 69% / 15% | 36% |
+| Even fight | 65% (65%) | 10% | 40% | 50% | 27% / 65% / 8% | 23% |
+| Even fight | 60% (60%) | 1% | 81% | 18% | 40% / 56% / 4% | 14% |
+| Even fight | 55% (54%) | 0% | 98% | 2% | 56% / 43% / 2% | 10% |
 | Even fight | 45% (45%) | 0% | 100% | 0% | 83% / 17% / 0% | 0% |
 | Over-levelled | 95% (95%) | 100% | 0% | 0% | 0% / 4% / 96% | 95% |
 | Over-levelled | 90% (90%) | 100% | 0% | 0% | 0% / 14% / 85% | 89% |
 | Over-levelled | 85% (85%) | 100% | 0% | 0% | 1% / 32% / 67% | 84% |
 | Over-levelled | 80% (80%) | 100% | 0% | 0% | 3% / 49% / 48% | 78% |
-| Over-levelled | 75% (75%) | 99% | 0% | 1% | 7% / 61% / 32% | 72% |
-| Over-levelled | 70% (70%) | 98% | 0% | 2% | 14% / 67% / 19% | 65% |
-| Over-levelled | 65% (65%) | 93% | 0% | 7% | 24% / 66% / 10% | 55% |
-| Over-levelled | 60% (60%) | 80% | 0% | 20% | 37% / 58% / 5% | 44% |
-| Over-levelled | 55% (55%) | 58% | 1% | 40% | 53% / 45% / 2% | 32% |
-| Over-levelled | 45% (45%) | 11% | 49% | 40% | 80% / 20% / 0% | 15% |
+| Over-levelled | 75% (75%) | 100% | 0% | 0% | 7% / 61% / 32% | 73% |
+| Over-levelled | 70% (70%) | 98% | 0% | 2% | 14% / 67% / 19% | 66% |
+| Over-levelled | 65% (65%) | 94% | 0% | 6% | 24% / 66% / 10% | 56% |
+| Over-levelled | 60% (60%) | 82% | 0% | 18% | 37% / 58% / 5% | 45% |
+| Over-levelled | 55% (55%) | 60% | 1% | 40% | 53% / 45% / 2% | 34% |
+| Over-levelled | 45% (45%) | 10% | 40% | 50% | 80% / 20% / 0% | 17% |
 
 Hammering all four keys without looking, over-levelled party (one of each, and four Guardians): always loses.
 
@@ -478,24 +478,24 @@ Hammering all four keys without looking, over-levelled party (one of each, and f
 |---|---|---|---|---|---|---|
 | Even fight | 95% (95%) | 100% | 0% | 0% | 0% / 3% / 97% | 91% |
 | Even fight | 90% (90%) | 100% | 0% | 0% | 0% / 15% / 85% | 82% |
-| Even fight | 85% (85%) | 96% | 0% | 4% | 0% / 36% / 63% | 72% |
-| Even fight | 80% (80%) | 81% | 0% | 19% | 2% / 57% / 41% | 62% |
-| Even fight | 75% (75%) | 51% | 0% | 49% | 6% / 70% / 23% | 50% |
-| Even fight | 70% (70%) | 19% | 7% | 74% | 14% / 75% / 12% | 35% |
-| Even fight | 65% (65%) | 6% | 43% | 51% | 26% / 69% / 5% | 21% |
-| Even fight | 60% (59%) | 1% | 86% | 13% | 42% / 56% / 2% | 10% |
-| Even fight | 55% (55%) | 0% | 99% | 1% | 58% / 41% / 1% | 3% |
+| Even fight | 85% (85%) | 98% | 0% | 2% | 0% / 36% / 63% | 73% |
+| Even fight | 80% (80%) | 91% | 0% | 9% | 2% / 57% / 41% | 62% |
+| Even fight | 75% (75%) | 62% | 0% | 37% | 6% / 70% / 23% | 50% |
+| Even fight | 70% (70%) | 24% | 6% | 70% | 14% / 75% / 12% | 37% |
+| Even fight | 65% (65%) | 6% | 36% | 58% | 26% / 69% / 5% | 22% |
+| Even fight | 60% (60%) | 1% | 81% | 17% | 42% / 56% / 2% | 11% |
+| Even fight | 55% (55%) | 0% | 99% | 1% | 58% / 41% / 1% | 6% |
 | Even fight | 45% (45%) | 0% | 100% | 0% | 87% / 13% / 0% | 0% |
 | Over-levelled | 95% (95%) | 100% | 0% | 0% | 0% / 2% / 98% | 95% |
-| Over-levelled | 90% (90%) | 100% | 0% | 0% | 0% / 11% / 89% | 89% |
+| Over-levelled | 90% (90%) | 100% | 0% | 0% | 0% / 11% / 89% | 90% |
 | Over-levelled | 85% (85%) | 100% | 0% | 0% | 0% / 29% / 71% | 84% |
-| Over-levelled | 80% (80%) | 100% | 0% | 0% | 2% / 49% / 49% | 78% |
-| Over-levelled | 75% (75%) | 100% | 0% | 0% | 5% / 64% / 31% | 72% |
-| Over-levelled | 70% (70%) | 98% | 0% | 2% | 11% / 72% / 17% | 66% |
-| Over-levelled | 65% (65%) | 94% | 0% | 6% | 23% / 70% / 8% | 56% |
-| Over-levelled | 60% (60%) | 81% | 0% | 19% | 37% / 59% / 3% | 45% |
-| Over-levelled | 55% (55%) | 57% | 1% | 42% | 54% / 45% / 1% | 33% |
-| Over-levelled | 45% (45%) | 8% | 46% | 46% | 83% / 17% / 0% | 16% |
+| Over-levelled | 80% (80%) | 100% | 0% | 0% | 2% / 49% / 49% | 79% |
+| Over-levelled | 75% (75%) | 100% | 0% | 0% | 5% / 64% / 31% | 73% |
+| Over-levelled | 70% (70%) | 99% | 0% | 1% | 11% / 72% / 17% | 66% |
+| Over-levelled | 65% (65%) | 95% | 0% | 5% | 23% / 70% / 8% | 57% |
+| Over-levelled | 60% (60%) | 83% | 0% | 17% | 37% / 59% / 3% | 47% |
+| Over-levelled | 55% (55%) | 58% | 0% | 41% | 54% / 45% / 1% | 35% |
+| Over-levelled | 45% (45%) | 6% | 36% | 58% | 83% / 17% / 0% | 19% |
 
 Hammering all four keys without looking, over-levelled party (one of each, and four Guardians): always loses.
 

@@ -92,3 +92,12 @@ Is a rhythm game where an RPG party fights as well as you play fun, and where sh
 - [x] **Y4. Fresh review and one more pass.**
 - [x] **Y5. Brian scores fun twice:** notes under the fight **4.8**, split screen 4.4; yes, he watched the payoff.
 - [x] **Y6. Difficulty toggle** he asked for: Easy, Medium, Hard (Hard is the chart he scored).
+
+## Rhythm fight, songs and jobs (Brian, 2026-12-23)
+Does a second song land, and do heroes with different jobs change how you play? Same page, `rhythm.html`.
+- [x] **J1. A second song,** measured and charted at three difficulties, with its own boss. From first try to playable chart: 11 minutes, six tries.
+- [x] **J2. Four jobs and a party picker;** the fight without jobs stays as scored.
+- [x] **J3. Balance:** all targets met on every fight and difficulty (`BALANCE-rhythm.md`).
+- [x] **J4. Fresh review and a pass on its notes.**
+- [x] **J5. Overnight polish (his permission):** a third song and boss, drawn bosses and backdrops, sound pass, phone view.
+- [ ] **J6. Brian scores:** fun on the new song, and fun of playing with jobs compared with without. Did any job change how he played? Which difficulty?
