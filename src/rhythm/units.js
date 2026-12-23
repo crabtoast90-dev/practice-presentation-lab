@@ -1,4 +1,4 @@
-// The fight's figures: the drawn swordswoman and anime mage in four colourings, and the elephant or the serpent as the boss. Nothing new is drawn.
+// The fight's figures: the drawn swordswoman and anime mage in four colourings, and each fight's boss: the elephant recoloured, or one drawn for this page (tools/rhythm-art.py, tools/rhythm-boss.py).
 import { loadAtlas } from '../sprites/atlas.js';
 import { individual } from '../animals/genes.js';
 const hsl = (r, g, b) => { r /= 255; g /= 255; b /= 255; const a = Math.max(r, g, b), z = Math.min(r, g, b), l = (a + z) / 2, d = a - z; if (!d) return [0, 0, l]; const s = d / (1 - Math.abs(2 * l - 1)), h = a === r ? ((g - b) / d + 6) % 6 : a === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; };
@@ -18,7 +18,7 @@ function rim(im, color) { const s = shape(im, color), c = document.createElement
 const made = {}, once = (k, f) => (made[k] ||= f());
 export async function loadUnits(D) {
   const base = { sword: 'swordswoman-drawn-pixel-blue', mage: 'animemage-drawn-pixel-blue' };
-  const [boss, ...party] = await Promise.all([once(D.boss.name, async () => { const b = await individual(D.boss.kind, { coat: D.boss.coat, mark: D.boss.mark }, true); return { ...b, rim: rim(b.im, '#FF5A4D'), lit: shape(b.im, '#fff') }; }), ...D.party.map((p) => once(p.kind + p.color, async () => { const a = await loadAtlas(base[p.kind]), im = colour(a, p); return { ...a, im, rim: rim(im, p.color), lit: shape(im, '#fff') }; }))]);
+  const [boss, ...party] = await Promise.all([once(D.boss.name, async () => { const b = D.boss.drawn ? await loadAtlas('../rhythm/' + D.boss.drawn) : await individual(D.boss.kind, { coat: D.boss.coat, mark: D.boss.mark }, true); return { ...b, rim: rim(b.im, '#FF5A4D'), lit: shape(b.im, '#fff') }; }), ...D.party.map((p) => once(p.kind + p.color, async () => { const a = await loadAtlas(base[p.kind]), im = colour(a, p); return { ...a, im, rim: rim(im, p.color), lit: shape(im, '#fff') }; }))]);
   return { party, boss };
 }
 export function put(g, a, frame, x, y, k, flip, { rim = 0, lit = 0, alpha = 1 } = {}) { // k = stage pixels per art pixel; x, y = the feet

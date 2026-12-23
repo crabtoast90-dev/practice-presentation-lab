@@ -1,4 +1,4 @@
-"""Rhythm fight: write the note chart from what the song really plays. Free, runs here.  python3 tools/rhythm-chart.py [one|two]
+"""Rhythm fight: write the note chart from what the song really plays. Free, runs here.  python3 tools/rhythm-chart.py [one|two|three]
 Every eighth of every bar is measured: how hard a sound starts there (low, middle and high, each against its own section) and which melody note is loudest.
 A bar's note count comes from data.js; its places are the strongest measured starts. Lanes follow the tune: up the scale is to the right, down is to the left."""
 import json, os, subprocess, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

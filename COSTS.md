@@ -186,5 +186,33 @@ date | service | what | credits | running credits
 2026-12-23 | fal | Rhythm fight two, song try 5 (Lyria 3.5) | $0.10 | this test $0.50 · fal ~$27.49
 2026-12-23 | fal | Rhythm fight two, song try 6 (Lyria 3.5) | $0.10 | this test $0.60 · fal ~$27.59
 2026-12-23 | fal | Rhythm fight two, four listens by an outside ear (Gemini 4 Neon) | $0.16 | this test $0.76 · fal ~$27.75
+2026-12-23 | fal | Rhythm fight, nephra reference 2 (Nano Banana 3) | $0.053 | this test $0.81 · fal ~$27.80
+2026-12-23 | fal | Rhythm fight, nephra reference 1 (Nano Banana 3) | $0.060 | this test $0.87 · fal ~$27.86
+2026-12-23 | fal | Rhythm fight, crypt backdrop 2 (Nano Banana 3) | $0.073 | this test $0.94 · fal ~$27.93
+2026-12-23 | fal | Rhythm fight, crypt backdrop 1 (Nano Banana 3) | $0.081 | this test $1.02 · fal ~$28.01
+2026-12-23 | fal | Rhythm fight, nephra reference 3 (Nano Banana 3) | $0.051 | this test $1.07 · fal ~$28.06
+2026-12-23 | fal | Rhythm fight, nephra idle (try 1) (Nano Banana 3) | $0.056 | this test $1.13 · fal ~$28.12
+2026-12-23 | fal | Rhythm fight, nephra defeat (try 1) (Nano Banana 3) | $0.068 | this test $1.20 · fal ~$28.19
+2026-12-23 | fal | Rhythm fight, nephra attack (try 1) (Nano Banana 3) | $0.068 | this test $1.27 · fal ~$28.26
+2026-12-23 | fal | Rhythm fight, nephra flinch (try 1) (Nano Banana 3) | $0.075 | this test $1.35 · fal ~$28.34
+2026-12-23 | fal | Rhythm fight three, song try 1 (Lyria 3.5) | $0.10 | this test $1.45 · fal ~$28.44
+2026-12-23 | fal | Rhythm fight three, song try 2 (Lyria 3.5) | $0.10 | this test $1.55 · fal ~$28.54
+2026-12-23 | fal | Rhythm fight three, song try 3 (Lyria 3.5) | $0.10 | this test $1.65 · fal ~$28.64
+2026-12-23 | fal | Rhythm fight three, song try 4 (Lyria 3.5) | $0.10 | this test $1.75 · fal ~$28.74
+2026-12-23 | fal | Rhythm fight three, song try 5 (Lyria 3.5) | $0.10 | this test $1.85 · fal ~$28.84
+2026-12-23 | fal | Rhythm fight three, song try 6 (Lyria 3.5) | $0.10 | this test $1.95 · fal ~$28.94
+2026-12-23 | fal | Rhythm fight three, song try 7 (Lyria 3.5) | $0.10 | this test $2.05 · fal ~$29.04
+2026-12-23 | fal | Rhythm fight three, song try 8 (Lyria 3.5) | $0.10 | this test $2.15 · fal ~$29.14
+2026-12-23 | fal | Rhythm fight three, song try 9 (Lyria 3.5) | $0.10 | this test $2.25 · fal ~$29.24
+2026-12-23 | fal | Rhythm fight three, nine listens by an outside ear (Gemini 4 Neon) | $0.34 | this test $2.59 · fal ~$29.58
+2026-12-23 | fal | Rhythm fight, yorune reference 3 (Nano Banana 3) | $0.053 | this test $2.64 · fal ~$29.63
+2026-12-23 | fal | Rhythm fight, yorune reference 2 (Nano Banana 3) | $0.051 | this test $2.69 · fal ~$29.68
+2026-12-23 | fal | Rhythm fight, shrine backdrop 1 (Nano Banana 3) | $0.071 | this test $2.76 · fal ~$29.75
+2026-12-23 | fal | Rhythm fight, yorune reference 1 (Nano Banana 3) | $0.057 | this test $2.82 · fal ~$29.81
+2026-12-23 | fal | Rhythm fight, shrine backdrop 2 (Nano Banana 3) | $0.075 | this test $2.89 · fal ~$29.88
+2026-12-23 | fal | Rhythm fight, yorune defeat (try 1) (Nano Banana 3) | $0.074 | this test $2.96 · fal ~$29.95
+2026-12-23 | fal | Rhythm fight, yorune idle (try 1) (Nano Banana 3) | $0.052 | this test $3.01 · fal ~$30.00
+2026-12-23 | fal | Rhythm fight, yorune flinch (try 1) (Nano Banana 3) | $0.056 | this test $3.07 · fal ~$30.06
+2026-12-23 | fal | Rhythm fight, yorune attack (try 1) (Nano Banana 3) | $0.087 | this test $3.16 · fal ~$30.15
 
-**Totals:** fal ~$27.75 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$44.81 plus the unpriced Atlas calls. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used.
+**Totals:** fal ~$30.15 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$47.21 plus the unpriced Atlas calls. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used.

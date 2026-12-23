@@ -1,0 +1,180 @@
+{
+ "look": "Real pixel art like a boss in a high-end 16-bit fantasy role-playing game: hard square pixels on one even fine grid, rich contrast, crisp highlights along the scales, thin dark outline, menacing and elegant. No anti-aliasing, no blur.",
+ "line": "Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur.",
+ "bosses": {
+  "nephra": {
+   "style": "hero/animals/refs/elephant-fine.webp",
+   "ref": "hero/rhythm/refs/nephra.webp",
+   "who": "a monstrous giant serpent queen, a dark-fantasy boss monster, a snake with no arms and no legs: glossy deep violet-black scales, wide flared cobra hood with a pale gold eye-shaped mark on it, a crown of three curved bone horns, banded pale gold belly plates, glowing amber eyes, a thin gold ring round the neck below the hood",
+   "pose": "front half of the body reared up tall with the hood spread wide, the thick rest of the body coiled on the ground behind it in two heavy loops, tail tip raised at the left",
+   "vary": [
+    "",
+    " The body is very thick and powerful, the coils stacked high like a throne.",
+    " The head is held low and forward, ready to strike, the hood seen three-quarters from the front."
+   ],
+   "anims": {
+    "idle": [
+     4,
+     "a slow swaying idle loop; the coils on the ground stay exactly where they are and only the raised neck, hood and head move: 1 the reference pose; 2 head swaying slightly left, hood widening; 3 upright and tallest, a thin forked tongue flicking out; 4 head swaying slightly right, hood relaxing. Small changes only."
+    ],
+    "attack": [
+     8,
+     "SPITTING VENOM at something far to the right; the coils on the ground stay where they are: 1 head drawing back, hood starting to flare; 2 neck pulled far back in a tight S, hood fully flared, mouth closed, eyes blazing; 3 rising to full height, mouth beginning to open, long fangs showing; 4 SPIT: neck lunging forward, mouth wide open pointing right, two long fangs, a small burst of glowing green droplets right at the lips only; 5 the lunge held, mouth still open, last droplets; 6 mouth closing, neck easing back; 7 returning upright; 8 the reference pose. No long stream of venom."
+    ],
+    "flinch": [
+     4,
+     "being hit from the right: 1 impact, head snapped back to the left, eyes shut, hood folded; 2 furthest recoil, neck bent far back over the coils; 3 swinging forward again, hood half open; 4 nearly the reference pose."
+    ],
+    "defeat": [
+     8,
+     "collapsing, no wounds: 1 head jolted back, hood folding; 2 neck swaying loosely, eyes half shut; 3 neck bending over, head dropping; 4 neck sinking toward the ground; 5 head touching the ground to the right; 6 body slackening, coils loosening; 7 lying flat on the ground in one loose wave, eyes closed; 8 lying still, a little flatter."
+    ]
+   },
+   "pack": {
+    "tint": [
+     1.3,
+     1.06,
+     0.92,
+     1.18
+    ],
+    "anims": {
+     "idle": {
+      "ms": [
+       300,
+       260,
+       300,
+       260
+      ]
+     },
+     "attack": {
+      "hit": 3,
+      "ms": [
+       110,
+       190,
+       110,
+       60,
+       210,
+       120,
+       110,
+       90
+      ]
+     },
+     "flinch": {
+      "ms": [
+       50,
+       130,
+       80,
+       70
+      ]
+     },
+     "defeat": {
+      "ms": [
+       90,
+       110,
+       130,
+       130,
+       120,
+       110,
+       90,
+       400
+      ]
+     }
+    }
+   }
+  },
+  "yorune": {
+   "style": "hero/rhythm/refs/nephra.webp",
+   "ref": "hero/rhythm/refs/yorune.webp",
+   "who": "a huge nine-tailed fox spirit, a dark-fantasy boss monster, a four-legged fox with natural fox anatomy: snow-white fur, nine long full tails fanned out behind it like a peacock, each tail tip burning with pale blue spirit fire, red painted markings on the face and shoulders, narrow glowing gold eyes, a thick twisted red-and-gold rope collar",
+   "pose": "standing proud and tense on all four legs, head low and forward, body facing right, the nine tails fanned high behind it at the left and above its back",
+   "vary": [
+    "",
+    " The body is lean, long-legged and elegant.",
+    " The head is raised, teeth bared in a thin smile."
+   ],
+   "anims": {
+    "idle": [
+     4,
+     "a calm menacing idle loop, all four paws planted and never moving: 1 the reference stance; 2 chest rising, tails drifting up, flames flickering; 3 fully inhaled, tails spread widest, ears back; 4 settling, tails drifting down. Small changes only."
+    ],
+    "attack": [
+     8,
+     "HURLING SPIRIT FIRE at something far to the right; the paws stay on the same ground line: 1 crouching back, tails gathering together; 2 lower and coiled, all nine tails raised high and curled forward over the back, their blue flames burning bigger; 3 rearing up slightly, one front paw lifted, flames blazing at every tail tip; 4 STRIKE: stamping down and lunging forward, all tails whipping forward over the head pointing right, mouth open in a snarl, blue sparks at the tail tips; 5 the lunge held, tails still forward; 6 tails swinging back, head low; 7 stepping back; 8 the reference stance. No long stream of fire."
+    ],
+    "flinch": [
+     4,
+     "being hit from the right: 1 impact, head snapped back to the left, eyes shut, ears flat; 2 furthest recoil, body pushed back over the hind legs, front paws off the ground, tails thrown up; 3 landing, still crouched back; 4 nearly the reference stance."
+    ],
+    "defeat": [
+     8,
+     "collapsing gently, no wounds: 1 staggered back by a hit, flames shrinking; 2 front legs buckling, tails drooping; 3 down on the elbows, hindquarters still up; 4 hind legs folding; 5 lying on the belly, head drooping, the tail flames gone out; 6 head resting on the front paws, tails spread on the ground; 7 asleep on its belly, legs folded, eyes closed; 8 the same, lying still."
+    ]
+   },
+   "pack": {
+    "anims": {
+     "idle": {
+      "ms": [
+       260,
+       220,
+       260,
+       220
+      ]
+     },
+     "attack": {
+      "hit": 3,
+      "cells": [
+       7,
+       1,
+       2,
+       3,
+       4,
+       4,
+       6,
+       7
+      ],
+      "ms": [
+       90,
+       170,
+       130,
+       60,
+       190,
+       110,
+       110,
+       90
+      ]
+     },
+     "flinch": {
+      "ms": [
+       50,
+       130,
+       80,
+       70
+      ]
+     },
+     "defeat": {
+      "ms": [
+       100,
+       120,
+       130,
+       130,
+       130,
+       120,
+       110,
+       400
+      ]
+     }
+    }
+   }
+  }
+ },
+ "scenes": {
+  "crypt": {
+   "style": "hero/animals/backdrop-a1.webp",
+   "words": "Use the attached picture only as a reference for the painting style: same hand-painted game background finish, same viewing height slightly above the ground, same layout with the open ground in the lower third. Paint a different place: the roofless ruin of a vast gothic cathedral at night under a huge pale moon, tall broken pointed-arch windows and pillars in the upper half, drifting blue mist between them, far towers behind, a few distant violet candle flames, cold blue and violet moonlight with deep shadows. The lower third of the picture is calm, open, evenly lit flat ground of old worn flagstones, low detail and low contrast, so small figures can stand on it and read clearly; it must be clearly lighter than black. No people, no creatures, no statues, no text, no frame."
+  },
+  "shrine": {
+   "style": "hero/animals/backdrop-a1.webp",
+   "words": "Use the attached picture only as a reference for the painting style: same hand-painted game background finish, same viewing height slightly above the ground, same layout with the open ground in the lower third. Paint a different place: an old Japanese mountain shrine courtyard at dusk, a very deep crimson and orange sunset sky with towering storm clouds, a huge weathered red torii gate in the middle distance, dark shrine roofs and stone lanterns glowing warm at the sides, crimson maple trees with a few drifting leaves, far mountains behind. The lower third of the picture is calm, open, evenly lit flat ground of pale worn stone paving, low detail and low contrast, so small figures can stand on it and read clearly. No people, no creatures, no statues, no writing, no text, no frame."
+  }
+ }
+}

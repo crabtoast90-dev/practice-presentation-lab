@@ -1,4 +1,4 @@
-"""Rhythm fight: the stretch of a song that a fight plays (bars from data.js), in its own order, uncut. Free, runs here.  python3 tools/rhythm-song.py [one|two]
+"""Rhythm fight: the stretch of a song that a fight plays (bars from data.js), in its own order, uncut. Free, runs here.  python3 tools/rhythm-song.py [one|two|three]
 Same treatment Brian scored 4.7 in the strike test (tools/strike-straight.py): levels evened so it climbs drop by drop, and the approved kick, snare roll and riser
 under the last two bars of each build. Writes public/rhythm/song.mp3 with a marker click, so the page can find the exact first beat after decoding."""
 import json, os, subprocess, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -6,7 +6,7 @@ import numpy as np
 from audiolib import load, save, lufs, SR
 WHO = sys.argv[1] if len(sys.argv) > 1 else 'one'
 D = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import('./src/rhythm/data.js').then(m=>console.log(JSON.stringify(m.FIGHTS)))"], capture_output=True, text=True, check=True).stdout)[WHO]
-S = D['song']; ST, A, Z = S['stages'], S['fromBar'], S['toBar']; BAR, BT = D['barMs'] / 1000, D['beatMs'] / 1000; B = int(BAR * SR); N = Z - A; db = lambda d: 10 ** (d / 20); CLIMB = [-.6, .4, 1.4, 2.2, 2.9, 3.8] if len(ST) == 5 else [-.6, .6, 1.8, 2.7, 3.8]
+S = D['song']; ST, A, Z = S['stages'], S['fromBar'], S['toBar']; BAR, BT = D['barMs'] / 1000, D['beatMs'] / 1000; B = int(BAR * SR); N = Z - A; db = lambda d: 10 ** (d / 20); CLIMB = [-.6, .4, 1.4, 2.2, 2.9, 3.8] if len(ST) == 5 else [-.6, .6, 1.8, 2.7, 3.8] if len(ST) == 4 else [-.6, .3, 1.1, 1.8, 2.4, 3, 3.8]
 x = load(S['raw']).astype(np.float64); i0 = int(round((S['firstBeat'] + A * BAR) * SR)); y = x[i0:i0 + N * B].copy(); y = np.concatenate([y, np.zeros((N * B - len(y), 2))])
 sfx = lambda n: load(f'public/strike/audio/{n}.mp3')[int(.06 * SR):]
 def add(i, z, g): z = z[:max(0, len(y) - i)]; y[i:i + len(z)] += z * g

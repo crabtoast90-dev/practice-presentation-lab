@@ -2,9 +2,10 @@
 // the drum plays the instant a key goes down; the note under it waits for the beat, and is always one the song is holding.
 import NOTES1 from '../strike/song-notes.json';
 import NOTES2 from './notes2.json';
-const HELD = { one: NOTES1, two: NOTES2 };
+import NOTES3 from './notes3.json';
+const HELD = { one: NOTES1, two: NOTES2, three: NOTES3 };
 const FILES = { punch: 'strike/audio/g_punch.mp3', clap: 'strike/audio/g_clap.mp3', slam: 'strike/audio/g_slam.mp3', pluck: 'strike/audio/e_pluck.mp3', saw: 'strike/audio/e_saw_hi.mp3', crash: 'strike/audio/crash.mp3', zap: 'strike/audio/e_zap3.mp3',
-  sword0: 'audio/sfx/sword_strike-1.mp3', sword1: 'audio/sfx/sword_strike-2.mp3', spell0: 'audio/sfx/spell_hit-1.mp3', spell1: 'audio/sfx/spell_hit-2.mp3', cast: 'audio/sfx/spell_cast-1.mp3', hurt0: 'audio/sfx/flinch-1.mp3', hurt1: 'audio/sfx/flinch-2.mp3', stomp: 'audio/sfx/palm_strike-1.mp3', ko: 'audio/sfx/knockout-1.mp3', loss: 'audio/sfx/loss-1.mp3', crit: 'rhythm/crit.mp3', block: 'rhythm/block.mp3', charge: 'rhythm/charge.mp3', spit: 'rhythm/spit.mp3' };
+  sword0: 'audio/sfx/sword_strike-1.mp3', sword1: 'audio/sfx/sword_strike-2.mp3', spell0: 'audio/sfx/spell_hit-1.mp3', spell1: 'audio/sfx/spell_hit-2.mp3', cast: 'audio/sfx/spell_cast-1.mp3', hurt0: 'audio/sfx/flinch-1.mp3', hurt1: 'audio/sfx/flinch-2.mp3', stomp: 'audio/sfx/palm_strike-1.mp3', ko: 'audio/sfx/knockout-1.mp3', loss: 'audio/sfx/loss-1.mp3', crit: 'rhythm/crit.mp3', block: 'rhythm/block.mp3', charge: 'rhythm/charge.mp3', spit: 'rhythm/spit.mp3', fire: 'audio/sfx/spell_cast-2.mp3' };
 const PITCH = { pluck: 76, saw: 69 }, MARKED = /strike\/audio|rhythm\/song/;
 export function createAudio(D, { silent, clock }) {
   let S = D.sound; const buf = {}, log = []; let ac, master, sfx, music, hp, lp, duckG, K = silent ? 0 : null, t0 = null, src = null, muted = false; const readings = []; let clicks = [];

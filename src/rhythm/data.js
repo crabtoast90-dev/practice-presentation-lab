@@ -56,6 +56,7 @@ const BASE = {
   // ---- the picture. World units: party stands on y 0 with one unit above each lane; the boss is to the right.
   view: {
     bg: ['arena/bg-ground.webp', 'arena/bg-far.webp'],
+    heat: '255,120,60', ember: '#FFA04D',           // the glow and the sparks of a build
     spacing: 124, bossX: 700, unitZoom: 2.15, showDamage: 1000, breakMs: 650, noteH: 30,
     windupMs: 170, strikeMs: 300, lunge: 30,                       // ordinary hits
     payIn: 470, freeze: [40, 90, 160], shake: [4, 9, 17], zoom: [1.02, 1.07, 1.12],
@@ -75,14 +76,28 @@ const two = {
   song: {
     raw: 'audio/rhythm/song2-raw/s2f.mp3', notes: 'src/rhythm/notes2.json', chartFile: 'src/rhythm/chart2.json', key: [3, 5, 6, 8, 10, 11, 1, 2], kickHz: 38.9, // Eb minor, with the raised seventh
     file: 'rhythm/song2.mp3', firstBeat: 0.11, fromBar: 2, toBar: 58, endBars: 2, notesFrom: 0,
-    stages: [{ from: 2, build: 6, drop: 10 }, { from: 11.5, build: 18, drop: 22 }, { from: 23.5, build: 30, drop: 34 }, { from: 35.5, build: 48, drop: 52 }],
+    stages: [{ from: 2, build: 6, drop: 10 }, { from: 11.5, build: 18, drop: 22 }, { from: 23.5, build: 30, drop: 34 }, { from: 35.5, build: 48, drop: 52 }], lifts: [42], // the last verse is long: the boss rears up where the song lifts
     lead: 2700,
   },
   // slower beats, so it may use sixteenths: only on Hard, and never more than three notes in a row that close
   chart: { groove: [5, 5.5, 6, 6.5], build: [[6, 7, 8, 7], [7, 8, 9, 8], [7, 8, 10, 9], [8, 9, 10, 9]], lastBeforeDrop: 1, sameLaneMs: 400, levels: [0.5, 0.75], sixteenths: true, fixedRest: true },
-  boss: { name: 'Nephra', kind: 'serpent', coat: [92, 70, 128], mark: [222, 176, 72], pronoun: 'She', zoom: 2 },
+  boss: { name: 'Nephra', kind: 'serpent', drawn: 'nephra', pronoun: 'She', zoom: 1.55, shot: { from: [-120, -250], color: '#C6F03C', core: '#F6FFD0', sound: 'spit' }, body: [[-62, -150], [-38, -205], [-80, -105], [-24, -262], [45, -105], [-60, -60]] }, // body: where hits may land on the drawing
   rules: { bossBar: 1.22 }, jobs: { rules: { bossBar: 1.22, bossHit: 1.25, hits: 0.88 } },
-  view: { payIn: 420, bigBlows: [[545, [1, 3]], [1091, [0, 2]], [1636, [1, 3]], [2182, [0, 1, 2, 3]]], backAt: [420, 620, 2362], bigWinMs: 5000 }, sound: { drumRate: 0.891 },                                    // the drums are tuned to song one's F; this song sits two semitones lower
+  view: { bg: ['rhythm/crypt.webp'], heat: '255,64,120', ember: '#FF7DB0', payIn: 420, bigBlows: [[545, [1, 3]], [1091, [0, 2]], [1636, [1, 3]], [2182, [0, 1, 2, 3]]], backAt: [420, 620, 2362], bigWinMs: 5000 }, sound: { drumRate: 0.891 },                                    // the drums are tuned to song one's F; this song sits two semitones lower
+};
+// ---- fight three: 130 beats a minute, six drops, a white fox spirit at a shrine
+const three = {
+  id: 'three', name: 'Fight three', title: 'Quick and proud', beatMs: 60000 / 130, barMs: 240000 / 130,
+  song: {
+    raw: 'audio/rhythm/song3-raw/s3h.mp3', notes: 'src/rhythm/notes3.json', chartFile: 'src/rhythm/chart3.json', key: [2, 3, 6, 7, 9, 10, 0, 5], kickHz: 36.7, notesFrom: 0, // D with the flat second
+    file: 'rhythm/song3.mp3', firstBeat: 0.079, fromBar: 2, toBar: 73, endBars: 2,
+    stages: [{ from: 2, build: 6, drop: 10 }, { from: 11.5, build: 18, drop: 22 }, { from: 23.5, build: 26, drop: 30 }, { from: 31.5, build: 42, drop: 46 }, { from: 47.5, build: 50, drop: 54 }, { from: 55.5, build: 62, drop: 66 }],
+    lead: 2700,
+  },
+  chart: { groove: [4.5, 5, 5, 5.5, 5.5, 6], build: [[5, 6, 7, 6], [6, 7, 8, 7], [6, 7, 8, 7], [6, 8, 9, 8], [7, 8, 9, 8], [7, 9, 10, 9]], lastBeforeDrop: 1.5, sameLaneMs: 400, levels: [0.5, 0.75], sixteenths: true, fixedRest: true },
+  boss: { name: 'Yorune', kind: 'fox', drawn: 'yorune', pronoun: 'She', zoom: 1.6, shot: { from: [-30, -290], color: '#6CC8FF', core: '#F0FBFF', sound: 'fire' }, body: [[-54, -130], [13, -117], [-120, -140], [66, -143], [30, -235], [-20, -90]] },
+  rules: { bossBar: 1.2 }, jobs: { rules: { bossBar: 1.23, bossHit: 1.2, hits: 1 } },
+  view: { bg: ['rhythm/shrine.webp'], heat: '255,90,60', ember: '#FFB36B', payIn: 440, bigBlows: [[462, [1, 3]], [923, [0, 2]], [1385, [1, 3]], [1846, [0, 1, 2, 3]]], backAt: [420, 620, 2040], bigWinMs: 4700 }, sound: { drumRate: 0.841 },
 };
 const merge = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = v && typeof v === 'object' && !Array.isArray(v) && a[k] && !Array.isArray(a[k]) ? merge(a[k], v) : v; return o; };
 // each job's figure: the two drawn heroes in the four colourings of the first test, so one of each looks the way that fight did
@@ -91,5 +106,5 @@ export const LOOK = {
   marksman: { kind: 'mage', color: '#6FE59A', coat: 150, cape: 50, hair: null }, striker: { kind: 'sword', color: '#FFB347', coat: 24, cape: 178, hair: null },
 };
 export const cast = (fight, jobs) => (jobs ? { ...fight, party: jobs.map((job, i) => ({ name: `${fight.jobs[job].name} ${i + 1}`, job, ...LOOK[job] })) } : fight); // the same fight with this party in its lanes
-export const RHYTHM = BASE, FIGHTS = { one: BASE, two: merge(BASE, two) };
+export const RHYTHM = BASE, FIGHTS = { one: BASE, two: merge(BASE, two), three: merge(BASE, three) };
 export const barMsFrom = (D, bar) => (bar - D.song.fromBar) * D.barMs; // a bar of the song as ms on the fight's timeline
