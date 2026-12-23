@@ -593,14 +593,20 @@ async function strike(name, opts, touch) {
     let f = strikeRules.createFight(D); for (const [id, p] of list) { f = strikeRules.resolveCombo(D, f, id, p).state; if (!f.over) f = strikeRules.enemyTurn(D, f).state; } if (f.hero !== end.hero || f.enemy !== end.enemy || f.over !== end.over) fail(`${label}: browser fight ${end.hero}/${end.enemy}/${end.over}, Node ${f.hero}/${f.enemy}/${f.over}`); return end; };
   await replay('B part fight');
   // ---- each idea alone (switched with its own button), then all off
-  const kinds = (x) => ({ beat: x.times.every((t, k) => near(t, x.t0 + D.combos.three.beats[k] * D.beatMs)), build: x.sounds.some((e) => e.name === 'duck' && e.to === D.sound.duck.to) && x.sounds.some((e) => e.name === 'section' && D.sound.chorusBars.includes(e.bar)), notes: x.sounds.some((e) => e.tag === 'hit'), motif: x.sounds.some((e) => e.tag === 'motif') });
+  const kinds = (x) => ({ beat: x.sounds.some((e) => e.tag === 'pulse') && x.times.every((t, k) => near(t, x.t0 + D.combos.three.beats[k] * D.beatMs)), build: x.sounds.some((e) => e.name === 'duck' && e.to === D.sound.duck.to) && x.sounds.some((e) => e.name === 'section' && D.sound.chorusBars.includes(e.bar)), notes: x.sounds.some((e) => e.tag === 'hit'), motif: x.sounds.some((e) => e.tag === 'motif') });
   await start('?test&ideas=');
   for (const id of ['beat', 'build', 'notes', 'motif', null]) {
     if (id) await click(`[data-i=${id}]`); r = await combo('three', [0, 0, 0]); if (!r) break;
+    if (r.sounds.some((e) => e.name === 'section' && e.late > 0.1)) fail(`with only "${id}" on, the music jumped to a random spot`);
     const k = kinds(r); for (const [i, v] of Object.entries(k)) if (v !== (i === id)) fail(`with only "${id}" on, idea "${i}" was ${v ? 'heard' : 'missing'}`);
     if ((await S()).phase === 'over') { await click('[data-again]'); await adv(200); }
     if (id) await click(`[data-i=${id}]`);
   }
+  // ideas switched off during a combo count from the next one, and leave the band at full
+  await start('?test'); await (touch ? page.tap('#pick [data-c=three]') : page.keyboard.press('1')); await adv(700); await press(); // a press before any square shows is not a miss
+  if ((await S()).combo.ended) fail('a press before the first square ended the combo');
+  for (const i of D.ideas) await click(`[data-i=${i.id}]`); for (let i = 0; i < 80 && (await S()).phase === 'combo'; i++) await adv(100);
+  { const m = (await S()).sound.mix; if (D.sound.full.drums !== m.drums || D.sound.full.melody !== m.melody || D.sound.full.guitar !== m.guitar) fail(`ideas switched off mid-combo left the band at ${JSON.stringify(m)}`); }
   // ---- both versions start to finish: a win, and a loss for a player who never presses
   let wins = '';
   for (const v of ['A', 'B']) {
@@ -622,6 +628,13 @@ async function strike(name, opts, touch) {
     for (const g of got) { errs.push(g.ms); if (!strikeRules.landed(g.v)) fail(`real time ${id}: a press aimed at the moment was ${g.v} (${g.ms} ms)`); else delays.push(g.heard); }
   }
   await page.waitForTimeout(400); await shot(page, name, 'realtime');
+  // a stuck frame must not turn a press made in time into a miss
+  await page.waitForFunction(() => window.__game.state().phase === 'choose', null, { timeout: 20000 }); await page.waitForTimeout(300);
+  if (touch) await page.tap('#pick [data-c=three]'); else await page.keyboard.press('1');
+  { const t = (await S()).combo.times[0]; await page.evaluate((x) => { setTimeout(() => { const e = performance.now() + 220; while (performance.now() < e); }, x - 60 - performance.now()); }, t); await page.waitForTimeout(Math.max(0, t - 5 - await page.evaluate(() => performance.now()))).catch(() => {}); }
+  await press(); await page.waitForTimeout(300); const stuck = await page.evaluate(() => window.__game.log.presses.at(-1)); if (stuck.v === 'missed') fail('a press made in time during a stuck frame counted as a miss'); else summaries.push(`[${name}] strike: a press during a stuck frame still counts (${stuck.v}, ${stuck.ms} ms)`);
+  // mute really silences the page
+  await click('#mute'); await page.waitForTimeout(500); await page.evaluate(() => { window.__peakWas = window.__peak; window.__peak = 0; }); await page.waitForTimeout(700); if (await page.evaluate(() => window.__peak) > 0.002) fail('mute left sound on'); await page.evaluate(() => { window.__peak = window.__peakWas; });
   const e = await S(), peak = await page.evaluate(() => window.__peak), worst = [...delays].sort((a, b) => a - b)[delays.length >> 1], slowest = Math.max(...delays), out = e.sound.output * 1000 || e.sound.lagMs;
   if (!(peak > 0.05)) fail('real time: no sound came out'); if (peak > 1.05) fail(`real time: clipped (${peak.toFixed(2)})`);
   if (!(worst < out + (touch ? 45 : 20))) /* a simulated tap reaches the page one or two screen frames late */ fail(`real time: ${worst.toFixed(0)} ms from press to sound, output delay ${out.toFixed(0)} ms`);

@@ -17,14 +17,15 @@ export function createView(D, now) {
 
   // ---- figures
   const JOBS = [];
-  const img = (src) => { const i = new Image(); i.alt = ''; i.src = src; JOBS.push(i.decode().catch(() => console.error('picture failed to load: ' + src))); return i; };
+  const LATER = []; // pictures only the end of a fight needs: fetched once the page is ready
+  const img = (src) => { const i = new Image(); i.alt = ''; if (/defeat/.test(src)) { LATER.push([i, src]); return i; } i.src = src; JOBS.push(i.decode().catch(() => console.error('picture failed to load: ' + src))); return i; };
   async function load(progress) {
     const [k, s, extra] = await Promise.all(['fight/knight.json', 'fight/sorceress.json', 'strike/poses.json'].map((f) => fetch(f).then((r) => r.json())));
     units.hero = make('hero', k, 'knight', ['idle-windup', 'windup-strike-1', 'windup-strike-2', 'recoil-idle', 'idle-charge', 'charge-release', 'release-idle', 'idle-recoil'], extra);
     units.enemy = make('enemy', s, 'sorceress', ['idle-windup', 'windup-release-1', 'windup-release-2', 'release-idle', 'idle-recoil', 'recoil-idle', 'recoil-defeat'], {});
     cutArt.three = img('strike/cutin-3.webp'); cutArt.five = img('strike/cutin-5.webp');
     JOBS.push(...[$('bgGround'), $('bgFar')].map((i) => i.decode().catch(() => {})));
-    let n = 0; JOBS.forEach((j) => j.then(() => progress(++n / JOBS.length))); await Promise.all(JOBS);
+    let n = 0; JOBS.forEach((j) => j.then(() => progress(++n / JOBS.length))); await Promise.all(JOBS); for (const [i, src] of LATER) i.src = src;
     layout(); for (const u of Object.values(units)) show(u, 'idle');
   }
   const cutArt = {};
@@ -59,7 +60,7 @@ export function createView(D, now) {
     fxr = Math.min(2, Math.max(1, s * Math.min(2, devicePixelRatio || 1))); FX.width = W * fxr; FX.height = H * fxr; FX.style.width = W + 'px'; FX.style.height = H + 'px';
     const cover = Math.max(1, (W + 120) / L.bgW, (H + 60) / (L.bgW * 0.5623)), bw = L.bgW * cover; // painting 16:9
     for (const id of ['bgGround', 'bgFar']) Object.assign($(id).style, { left: (tall ? W / 2 - bw * 0.42 : (W - bw) / 2) + 'px', top: (tall ? H - bw * 0.5623 + 10 : (H - bw * 0.5623) / 2) + 'px', width: bw + 'px', height: id === 'bgGround' ? bw * 0.5623 + 'px' : 'auto' });
-    const k = tall ? 1.05 : 1, hudTop = (tall ? 128 : innerHeight < 480 ? 74 : 100) / s;
+    const k = tall ? 1.05 : 1, hudTop = (tall ? 128 : innerHeight < 480 ? (innerWidth < 800 ? 108 : 74) : 100) / s;
     const bw2 = tall ? W * 0.44 : 430;
     for (const [id, side] of [['barH', 'left'], ['barE', 'right']]) { const b = $(id); b.style.cssText = `${side}:${tall ? 24 : 40}px;top:${hudTop}px;width:${bw2}px`; b.querySelector('.nm').style.fontSize = 34 * k + 'px'; b.querySelector('.hp').style.height = 30 * k + 'px'; }
     const c = $('cut'); c.style.top = (tall ? H * 0.2 : H * 0.17) + 'px'; c.style.height = (tall ? 330 : 330) + 'px'; c.querySelector('.cn').style.fontSize = (tall ? 104 : 132) + 'px';
@@ -111,7 +112,7 @@ export function createView(D, now) {
     spark(hx, hy, 20 + 14 * k, c.color, (620 + 420 * lift) * q, 480, 900); ring(hx, hy, 24 * q, (150 + 150 * lift) * q, c.color, 380, 12 * q);
     if (verdict === 'perfect') ring(hx, hy, 10 * q, 300 * q, '#fff', 300, 7 * q);
     ring(...[L.heroX + u.x, L.groundY], 30, 190 * q, '#fff', 380, 6, 0.22);
-    set(e, 'recoil'); e.flash = 1; const push = (last ? 150 : 34 + 12 * k) * L.size, tok = (e.hit = (e.hit || 0) + 1);
+    set(e, 'recoil'); e.flash = last ? 0.45 : 0.8; const push = (last ? 150 : 34 + 12 * k) * L.size, tok = (e.hit = (e.hit || 0) + 1);
     tween(90, (p) => { if (e.hit === tok) { e.x = push * p; e.rot = (last ? 9 : 4) * p; e.y = last ? -46 * p : 0; } }, out3).then(() => tween(last ? 620 : 300, (p) => { if (e.hit === tok) { e.x = push * (1 - p); e.rot = (last ? 9 : 4) * (1 - p); e.y = last ? -46 * (1 - p) : 0; } }, io));
     tween(200, (p) => { e.flash = Math.min(e.flash, 1 - p); });
     if (!last) wait(330).then(() => { if (e.hit === tok && !e.down) swap(e, 'idle', 'recoil-idle'); });
@@ -120,11 +121,11 @@ export function createView(D, now) {
     pop(hx + (k % 2 ? 90 : 20) * q, hy - (150 + 10 * k) * q, String(dmg), last ? '#fff' : c.color, (last ? 130 : 58 + 7 * k) * (tall ? 1.05 : 1), last ? 1200 : 700).classList.add('num');
     if (verdict === 'perfect') pop(hx - 150 * q, hy - 90 * q, 'Perfect', '#fff', tall ? 46 : 36, 380);
     if (last) {
-      speedLines(hx, hy); glowFlash(hx, hy, 430 * q, 0.9, 340); burst(hx, hy, c.color, 22, 330 * q, 1.4 * q); spark(hx, hy, 90, '#fff', 1500 * q, 700, 1100); ring(L.enemyX, L.groundY - 6, 40, 620 * q, c.color, 700, 22, 0.24); ring(hx, hy, 60, 520 * q, '#fff', 560, 20);
+      speedLines(hx, hy, 0.42); glowFlash(hx, hy, 380 * q, 0.45, 300); burst(hx, hy, c.color, 22, 330 * q, 1.4 * q); spark(hx, hy, 90, '#fff', 1500 * q, 700, 1100); ring(L.enemyX, L.groundY - 6, 40, 620 * q, c.color, 700, 22, 0.24); ring(hx, hy, 60, 520 * q, '#fff', 560, 20);
       if (m.fin === 'pillar') pillar(L.enemyX, L.groundY + 8, c.glow); else { spark(L.enemyX, L.groundY - 20, 70, c.color, 900 * q, 800, 1500); glowFlash(L.enemyX, L.groundY - 40, 420 * q, 0.6, 500); }
-      $('dim').style.opacity = 0.72; tween(900, (p) => { $('dim').style.opacity = 0.72 * (1 - in2(p)); }); $('flash').style.opacity = reduce ? 0.12 : 0.4; tween(150, (p) => { $('flash').style.opacity = (reduce ? 0.12 : 0.4) * (1 - p); });
+      $('dim').style.opacity = 0.72; tween(900, (p) => { $('dim').style.opacity = 0.72 * (1 - in2(p)); }); $('flash').style.opacity = reduce ? 0.05 : 0.09; tween(150, (p) => { $('flash').style.opacity = (reduce ? 0.05 : 0.09) * (1 - p); });
     }
-    pip(k, 'hit'); squareFlash(verdict); run.k = k + 1; run.lastHit = now();
+    pip(k, 'hit'); squareFlash(verdict); if (last) hideSquare(); run.k = k + 1; run.lastHit = now();
   }
   let missPop = null; const word = (t) => { if (missPop) missPop.textContent = t; };
   function miss(k, word) {
@@ -157,12 +158,12 @@ export function createView(D, now) {
   let sqFlash = null;
   const squareFlash = (kind) => { sqFlash = { kind, until: now() + D.flashMs }; };
   const hideSquare = () => { sqFlash = null; $('sqT').hidden = $('sqO').hidden = true; };
-  function square(frameMs) { // drawn for the moment it will be seen: one screen refresh ahead
+  function square(frameMs, beatPos) { // drawn for the moment it will be seen: one screen refresh ahead
     const T = $('sqT'), O = $('sqO'), t = now() + frameMs, [x, y] = target(), S = L.square; const flashing = sqFlash && now() < sqFlash.until;
     if (!run || run.ended || run.k >= run.times.length) { O.hidden = true; T.hidden = !flashing; } else {
       const left = run.times[run.k] - t, lead = D.press.squareLeadMs, first = run.k === 0; T.hidden = first && left > lead + 120 && !flashing; O.hidden = left > lead;
       if (!O.hidden) { const f = Math.max(0, left / lead), z = S * (1 + (D.squareStartScale - 1) * f); put(O, x, y, z, D.squareTurnDeg * f); O.style.borderColor = Math.abs(left) <= D.press.halfWindowMs ? '#fff' : D.combos[run.id].color; } }
-    T.dataset.kind = flashing ? sqFlash.kind : ''; if (!T.hidden) put(T, x, y, S * (flashing ? 1 + 0.35 * cl((sqFlash.until - now()) / D.flashMs) : 1), 0);
+    T.dataset.kind = flashing ? sqFlash.kind : ''; if (!T.hidden) put(T, x, y, S * (flashing ? 1 + 0.35 * cl((sqFlash.until - now()) / D.flashMs) : beatPos === null ? 1 : 1 + 0.16 * Math.exp(-5 * (((beatPos % 1) + 1) % 1))), 0); // the target beats with the drum
   }
   const put = (e, x, y, z, deg) => { e.style.width = e.style.height = z + 'px'; e.style.transform = `translate(${x - z / 2}px,${y - z / 2}px) rotate(${deg}deg)`; };
   function pips(n) { $('pips').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i === n - 1 ? 'last ' : ''}${i ? '' : 'next'}"></i>`).join(''); }
@@ -176,7 +177,7 @@ export function createView(D, now) {
     let d = dt; if (hold > 0) { const h = Math.min(hold, dt); hold -= h; d = dt - h; } vt += d;
     for (let i = tweens.length - 1; i >= 0; i--) { const w = tweens[i]; w.t += d; const p = Math.min(1, w.t / w.ms); w.fn(w.ease(p)); if (p >= 1) { tweens.splice(tweens.indexOf(w), 1); w.res(); } }
     if (run && !run.ended && run.k < run.times.length) windupFor(run.k, run.times[run.k] - now());
-    square(frameMs);
+    square(frameMs, beatPos);
     for (const u of Object.values(units)) {
       const calm = u.down || reduce ? 0 : 1, br = calm * (beatPos === null ? Math.sin(vt * 0.0021 + (u.id === 'enemy' ? 1 : 0)) : -Math.cos(beatPos * Math.PI)), S = L.size * u.base;
       u.el.style.transform = `translate(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px) rotate(${u.rot.toFixed(2)}deg) scale(${(S * (1 - br * 0.003)).toFixed(4)},${(S * (1 + br * 0.007)).toFixed(4)})`;

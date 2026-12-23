@@ -13,7 +13,8 @@ const V = createView(D, now);
 const on = Object.fromEntries(D.ideas.map((i) => [i.id, true]));
 const asked = Q.get('ideas'); if (asked !== null) for (const i of D.ideas) on[i.id] = asked.split(',').includes(i.id);
 let version = Q.get('v') === 'A' ? 'A' : 'B';
-const idea = (id) => version === 'B' && on[id];
+let active = null; // a combo keeps the ideas it started with; a button pressed meanwhile counts from the next one
+const idea = (id) => version === 'B' && (active || on)[id];
 let fight = createFight(D), phase = 'gate', combo = null, session = 0, choruses = 0;
 const log = { combos: [], presses: [], fights: 0 };
 
@@ -33,10 +34,10 @@ const onBeat = (c, b) => A.toAudio(timeOf(c, b));
 
 async function start(id) {
   if (phase !== 'choose') return;
-  phase = 'combo'; const mine = session, def = D.combos[id]; controls();
+  phase = 'combo'; active = { ...on }; const mine = session, def = D.combos[id]; controls();
   const c = (combo = { id, def, synced: idea('beat'), k: 0, presses: [], verdicts: [], ended: false, last: -1e9 });
-  if (c.synced) { // the attack waits for the next bar of the music
-    const barAt = A.nextBar(A.toAudio(now()) + D.flow.startLeadMs / 1000); c.t0 = A.toHeard(barAt); c.barAt = barAt;
+  if (c.synced) { // wait for the next beat when the music jumps to a fresh bar anyway (ideas 2 and 4), else for the next bar
+    const barAt = A.nextBar(A.toAudio(now()) + D.flow.startLeadMs / 1000, idea('build') || idea('motif') ? 1 : D.beatsPerBar); c.t0 = A.toHeard(barAt); c.barAt = barAt;
   } else c.t0 = now() + D.flow.plainLeadMs;
   c.times = c.synced ? def.beats.map((b) => c.t0 + b * D.beatMs) : def.plainMs.map((m) => c.t0 + m);
   log.combos.push({ id, first: fight.turn === 0, version, ideas: { ...on }, synced: c.synced, t0: c.t0, times: c.times, song: A.songAt(A.toAudio(c.t0)), presses: c.presses, verdicts: c.verdicts });
@@ -49,6 +50,7 @@ async function start(id) {
     A.mix(S.levels[id][0], at, 0.02);
   }
   else if (idea('motif')) { A.playFrom(S.quietBars[choruses % 2], c.synced ? c.barAt : onBeat(c, 0)); A.mix(c.synced ? S.motifBed : S.motifBedLoose, onBeat(c, 0), 0.03); }
+  else A.mix(S.full, 0, 0.05);
   tune(c, 0); hint('press');
   await new Promise((res) => (c.done = res)); if (mine !== session) return;
   await finish(c, mine);
@@ -60,11 +62,14 @@ function tune(c, k) {
   const from = k ? c.def.beats[k - 1] : 0, to = k < c.def.beats.length ? c.def.beats[k] : from + 4, last = k === c.def.beats.length;
   if (idea('motif')) {
     const m = S.motif[c.id];
-    const one = (voice, b, midi, len, g) => { if (b >= from && b < to) A.note(voice, midi, { when: onBeat(c, b), gain: m.gain * g, dur: (timeOf(c, b + len) - timeOf(c, b)) / 1000, group: 'combo', tag: 'motif' }); };
+    const one = (voice, b, midi, len, g) => { if (b >= from && b < to) A.note(voice, midi, { when: onBeat(c, b), gain: m.gain * g * (idea('notes') && c.def.beats.includes(b) ? S.motifUnderHit : 1), dur: (timeOf(c, b + len) - timeOf(c, b)) / 1000, group: 'combo', tag: 'motif' }); };
+    // with idea 3 on, the tune steps back on each press beat, so your hit is what plays that note
     for (const [b, midi, len, g] of m.notes) one(m.voice, b, midi, len, g);
     for (const [b, midi, len, g] of m.brass || []) one('brass', b, midi, len, g);
     for (const [b, run] of m.run || []) run.forEach((midi, i) => one(m.voice, b + i / run.length, midi, 0.3, i ? 0.8 : 1));
   }
+  // idea 1: a drum on every beat from the start, so you feel the pulse before the first square closes
+  if (c.synced && !last) for (let b = from; b < to; b++) if (!(idea('build') && S.taiko[c.id][k].includes(0))) A.play('taiko1', { when: onBeat(c, b), gain: S.pulse, group: 'combo', tag: 'pulse', vary: false });
   if (idea('build') && c.synced && !last) for (let b = from; b < to; b++) for (const f of S.taiko[c.id][k] || []) A.play(f ? 'taiko2' : 'taiko1', { when: onBeat(c, b + f), gain: S.taiko.gain * (f ? 0.7 : 1), group: 'combo', tag: 'taiko', vary: false });
 }
 
@@ -72,7 +77,7 @@ function press(t) {
   const c = combo; if (phase !== 'combo' || !c) return;
   if (c.ended) { if (c.verdicts[c.k] === 'missed' && !c.told && t - c.times[c.k] < 260) { c.told = true; V.word('Late'); } return; } // tell a near miss from no press
   const k = c.k, ms = Math.round((t - c.times[k]) * 10) / 10;
-  if (t - c.t0 < D.press.ignoreBeforeMs || t - c.last < D.press.bounceMs) return;
+  if (t < c.times[0] - D.press.squareLeadMs || t - c.t0 < D.press.ignoreBeforeMs || t - c.last < D.press.bounceMs) return;
   const v = judge(D, ms); c.presses[k] = ms; c.verdicts[k] = v; log.presses.push({ k, ms, v, t, combo: log.combos.length - 1 });
   if (landed(v)) hit(c, k, v, t); else fail(c, k, v);
 }
@@ -82,16 +87,16 @@ function hit(c, k, v, t) {
   const tone = idea('notes') ? 0.8 : 1;
   A.play('impact' + (1 + (k % 3)), { gain: (0.55 + 0.1 * k) * tone, pan: 0.15 }); A.play('palm', { gain: 0.55 * tone, pan: 0.15 });
   A.play('thump', { gain: S.thump * (0.75 + 0.12 * k + (fin ? 0.3 : 0)), vary: false });
-  if (fin) { A.play(c.id === 'three' ? 'finisher1' : 'finisher2', { gain: 0.95 }); A.play('sword', { gain: 0.5 }); }
+  if (fin) { A.play(c.id === 'three' ? 'finisher1' : 'finisher2', { gain: 0.95, dur: idea('build') ? S.finisherCut : 0 }); A.play('sword', { gain: 0.5 }); }
   // the musical part of a slightly early press waits the few ms to its beat; a late one plays at once
   const at = c.synced ? onBeat(c, c.def.beats[k]) : 0;
   if (idea('notes')) {
     const m = S.hitNotes[c.id][k], g = S.hitGain;
-    A.note('brass', m - 12, { when: at, gain: g.brass * (0.85 + 0.08 * k), tag: 'hit' }); A.note('bell', m + 12, { when: at, gain: v === 'perfect' ? g.perfectBell : g.bell, tag: 'hit' });
-    if (fin) for (const x of S.finisherChord) A.note(x < 60 ? 'brass' : 'choir', x, { when: at, gain: 0.36, tag: 'chord' });
+    for (const x of S.hitHarmony[c.id][k]) A.note('brass', x, { when: at, gain: g.brass * (0.85 + 0.08 * k), tag: 'hit' }); A.note('bell', m + 12, { when: at, gain: v === 'perfect' ? g.perfectBell : g.bell, tag: 'hit' });
+    if (fin) for (const x of S.finisherChord) A.note(x < 60 ? 'brass' : 'choir', x, { when: at, gain: 0.26, dur: 0.5, tag: 'chord' });
   }
   if (idea('build')) {
-    if (fin) { A.playFrom(S.chorusBars[choruses++ % 2], at); /* off the beat, the blow itself makes the downbeat */ A.mix(S.chorus, at, 0.004); A.duck(S.duck, 0); A.play('crash', { when: at, gain: 0.8 }); }
+    if (fin) { A.playFrom(S.chorusBars[choruses++ % 2], at); /* off the beat, the blow itself makes the downbeat */ A.mix(S.chorus, at, 0.004); A.duck(S.duck, 0); A.play('crash', { when: (at || A.now()) + S.duck.holdMs / 1000, gain: 0.9 }); }
     else A.mix(S.levels[c.id][k + 1], at, 0.01);
   } else if (fin) A.duck(S.plainDuck, 0);
   if (!fin) A.duck(S.hitDip, 0);
@@ -125,12 +130,13 @@ async function finish(c, mine) {
   if (mine !== session) return; fight = e.state; V.hurtPop('hero', e.damage); bars();
   if (fight.over === 'loss') { A.play('ko', { gain: 0.9 }); V.fall('hero'); await sleep(D.flow.koMs); if (mine === session) await end('loss', mine); return; }
   if (idea('build')) A.mix(r.complete ? S.between : { ...S.between, melody: 0 }, idea('beat') ? A.nextBar(A.now()) : 0, 0.05);
-  await sleep(D.flow.afterEnemyMs); if (mine !== session) return; phase = 'choose'; controls();
+  await sleep(D.flow.afterEnemyMs); if (mine !== session) return; phase = 'choose'; ideasNow(); controls();
 }
+function ideasNow() { const was = idea('build'); active = null; if (was !== idea('build')) A.mix(idea('build') ? S.between : S.full, 0, 0.05); }
 async function end(kind) { phase = 'over'; log.fights++; V.banner(kind, kind === 'win' ? 'Victory' : 'Defeat'); if (!(kind === 'win' && idea('build'))) A.play(kind, { gain: 0.8 }); if (idea('build')) A.mix(kind === 'win' ? S.chorus : S.afterMiss, 0, 0.1); controls(); }
 
 function restart() {
-  session++; for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0;
+  session++; for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
   fight = createFight(D); shown = D.enemy.hp; V.reset(); bars(); hint('');
   A.playFrom(0, A.now() + 0.05); A.mix(idea('build') ? { ...S.between, melody: 0 } : S.full, 0, 0.02);
   phase = 'choose'; controls();
@@ -152,7 +158,7 @@ $('ideas').innerHTML = D.ideas.map((i) => `<button data-i="${i.id}" title="${i.h
 const go = async () => { if ($('go').disabled || phase !== 'gate') return; phase = 'opening'; await A.unlock(); for (let i = 0; i < 60 && !A.ready; i++) { A.sync(); if (!A.ready) await new Promise((r) => setTimeout(r, 20)); } $('gate').hidden = true; restart(); };
 $('go').onclick = go;
 $('ver').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.v === version) return; version = b.dataset.v; if (phase === 'gate') controls(); else restart(); };
-$('ideas').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.i; on[id] = !on[id]; if (id === 'build' && phase !== 'gate' && phase !== 'combo') A.mix(on.build ? S.between : S.full, 0, 0.05); controls(); };
+$('ideas').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.i; on[id] = !on[id]; if (id === 'build' && phase === 'choose' && version === 'B') A.mix(on.build ? S.between : S.full, 0, 0.05); controls(); };
 $('mute').onclick = () => { A.setMuted(!A.muted); controls(); };
 $('pick').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if ('again' in b.dataset) { if (phase === 'over') restart(); } else start(b.dataset.c); };
 const stamp = (e) => { if (TEST) return now(); const t = e.timeStamp; return (Math.abs(performance.now() - t) < 250 ? t : performance.now()) - pausedFor; };
@@ -168,9 +174,11 @@ document.addEventListener('visibilitychange', () => { if (TEST || phase === 'gat
 
 // ---- one step
 let frames = 0, slow = 0;
+let calmAt = 0, lastStep = 0;
 function step(dt) {
-  A.sync(); const t = now();
-  const c = combo; if (phase === 'combo' && c && !c.ended && t > c.times[c.k] + D.press.halfWindowMs + (TEST ? 0 : 12)) { c.presses[c.k] = null; c.verdicts[c.k] = 'missed'; log.presses.push({ k: c.k, ms: null, v: 'missed', t, combo: log.combos.length - 1 }); fail(c, c.k, 'missed'); }
+  A.sync(); const t = now(); if (!TEST && t - lastStep > 40) calmAt = t + 2 * D.press.graceTapMs; lastStep = t;
+  // a miss is only declared once a press made in time must have arrived: a short grace, and never right after a stuck frame
+  const c = combo; if (phase === 'combo' && c && !c.ended && t >= calmAt && t > c.times[c.k] + D.press.halfWindowMs + (TEST ? 0 : touch ? D.press.graceTapMs : D.press.graceKeyMs)) { c.presses[c.k] = null; c.verdicts[c.k] = 'missed'; log.presses.push({ k: c.k, ms: null, v: 'missed', t, combo: log.combos.length - 1 }); fail(c, c.k, 'missed'); }
   for (const w of [...waits]) { w.each?.(); if (t >= w.t) { waits.splice(waits.indexOf(w), 1); w.res(); } }
   V.frame(dt, TEST ? 0 : frameMs * D.press.lookAheadFrames, idea('beat') && phase !== 'gate' ? A.songAt(A.toAudio(t)) : null);
 }

@@ -112,8 +112,9 @@ export function createAudio(D, { silent, clock }) {
 
   // ---- the band
   function songAt(t) { return song ? (t - song.t0) / beat : 0; }                 // beats since the loop's start (not wrapped)
-  function nextBar(t) { return song ? song.t0 + Math.ceil((t - song.t0) / bar - 1e-6) * bar : t; }
+  function nextBar(t, beats = D.beatsPerBar) { const u = beats * beat; return song ? song.t0 + Math.ceil((t - song.t0) / u - 1e-6) * u : t; } // or the next beat
   function playFrom(barNo, at, quick = 0.012) { // all four parts start together at audio time `at`, on loop bar `barNo`
+    if (!at) at = aNow(); // 0 = now
     const t = Math.max(at, aNow() + (silent ? 0 : 0.002)), late = t - at; // asked for late: join the bar where it should be by now
     const old = song; song = { t0: at - barNo * bar, srcs: [], at: t };
     log.push({ name: 'section', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), bar: barNo, late: +late.toFixed(4) });

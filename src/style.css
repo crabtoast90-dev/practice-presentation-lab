@@ -61,7 +61,7 @@ button:disabled { cursor: default; opacity: 0.4; }
 #tabs button { padding: 6px 12px; border: 1px solid rgba(240, 210, 150, 0.35); border-radius: 6px; background: rgba(20, 22, 40, 0.8); white-space: nowrap; }
 #tabs button[aria-selected='true'] { background: #c9973f; color: #1a1006; border-color: #ffe1a0; font-weight: 700; }
 #tabs button.coming { font-style: italic; }
-#tabs #fight-link, #tabs #battle-link, #tabs #arena-link, #tabs #listen-link, #tabs #backdrops-link, #tabs #world-link { padding: 6px 12px; border: 1px solid #ffe1a0; border-radius: 6px; background: #3b46b8; color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
+#tabs #fight-link, #tabs #battle-link, #tabs #arena-link, #tabs #listen-link, #tabs #backdrops-link, #tabs #world-link, #strike-link { padding: 6px 12px; border: 1px solid #ffe1a0; border-radius: 6px; background: #3b46b8; color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
 #controls { display: flex; gap: 8px; align-items: center; }
 .seg { display: inline-flex; border: 1px solid rgba(240, 210, 150, 0.45); border-radius: 6px; overflow: hidden; }
 .seg button { padding: 5px 10px; border: 0; background: rgba(20, 22, 40, 0.8); }
@@ -70,7 +70,7 @@ button:disabled { cursor: default; opacity: 0.4; }
 @media (max-width: 600px) {
   #bar { justify-content: center; padding-left: 6px; padding-right: 6px; }
   #tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 3px; }
-  #tabs button, #tabs #fight-link, #tabs #battle-link, #tabs #arena-link, #tabs #listen-link, #tabs #backdrops-link, #tabs #world-link { padding: 6px 5px; font-size: 13px; }
+  #tabs button, #tabs #fight-link, #tabs #battle-link, #tabs #arena-link, #tabs #listen-link, #tabs #backdrops-link, #tabs #world-link, #strike-link { padding: 6px 5px; font-size: 13px; }
   .seg button, .chip { padding: 5px 8px; font-size: 14px; }
 }
 

@@ -18,8 +18,8 @@ body{font-family:Barlow,system-ui,sans-serif;color:#fff;-webkit-user-select:none
 .sq{position:absolute;left:0;top:0;border:7px solid #fff;box-shadow:0 0 0 4px var(--ink),inset 0 0 0 4px var(--ink);will-change:transform;pointer-events:none}
 #sqT{border-color:#fff;background:rgba(10,12,36,.28)}
 #sqO{border-color:var(--gold2)}
-#sqT[data-kind=perfect]{border-color:#fff;background:rgba(255,226,122,.95)}
-#sqT[data-kind=good]{border-color:var(--gold2);background:rgba(255,226,122,.5)}
+#sqT[data-kind=perfect]{border-color:#fff;background:rgba(255,226,122,.12)}
+#sqT[data-kind=good]{border-color:var(--gold2);background:none}
 #sqT[data-kind=miss]{border-color:var(--red);background:rgba(229,56,59,.45)}
 .pop{position:absolute;font-style:italic;white-space:nowrap;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;text-shadow:0 .1em 0 var(--ink)}
 

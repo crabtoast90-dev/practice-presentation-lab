@@ -22,7 +22,7 @@ g = db(-16 - lufs(sum(parts.values())[s0:s0 + n])['I'])      # the whole band at
 for k, x in parts.items():
     y = x[s0:s0 + n].copy(); w = np.linspace(0, 1, f)[:, None]
     y[-f:] = y[-f:] * (1 - w) + x[s0 - f:s0] * w              # the loop's end melts into its own start
-    write(k, y * g); print(k, round(lufs(y * g)['I'], 1), 'LUFS')
+    write(k, y * g, {'drums': '112k', 'bass': '64k'}.get(k, '80k')); print(k, round(lufs(y * g)['I'], 1), 'LUFS')
 # name: (raw take, measured MIDI pitch or None, length s, loudness of the loudest 400 ms)
 NOTES = {'horn_e': ('horn-1', 64 - .01, 2.0, -17), 'horn_b': ('horn_hi-1', 59, 2.0, -17), 'brass_e': ('brass-1', 64 + .10, 1.0, -17), 'brass_a': ('brass_hi-1', 69 + .05, 1.0, -17),
          'str_e': ('strings-2', 76 + .10, .7, -20), 'str_b': ('strings_hi-2', 71 - .05, .7, -20), 'bell_e': ('bell-3', 88 + .09, 1.9, -21), 'bell_b': ('bell_lo-1', 83, 1.9, -21),

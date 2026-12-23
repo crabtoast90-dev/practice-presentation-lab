@@ -275,3 +275,14 @@ Lakeside valley | 4.6
 Brian: city "had some charm and more style to it than I expected. The quality I would describe as "good" not great though, and it had some pain points: Some things like fruit in carts were smeared when I actually got close, and since this is just a picture it appeared like I could walk down multiple streets but there was actually an invisible wall and the play space was pretty small." Valley "quite nice, it has its own easter style aesthetic and does it very well. It did still have some of the fuzzyness/smearing if I actually went up close and examined the leaves on the trees though."
 
 Verdict (Brian): **Atlas is closed as an option for now.** "Evenfall v2 achieved superior scores in less time and with no cost. Atlas took much longer to generate a fraction of the playable space." Both scenes clear the 4.0 bar on looks, so colorful scenes are not the problem; the play space is. Each scene is a ~230 m2 patch that looks bigger than it is (streets and paths you can see but not enter), and close-ups smear.
+
+## Strike test (2026-12-23): music built into a timed-press attack
+
+https://crabtoast90-dev.github.io/practice-presentation-lab/strike.html
+
+Version | Whole attack with sound (Brian) | What it is
+--- | --- | ---
+A, plain | not yet scored | good effects and a battle track, nothing synced
+B, integrated | not yet scored | presses on the beat, music that builds, hits as notes, a signature per combo
+
+Effort: one agent session, ~$1.97 fal. Music route: one generated track (Lyria 3.5) that holds an exact tempo, separated into parts, plus single generated notes placed by code. Of four music makers tried, only Lyria 3.5 held the asked tempo.

@@ -56,3 +56,5 @@ Each item can be pasted alone into a fresh session. Every session reads `CLAUDE.
 
 ## Lane T: timed presses with the music built in, added 2026-12-23
 - [ ] **T1. Strike page (major).** `strike.html`, `src/strike/` (numbers, rules, sound, picture), `public/strike/`, `audio/strike/`, `tools/strike-*.py`. SHARED: tab bar link `src/ui/tab-bar.js`, `src/style.css`, `vite.config.js`, `package.json`, `scripts/check.mjs` (strike steps). Route note in DECISIONS.md. Budget: fal $10, ask at $8. *Done when:* the page is live on laptop and phone, both versions play start to finish, each of the four ideas switches on and off, the check passes with real key presses and its screenshots are opened, a fresh reviewer has played both versions and its notes got one more pass, and Brian gives two scores (version A, version B).
+  - [x] Built, checked with real presses, reviewed by a fresh reviewer, final pass done (2026-12-23, ~$1.97 fal).
+  - [ ] Brian scores version A and version B, and says which of the four ideas he could feel.
