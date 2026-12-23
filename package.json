@@ -10,6 +10,7 @@
     "check": "node scripts/check.mjs",
     "sim": "node scripts/strike-sim.mjs",
     "rhythm-sim": "node scripts/rhythm-sim.mjs",
+    "zoo-sim": "node scripts/zoo-sim.mjs",
     "log-time": "node scripts/log-time.mjs"
   },
   "dependencies": {
