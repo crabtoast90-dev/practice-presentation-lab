@@ -2,7 +2,7 @@
 // "Heard time": a sound asked for at audio time x is heard later by the machine's output delay. toHeard / toAudio convert
 // between the page clock (ms) and audio time so that what you HEAR lines up with what you see and when you press.
 // Silent mode (?test): nothing plays; every sound is written to the log with its time, so the check can read the score.
-const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop'], LAYERS = ['v_drums', 'v_bass', 'v_music', 'd_drums', 'd_bass', 'd_music', 'x_hat', 'x_arp', 'x_choir'], LONG = ['f_song']; // the battle track; version D's song in two arrangements, version F's long song
+const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop'], LAYERS = ['v_drums', 'v_bass', 'v_music', 'd_drums', 'd_bass', 'd_music', 'x_hat', 'x_arp', 'x_choir'], LONG = ['f_song', 'f_long']; // the battle track; version D's song in two arrangements, version F's long song
 const SFX = { palm: 'palm_strike', sword: 'sword_strike', swing: 'swing', flinch: 'flinch', windup: 'spell_windup', cast: 'spell_cast', spellhit: 'spell_hit', ko: 'knockout', win: 'win', loss: 'loss', button: 'button', beam: 'beam' };
 
 export function createAudio(D, { silent, clock }) {
@@ -32,6 +32,17 @@ export function createAudio(D, { silent, clock }) {
     const lp = filters.drums = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 20000; lp.Q.value = 0.5; gains.drums.disconnect(); gains.drums.connect(lp); lp.connect(musicBus);
     const hp = filters.own = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 20; hp.Q.value = 0.7; hp.connect(musicBus); // the build of version D thins the low end out
     for (const p of [...OWN, ...LAYERS, ...LONG]) { gains[p] = ac.createGain(); gains[p].gain.value = 0; gains[p].connect(hp); }
+  }
+  // version G: the song answers a hit by itself. air = it brightens for a moment, throwG = a short echo of it rings out
+  let air, throwG; if (!silent) {
+    air = ac.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 2500; gains.f_long.disconnect(); gains.f_long.connect(air); air.connect(filters.own);
+    throwG = ac.createGain(); throwG.gain.value = 0; const hp2 = ac.createBiquadFilter(), dl = ac.createDelay(1), fb = ac.createGain(); hp2.type = 'highpass'; hp2.frequency.value = 500; dl.delayTime.value = beat * 0.75; fb.gain.value = 0.42;
+    gains.f_long.connect(throwG); throwG.connect(hp2); hp2.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(musicBus);
+  }
+  function answer({ air: up, ms, echo, echoMs }, at = 0) {
+    const t = Math.max(at, aNow()); log.push({ name: 'answer', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), echo }); if (silent) return;
+    air.gain.cancelScheduledValues(t); air.gain.setTargetAtTime(up, t, 0.004); air.gain.setTargetAtTime(0, t + ms / 1000, 0.08);
+    throwG.gain.cancelScheduledValues(t); throwG.gain.setTargetAtTime(echo, t, 0.004); throwG.gain.setTargetAtTime(0, t + echoMs / 1000, 0.012);
   }
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older phones: the ring switch still mutes the page */ }
   const aNow = () => (silent ? clock() / 1000 : ac.currentTime);
@@ -71,7 +82,7 @@ export function createAudio(D, { silent, clock }) {
     chorusLoop(); loaded = true;
   }
   // her electronic sounds come after the page is ready, so they cost the first load nothing: the hits, then the song a version needs
-  const packOf = (v) => (v === 'F' ? 'song' : 'stems');
+  const packOf = (v) => ({ F: 'song', G: 'long' })[v] || 'stems';
   const loadPack = (pack) => (packs[pack] ??= (async () => {
     if (!silent) { const m = await (await fetch('strike/audio/sounds2.json')).json(), kind = (f) => f.pack || (f.loop ? 'stems' : 'hit');
       await Promise.all(Object.keys(m.files).filter((n) => kind(m.files[n]) === pack).map(async (n) => { const r = await fetch(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await r.arrayBuffer()); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
@@ -153,9 +164,9 @@ export function createAudio(D, { silent, clock }) {
     log.push({ name: 'section', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), block: name, bar: m.bar, set: 'long', late: +late.toFixed(4), gain: +gain.toFixed(3) });
     if (silent) return;
     retire(t, (s) => { s.g.gain.setTargetAtTime(0, t, tail); s.src.stop(t + tail * 6); });
-    const { b, off } = buf.f_song, src = ac.createBufferSource(), g = ac.createGain(), z = off + m.bar * bar, len = m.bars * bar; src.buffer = b;
+    const key = m.file || 'f_song', { b, off } = buf[key], src = ac.createBufferSource(), g = ac.createGain(), z = off + m.bar * bar, len = m.bars * bar; src.buffer = b;
     if (m.loop) { src.loop = true; src.loopStart = z; src.loopEnd = z + len; }
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.006); src.connect(g); g.connect(gains.f_song);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.006); src.connect(g); g.connect(gains[key]);
     src.start(t, z + (m.loop ? late % len : late)); if (!m.loop) src.stop(at + len + 0.02); song.srcs.push(track({ src, g }));
   }
   function stopSong() { if (!song) return; const t = aNow(); retire(t, (s) => { s.g.gain.setTargetAtTime(0, t, 0.05); s.src.stop(t + 0.4); }); song = null; }
@@ -174,7 +185,7 @@ export function createAudio(D, { silent, clock }) {
   }
   function unduck(at = 0) { const t = Math.max(at, aNow()); log.push({ name: 'unduck', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1) }); if (silent) return; duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(1, t, 0.004); }
   return {
-    load, loadOwn, unduck, jump, ownReady: (v) => silent || (got.has('hit') && got.has(packOf(v))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
+    load, loadOwn, unduck, answer, jump, ownReady: (v) => silent || (got.has('hit') && got.has(packOf(v))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
     now: aNow,
     async unlock() { if (!silent && ac.state !== 'running') await ac.resume(); },
     pause() { if (!silent) ac.suspend(); }, resume() { readings.length = 0; if (!silent) ac.resume(); },

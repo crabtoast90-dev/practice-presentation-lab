@@ -76,7 +76,7 @@ export const STRIKE = {
   },
 
   // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
-  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song']], startOn: 'F',
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through']], startOn: 'G',
   tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
   looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
   flow2: {
@@ -122,6 +122,17 @@ export const STRIKE = {
       gain: [1.1, 1.26, 1.41, 1.58, 1.74], win: 1.9, afterMiss: 0.85,  // how loud the song is at each level, and for the winning drop
       buildBars: 2, swell: 0.5, crash: 0.3, tail: 0.09, zap: 0.5,
       low: { f_song: 0.35, high: 300 },
+    },
+    // G = round 5: the same song in its own order, never cut. Energy opens the door to the next build; only the big combo gets a drop.
+    // Stages are bars of the song: hold = the groove that repeats while energy is short, far = where a second repeat in a row starts, if the song has a spot that is not an old drop, build = its door, drop = where the big blow lands.
+    G: {
+      fromBar: 3, toBar: 103,
+      stages: [{ hold: 3, build: 7, drop: 11 }, { hold: 23, far: 19, build: 27, drop: 31 }, { hold: 35, build: 39, drop: 43 }, { hold: 47, build: 51, drop: 55 }, { hold: 59, build: 67, drop: 71 }, { hold: 79, far: 75, build: 83, drop: 87 }],
+      need: 2, startEnergy: 1,                 // finished combos to fill the energy; the fight opens with one already in
+      minLeadBeats: 2.5, bigLeadBeats: 2, quickMs: 800, fitsBeats: 11, enemyBeats: 6.5, rideBeats: 11, // shortest wait to a first press (ordinary, big); how fast she is ready again when the build is near; room an ordinary combo must leave before a drop; length of the enemy's turn; room to pick the big combo
+      gain: 1.8, zap: 0.45, fill: 0.3,
+      answer: { hit: { air: 4, ms: 170, echo: 0.22, echoMs: 120 }, finish: { air: 6, ms: 420, echo: 0.6, echoMs: 380 } }, // the song brightens and throws an echo
+      rules: { hero: { hp: 240 }, enemy: { hp: 1800, damage: [7, 9] }, parts: 6, chip: 0.45, chipFloor: 0.3, big: 1.3, need: 2, startEnergy: 1 }, // her health is six bars, one per drop. Ordinary hits do 45% damage and only scratch a bar that is below 30%; the big finisher takes all that is left of it
     },
     enterBars: 2, // a partner steps in at full height for this long, then the song settles
     blow: 0.6, zap: 0.45, hitGain: 0.85, brass: 0.42, saw: 0.42, reward: 0.5, answer: 0.42, pickup: 0.38, rollGain: 0.26, riser: 0.3, roll: [1, 0.5, 0.25], gapBeats: 0.5,

@@ -59,6 +59,9 @@
   },
   "f_swell": {
    "pack": "song"
+  },
+  "f_long": {
+   "pack": "long"
   }
  }
 }

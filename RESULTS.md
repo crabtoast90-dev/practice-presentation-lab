@@ -347,6 +347,11 @@ E, it builds (round 3) | 4.1 | not asked | ~$0.06 fal
 
 The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
 
+Round 5, version G, "Straight through" (2026-12-23): the same song in its own order, for flow. Not yet scored. $0: no new music.
+- A perfect fight lasts about 2.5 minutes and plays the song almost from start to end: 17 or 18 combos, 6 drops, and 2 repeats of a phrase as the only departures. Version F skipped every 8 seconds.
+- Simulated "good" player: wins 96 to 100%, 3 to 4 minutes, about 6 to 12 phrase repeats. That is where it could still sound loopy.
+- Ordinary combos get no added notes: the song itself brightens on each hit and throws an echo on the finisher.
+
 Round 4, version F, "One long song" (2026-12-23): the listening test's song in the playable fight. **Brian: 4.5**, level with D. $0: no new music.
 - Brian: "The drops do hit pretty hard, that part feels mostly fixed." The wait before the first square: "I didn't really notice or mind this". With misses it "Stayed relatively fresh". "Most of the issues with the structure were solved."
 - What is left, the flow: "there was just a lot of skipping in order to account for reacting to the player actions, so it didn't really feel like the song had any flow to it. It felt like I was listening to a bunch of clips of different parts of the same song being skipped around, instead of having the real flow of a song, which made it a lot less pleasant to listen to."

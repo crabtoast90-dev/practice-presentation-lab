@@ -30,3 +30,4 @@ Every tool, model and asset, with source and license.
 - 2026-12-23, Strike listening test (`listen.html`): five new songs by **Lyria 3.5** (Google, on fal; SynthID watermark); an unused draft by **ElevenLabs Music 2.5** (on fal); joined, evened out and given a shared build in code (`tools/strike-medley.py`). Recordings described by **Gemini** (Google, on fal).
 - 2026-12-23, Strike version F: the listening test's one long song by **Lyria 3.5**, cut into blocks with a shared build made in code (`tools/strike-long.py`).
 - 2026-12-23, animal test (`animals.html`, `animalbattle.html`): **Nano Banana 3** and **Nano Banana 3 Edit** (Google, on fal) drew the animals and the zoo backdrop in `hero/animals/`. Individuals, team colours and the cobra's slither made in code. Effects and sounds are the sprite battlefield's.
+- 2026-12-23, Strike version G: the same **Lyria 3.5** song uncut, levels and build drums made in code (`tools/strike-straight.py`).

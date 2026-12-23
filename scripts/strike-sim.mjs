@@ -2,6 +2,7 @@
 import { writeFileSync } from 'node:fs';
 import { STRIKE } from '../src/strike/data.js';
 import { createFight, resolveCombo, enemyTurn, rand, rulesFor } from '../src/strike/sim.js';
+import { gate, choose, toDrop } from '../src/strike/song-path.js';
 const PLAYERS = { perfect: [0, 0, 0], good: [0, 36, 0.02], sloppy: [20, 70, 0.08], mashing: [-200, 80, 0] };
 const TARGET = { perfect: [100, 100], good: [80, 100], sloppy: [0, 45], mashing: [0, 5] };
 const bell = (r) => Math.sqrt(-2 * Math.log(1 - rand(r))) * Math.cos(2 * Math.PI * rand(r));
@@ -21,6 +22,25 @@ for (const [who, [bias, sd, skip]] of Object.entries(PLAYERS)) for (const id of 
   rows.push(`| ${who} | ${D.combos[id].name} | ${w.toFixed(0)}% | ${lo} to ${hi}% ${hit ? 'yes' : 'NO'} | ${(turns / 2000).toFixed(1)} | ${(100 * full / combos).toFixed(0)}% |`);
 }
 return rows; };
+// Version G on the song's own timeline (song-path.js): 1 beat = 0.4 s, a player who takes about a second to choose.
+const straight = (D) => { const G = D.flow2.G, rows = [];
+  for (const [who, [bias, sd, skip]] of Object.entries(PLAYERS)) for (const id of ['three', 'five']) {
+    const r = { rng: 11 }, tot = { wins: 0, secs: 0, combos: 0, big: 0, loops: 0, hp: 0 }, N = 1000, ds = D.combos[id].beats;
+    for (let i = 0; i < N; i++) {
+      let s = createFight(D, i + 1), t = 0, pos = G.fromBar, loops = 0, rep = 0, was = 0; // pos in bars; t in beats
+      const run = (b, done) => { let left = b / 4; t += b; while (left > 1e-9) { const g = gate(G, s.part, pos, s.part === was ? rep : 0); if (!g) { pos += left; break; } const d = g.at - pos; if (d > left + 1e-9) { pos += left; break; } left -= d; pos = g.at; if (g.kind === 'door' ? s.energy < D.need && !(done && left < 1e-6 && s.energy + 1 >= D.need) : !(done === 'big' && left < 1e-6)) { rep = g.kind === 'door' ? (s.part === was ? rep : 0) + 1 : 0; was = s.part; pos = g.back; loops++; } else if (g.kind === 'door') { const m = Math.min(left, 1e-6); pos += 1e-6; left -= m; } else break; } };
+      while (!s.over && t < 2500) {
+        run(2.5); const ready = s.energy >= D.need, c = choose(G, { ready, drop: toDrop(G, s.part, pos) * 4, bar4: (Math.ceil(pos - 1e-6) - pos) * 4, beats: ds, minLead: G.minLeadBeats, bigLead: G.bigLeadBeats, fits: G.fitsBeats });
+        const res = resolveCombo(D, s, id, ds.map(() => (rand(r) < skip ? null : bias + sd * bell(r))), c.big); tot.combos++; tot.big += c.big && res.complete;
+        run(c.end, res.complete ? (c.big ? 'big' : 'fill') : null); s = res.state; if (s.over) break;
+        if (s.energy >= D.need && toDrop(G, s.part, pos) * 4 - 3.75 < G.enemyBeats + G.rideBeats) { run(G.quickMs / 400); continue; } run(3.75); s = enemyTurn(D, s).state; run(G.enemyBeats);
+      }
+      tot.wins += s.over === 'win'; tot.secs += t * 0.4; tot.loops += loops; tot.hp += s.hero;
+    }
+    const w = (100 * tot.wins) / N, [lo, hi] = TARGET[who], hit = w >= lo && w <= hi; ok &&= hit;
+    rows.push(`| ${who} | ${D.combos[id].name} | ${w.toFixed(0)}% | ${lo} to ${hi}% ${hit ? 'yes' : 'NO'} | ${(tot.secs / N / 60).toFixed(1)} | ${(tot.combos / N).toFixed(1)} | ${(tot.big / N).toFixed(1)} | ${(tot.loops / N).toFixed(1)} | ${(tot.hp / N).toFixed(0)} |`);
+  } return rows; };
+const G = straight(rulesFor(STRIKE, 'G')), HEADG = '| Player | Uses only | Wins | Target, met | Minutes | Combos | Drops landed | Times the song repeats a phrase | Health left |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n';
 const HEAD = '| Player | Uses only | Wins | Target, met | Turns a fight | Combos completed |\n| --- | --- | --- | --- | --- | --- |\n', AtoE = table(STRIKE), F = table(rulesFor(STRIKE, 'F'));
-writeFileSync('BALANCE.md', `# Strike test balance\n\nWritten by \`npm run sim\` (2,000 fights a row). You win by emptying the enemy's health and lose when hers empties yours, which happens after about seven of her turns.\n\n## Versions A to E\n\n${HEAD}${AtoE.join('\n')}\n\n## Version F (energy gives power, tougher enemy)\n\n${HEAD}${F.join('\n')}\n`);
-console.log([...AtoE, '', ...F].join('\n')); if (!ok) { console.log('a target is missed'); process.exitCode = 1; }
+writeFileSync('BALANCE.md', `# Strike test balance\n\nWritten by \`npm run sim\` (2,000 fights a row). You win by emptying the enemy's health and lose when hers empties yours, which happens after about seven of her turns.\n\n## Versions A to E\n\n${HEAD}${AtoE.join('\n')}\n\n## Version F (energy gives power, tougher enemy)\n\n${HEAD}${F.join('\n')}\n\n## Version G (the song plays straight through; six drops, the last one wins)\n\n${HEADG}${G.join('\n')}\n`);
+console.log([...AtoE, '', ...F, '', ...G].join('\n')); if (!ok) { console.log('a target is missed'); process.exitCode = 1; }

@@ -100,3 +100,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #energy b.on{background:linear-gradient(90deg,#5CF2FF,#FF6BE6)}#energy b.new{animation:lit .5s}@keyframes lit{0%{transform:skewX(-14deg) scale(1.9);background:#fff}}
 @media (max-width:640px){#ver button{padding:7px 7px 8px}#ver small{display:none}#ver button[aria-pressed=true] small{display:inline}#ver button{min-width:44px;justify-content:center}}
 @media (max-width:640px){#note.show{display:block;font-size:min(13px,3.5vw);white-space:nowrap}}
+/* round 5: her health in six bars, and the moment to ride the build */
+.bar .hp u{position:absolute;top:0;bottom:0;width:5px;margin-left:-2.5px;background:var(--ink)}
+#pick .ride{outline:4px solid #fff;outline-offset:3px;animation:ride .4s infinite}@keyframes ride{0%{filter:brightness(1.7)}60%{filter:none}}@media (prefers-reduced-motion:reduce){#pick .ride{animation:none}}
