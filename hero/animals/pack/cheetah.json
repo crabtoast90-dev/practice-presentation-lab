@@ -36,9 +36,9 @@
   "attack": {
    "hit": 3,
    "ms": [
+    110,
     90,
-    130,
-    60,
+    70,
     60,
     140,
     90,
@@ -118,7 +118,7 @@
     -4
    ],
    "sheets": [
-    "hero/animals/sheets/cheetah-defeat-a1.webp"
+    "hero/animals/sheets/cheetah-defeat-a2.webp"
    ],
    "cols": 4,
    "rows": 2,

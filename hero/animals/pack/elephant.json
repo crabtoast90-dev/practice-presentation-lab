@@ -35,7 +35,14 @@
     8,
     0
    ],
-   "ms": 150,
+   "ms": [
+    150,
+    150,
+    140,
+    80,
+    100,
+    150
+   ],
    "cols": 4,
    "align": "cell",
    "pitch": 4,
@@ -117,7 +124,7 @@
     0
    ],
    "sheets": [
-    "hero/animals/sheets/elephant-defeat-a1.webp"
+    "hero/animals/sheets/elephant-defeat-a2.webp"
    ],
    "cols": 4,
    "rows": 2,

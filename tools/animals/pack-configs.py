@@ -9,13 +9,13 @@ def save(a, stand, anims, **k):
     json.dump(dict(unit=a, stand=stand, pixel=k.pop('pixel', True), colours=k.pop('colours', 48), anims=anims, **k), open(f'hero/animals/pack/{a}.json', 'w'), indent=1)
 def cheetah(a, stand, **k):
     save(a, stand, dict(idle=dict(rows=1, ms=[260, 220, 260, 220]), move=dict(ms=62),
-        attack=dict(hit=3, ms=[90, 130, 60, 60, 140, 90, 80, 80], dx=[-6, -12, 10, 26, 30, 20, 8, 0], up=[0, 0, 8, 6, 0, 0, 0, 0]),
-        flinch=dict(rows=1, ms=[50, 130, 80, 70], dx=[-5, -14, -8, 0]), defeat=dict(ms=[90, 90, 110, 130, 120, 100, 90, 400], dx=[-8, -8, -6, -6, -6, -4, -4, -4])), **k)
+        attack=dict(hit=3, ms=[110, 90, 70, 60, 140, 90, 80, 80], dx=[-6, -12, 10, 26, 30, 20, 8, 0], up=[0, 0, 8, 6, 0, 0, 0, 0]),
+        flinch=dict(rows=1, ms=[50, 130, 80, 70], dx=[-5, -14, -8, 0]), defeat=dict(t=2, ms=[90, 90, 110, 130, 120, 100, 90, 400], dx=[-8, -8, -6, -6, -6, -4, -4, -4])), **k)
 cheetah('cheetah', 79); cheetah('cheetah-smooth', 240, pixel=False)
 save('elephant', 90, dict(idle=dict(rows=1, ms=[420, 340, 420, 340]),
-    move=dict(sheets=[f'{D}elephant-move-a1.webp', f'{D}elephant-move-a2.webp'], rows=2, cells=[15, 12, 10, 13, 8, 0], ms=150),
+    move=dict(sheets=[f'{D}elephant-move-a1.webp', f'{D}elephant-move-a2.webp'], rows=2, cells=[15, 12, 10, 13, 8, 0], ms=[150, 150, 140, 80, 100, 150]),
     attack=dict(hit=3, ms=[120, 130, 260, 60, 240, 130, 110, 100], dx=[-4, -8, -4, 14, 16, 12, 6, 0]),
-    flinch=dict(rows=1, ms=[60, 140, 90, 70], dx=[-2, -5, -3, 0]), defeat=dict(ms=[120, 130, 150, 150, 130, 130, 110, 400], dx=[-3, -3, 0, 0, 0, 0, 0, 0])))
+    flinch=dict(rows=1, ms=[60, 140, 90, 70], dx=[-2, -5, -3, 0]), defeat=dict(t=2, ms=[120, 130, 150, 150, 130, 130, 110, 400], dx=[-3, -3, 0, 0, 0, 0, 0, 0])))
 G = 1.08
 save('eagle', 80, dict(idle=dict(groundAt=G, ms=[90, 70, 70, 70, 80, 70, 70, 70]), move=dict(groundAt=G, ms=65),
     attack=dict(groundAt=G, hit=3, ms=[150, 110, 90, 60, 170, 130, 110, 100], dx=[-16, -8, 22, 46, 48, 34, 14, 0], up=[14, 12, -8, -24, -24, -12, -3, 0]),

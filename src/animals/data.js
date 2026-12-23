@@ -7,15 +7,17 @@ export const scaleOf = (k, gene) => (heightOf(k) / DRAWN[k]) * (gene?.size || 1)
 
 export const UNITS = {   // hit / total: seconds to the blow and to being free again; reach + the other's half: how far apart they fight, in stage pixels; chest, top, mouth: sheet pixels from the feet
   cheetah: { name: 'Cheetah', hp: 125, dmg: 20, hit: 0.42, total: 0.85, rest: [0.35, 0.8], reach: 135, half: 78, speed: 430, chest: 46, top: 82 },
-  elephant: { name: 'Elephant', hp: 300, dmg: 32, hit: 0.72, total: 1.4, rest: [0.9, 1.5], reach: 160, half: 118, speed: 125, chest: 96, top: 190, bar: 104 },
+  elephant: { name: 'Elephant', hp: 300, dmg: 32, hit: 0.72, total: 1.4, rest: [0.9, 1.5], reach: 128, half: 118, speed: 125, chest: 96, top: 190, bar: 104 },
   eagle: { name: 'Eagle', hp: 105, dmg: 24, hit: 0.6, total: 1.25, rest: [0.6, 1.1], reach: 130, half: 48, speed: 330, chest: 62, top: 116, dust: false },
-  cobra: { name: 'Cobra', hp: 100, dmg: 19, hit: 0.62, total: 1.12, rest: [0.8, 1.5], ranged: true, half: 72, speed: 120, bolt: 0.3, chest: 44, top: 82, mouth: [48, 74], dust: false },
+  cobra: { name: 'Cobra', hp: 100, dmg: 19, hit: 0.62, total: 1.12, rest: [0.8, 1.5], ranged: true, half: 72, speed: 120, bolt: 0.42, chest: 44, top: 82, mouth: [48, 74], dust: false },
   frog: { name: 'Frog', hp: 95, dmg: 15, hit: 0.36, total: 0.8, rest: [0.3, 0.7], reach: 78, half: 36, speed: 230, chest: 36, top: 78, bar: 58, hop: { period: 0.58, from: 0.35, to: 0.86 }, dust: false },
 };
 export const TEAMS = [['cheetah', 'elephant', 'frog', 'eagle', 'cobra'], ['cheetah', 'elephant', 'frog', 'eagle', 'cobra']];
 export const BATTLE = {   // the sprite battlefield's rules with wider places for wider bodies
-  swings: 3, casts: 2, walkOn: 1.6, walkSpeed: 120,
-  slots: [{ x: 613, y: 728, mid: 185 }, { x: 580, y: 612, mid: -190 }, { x: 663, y: 765, mid: -200 }, { x: 630, y: 612, mid: 240 }, { x: 125, y: 700 }],   // mid: where that pair meets; four duels in four corners of the field, so big bodies do not hide small ones
+  swings: 3, casts: 2, walkOn: 1.6, walkSpeed: 200, charge: 2.1,   // charge: seconds until both line-ups break and run at each other
+  slots: [   // form: where it lines up, all blue on the left and all red on the right; x + mid: where it meets its opposite number, one duel to each part of the field
+    { x: 613, y: 742, mid: -290, form: [440, 745] }, { x: 580, y: 632, mid: -60, form: [285, 630] }, { x: 663, y: 768, mid: 245, form: [530, 690] }, { x: 630, y: 600, mid: 405, form: [500, 590] }, { x: 125, y: 705, form: [125, 705] },
+  ],
   lanes: [0, 46, -46, 78, -78],
 };
 export const VIEW = { depth: [0.92, 1], depthY: [600, 760], stop: { hit: 0.05, crit: 0.11, ko: 0.16 }, shake: { hit: 2.5, crit: 7, ko: 9 } };

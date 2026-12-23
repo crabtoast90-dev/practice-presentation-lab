@@ -172,5 +172,8 @@ date | service | what | credits | running credits
 2026-12-23 | fal | Animal test, call 43: elephant move (try 2) (Nano Banana 3) | $0.084 | this test $2.97 · fal ~$24.51
 2026-12-23 | fal | Animal test, call 44: cheetah-smooth defeat (try 1) (Nano Banana 3) | $0.093 | this test $3.07 · fal ~$24.61
 2026-12-23 | fal | Animal test, call 45: elephant reference on a finer pixel grid (Nano Banana 3) | $0.054 | this test $3.12 · fal ~$24.66
+2026-12-23 | fal | Animal test, call 46: cheetah defeat (try 2) (Nano Banana 3) | $0.078 | this test $3.20 · fal ~$24.74
+2026-12-23 | fal | Animal test, call 47: elephant defeat (try 2) (Nano Banana 3) | $0.087 | this test $3.29 · fal ~$24.83
+2026-12-23 | fal | Animal test, call 48: cheetah-smooth defeat (try 2) (Nano Banana 3) | $0.089 | this test $3.37 · fal ~$24.91
 
 **Totals:** fal ~$21.54 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$38.60 plus the unpriced Atlas calls. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$4.07 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used.

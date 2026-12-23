@@ -9,7 +9,7 @@ export function createBattle(seed, front = 'knight', cast = {}) {
   const rand = rng(seed * 7919 + 17), units = [], bolts = [];
   for (const side of [0, 1]) B.slots.forEach((s, i) => {
     const kind = cast.teams ? cast.teams[side][i] : s.k === 'front' ? front : 'mage', d = UNITS[kind], x = (side ? 1440 - s.x : s.x) + (s.mid || 0);
-    units.push({ id: side * 5 + i, side, kind, d, hp: d.hp, x: x + (side ? 1 : -1) * B.walkOn * B.walkSpeed, y: s.y, hx: x, hy: s.y, dir: side ? -1 : 1, st: 'enter', t: 0, rest: 0.2 + rand() * 1.1, target: null, hitDone: false, moving: true });
+    units.push({ id: side * 5 + i, side, kind, d, hp: d.hp, x: (s.form ? (side ? 1440 - s.form[0] : s.form[0]) : x) + (side ? 1 : -1) * B.walkOn * B.walkSpeed, y: s.form ? s.form[1] : s.y, hx: x, hy: s.y, form: s.form && [side ? 1440 - s.form[0] : s.form[0], s.form[1]], dir: side ? -1 : 1, st: 'enter', t: 0, rest: 0.2 + rand() * 1.1, target: null, hitDone: false, moving: true });
   });
   const back = units.slice().reverse(); let odd = false;
   const S = { t: 0, units, bolts, over: false, winner: null, endT: 0, events: [] };
@@ -37,6 +37,9 @@ export function createBattle(seed, front = 'knight', cast = {}) {
     S.t += dt; odd = !odd;
     for (const u of odd ? units : back) {   // turn about, so neither side always acts first
       u.t += dt; if (u.st === 'dead') continue;
+      if (u.st === 'enter' && u.form) {   // walk on, line up on your own side, then charge to your duel together
+        const lined = S.t < B.charge, tx = lined ? u.form[0] : u.hx, ty = lined ? u.form[1] : u.hy, dx = tx - u.x, dy = ty - u.y, far = Math.hypot(dx, dy), go = (lined ? B.walkSpeed : u.d.speed) * dt * pace(u);
+        if (far <= Math.max(go, 1)) { u.x = tx; u.y = ty; u.moving = false; if (!lined) set(u, 'idle'); } else { u.moving = true; u.x += (dx / far) * go; u.y += (dy / far) * go; if (Math.abs(dx) > 4) u.dir = dx > 0 ? 1 : -1; } continue; }
       if (u.st === 'enter') { const go = B.walkSpeed * dt * pace(u), left = u.hx - u.x; u.moving = true; if (Math.abs(left) <= go) { u.x = u.hx; u.moving = false; set(u, 'idle'); } else u.x += Math.sign(left) * go; continue; }
       if (u.st === 'flinch') { u.x += (u.vx || 0) * dt; u.vx *= 1 - 7 * dt; if (u.t >= B.stagger) set(u, 'idle'); continue; }
       if (u.st === 'attack') {
@@ -50,6 +53,7 @@ export function createBattle(seed, front = 'knight', cast = {}) {
       u.rest -= dt;
       if (!u.target || u.target.st === 'dead') { const twin = units[(u.id + 5) % 10]; u.target = cast.duel && !u.target && !u.d.ranged && twin.st !== 'dead' ? twin : choose(u); }
       const f = u.target; if (!f) { u.moving = false; continue; }
+      if (f.form && f.st === 'enter' && !u.d.ranged) { u.moving = false; u.dir = f.x > u.x ? 1 : -1; continue; }   // wait for your opponent at the meeting place
       if (u.d.ranged) { u.moving = false; u.dir = f.x > u.x ? 1 : -1; if (u.rest <= 0 && free(true)) { u.target = choose(u); set(u, 'attack'); u.hitDone = false; S.events.push({ type: 'swing', t: S.t, by: u.id, kind: u.kind }); } continue; }
       // melee: run to a free lane beside the target, then trade blows
       const mates = units.filter((v) => v.side === u.side && v.target === f && !v.d.ranged && v.st !== 'dead').sort((a, b) => a.id - b.id), lane = B.lanes[mates.indexOf(u)] || 0;

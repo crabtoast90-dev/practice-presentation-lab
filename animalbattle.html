@@ -30,6 +30,7 @@ body{font-family:Barlow,system-ui,sans-serif;color:#fff;user-select:none;-webkit
 #bar button[aria-pressed=true]{background:#F4C430;color:var(--ink)}#bar button:disabled{opacity:.35;cursor:default}
 #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;background:#05061acc}
 @media (max-width:640px){#bar{gap:6px 10px}#bar button,#bar a{height:32px;padding:0 8px;font-size:12.5px}.grp{gap:4px}.grp{flex-wrap:wrap;justify-content:center}}
+#turn{display:none}@media (max-width:640px) and (orientation:portrait){#turn{display:block;position:absolute;left:0;right:0;top:24px;text-align:center;font-size:18px;font-weight:600;color:#fff}}
 </style>
 </head>
 <body>
@@ -38,7 +39,7 @@ body{font-family:Barlow,system-ui,sans-serif;color:#fff;user-select:none;-webkit
   <canvas id="cv"></canvas>
   <div id="top"><div class="team b"><div class="tname cond">Blue</div><div class="pips"></div></div><div id="round" class="cond">Round 1</div><div class="team r"><div class="pips"></div><div class="tname cond">Red</div></div></div>
   <div id="banner" class="cond"></div>
-</div><div id="load" class="cond">Loading</div></div>
+</div><div id="load" class="cond">Loading</div><div id="turn" class="cond">Turn your phone sideways for a bigger view</div></div>
 <div id="bar">
   <div class="grp"><button id="slow">Slow motion</button><button id="again">New fight</button><button id="mute">Sound off</button><a href="animals.html">Side by side</a><a href="./">Lab</a></div>
 </div>
