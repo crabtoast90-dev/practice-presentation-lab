@@ -68,7 +68,7 @@ Can the drawn-frame recipe make animal units that clear 4.0, across five body sh
 - [x] **N3. Individuals from one sprite, in code.** Six cheetahs and six frogs: coat, pattern, size, a gold top-grade marker.
 - [x] **N4. Zoo battlefield.** `animalbattle.html`, on the sprite battlefield's fight code. Shared files touched: `scripts/check.mjs` (new `animals` group), `vite.config.js`, `src/sprites/sim.js`, `tools/sprites/pack.py` (both only gained options; old fights are identical).
 - [x] **N5. Fresh review and one more pass.**
-- [ ] **N6. Brian scores looks in motion:** one per animal, one for the cheetah row, one for the battlefield. Then the studio recipe gets an animals section.
+- [x] **N6. Brian scores looks in motion (done 2026-12-23):** one per animal, one for the cheetah row, one for the battlefield. Then the studio recipe gets an animals section.
 
 ## Lane T: timed presses with the music built in, added 2026-12-23
 - [x] **T1. Strike page (major).** `strike.html`, `src/strike/` (numbers, rules, sound, picture), `public/strike/`, `audio/strike/`, `tools/strike-*.py`. SHARED: tab bar link `src/ui/tab-bar.js`, `src/style.css`, `vite.config.js`, `package.json`, `scripts/check.mjs` (strike steps). Route note in DECISIONS.md. Budget: fal $10, ask at $8. *Done when:* the page is live on laptop and phone, both versions play start to finish, each of the four ideas switches on and off, the check passes with real key presses and its screenshots are opened, a fresh reviewer has played both versions and its notes got one more pass, and Brian gives two scores (version A, version B).

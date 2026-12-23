@@ -387,14 +387,15 @@ Question: can the drawn-frame recipe make animal units that clear 4.0 on a battl
 
 Animal | Tries per kept animation | Cost, reference and misses included | Fresh reviewer, before the last pass | Brian
 --- | --- | --- | --- | ---
-Cheetah (four legs, fast) | 1.2 | $0.48 | 4.0 | -
-Cheetah, smooth finish | 1.2 | $0.51 | 4.1 | -
-Elephant (large, heavy) | 1.4 | $0.65 | 3.7 | -
-Eagle (flyer) | 1.0 | $0.44 | 4.2 | -
-Spitting cobra (no legs, ranged) | 1.2, slither made in code | $0.50 | 3.9 | -
-Frog (very small, hops) | 1.0 | $0.41 | 4.2 | -
-Six cheetahs from one sprite | code | $0 | 4.0 | -
-Battlefield | - | $0.07 backdrop | 3.5 | -
+Cheetah (four legs, fast) | 1.2 | $0.48 | 4.0 | **4.6**
+Cheetah, smooth finish | 1.2 | $0.51 | 4.1 | **4.9**
+Elephant (large, heavy) | 1.4 | $0.65 | 3.7 | **4.6**
+Eagle (flyer) | 1.0 | $0.44 | 4.2 | **4.7**
+Spitting cobra (no legs, ranged) | 1.2, slither made in code | $0.50 | 3.9 | **4.7**
+Frog (very small, hops) | 1.0 | $0.41 | 4.2 | **4.7**
+Six cheetahs from one sprite | code | $0 | 4.0 | **4.2**, "mostly good, Duke looks a bit off but not egregiously so"
+Six frogs from one sprite | code | $0 | 3.9 | **4.6**
+Battlefield | - | $0.07 backdrop | 3.5 | **4.2**, "visually it looks good, but it's just chaos and I can't really tell what's going on"
 
 Effort: one agent session. The other $0.31 went on the three styles not picked.
 
@@ -404,3 +405,5 @@ What fought back:
 - **Lying down.** "Rolls onto its side" drew a leaping pose with shut eyes. "Asleep on its belly, legs folded" worked at once.
 
 What we learned *(my read)*: gallop, flap, swoop, hop, tongue lash and spit all came out on the first try. The model draws every animal on the same pixel grid, so a big one shows chunkier pixels; the elephant's were split in code. Colours, patterns, size and the gold marker cost nothing per individual, once each sheet has a map of coat, marks and scarf.
+
+Verdict (Brian, 2026-12-23): **the animal pipeline passes on all five body shapes**, 4.6 to 4.9 per animal, above every sprite unit scored before. The smooth finish beat pixel art on the cheetah (4.9 against 4.6). The field clears the bar on looks, but **the fight cannot be followed**: that is the next thing to solve, and it is a design problem, not a drawing one *(my read)*.
