@@ -110,7 +110,7 @@ export function createView(D, now) {
     if (m.leap) { u.y = -190 * L.size * Math.sin(Math.min(1, p) * 1.9); } else u.y = -10 * Math.sin(p * 3.14);
     if (m.glow && Math.random() < 0.5) { const [hx, hy] = [at(u)[0] + 60 * L.size, at(u)[1] - 590 * L.size], a = Math.random() * 6.28, r = 110 * L.size; parts.push({ x: hx + Math.cos(a) * r, y: hy + Math.sin(a) * r, vx: -Math.cos(a) * r * 3, vy: -Math.sin(a) * r * 3, l: 0, m: 0.3, s: 3, c: look(run.id).color, g: 0 }); }
   }
-  function land(k, verdict, dmg) {
+  function land(k, verdict, dmg, big) {
     const u = units.hero, e = units.enemy, c = look(run.id), m = MOVES[run.id][k], n = c.damage.length, last = k === n - 1, lift = (k + 1) / n, q = L.size / 0.42;
     set(u, m.hit); u.dash = false; u.fromX = null; u.x = contactX(u, m.hit); u.y = 0; u.glow = 0;
     const [hx, hy] = [L.enemyX + e.x - 30 * L.size, L.groundY - (m.hit === 'slam' ? 560 : m.hit === 'rising' ? 760 : 640) * L.size];
@@ -132,10 +132,12 @@ export function createView(D, now) {
       if (m.fin === 'pillar') pillar(L.enemyX, L.groundY + 8, c.glow); else { spark(L.enemyX, L.groundY - 20, 70, c.color, 900 * q, 800, 1500); glowFlash(L.enemyX, L.groundY - 40, 420 * q, 0.6, 500); }
       $('dim').style.opacity = 0.72; tween(900, (p) => { $('dim').style.opacity = 0.72 * (1 - in2(p)); }); $('flash').style.opacity = reduce ? 0.05 : 0.09; tween(150, (p) => { $('flash').style.opacity = (reduce ? 0.05 : 0.09) * (1 - p); });
     }
+    if (last && big) { riding = null; release(hx, hy, c, q); }
     pip(k, 'hit'); squareFlash(verdict); if (last) hideSquare(); run.k = k + 1; run.lastHit = now();
   }
   let missPop = null; const word = (t) => { if (missPop) missPop.textContent = t; };
   function miss(k, word) {
+    unride();
     const u = units.hero, [x, y] = target(); pip(k, 'miss'); squareFlash('miss'); run.ended = true; heat = 0; u.dash = false; u.fromX = null;
     missPop = pop(x, y - 120, word, '#FF8A8A', tall ? 76 : 70, 900); set(u, 'recoil'); const x0 = u.x, y0 = u.y;
     tween(260, (p) => { u.x = x0 - 60 * L.size * p; u.y = y0 * (1 - p); u.rot = -4 * Math.sin(p * 3.14); u.glow = 0; }, out3);
@@ -179,12 +181,27 @@ export function createView(D, now) {
   const banner = (kind, text) => { const b = $('banner'); b.hidden = !kind; if (kind) { b.dataset.k = kind; b.querySelector('.bt').textContent = text; const t = b.querySelector('.bt'), s = b.querySelector('.bb'); tween(420, (p) => { t.style.transform = `rotate(-4deg) scale(${lerp(2.4, 1, p)})`; t.style.opacity = p; s.style.transform = `skewY(-4deg) scaleY(${p})`; }, out3); } };
   function reset() { tweens.length = 0; fxs = []; parts = []; dirty = true; hold = 0; shake = 0; $('pops').innerHTML = ''; run = null; heat = 0; hideSquare(); $('pips').innerHTML = ''; $('cut').hidden = true; $('pips').style.visibility = ''; cutIn.tok = (cutIn.tok || 0) + 1; for (const u of Object.values(units)) { u.hit = (u.hit || 0) + 1; Object.assign(u, { x: 0, y: 0, rot: 0, flash: 0, glow: 0, down: false, dash: false, fromX: null }); set(u, 'idle'); } banner(); $('dim').style.opacity = 0; }
 
+  // version G: riding the build. From picking the combo to the drop the scene tightens: darker field, brighter hero, embers, camera in
+  let riding = null; const ride = (t0, end) => { riding = { t0: Math.min(t0, end - 3200), end, beat: D.beatMs }; };
+  function unride() { if (!riding) return; riding = null; $('dim').style.opacity = 0; units.hero.glow = 0; }
+  function rideFrame(d) {
+    const t = now(), p = cl((t - riding.t0) / (riding.end - riding.t0)), e = p * p, u = units.hero, q = L.size / 0.42, thump = reduce ? 0 : Math.exp(-5 * ((((t - riding.end) / riding.beat) % 1) + 1) % 1);
+    $('dim').style.opacity = (0.62 * e).toFixed(2); u.glow = Math.max(u.glow, 0.35 + 0.65 * p); heat = Math.max(heat, 0.35 + 0.65 * p);
+    if (!reduce) { shake = Math.max(shake, 5 * e * p); if (hold <= 0) cam.kick = Math.max(cam.kick, 0.035 * p * thump);
+      for (let n = (d / 1000) * (20 + 130 * e) + Math.random(); n >= 1; n--) parts.push({ x: L.W * Math.random(), y: L.groundY + (60 - 160 * Math.random()) * q, vx: (Math.random() - 0.5) * 120, vy: -(260 + 900 * e) * (0.5 + Math.random()), l: 0, m: 0.7 + 0.6 * Math.random(), s: (2 + 4 * p) * q, c: Math.random() < 0.3 ? '#fff' : look(run?.id || 'three').color, g: 0, dot: Math.random() < 0.4 }); }
+    return p;
+  }
+  function release(hx, hy, c, q) { // the drop lands: everything the build held back lets go at once
+    shake = Math.max(shake, 34); hold = Math.max(hold, reduce ? 0 : 190); cam.kick = reduce ? 0 : 0.3; speedLines(hx, hy, 0.8);
+    for (const [r, ms, w] of [[760, 620, 30], [1050, 900, 16], [1350, 1200, 9]]) ring(hx, hy, 80 * q, r * q, r === 1050 ? '#fff' : c.color, ms, w * q);
+    spark(hx, hy, 130, c.color, 2100 * q, 900, 700); spark(L.enemyX, L.groundY - 10, 90, '#fff', 1500 * q, 1100, 1600); glowFlash(L.enemyX + 120 * q, hy, 460 * q, 0.3, 420); // no light columns here: they hid her at her best moment
+  }
   // ---- one frame. beatPos: beats of music heard so far (the figures breathe with it in version B), or null
   function frame(dt, frameMs, beatPos, high) { // high = her song is at its peak: the edges pulse on the beat
     let d = dt; if (hold > 0) { const h = Math.min(hold, dt); hold -= h; d = dt - h; } vt += d;
     for (let i = tweens.length - 1; i >= 0; i--) { const w = tweens[i]; w.t += d; const p = Math.min(1, w.t / w.ms); w.fn(w.ease(p)); if (p >= 1) { tweens.splice(tweens.indexOf(w), 1); w.res(); } }
     if (run && !run.ended && run.k < run.times.length) windupFor(run.k, run.times[run.k] - now());
-    square(frameMs, beatPos);
+    square(frameMs, beatPos); const rp = riding ? rideFrame(d) : 0;
     for (const u of Object.values(units)) {
       const calm = u.down || reduce ? 0 : 1, br = calm * (beatPos === null ? Math.sin(vt * 0.0021 + (u.id === 'enemy' ? 1 : 0)) : -Math.cos(beatPos * Math.PI)), S = L.size * u.base;
       u.el.style.transform = `translate(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px) rotate(${u.rot.toFixed(2)}deg) scale(${(S * (1 - br * 0.003)).toFixed(4)},${(S * (1 + br * 0.007)).toFixed(4)})`;
@@ -192,7 +209,7 @@ export function createView(D, now) {
       const f = u.flash > 0.01 ? `brightness(${(1 + u.flash * 2).toFixed(2)}) saturate(${(1 - u.flash * 0.8).toFixed(2)}) ${u.tint || ''}` : u.tint || 'none'; if (f !== u.f) { u.el.style.filter = f; u.f = f; }
     }
     // camera: leans in while a combo runs, kicks on hits, always settles
-    const live = run && !run.ended; cam.tz = live ? 1.07 + 0.05 * heat : 1; cam.tx = live ? L.enemyX - 110 : L.W / 2; cam.ty = L.groundY - 330 * (L.size / 0.42);
+    const live = run && !run.ended; cam.tz = live ? 1.07 + 0.05 * heat + 0.13 * rp * rp : 1; cam.tx = live ? L.enemyX - 110 : L.W / 2; cam.ty = L.groundY - 330 * (L.size / 0.42);
     const s = 1 - Math.exp(-dt / 170); cam.z += (cam.tz - cam.z) * s; cam.x = cam.x ? cam.x + (cam.tx - cam.x) * s : cam.tx; cam.y = cam.ty; if (hold <= 0) cam.kick *= Math.exp(-dt / 120);
     shake *= Math.exp(-d / 140); if (shake < 0.3) shake = 0; const z = cam.z + (reduce ? 0 : cam.kick), j = reduce ? 0 : shake;
     const cxx = Math.min(0, Math.max(L.W * (1 - z), (1 - z) * cam.x)), cyy = (1 - z) * cam.y;
@@ -207,5 +224,5 @@ export function createView(D, now) {
     }
   }
   const boxes = () => Object.fromEntries(Object.entries(units).map(([k, u]) => { const r = u.cur.getBoundingClientRect(); return [k, { x: r.x, y: r.y, w: r.width, h: r.height, shown: u.shown }]; }));
-  return { mood, notches, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
+  return { mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get tall() { return tall; }, get run() { return run; } };
 }

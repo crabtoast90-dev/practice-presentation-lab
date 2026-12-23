@@ -62,6 +62,15 @@
   },
   "f_long": {
    "pack": "long"
+  },
+  "g_punch": {
+   "pack": "long"
+  },
+  "g_clap": {
+   "pack": "long"
+  },
+  "g_slam": {
+   "pack": "long"
   }
  }
 }

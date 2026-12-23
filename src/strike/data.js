@@ -130,8 +130,10 @@ export const STRIKE = {
       stages: [{ hold: 3, build: 7, drop: 11 }, { hold: 23, far: 19, build: 27, drop: 31 }, { hold: 35, build: 39, drop: 43 }, { hold: 47, build: 51, drop: 55 }, { hold: 59, build: 67, drop: 71 }, { hold: 79, far: 75, build: 83, drop: 87 }],
       need: 2, startEnergy: 1,                 // finished combos to fill the energy; the fight opens with one already in
       minLeadBeats: 2.5, bigLeadBeats: 2, quickMs: 800, fitsBeats: 11, enemyBeats: 6.5, rideBeats: 11, // shortest wait to a first press (ordinary, big); how fast she is ready again when the build is near; room an ordinary combo must leave before a drop; length of the enemy's turn; room to pick the big combo
-      gain: 1.8, zap: 0.45, fill: 0.3,
+      gain: 1.8, zap: 0.22, fill: 0.3,
       answer: { hit: { air: 4, ms: 170, echo: 0.22, echoMs: 120 }, finish: { air: 6, ms: 420, echo: 0.6, echoMs: 380 } }, // the song brightens and throws an echo
+      kit: { punch: 0.75, clap: 0.6, slam: 0.95, slamSmall: 0.6, stab: 0.34, big: 1.3, body: 0.3, climb: [60, 84], dur: 0.2 }, // hits tuned to the song: a drum, a clap and a short synth note the song is holding, rising through the combo; body = how much of the old impact is left
+      ride: { sweep: [[8, 110], [4, 230], [2, 380]] }, // the last beats before the drop: the low end thins out step by step (beats before, Hz), then all of it comes back on the drop
       rules: { hero: { hp: 240 }, enemy: { hp: 1800, damage: [7, 9] }, parts: 6, chip: 0.45, chipFloor: 0.3, big: 1.3, need: 2, startEnergy: 1 }, // her health is six bars, one per drop. Ordinary hits do 45% damage and only scratch a bar that is below 30%; the big finisher takes all that is left of it
     },
     enterBars: 2, // a partner steps in at full height for this long, then the song settles

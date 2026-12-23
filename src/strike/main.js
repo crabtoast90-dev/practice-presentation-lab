@@ -52,6 +52,7 @@ async function start(id) {
   log.combos.push({ id, big: c.big, first: fight.turn === 0, version, by: W.who, ideas: { ...on }, synced: c.synced, t0: c.t0, times: c.times, song: A.songAt(A.toAudio(c.t0)), presses: c.presses, verdicts: c.verdicts });
   A.play('swing', { gain: 0.35 });
   const cutAt = c.times[0] - 640 - 1800, cut = () => V.cutIn(id, flows() ? Math.max(560, Math.min(1800, c.times[0] - now() - 640)) : Math.min(1150, c.times[0] - now() - 420)); if (cutAt > now() + 200) until(cutAt).then(() => mine === session && !c.ended && cut()); else cut(); /* round 2: the cut-in lasts until the first square */ V.begin(id, flows() ? now() : c.t0, c.times);
+  if (c.big) V.ride(now(), c.times.at(-1));
   if (flows()) W.start(c, c.damage.reduce((a, b) => a + b) >= fight.enemy);
   else if (idea('build')) {
     const at = onBeat(c, 0), lead = (c.t0 - now()) / 1000; const rise = Math.min(1.5, Math.max(0.2, lead));
@@ -94,10 +95,10 @@ function press(t) {
 function hit(c, k, v, t) {
   const n = c.def.beats.length, fin = k === n - 1; c.last = t; c.k = k + 1;
   // 1. sound first, straight away: the blow itself never waits for anything
-  const tone = idea('notes') ? 0.8 : flows() ? D.flow2.blow : 1;
+  const tone = W.kit ? W.kit.body : idea('notes') ? 0.8 : flows() ? D.flow2.blow : 1;
   A.play('impact' + (1 + (k % 3)), { gain: (0.55 + 0.1 * k) * tone, pan: 0.15 }); A.play('palm', { gain: 0.55 * tone, pan: 0.15 });
-  A.play('thump', { gain: S.thump * (0.75 + 0.12 * k + (fin ? 0.3 : 0)), vary: false });
-  if (fin) { A.play(c.id === 'three' ? 'finisher1' : 'finisher2', { gain: 0.95, dur: idea('build') ? S.finisherCut : 0 }); A.play('sword', { gain: 0.5 }); }
+  if (!W.kit) A.play('thump', { gain: S.thump * (0.75 + 0.12 * k + (fin ? 0.3 : 0)), vary: false });
+  if (fin && W.kit) A.play('sword', { gain: 0.3 }); else if (fin) { A.play(c.id === 'three' ? 'finisher1' : 'finisher2', { gain: 0.95, dur: idea('build') ? S.finisherCut : 0 }); A.play('sword', { gain: 0.5 }); }
   // the musical part of a slightly early press waits the few ms to its beat; a late one plays at once
   const at = c.synced ? onBeat(c, c.def.beats[k]) : 0;
   if (flows()) { W.hit(c, k, v, t, shown - c.damage[k] <= 0); }
@@ -113,7 +114,7 @@ function hit(c, k, v, t) {
   if (!fin && !flows()) A.duck(S.hitDip, 0);
   if (!flows()) tune(c, k + 1);
   // 2. then the picture
-  V.land(k, v, c.damage[k]); shown -= c.damage[k]; bars(); if (fin) mood();
+  V.land(k, v, c.damage[k], c.big); shown -= c.damage[k]; bars(); if (fin) mood();
   if (fin) { c.ended = true; c.done(); }
 }
 function fail(c, k, v) {
@@ -159,7 +160,7 @@ async function restart() {
   if (own() && !A.ownReady(version)) { phase = 'loading'; controls(); $('hint').textContent = 'Loading her track'; $('hint').classList.add('on'); const mine = ++session; const ok = await A.loadOwn(version).then(() => true, (e) => { console.warn(e.message); return false; }); if (mine !== session) return; hint('');
     if (!ok) { A.stopSong(); phase = 'over'; controls(); $('hint').textContent = 'The song did not load. Press the button to try again.'; $('hint').classList.add('on'); return; } }
   session++; for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
-  G = rulesFor(D, version); W = version === 'F' ? long : version === 'G' ? straight : flow; fight = createFight(G); shown = G.enemy.hp; V.reset(); V.notches(G.parts || 0); bars(); hint('');
+  G = rulesFor(D, version); W = version === 'F' ? long : version === 'G' ? straight : flow; fight = createFight(G); shown = G.enemy.hp; V.unride(); V.reset(); V.notches(G.parts || 0); bars(); hint('');
   W.reset(flows() ? version : null); looks(); mood(); bars();
   if (flows()) W.open(); else A.playFrom(0, A.now() + 0.05), A.mix(idea('build') ? { ...S.between, melody: 0 } : S.full, 0, 0.02);
   phase = 'choose'; controls();
