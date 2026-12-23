@@ -1,10 +1,12 @@
 // Rhythm fight: every number the page and the simulation use. Times in ms unless they say beats or bars. 150 BPM, so a beat is 400 ms and a bar 1600.
-export const RHYTHM = {
+const BASE = {
+  id: 'one', name: 'Fight one', title: 'Fast and bright',
   beatMs: 400, barMs: 1600,
 
   // ---- the song: songB2 (Lyria 3.5, made for the strike test), bars 19 to 103, played straight through, never cut.
   // Each stage is steady notes, then a build, then the drop. The rest runs from the drop to the first note after it.
   song: {
+    raw: 'audio/strike/long-raw/songB2.mp3', notes: 'src/strike/song-notes.json', chartFile: 'src/rhythm/chart.json', kickHz: 48, notesFrom: 3,
     file: 'rhythm/song.mp3', firstBeat: 1.172, fromBar: 19, toBar: 103, endBars: 2, // endBars: the fight is decided this long after the last drop
     stages: [{ from: 19, build: 27, drop: 31 }, { from: 33, build: 39, drop: 43 }, { from: 45, build: 51, drop: 55 }, { from: 57, build: 67, drop: 71 }, { from: 73, build: 83, drop: 87 }],
     lead: 2400,                                    // quiet time before bar 19, so the first notes can be seen coming
@@ -28,7 +30,17 @@ export const RHYTHM = {
     bossHit: 1, strayHit: 0.35, partyHp: 120, fullNotes: 341,      // health lost per missed note, and per press in an empty lane
   },
   levels: [{ id: 'easy', name: 'Easy' }, { id: 'medium', name: 'Medium' }, { id: 'hard', name: 'Hard' }], // Hard plays every note. With fewer notes a miss costs more (fullNotes / notes), so the fight stays as fair
-  stats: { even: { name: 'Even fight', atk: 1, hp: 1, def: 1 }, over: { name: 'Over-levelled', atk: 1.3, hp: 1.3, def: 1.3 } },
+  stats: { even: { name: 'Even fight', atk: 1, hp: 1, def: 1, mag: 1 }, over: { name: 'Over-levelled', atk: 1.3, hp: 1.3, def: 1.3, mag: 1.3 } },
+
+  // ---- jobs (second test). Each lane's hero has one. Everything here multiplies with the heroes' stats; the scored fight without jobs uses none of it.
+  jobs: {
+    list: ['spark', 'guardian', 'marksman', 'striker'],                               // one of each, in the lanes whose colours they had in the first test
+    striker: { name: 'Striker', does: 'Hits hardest. Each hit in a row in this lane hits harder; a miss starts over.', stat: 'atk', hit: 0.78, step: 0.09, cap: 8 },
+    marksman: { name: 'Marksman', does: 'Perfect timing lands a critical hit.', stat: 'atk', hit: 0.37, crit: 2.2 },
+    guardian: { name: 'Guardian', does: "Each hit builds a shield that soaks part of the boss's blows.", stat: 'def', hit: 0.15, guard: 0.8, share: 0.6, cap: 12 },
+    spark: { name: 'Spark', does: 'Each hit fills the build meter, so the full burst comes easier.', stat: 'mag', hit: 0.15, charge: 0.0073 },
+    rules: { bossBar: 1.3, bossHit: 1.17, hits: 1.2 },                               // this boss when the party has jobs; hits = how well ordinary hits get through its hide
+  },
 
   // ---- the party: one unit per lane
   // left, down, up, right, as in Dance Dance Revolution; both sets of keys always work
@@ -39,11 +51,12 @@ export const RHYTHM = {
     { name: 'Orin', kind: 'mage', color: '#6FE59A', coat: 150, cape: 50, hair: null },
     { name: 'Ember', kind: 'sword', color: '#FFB347', coat: 24, cape: 178, hair: null },
   ],
-  boss: { name: 'Gorrath', coat: [88, 72, 96] },
+  boss: { name: 'Gorrath', kind: 'elephant', coat: [88, 72, 96], pronoun: 'He', zoom: 1.72 },
 
   // ---- the picture. World units: party stands on y 0 with one unit above each lane; the boss is to the right.
   view: {
-    spacing: 124, bossX: 700, unitZoom: 2.15, bossZoom: 1.72, showDamage: 1000, breakMs: 650, noteH: 30,
+    bg: ['arena/bg-ground.webp', 'arena/bg-far.webp'],
+    spacing: 124, bossX: 700, unitZoom: 2.15, showDamage: 1000, breakMs: 650, noteH: 30,
     windupMs: 170, strikeMs: 300, lunge: 30,                       // ordinary hits
     payIn: 470, freeze: [40, 90, 160], shake: [4, 9, 17], zoom: [1.02, 1.07, 1.12],
     bigBlows: [[400, [1, 3]], [800, [0, 2]], [1200, [1, 3]], [1600, [0, 1, 2, 3]]], backAt: [420, 620, 1780], backMs: 480,
@@ -53,6 +66,30 @@ export const RHYTHM = {
   // ---- timing check
   calib: { beatMs: 500, listen: 4, taps: 12, key: 'rhythm-timing-ms', maxMs: 300 },
 
-  sound: { master: 0.62, music: 1.45, punch: 0.42, clap: 0.2, note: 0.2, slam: [0.45, 0.75, 1], crash: [0, 0.35, 0.6], sweep: [[8, 110], [4, 230], [2, 380]] },
+  sound: { master: 0.62, music: 1.45, punch: 0.42, clap: 0.2, note: 0.2, crit: 0.5, streak: 0.3, charge: 0.28, block: 0.5, drumRate: 1, slam: [0.45, 0.75, 1], crash: [0, 0.35, 0.6], sweep: [[8, 110], [4, 230], [2, 380]] },
 };
+
+// ---- the fights. Fight one is the base above, untouched. Fight two changes only what its song and its boss need.
+const two = {
+  id: 'two', name: 'Fight two', title: 'Slow and sinister', beatMs: 60000 / 110, barMs: 240000 / 110,
+  song: {
+    raw: 'audio/rhythm/song2-raw/s2f.mp3', notes: 'src/rhythm/notes2.json', chartFile: 'src/rhythm/chart2.json', key: [3, 5, 6, 8, 10, 11, 1, 2], kickHz: 38.9, // Eb minor, with the raised seventh
+    file: 'rhythm/song2.mp3', firstBeat: 0.11, fromBar: 2, toBar: 58, endBars: 2, notesFrom: 0,
+    stages: [{ from: 2, build: 6, drop: 10 }, { from: 11.5, build: 18, drop: 22 }, { from: 23.5, build: 30, drop: 34 }, { from: 35.5, build: 48, drop: 52 }],
+    lead: 2700,
+  },
+  // slower beats, so it may use sixteenths: only on Hard, and never more than three notes in a row that close
+  chart: { groove: [5, 5.5, 6, 6.5], build: [[6, 7, 8, 7], [7, 8, 9, 8], [7, 8, 10, 9], [8, 9, 10, 9]], lastBeforeDrop: 1, sameLaneMs: 400, levels: [0.5, 0.75], sixteenths: true, fixedRest: true },
+  boss: { name: 'Nephra', kind: 'serpent', coat: [92, 70, 128], mark: [222, 176, 72], pronoun: 'She', zoom: 2 },
+  rules: { bossBar: 1.22 }, jobs: { rules: { bossBar: 1.22, bossHit: 1.25, hits: 0.88 } },
+  view: { payIn: 420, bigBlows: [[545, [1, 3]], [1091, [0, 2]], [1636, [1, 3]], [2182, [0, 1, 2, 3]]], backAt: [420, 620, 2362], bigWinMs: 5000 }, sound: { drumRate: 0.891 },                                    // the drums are tuned to song one's F; this song sits two semitones lower
+};
+const merge = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = v && typeof v === 'object' && !Array.isArray(v) && a[k] && !Array.isArray(a[k]) ? merge(a[k], v) : v; return o; };
+// each job's figure: the two drawn heroes in the four colourings of the first test, so one of each looks the way that fight did
+export const LOOK = {
+  spark: { kind: 'mage', color: '#B58CFF', coat: 268, cape: 325, hair: null }, guardian: { kind: 'sword', color: '#5CC8FF', coat: 205, cape: null, hair: 225 },
+  marksman: { kind: 'mage', color: '#6FE59A', coat: 150, cape: 50, hair: null }, striker: { kind: 'sword', color: '#FFB347', coat: 24, cape: 178, hair: null },
+};
+export const cast = (fight, jobs) => (jobs ? { ...fight, party: jobs.map((job, i) => ({ name: `${fight.jobs[job].name} ${i + 1}`, job, ...LOOK[job] })) } : fight); // the same fight with this party in its lanes
+export const RHYTHM = BASE, FIGHTS = { one: BASE, two: merge(BASE, two) };
 export const barMsFrom = (D, bar) => (bar - D.song.fromBar) * D.barMs; // a bar of the song as ms on the fight's timeline

@@ -1,26 +1,51 @@
-// npm run rhythm-sim: thousands of fights by made-up players on the real chart, against the targets. Writes BALANCE-rhythm.md.
-//   npm run rhythm-sim -- --try='{"bossBar":1.45}'   try other rule numbers without saving
+// npm run rhythm-sim: thousands of fights by made-up players on the real charts, against the targets. Writes BALANCE-rhythm.md.
+//   npm run rhythm-sim -- --quick                                a fast look, nothing saved
+//   npm run rhythm-sim -- --try='{"striker":{"step":0.12}}'      try other job numbers without saving
 import { readFileSync, writeFileSync } from 'node:fs';
-import { RHYTHM } from '../src/rhythm/data.js';
-import { makeNotes, play, player, rng, accuracy, resting } from '../src/rhythm/sim.js';
-const chart = JSON.parse(readFileSync(new URL('../src/rhythm/chart.json', import.meta.url))), CH = [0, 1, 2].map((l) => makeNotes(chart, l)), N = 3000;
-const tries = process.argv.find((a) => a.startsWith('--try='))?.slice(6), D = { ...RHYTHM, rules: { ...RHYTHM.rules, ...(tries ? JSON.parse(tries) : {}) } };
-export function run(D, notes, skill, mode, n = N) {
-  const o = { win: 0, fell: 0, standing: 0, acc: 0, tiers: [0, 0, 0], hp: 0 };
-  for (let i = 0; i < n; i++) { const f = play(D, notes, mode, player(notes, skill, rng(i * 7919 + Math.round(skill * 1000)))); o[f.over]++; o.acc += accuracy(f) / n; if (f.over === 'win') o.hp += f.party / f.partyMax; for (const s of f.stages) if (s.tier !== null) o.tiers[s.tier]++; }
+import { FIGHTS } from '../src/rhythm/data.js';
+import { makeNotes, play, player, rng, accuracy, resting, createFight, judge, note, stray, drop, meter } from '../src/rhythm/sim.js';
+const QUICK = process.argv.includes('--quick'), tries = process.argv.find((a) => a.startsWith('--try='))?.slice(6), N = QUICK ? 600 : 3000, NP = QUICK ? 150 : 600, pc = (x) => Math.round(x * 100) + '%', pp = (x) => Math.round(x * 100);
+const merge = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = v && typeof v === 'object' && !Array.isArray(v) ? merge(a[k] || {}, v) : v; return o; };
+const F = Object.values(FIGHTS).map((D) => { const chart = JSON.parse(readFileSync(new URL('../' + D.song.chartFile, import.meta.url))), d = tries ? { ...D, jobs: merge(D.jobs, JSON.parse(tries)) } : D; return { D: d, notes: [0, 1, 2].map((l) => makeNotes(chart, l)) }; });
+const ONE = FIGHTS.one.jobs.list, IDS = ['striker', 'marksman', 'guardian', 'spark'], NAME = Object.fromEntries(IDS.map((j) => [j, FIGHTS.one.jobs[j].name]));
+const seedOf = (i, skill) => i * 7919 + Math.round(skill * 1000);
+function run(D, notes, skill, mode, party, n = N, change = (v) => v) {
+  const o = { win: 0, fell: 0, standing: 0, acc: 0, tiers: [0, 0, 0], hp: 0, soaked: 0, blows: 0 };
+  for (let i = 0; i < n; i++) { const f = play(D, notes, mode, change(player(notes, skill, rng(seedOf(i, skill)))), party); o[f.over]++; o.acc += accuracy(f) / n; o.soaked += f.soaked / n; o.blows += (f.soaked + f.partyMax - f.party) / n; if (f.over === 'win') o.hp += f.party / f.partyMax; for (const s of f.stages) if (s.tier !== null) o.tiers[s.tier]++; }
   o.hp /= Math.max(1, o.win); const T = o.tiers.reduce((a, b) => a + b, 0); o.tiers = o.tiers.map((t) => t / T); for (const k of ['win', 'fell', 'standing']) o[k] /= n; return o;
 }
-const pc = (x) => Math.round(x * 100) + '%';
-const measure = (notes) => { const rows = []; for (const mode of ['even', 'over']) for (const s of [0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.45, 0.35]) rows.push([mode, s, run(D, notes, s, mode)]); const get = (m, s) => rows.find((r) => r[0] === m && r[1] === s)[2].win;
-  return { notes, rows, targets: [['Even, hits 90%: wins nearly always', get('even', 0.9), 0.95, 1], ['Even, hits 75%: wins about half', get('even', 0.75), 0.4, 0.6], ['Even, hits 55%: loses nearly always', get('even', 0.55), 0, 0.05], ['Over-levelled, hits 55%: wins most of the time', get('over', 0.55), 0.65, 0.95]] }; };
 // somebody hammering all four keys without looking, on the beat or faster, through the real press rules
-import { createFight, judge, note, stray, drop } from '../src/rhythm/sim.js';
-function mash(notes, every, off, mode) {
-  const f = createFight(D, notes, mode), lanes = [0, 1, 2, 3].map((l) => notes.filter((q) => q.lane === l)), at = [0, 0, 0, 0]; let s = 0;
+function mash(D, notes, every, off, mode, party) {
+  const f = createFight(D, notes, mode, party), lanes = [0, 1, 2, 3].map((l) => notes.filter((q) => q.lane === l)), at = [0, 0, 0, 0]; let s = 0;
   for (let t = off; !f.over; t += every) { while (s < f.bars.length && t > (D.song.stages[s].drop - D.song.fromBar) * D.barMs) drop(D, f, s++); if (s >= f.bars.length) break;
     for (let l = 0; l < 4; l++) { const Q = lanes[l]; while (at[l] < Q.length && Q[at[l]].t < t - D.press.goodMs) note(D, f, Q[at[l]++], 'miss'); const q = Q[at[l]], v = q && judge(D, t - q.t); if (v) { note(D, f, q, v); at[l]++; } else if (!resting(D, t)) stray(D, f); } }
   return [accuracy(f), f.over]; }
-const all = CH.map(measure), out = ['# Rhythm fight balance', '', `${N} simulated fights per row on the real chart. Made by \`npm run rhythm-sim\`.`, ''];
-for (const [i, { notes, rows, targets }] of all.entries()) out.push(`## ${D.levels[i].name} (${notes.length} notes)`, '', '| Target | Result | Range | |', '|---|---|---|---|', ...targets.map(([t, v, a, b]) => `| ${t} | ${pc(v)} | ${pc(a)} to ${pc(b)} | ${v >= a && v <= b ? 'pass' : 'FAIL'} |`), '', '| Fight | Notes hit | Wins | Party fell | Boss still standing | Quick / team / burst payoffs | Party health left on a win |', '|---|---|---|---|---|---|---|',
-  ...rows.map(([m, s, o]) => `| ${D.stats[m].name} | ${pc(s)} (${pc(o.acc)}) | ${pc(o.win)} | ${pc(o.fell)} | ${pc(o.standing)} | ${o.tiers.map(pc).join(' / ')} | ${pc(o.hp)} |`), '', 'Hammering all four keys without looking, over-levelled party: ' + [100, 130, 200, 300, 400].map((e) => [e, ...mash(notes, e, 0, 'over')]).map(([e, a, r]) => `every ${e} ms hits ${pc(a)}, ${r === 'win' ? 'WINS' : 'loses'}`).join('; ') + '.', '');
-const text = out.join('\n'); console.log(text); if (!tries) writeFileSync(new URL('../BALANCE-rhythm.md', import.meta.url), text); process.exitCode = all.every((x) => x.targets.every(([, v, a, b]) => v >= a && v <= b)) ? 0 : 1;
+const out = ['# Rhythm fight balance', '', `${N} simulated fights per row on the real charts. Made by \`npm run rhythm-sim\`. "One of each" is Spark, Guardian, Marksman, Striker, left to right. "No jobs" is the fight as it was first scored.`, '']; let ok = true;
+const TARGETS = [['even', 0.9, 'Even, hits 90%: wins nearly always', 0.95, 1], ['even', 0.75, 'Even, hits 75%: wins about half', 0.4, 0.65], ['even', 0.55, 'Even, hits 55%: loses nearly always', 0, 0.05], ['over', 0.55, 'Over-levelled, hits 55%: wins most of the time', 0.55, 0.95]];
+out.push('## Targets', '', '| Fight | Level | Party | 90% (want 95 to 100) | 75% (want 40 to 65) | 55% (want 0 to 5) | Over-levelled 55% (want 55 to 95) | |', '|---|---|---|---|---|---|---|---|');
+for (const { D, notes } of F) for (const party of [ONE, null]) for (const l of [0, 1, 2]) { const r = TARGETS.map(([m, s, , a, b]) => { const w = run(D, notes[l], s, m, party).win; return [w, w >= a && w <= b]; }), good = r.every((x) => x[1]); ok &&= good; out.push(`| ${D.name} | ${D.levels[l].name} (${notes[l].length}) | ${party ? 'One of each' : 'No jobs'} | ${r.map((x) => pc(x[0])).join(' | ')} | ${good ? 'pass' : 'FAIL'} |`); }
+// rests: from the last note before a drop to the first one after it
+out.push('', '## Rests at the drops', '', '| Fight | Easy | Medium | Hard |', '|---|---|---|---|', ...F.map(({ D, notes }) => `| ${D.name} | ${notes.map((ns) => D.song.stages.slice(0, -1).map((s) => { const T = (s.drop - D.song.fromBar) * D.barMs; return ((ns.find((q) => q.t > T).t - ns.findLast((q) => q.t < T).t) / 1000).toFixed(1); }).join(', ') + ' s').join(' | ')} |`));
+// line-ups: every order of every party, the same made-up players for all of them, averaged over orders
+const all = []; for (const a of IDS) for (const b of IDS) for (const c of IDS) for (const d of IDS) all.push([a, b, c, d]); const key = (p) => IDS.map((j) => p.filter((x) => x === j).length).join(''), label = (k) => [...k].map((n, i) => (+n ? `${+n > 1 ? n + ' ' : ''}${NAME[IDS[i]]}` : '')).filter(Boolean).join(', '), table = {};
+const cols = F.flatMap((x, fi) => [0, 1, 2].map((l) => ({ ...x, l, name: `${x.D.name}, ${x.D.levels[l].name}` })));
+for (const [ci, { D, notes, l }] of cols.entries()) { const V = Array.from({ length: NP }, (_, i) => player(notes[l], 0.75, rng(seedOf(i, 0.75)))), sum = {}; for (const p of all) { let w = 0; for (const v of V) if (play(D, notes[l], 'even', v, p).over === 'win') w++; (sum[key(p)] ||= []).push(w / NP); } for (const [k, a] of Object.entries(sum)) (table[k] ||= [])[ci] = a.reduce((x, y) => x + y, 0) / a.length; }
+const rows = Object.entries(table).sort((a, b) => b[1].reduce((x, y) => x + y) - a[1].reduce((x, y) => x + y)), bests = cols.map((_, i) => rows.reduce((a, r) => (r[1][i] > a[1][i] ? r : a))), spread = cols.map((_, i) => Math.max(...rows.map((r) => r[1][i])) - Math.min(...rows.map((r) => r[1][i]))), same = new Set(bests.map((b) => b[0])).size === 1; ok &&= spread.every((s) => s >= 0.15) && !same;
+out.push('', '## Every line-up at 75% of notes, even fight', '', `Win rate, averaged over every order of the four lanes. Bold is the best in its column. Best and worst differ by ${spread.map(pp).join(', ')} points (want 15 or more). The best line-up is ${same ? 'THE SAME everywhere (FAIL)' : 'not the same everywhere (pass)'}.`, '', `| Party | ${cols.map((c) => c.name).join(' | ')} |`, `|---|${cols.map(() => '---').join('|')}|`, ...rows.map(([k, v]) => `| ${label(k)} | ${v.map((x, i) => (bests[i][0] === k ? `**${pp(x)}**` : pp(x))).join(' | ')} |`));
+// what each job asks of the player
+out.push('', '## What each job asks of the player', '', 'One of each, Medium. "Skipping" a lane means never pressing it while hitting 90% of the others.', '', '| | ' + F.map((x) => x.D.name).join(' | ') + ' |', '|---|' + F.map(() => '---').join('|') + '|');
+const line = (t, fn) => out.push(`| ${t} | ${F.map(({ D, notes }) => fn(D, notes[1])).join(' | ')} |`), lane = (j) => ONE.indexOf(j), perfect = (ns) => ns.map(() => 'perfect'), dealt = (D, ns, v, j) => play(D, ns, 'even', v, ONE).dealt[lane(j)];
+line('Striker: damage lost from one miss in the middle of a perfect song, counted in ordinary hits of a fresh Striker', (D, ns) => { const v = perfect(ns), mine = ns.map((q, i) => [q, i]).filter(([q]) => q.lane === lane('striker')), whole = dealt(D, ns, v, 'striker'); v[mine[Math.floor(mine.length / 2)][1]] = 'miss'; return ((whole - dealt(D, ns, v, 'striker')) / D.jobs.striker.hit).toFixed(1); });
+line('Striker: lane damage with 1 miss in 4, spread out, against none', (D, ns) => { const v = perfect(ns); let k = 0; ns.forEach((q, i) => { if (q.lane === lane('striker') && k++ % 4 === 3) v[i] = 'miss'; }); return pc(dealt(D, ns, v, 'striker') / dealt(D, ns, perfect(ns), 'striker')); });
+line('Marksman: lane damage when every hit is Good instead of Perfect', (D, ns) => pc(dealt(D, ns, ns.map(() => 'good'), 'marksman') / dealt(D, ns, perfect(ns), 'marksman')));
+line('Any other job, for comparison: the same', (D, ns) => pc(dealt(D, ns, ns.map(() => 'good'), 'guardian') / dealt(D, ns, perfect(ns), 'guardian')));
+line("Guardian: share of the boss's blows soaked, at 75% of notes", (D, ns) => { const o = run(D, ns, 0.75, 'even', ONE); return pc(o.soaked / o.blows); });
+const skip = (ns, l) => (v) => v.map((x, i) => (ns[i].lane === l ? 'miss' : x));
+line('Skipping no lane: wins', (D, ns) => pc(run(D, ns, 0.9, 'even', ONE).win)); for (const j of ['guardian', 'spark', 'marksman', 'striker']) line(`Skipping the ${NAME[j]}'s lane: wins (party falls)`, (D, ns) => { const o = run(D, ns, 0.9, 'even', ONE, N, skip(ns, lane(j))); return `${pc(o.win)} (${pc(o.fell)})`; });
+const no = (j, by) => ONE.map((x) => (x === j ? by : x)); line('Spark: full bursts at 85% of notes, with one / with a Striker in its place', (D, ns) => `${pc(run(D, ns, 0.85, 'even', ONE).tiers[2])} / ${pc(run(D, ns, 0.85, 'even', no('spark', 'striker')).tiers[2])}`);
+line('Guardian: party falls at 70% of notes, with one / with a Striker in its place', (D, ns) => `${pc(run(D, ns, 0.7, 'even', ONE).fell)} / ${pc(run(D, ns, 0.7, 'even', no('guardian', 'striker')).fell)}`);
+// the full rows
+for (const { D, notes } of F) for (const party of [ONE, null]) for (const l of [0, 1, 2]) { out.push('', `## ${D.name}, ${D.levels[l].name}, ${party ? 'one of each' : 'no jobs'}`, '', '| Fight | Notes hit | Wins | Party fell | Boss still standing | Quick / team / burst payoffs | Party health left on a win |', '|---|---|---|---|---|---|---|');
+  for (const m of ['even', 'over']) for (const s of [0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.45]) { const o = run(D, notes[l], s, m, party, QUICK ? 200 : 1500); out.push(`| ${D.stats[m].name} | ${pc(s)} (${pc(o.acc)}) | ${pc(o.win)} | ${pc(o.fell)} | ${pc(o.standing)} | ${o.tiers.map(pc).join(' / ')} | ${pc(o.hp)} |`); }
+  const ms = [100, 130, 200, 300, D.beatMs / 2, D.beatMs].flatMap((e) => [party, party && Array(4).fill('guardian')].filter((p, i) => !i || p).map((p) => [e, ...mash(D, notes[l], e, 0, 'over', p)])); if (ms.some((x) => x[2] === 'win')) ok = false; out.push('', `Hammering all four keys without looking, over-levelled party${party ? ' (one of each, and four Guardians)' : ''}: ${ms.some((x) => x[2] === 'win') ? 'WINS at every ' + ms.filter((x) => x[2] === 'win').map((x) => Math.round(x[0])).join(', ') + ' ms' : 'always loses'}.`); }
+const text = out.join('\n') + '\n'; if (QUICK) console.log(text.slice(0, text.indexOf('\n## Fight one'))); else console.log(text.slice(0, text.indexOf('\n## Fight one'))); if (text.includes('WINS')) console.log(text.match(/Hammering.*WINS.*/g).join('\n')); if (!tries && !QUICK) writeFileSync(new URL('../BALANCE-rhythm.md', import.meta.url), text); process.exitCode = ok ? 0 : 1;

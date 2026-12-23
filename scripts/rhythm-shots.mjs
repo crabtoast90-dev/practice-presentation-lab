@@ -1,8 +1,8 @@
-// Pictures of the rhythm fight for a person to look at: node scripts/rhythm-shots.mjs <out dir> <layout> <auto 0..1> <laptop|phone|side> <T ms,...>   (after a build)
+// Pictures of the rhythm fight for a person to look at: node scripts/rhythm-shots.mjs <out dir> <layout> <auto 0..1> <laptop|small|phone|side> <T ms,...> [more of the address, like fight=two&party=spark,spark,guardian,striker]   (after a build)
 import { preview } from 'vite'; import { chromium } from 'playwright-core'; import { mkdirSync } from 'node:fs';
-const [out, layout, auto, dev, times] = process.argv.slice(2), size = { laptop: [1440, 810], phone: [390, 844], side: [844, 390] }[dev]; mkdirSync(out, { recursive: true });
+const [out, layout, auto, dev, times, more = ''] = process.argv.slice(2), size = { laptop: [1440, 810], small: [1280, 640], phone: [390, 844], side: [844, 390] }[dev]; mkdirSync(out, { recursive: true });
 const s = await preview({ preview: { port: 4400 + Math.floor(Math.random() * 400) }, logLevel: 'error' }), b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] }), p = await b.newPage({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: dev === 'laptop' ? 1 : 2 });
 p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log('CONSOLE', m.text()));
-await p.goto(`${s.resolvedUrls.local[0]}rhythm.html?test&layout=${layout}&auto=${auto}`); await p.waitForFunction(() => window.__game?.state().loaded); await p.screenshot({ path: `${out}/gate.png` }); await p.click('#skip'); await p.waitForTimeout(200);
+await p.goto(`${s.resolvedUrls.local[0]}rhythm.html?test&layout=${layout}&auto=${auto}&${more}`); await p.waitForFunction(() => window.__game?.state().loaded); await p.screenshot({ path: `${out}/gate.png` }); await p.click('#skip'); await p.waitForTimeout(200);
 for (const t of times.split(',')) { await p.evaluate((t) => { const G = window.__game, d = t - G.state().T; if (d > 420) G.advance(d - 400); G.settleFx(Math.max(1, Math.round((t - G.state().T) / 16.667))); }, +t); await p.screenshot({ path: `${out}/${layout}-${dev}-${t}.png` }); }
 console.log(await p.evaluate(() => JSON.stringify({ over: window.__game.state().over, phase: window.__game.state().phase }))); await b.close(); await s.close(); process.exit(0);
