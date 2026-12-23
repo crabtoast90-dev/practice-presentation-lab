@@ -12,7 +12,7 @@ export const RHYTHM = {
   // ---- the chart: how many notes a bar may carry. Which ones is measured from the song (tools/rhythm-chart.py).
   chart: {
     groove: [3.5, 4.5, 5, 5, 5.5], build: [[5, 6, 7, 6], [5, 7, 8, 7], [6, 7, 8, 8], [6, 8, 9, 8], [7, 8, 10, 9]],
-    lastBeforeDrop: 1.5, sameLaneMs: 400,          // beats of silence before a drop; shortest gap between two notes in one lane
+    lastBeforeDrop: 1.5, sameLaneMs: 400, levels: [0.5, 0.75], // beats of silence before a drop; shortest gap between two notes in one lane; share of each bar's notes that Easy and Medium keep
   },
 
   // ---- the press
@@ -25,8 +25,9 @@ export const RHYTHM = {
     good: 0.85,                                    // a good hit does this much of a perfect one
     tiers: [{ id: 'basic', name: 'Quick strike', from: 0, power: 0.72 }, { id: 'solid', name: 'Team strike', from: 0.6, power: 0.9 }, { id: 'big', name: 'FULL BURST', from: 0.88, power: 1.5 }],
     bossBar: 1.21, floor: 0.08,                     // one health bar = this x the stage's notes; ordinary hits stop short of breaking a bar, only a payoff can
-    bossHit: 1, strayHit: 0.35, partyHp: 120,      // health lost per missed note, and per press in an empty lane
+    bossHit: 1, strayHit: 0.35, partyHp: 120, fullNotes: 341,      // health lost per missed note, and per press in an empty lane
   },
+  levels: [{ id: 'easy', name: 'Easy' }, { id: 'medium', name: 'Medium' }, { id: 'hard', name: 'Hard' }], // Hard plays every note. With fewer notes a miss costs more (fullNotes / notes), so the fight stays as fair
   stats: { even: { name: 'Even fight', atk: 1, hp: 1, def: 1 }, over: { name: 'Over-levelled', atk: 1.3, hp: 1.3, def: 1.3 } },
 
   // ---- the party: one unit per lane

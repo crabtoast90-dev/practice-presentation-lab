@@ -1,5 +1,5 @@
 // Rhythm fight page: reads the presses, asks the rules what they did, and tells the sound and the picture. The song never waits for anyone.
-// Hooks: ?test (silent; the clock moves only on window.__game.advance(ms)), ?layout=split|under, ?stats=even|over, ?auto=0.9 (a made-up player hits that share), ?seed=N, ?debug (fps)
+// Hooks: ?test (silent; the clock moves only on window.__game.advance(ms)), ?layout=split|under, ?stats=even|over, ?level=easy|medium|hard, ?auto=0.9 (a made-up player hits that share), ?seed=N, ?debug (fps)
 import { RHYTHM as D } from './data.js';
 import CHART from './chart.json';
 import { barsLeft, createFight, makeNotes, judge, note, stray, drop, resting, buildAcc, tierOf, accuracy, player, rng } from './sim.js';
@@ -7,10 +7,10 @@ import { createAudio } from './audio.js';
 import { createView } from './view.js';
 const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search), TEST = Q.has('test'), pick = (x, ok, d) => (ok.includes(x) ? x : d);
 let vt = 0; const now = () => (TEST ? vt : performance.now());
-const A = createAudio(D, { silent: TEST, clock: now }), V = createView(D, $('cv')), notes = makeNotes(CHART), dropT = D.song.stages.map((s) => (s.drop - D.song.fromBar) * D.barMs), buildT = D.song.stages.map((s) => (s.build - D.song.fromBar) * D.barMs);
-let layout = pick(Q.get('layout'), ['split', 'under'], 'split'), stats = pick(Q.get('stats'), ['even', 'over'], 'even'), phase = 'load', f = createFight(D, notes, stats), res = [], at = [0, 0, 0, 0], lanes, events = [], stage = 0, told = -1, queue = new Set(), bossAt = null, blows = 0, overAt = null, T0 = -D.song.lead, offset = 0, touch = false, bot = null, loadedMs = 0, fps = 60, longest = 0, late = [];
+const A = createAudio(D, { silent: TEST, clock: now }), V = createView(D, $('cv')), IDS = D.levels.map((l) => l.id), dropT = D.song.stages.map((s) => (s.drop - D.song.fromBar) * D.barMs), buildT = D.song.stages.map((s) => (s.build - D.song.fromBar) * D.barMs);
+let level = pick(Q.get('level'), IDS, 'medium'), notes = makeNotes(CHART, IDS.indexOf(level)), layout = pick(Q.get('layout'), ['split', 'under'], 'under'), stats = pick(Q.get('stats'), ['even', 'over'], 'even'), phase = 'load', f = createFight(D, notes, stats), res = [], at = [0, 0, 0, 0], lanes, events = [], stage = 0, told = -1, queue = new Set(), bossAt = null, blows = 0, overAt = null, T0 = -D.song.lead, offset = 0, touch = false, bot = null, loadedMs = 0, fps = 60, longest = 0, late = [];
 try { offset = Math.max(-D.calib.maxMs, Math.min(D.calib.maxMs, +localStorage.getItem(D.calib.key) || 0)); } catch { /* private window: check the timing each visit */ }
-lanes = [0, 1, 2, 3].map((l) => notes.filter((q) => q.lane === l));
+const byLane = () => [0, 1, 2, 3].map((l) => notes.filter((q) => q.lane === l)); lanes = byLane();
 const T = (ms = now()) => (A.t0 === null || phase === 'gate' || phase === 'load' || phase === 'calib' ? T0 : phase === 'paused' ? T0 : A.heardT(ms) - offset);
 
 // ---- a fight
@@ -71,7 +71,7 @@ function finishCal() {
 }
 function results() {
   phase = 'done'; if (f.over === 'fell') A.fade(); const win = f.over === 'win', why = win ? `The last drop finished ${D.boss.name}.` : f.over === 'fell' ? 'The party fell. Too many missed notes.' : `The song ended with ${D.boss.name} still standing.`, pc = (x) => Math.round(x * 100) + '%';
-  card(`<h1 class="${win ? 'win' : 'loss'}">${win ? 'Victory' : 'Defeat'}</h1><p>${why} You hit ${pc(accuracy(f))} of the notes. Longest run: ${f.best}.</p><table><tr><th>Build</th><th>Build notes hit</th><th>Payoff at the drop</th><th>Damage</th></tr>${f.stages.map((s, i) => `<tr><td>${i === 4 ? 'Final' : i + 1}</td><td>${s.tier === null ? '-' : pc(buildAcc(s))}</td><td class="${s.tier === null ? '' : D.rules.tiers[s.tier].id}">${s.tier === null ? 'Not reached' : D.rules.tiers[s.tier].name}</td><td>${s.tier === null ? '-' : shown(f, i)}</td></tr>`).join('')}</table><p>${D.stats[stats].name}, ${layout === 'split' ? 'split screen' : 'notes under the fight'}.</p><div class="row"><button class="go" id="re">Fight again</button><button id="other">Again, ${layout === 'split' ? 'notes under the fight' : 'split screen'}</button></div>`);
+  card(`<h1 class="${win ? 'win' : 'loss'}">${win ? 'Victory' : 'Defeat'}</h1><p>${why} You hit ${pc(accuracy(f))} of the notes. Longest run: ${f.best}.</p><table><tr><th>Build</th><th>Build notes hit</th><th>Payoff at the drop</th><th>Damage</th></tr>${f.stages.map((s, i) => `<tr><td>${i === 4 ? 'Final' : i + 1}</td><td>${s.tier === null ? '-' : pc(buildAcc(s))}</td><td class="${s.tier === null ? '' : D.rules.tiers[s.tier].id}">${s.tier === null ? 'Not reached' : D.rules.tiers[s.tier].name}</td><td>${s.tier === null ? '-' : shown(f, i)}</td></tr>`).join('')}</table><p>${D.levels[IDS.indexOf(level)].name}, ${D.stats[stats].name.toLowerCase()}, ${layout === 'split' ? 'split screen' : 'notes under the fight'}.</p><div class="row"><button class="go" id="re">Fight again</button><button id="other">Again, ${layout === 'split' ? 'notes under the fight' : 'split screen'}</button></div>`);
   on('re', () => unlock(begin)); on('other', () => { setLayout(layout === 'split' ? 'under' : 'split'); unlock(begin); });
 }
 function pause() { if (phase !== 'play') return; T0 = T(); phase = 'paused'; A.pause(); card('<h1>Paused</h1><p>The song picks up up to four beats before where you left it.</p><div class="row"><button class="go" id="go">Carry on</button><button id="re">Restart</button></div>'); on('go', () => unlock(() => { const last = stage ? dropT[stage - 1] : -1e9, to = Math.max(T0 - 1600, last); V.calm(to); told = stage - 1; blows = 0; $('panel').hidden = true; phase = 'play'; bossAt = null; queue.clear(); A.start(to); })); on('re', () => unlock(begin)); }
@@ -89,10 +89,11 @@ for (const k of ['pointerup', 'pointercancel']) addEventListener(k, (e) => { con
 document.addEventListener('visibilitychange', () => { if (document.hidden && !TEST) pause(); });
 
 // ---- switches
-const show = () => { for (const [g, v] of [['gLayout', layout], ['gStats', stats]]) for (const b of $(g).children) b.setAttribute('aria-pressed', String(b.dataset.v === v)); };
+const show = () => { for (const [g, v] of [['gLayout', layout], ['gStats', stats], ['gLevel', level]]) for (const b of $(g).children) b.setAttribute('aria-pressed', String(b.dataset.v === v)); };
 function setLayout(v) { layout = v; V.fit(v); show(); if (phase === 'done') results(); }
 $('gLayout').onclick = (e) => { const b = e.target.closest('button'); if (b) { b.blur(); setLayout(b.dataset.v); } };
 $('gStats').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.v === stats) return; b.blur(); stats = b.dataset.v; show(); if (['play', 'over', 'paused', 'done'].includes(phase)) unlock(begin); else if (phase === 'gate') f = createFight(D, notes, stats); };
+$('gLevel').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.v === level) return; b.blur(); level = b.dataset.v; notes = makeNotes(CHART, IDS.indexOf(level)); lanes = byLane(); show(); if (['play', 'over', 'paused', 'done'].includes(phase)) unlock(begin); else if (phase === 'gate') f = createFight(D, notes, stats); };
 on('again', () => { $('again').blur(); if (phase !== 'load') unlock(begin); }); on('timing', () => { $('timing').blur(); if (phase !== 'load') { A.stop(); unlock(calibrate); } }); on('mute', () => { $('mute').blur(); A.setMuted(!A.muted); $('mute').textContent = A.muted ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', String(A.muted)); });
 addEventListener('resize', () => V.fit());
 
@@ -105,6 +106,6 @@ Promise.all([V.load(), A.load((p) => { if (phase === 'load') $('card').innerHTML
 window.__calStart = () => performance.now() + (cal.start - A.toAudio(performance.now())) * 1000; // when the first click is heard, for the check
 window.__game = {
   advance(ms) { const to = vt + ms; while (vt < to - 1e-6) { const d = Math.min(1000 / 60, to - vt); vt += d; step(T()); } paint(16); }, settleFx(n = 1) { for (let i = 0; i < n; i++) { vt += 1000 / 60; step(T()); paint(1000 / 60); } }, // settleFx draws every frame, for pictures
-  begin: () => unlock(begin), notes, get events() { return events; }, get audioLog() { return A.log; }, audio: A, view: V, late: () => late.slice(),
-  state: () => ({ loaded: phase !== 'load', loadedMs, phase, T: T(), layout, stats, offset, stage, fps, longest, fight: JSON.parse(JSON.stringify(f)), over: f.over, view: V.state(), boxes: phase === 'load' ? null : V.boxes(T(), f, notes, res) }),
+  begin: () => unlock(begin), get notes() { return notes; }, get events() { return events; }, get audioLog() { return A.log; }, audio: A, view: V, late: () => late.slice(),
+  state: () => ({ loaded: phase !== 'load', loadedMs, phase, T: T(), layout, stats, level, offset, stage, fps, longest, fight: JSON.parse(JSON.stringify(f)), over: f.over, view: V.state(), boxes: phase === 'load' ? null : V.boxes(T(), f, notes, res) }),
 };

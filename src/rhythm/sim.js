@@ -1,9 +1,9 @@
 // Rhythm fight rules. Pure: no clock, no sound, no picture. The page feeds it what happened to each note, in order, and draws the answer;
 // the balance simulation (scripts/rhythm-sim.mjs) and the check feed it the same way, so they always agree.
-export const makeNotes = (chart) => chart.map(([t, lane, stage, build], id) => ({ id, t, lane, stage, build: !!build }));
+export const makeNotes = (chart, level = 2) => chart.filter((n) => n[4] <= level).map(([t, lane, stage, build], id) => ({ id, t, lane, stage, build: !!build }));
 export function createFight(D, notes, mode = 'even') {
   const n = D.song.stages.map((_, s) => notes.filter((q) => q.stage === s).length), bars = n.map((k) => k * D.rules.bossBar), hp = D.rules.partyHp * D.stats[mode].hp;
-  return { mode, n, bars, boss: bars.reduce((a, b) => a + b, 0), bossMax: bars.reduce((a, b) => a + b, 0), party: hp, partyMax: hp, over: null, streak: 0, best: 0, perfect: 0, good: 0, miss: 0, stray: 0,
+  return { mode, weight: D.rules.fullNotes / notes.length, n, bars, boss: bars.reduce((a, b) => a + b, 0), bossMax: bars.reduce((a, b) => a + b, 0), party: hp, partyMax: hp, over: null, streak: 0, best: 0, perfect: 0, good: 0, miss: 0, stray: 0,
     stages: n.map((k, s) => ({ build: notes.filter((q) => q.stage === s && q.build).length, hit: 0, miss: 0, buildHit: 0, buildMiss: 0, tier: null, damage: 0, lanes: [0, 0, 0, 0] })) };
 }
 // err = press time minus note time in ms
@@ -19,10 +19,10 @@ export function note(D, f, q, v) { // one note settled: perfect, good, or anythi
     const stop = left(f, q.stage) + f.bars[q.stage] * D.rules.floor, damage = Math.max(0, Math.min(S.atk * D.rules.hit * (v === 'perfect' ? 1 : D.rules.good), f.boss - stop)); f.boss -= damage; return { damage, hurt: 0 };
   }
   f.miss++; f.streak = 0; st.miss++; if (q.build) st.buildMiss++;
-  const hurt = D.rules.bossHit / S.def; f.party = Math.max(0, f.party - hurt); if (f.party <= 1e-9) { f.party = 0; f.over = 'fell'; } return { damage: 0, hurt };
+  const hurt = (D.rules.bossHit * f.weight) / S.def; f.party = Math.max(0, f.party - hurt); if (f.party <= 1e-9) { f.party = 0; f.over = 'fell'; } return { damage: 0, hurt };
 }
 export function stray(D, f) { // a press in a lane with nothing coming: a scratch, so hammering every key on the beat does not win
-  if (f.over) return { hurt: 0 }; f.stray++; f.streak = 0; const hurt = D.rules.strayHit / D.stats[f.mode].def; f.party = Math.max(0, f.party - hurt); if (f.party <= 1e-9) { f.party = 0; f.over = 'fell'; } return { hurt };
+  if (f.over) return { hurt: 0 }; f.stray++; f.streak = 0; const hurt = (D.rules.strayHit * f.weight) / D.stats[f.mode].def; f.party = Math.max(0, f.party - hurt); if (f.party <= 1e-9) { f.party = 0; f.over = 'fell'; } return { hurt };
 }
 export const buildAcc = (st) => st.buildHit / st.build;
 export const tierOf = (D, acc) => D.rules.tiers.reduce((a, t, i) => (acc >= t.from - 1e-9 ? i : a), 0);

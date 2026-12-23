@@ -429,4 +429,8 @@ Simulated wins (4,000 fights each, `BALANCE-rhythm.md`): even fight at 90% of no
 
 Fresh reviewer (an agent, judging from pictures and real-time play, without sound): split screen, could watch the drop and its blows, only just the wind-up, not the ordinary hits or either health bar. Notes under the fight: could watch the wind-up, drop and return, and saw ordinary hits at the edge of vision, but the notes sit twice as close together and builds are harder to read. Verdict: notes under the fight serves the goal better, split is easier to play.
 
-Score (Brian): fun, split screen: - / fun, notes under the fight: - / did he watch the payoff: -
+**Scores (Brian, 2026-12-23): fun with notes under the fight 4.8, fun in split screen 4.4.** Did he watch the payoff at the drops: "Yes absolutely, and I was super excited and hyped when my team did an extended combo attack when I did well."
+
+"This is REALLY promising, the notes under the screen moment and playing it was an immediate Aha! Seeing your units attack right above your successful timing hits is an awesome feedback plus. I did not mind the downtime to watch the big attacks and get a breather. This rhythm difficulty was a bit much for me, though I did adjust and get better, would be nice to have a difficulty toggle for the rhythm aspect here. But overall I am completely sold on this being something worth building. Excellent job."
+
+Scored on what is now called Hard (341 notes). Easy (164) and Medium (254) were added after and are not scored. All three meet his win-rate targets in simulation (`BALANCE-rhythm.md`).

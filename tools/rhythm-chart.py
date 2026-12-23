@@ -36,14 +36,16 @@ for s, st in enumerate(S['stages']):
         score = {k: a[k] + (.35 if k % 2 == 0 else 0) + (.15 if k % 4 == 0 else 0) for k in ok}; ks = sorted(sorted(ok, key=lambda k: -score[k])[:min(n, len(ok))]); extra = max(0, n - len(ks))
         two = sorted([k for k in ks if k % 2 == 0], key=lambda k: -a[k])[:extra]
         if not build and (bar - st['from']) % 4 == 3 and s: two = [ks[-1]]          # a pair closes each four-bar phrase
+        rank = sorted(ks, key=lambda k: -(a[k] + (.6 if k % 2 == 0 else 0))); total = len(ks) + len(two); lv = lambda i: 0 if i < round(total * C['levels'][0]) else 1 if i < round(total * C['levels'][1]) else 2   # which difficulties play it: the strongest notes stay, pairs go first
         for k in ks:
             t = round((bar - A) * 1600 + k * 200); m = pitch(at(bar) + k * E8); l = lane_for(t, m)
             if l is None: continue
-            row = [l]; notes.append({'t': t, 'lane': l, 'stage': s, 'build': build, 'a': round(float(a[k]), 2)}); last[l] = t; prev = (l, m)
+            row = [l]; notes.append({'t': t, 'lane': l, 'stage': s, 'build': build, 'v': lv(rank.index(k)), 'a': round(float(a[k]), 2)}); last[l] = t; prev = (l, m)
             if k in two:
                 l2 = lane_for(t, m + 7, (l, l + 1 if l in (0, 2) else l - 1)); l2 = lane_for(t, m + 7, (l,)) if l2 is None else l2   # pairs use both hands
-                if l2 is not None: notes.append({'t': t, 'lane': l2, 'stage': s, 'build': build, 'a': round(float(a[k]), 2)}); last[l2] = t
-notes.sort(key=lambda n: (n['t'], n['lane'])); json.dump([[n['t'], n['lane'], n['stage'], int(n['build'])] for n in notes], open('src/rhythm/chart.json', 'w'), separators=(',', ':'))
+                if l2 is not None: notes.append({'t': t, 'lane': l2, 'stage': s, 'build': build, 'v': lv(len(ks) + two.index(k)), 'a': round(float(a[k]), 2)}); last[l2] = t
+notes.sort(key=lambda n: (n['t'], n['lane'])); json.dump([[n['t'], n['lane'], n['stage'], int(n['build']), n['v']] for n in notes], open('src/rhythm/chart.json', 'w'), separators=(',', ':'))
+for v, name in enumerate(('easy', 'medium', 'hard')): print(name, sum(n['v'] <= v for n in notes), 'notes; steady and build per bar:', [(round(sum(n['v'] <= v and n['stage'] == s and not n['build'] for n in notes) / (st['build'] - st['from']), 1), round(sum(n['v'] <= v and n['stage'] == s and n['build'] for n in notes) / (st['drop'] - st['build']), 1)) for s, st in enumerate(S['stages'])])
 rest = [k for bar in range(A, 87) for k in range(8)]; quiet = np.percentile([attack(at(A) + (k + .5) * E8) for k in range(544)], 90)
 print(len(notes), 'notes, by lane', [sum(n['lane'] == l for n in notes) for l in range(4)], '| on a measured sound (louder than 9 in 10 of the gaps between eighths):', round(100 * np.mean([n['a'] > quiet for n in notes])), '%')
 for s, st in enumerate(S['stages']):

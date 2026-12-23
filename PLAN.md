@@ -90,4 +90,5 @@ Is a rhythm game where an RPG party fights as well as you play fun, and where sh
 - [x] **Y2. Rules and balance.** `src/rhythm/sim.js`, `npm run rhythm-sim`, `BALANCE-rhythm.md`.
 - [x] **Y3. Two layouts, one switch,** a stats switch, a timing check, a result card. SHARED files touched: `vite.config.js`, `package.json`, `scripts/check.mjs` (new `rhythm` group).
 - [x] **Y4. Fresh review and one more pass.**
-- [ ] **Y5. Brian scores fun twice:** split screen, and notes under the fight. And answers: at the drops, did I watch the payoff?
+- [x] **Y5. Brian scores fun twice:** notes under the fight **4.8**, split screen 4.4; yes, he watched the payoff.
+- [x] **Y6. Difficulty toggle** he asked for: Easy, Medium, Hard (Hard is the chart he scored).
