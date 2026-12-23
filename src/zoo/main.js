@@ -1,5 +1,5 @@
 // The page: brew, birth, squad, fight, reward, result. The rules are in rules.js; nothing here decides an outcome.
-// Hooks: ?seed=N, ?test (time moves only on __zoo.tick), ?tokens (no drawings), ?debug (fps), ?round=N (start later, auto-played up to there), ?nohelp.
+// Hooks: ?seed=N, ?test (time moves only on __zoo.tick), ?tokens (no drawings), ?debug (fps), ?round=N (start later, auto-played up to there), ?nohelp, ?parade=dog,cat and ?pit=dog,cat:frog,cobra (parade.js, for looking at the drawings).
 import { GRADES, HAND, RARITY, RUN, SPECIES, STATS, TRAITS, KINDS } from './data.js';
 import { bestSquad, birth, brewOf, counters, newRun, nextRound, possible, preview, redraw, runFight, statOf, statsOf, strength, takeReward } from './rules.js';
 import { RARE_COLOR, artOf, isTop, keepOnly, portrait, ready } from './art.js';
@@ -125,12 +125,13 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.modal) ACTS.cl
 addEventListener('resize', () => { if (ui.screen === 'fight') view.fit(); });
 
 let slow = 0;
+let show = null;
 function tick(dt) {
-  clock += dt; if (ui.screen === 'fight') { if (!ui.busy) view.tick(dt); if (banT > 0) { banT -= dt * (ui.fast ? 2 : 1); if (banT <= 0) $('banner').classList.remove('on'); } } else if (birthShow) birthShow.tick(dt); slow += dt; if (slow > 0.12 && live.length) { slow = 0; for (const l of live) portrait(l.cv, l.a, clock, l); }
+  if (show) return show.tick(dt); clock += dt; if (ui.screen === 'fight') { if (!ui.busy) view.tick(dt); if (banT > 0) { banT -= dt * (ui.fast ? 2 : 1); if (banT <= 0) $('banner').classList.remove('on'); } } else if (birthShow) birthShow.tick(dt); slow += dt; if (slow > 0.12 && live.length) { slow = 0; for (const l of live) portrait(l.cv, l.a, clock, l); }
 }
 start(+(Q.get('seed') || 0) || Math.floor(Math.random() * 1e6) + 1);
 if (Q.has('round')) import('./players.js').then(({ PLAYERS }) => { while (run.round < +Q.get('round') - 1 && run.phase !== 'over') { const p = PLAYERS.weighs.plan(run); birth(run, p.offer, p.cards.map((c) => c.id)); runFight(run, bestSquad(run)); run.lives = RUN.lives; if (run.phase === 'reward') takeReward(run, 0); nextRound(run); } ui = freshUi(); render(); });
-if (!TEST && !Q.has('nohelp')) modal('help');
+if (Q.has('parade') || Q.has('pit')) import('./parade.js').then((m) => m.parade(Q, view)).then((x) => { show = window.__show = x; }); else if (!TEST && !Q.has('nohelp')) modal('help');
 let last = performance.now(), fps = 60, dbg = null; if (Q.has('debug')) { dbg = document.createElement('div'); dbg.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;padding:4px 8px;background:#000a;color:#0f0;font:600 14px monospace'; document.body.append(dbg); }
 requestAnimationFrame(function frame(t) { requestAnimationFrame(frame); const real = Math.min(0.05, (t - last) / 1000); if (t > last) fps += (1000 / (t - last) - fps) * 0.05; last = t; if (!TEST) tick(real); if (dbg) dbg.textContent = fps.toFixed(0) + ' fps'; });
 window.__zoo = { tick, view, state: () => ({ screen: ui.screen, busy: !!ui.busy, round: run.round, lives: run.lives, phase: run.phase, offer: ui.offer, cards: [...ui.cards], modal: ui.modal || null, birth: birthShow?.state() || null, loaded: animals().size > 0 && [...run.zoo, ...run.foe.animals].every((a) => ready(a)), discovered: run.discovered.size, zoo: run.zoo.length, results: run.results, cleared: run.cleared, fps, errors, fight: ui.screen === 'fight' && !ui.busy ? view.state() : null }) };

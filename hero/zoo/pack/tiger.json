@@ -1,0 +1,120 @@
+{
+ "unit": "tiger",
+ "stand": 79,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/zoo/sheets/tiger-idle-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4.0,
+   "height": 316,
+   "ms": [
+    260,
+    220,
+    260,
+    220
+   ],
+   "loop": 1
+  },
+  "move": {
+   "sheets": [
+    "hero/zoo/sheets/tiger-move-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316,
+   "ms": 62,
+   "loop": 1
+  },
+  "attack": {
+   "sheets": [
+    "hero/zoo/sheets/tiger-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316,
+   "hit": 3,
+   "ms": [
+    110,
+    100,
+    70,
+    60,
+    150,
+    90,
+    80,
+    80
+   ],
+   "dx": [
+    -6,
+    -12,
+    8,
+    24,
+    27,
+    18,
+    7,
+    0
+   ]
+  },
+  "flinch": {
+   "sheets": [
+    "hero/zoo/sheets/tiger-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -5,
+    -14,
+    -8,
+    0
+   ]
+  },
+  "defeat": {
+   "sheets": [
+    "hero/zoo/sheets/tiger-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 316,
+   "ms": [
+    90,
+    90,
+    110,
+    130,
+    120,
+    100,
+    90,
+    400
+   ],
+   "dx": [
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6
+   ]
+  }
+ }
+}

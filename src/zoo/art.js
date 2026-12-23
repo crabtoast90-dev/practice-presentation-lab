@@ -1,5 +1,5 @@
 // Pictures of the animals: the drawn sheet recoloured for one individual, or a plain token when a species has no drawing (or ?tokens).
-import { individual } from '../animals/genes.js';
+import { individual } from './coat.js';
 import { drawUnit } from '../animals/draw.js';
 import { frameAt } from '../sprites/atlas.js';
 import { LOOK, RARITY, SPECIES } from './data.js';

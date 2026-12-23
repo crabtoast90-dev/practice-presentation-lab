@@ -1,0 +1,120 @@
+{
+ "unit": "bull",
+ "stand": 80,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/zoo/sheets/bull-idle-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4.0,
+   "height": 320,
+   "ms": [
+    340,
+    280,
+    340,
+    280
+   ],
+   "loop": 1
+  },
+  "move": {
+   "sheets": [
+    "hero/zoo/sheets/bull-move-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320,
+   "ms": 82,
+   "loop": 1
+  },
+  "attack": {
+   "sheets": [
+    "hero/zoo/sheets/bull-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320,
+   "hit": 3,
+   "ms": [
+    120,
+    130,
+    110,
+    60,
+    190,
+    110,
+    100,
+    90
+   ],
+   "dx": [
+    -4,
+    -8,
+    4,
+    16,
+    18,
+    12,
+    5,
+    0
+   ]
+  },
+  "flinch": {
+   "sheets": [
+    "hero/zoo/sheets/bull-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -3,
+    -7,
+    -4,
+    0
+   ]
+  },
+  "defeat": {
+   "sheets": [
+    "hero/zoo/sheets/bull-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 320,
+   "ms": [
+    90,
+    90,
+    110,
+    130,
+    120,
+    100,
+    90,
+    400
+   ],
+   "dx": [
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6
+   ]
+  }
+ }
+}

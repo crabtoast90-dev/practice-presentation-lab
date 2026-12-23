@@ -1,0 +1,120 @@
+{
+ "unit": "rhino",
+ "stand": 68,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/zoo/sheets/rhino-idle-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4.0,
+   "height": 272,
+   "ms": [
+    340,
+    280,
+    340,
+    280
+   ],
+   "loop": 1
+  },
+  "move": {
+   "sheets": [
+    "hero/zoo/sheets/rhino-move-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 272,
+   "ms": 82,
+   "loop": 1
+  },
+  "attack": {
+   "sheets": [
+    "hero/zoo/sheets/rhino-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 272,
+   "hit": 3,
+   "ms": [
+    120,
+    130,
+    110,
+    60,
+    190,
+    110,
+    100,
+    90
+   ],
+   "dx": [
+    -4,
+    -8,
+    4,
+    16,
+    18,
+    12,
+    5,
+    0
+   ]
+  },
+  "flinch": {
+   "sheets": [
+    "hero/zoo/sheets/rhino-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4,
+   "height": 272,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -3,
+    -7,
+    -4,
+    0
+   ]
+  },
+  "defeat": {
+   "sheets": [
+    "hero/zoo/sheets/rhino-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 272,
+   "ms": [
+    90,
+    90,
+    110,
+    130,
+    120,
+    100,
+    90,
+    400
+   ],
+   "dx": [
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6
+   ]
+  }
+ }
+}

@@ -1,18 +1,19 @@
-// The moving splash the sea animals travel in. Until the drawn splash exists it is made in code: a mound of water behind, foam in front.
+// The moving splash the sea animals travel in: one drawn wave (tools/zoo/splash.py), rolled once behind the body and a low swell of it in front.
+const W = 116, H = 84, CALM = [0, 1, 6, 7], ROLL = [0, 1, 2, 3, 4, 5, 6, 7], LOW = [0, 7];
 export function createWater() {
-  let im = null, meta = null;
-  const pic = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const blob = (g, u, m, t, k, front) => {   // k: stage pixels per sheet pixel
-    const w = u.half * 1.5, h = u.L.tall * (front ? 0.3 : 0.42), n = 26; g.save(); g.translate(u.x + m.x, u.y + 6); g.globalAlpha = (u.st === 'dead' ? Math.max(0, 0.9 - u.t) : 0.92) * (0.6 + 0.4 * u.lit); if (g.globalAlpha > 0.01) {
-      const y = (i, d) => { const p = i / n * 2 - 1; return -h * Math.pow(Math.max(0, 1 - p * p), 0.6) * (0.82 + 0.18 * Math.sin(i * 0.9 - t * 7 * u.dir + d)); };
-      for (const [c, s, d] of front ? [['#2E79B8', 1, 0], ['#57A9DC', 0.72, 1.5]] : [['#215C96', 1, 2]]) { g.fillStyle = c; g.beginPath(); g.moveTo(-w, 4); for (let i = 0; i <= n; i++) g.lineTo((i / n * 2 - 1) * w, y(i, d) * s); g.lineTo(w, 4); g.fill(); }
-      if (front) { g.strokeStyle = '#EAF7FF'; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); for (let i = 0; i <= n; i++) g.lineTo((i / n * 2 - 1) * w, y(i, 0)); g.stroke(); } }
-    g.restore();
+  let im = null;
+  const wave = (g, u, m, frames, fps, t, wide, tall, shift, a) => {
+    const w = u.half * wide, h = w * H / W * tall, n = frames[Math.floor(t * fps + (u.i || 0) * 1.7) % frames.length], fade = u.st === 'dead' ? Math.max(0, 1 - u.t * 1.6) : 1; if (!im || fade <= 0) return;
+    g.save(); g.translate(Math.round(u.x + m.x), u.y + 14 + Math.min(0, m.y * 0.25)); g.scale(u.dir, 1); g.globalAlpha = fade * a; g.imageSmoothingEnabled = false; g.drawImage(im, n * W, 0, W, H, -w / 2 + shift * w, -h, w, h); g.restore(); g.imageSmoothingEnabled = true;
   };
   return {
     sink: 0.1,
-    async load() { if (meta) return; meta = {}; },
-    back: (g, u, m, t, k) => blob(g, u, m, t, k, false),
-    front(g, u, m, t, k, fx, dt, reduce) { blob(g, u, m, t, k, true); if (u.st !== 'dead' && !reduce && Math.random() < dt * (u.moving ? 26 : 7)) fx.spark(u.x + m.x - u.dir * u.half * (Math.random() - 0.2), u.y - u.L.tall * 0.2, 3, '#BFE6FF', 170, 0.5, 620); },
+    load: () => im || new Promise((ok) => { const i = new Image(); i.onload = () => { im = i; ok(); }; i.onerror = () => ok(); i.src = 'animals/splash.webp'; }),
+    bob: (u, t) => (u.st === 'dead' ? 0 : Math.sin(t * (u.moving ? 9 : 3.2) + (u.i || 0)) * (u.moving ? 7 : 3.5)),
+    back: (g, u, m, t) => { const go = u.moving || u.st === 'attack'; wave(g, u, m, go ? ROLL : CALM, go ? 13 : 5, t, 3.3, 0.95, -0.06, 0.72 + 0.28 * u.lit); },
+    front(g, u, m, t, k, fx, dt, reduce) {
+      wave(g, u, m, LOW, u.moving ? 7 : 2.5, t + 0.2, 3, 0.72, 0.03, 0.72 + 0.28 * u.lit);
+      if (u.st !== 'dead' && !reduce && Math.random() < dt * (u.moving ? 26 : 5)) fx.spark(u.x + m.x + u.dir * u.half * (Math.random() * 1.6 - 0.6), u.y - u.L.tall * 0.25, 3, '#D6F0FF', 170, 0.5, 620);
+    },
   };
 }

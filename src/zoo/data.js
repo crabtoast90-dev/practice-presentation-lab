@@ -1,5 +1,6 @@
 // Every number of the zoo loop (zoo.html): traits, animals, genes, cards, enemies, the fight and how it is shown.
 // The design is DESIGN.md in KellyNToast1/prototypes/2026-12-23-animal-genes-hand. Numbers may be tuned here; the shape may not.
+import { DRAWN } from './drawn.js';
 export const GRADES = ['C', 'B', 'A', 'S'];
 export const RARITY = ['Common', 'Uncommon', 'Rare', 'Epic'];
 export const STATS = [
@@ -114,19 +115,20 @@ export const LOOK = {
   dog: lk(142, 0.42, 0.9, 'dash', 'bite'), cat: lk(104, 0.4, 0.85, 'leap', 'claw'), goat: lk(152, 0.5, 1, 'dash', 'ram'), boar: lk(146, 0.46, 0.95, 'dash', 'ram'), horse: lk(232, 0.55, 1.1, 'dash', 'stomp', { speed: 480 }),
   eagle: lk(160, 0.6, 1.25, 'dive', 'claw', { fly: true, drawn: true, coat: [84, 58, 44], reach: 130, half: 48, chest: 62, top: 116 }), crab: lk(92, 0.5, 1, 'wind', 'claw'), lizard: lk(82, 0.42, 0.9, 'wind', 'ram'),
   frog: lk(86, 0.36, 0.8, 'leap', 'tongue', { drawn: true, coat: [122, 150, 58], reach: 78, half: 36, chest: 36, top: 78, hop: { period: 0.58, from: 0.35, to: 0.86 } }),
-  wolf: lk(158, 0.44, 0.9, 'dash', 'bite'), bear: lk(196, 0.56, 1.15, 'wind', 'claw', { speed: 340 }), bat: lk(120, 0.5, 1.05, 'dive', 'bite', { fly: true }), owl: lk(136, 0.56, 1.15, 'dive', 'claw', { fly: true }), bull: lk(196, 0.5, 1.05, 'dash', 'ram'), stag: lk(226, 0.5, 1.05, 'dash', 'ram', { speed: 470 }),
+  wolf: lk(158, 0.44, 0.9, 'dash', 'bite'), bear: lk(196, 0.56, 1.15, 'wind', 'claw', { speed: 340 }), bat: lk(196, 0.5, 1.05, 'dive', 'bite', { fly: true }), owl: lk(214, 0.56, 1.15, 'dive', 'claw', { fly: true }), bull: lk(184, 0.5, 1.05, 'dash', 'ram'), stag: lk(226, 0.5, 1.05, 'dash', 'ram', { speed: 470 }),
   turtle: lk(100, 0.6, 1.2, 'stomp', 'ram', { speed: 330 }), scorpion: lk(100, 0.48, 1, 'wind', 'sting'),
   cobra: lk(153, 0.62, 1.12, 'spit', 'venom', { drawn: true, coat: [150, 98, 66], ranged: true, bolt: 0.42, half: 72, reach: 110, chest: 44, top: 82, mouth: [48, 74] }),
-  shark: lk(150, 0.5, 1.05, 'dash', 'bite', { water: true }),
+  shark: lk(118, 0.5, 1.05, 'dash', 'bite', { water: true }),
   cheetah: lk(172, 0.42, 0.85, 'dash', 'claw', { drawn: true, coat: [214, 164, 100], speed: 520, reach: 135, half: 78, chest: 46, top: 82 }), lion: lk(184, 0.46, 0.95, 'leap', 'claw'),
   elephant: lk(276, 0.72, 1.4, 'stomp', 'stomp', { drawn: true, coat: [136, 128, 122], speed: 330, reach: 128, half: 118, chest: 96, top: 190 }), rhino: lk(208, 0.55, 1.1, 'dash', 'ram', { speed: 400 }),
-  crocodile: lk(112, 0.5, 1.05, 'dash', 'bite', { speed: 340 }), komodo: lk(112, 0.48, 1, 'dash', 'bite', { speed: 340 }), orca: lk(188, 0.52, 1.1, 'leap', 'bite', { water: true }),
-  tiger: lk(180, 0.44, 0.95, 'leap', 'claw'), polarbear: lk(212, 0.56, 1.15, 'wind', 'claw', { speed: 360 }), hippo: lk(196, 0.56, 1.15, 'wind', 'bite', { speed: 330 }), greatwhite: lk(186, 0.52, 1.1, 'leap', 'bite', { water: true }),
+  crocodile: lk(112, 0.5, 1.05, 'dash', 'bite', { speed: 340 }), komodo: lk(112, 0.48, 1, 'dash', 'bite', { speed: 340 }), orca: lk(158, 0.52, 1.1, 'leap', 'bite', { water: true }),
+  tiger: lk(180, 0.44, 0.95, 'leap', 'claw'), polarbear: lk(212, 0.56, 1.15, 'wind', 'claw', { speed: 360 }), hippo: lk(196, 0.56, 1.15, 'wind', 'bite', { speed: 330 }), greatwhite: lk(152, 0.52, 1.1, 'leap', 'bite', { water: true }),
 };
+for (const k of DRAWN) LOOK[k].drawn = true;
 export const SHOW = {   // the playback, in seconds and stage pixels
-  slots: [[470, 700], [330, 610], [285, 762], [135, 690], [165, 592]],   // where the blue side waits, front to back; red is mirrored
+  slots: [[405, 712], [262, 764], [318, 612], [108, 700], [146, 598]],   // where the blue side waits, the smallest animal in front; red is mirrored
   meet: 86, rowMin: 630, rowMax: 705,   // a pair meets this far on the target's side of the middle
   pre: { dash: 1.05, dive: 1.05, leap: 0.75, stomp: 0.75, wind: 0.65, spit: 0.7 },
-  answer: 0.24, next: 0.12, ko: 0.6, flurry: 0.16, walkOn: 1.3, venom: 0.6, end: 1.6, fast: 3.5,
+  pace: 1.3, answer: 0.2, next: 0.06, ko: 0.5, flurry: 0.16, walkOn: 1.3, venom: 0.6, end: 1.6, fast: 3.5,
   dim: 0.4, field: 0.12, zoom: 1.12, stop: { hit: 0.05, crit: 0.11, ko: 0.16 }, shake: { hit: 2.5, crit: 7, ko: 9 }, depth: [0.92, 1], depthY: [600, 760],
 };

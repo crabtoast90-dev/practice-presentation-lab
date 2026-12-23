@@ -1,0 +1,164 @@
+{
+ "unit": "owl",
+ "stand": 166,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/zoo/sheets/owl-idle-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4.0,
+   "height": 664,
+   "ms": [
+    90,
+    70,
+    70,
+    70,
+    80,
+    70,
+    70,
+    70
+   ],
+   "groundAt": 1.08,
+   "loop": 1
+  },
+  "move": {
+   "sheets": [
+    "hero/zoo/sheets/owl-move-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 664,
+   "ms": 62,
+   "groundAt": 1.08,
+   "loop": 1
+  },
+  "attack": {
+   "sheets": [
+    "hero/zoo/sheets/owl-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 664,
+   "hit": 3,
+   "ms": [
+    150,
+    110,
+    90,
+    60,
+    170,
+    130,
+    110,
+    100
+   ],
+   "dx": [
+    -16,
+    -8,
+    22,
+    46,
+    48,
+    34,
+    14,
+    0
+   ],
+   "up": [
+    14,
+    12,
+    -8,
+    -24,
+    -24,
+    -12,
+    -3,
+    0
+   ],
+   "groundAt": 1.08
+  },
+  "flinch": {
+   "sheets": [
+    "hero/zoo/sheets/owl-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4.3,
+   "height": 664,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -5,
+    -14,
+    -8,
+    0
+   ],
+   "up": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "groundAt": 1.08
+  },
+  "defeat": {
+   "sheets": [
+    "hero/zoo/sheets/owl-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 664,
+   "ms": [
+    80,
+    90,
+    90,
+    90,
+    110,
+    110,
+    100,
+    400
+   ],
+   "dx": [
+    -10,
+    -16,
+    -16,
+    -14,
+    -12,
+    -10,
+    -10,
+    -10
+   ],
+   "groundAt": [
+    1.08,
+    1.08,
+    1.08,
+    1.08,
+    "own",
+    "own",
+    "own",
+    "own"
+   ],
+   "up": [
+    0,
+    0,
+    -14,
+    -30,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

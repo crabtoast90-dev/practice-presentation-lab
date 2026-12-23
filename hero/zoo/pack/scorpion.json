@@ -1,0 +1,120 @@
+{
+ "unit": "scorpion",
+ "stand": 85,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/zoo/sheets/scorpion-idle-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4.0,
+   "height": 340,
+   "ms": [
+    260,
+    220,
+    260,
+    220
+   ],
+   "loop": 1
+  },
+  "move": {
+   "sheets": [
+    "hero/zoo/sheets/scorpion-move-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 340,
+   "ms": 55,
+   "loop": 1
+  },
+  "attack": {
+   "sheets": [
+    "hero/zoo/sheets/scorpion-attack-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 340,
+   "hit": 3,
+   "ms": [
+    110,
+    100,
+    70,
+    60,
+    150,
+    90,
+    80,
+    80
+   ],
+   "dx": [
+    -6,
+    -12,
+    8,
+    24,
+    27,
+    18,
+    7,
+    0
+   ]
+  },
+  "flinch": {
+   "sheets": [
+    "hero/zoo/sheets/scorpion-flinch-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 1,
+   "align": "cell",
+   "pitch": 4,
+   "height": 340,
+   "ms": [
+    50,
+    130,
+    80,
+    70
+   ],
+   "dx": [
+    -5,
+    -14,
+    -8,
+    0
+   ]
+  },
+  "defeat": {
+   "sheets": [
+    "hero/zoo/sheets/scorpion-defeat-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "align": "cell",
+   "pitch": 4,
+   "height": 340,
+   "ms": [
+    90,
+    90,
+    110,
+    130,
+    120,
+    100,
+    90,
+    400
+   ],
+   "dx": [
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6,
+    -6
+   ]
+  }
+ }
+}
