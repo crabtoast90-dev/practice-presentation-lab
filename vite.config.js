@@ -2,4 +2,4 @@ import { defineConfig } from 'vite';
 
 // Two pages: the lab (index.html) the 2D fight slice (fight.html) the battlefield test (battle.html) and the combined battle screen (arena.html) and the timed-press test (strike.html).
 // Relative base so the build works at https://<user>.github.io/<repo>/
-export default defineConfig({ base: './', assetsInclude: ['**/*.vrm'], build: { chunkSizeWarningLimit: 1500, rollupOptions: { input: { main: 'index.html', fight: 'fight.html', battle: 'battle.html', arena: 'arena.html', world: 'world.html', sprites: 'sprites.html', spritebattle: 'spritebattle.html', strike: 'strike.html', animals: 'animals.html', animalbattle: 'animalbattle.html' } } } });
+export default defineConfig({ base: './', assetsInclude: ['**/*.vrm'], build: { chunkSizeWarningLimit: 1500, rollupOptions: { input: { main: 'index.html', fight: 'fight.html', battle: 'battle.html', arena: 'arena.html', world: 'world.html', sprites: 'sprites.html', spritebattle: 'spritebattle.html', strike: 'strike.html', listen: 'listen.html', animals: 'animals.html', animalbattle: 'animalbattle.html' } } } });

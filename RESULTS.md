@@ -347,6 +347,11 @@ E, it builds (round 3) | 4.1 | not asked | ~$0.06 fal
 
 The listener is weak evidence: it gave B the same complaint Brian did, but it rated the tag team 10 where Brian heard two tracks fighting. Do not use it to judge whether two tracks fit together.
 
+Listening test (listen.html, 2026-12-23): a recorded fight with five combos and five different drops, two ways. Brian picked one long song: "Both sounded decent, but I think the narrative of the fight makes more sense as one long song". Cost ~$2.08 fal.
+- One long song (Lyria 3.5, $0.10): five drops with different melodies (likeness 0.21 to 0.56 on a scale where a repeat scores 0.7 to 0.9), one key.
+- Five songs in one tempo and matching keys, one per energy level: likeness 0.20 to 0.43.
+- Every join in both is within about 10 ms of the beat. The AI listener found the five songs less joined-up than the one song, but its scores swung from 7 to 2 on nearly the same file, so it was not used to decide.
+
 Brian on E (2026-12-23), 4.1:
 - "I actually liked the energy bar visualization you added and think this would be cool for gameplay, you could get more powerful as the energy escalates to match the music."
 - "The dimming of the music during the combo was too much and really hurt the feeling of the energy building/escalating."
@@ -370,3 +375,27 @@ Pose-swap heroes | 3.7
 Brian: repainted 3D, smooth: "I can't really tell the difference between this and Drawn Frames". Swordswoman: "Solid quality, the individual aesthetical design could be better (the character could be more appealing), but the quality is good." Drawn knights, smooth: "My biggest issue with the Smooth finish was the mages face, which looked very low personality, otherwise I thought it was generally on par and in some cases better than the pixel." Pose-swap heroes: 3.7 "because the sorceress animation/poses are poor".
 
 Verdict: **the sprite route passes.** Drawn frames cleared 4.0 in every version scored, and beat the pose-swap heroes on the same field (4.1 to 4.3 against 3.7). The 3D render alone does not pass. Repainted 3D matches drawn frames on the smooth knight but costs more tries, so drawn frames is the one to build with *(my read)*. What is left is character design, not the pipeline: the smooth mage's face and the swordswoman's appeal *(my read)*.
+
+## Animal sprite test (2026-12-23)
+
+Question: can the drawn-frame recipe make animal units that clear 4.0 on a battlefield, across five body shapes, with individuals of a species looking different? Pages: `animals.html` (side by side), `animalbattle.html` (5 against 5). fal spend $3.37 of $10, 48 calls.
+
+Animal | Tries per kept animation | Cost, reference and misses included | Fresh reviewer, before the last pass | Brian
+--- | --- | --- | --- | ---
+Cheetah (four legs, fast) | 1.2 | $0.48 | 4.0 | -
+Cheetah, smooth finish | 1.2 | $0.51 | 4.1 | -
+Elephant (large, heavy) | 1.4 | $0.65 | 3.7 | -
+Eagle (flyer) | 1.0 | $0.44 | 4.2 | -
+Spitting cobra (no legs, ranged) | 1.2, slither made in code | $0.50 | 3.9 | -
+Frog (very small, hops) | 1.0 | $0.41 | 4.2 | -
+Six cheetahs from one sprite | code | $0 | 4.0 | -
+Battlefield | - | $0.07 backdrop | 3.5 | -
+
+Effort: one agent session. The other $0.31 went on the three styles not picked.
+
+What fought back:
+- **Elephant walk.** The model would not draw clear leg swaps. Two tries, then a six-frame loop picked from both. Still a small hitch.
+- **Cobra slither.** Two tries drew random curves instead of a travelling wave. Made in code from one drawn frame, for free.
+- **Lying down.** "Rolls onto its side" drew a leaping pose with shut eyes. "Asleep on its belly, legs folded" worked at once.
+
+What we learned *(my read)*: gallop, flap, swoop, hop, tongue lash and spit all came out on the first try. The model draws every animal on the same pixel grid, so a big one shows chunkier pixels; the elephant's were split in code. Colours, patterns, size and the gold marker cost nothing per individual, once each sheet has a map of coat, marks and scarf.
