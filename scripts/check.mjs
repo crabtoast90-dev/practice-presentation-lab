@@ -702,7 +702,7 @@ async function strike(name, opts, touch) {
       summaries.push(`[${name}] strike: ${label}: ${n} combos, ${bigs} drops, ${(end.now / 1000).toFixed(0)} s, ${repeats} repeats, health left ${end.hero}, first press ${Math.round(Math.min(...waits))} to ${Math.round(Math.max(...waits))} ms after choosing`);
     }
     await start(`?test&noguide&v=${ver}`); for (let i = 0; i < 40 && (await S()).phase === 'choose'; i++) await combo('three', [null]); if ((await S()).over !== 'loss') fail(`${ver}: never pressing did not lose`);
-    if (await page.locator('#ver button').count() !== 2) fail(`${ver}: the picker should show G and H only`); await start(`?test&noguide&old&v=${ver}`); await click('[data-v=F]'); await adv(300); await page.waitForFunction(() => window.__game.state().phase === 'choose'); if ((await S()).rules.enemyHp !== D.flow2.F.rules.enemy.hp || (await page.locator('#barE u').count()) || (await page.locator('#energy b').count()) !== 5) fail(`switching from ${ver} to F kept its rules or meters`); }
+    if (await page.locator('#ver button').count() !== 3) fail(`${ver}: the picker should show G, H and I only`); await start(`?test&noguide&old&v=${ver}`); await click('[data-v=F]'); await adv(300); await page.waitForFunction(() => window.__game.state().phase === 'choose'); if ((await S()).rules.enemyHp !== D.flow2.F.rules.enemy.hp || (await page.locator('#barE u').count()) || (await page.locator('#energy b').count()) !== 5) fail(`switching from ${ver} to F kept its rules or meters`); }
   // H: help for a first fight. The tips show, follow what the player does, go for good after one fight or on Skip, and never catch a press; the road to the drop fills; the result card counts right
   if (part('polish')) {
     const vis = (q) => page.locator(q).isVisible(), forget = () => page.evaluate(() => localStorage.removeItem('strike.learned')).catch(() => {});
@@ -718,6 +718,31 @@ async function strike(name, opts, touch) {
     await start('?test&v=H&noguide'); const left = await page.evaluate(() => { document.querySelector('#ver [data-v=G]').click(); return window.__game.audioLog.filter((e) => e.tag === 'count' && !e.cancelled).length; }); if (left) fail(`H: ${left} count-in sounds would play on over G`);
     if (lost === 'lost') fail('H: a combo picked while she still walked back was wiped, the fight is stuck'); else if (!lost) fail('H: the walking-back test never met its case');
     await start('?test&v=G'); await adv(50); if (await vis('#tip') || await vis('#road') || await vis('#card')) fail('G shows something that belongs to H'); summaries.push(`[${name}] strike: H first fight: tips, road and card fine, ${whole} of ${n} combos on the card`);
+  }
+  // ---- version I: the drop streak. Drops in a row earn a move of 2, 3, 4, then 5; every blow is heard and seen on its beat; a lost drop starts the count again
+  if (part('streak')) { const G = strikeRules.rulesFor(D, 'I'), L = D.flow2.I, OK = { three: [0, 5, -5], five: [0, 0, 5, 0, -5] };
+    for (const [label, miss] of [['I perfect', []], ['I broken', [1, 4, 7, 10, 13]]]) { // miss = which of the big combos lose their last press
+      await start('?test&noguide&v=I'); let f = strikeRules.createFight(G), n = 0, bigs = 0, tiers = [], worst = 0, wraps = 0, wrong = 0; const from = await page.evaluate(() => window.__game.audioLog.length);
+      for (; n < 90 && (await S()).phase === 'choose'; n++) {
+        const id = n % 3 === 1 ? 'five' : 'three', s0 = await S(), big = s0.bigNow[id === 'three' ? 0 : 1]; let aims = [...OK[id]]; if (big && miss.includes(bigs++)) aims[aims.length - 1] = null;
+        const r = await combo(id, aims, null); if (!r) break; const res = strikeRules.resolveCombo(G, f, id, aims, r.big), T = r.times.at(-1); f = res.state;
+        for (let k = 0; k < 60 && !['choose', 'over'].includes((await S()).phase); k++) await adv(250);
+        const tier = r.big && res.complete && !f.over && f.chain >= 2 ? Math.min(5, f.chain) : 0, e = await page.evaluate(() => { const x = window.__game.log.encores || []; return { n: x.length, last: x.at(-1), blows: window.__game.audioLog.filter((a) => a.tag === 'encore' && !a.cancelled && (a.name === 'g_punch' || a.name === 'g_slam')).map((a) => a.ms) }; });
+        if (tier) { tiers.push(tier); const X = D.encore[tier], h = e.last.plan.hits; if (e.n !== tiers.length || e.last.tier !== tier) { fail(`${label} ${n}: ${tier} in a row did not bring its move`); break; }
+          if (h.length !== X.hits + 1 || h.reduce((a, b) => a + b.dmg, 0) !== X.damage || e.last.hits.length !== h.length) fail(`${label} ${n}: move ${tier} landed ${e.last.hits.length} of ${h.length} blows for ${h.reduce((a, b) => a + b.dmg, 0)}`);
+          h.forEach((b, i) => { const want = T + b.b * D.beatMs, seen = Math.abs(e.last.hits[i] - want), heard = Math.min(...e.blows.map((x) => Math.abs(x - want))); worst = Math.max(worst, seen, heard); }); f = strikeRules.streakMove(f, X.damage); }
+        else if (e.n !== tiers.length) fail(`${label} ${n}: a move came without a streak`);
+        const s = await S(); if (!f.over && s.hero !== f.hero) f = strikeRules.enemyTurn(G, f).state; if (tier && s.hero !== s0.hero) fail(`${label} ${n}: the enemy struck back during a streak move`);
+        if (s.enemy !== f.enemy || s.hero !== f.hero || s.stage !== f.part) fail(`${label} ${n}: page ${s.enemy}/${s.hero}/${s.stage}, rules ${f.enemy}/${f.hero}/${f.part}`); if (f.over !== 'win' && await page.locator('#streak i.on').count() !== Math.min(5, f.chain)) fail(`${label} ${n}: the streak shows ${await page.locator('#streak i.on').count()}, it is ${f.chain}`);
+      }
+      const jumps = await page.evaluate((k) => window.__game.audioLog.slice(k).filter((e) => e.name === 'section'), from); for (const j of jumps) if (!L.stages.some((x) => [`bar ${x.hold}`, `bar ${x.far}`].includes(j.block))) fail(`${label}: the song jumped to ${j.block}`);
+      if (worst > 20) fail(`${label}: a blow was ${worst.toFixed(0)} ms off its beat`); const end = await S(); if (label === 'I perfect' && (tiers.join() !== '2,3,4,5' || end.over !== 'win')) fail(`I: a perfect fight played moves ${tiers}, ${end.over}`);
+      if (label === 'I broken' && (end.stage <= 6 || end.over !== 'win' || tiers.some((x) => x !== 2) || tiers.length < 2)) fail(`I: a broken streak played moves ${tiers} and ended at drop ${end.stage}, ${end.over}`); await adv(600); if (label === 'I perfect') await shot(page, name, 'I-win');
+      summaries.push(`[${name}] strike: ${label}: ${n} combos, moves ${tiers.join(' ') || 'none'}, blows at most ${worst.toFixed(0)} ms off the beat, ${end.stage} drops, ${(end.now / 1000).toFixed(0)} s, ${end.over}, health left ${end.hero}`); }
+    // leaving in the middle of a move: nothing of it may stay on screen or sound on
+    await start('?test&noguide&v=I'); for (let n = 0; n < 40; n++) { await page.waitForFunction(() => window.__game.state().phase === 'choose'); await page.keyboard.press('1'); for (const t of (await S()).combo.times) { await adv(t - (await S()).now); await page.keyboard.press('Space'); } for (let k = 0; k < 40 && (await S()).phase !== 'choose' && !(await page.evaluate(() => window.__game.log.encores?.length)); k++) await adv(100); if (await page.evaluate(() => window.__game.log.encores?.length)) break; }
+    await adv(2100); await shot(page, name, 'I-move'); await page.keyboard.press('Space'); await click('[data-v=G]'); await adv(400); const left = await page.evaluate(() => ({ s: window.__game.audioLog.filter((e) => e.tag === 'encore' && !e.cancelled && e.ms > window.__game.state().now).length, sky: +document.getElementById('sky').style.opacity, g: document.querySelectorAll('.ghost').length, t: !document.getElementById('tally').hidden, row: !document.getElementById('streak').hidden }));
+    if (left.s || left.sky || left.g || left.t || left.row) fail(`I: leaving mid-move left something behind ${JSON.stringify(left)}`);
   }
   // ---- real time, real sound
   if (part('real')) {

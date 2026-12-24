@@ -5,12 +5,12 @@ export function rand(state) {
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
-export const createFight = (D, seed = D.seed) => ({ rng: seed, hero: D.hero.hp, enemy: D.enemy.hp, turn: 0, over: null, ...(D.power ? { energy: 0 } : D.parts ? { energy: D.startEnergy, part: 0 } : {}) });
+export const createFight = (D, seed = D.seed) => ({ rng: seed, hero: D.hero.hp, enemy: D.enemy.hp, turn: 0, over: null, ...(D.power ? { energy: 0 } : D.parts ? { energy: D.startEnergy, part: 0 } : {}), ...(D.chain ? { chain: 0, mark: D.enemy.hp } : {}) });
 // Version F fights by its own rules: a tougher enemy, and energy that makes every hit stronger.
-export const rulesFor = (D, version) => ('FGH'.includes(version) ? { ...D, ...D.flow2[version].rules, hero: { ...D.hero, ...D.flow2[version].rules.hero }, enemy: { ...D.enemy, ...D.flow2[version].rules.enemy } } : D);
+export const rulesFor = (D, version) => ('FGHI'.includes(version) ? { ...D, ...D.flow2[version].rules, hero: { ...D.hero, ...D.flow2[version].rules.hero }, enemy: { ...D.enemy, ...D.flow2[version].rules.enemy } } : D);
 // Version G: her health is six bars. An ordinary combo chips the one in play; the big combo's last blow takes the rest of it.
 function partDamage(D, state, id, big) {
-  const size = D.enemy.hp / D.parts, line = size * (D.parts - 1 - state.part), floor = line + (big ? 1 : size * D.chipFloor); let left = state.enemy;
+  const size = D.enemy.hp / D.parts, line = D.chain ? Math.max(0, state.mark - size) : size * (D.parts - 1 - state.part), /* what the next drop leaves */ floor = line + (big ? 1 : size * D.chipFloor); let left = state.enemy;
   return D.combos[id].damage.map((d, k, a) => { const n = big && k === a.length - 1 ? left - line : Math.min(Math.max(Math.min(2, left - line - 1), Math.floor(left - floor)), Math.round(d * (big ? D.big : D.chip))); left -= n; return n; });
 }
 export const damageOf = (D, state, id, big = false) => D.parts ? partDamage(D, state, id, big) : D.combos[id].damage.map((d) => (D.power ? Math.round(d * D.power[state.energy]) : d));
@@ -40,11 +40,13 @@ export function resolveCombo(D, state, id, presses, big = false) {
   const complete = landed(verdicts[dmg.length - 1]);
   if (D.power && (complete || !s.over)) s.energy = Math.min(D.power.length - 1, Math.max(0, state.energy + (complete ? 1 : -1))); // only the player moves it
   if (D.parts) { // ordinary: a finish adds energy, a miss earns none. Big: a finish spends it all and breaks a bar, a miss costs one
-    if (big) { s.energy = complete ? 0 : D.need - 1; if (complete) s.part++; }
+    if (big) { s.energy = complete ? 0 : D.need - 1; if (complete) s.part++; if (D.chain) { s.chain = complete ? state.chain + 1 : 0; if (complete) s.mark = s.enemy; } }
     else if (complete) s.energy = Math.min(D.need, state.energy + 1);
   }
   return { state: s, verdicts, total, complete };
 }
+// Version I: the move earned by drops in a row. It always lands in full.
+export function streakMove(state, damage) { const enemy = Math.max(0, state.enemy - damage); return { ...state, enemy, mark: enemy, chain: state.chain >= 5 ? 0 : state.chain, over: enemy ? null : 'win' }; }
 export function enemyTurn(D, state) {
   const s = { ...state };
   const [lo, hi] = D.enemy.damage;

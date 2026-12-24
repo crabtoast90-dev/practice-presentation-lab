@@ -125,3 +125,9 @@ Can we make a planet reveal that looks great, with generated video of the world'
 - [x] **P4. Star map, twelve reveals, naming, postcards, atlas, settling three.**
 - [x] **P5. Fresh reviewer on every clip,** and one more pass on its notes.
 - [x] **P6. Brian scored (4.8 overall, legendary and rare 5.0, common 4.4):** look (one decimal) for the legendary, rare and common reveals; whether he wanted the next one; whether clips and globes match; the ruins.
+
+## The drop streak, Strike version I (Brian, 2026-12-24)
+A choreographed move for 2, 3, 4 and 5 drops in a row, growing in power and ceremony. Page `strike.html` (version I; G and H unchanged).
+- [x] **I1. Four moves on the song's own accents,** picture and sound, laptop and phone.
+- [x] **I2. Balance** (`npm run sim`) and its own check (`--part=streak`).
+- [ ] **I3. Brian scores fun (one decimal),** against G's 4.7: does the streak make you play for it, and does five feel worth it?

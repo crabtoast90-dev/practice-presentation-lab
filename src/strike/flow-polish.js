@@ -4,8 +4,8 @@
 // clash. Full energy lets the song walk into its own build; the big combo rides it and its last blow lands with the drop.
 import { gate, choose, toDrop } from './song-path.js';
 import NOTES from './song-notes.json';
-export function createPolishedSong(D, A, now, P) {
-  const G = D.flow2.H, X = D.polish, held = (at) => NOTES[Math.min(NOTES.length - 1, Math.max(0, Math.floor((pos(Math.max(at, A.now())) + 0.02 - G.fromBar) * 2)))], bar = A.bar; let skips = 0, stage = 0, energy = 0, big = null, live = null, high = false, over = false, repeats = 0, through = false; // through = the song passed this stage's door for a reason
+export function createPolishedSong(D, A, now, P, key = 'H') {
+  const G = D.flow2[key], X = D.polish, held = (at) => NOTES[Math.min(NOTES.length - 1, Math.max(0, Math.floor((pos(Math.max(at, A.now())) + 0.02 - G.fromBar) * 2)))], bar = A.bar; let skips = 0, stage = 0, energy = 0, big = null, live = null, high = false, over = false, repeats = 0, through = false; // through = the song passed this stage's door for a reason
   const beatT = (c, b) => A.toAudio(c.t0 + b * D.beatMs), pos = (t = A.now()) => G.fromBar + A.songAt(t) / 4;
   const worn = {}; let extras = [], booked = []; const book = (e) => { booked.push(e); return e; }; // booked = count-in, victory phrase, breaking bar: taken back when a new fight starts
   function quiet() { A.drop([...extras, ...booked], 0); extras = []; booked = []; A.plain(); }
@@ -58,24 +58,36 @@ export function createPolishedSong(D, A, now, P) {
     if (stage >= G.stages.length) return scratch();
     // the song only turns back if it already went through on the strength of this combo: a missed last press is known just after its beat
     const p = pos(), s = G.stages[stage], line = A.nextBar(A.now()) - bar;
-    if (p >= s.drop || (p >= s.build && p < s.build + 0.6 && !full())) go(s.hold, line);
+    if (gate(G, stage, p).kind !== 'wrap' && (p >= s.drop || (p >= s.build && p < s.build + 0.6 && !full()))) go(s.hold, line);
     scratch();
   }
   // just before a door or a drop: go on, or repeat the groove. A combo whose last press lands exactly there gets the benefit of the doubt.
   function tick() {
     const t = A.now(), p = pos(t); if (over || stage >= G.stages.length) { if (p > G.toBar - 2) high = false; return; }
-    const door = G.stages[stage].build; if (p >= door && !through) { if (full()) through = true; else { repeats++; go(G.stages[stage].hold, t - (p - door) * bar); return; } } // a stuck frame slept through the door
+    const door = G.stages[stage].build; if (p >= door && !through && gate(G, stage, p).kind !== 'wrap') { if (full()) through = true; else { repeats++; go(G.stages[stage].hold, t - (p - door) * bar); return; } } // a stuck frame slept through the door
     const g = gate(G, stage, p, repeats); const left = (g.at - p) * bar; if (high && p > (G.stages[stage - 1]?.drop ?? 0) + 7.9) high = false;
     if (left > 0.1) return; const at = t + left, ends = live && Math.abs(beatT(live, live.def.beats.at(-1)) - at) < 0.05;
+    if (g.kind === 'wrap') { repeats = 0; return go(g.back, at); }
     if (g.kind === 'door' ? full() || (ends && energy + 1 >= G.need) : big && ends) { through = true; return; }
     repeats = g.kind === 'door' ? repeats + 1 : 0; go(g.back, at);
   }
   // after an ordinary combo, does the enemy still have time for her turn before the big one has to start?
   const staggered = (t) => full() && stage < G.stages.length && beatsToDrop(A.toAudio(t)) < G.enemyBeats + G.rideBeats && !over;
+  // Version I: the sounds of a streak move, all booked at once on the song's own beats. Every blow plays a note the song is holding, climbing to the last one
+  function encore(plan, tier, T, wins) {
+    over = wins; const X = D.encore[tier], K = G.kit, at0 = A.toAudio(T), at = (b) => at0 + b * A.beat, n = plan.hits.length - 1, v = X.loud, pick = (pc, w) => { let m = Math.round(w) - 6; while (m % 12 !== pc) m++; return m; };
+    const put = (name, b, gain, o = {}) => at(b) > A.now() && book(A.play(name, { when: at(b), gain, vary: false, tag: 'encore', ...o })), sing = (voice, midi, b, gain, dur) => at(b) > A.now() && book(A.note(voice, midi, { when: at(b), gain, dur, tag: 'encore' }));
+    put('e_riser', plan.first - Math.min(4, plan.first - 0.5), 0.3 * v, { dur: Math.min(4, plan.first - 0.5) * A.beat }); put('swing', 1, 0.4);
+    plan.hits.forEach((h, i) => { const pcs = held(at(h.b)), f = i / n;
+      if (h.last) { put('g_slam', h.b, K.slam * v); put('crash', h.b, 0.6); put('finisher2', h.b, 0.5 * v); put('e_boom', h.b, 0.75 * v); put('g_punch', h.b, K.punch * v); [60, 72, 84].forEach((w, j) => { const pc = pcs[j % pcs.length]; sing('saw', pick(pc, w), h.b, 0.62 * v, 1.1); if (tier >= 3) sing('choir', pick(pc, w), h.b, 0.5 * v, 1.8); }); return; }
+      put('g_punch', h.b, K.punch * v * (0.75 + 0.25 * f)); put('g_clap', h.b, K.clap * v * (0.6 + 0.4 * f)); put('impact' + (1 + (i % 3)), h.b, 0.3 * v); put('e_zap' + (1 + Math.min(2, Math.floor(3 * f))), h.b, G.zap); sing('saw', pick(pcs[0], K.climb[0] + (K.climb[1] - K.climb[0]) * f), h.b, K.stab * v, K.dur); sing('pluck', pick(pcs[0], K.climb[0] + 12 + (K.climb[1] - K.climb[0]) * f), h.b, K.stab, K.dur); });
+    const L = plan.last; if (tier >= 3) { for (const [b, hz] of [[2, 110], [1, 260], [0.5, 400]]) A.mix({ high: hz }, at(L - b), 0.1); A.mix({ high: 20 }, at(L), 0.003); } A.mix({ f_long: 0.42 }, at(L - (tier === 2 ? 0.75 : 1.25)), 0.05); A.mix({ f_long: 1 }, at(L) - 0.004, 0.002); // the low end holds its breath with her, then all of it lands
+    const roll = tier >= 4 ? [2, 1.5, 1, 0.75, 0.5, 0.375, 0.25, 0.125] : [1, 0.75, 0.5, 0.25]; roll.forEach((b, i) => put('e_snare', L - b, G.fill * v * (0.5 + (0.6 * i) / roll.length))); high = true;
+  }
   // the winning blow is the song's last drop; when the banner lands, a short phrase climbs the notes the song is holding, on its beat
   function sting(at) { const pcs = held(at), up = [0, 1, 2, 3, 4].map((i) => { let m = 60 + i * 5; while (!(pcs.length > 1 ? pcs : [pcs[0], (pcs[0] + 7) % 12]).includes(m % 12)) m++; return m; }); for (const [b, i] of X.ends.sting) for (const [v, d, g] of [['saw', 0, 1], ['pluck', 12, 1.2], ['saw', -12, 0.7]]) book(A.note(v, up[i] + d, { when: at + b * A.beat, gain: X.ends.stingGain * g * (i === 4 ? 1.2 : 0.8), dur: i === 4 ? 0.9 : 0.18, tag: 'sting' })); book(A.play('crash', { when: at + 2 * A.beat, gain: 0.45 })); book(A.play('g_slam', { when: at + 2 * A.beat, gain: 0.55, vary: false })); }
   function wind() { over = true; high = false; A.drop(extras, 0); A.windDown(X.ends.windMs / 1000); }
   const lament = () => { for (const m of [41, 53, 56, 60]) A.note('choir', m + 12, { gain: 0.32, tag: 'loss' }); A.play('g_slam', { gain: 0.45, vary: false }); }; // F minor, the song's home chord
   const finale = (win) => { over = true; A.drop(extras, 0); if (!win) { high = false; A.mix({ f_long: 0.35, high: 300 }, 0, 0.3); } };
-  return { toDrop: left, get energy() { return energy; }, steps: G.need, get stage() { return stage; }, get ready() { return full(); }, kit: G.kit, get high() { return high; }, get pos() { return pos(); }, bigNow: (id, t) => full() && pick(D.combos[id], t).big, staggered, who: 0, band: false, arrangement: 'straight', quiet, reset, open, plan, start, hit, fail, finale, sting, wind, lament, tick };
+  return { toDrop: left, get energy() { return energy; }, steps: G.need, get stage() { return stage; }, get ready() { return full(); }, kit: G.kit, get high() { return high; }, get pos() { return pos(); }, bigNow: (id, t) => full() && pick(D.combos[id], t).big, staggered, who: 0, band: false, arrangement: 'straight', get drop() { return G.stages[stage - 1]?.drop; }, encore, quiet, reset, open, plan, start, hit, fail, finale, sting, wind, lament, tick };
 }

@@ -40,3 +40,16 @@ Written by `npm run sim` (2,000 fights a row). You win by emptying the enemy's h
 | sloppy | Sunfall Rush | 0% | 0 to 45% yes | 5.0 | 31.8 | 0.3 | 40.5 | 0 |
 | mashing | Dawnbreak | 0% | 0 to 5% yes | 4.1 | 30.4 | 0.0 | 37.5 | 0 |
 | mashing | Sunfall Rush | 0% | 0 to 5% yes | 4.9 | 30.4 | 0.0 | 44.9 | 0 |
+
+## Version I (H plus the drop streak; twice the health, a move for 2, 3, 4 and 5 drops in a row)
+
+| Player | Uses only | Wins | Target, met | Minutes | Combos | Drops landed | Times the song repeats a phrase | Health left | Moves a fight: 2 / 3 / 4 / 5 in a row |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| perfect | Dawnbreak | 100% | 100 to 100% yes | 2.5 | 16.0 | 5.0 | 4.0 | 168 | 1.00 / 1.00 / 1.00 / 1.00 |
+| perfect | Sunfall Rush | 100% | 100 to 100% yes | 2.5 | 14.0 | 5.0 | 4.0 | 176 | 1.00 / 1.00 / 1.00 / 1.00 |
+| good | Dawnbreak | 98% | 80 to 100% yes | 3.3 | 21.9 | 5.7 | 7.2 | 124 | 1.33 / 1.08 / 0.81 / 0.52 |
+| good | Sunfall Rush | 89% | 80 to 100% yes | 4.2 | 26.0 | 5.9 | 12.6 | 90 | 1.49 / 1.05 / 0.67 / 0.30 |
+| sloppy | Dawnbreak | 0% | 0 to 45% yes | 4.6 | 33.6 | 1.5 | 27.9 | 0 | 0.23 / 0.04 / 0.01 / 0.00 |
+| sloppy | Sunfall Rush | 0% | 0 to 45% yes | 5.0 | 31.8 | 0.3 | 40.5 | 0 | 0.01 / 0.00 / 0.00 / 0.00 |
+| mashing | Dawnbreak | 0% | 0 to 5% yes | 4.1 | 30.4 | 0.0 | 37.5 | 0 | 0.00 / 0.00 / 0.00 / 0.00 |
+| mashing | Sunfall Rush | 0% | 0 to 5% yes | 4.9 | 30.4 | 0.0 | 44.9 | 0 | 0.00 / 0.00 / 0.00 / 0.00 |

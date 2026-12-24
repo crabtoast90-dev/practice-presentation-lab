@@ -1,7 +1,7 @@
 // Strike test: the fight's flow. Reads presses, asks the rules (sim.js) for every verdict, tells the picture (view.js) and
 // the sound (audio.js). Version A plays the band and the effects side by side. Version B ties them together with four ideas.
 import { STRIKE as D } from './data.js';
-import { createFight, judge, landed, resolveCombo, enemyTurn, rulesFor, damageOf } from './sim.js';
+import { createFight, judge, landed, resolveCombo, enemyTurn, rulesFor, damageOf, streakMove } from './sim.js';
 import { createAudio } from './audio.js';
 import { createView } from './view.js';
 import { createFlow } from './flow.js';
@@ -10,18 +10,20 @@ import { createStraightSong } from './flow-straight.js';
 import { createPolishedSong } from './flow-polish.js';
 import { createPolish } from './polish.js';
 import { createHud } from './hud.js';
+import { planMove, tierOf } from './encore.js';
 
 const Q = new URLSearchParams(location.search), TEST = Q.has('test'), $ = (id) => document.getElementById(id);
 let virtual = 0, pausedAt = null, pausedFor = 0, frameMs = 1000 / 60;
 const now = () => (TEST ? virtual : (pausedAt ?? performance.now()) - pausedFor);      // ms; stops while the page is hidden
-const P = createPolish(Q, () => version === 'H');                                          // version H's switches; all off in every other version
+const isH = () => version === 'H' || version === 'I'; // I = H plus the drop streak
+const P = createPolish(Q, isH);                                          // version H's switches; all off in every other version
 const A = createAudio(D, { silent: TEST, clock: now, P });
-const V = createView(D, now, P), flow = createFlow(D, A, now), long = createLongSong(D, A, now), straight = createStraightSong(D, A, now), polished = createPolishedSong(D, A, now, P); let W = flow; // W = the music rules in force: flow for versions C to E, long for F, straight for G
+const V = createView(D, now, P), flow = createFlow(D, A, now), long = createLongSong(D, A, now), straight = createStraightSong(D, A, now), polished = createPolishedSong(D, A, now, P), streaky = createPolishedSong(D, A, now, P, 'I'); let W = flow; // W = the music rules in force: flow for versions C to E, long for F, straight for G
 const on = Object.fromEntries(D.ideas.map((i) => [i.id, true]));
 const asked = Q.get('ideas'); if (asked !== null) for (const i of D.ideas) on[i.id] = asked.split(',').includes(i.id);
 let version = D.versions.some(([v]) => v === Q.get('v')) ? Q.get('v') : asked !== null ? 'B' : D.startOn;
 let tag = Q.has('tag'); // version D: a partner takes every other turn
-const flows = () => 'CDEFGH'.includes(version), own = () => 'DEFGH'.includes(version), through = () => 'GH'.includes(version); // own = her electronic song
+const flows = () => 'CDEFGHI'.includes(version), own = () => 'DEFGHI'.includes(version), through = () => 'GHI'.includes(version); // own = her electronic song
 let active = null; // a combo keeps the ideas it started with; a button pressed meanwhile counts from the next one
 const idea = (id) => version === 'B' && (active || on)[id];
 const onTheBeat = () => flows() || idea('beat');
@@ -131,10 +133,20 @@ function fail(c, k, v) {
 let shown = G.enemy.hp;
 const bars = () => V.bars(Math.max(0, fight.hero) / G.hero.hp, Math.max(0, shown) / G.enemy.hp, [version === 'D' && (tag || W.who) ? D.tag.name : D.hero.name, D.enemy.name]);
 
+async function won(mine) { A.play('ko', { gain: 0.9 }); V.fall('enemy'); await sleep(750); if (mine !== session) return; V.home(false); await sleep(D.flow.koMs - 750); if (mine === session) await end('win', mine); }
 async function finish(c, mine) {
-  const r = resolveCombo(G, fight, c.id, c.presses, c.big); fight = r.state; shown = fight.enemy; bars(); hint('');
+  const r = resolveCombo(G, fight, c.id, c.presses, c.big); const before = fight; fight = r.state; shown = fight.enemy; bars(); hint('');
   log.combos.at(-1).total = r.total; log.combos.at(-1).complete = r.complete; hud.finished(c, r.complete);
-  if (fight.over === 'win') { await sleep(r.complete ? 620 : 250); if (mine !== session) return; A.play('ko', { gain: 0.9 }); V.fall('enemy'); await sleep(750); if (mine !== session) return; V.home(false); await sleep(D.flow.koMs - 750); if (mine === session) await end('win', mine); return; }
+  if (G.chain && c.big) V.streak(Math.min(5, fight.chain), before.chain > 0 && !r.complete);
+  if (fight.over === 'win') { await sleep(r.complete ? 620 : 250); if (mine === session) await won(mine); return; }
+  // version I: two or more drops in a row. She takes the bars after the drop for herself, and the enemy is too dazed to answer
+  const tier = c.big && r.complete ? tierOf(G, fight.chain) : 0;
+  if (tier) {
+    const T = c.times.at(-1), plan = planMove(D.encore[tier], W.drop); fight = streakMove(fight, plan.total); W.encore(plan, tier, T, fight.over === 'win'); (log.encores ??= []).push({ tier, T, drop: W.drop, plan, hits: [] });
+    await V.encore.play(plan, tier, T, until, () => mine === session, (n) => { shown = Math.max(fight.enemy, shown - n); log.encores.at(-1).hits.push(now()); bars(); }); if (mine !== session) return; shown = fight.enemy; bars(); if (!fight.chain) V.streak(0);
+    if (fight.over === 'win') { await won(mine); return; }
+    phase = 'choose'; ideasNow(); controls(); return;
+  }
   if (idea('motif') && !idea('build')) A.mix(S.full, r.complete ? A.now() + 0.9 : 0, 0.15);
   const quick = through() && W.staggered(now() + D.flow.afterFinishMs) ? D.flow2.G.quickMs : 0; // the build is on: no time for her turn
   await sleep(quick ? quick * 0.4 : r.complete ? D.flow.afterFinishMs - 700 : D.flow.afterMissMs - 400); if (mine !== session) return;
@@ -157,7 +169,7 @@ async function finish(c, mine) {
 function ideasNow() { const was = idea('build'); active = null; if (was !== idea('build')) A.mix(idea('build') ? S.between : S.full, 0, 0.05); }
 async function end(kind, mine) {
   const ends = P.on('ends'); if (ends && kind === 'win') { const at = A.nextBar(A.now() + 0.05, 2); W.sting(at); await until(A.toHeard(at)); if (mine !== session) return; } else if (ends) W.lament();
-  phase = 'over'; if (flows() && !(ends && kind === 'loss')) W.finale(kind === 'win'); log.fights++; V.banner(kind, kind === 'win' ? 'Victory' : 'Defeat'); if (version === 'H') hud.result(kind, log.combos.slice(log.combos.findLastIndex((x) => x.first)), G.parts); if (!(kind === 'win' && (flows() || idea('build')))) A.play(kind, { gain: 0.8 }); if (idea('build')) A.mix(kind === 'win' ? S.chorus : S.afterMiss, 0, 0.1); controls(); }
+  phase = 'over'; if (flows() && !(ends && kind === 'loss')) W.finale(kind === 'win'); log.fights++; V.banner(kind, kind === 'win' ? 'Victory' : 'Defeat'); if (isH()) hud.result(kind, log.combos.slice(log.combos.findLastIndex((x) => x.first)), G.parts, G.chain); if (!(kind === 'win' && (flows() || idea('build')))) A.play(kind, { gain: 0.8 }); if (idea('build')) A.mix(kind === 'win' ? S.chorus : S.afterMiss, 0, 0.1); controls(); }
 
 const mood = () => through() ? V.mood(fight.over === 'win' || shown <= 0 ? W.steps : W.energy, W.steps, W.ready ? 'Full' : '', 1.6 * W.stage) : V.mood(W.energy === null ? null : fight.over === 'win' || shown <= 0 ? W.steps + 1 : W.energy, W.steps + 1, W.power ? `Power x${W.power}` : ''); // the energy meter and the stage light
 // who is fighting: her colours follow the music she fights to
@@ -165,8 +177,8 @@ const looks = () => V.setLook(own() && !W.who ? D.looks.neon : null, version ===
 async function restart() {
   if (!A.ownReady(version)) { phase = 'loading'; controls(); $('hint').textContent = own() ? 'Loading her track' : 'Loading the song'; $('hint').classList.add('on'); const mine = ++session, tell = through() && setInterval(() => { $('hint').textContent = `Loading her song ${Math.round(100 * A.songIn)}%`; }, 100); const ok = await A.loadOwn(version).then(() => true, (e) => { console.warn(e.message); return false; }); clearInterval(tell); if (mine !== session) return; hint('');
     if (!ok) { A.stopSong(); phase = 'over'; controls(); $('hint').textContent = 'The song did not load. Press the button to try again.'; $('hint').classList.add('on'); return; } }
-  polished.quiet(); session++; for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
-  G = rulesFor(D, version); W = version === 'F' ? long : version === 'G' ? straight : version === 'H' ? polished : flow; P.apply(); fight = createFight(G); shown = G.enemy.hp; V.unride(); V.reset(); V.notches(G.parts || 0); bars(); hint('');
+  polished.quiet(); streaky.quiet(); session++; for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
+  G = rulesFor(D, version); W = version === 'F' ? long : version === 'G' ? straight : version === 'H' ? polished : version === 'I' ? streaky : flow; P.apply(); fight = createFight(G); if (G.chain) fight.chain = Math.min(4, Math.max(0, +Q.get('streak') || 0)); /* ?streak=4: start as if four drops were landed, to see a move sooner */ shown = G.enemy.hp; V.unride(); V.reset(); V.notches(G.parts || 0); V.streak(G.chain ? fight.chain : null); bars(); hint('');
   W.reset(flows() ? version : null); looks(); mood(); bars();
   const lead = flows() ? W.open() : 0; if (lead) { phase = 'count'; controls(); const mine = session; V.count?.(lead); await sleep(lead); if (mine !== session) return; } else if (!flows()) A.playFrom(0, A.now() + 0.05), A.mix(idea('build') ? { ...S.between, melody: 0 } : S.full, 0, 0.02);
   phase = 'choose'; foughtAt = now(); hud.start(); controls();
@@ -193,10 +205,10 @@ $('ver').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.da
 $('ideas').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.i; on[id] = !on[id]; if (id === 'build' && phase === 'choose' && version === 'B') A.mix(on.build ? S.between : S.full, 0, 0.05); controls(); };
 // A to F are finished rounds of the test: off the picker (Brian, 2026-12-23), still there by link (?v=D, or ?old for all of them)
 const OLD = Q.has('old') || !through();
-$('ver').innerHTML = D.versions.filter(([v]) => OLD || 'GH'.includes(v)).map(([v, n]) => `<button data-v="${v}" class="cond">${v}<small>${n}</small></button>`).join('');
+$('ver').innerHTML = D.versions.filter(([v]) => OLD || 'GHI'.includes(v)).map(([v, n]) => `<button data-v="${v}" class="cond">${v}<small>${n}</small></button>`).join('');
 $('tag').onclick = () => { tag = !tag; controls(); bars(); }; // counts from the end of this turn
 // version H's switches: a small panel, one line each
-P.changed(() => { $('polishB').hidden = version !== 'H'; $('polishB').textContent = `Polish ${P.count()}/${P.list.length}`; if (version !== 'H') $('polish').hidden = true; for (const b of $('polish').querySelectorAll('[data-p]')) b.setAttribute('aria-pressed', P.get(b.dataset.p)); });
+P.changed(() => { $('polishB').hidden = !isH(); $('polishB').textContent = `Polish ${P.count()}/${P.list.length}`; if (!isH()) $('polish').hidden = true; for (const b of $('polish').querySelectorAll('[data-p]')) b.setAttribute('aria-pressed', P.get(b.dataset.p)); });
 $('polish').innerHTML = `<div class="ph"><b class="cond">Polish</b><span>Everything off is version G.</span><button data-all="1">All on</button><button data-all="0">All off</button><button data-x aria-label="Close">Close</button></div><div class="pl">${P.list.map((s) => `<button data-p="${s.id}"><b>${s.name}</b><span>${s.what}</span></button>`).join('')}</div>`;
 $('polishB').onclick = () => { $('polish').hidden = !$('polish').hidden; };
 $('polish').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if ('x' in b.dataset) $('polish').hidden = true; else if (b.dataset.all) P.set('all', b.dataset.all === '1'); else { P.set(b.dataset.p, !P.get(b.dataset.p)); if (b.dataset.p === 'guide' && P.get('guide')) hud.relearn(); } }; // switching the tips on again shows them again
@@ -205,7 +217,7 @@ $('pick').onclick = (e) => { const b = e.target.closest('button'); if (!b) retur
 const stamp = (e) => { if (TEST) return now(); const t = e.timeStamp; return (Math.abs(performance.now() - t) < 250 ? t : performance.now()) - pausedFor; };
 addEventListener('keydown', (e) => {
   if (e.code === 'Space') { e.preventDefault(); if (e.repeat) return; if (phase === 'gate') go(); else press(stamp(e)); }
-  else if (e.repeat && version === 'H') return;
+  else if (e.repeat && isH()) return;
   else if (e.code === 'Digit1' || e.code === 'Numpad1') start('three'); else if (e.code === 'Digit2' || e.code === 'Numpad2') start('five');
   else if (e.code === 'Enter' && phase === 'over') restart();
 });
@@ -223,13 +235,13 @@ function step(dt) {
   const c = combo; if (phase === 'combo' && c && !c.ended && t >= calmAt && t > c.times[c.k] + D.press.halfWindowMs + (TEST ? 0 : touch ? D.press.graceTapMs : D.press.graceKeyMs)) { c.presses[c.k] = null; c.verdicts[c.k] = 'missed'; log.presses.push({ k: c.k, ms: null, v: 'missed', t, combo: log.combos.length - 1 }); fail(c, c.k, 'missed'); }
   for (const w of [...waits]) { w.each?.(); if (t >= w.t) { waits.splice(waits.indexOf(w), 1); w.res(); } }
   if (through()) { for (const b of $('pick').querySelectorAll('[data-c]')) b.classList.toggle('ride', phase === 'choose' && W.bigNow(b.dataset.c, t)); }
-  hud.frame({ version, phase, t, t0: foughtAt, combo, energy: W.energy, need: W.steps, drop: W.toDrop?.(t) ?? null, beat: version === 'H' ? A.songAt(A.toAudio(t)) : 0, square: V.square, tall: V.tall, bigNow: through() && phase === 'choose' && ['three', 'five'].some((id) => W.bigNow(id, t)) });
+  hud.frame({ version, phase, t, t0: foughtAt, combo, energy: W.energy, need: W.steps, drop: W.toDrop?.(t) ?? null, chain: fight.chain, beat: isH() ? A.songAt(A.toAudio(t)) : 0, square: V.square, tall: V.tall, bigNow: through() && phase === 'choose' && ['three', 'five'].some((id) => W.bigNow(id, t)) });
   V.frame(dt, TEST ? 0 : frameMs * D.press.lookAheadFrames, onTheBeat() && !['gate', 'opening', 'loading'].includes(phase) ? A.songAt(A.toAudio(t)) : null, own() && W.high);
 }
 let lastT = 0;
 // version H: a phone can take the sound away in the middle of a fight (a call, another app). The fight then waits, and your next tap brings both back
 let quietAt = null, waiting = false, kept = null; // the page clock goes back to the moment the sound died, and is trued up against the song once it runs again
-function soundLost(t) { if (waiting || version !== 'H' || !P.on('steady') || ['gate', 'opening', 'loading', 'over'].includes(phase) || A.live) { quietAt = null; return; } if ((quietAt ??= t) + 200 > t) return; waiting = true; pausedAt = quietAt; kept = A.state().K; A.pause(); $('wait').hidden = false; }
+function soundLost(t) { if (waiting || !isH() || !P.on('steady') || ['gate', 'opening', 'loading', 'over'].includes(phase) || A.live) { quietAt = null; return; } if ((quietAt ??= t) + 200 > t) return; waiting = true; pausedAt = quietAt; kept = A.state().K; A.pause(); $('wait').hidden = false; }
 async function soundBack() { if (!waiting) return; await A.unlock(); if (!waiting || !A.live) return; waiting = false; quietAt = null; $('wait').hidden = true; A.resume(); pausedFor += performance.now() - pausedAt; pausedAt = null; const mine = session; setTimeout(() => { if (mine !== session || waiting || pausedAt !== null || kept === null) return; const off = (A.state().K - kept) * 1000; if (Math.abs(off) < 120) pausedFor -= off; kept = null; A.fresh(); }, 250); }
 for (const e of ['pointerup', 'keydown', 'touchend']) addEventListener(e, () => { if (waiting) soundBack().catch(() => {}); });
 function loop(ts) { requestAnimationFrame(loop); const dt = Math.min(100, ts - lastT); lastT = ts; if (pausedAt !== null) return; soundLost(performance.now()); if (pausedAt !== null) return; frames++; if (dt > 50) slow++; if (dt > 3 && dt < 40) frameMs += (dt - frameMs) * 0.05; step(dt); }

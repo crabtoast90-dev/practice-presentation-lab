@@ -76,7 +76,7 @@ export const STRIKE = {
   },
 
   // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
-  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished']], startOn: 'H',
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished'], ['I', 'Drop streak']], startOn: 'I',
   tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
   looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
   flow2: {
@@ -151,6 +151,19 @@ export const STRIKE = {
 
 // Version H plays by version G's numbers; the polish has its own (each group is one switch in polish.js).
 STRIKE.flow2.H = STRIKE.flow2.G;
+// Version I = H plus the drop streak: land big combos in a row and she performs a move of her own in the bars after the drop.
+// Her health is 12 bars. A drop breaks one; the moves break 1, 2, 3 and 6. After the song's sixth drop it goes back to an earlier groove (bar 99 to 59), so the fight can go on.
+{ const G = STRIKE.flow2.G, [, , , , five, six] = G.stages;
+  STRIKE.flow2.I = { ...G, stages: [...G.stages, ...Array.from({ length: 8 }, () => [{ ...five, wrap: 99 }, six]).flat()],
+    rules: { ...G.rules, enemy: { hp: 3600, damage: [7, 9] }, parts: 12, chain: true } }; }
+// each move: bars = where its last blow may land (bars after the drop, the song's hardest one wins), from = first beat a blow may land, hits, gap = eighths between blows at least,
+// hush = beats of held breath before the last blow, after = beats to enjoy it, lift = how high she is thrown, sky 0 to 1
+STRIKE.encore = {
+  2: { name: 'First Light', damage: 300, bars: [2], from: 3.5, hits: 3, gap: 2, hush: 1.5, after: 3, lastShare: 0.5, lift: 60, sky: 0.55, color: '#FFE27A', glow: '255,226,122', loud: 0.85 },
+  3: { name: 'Morning Star', damage: 600, bars: [3, 4], from: 5, hits: 6, gap: 2, hush: 2, after: 3.5, lastShare: 0.45, lift: 110, sky: 0.8, color: '#FF9BD8', glow: '255,120,200', loud: 1 },
+  4: { name: 'Black Sun', damage: 900, bars: [5, 6], from: 6, hits: 11, gap: 1, hush: 2.5, after: 4, lastShare: 0.45, lift: 135, sky: 1, color: '#C79BFF', glow: '160,100,255', loud: 1.1 },
+  5: { name: 'A Thousand Suns', damage: 1800, bars: [6, 7], from: 7, hits: 20, gap: 1, hush: 3, after: 5, lastShare: 0.5, lift: 150, sky: 1, color: '#FFD24A', glow: '255,190,60', loud: 1.2 },
+};
 STRIKE.polish = {
   tight: { makeup: 1.2413 },                                   // the limiter lifts everything a little; a hit that skips it needs the same lift
   mix: { foe: 0.5, miss: 0.6, dip: { to: 0.74, holdMs: 70, backMs: 150 } }, // her sounds and the miss, against version G; the song's lean under a press

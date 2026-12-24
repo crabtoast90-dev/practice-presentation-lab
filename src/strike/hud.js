@@ -14,10 +14,10 @@ export function createHud(D, P, { touch, quiet }) {
   function start() { done = big = 0; card.hidden = true; }
   // every frame
   function frame(s) { // s: phase, t (ms), combo, energy, need, drop (beats to the next drop, null after the last), square [x, y, size], beat, bigNow
-    const playing = ['choose', 'combo'].includes(s.phase) && s.version === 'H', full = s.energy >= s.need && s.drop !== null;
+    const playing = ['choose', 'combo'].includes(s.phase) && 'HI'.includes(s.version), full = s.energy >= s.need && s.drop !== null;
     // the road to the drop: only there once the energy is full, so its arrival is the message
     const show = playing && P.on('meter') && full && s.drop > 0; road.hidden = !show;
-    if (show) { const near = s.drop <= 16; road.classList.toggle('near', near); fill.style.transform = `scaleX(${near ? Math.max(0, 1 - s.drop / 16).toFixed(3) : 0})`; text(label, near ? 'Build' : 'Build coming'); road.style.setProperty('--b', Math.exp(-4 * (((s.beat % 1) + 1) % 1)).toFixed(2)); }
+    if (show) { const near = s.drop <= 16; road.classList.toggle('near', near); fill.style.transform = `scaleX(${near ? Math.max(0, 1 - s.drop / 16).toFixed(3) : 0})`; text(label, near ? 'Build' : 'Build coming'); text(end, s.chain ? `Drop x${Math.min(5, s.chain + 1)}` : 'Drop'); road.style.setProperty('--b', Math.exp(-4 * (((s.beat % 1) + 1) % 1)).toFixed(2)); }
     if (!playing || !guiding()) { tip.hidden = cue.hidden = true; return; }
     // tips: one sentence at a time, about the thing you are doing right now
     const c = s.combo, live = s.phase === 'combo' && c && !c.ended; tip.hidden = s.phase === 'choose' && !s.combo && s.t < s.t0 + 450; tip.classList.toggle('low', s.phase === 'combo');
@@ -30,11 +30,12 @@ export function createHud(D, P, { touch, quiet }) {
   }
   const finished = (c, complete) => { if (complete) { done++; if (c.big) big++; } };
   // the end of a fight, in four plain numbers
-  function result(kind, combos, parts) {
+  function result(kind, combos, parts, streaks) { // streaks = version I: the card counts drops tried and drops in a row
     learn(); if (!P.on('result')) return; const hits = combos.flatMap((c) => c.verdicts), good = combos.filter((c) => c.complete), perfect = hits.filter((v) => v === 'perfect').length, landed = hits.filter((v) => v === 'perfect' || v === 'good').length;
     let run = 0, best = 0; for (const c of combos) { run = c.complete ? run + 1 : 0; best = Math.max(best, run); }
+    const bigs = combos.filter((c) => c.big); if (streaks) { run = best = 0; for (const c of bigs) { run = c.complete ? run + 1 : 0; best = Math.max(best, run); } }
     const cell = (n, of, l) => `<div><b class="cond">${n}<small>${of}</small></b><span>${l}</span></div>`;
-    card.innerHTML = cell(good.length, ` / ${combos.length}`, 'combos finished') + cell(landed ? Math.floor((100 * perfect) / hits.length) : 0, '%', 'of presses perfect') + cell(good.filter((c) => c.big).length, ` / ${parts}`, 'drops landed') + cell(best, '', 'longest streak'); card.hidden = false;
+    card.innerHTML = cell(good.length, ` / ${combos.length}`, 'combos finished') + cell(landed ? Math.floor((100 * perfect) / hits.length) : 0, '%', 'of presses perfect') + cell(good.filter((c) => c.big).length, ` / ${streaks ? bigs.length : parts}`, 'drops landed') + cell(best, '', streaks ? 'drops in a row' : 'longest streak'); card.hidden = false;
   }
   const relearn = () => { learned = false; };
   return { relearn, frame, start, finished, result, get guiding() { return guiding(); } };

@@ -6,9 +6,8 @@
 
 - **Done and live:** rounds 1 to 7, the whole backlog.
 - **In progress:** nothing half-built.
-- **Next:** nothing. Stopped under rule 8: what is left is a taste call, needs ears or a real phone, or needs new art. Brian scores H.
+- **Next:** nothing. Stopped under rule 8: what is left is a taste call, needs ears or a real phone, or needs new art. Brian on H, 2026-12-24: "Good work, didn't significant change my overall fun score though." His next idea, the drop streak, is version I (`DECISIONS.md`).
 - **Brian, 2026-12-23:** "I want all the polish going to direction G, you don't need to polish or even keep the other gameplay directions". The picker shows G and H only; A to F still open by link (`?v=D`, or `?old` for all).
-- **After the score:** put it in `RESULTS.md`, the prototype page and the recipe in KellyNToast1.
 
 Version H is version G plus the changes below, each behind a switch in the page's **Polish** panel. G is frozen: `node scripts/strike-same.mjs` plays the same fights in the build Brian scored and in today's, and compares sound and picture. H with every switch off must match G too.
 
