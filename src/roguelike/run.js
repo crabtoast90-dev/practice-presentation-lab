@@ -8,7 +8,7 @@ export const maxOf = (D, R, id) => Math.round(D.heroes[id].hp * (1 + sumOf(D, R)
 export const slotsOf = (D, R) => D.slots[R.act] + sumOf(D, R).slot;
 export const actOf = (D, R) => D.acts[R.act];
 // whoever leads the elite or boss fight at a stop: { name, plural }
-export const leader = (D, foes) => { const F = foes.map((f) => D.foes[f]).find((x) => x.big); return { name: F.title || F.name, plural: !!F.plural, note: F.note }; };
+export const leader = (D, foes) => { const id = foes.find((f) => D.foes[f].big), F = D.foes[id]; return { id, name: F.title || F.name, plural: !!F.plural, note: F.note }; };
 export const bossOf = (D, R) => leader(D, R.map.at(-1)[0].foes);
 export const pouchOf = (D, R) => D.pouch + sumOf(D, R).pouch;
 

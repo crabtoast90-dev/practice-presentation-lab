@@ -157,7 +157,7 @@ function settlePress(c, ms, t) { const v = judge(D, ms, c.wide[c.k], s.R.sharp);
 function newStat() { stat = { t0: now(), choseAt: 0, turns: 0, acts: 0, act: 0, guard: 0, think: 0, watch: 0, used: {}, guards: [0, 0] }; }
 async function fight() { // gives back 'win' or 'loss'
   const mine = session, spec = specOf(D, R), act = actOf(D, R), z = startFight(D, R); phase = 'intro'; await Promise.all([V.backdrop(spec.bg).catch(() => {}), V.need(z.units)]); if (mine !== session) return; s = z; newStat(); target = null; pick = null; phase = 'intro'; card(''); V.setup(s, spec.bg); ui(); A.song(spec.kind === 'boss' ? act.songs.boss : act.songs.fight); const lead = spec.kind === 'boss' || spec.kind === 'elite' ? leader(D, spec.foes) : null, big = lead?.name;
-  if (big) { V.banner(big, '#E0575C', 1500); A.play(spec.kind === 'boss' ? 'rage' : 'windup', 0.6); } else V.pop(V.stage.W / 2, V.stage.H * (V.tall ? 0.13 : 0.2), `Fight ${R.fights + 1}`, '#fff', V.tall ? 84 : 90, 1000);
+  if (big) { V.banner(big, '#E0575C', 1500); A.play(spec.kind === 'boss' ? 'rage' : 'windup', 0.6); } else V.pop(V.stage.W * (V.tall ? 0.36 : 0.44), V.stage.H * (V.tall ? 0.115 : 0.13), `Fight ${R.fights + 1}`, '#fff', V.tall ? 84 : 90, 1000);
   const done = new Promise((r) => (endFight = r)); await sleep(big ? 1500 : 1000); if (mine !== session) return done; if (lead?.note) { V.banner(lead.note, '#FFE27A', 2200, 0.55); await sleep(2200); if (mine !== session) return done; } if (s.eager) V.say(s.eager, `Ready: ${unit(s, s.eager).focus} Focus`, '#8FD8FF', 36, 1500); turn(); return done;
 }
 async function over(mine) {

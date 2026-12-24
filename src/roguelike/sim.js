@@ -81,11 +81,13 @@ export function pressDamage(D, s, u, id, f, k) {
 export const totalOn = (D, s, u, id, f) => attackOf(D, u, id).dmg.reduce((x, _, k) => x + Math.round(pressDamage(D, s, u, id, f, k)), 0);
 export const healOf = (D, s, u, id, k) => attackOf(D, u, id).dmg[k] * powerOf(D, u, id, s.R.drill) * (s.atk?.uid === u.uid ? s.atk.boost : boost(D, s, u, id).x);
 
+// the Hollow King strikes with the rhythm of the last attack anyone used on him. The whole string always hurts the same, however many blows it has
+const answer = (D, s, f) => { const b = s.beat || { at: [0, 540, 1080], name: '' }, p = f.plan, at = b.at.slice(0, 8).map((x) => x - b.at[0]); f.plan = { ...p, at, blows: at.length, dmg: Math.round(p.total / at.length), name: b.name ? `Your ${b.name}` : p.name }; };
 // paying for an attack, the moment it starts. Everything saved up for it is spent here
 export function pay(D, s, uid, id, target = null) {
   const u = unit(s, uid), a = attackOf(D, u, id), n = costOf(D, id, u), blood = bloodOf(D, u, id), b = boost(D, s, u, id), back = payback(D, s, u, id); u.focus -= n; u.hp -= blood; if (id === 'finisher') u.marks = 0;
   s.atk = { uid, id, boost: b.x, own: b.own, pay: back, on: a.heal ? [] : a.all ? alive(s, 'foe').map((f) => f.uid) : [target], dealt: {}, kills: 0, blood, embers: 0, bless: 0, lastHp: 0, healed: 0, sum: 0, over: 0, perfects: 0, blessed: s.bless.left > 0, sure: u.sure, twice: a.heal || id === 'finisher' ? 0 : u.twice }; u.sure = 0; if (!a.heal && id !== 'finisher') u.twice = 0; s.spill = 0;
-  if (back) u.pay = Math.round(back * s.R.payKeep); if (u.id === 'mage' && (a.kind === 'heavy' || a.kind === 'special')) { s.atk.embers = u.embers; u.embers = Math.floor(u.embers * s.R.emberKeep); } if (s.bless.left && !--s.bless.left) s.bless.n = 0; u.bold = 0; u.oil = 0; u.fresh = 0; return n || blood;
+  if (back) u.pay = Math.round(back * s.R.payKeep); if (u.id === 'mage' && (a.kind === 'heavy' || a.kind === 'special')) { s.atk.embers = u.embers; u.embers = Math.floor(u.embers * s.R.emberKeep); } if (s.bless.left && !--s.bless.left) s.bless.n = 0; u.bold = 0; u.oil = 0; u.fresh = 0; s.beat = { at: a.at, name: a.name }; for (const f of alive(s, 'foe')) if (f.plan?.echo) answer(D, s, f); return n || blood;
 }
 
 // what one landed press does; changes the fight and says what happened. Entries: { uid, dmg | heal, ... }
@@ -170,8 +172,8 @@ export function useSupply(D, s, uid, i) {
 export function plan(D, s, f) {
   const F = D.foes[f.id], angry = F.loop2 && (F.alone ? alive(s, 'foe').length === 1 : f.hp < f.max * (F.rageAt || 0.5)); if (angry && !f.rage) { f.rage = 1; f.step = 0; f.news = true; } const L = f.rage ? F.loop2 : F.loop, id = L[f.step % L.length], m = F.moves[id], heroes = alive(s, 'hero');
   let pick = null; if (heroes.length) { if (m.hunt) pick = heroes.reduce((a, h) => (h.hp / h.max < a.hp / a.max ? h : a)).uid; else { const w = heroes.map((h) => D.heroes[h.id].taunt || 1), sum = w.reduce((x, y) => x + y); let r = rand(s) * sum; pick = heroes[Math.max(0, w.findIndex((x) => (r -= x) < 0))].uid; } }
-  const at = m.grows ? Array.from({ length: Math.min(7, m.at.length + f.rolls) }, (_, i) => i * m.grows) : m.at;
-  f.plan = { id, ...m, at, blows: m.dmg ? (at || [0]).length : 0, target: m.all || m.charge || m.ward || m.heal || m.raise ? null : pick, spare: pick };
+  const at = m.grows ? Array.from({ length: Math.min(m.most || 7, m.at.length + f.rolls) }, (_, i) => i * m.grows) : m.at;
+  f.plan = { id, ...m, at, blows: m.dmg ? (at || [0]).length : 0, target: m.all || m.charge || m.ward || m.heal || m.raise ? null : pick, spare: pick }; if (m.echo) answer(D, s, f);
 }
 // a healer with nobody to heal strikes instead
 const ailing = (s) => alive(s, 'foe').filter((x) => x.hp < x.max * 0.93).sort((a, b) => a.hp / a.max - b.hp / b.max)[0], smite = (D, f) => { const m = D.foes[f.id].moves.smite; return { id: 'smite', ...m, blows: (m.at || [0]).length, target: f.plan.spare, spare: f.plan.spare }; };

@@ -56,7 +56,7 @@ export const GAME = {
     rogue: sheet('rogue'), mage: { a: ['mage-pixel-blue', 'attack'], c: ['mage-pixel-blue', 'cast'], heal: ['mage-heal-pixel-blue', 'heal'], fin: ['mage-finisher-pixel-blue', 'finisher'], wind: ['mage-wind-pixel-blue', 'wind'], base: ['mage-pixel-blue'] },
     hunter: sheet('hunter'), paladin: sheet('paladin'), priest: sheet('priest'),
   },
-  from: { act: /^(knight|rogue|mage)-wind/, own: /^(hunter|paladin|priest)-.*blue$|^(mire|thorn|stump|wisp|ferryman|antler|cinder|seer|gargoyle|duelist|headsman|queen|cutpurse|archer|mender|hexer|boar|gilded|warden|drummer|brother|shepherd|snapper|clockwork)-/ },
+  from: { act: /^(knight|rogue|mage)-wind/, own: /^(hunter|paladin|priest)-.*blue$|^(mire|thorn|stump|wisp|ferryman|antler|cinder|seer|gargoyle|duelist|headsman|queen|cutpurse|archer|mender|hexer|boar|gilded|warden|drummer|brother|shepherd|snapper|clockwork|moth|hound|hollow)-/ },
   stage: {
     // backdrops with little floor: [cut this much of the sky, where the floor starts in the picture, where it should start on screen]
     floorTall: [0, 0.47, 0.3],
@@ -70,6 +70,7 @@ export const GAME = {
   calib: { key: 'act-timing-ms', old: 'party-timing-ms', maxMs: 200, taps: 10, gapMs: 1100 },
 
   // ---- the run
+  wins: { queen: 'The Queen is ash', hollow: 'The King lies empty' },
   names: { fight: 'Fight', elite: 'Elite', boss: 'Boss', shop: 'Shop', camp: 'Campfire', event: 'Event', chest: 'Chest', join: 'A friend waits' },
   what: { fight: 'Pays gold, and now and then a supply', elite: 'Hard. Pays an attack, a Relic and gold', boss: 'The end of the act', shop: 'Attacks, Relics, supplies, healing', camp: 'Rest, or train an attack', event: 'Something on the road', chest: 'Take one of three', join: 'Another hero joins you' },
   // layers: the stops each can hold; a list inside means "one of these". Six fights on every road through an act.
@@ -90,22 +91,22 @@ export const GAME = {
     { name: 'The Drowned Wood', line: 'The road goes under water, and the trees keep count of who walks here.', songs: { fight: 'battle-A', map: 'menu-C', boss: 'battle-D' },
       layers: [['join'], ['fight', 'fight'], ['event', 'chest', 'event'], ['fight', 'fight', 'fight'], ['camp', 'shop'], ['event', 'event', 'chest'], ['elite', 'fight'], ['shop', 'event', 'chest'], ['fight', 'fight', 'fight'], ['event', ['chest', 'shop'], 'event'], ['fight', 'fight'], ['camp'], ['boss']],
       fights: {
-        1: F([['mire', 'wisp'], ['mire', 'thorn', 'mire'], ['wisp', 'thorn', 'wisp']], 1.92, 1.79, 0.72, 46, 'roguelike/bg/marsh.webp'),
-        3: F([['stump', 'wisp', 'mire'], ['mire', 'thorn', 'wisp'], ['stump', 'thorn', 'mire'], ['wisp', 'mire', 'wisp']], 2.03, 1.89, 0.7, 50, 'roguelike/bg/marsh.webp'),
-        6: F([['stump', 'mire', 'thorn', 'mire'], ['wisp', 'wisp', 'mire', 'thorn'], ['stump', 'wisp', 'stump', 'thorn']], 2.03, 1.89, 0.7, 54, 'roguelike/bg/wood.webp', { elite: F([['wisp', 'ferryman', 'mire'], ['thorn', 'snapper', 'mire']], 2.15, 2.02, 0.66, 74, 'roguelike/bg/ferry.webp') }),
-        8: F([['stump', 'wisp', 'mire', 'thorn'], ['mire', 'mire', 'wisp', 'wisp'], ['stump', 'mire', 'thorn', 'wisp']], 2.23, 2.02, 0.68, 58, 'roguelike/bg/wood.webp'),
-        10: F([['stump', 'thorn', 'stump', 'wisp'], ['mire', 'wisp', 'stump', 'mire'], ['wisp', 'thorn', 'mire', 'mire']], 2.35, 2.11, 0.66, 62, 'roguelike/bg/ferry.webp'),
+        1: F([['mire', 'wisp'], ['mire', 'thorn', 'mire'], ['wisp', 'thorn', 'wisp'], ['moth', 'mire'], ['moth', 'wisp', 'thorn']], 1.92, 1.79, 0.72, 46, 'roguelike/bg/marsh.webp'),
+        3: F([['stump', 'wisp', 'mire'], ['mire', 'thorn', 'wisp'], ['stump', 'thorn', 'mire'], ['wisp', 'mire', 'wisp'], ['moth', 'stump', 'mire'], ['moth', 'moth', 'wisp']], 2.03, 1.89, 0.7, 50, 'roguelike/bg/marsh.webp'),
+        6: F([['stump', 'mire', 'thorn', 'mire'], ['wisp', 'wisp', 'mire', 'thorn'], ['stump', 'wisp', 'stump', 'thorn'], ['moth', 'mire', 'stump', 'moth']], 2.03, 1.89, 0.7, 54, 'roguelike/bg/wood.webp', { elite: F([['wisp', 'ferryman', 'mire'], ['thorn', 'snapper', 'mire']], 2.15, 2.02, 0.66, 74, 'roguelike/bg/ferry.webp') }),
+        8: F([['stump', 'wisp', 'mire', 'thorn'], ['mire', 'mire', 'wisp', 'wisp'], ['stump', 'mire', 'thorn', 'wisp'], ['moth', 'wisp', 'mire', 'thorn']], 2.23, 2.02, 0.68, 58, 'roguelike/bg/wood.webp'),
+        10: F([['stump', 'thorn', 'stump', 'wisp'], ['mire', 'wisp', 'stump', 'mire'], ['wisp', 'thorn', 'mire', 'mire'], ['stump', 'moth', 'moth', 'thorn']], 2.35, 2.11, 0.66, 62, 'roguelike/bg/ferry.webp'),
         12: F([['thorn', 'antler', 'mire'], ['wisp', 'shepherd', 'wisp']], 2.49, 2.34, 0.62, 0, 'roguelike/bg/antlers.webp'),
       } },
     { name: 'The Ashen Court', line: 'Past the wood the sky is red. The Queen has been expecting someone. Not you, she says.', songs: { fight: 'battle-B', map: 'menu-D', boss: 'battle-D' },
       layers: [['shop', 'camp'], ['fight', 'fight'], ['event', 'chest', 'event'], ['fight', 'fight', 'fight'], ['camp', 'shop'], ['event', 'chest', 'event'], ['elite', 'fight'], ['shop', 'event', 'chest'], ['fight', 'fight', 'fight'], ['event', ['chest', 'shop'], 'event'], ['fight', 'fight'], ['camp'], ['boss']],
       fights: {
-        1: F([['cinder', 'duelist', 'seer'], ['duelist', 'cinder', 'duelist'], ['cinder', 'seer', 'cinder']], 3.55, 2.58, 0.62, 58, 'roguelike/bg/ashfield.webp'),
-        3: F([['gargoyle', 'duelist', 'seer'], ['cinder', 'gargoyle', 'duelist'], ['duelist', 'seer', 'cinder']], 3.71, 2.69, 0.6, 62, 'roguelike/bg/ashfield.webp'),
-        6: F([['gargoyle', 'cinder', 'seer', 'duelist'], ['duelist', 'duelist', 'cinder', 'seer'], ['gargoyle', 'seer', 'gargoyle', 'duelist']], 3.71, 2.69, 0.62, 66, 'roguelike/bg/gate.webp', { elite: F([['seer', 'headsman', 'duelist'], ['cinder', 'clockwork', 'seer']], 3.71, 2.73, 0.6, 90, 'roguelike/bg/gate.webp') }),
-        8: F([['cinder', 'gargoyle', 'duelist', 'seer'], ['duelist', 'cinder', 'cinder', 'seer'], ['gargoyle', 'duelist', 'duelist', 'cinder']], 4.02, 2.81, 0.6, 70, 'roguelike/bg/gallery.webp'),
-        10: F([['gargoyle', 'cinder', 'gargoyle', 'seer'], ['cinder', 'duelist', 'seer', 'cinder'], ['duelist', 'gargoyle', 'duelist', 'seer']], 4.18, 2.93, 0.58, 74, 'roguelike/bg/gallery.webp'),
-        12: F([['duelist', 'queen', 'seer']], 3.8, 3.08, 0.56, 0, 'roguelike/bg/throne.webp'),
+        1: F([['cinder', 'duelist', 'seer'], ['duelist', 'cinder', 'duelist'], ['cinder', 'seer', 'cinder'], ['hound', 'hound', 'seer'], ['hound', 'cinder', 'duelist']], 3.55, 2.58, 0.62, 58, 'roguelike/bg/ashfield.webp'),
+        3: F([['gargoyle', 'duelist', 'seer'], ['cinder', 'gargoyle', 'duelist'], ['duelist', 'seer', 'cinder'], ['hound', 'gargoyle', 'hound']], 3.71, 2.69, 0.6, 62, 'roguelike/bg/ashfield.webp'),
+        6: F([['gargoyle', 'cinder', 'seer', 'duelist'], ['duelist', 'duelist', 'cinder', 'seer'], ['gargoyle', 'seer', 'gargoyle', 'duelist'], ['hound', 'cinder', 'hound', 'seer']], 3.71, 2.69, 0.62, 66, 'roguelike/bg/gate.webp', { elite: F([['seer', 'headsman', 'duelist'], ['cinder', 'clockwork', 'seer']], 3.71, 2.73, 0.6, 90, 'roguelike/bg/gate.webp') }),
+        8: F([['cinder', 'gargoyle', 'duelist', 'seer'], ['duelist', 'cinder', 'cinder', 'seer'], ['gargoyle', 'duelist', 'duelist', 'cinder'], ['hound', 'duelist', 'gargoyle', 'seer']], 4.02, 2.81, 0.6, 70, 'roguelike/bg/gallery.webp'),
+        10: F([['gargoyle', 'cinder', 'gargoyle', 'seer'], ['cinder', 'duelist', 'seer', 'cinder'], ['duelist', 'gargoyle', 'duelist', 'seer'], ['hound', 'hound', 'cinder', 'gargoyle']], 4.18, 2.93, 0.58, 74, 'roguelike/bg/gallery.webp'),
+        12: F([['duelist', 'queen', 'seer'], ['hound', 'hollow', 'seer']], 3.8, 3.08, 0.56, 0, 'roguelike/bg/throne.webp'),
       } },
   ],
   gold: { start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35 },

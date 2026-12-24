@@ -195,3 +195,6 @@
 {"out": "hero/roguelike/fx-angel-a1", "note": "angel hit effect", "usd": 0.088326063, "usage": {"input_tokens": 1368, "output_text_tokens": 3017, "output_image_tokens": 1680, "cost": 0.088326063}, "secs": 32}
 {"out": "hero/roguelike/scenes-7", "note": "six event pictures, sheet 8", "usd": 0.068326062, "usage": {"input_tokens": 1409, "output_text_tokens": 742, "output_image_tokens": 1680, "cost": 0.068326062}, "secs": 19}
 {"out": "hero/roguelike/scenes-8", "note": "six event pictures, sheet 9", "usd": 0.087284946, "usage": {"input_tokens": 1373, "output_text_tokens": 2898, "output_image_tokens": 1680, "cost": 0.087284946}, "secs": 34}
+{"out": "hero/roguelike/moth-a1", "note": "moth enemy sheet", "usd": 0.069952923, "usage": {"input_tokens": 1576, "output_text_tokens": 893, "output_image_tokens": 1680, "cost": 0.069952923}, "secs": 21}
+{"out": "hero/roguelike/hound-a1", "note": "hound enemy sheet", "usd": 0.094404987, "usage": {"input_tokens": 1573, "output_text_tokens": 3665, "output_image_tokens": 1680, "cost": 0.094404987}, "secs": 40}
+{"out": "hero/roguelike/hollow-a1", "note": "hollow enemy sheet", "usd": 0.092320983, "usage": {"input_tokens": 1592, "output_text_tokens": 3425, "output_image_tokens": 1680, "cost": 0.092320983}, "secs": 37}
