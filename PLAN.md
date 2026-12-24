@@ -187,3 +187,10 @@ Is a run fun, does a second run feel different, does the fight stay dangerous fo
 - [x] **R3. The run:** branching map, shop, campfire training, events, chests, Relics, 21 attacks, a second hero, elite and boss.
 - [x] **R4. Measurements, fresh reviewer, one more pass.**
 - [ ] **R5. Brian scores it.**
+## The 3D grid fight (Brian, 2026-12-24)
+Study base for Royal Squad: one hunt on a timeline of 0 to 100, three fighters, two kinds of enemy. Kickoff: KellyNToast1 `prototypes/2026-12-24-grid-3d-study/KICKOFF.md`.
+- [x] Rules without pictures, three scripted players over shuffled openings (`BALANCE-grid.md`). SHARED: `package.json`.
+- [x] Figures (three suits, two enemies), the Low Court, two cameras.
+- [x] The page: timeline, previews, half-way line, interruption, delayed strike. SHARED: `vite.config.js`, `scripts/check.mjs`.
+- [x] Check with real clicks, screenshots opened; a fresh player's game and a pass on it.
+- [ ] Brian's scores: fun, how close it feels, figures, place. Then the KellyNToast1 records.

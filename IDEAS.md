@@ -87,3 +87,12 @@ Out of scope for the wandering system (2026-12-24):
 - A second rival, so the rich middle is fought over from three sides.
 - Planet pairs that do something together when they share an edge.
 - Kickoff list, not built: technology tree, population, gates, more than one job per planet, anything kept between games.
+
+## Grid 3D
+Out of scope for the first study (`grid.html`), kept for later.
+- A third enemy: a leaper that ignores the ground between, or a shooter that makes the columns matter for them too.
+- A second hunt with a different board, or one that must be held for a number of time units.
+- Fighters gaining skills between hunts; two chosen from three.
+- Bosses with parts to hit and a turn that is more than one marker on the timeline.
+- More delayed and reaction skills, so two fighters' markers can be lined up on purpose.
+- Royal Squad's family layer on top.

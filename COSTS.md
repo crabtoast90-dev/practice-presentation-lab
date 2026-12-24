@@ -637,5 +637,59 @@ date | service | what | credits | running credits
 2026-12-24 | fal | Timed-press act, call 43: sound step take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.31 · fal ~$59.67
 2026-12-24 | fal | Timed-press act, call 44: sound step take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.31 · fal ~$59.67
 2026-12-24 | fal | Timed-press act, call 45: sound step take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.31 · fal ~$59.67
+2026-12-24 | fal | Grid 3D fight, call 1: sound step take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.00 · fal ~$59.36
+2026-12-24 | fal | Grid 3D fight, call 2: sound cleave take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.00 · fal ~$59.36
+2026-12-24 | fal | Grid 3D fight, call 3: sound cleave take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.00 · fal ~$59.36
+2026-12-24 | fal | Grid 3D fight, call 4: sound step take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Grid 3D fight, call 5: sound step take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Grid 3D fight, call 6: sound cleave take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Grid 3D fight, call 7: sound fall take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Grid 3D fight, call 8: sound fall take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Grid 3D fight, call 9: sound fall take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Grid 3D fight, call 10: sound thrust take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Grid 3D fight, call 11: sound thrust take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Grid 3D fight, call 12: sound thrust take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Grid 3D fight, call 13: sound ram take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Grid 3D fight, call 14: sound ram take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Grid 3D fight, call 15: sound ram take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Grid 3D fight, call 16: sound shot take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Grid 3D fight, call 17: sound shot take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Grid 3D fight, call 18: sound shot take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Grid 3D fight, call 19: sound cock take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Grid 3D fight, call 20: sound cock take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Grid 3D fight, call 21: sound cock take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.04 · fal ~$59.40
+2026-12-24 | fal | Grid 3D fight, call 22: sound bell take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0032 | this test $0.04 · fal ~$59.40
+2026-12-24 | fal | Grid 3D fight, call 23: sound bell take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0032 | this test $0.04 · fal ~$59.40
+2026-12-24 | fal | Grid 3D fight, call 24: sound bell take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0032 | this test $0.05 · fal ~$59.41
+2026-12-24 | fal | Grid 3D fight, call 25: sound claw take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.05 · fal ~$59.41
+2026-12-24 | fal | Grid 3D fight, call 26: sound claw take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.05 · fal ~$59.41
+2026-12-24 | fal | Grid 3D fight, call 27: sound skitter take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.05 · fal ~$59.41
+2026-12-24 | fal | Grid 3D fight, call 28: sound skitter take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.05 · fal ~$59.41
+2026-12-24 | fal | Grid 3D fight, call 29: sound skitter take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.05 · fal ~$59.41
+2026-12-24 | fal | Grid 3D fight, call 30: sound stomp take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.05 · fal ~$59.41
+2026-12-24 | fal | Grid 3D fight, call 31: sound stomp take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.06 · fal ~$59.42
+2026-12-24 | fal | Grid 3D fight, call 32: sound stomp take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.06 · fal ~$59.42
+2026-12-24 | fal | Grid 3D fight, call 33: sound anchor take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0022 | this test $0.06 · fal ~$59.42
+2026-12-24 | fal | Grid 3D fight, call 34: sound anchor take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0022 | this test $0.06 · fal ~$59.42
+2026-12-24 | fal | Grid 3D fight, call 35: sound anchor take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0022 | this test $0.06 · fal ~$59.42
+2026-12-24 | fal | Grid 3D fight, call 36: sound haul take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.07 · fal ~$59.43
+2026-12-24 | fal | Grid 3D fight, call 37: sound haul take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.07 · fal ~$59.43
+2026-12-24 | fal | Grid 3D fight, call 38: sound claw take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.07 · fal ~$59.43
+2026-12-24 | fal | Grid 3D fight, call 39: sound haul take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.07 · fal ~$59.43
+2026-12-24 | fal | Grid 3D fight, call 40: sound whoosh take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.07 · fal ~$59.43
+2026-12-24 | fal | Grid 3D fight, call 41: sound whoosh take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.07 · fal ~$59.43
+2026-12-24 | fal | Grid 3D fight, call 42: sound whoosh take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.08 · fal ~$59.44
+2026-12-24 | fal | Grid 3D fight, call 43: sound arrive take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.08 · fal ~$59.44
+2026-12-24 | fal | Grid 3D fight, call 44: sound arrive take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.08 · fal ~$59.44
+2026-12-24 | fal | Grid 3D fight, call 45: sound arrive take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.08 · fal ~$59.44
+2026-12-24 | fal | Grid 3D fight, call 46: sound break take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.09 · fal ~$59.45
+2026-12-24 | fal | Grid 3D fight, call 47: sound break take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.09 · fal ~$59.45
+2026-12-24 | fal | Grid 3D fight, call 48: sound break take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.09 · fal ~$59.45
+2026-12-24 | fal | Grid 3D fight, call 49: sound pick take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.09 · fal ~$59.45
+2026-12-24 | fal | Grid 3D fight, call 50: sound turn take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.09 · fal ~$59.45
+2026-12-24 | fal | Grid 3D fight, call 51: sound warn take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.10 · fal ~$59.46
+2026-12-24 | fal | Grid 3D fight, call 52: sound win take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0070 | this test $0.10 · fal ~$59.46
+2026-12-24 | fal | Grid 3D fight, call 53: sound lose take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0070 | this test $0.11 · fal ~$59.47
+2026-12-24 | fal | Grid 3D fight, call 54: sound sea take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0300 | this test $0.14 · fal ~$59.50
 
-**Totals:** fal ~$59.67 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$76.73 plus the unpriced Atlas calls. The timed-press act (2026-12-24) has its own $10 cap and used $0.31 of it in 45 calls. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.
+**Totals:** fal ~$59.67 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$76.73 plus the unpriced Atlas calls. The 3D grid fight (2026-12-24) has its own $5 cap, no call over $1, and used $0.14 of it in 54 calls, all sound effects. The timed-press act (2026-12-24) has its own $10 cap and used $0.31 of it in 45 calls. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.

@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>grid workbench (local only)</title><link rel="icon" href="data:,"><style>body{margin:0;background:#000}canvas{position:fixed;inset:0;width:100%;height:100%}</style></head><body><canvas id="c"></canvas><script type="module">
+import { View } from '/src/grid/view.js'; import { GRID } from '/src/grid/data.js';
+const t0=performance.now();const V=window.V=new View(document.querySelector('#c'),GRID,{test:true});V.pr=1;V.size();
+V.add(1,'breaker','hero',5,8,0,-1);V.add(2,'bulwark','hero',4,7,0,-1);V.add(3,'lamp','hero',6,8,1,-1);V.add(4,'skim','foe',4,4,0,1);V.add(5,'diver','foe',8,4,0,1);V.add(6,'skim','foe',7,1,0,1);
+window.run=(s)=>{const n=Math.round(s*60);for(let i=0;i<n;i++){V.sim(1/60);V.frame(1/60)}};window.shot=()=>V.render();run(.4);V.render();window.ready=Math.round(performance.now()-t0);
+</script></body></html>
