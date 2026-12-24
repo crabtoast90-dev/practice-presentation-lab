@@ -1,0 +1,13 @@
+// Packs the whole planet page into one file that opens by double-clicking, for the studio repository.   node tools/planets/single.mjs <out.html> [folder of lighter surface pictures]
+import { build } from 'vite'; import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+const [out, maps = 'public/planets/maps'] = process.argv.slice(2);
+const r = await build({ configFile: false, logLevel: 'error', publicDir: false, base: './', build: { write: false, assetsInlineLimit: 1e8, cssCodeSplit: false, modulePreload: false, rollupOptions: { input: 'planets.html', output: { inlineDynamicImports: true } } } });
+const o = r.output, js = o.find((x) => x.type === 'chunk').code, css = o.filter((x) => x.fileName.endsWith('.css')).map((x) => x.source).join('\n'), safe = (s) => s.replace(/<\/script/gi, '<\\/script');
+const files = [['maps', maps, /\.webp$/], ['clips', 'public/planets/clips', /\.(mp4|jpg)$/], ['sound', 'public/planets/sound', /./]].flatMap(([k, d, re]) => readdirSync(d).filter((f) => re.test(f)).map((f) => [`${k}/${f}`, `${d}/${f}`]));
+const TYPE = { webp: 'image/webp', mp4: 'video/mp4', jpg: 'image/jpeg', mp3: 'audio/mpeg', ogg: 'audio/ogg' };
+// Every address that points at ./planets/... is answered from inside this file.
+const shim = `const T=${JSON.stringify(TYPE)},U={},blob=(n)=>{const e=document.getElementById('f:'+n);if(!e)return null;const s=atob(e.textContent),a=new Uint8Array(s.length);for(let i=0;i<a.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:T[n.split('.').pop()]})},name=(u)=>/^(?:\\.\\/)?planets\\/(.+)$/.exec(String(u))?.[1];const real=window.fetch.bind(window);window.fetch=async(u,o)=>{const n=name(u);if(!n)return real(u,o);const b=blob(n);return b?new Response(b):new Response(null,{status:404})};window.__file=(u)=>{const n=name(u);return n?(U[n]??=URL.createObjectURL(blob(n))):u};`;
+let n = 0; const code = js.replace(/`((?:[^`\\]|\\.)*?)\.\/planets\/clips\/\$\{([^}]+)\}\.jpg/g, (m, a, b) => { n++; return `\`${a}\${window.__file(\`./planets/clips/\${${b}}.jpg\`)}`; }); if (!n) throw new Error('no picture addresses found');
+const data = files.map(([k, p]) => `<script type="text/plain" id="f:${k}">${readFileSync(p).toString('base64')}</script>`).join('\n');
+writeFileSync(out, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>The planet reveal</title><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>${css}</style></head>\n<body><canvas id="cv"></canvas><div id="ui"></div>\n${data}\n<script>${shim}</script>\n<script type="module">${safe(code)}</script></body></html>\n`);
+console.log(out, (readFileSync(out).length / 1e6).toFixed(1), 'MB,', files.length, 'files inside,', n, 'picture addresses');
