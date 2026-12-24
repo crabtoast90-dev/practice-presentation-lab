@@ -14,5 +14,6 @@ Re-read this and Brian's kickoff (KellyNToast1 `prototypes/2026-12-24-grid-3d-st
 ## Status (keep current)
 - Built and passing the check: rules, players, figures, place, page, sounds ($0.14 of $5).
 - Research was by web search only: opening the wiki and guide pages was blocked by auto mode, not retried another way.
-- Next: act on the fresh player's report, rebase on main, recheck, merge, confirm the live page, then report and ask for Brian's scores.
+- The fresh player's report is acted on, the check passes, the balance run is written, `REPORT-grid.md` is written.
+- Next: Brian's scores.
 - After his answers: KellyNToast1 `prototypes/2026-12-24-grid-3d-study/README.md` and `prototypes/BOARD.md` with his scores and exact words, add `REPORT.md`, correct `REFERENCE.md`; `RESULTS.md` and `LOG.md` here; time log last.
