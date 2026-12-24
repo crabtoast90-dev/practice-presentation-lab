@@ -83,7 +83,7 @@ function ties(s, r) { const I = read(s), P = pairs(I), n = (i) => I.at[i].w.name
 function offers() {
   const A = now(); $$('#mine .slot').forEach((c, r) => { const n = $('.nums', c); let sys = null, p = me.rings[r]; if (pick.k === 'world') sys = withWorld(pick.id, r); else if (p) { const m = me.rings.slice(); m[r] = { ...p, moon: pick.moon }; sys = as(m); } c.classList.toggle('no', !sys); if (!sys) { n.innerHTML = ''; return; } const f = flow(sys); n.innerHTML = diff(A, f); c.classList.add('offer'); if (pick.k === 'world') { const x = read(sys).at[r], cl = x.k.filter((k) => KINDS[k].zone); status(c, x, false); void cl; } }); me.dirty = true;
 }
-function choose(o) { shut(); pick = o; card = null; delete $('#mine').dataset.sig; banner(); }
+function choose(o) { shut(); boardAt = 0; pick = o; card = null; delete $('#mine').dataset.sig; banner(); }
 function unpick() { pick = null; delete $('#mine').dataset.sig; banner(); }
 function banner() {
   const b = $('#fightbar'); if (bout) return; if (!pick) { b.hidden = true; return; } b.hidden = false; b.className = 'choose'; const w = pick.k === 'world' && byId[pick.id], full = w && !R.free(me); b.innerHTML = `<p><b>${w ? (full ? `Which planet does ${w.name} replace?` : `Choose a ring for ${w.name}`) : `Choose a planet for the ${KINDS[pick.moon].name} moon`}</b><span>${w ? (full ? 'Its buildings and moon come along. You can change the order afterwards.' : 'You can move it at any time.') : `It becomes a ${KINDS[pick.moon].name} planet as well: for its climate, for sets and for its neighbours.`}</span></p><button data-a="unpick">Cancel</button>`;
