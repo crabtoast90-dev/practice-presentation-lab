@@ -23,6 +23,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #bottom{position:fixed;left:0;right:0;bottom:0;padding:0 14px max(12px,env(safe-area-inset-bottom));display:flex;gap:14px;align-items:flex-end;justify-content:space-between;pointer-events:none}
 #party{display:flex;flex-direction:column;gap:6px;width:330px;flex:none}
 .h{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:5px 10px 5px 5px;transition:transform .15s}
+.h>div{min-width:0}
 .h.act{border-color:var(--gold);transform:translateX(8px)}
 .h.down{opacity:.5}
 .h img{width:52px;height:52px;image-rendering:pixelated;border-radius:6px;background:#1b2150;display:block}
@@ -33,7 +34,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .marks{display:flex;gap:4px;align-items:center;height:12px}
 .marks b{width:22px;height:9px;transform:skewX(-20deg);background:#2a2f5f}
 .marks b.on{background:var(--gold)}
-.marks span{font-size:13px;font-weight:700;color:var(--gold);margin-left:6px}
+.marks b{flex:0 1 22px}.marks span:not(.r){opacity:.75}.marks span{white-space:nowrap;font-size:13px;font-weight:700;color:var(--gold);margin-left:6px}
 #cmd{pointer-events:auto;display:none;flex:1;max-width:930px}
 #cmd.on{display:block}
 #cmd .who{display:flex;gap:10px;align-items:baseline;margin:0 2px 6px;text-shadow:0 2px 4px #000}

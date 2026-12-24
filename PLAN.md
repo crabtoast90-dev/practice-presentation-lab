@@ -168,7 +168,7 @@ Can he follow a fight between two orbiting systems, and does where he puts a pla
 Is choosing an attack, then landing its timed presses, fun with a party and short fights, and no song setting the pace? Page `party.html`; handoff `HANDOFF-party.md`.
 - [x] **T1. One party fight,** three against three, guard on a switch, timing setting.
 - [x] **T2. A three-fight run** with three rewards to pick from and a boss.
-- [ ] **T3. A fresh reviewer** reads it from recordings, and one more pass on the notes.
+- [x] **T3. A fresh reviewer** reads it from recordings, and one more pass on the notes.
 - [ ] **T4. Brian scores** the single fight and the run, and answers his five questions.
 
 ## The wandering system (Brian, 2026-12-24)

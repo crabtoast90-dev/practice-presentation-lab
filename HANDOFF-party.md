@@ -13,3 +13,4 @@ The question: is choosing an attack, then landing its timed presses, fun with a 
 See the bottom of this file; keep it current.
 - Done: page, fight, run, check passing on laptop and phone, first deploy.
 - Next: fresh reviewer from recordings, one more pass, REPORT.md, Brian's scores, then KellyNToast1 records.
+- Reviewer pass done, report in `REPORT-party.md`. Waiting for Brian's scores, then KellyNToast1 records, LOG.md, time log.

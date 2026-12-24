@@ -21,7 +21,7 @@ export const PARTY = {
           pose: [['a:1', 'heavy:1'], ['heavy:2', 'heavy:3']], plus: { at: 620, dmg: 40, pose: ['a:2', 'a:3'] } },
         heavy: { name: 'Shieldsplitter', kind: 'heavy', what: 'Breaks through armour', bites: true, delay: 122, marks: 2, at: [1000, 1620, 2240, 2860], dmg: [15, 17, 21, 33],
           pose: [['heavy:0', 'heavy:1'], ['heavy:2', 'heavy:3'], ['a:2', 'a:3'], ['heavy:5', 'heavy:6']], plus: { at: 620, dmg: 80, pose: ['heavy:5', 'heavy:6'] } },
-        special: { name: 'Shield Bash', kind: 'special', what: 'Stuns: they lose their next turn', bites: true, stun: true, delay: 95, marks: 2, at: [1000, 1620, 2240], dmg: [9, 11, 16],
+        special: { name: 'Shield Bash', kind: 'special', what: 'Stuns, armour or not: they lose their next turn', bites: true, stun: true, delay: 95, marks: 2, at: [1000, 1620, 2240], dmg: [9, 11, 16],
           pose: [['b:1', 'b:3'], ['b:2', 'b:3'], ['b:1', 'fin:7']], plus: { at: 620, dmg: 73, pose: ['b:2', 'fin:7'] } },
       },
       extra: {
@@ -81,6 +81,9 @@ export const PARTY = {
     mage: { a: ['mage-pixel-blue', 'attack'], c: ['mage-pixel-blue', 'cast'], heal: ['mage-heal-pixel-blue', 'heal'], fin: ['mage-finisher-pixel-blue', 'finisher'], base: ['mage-pixel-blue'] },
   },
   stage: {
+    // backdrops with little floor: [cut this much of the sky, where the floor starts in the picture, where it should start on screen]
+    floorTall: [0, 0.47, 0.3],
+    floor: { 'rhythm/crypt.webp': [0.1, 0.72, 0.42], 'rhythm/shrine.webp': [0.08, 0.6, 0.42] },
     wide: { w: 1600, h: 900, size: 172, heroes: [[560, 430], [410, 525], [265, 622]], foes: [[1010, 430], [1185, 528], [1360, 622]], box: 118, zoom: 1.5, zoomFin: 1.62 },
     tall: { w: 900, h: 1600, size: 158, heroes: [[270, 480], [180, 745], [270, 1010]], foes: [[640, 480], [690, 755], [640, 1030]], box: 118, zoom: 1.42, zoomFin: 1.5 },
   },
