@@ -92,6 +92,7 @@ export const WORLDS = [
 // Beats of each reveal, in seconds. The third beat (first light) waits for the clips if they are still downloading.
 export const REVEAL = {
   common: { arrive: 1.7, light: 1.7, trait: .8 },
+  single: { arrive: 1.9, light: 2.2, clip: 4.2, stampAt: 1, land: 2, quick: true }, // a common world with one clip: no music, no drop
   rare: { arrive: 2.9, light: 3.8, clip: 4.6, stampAt: 2.6, breath: 1.2, land: 4.6, music: 'rare' },
   legendary: { arrive: 4.8, light: 7.2, clip: 5.3, stampAt: 3.1, breath: 1.9, land: 7.4, music: 'leg' },
 };

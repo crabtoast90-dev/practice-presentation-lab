@@ -1,5 +1,5 @@
 // The planet reveal's check. Real clicks (taps on the phone) survey all twelve worlds, name them, open the atlas and settle three; then a rare and the legendary reveal play live, on the real clock, to prove the clips move and the drop lands with the last trait.
-//   npm run check -- --only=planets [--device=laptop|phone] [--part=survey|live]
+//   npm run check -- --only=planets [--device=laptop|phone] [--part=survey|live|two]
 import { join } from 'node:path';
 const PARTS = [['thessaly', 'sahel', 'jove', 'mare', 'cinder'], ['titan', 'eyeball', 'selene', 'io', 'boreas'], ['cyan', 'vesper']], N = { common: 0, rare: 2, legendary: 3 };
 
@@ -51,6 +51,26 @@ export async function planetsCheck({ browser, base, name, opts, failures, notes,
     const { context, page, hit, st, shot } = await open('plain', 'planets.html?fresh'); await hit('.dot[data-id=thessaly]'); const t0 = Date.now(); let s, ready = 0, gap = 0; while (Date.now() - t0 < 60000) { const a = Date.now(); s = await st(); gap = Math.max(gap, Date.now() - a); if (s.planetReady) ready ||= (Date.now() - t0) / 1000; if (s.finished) break; await page.waitForTimeout(150); }
     if (!s.finished) fail('plain: the first world did not finish in 60 s'); await shot('plain-end'); summaries.push(`[${name}] full quality, first click: world ready in ${ready.toFixed(1)} s, naming after ${((Date.now() - t0) / 1000).toFixed(1)} s, longest the page went without answering ${gap} ms (no graphics card here)`); await light(page); await context.close();
   }
+
+  // The second map: seven common worlds with one clip each, no drop. All seven are surveyed with real clicks, then one plays on the real clock.
+  const TWO = [['twochain', 'twolight', 'twogate', 'twolamp'], ['twosplit', 'twoash', 'tworift']];
+  async function second(ids) {
+    const { context, page, hit, st, shot, adv } = await open('second map ' + ids[0], 'planets-2.html?test&fresh&q=low'); await adv(3000, 100); if (ids === TWO[0]) await shot('two-01-map'); if (await page.locator('.dot').count() !== 7) fail('the second map does not show seven dots');
+    for (const id of ids) {
+      await hit(`.dot[data-id=${id}]`); await page.waitForFunction(() => { const g = window.__planets.stage; if (g.scale !== .1) { g.scale = .1; g.resize(); } window.__planets.advance(99); return window.__planets.state().planetReady && window.__planets.state().clips.every((c) => c.ok); }, null, { polling: 20 });
+      let s = await st(); const P = s.plan; if (s.clips.length !== 1 || s.clips[0].failed) fail(`${id}: its clip did not load`); const until = async (x) => { const now = (await st()).t; if (x > now) await adv((x - now) * 1000); };
+      await until(P.l - .1); await shot(`${id}-1-light`); await fits(page, id, 'at first light'); await until(P.l + P.T_stamp + 1); await page.waitForTimeout(400); await shot(`${id}-2-clip`); await fits(page, id, 'over its clip'); if (!(await page.locator('#stamp.in').count())) fail(`${id}: no trait over the clip`);
+      await until(P.end + .3); await page.waitForTimeout(600); await shot(`${id}-3-name`); await fits(page, id, 'while naming'); s = await st(); if (!s.finished) fail(`${id}: the reveal never finished`); if (await page.locator('#traits .trait').count() !== 2) fail(`${id}: two traits expected`); await hit('#keepName'); await adv(3700, 200); s = await st(); if (s.mode !== 'map' || !s.found.some(([a]) => a === id)) fail(`${id}: not put in the atlas`); tried[id] = 1;
+    }
+    const found = await page.evaluate(() => JSON.parse(localStorage.getItem('planets.two')).found); if (await page.evaluate(() => localStorage.getItem('planets.v1'))) fail('the second map wrote in the first map\'s atlas'); await light(page); await context.close(); return found;
+  }
+  async function secondEnd(found) {
+    const { context, page, hit, st, shot, adv } = await open('second map end', 'planets-2.html?test&q=low'); await page.evaluate((f) => localStorage.setItem('planets.two', JSON.stringify({ found: f, settled: [] })), found); await page.reload(); await page.waitForFunction(() => window.__planets?.ready); await adv(500, 100); await shot('two-02-map-full'); await hit('#atlasBtn'); await page.waitForTimeout(400); await shot('two-03-atlas'); if (await page.locator('.post').count() !== 7) fail('the second atlas does not hold seven postcards'); await hit('[data-act=close]'); await hit('#settleBtn'); for (const id of ['twogate', 'twolight', 'twoash']) await hit(`input[data-id=${id}]`); await hit('[data-act=land]'); if ((await st()).settled.length !== 3) fail('second map: three worlds were not settled'); await context.close();
+  }
+  async function secondLive(id) {
+    const { context, page, hit, st } = await open('second live ' + id, 'planets-2.html?fresh&q=low'); await hit(`.dot[data-id=${id}]`); const t0 = Date.now(), seen = new Set(); let s; while (Date.now() - t0 < 60000) { await page.waitForTimeout(250); s = await st(); if (s.finished) break; seen.add(Math.round((s.clips?.[0]?.at ?? 0) * 20)); } if (!s.finished) fail(`${id} live: did not finish in 60 s`); if (seen.size < 5) fail(`${id} live: the clip did not play`); if (s.audio !== 'running') fail(`${id} live: sound is ${s.audio}`); summaries.push(`[${name}] second map: ${id} played live in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${s.clips[0].frames} clip frames`); await light(page); await context.close();
+  }
+  if (part === 'two') { const r = await Promise.all(TWO.map(second)); await Promise.all([secondEnd(r.flat()), secondLive('tworift')]); summaries.push(`[${name}] second map: ${Object.keys(tried).length} of 7 worlds surveyed, named, in the atlas, three settled`); return; }
 
   const jobs = []; if (part !== 'live') jobs.push(Promise.all(PARTS.map(survey)).then((r) => settle(r.flat()))); await Promise.all(jobs); if (part !== 'survey') { await Promise.all([live('cinder'), live('vesper')]); await plain(); }
   if (part !== 'live') summaries.push(`[${name}] ${Object.keys(tried).length} of 12 worlds surveyed with real ${touch ? 'taps' : 'clicks'}, named and put in the atlas; three settled; slowest open ${(most / 1000).toFixed(1)} s`);
