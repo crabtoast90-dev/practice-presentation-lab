@@ -1,0 +1,50 @@
+[
+ {
+  "out": "hero/act/knight-wind-a1",
+  "note": "knight wind-up frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. Four different wind-ups, two frames each: the first frame starts the wind-up, the second is the SAME wind-up at its most extreme, held like a coiled spring. 1 begins to pull the sword back low behind him, knees bending; 2 extreme: very deep crouch, body twisted far away to the left, sword stretched out far behind him to the left, shield up in front. 3 sword drawn across the chest to his far shoulder; 4 extreme: twisted so far that his back half shows, sword wrapped behind his left shoulder, one foot lifted. 5 sword lifted high overhead in both hands, shield slung on his back; 6 extreme: leaning far backwards on the back foot, front foot off the ground, sword hanging down behind his back in both hands. 7 round shield pulled back to his chest, shoulder lowered; 8 extreme: crouched very low behind him, shield arm cocked all the way back behind his body, ready to ram. No weapon trails, no slash arcs, no impact: these are only the moments BEFORE a blow. It is the very same character in every frame: a small knight in a steel great helm and plate armour, blue tabard and blue cape, a broad steel sword in one hand and a blue round shield on the other arm; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the face looks RIGHT at the enemy in every frame. Every figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-knight.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/act/rogue-wind-a1",
+  "note": "rogue wind-up frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. Four different wind-ups, two frames each: the first frame starts the wind-up, the second is the SAME wind-up at its most extreme, held like a coiled spring. 1 right dagger pulled back at the hip; 2 extreme: low lunge backwards, right dagger stretched far behind her to the left, left hand forward pointing at the enemy. 3 left dagger drawn across the chest; 4 extreme: twisted far round so her back shows, left dagger behind her shoulder, one knee lifted. 5 both daggers lifted; 6 extreme: leaning far back on her toes, both daggers high behind her head, cape hanging. 7 both hands reach into the cape, throwing knives between the fingers; 8 extreme: both arms cocked far back behind her like wings, three throwing knives fanned in each hand, chest forward. No weapon trails, no slash arcs, no impact: these are only the moments BEFORE a blow. It is the very same character in every frame: a small hooded woman rogue, blue hood, blue face mask and blue cape, black leather, brown braid, a steel dagger in each hand; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the face looks RIGHT at the enemy in every frame. Every figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-rogue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/act/mage-wind-a1",
+  "note": "mage wind-up frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. Four different wind-ups, two frames each: the first frame starts the wind-up, the second is the SAME wind-up at its most extreme, held like a coiled spring. 1 staff drawn back at the hip, crystal glowing; 2 extreme: leaning far back, staff stretched far behind her to the left, crystal burning bright with a fist-sized flame. 3 free hand drawn back, a small flame in the palm; 4 extreme: body twisted away, free arm stretched far back to the left with a head-sized fireball in the hand, staff pointing at the enemy. 5 staff lifted overhead in both hands; 6 extreme: on tiptoe, bent backwards like a bow, staff behind her head, a big blazing fireball at the crystal, hat tilting back. 7 both hands cupped at her chest around a small golden light; 8 extreme: curled over on one knee hugging a bright golden light, golden sparks drawn in towards it. No weapon trails, no slash arcs, no impact: these are only the moments BEFORE a blow. It is the very same character in every frame: a small woman mage with a wide blue wizard hat with a gold star, round glasses, long dark hair, a blue robe with gold trim, a wooden staff with a glowing orange crystal; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the face looks RIGHT at the enemy in every frame. Every figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-mage.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ }
+]

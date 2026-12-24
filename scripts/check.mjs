@@ -4,7 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,zoo,strike,rhythm,planets,space,orbit,system,galaxy,party   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight, polish or real)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,zoo,strike,rhythm,planets,space,orbit,system,galaxy,party,act   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight, polish or real)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,6 +20,7 @@ import { systemCheck } from './system-check.mjs';
 import { galaxyCheck } from './galaxy-check.mjs';
 import { orbitCheck } from './orbit-check.mjs';
 import { partyCheck } from './party-check.mjs';
+import { actCheck } from './act-check.mjs';
 
 const RUNS = 'check-output';
 const KEEP = 10;
@@ -925,6 +926,7 @@ if (want('galaxy')) await Promise.all(Object.entries(DEVICES).filter(([name]) =>
 if (want('space')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => spaceCheck({ browser, base, name: `${name}-space`, opts, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
 if (want('orbit')) for (const [name, [opts]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await orbitCheck({ browser, base, name: `${name}-orbit`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('party')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await partyCheck({ browser, base, name: `${name}-party`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
+if (want('act')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await actCheck({ browser, base, name: `${name}-act`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('rhythm')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await rhythmCheck({ browser, base, name: `${name}-rhythm`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 

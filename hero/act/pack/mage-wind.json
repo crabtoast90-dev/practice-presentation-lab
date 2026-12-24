@@ -1,0 +1,19 @@
+{
+ "unit": "mage-wind",
+ "stand": 88,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "wind": {
+   "sheets": [
+    "hero/act/mage-wind-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 422.4,
+   "pitch": 4.8,
+   "align": "feet"
+  }
+ }
+}

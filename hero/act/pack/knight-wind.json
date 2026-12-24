@@ -1,0 +1,19 @@
+{
+ "unit": "knight-wind",
+ "stand": 92,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "wind": {
+   "sheets": [
+    "hero/act/knight-wind-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 368,
+   "pitch": 4,
+   "align": "feet"
+  }
+ }
+}

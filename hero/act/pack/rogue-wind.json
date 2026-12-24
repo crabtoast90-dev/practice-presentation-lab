@@ -1,0 +1,19 @@
+{
+ "unit": "rogue-wind",
+ "stand": 99,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "wind": {
+   "sheets": [
+    "hero/act/rogue-wind-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 405.9,
+   "pitch": 4.1,
+   "align": "feet"
+  }
+ }
+}

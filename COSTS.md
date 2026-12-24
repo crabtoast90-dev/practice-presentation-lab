@@ -592,5 +592,50 @@ date | service | what | credits | running credits
 2026-12-24 | fal | Timed-press party, call 55: sound stab take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.62 · fal ~$53.04
 2026-12-24 | fal | Timed-press party, call 56: sound bounce take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.62 · fal ~$53.04
 2026-12-24 | fal | Timed-press party, call 57: sound stab take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.62 · fal ~$53.04
+2026-12-24 | fal | Timed-press act, call 1: sound wind-knight take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.00 · fal ~$59.36
+2026-12-24 | fal | Timed-press act, call 2: sound wind-knight take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.00 · fal ~$59.36
+2026-12-24 | fal | Timed-press act, call 3: sound wind-knight take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.00 · fal ~$59.36
+2026-12-24 | fal | Timed-press act, call 4: sound wind-rogue take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Timed-press act, call 5: sound wind-rogue take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Timed-press act, call 6: sound wind-rogue take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Timed-press act, call 7: sound wind-mage take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Timed-press act, call 8: sound wind-mage take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Timed-press act, call 9: sound wind-mage take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Timed-press act, call 10: sound wind-foe take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.01 · fal ~$59.37
+2026-12-24 | fal | Timed-press act, call 11: sound wind-foe take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Timed-press act, call 12: sound wind-foe take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Timed-press act, call 13: sound counter take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Timed-press act, call 14: sound counter take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Timed-press act, call 15: sound counter take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Timed-press act, call 16: sound crit take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.02 · fal ~$59.38
+2026-12-24 | fal | Timed-press act, call 17: sound crit take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.03 · fal ~$59.38
+2026-12-24 | fal | Timed-press act, call 18: sound crit take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Timed-press act, call 19: sound break take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Timed-press act, call 20: sound break take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.03 · fal ~$59.39
+2026-12-24 | fal | Timed-press act, call 21: rogue wind-up frames (Nano Banana 3) | $0.070 | this test $0.10 · fal ~$59.46
+2026-12-24 | fal | Timed-press act, call 22: sound break take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.10 · fal ~$59.46
+2026-12-24 | fal | Timed-press act, call 23: sound spend take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.10 · fal ~$59.46
+2026-12-24 | fal | Timed-press act, call 24: sound spend take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.10 · fal ~$59.46
+2026-12-24 | fal | Timed-press act, call 25: sound spend take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.11 · fal ~$59.47
+2026-12-24 | fal | Timed-press act, call 26: sound gain take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.11 · fal ~$59.47
+2026-12-24 | fal | Timed-press act, call 27: mage wind-up frames (Nano Banana 3) | $0.077 | this test $0.18 · fal ~$59.54
+2026-12-24 | fal | Timed-press act, call 28: sound gain take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.19 · fal ~$59.55
+2026-12-24 | fal | Timed-press act, call 29: sound gain take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.19 · fal ~$59.55
+2026-12-24 | fal | Timed-press act, call 30: sound coin take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.19 · fal ~$59.55
+2026-12-24 | fal | Timed-press act, call 31: sound coin take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.19 · fal ~$59.55
+2026-12-24 | fal | Timed-press act, call 32: sound coin take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0014 | this test $0.19 · fal ~$59.55
+2026-12-24 | fal | Timed-press act, call 33: sound chest take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.19 · fal ~$59.55
+2026-12-24 | fal | Timed-press act, call 34: sound chest take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.20 · fal ~$59.56
+2026-12-24 | fal | Timed-press act, call 35: knight wind-up frames (Nano Banana 3) | $0.083 | this test $0.28 · fal ~$59.64
+2026-12-24 | fal | Timed-press act, call 36: sound chest take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.28 · fal ~$59.64
+2026-12-24 | fal | Timed-press act, call 37: sound relic take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0032 | this test $0.29 · fal ~$59.65
+2026-12-24 | fal | Timed-press act, call 38: sound relic take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0032 | this test $0.29 · fal ~$59.65
+2026-12-24 | fal | Timed-press act, call 39: sound relic take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0032 | this test $0.29 · fal ~$59.65
+2026-12-24 | fal | Timed-press act, call 40: sound camp take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0050 | this test $0.30 · fal ~$59.66
+2026-12-24 | fal | Timed-press act, call 41: sound camp take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0050 | this test $0.30 · fal ~$59.66
+2026-12-24 | fal | Timed-press act, call 42: sound camp take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0050 | this test $0.31 · fal ~$59.67
+2026-12-24 | fal | Timed-press act, call 43: sound step take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.31 · fal ~$59.67
+2026-12-24 | fal | Timed-press act, call 44: sound step take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.31 · fal ~$59.67
+2026-12-24 | fal | Timed-press act, call 45: sound step take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.31 · fal ~$59.67
 
 **Totals:** fal ~$59.36 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$76.42 plus the unpriced Atlas calls. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.

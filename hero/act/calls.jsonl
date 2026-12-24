@@ -1,0 +1,45 @@
+{"out": "hero/act/sound/wind-knight_3.mp3", "usd": 0.0014, "note": "wind-knight"}
+{"out": "hero/act/sound/wind-knight_1.mp3", "usd": 0.0014, "note": "wind-knight"}
+{"out": "hero/act/sound/wind-knight_2.mp3", "usd": 0.0014, "note": "wind-knight"}
+{"out": "hero/act/sound/wind-rogue_1.mp3", "usd": 0.001, "note": "wind-rogue"}
+{"out": "hero/act/sound/wind-rogue_2.mp3", "usd": 0.001, "note": "wind-rogue"}
+{"out": "hero/act/sound/wind-rogue_3.mp3", "usd": 0.001, "note": "wind-rogue"}
+{"out": "hero/act/sound/wind-mage_1.mp3", "usd": 0.002, "note": "wind-mage"}
+{"out": "hero/act/sound/wind-mage_2.mp3", "usd": 0.002, "note": "wind-mage"}
+{"out": "hero/act/sound/wind-mage_3.mp3", "usd": 0.002, "note": "wind-mage"}
+{"out": "hero/act/sound/wind-foe_1.mp3", "usd": 0.0014, "note": "wind-foe"}
+{"out": "hero/act/sound/wind-foe_2.mp3", "usd": 0.0014, "note": "wind-foe"}
+{"out": "hero/act/sound/wind-foe_3.mp3", "usd": 0.0014, "note": "wind-foe"}
+{"out": "hero/act/sound/counter_1.mp3", "usd": 0.0016, "note": "counter"}
+{"out": "hero/act/sound/counter_2.mp3", "usd": 0.0016, "note": "counter"}
+{"out": "hero/act/sound/counter_3.mp3", "usd": 0.0016, "note": "counter"}
+{"out": "hero/act/sound/crit_1.mp3", "usd": 0.0014, "note": "crit"}
+{"out": "hero/act/sound/crit_2.mp3", "usd": 0.0014, "note": "crit"}
+{"out": "hero/act/sound/crit_3.mp3", "usd": 0.0014, "note": "crit"}
+{"out": "hero/act/sound/break_1.mp3", "usd": 0.0018, "note": "break"}
+{"out": "hero/act/sound/break_2.mp3", "usd": 0.0018, "note": "break"}
+{"out": "hero/act/rogue-wind-a1", "note": "rogue wind-up frames", "usd": 0.069697095, "usage": {"input_tokens": 1511, "output_text_tokens": 877, "output_image_tokens": 1680, "cost": 0.069697095}, "secs": 14}
+{"out": "hero/act/sound/break_3.mp3", "usd": 0.0018, "note": "break"}
+{"out": "hero/act/sound/spend_1.mp3", "usd": 0.0016, "note": "spend"}
+{"out": "hero/act/sound/spend_2.mp3", "usd": 0.0016, "note": "spend"}
+{"out": "hero/act/sound/spend_3.mp3", "usd": 0.0016, "note": "spend"}
+{"out": "hero/act/sound/gain_1.mp3", "usd": 0.001, "note": "gain"}
+{"out": "hero/act/mage-wind-a1", "note": "mage wind-up frames", "usd": 0.076912524, "usage": {"input_tokens": 1545, "output_text_tokens": 1688, "output_image_tokens": 1680, "cost": 0.076912524}, "secs": 18}
+{"out": "hero/act/sound/gain_2.mp3", "usd": 0.001, "note": "gain"}
+{"out": "hero/act/sound/gain_3.mp3", "usd": 0.001, "note": "gain"}
+{"out": "hero/act/sound/coin_1.mp3", "usd": 0.0014, "note": "coin"}
+{"out": "hero/act/sound/coin_2.mp3", "usd": 0.0014, "note": "coin"}
+{"out": "hero/act/sound/coin_3.mp3", "usd": 0.0014, "note": "coin"}
+{"out": "hero/act/sound/chest_1.mp3", "usd": 0.0028, "note": "chest"}
+{"out": "hero/act/sound/chest_2.mp3", "usd": 0.0028, "note": "chest"}
+{"out": "hero/act/knight-wind-a1", "note": "knight wind-up frames", "usd": 0.083146854, "usage": {"input_tokens": 1548, "output_text_tokens": 2394, "output_image_tokens": 1680, "cost": 0.083146854}, "secs": 23}
+{"out": "hero/act/sound/chest_3.mp3", "usd": 0.0028, "note": "chest"}
+{"out": "hero/act/sound/relic_1.mp3", "usd": 0.0032, "note": "relic"}
+{"out": "hero/act/sound/relic_2.mp3", "usd": 0.0032, "note": "relic"}
+{"out": "hero/act/sound/relic_3.mp3", "usd": 0.0032, "note": "relic"}
+{"out": "hero/act/sound/camp_1.mp3", "usd": 0.005, "note": "camp"}
+{"out": "hero/act/sound/camp_2.mp3", "usd": 0.005, "note": "camp"}
+{"out": "hero/act/sound/camp_3.mp3", "usd": 0.005, "note": "camp"}
+{"out": "hero/act/sound/step_1.mp3", "usd": 0.0012, "note": "step"}
+{"out": "hero/act/sound/step_2.mp3", "usd": 0.0012, "note": "step"}
+{"out": "hero/act/sound/step_3.mp3", "usd": 0.0012, "note": "step"}
