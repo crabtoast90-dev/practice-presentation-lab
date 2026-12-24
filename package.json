@@ -11,6 +11,7 @@
     "sim": "node scripts/strike-sim.mjs",
     "rhythm-sim": "node scripts/rhythm-sim.mjs",
     "space-sim": "node scripts/space-sim.mjs",
+    "galaxy-sim": "node scripts/galaxy-sim.mjs",
     "system-sim": "node scripts/system-sim.mjs",
     "party-sim": "node scripts/party-sim.mjs",
     "orbit-sim": "node scripts/orbit-sim.mjs",
