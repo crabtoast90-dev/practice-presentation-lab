@@ -77,7 +77,7 @@ export function advance(D, S) { // move time on until somebody acts; markers lan
     const dt = Math.max(0, nx.init); S.clock += dt; for (const m of S.marks) m.init -= dt; for (const u of S.units) if (u.hp > 0) u.init = Math.max(0, u.init - dt);
     for (const m of S.marks) if (m.kind === 'tide' && !m.shown && m.init <= D.ahead) { m.shown = true; note(S, 'warn', { id: m.id, foes: m.foes }); }
     if (nx.kind === 'tide' || nx.kind === 'fall' || nx.kind === 'wind') { S.marks = S.marks.filter((m) => m !== nx); land(D, S, nx); check(S); continue; }
-    S.actor = nx.uid; nx.held = false; nx.counter = !!D.kinds[nx.kind].counter; nx.cover = false; S.turns[nx.side]++; if (nx.side === 'hero') S.ap = D.ap; note(S, 'turn', { uid: nx.uid });
+    S.actor = nx.uid; nx.held = false; nx.counter = !!D.kinds[nx.kind].counter; const lapse = nx.cover; nx.cover = false; S.turns[nx.side]++; if (nx.side === 'hero') S.ap = D.ap; note(S, 'turn', { uid: nx.uid, lapse });
   }
   return unit(S, S.actor);
 }
@@ -100,6 +100,10 @@ export function use(D, S, id, aim) { // aim: a target's uid, or for the delayed 
   if (sk.kind === 'delayed') { S.ap -= sk.ap; u.fx = aim[0]; u.fy = aim[1]; const tiles = ahead(u, sk.tiles).filter(([x, y]) => walk(D, x, y)); S.marks.push({ id: 'f' + u.uid + '-' + S.turns.hero, kind: 'fall', init: sk.after, by: u.uid, tiles }); S.stats.falls++; note(S, 'windup', { uid: u.uid, kind: 'fall', tiles }); end(D, S); return true; }
   const v = unit(S, aim); if (!v || !targets(D, S, u, id).includes(v)) return false; S.ap -= sk.ap; turnTo(u, v.x, v.y); strike(D, S, u, v, sk, id); return true;
 }
+// She may turn on the spot whenever it is her turn, for free: where her back points is part of ending a turn.
+export function face(D, S, x, y) { const u = unit(S, S.actor); if (!u || u.side !== 'hero' || (x === u.x && y === u.y)) return false; turnTo(u, x, y); note(S, 'face', { uid: u.uid }); return true; }
+// Who an enemy would hit if it acted this moment, played out in a copy.
+export function wouldHit(D, S0, uid) { const S = clone(S0); S.rec = true; S.actor = uid; foeTurn(D, S); return S.ev.find((e) => e.t === 'swing')?.to ?? 0; }
 function strike(D, S, u, v, sk, id) {
   hurt(D, S, u, v, sk, id); if (S.over || v.hp <= 0) return; if (sk.push) push(D, S, v, sk.push);
   const front = arc(D, u, v) === 'front'; if (id === 'ram' || (sk.turns && !v.held)) { if (!front) { turnTo(v, u.x, u.y); note(S, 'face', { uid: v.uid }); } v.held = true; } else if (sk.holds) v.held = true;

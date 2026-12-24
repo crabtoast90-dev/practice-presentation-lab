@@ -1,5 +1,5 @@
 // Automatic players. All three weigh a turn the same way (play it out in a copy, let the next hundred units of timeline happen, look at who is left); they differ only in what they are allowed to spend.
-import { advance, ahead, alive, clone, end, foeTurn, forecast, key, move, near, reach, targets, unit, usable, use, walk, dist } from './rules.js';
+import { advance, ahead, alive, clone, end, face, foeTurn, forecast, key, move, near, reach, targets, unit, usable, use, walk, dist } from './rules.js';
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const avg = (f, hp) => { const e = (1 - f.dodge) * (f.each * (1 - f.pc) + f.crit * f.pc) * f.n; return Math.min(hp, e); };
 // Every sensible turn: [tile or null, list of skill uses], with what it costs.
@@ -14,7 +14,7 @@ function options(D, S, cap) {
   return out;
 }
 const more30 = (D, l) => l >= D.skills.thrust.ap;
-function run(D, S, o, cover) { const u = unit(S, S.actor); if (o.p.c > 0) move(D, S, o.p.x, o.p.y); if (cover && usable(D, S, u, 'cover')) use(D, S, 'cover'); for (const [id, a] of o.uses) { if (S.over || S.actor !== u.uid || u.hp <= 0) break; use(D, S, id, a); } if (S.actor === u.uid) end(D, S); }
+function run(D, S, o, cover) { const u = unit(S, S.actor); if (o.p.c > 0) move(D, S, o.p.x, o.p.y); if (cover && usable(D, S, u, 'cover')) use(D, S, 'cover'); for (const [id, a] of o.uses) { if (S.over || S.actor !== u.uid || u.hp <= 0) break; use(D, S, id, a); } if (S.actor === u.uid) { if (u.hp > 0 && !S.over) { const f = S.units.filter((v) => v.hp > 0 && v.side !== u.side).sort((a, b) => dist(u, a) - dist(u, b))[0]; if (f) face(D, S, f.x, f.y); } end(D, S); } }
 const quick = (D, S) => options(D, S, D.ap - D.line.half).sort((a, b) => b.q - a.q)[0];
 export function worth(D, S) {
   let v = 0; for (const u of S.units) { if (u.side === 'hero') v += u.hp > 0 ? 9 + 9 * (u.hp / u.max) : 0; else if (u.hp > 0) v -= 4 + 4 * (u.hp / u.max); } if (S.over === 'win') v += 30; if (S.over === 'lose') v -= 60; return v;

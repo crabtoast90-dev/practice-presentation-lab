@@ -8,8 +8,8 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { buildScene, materials, clothMat, TILE } from './scene.js';
 import { breaker, bulwark, lamp, diver, skim } from './figure/suits.js';
 import { Suit, Runner, track } from './figure/actor.js';
-import { CLEAVE, DROP, THRUST, RAM, VOLLEY, SNAP } from './figure/clips.js';
-export const CLIPS = { cleave: CLEAVE, fall: DROP, wind: DROP, thrust: THRUST, ram: RAM, volley: VOLLEY, cover: SNAP, claw: CLEAVE, counter: CLEAVE };
+import { CLEAVE, DROP, THRUST, THRUST_LOW, RAM, VOLLEY, SNAP } from './figure/clips.js';
+export const CLIPS = { cleave: CLEAVE, fall: DROP, wind: DROP, thrust: THRUST, thrustLow: THRUST_LOW, ram: RAM, volley: VOLLEY, cover: SNAP, claw: CLEAVE, counter: CLEAVE };
 const v = (...a) => new T.Vector3(...a), R1 = () => Math.random() * 2 - 1, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), BUILD = { breaker, bulwark, lamp, diver, skim }, RIM = { hero: '#ffb765', foe: '#ff4f6e' };
 export class View {
   constructor(canvas, D, { low = false, test = false } = {}) {
@@ -35,7 +35,7 @@ void main(){vec2 p=u*B,c=floor(p),f=p-c;vec4 s=at(c),l=at(c-vec2(1,0)),r=at(c+ve
     this.trails = []; this.beams = []; this.waves = [];
     this.comp = new EffectComposer(R, new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: low ? 0 : 4 })); this.comp.addPass(new RenderPass(this.S, this.cam)); this.bloom = new UnrealBloomPass(new T.Vector2(4, 4), 0.42, 0.55, 1.25); this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass());
     this.grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 }, k: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform sampler2D tDiffuse;uniform float t,k;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}void main(){vec3 c=texture2D(tDiffuse,u).rgb;float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.10);c=c*vec3(1.02,1.0,.98)+vec3(.0,.012,.022)*(1.-l);vec2 q=u-.5;c*=1.-dot(q,q)*(.72+k*.9);c+=(h(u*917.+fract(t))-.5)*.022;gl_FragColor=vec4(c,1.);}' }); this.comp.addPass(this.grade);
-    this.yaw = -0.62; this.pitch = 0.84; this.dist = 24; this.focus = v(0, 0.4, 0); this.goal = { yaw: -0.62, pitch: 0.84, dist: 22, focus: v(0, 0.4, 0) }; this.close = null; this.ck = 0; this.shake = 0; this.pr = Math.min(devicePixelRatio || 1, low ? 1.25 : 1.75); this.size();
+    this.yaw = -0.62; this.pitch = 0.84; this.dist = 26; this.focus = v(0, 0.4, 0); this.goal = { yaw: -0.62, pitch: 0.84, dist: 24.5, focus: v(0, 0.4, 0) }; this.close = null; this.ck = 0; this.shake = 0; this.pr = Math.min(devicePixelRatio || 1, low ? 1.25 : 1.75); this.size();
   }
   kit(kind) { return (this.kits[kind] ??= BUILD[kind]()); }
   figure(kind) { const k = this.kit(kind), m = this.make(); return k.geo ? k.spawn(m) : k.build(m); }
@@ -76,7 +76,7 @@ void main(){vec2 p=u*B,c=floor(p),f=p-c;vec4 s=at(c),l=at(c-vec2(1,0)),r=at(c+ve
   look(x, y, soft = 0.22) { const [a, b] = this.pos(x, y); this.goal.focus.set(a * soft, 0.4, b * soft); }
   strike(a, b) { // step in beside the two of them for the blow, from whichever side is nearest the present view
     const A = this.units.get(a).A.root, B = Array.isArray(b) ? b : this.units.get(b).A.root, mx = (A[0] + B[0]) / 2, mz = (A[1] + B[1]) / 2, dx = B[0] - A[0], dz = B[1] - A[1], l = Math.hypot(dx, dz) || 1, base = Math.atan2(dx, dz), dist = 4.6 + l * 0.75, pitch = 0.27, solid = []; this.D.board.forEach((row, ty) => [...row].forEach((c, tx) => { if (c === '#') solid.push([...this.pos(tx, ty), 0.85, 2.2]); })); for (const u of this.units.values()) if (!u.gone && u.A.root !== A && u.A.root !== B) solid.push([u.A.root[0], u.A.root[1], 0.5, u.kind === 'skim' ? 0.7 : 1.9]); for (const [x, z] of this.W.posts) solid.push([x, z, 0.5, 2.6]);
-    let best = null; for (let i = 0; i < 24; i++) { const y = (i / 24) * Math.PI * 2, off = Math.abs(Math.sin(y - base)); if (off < 0.5) continue; let cost = (1 - off) * 1.5 + Math.abs(wrap(y - this.yaw)) * 0.35 + 0.7 * Math.max(0, Math.sin(y) * 0.72 + Math.cos(y) * 0.68); for (const [ox, oz, r, h] of solid) for (let k = 1; k <= 14; k++) { const s = (k / 14) * dist * Math.cos(pitch), px = mx + Math.sin(y) * s, pz = mz + Math.cos(y) * s, py = 0.95 + (k / 14) * dist * Math.sin(pitch); const spread = 0.3 + 0.5 * (l / 2) * (1 - k / 14), d = Math.hypot(px - ox, pz - oz); if (py < h + 0.3 && d < r + spread) { cost += 1.6; break; } } if (!best || cost < best.cost) best = { y, cost }; }
+    let best = null; for (let i = 0; i < 24; i++) { const y = (i / 24) * Math.PI * 2, off = Math.abs(Math.sin(y - base)); if (off < 0.5) continue; let cost = (1 - off) * 1.5 + Math.abs(wrap(y - this.yaw)) * 0.35 + 0.7 * Math.max(0, Math.sin(y) * 0.72 + Math.cos(y) * 0.68); const cx = mx + Math.sin(y) * dist * Math.cos(pitch), cz = mz + Math.cos(y) * dist * Math.cos(pitch), cy = 0.95 + dist * Math.sin(pitch); for (const [ox, oz, r, h] of solid) { let bad = 0; for (const T0 of [A, B, [mx, mz]]) for (let k = 0; k <= 14; k++) { const f = k / 14, py = 0.9 + (cy - 0.9) * f, d = Math.hypot(T0[0] + (cx - T0[0]) * f - ox, T0[1] + (cz - T0[1]) * f - oz); if (py < h + 0.2 && d < r + 0.25) { bad += 1.1; break; } } cost += bad; } if (!best || cost < best.cost) best = { y, cost }; }
     this.close = { yaw: best.y, pitch, dist, focus: v(mx, 0.95, mz) };
   }
   back() { this.close = null; }

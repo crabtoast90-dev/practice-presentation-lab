@@ -15,7 +15,7 @@ export async function gridCheck({ browser, base, name, opts, touch, failures, su
   async function fight(label, mode) {
     let s = await settle(), turns = 0, burst = 0, delayed = 0, cover = 0, lastActor = null; const t0 = s.clock;
     for (let g = 0; g < 120 && s.card !== 'over'; g++) {
-      const u = s.units.find((x) => x.uid === s.actor); turns++; if (turns < 3) await fits(label); if (turns === 1) await pic('first-turn');
+      const u = s.units.find((x) => x.uid === s.actor); turns++; if (turns < 3) await fits(label); if (turns === 1) await pic('first-turn'); if (turns === 1 && mode !== 'pass') for (const [dx, dy] of [[4, 0], [0, -4]]) { await hit('#faceB'); if (await clickOn({ x: u.x + dx, y: u.y + dy }, `${label} turn`)) { s = await settle(); const q = s.units.find((x) => x.uid === u.uid); if (q.fx !== Math.sign(dx) || q.fy !== Math.sign(dy) || s.ap !== 100) fail(`${label}: Turn left her facing ${q.fx},${q.fy} with ${s.ap} AP`); await pic('turned'); } }
       const shown = await page.evaluate(() => [...document.querySelectorAll('#panel .hp em')][0]?.textContent); if (shown && parseInt(shown) !== Math.round(u.hp)) fail(`${label}: panel shows ${shown}, the rules say ${u.hp}`);
       if (mode === 'pass') { await hit('#endB'); await adv(34); s = await settle(); continue; }
       let b = await page.evaluate((m) => window.__game.think(m), 'choose'); if (u.kind === 'lamp' && !cover) b.cover = true; if (u.kind === 'breaker' && !delayed && turns > 1 && (!b.move || Math.abs(b.move[0] - u.x) + Math.abs(b.move[1] - u.y) < 7)) b = { move: b.move, cover: false, uses: [['fall', b.uses[0]?.[0] === 'fall' ? b.uses[0][1] : null]] };

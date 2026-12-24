@@ -20,7 +20,7 @@ export const GRID = {
     breaker: { side: 'hero', name: 'Maren', cls: 'Breaker', hp: 540, arm: 19, dodge: 12, dmg: 72, crit: 5, critX: 1.38, start: 14, skills: ['cleave', 'fall'] },
     bulwark: { side: 'hero', name: 'Otta', cls: 'Bulwark', hp: 600, arm: 60, dodge: 2, dmg: 72, crit: 5, critX: 1.38, start: 20, steady: true, skills: ['thrust', 'ram'] },
     lamp: { side: 'hero', name: 'Wren', cls: 'Lamplighter', hp: 466, arm: 27, dodge: 11, dmg: 72, crit: 5, critX: 1.38, start: 0, skills: ['volley', 'cover'] },
-    skim: { side: 'foe', name: 'Skim', hp: 260, arm: 8, dodge: 10, dmg: 0, crit: 5, critX: 1.38, move: 6, back: 40, ai: 'pack', hit: { n: 2, base: 88 } },
+    skim: { side: 'foe', name: 'Skim', hp: 250, arm: 8, dodge: 10, dmg: 0, crit: 5, critX: 1.38, move: 6, back: 40, ai: 'pack', hit: { n: 2, base: 88 } },
     diver: { side: 'foe', name: 'Diver', hp: 700, arm: 30, dodge: 0, dmg: 0, crit: 5, critX: 1.38, move: 4, back: 55, ai: 'near', hit: { n: 1, base: 320 }, wind: { base: 380, after: 25, push: 20 }, counter: { base: 120 } },
   },
   skills: {
