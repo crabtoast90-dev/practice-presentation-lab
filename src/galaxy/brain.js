@@ -6,13 +6,14 @@ import * as R from './game.js';
 
 const NAMES = Object.keys(BUILD);
 // style: { build, war, early, spice }. war: how much strength counts; mix: true takes whatever is best.
-export function makeBrain(side, style) { return { side, next: .3 + side * .13, st: { war: 1, mix: false, kin: 1.35, dare: .12, still: null, ...style } }; }
+export function makeBrain(side, style) { return { side, next: .3 + side * .13, st: { war: 1, mix: false, kin: 1.9, dare: .12, still: null, ...style } }; }
 const want = (G, st) => { const k = G.t / TIME.years; return { s: Math.max(.25, 1.5 - 1.5 * k), p: .75 + .9 * k, might: 1.05 * st.war * (1 + k), grow: 26 * (1 - k) }; };
 export function value(sys, w) { const f = flow(sys); return f.s * w.s + f.p * w.p + f.might * w.might + f.grow * w.grow; }
 const liking = (st, id) => (!st.build || st.mix ? 1 : byId[id].kinds.some((k) => BUILDS[st.build].kinds.includes(k)) ? st.kin : 1 / st.kin);
 export function sort(sys, w) { // the best ring order found by swapping
   let rings = sys.rings.slice(), v = value({ side: 0, dirty: true, rings }, w); for (let go = true, n = 0; go && n < 5; n++) { go = false; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 6; j++) { if (!rings[i] && !rings[j]) continue; const t = rings.slice(); [t[i], t[j]] = [t[j], t[i]]; const q = value({ side: 0, dirty: true, rings: t }, w); if (q > v * 1.001) { v = q; rings = t; go = true; } } } sys.dirty = true; return { rings, v };
 }
+export function bestRich(sys, w) { const base = value(sys, w); let best = null; for (const { p, r } of read(sys).L) if (p.b.length === 3 && !p.dark && !p.w) { p.rich++; sys.dirty = true; const v = value(sys, w) - base; p.rich--; sys.dirty = true; if (!best || v > best.v) best = { r, v }; } read(sys); return best; }
 export function bestBuild(sys, w, supply, likes = []) { const base = value(sys, w); let best = null; for (const { p, r } of read(sys).L) if (p.b.length < 3 && !p.dark && !p.w) for (const b of NAMES) { const c = R.buildPrice(p.b.length, sys); p.b.push(b); sys.dirty = true; let v = value(sys, w) - base; if (p.b.length < 3 && p.b.every((x) => x === b)) v *= 1.12; p.b.pop(); sys.dirty = true; if (likes.includes(b)) v *= 1.12; const q = v / Math.pow(c, .8); if (!best || q > best.q) best = { r, b, c, v, q }; } read(sys); return best; }
 export function gainOf(sys, id, w, st, room) { // what taking a world would add, and which planet would be left behind for it
   const base = value(sys, w), full = !room; let best = null; const spots = full ? read(sys).L.filter((x) => !x.p.dark).map((x) => x.r) : [null];
@@ -31,6 +32,7 @@ export function think(G, B) {
   const n = s.at != null ? G.nodes[s.at] : null, takeable = n?.world && n.taken < 0 && n.known[i] && !R.guarded(G, n.id) && (!n.heart || G.heart) && !(n.hold?.[i] > G.t); let saving = 0;
   if (takeable) { const g = gainOf(s, n.world, w, st, R.free(s)), c = R.priceOf(n.world, s); if (g.v > (g.drop != null ? base(s, w) * .03 : 0)) { if (s.supply >= c) { if (R.capture(G, i, g.at, g.drop)) { B.sorted = 0; B.goal = null; } } else if ((c - s.supply) / Math.max(1, flow(s).s) < 6) { saving = c; B.goal = { id: n.id, wait: true }; } else B.goal = null; } else if (B.goal?.id === n.id) B.goal = null; }
   const goal = B.goal && !B.goal.wait && G.nodes[B.goal.id]; if (goal?.world && goal.known[i] && goal.taken < 0) saving = Math.max(saving, R.free(s) ? R.priceOf(goal.world, s) : 0);
+  if (!s.fight && s.supply >= R.richPrice(s) * 1.05 && !read(s).L.some(({ p }) => p.b.length < 3 && !p.dark && R.buildPrice(p.b.length, s) < R.richPrice(s) * 1.3) && !(saving > s.supply - R.richPrice(s))) { const x = bestRich(s, w); if (x) R.enrich(G, i, x.r); }
   const b = bestBuild(s, w, s.supply, likes); if (b && s.supply - b.c >= (saving && !B.goal?.wait ? Math.max(0, saving - flow(s).s * (R.years(G, s, B.goal.id) ?? 0)) : B.goal?.wait ? 1e9 : 0)) R.build(G, i, b.r, b.b);
   if (B.goal?.wait && n?.id === B.goal.id) return;
   if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (G.nodes[B.goal.id].taken >= 0 || G.nodes[B.goal.id].done)) B.goal = null; else if (s.hunt == null && G.rnd() > .15) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }

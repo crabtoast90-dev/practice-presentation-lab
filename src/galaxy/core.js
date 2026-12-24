@@ -1,9 +1,10 @@
 // What a planet's act does, in peace and in a fight. One clock: a planet acts each time it finishes a lap. No picture in here.
 // A system: { side, rings: [planet or null] x 6 }. A planet: { id, b: [building names], moon: kind or null, hp, armour, burn, charge, grown, dark, lap }.
-import { RINGS, HOME, KINDS, BURN, ARMOUR, GROW, CHARGE, PAIR, BUILD, HULL, FIGHT } from './data.js';
+import { RINGS, HOME, KINDS, BURN, ARMOUR, GROW, CHARGE, PAIR, BUILD, HULL, FIGHT, RICH } from './data.js';
 import { byId } from './worlds.js';
 
-export const planet = (id, more = {}) => { const p = { id, b: [], moon: null, armour: 0, burn: 0, charge: 0, grown: 0, dark: 0, lap: 0, hp: 0, ...more }; const w = byId[id]; if (w?.fx.built && !more.b) p.b = [w.fx.built]; return p; };
+const VAULT = BUILD.vault.big;
+export const planet = (id, more = {}) => { const p = { id, b: [], moon: null, armour: 0, burn: 0, charge: 0, grown: 0, rich: 0, dark: 0, lap: 0, hp: 0, ...more }; const w = byId[id]; if (w?.fx.built && !more.b) p.b = [w.fx.built]; return p; };
 export const live = (sys) => sys.rings.map((p, r) => (p ? { p, r } : null)).filter(Boolean);
 export const worldOf = (p) => p.w ?? byId[p.id];                    // raiders carry their own description
 const count = (p, k) => { let n = 0; for (const b of p.b) if (b === k) n++; return n; };
@@ -12,15 +13,15 @@ export const wonder = (p) => (p.b.length === 3 && p.b[0] === p.b[1] && p.b[1] ==
 // Everything about a system that only changes when planets are moved, built on, knocked out or return. Kept until dirty.
 export function read(sys) {
   if (sys.info && !sys.dirty) return sys.info; const L = [], prism = sys.rings.some((p) => p && !p.dark && worldOf(p).fx.prism), all5 = Object.keys(KINDS);
-  sys.rings.forEach((p, r) => { if (!p) return; const w = worldOf(p), k = prism ? all5 : [...new Set([...w.kinds, ...(p.moon ? [p.moon] : [])])]; L.push({ p, r, w, own: w.kinds, k, won: wonder(p), i: L.length }); });
+  sys.rings.forEach((p, r) => { if (!p) return; const w = worldOf(p), k = [...new Set([...w.kinds, ...(p.moon ? [p.moon] : [])])]; L.push({ p, r, w, own: w.kinds, k, won: wonder(p), i: L.length }); });
   const on = L.filter((x) => !x.p.dark), fx = {}; for (const x of on) for (const [a, v] of Object.entries(x.w.fx)) if (['nofade', 'gate', 'deep', 'steam', 'glint', 'shared', 'prism'].includes(a)) fx[a] = x.p.id; else if (a === 'speed') fx.speed = (fx.speed ?? 1) * v;
-  const n = {}; for (const k of all5) n[k] = on.filter((x) => x.k.includes(k)).length; const set = (k) => (n[k] >= 4 ? 2 : n[k] >= 2 ? 1 : 0), sets = Object.fromEntries(all5.map((k) => [k, set(k)])), everyHome = on.some((x) => x.won === 'bastion');
+  const n = {}; for (const k of all5) n[k] = on.filter((x) => x.k.includes(k)).length; const set = (k) => (n[k] >= 4 ? 2 : n[k] >= 2 || prism ? 1 : 0), sets = Object.fromEntries(all5.map((k) => [k, set(k)])), everyHome = on.some((x) => x.won === 'bastion');
   on.forEach((x, i) => { x.j = i; x.near = fx.gate ? on.filter((y) => y !== x) : [on[i - 1], on[i + 1]].filter(Boolean); });
   for (const x of L) {
     const w = x.w, p = x.p, zone = RINGS[x.r].zone, near = x.near ?? [], why = []; let up = 0; const add = (v, t) => { if (v) { up += v; why.push([t, v]); } };
     x.home = everyHome || !!fx.prism || x.k.some((k) => KINDS[k].zone === zone) || near.some((y) => count(y.p, 'bastion') > 0) || (!w.kinds.length && zone === 'mild');
     x.homeWhy = everyHome || fx.prism ? 'everywhere' : x.k.some((k) => KINDS[k].zone === zone) || !w.kinds.length ? 'climate' : 'bastion';
-    add(count(p, 'foundry') * BUILD.foundry.up, 'Foundry'); if (x.won === 'foundry') add(BUILD.foundry.big, 'Wonder'); add(count(p, 'kinship') * BUILD.kinship.up * Math.max(0, on.filter((y) => y !== x && y.k.some((k) => x.k.includes(k))).length), 'Kinship');
+    add((p.rich ?? 0) * RICH, 'Enriched'); add(count(p, 'foundry') * BUILD.foundry.up, 'Foundry'); if (x.won === 'foundry') add(BUILD.foundry.big, 'Wonder'); add(count(p, 'kinship') * BUILD.kinship.up * Math.max(0, on.filter((y) => y !== x && y.k.some((k) => x.k.includes(k))).length), 'Kinship');
     const front = x === on.at(-1), inner = x === on[0]; if (front) add(w.fx.front, 'Outermost'); if (inner) add(w.fx.inner, 'Innermost'); if (w.fx.near && near.some((y) => y.k.includes(w.fx.near[0]))) add(w.fx.near[1], `Beside ${KINDS[w.fx.near[0]].name}`);
     for (const y of near) add(y.w.fx.lend, `Beside ${y.w.name}`); if (x.k.includes('light') && sets.light) add(PAIR.light, 'Light pair'); if (x.k.includes('shadow') && sets.shadow) add(PAIR.shadow, 'Shadow pair');
     for (const y of on) if (y.won === 'kinship' && y.k.some((k) => x.k.includes(k))) add(.5, `${y.w.name}'s Wonder`);
@@ -32,7 +33,7 @@ export function read(sys) {
 export const wall = (x) => x.wall * (1 + x.p.grown);
 const size = (x) => (1 + x.up + x.p.grown) * x.mult;
 // What one act is worth right now, without charge.
-export function numbers(sys, r) { const x = read(sys).at[r]; if (!x) return null; const m = size(x); return { power: x.w.power * m, s: x.w.s * m + x.vault, p: x.w.p * m + (x.won === 'vault' ? x.w.s * m + x.vault : 0), laps: x.laps, mult: m, home: x.home, wall: wall(x), x }; }
+export function numbers(sys, r) { const x = read(sys).at[r]; if (!x) return null; const m = size(x); return { power: x.w.power * m, s: x.w.s * m + x.vault, p: x.w.p * m + (x.won === 'vault' ? (x.w.s * m + x.vault) * VAULT : 0), laps: x.laps, mult: m, home: x.home, wall: wall(x), x }; }
 
 const hurt = (sys, x, n, thru, out) => { // damage to one planet: armour first, unless it goes through
   const p = x.p; let stop = 0; if (!thru && p.armour > 0) { stop = Math.min(p.armour, n); p.armour -= stop; n -= stop; } const lost = Math.min(n, p.hp); p.hp -= lost; const dead = p.hp <= .01 && !p.dark;
@@ -42,7 +43,7 @@ const hurt = (sys, x, n, thru, out) => { // damage to one planet: armour first, 
 export function act(sys, r, foe, bank, { scale = 1, set = false, log = null } = {}) {
   const I = read(sys), x = I.at[r]; if (!x || x.p.dark) return; const p = x.p, w = x.w, k = x.own, on = I.on; let m = size(x) * scale; const charged = p.charge > 0; if (charged) { m *= I.sets.light > 1 ? CHARGE.four : CHARGE.one; p.charge = 0; }
   const e = { side: sys.side, r, id: p.id, kinds: k, m, charged, set, hits: [], s: 0, p: 0, mend: [], grew: [], put: [], charge: [], echo: [], at: 0 };
-  if (log) log.push(e); const calm = foe ? 1 : 1 + (w.fx.calm ?? 0); e.s = w.s * m * calm + x.vault; e.p = w.p * m * calm + (x.won === 'vault' ? e.s : 0);
+  if (log) log.push(e); const calm = foe ? 1 : 1 + (w.fx.calm ?? 0); e.s = w.s * m * calm + x.vault; e.p = w.p * m * calm + (x.won === 'vault' ? e.s * VAULT : 0);
   // Cold: armour on the outermost planet, kept and piled up
   if (k.includes('cold')) { const n = w.power * m * ARMOUR.put * (1 + (w.fx.armour ?? 0)) * (I.sets.cold ? 1.5 : 1), to = I.fx.shared ? on : [on.at(-1)]; for (const y of to) { let a = n / (to.length > 1 ? 2 : 1); if (!foe) a = Math.max(0, Math.min(a, wall(y) * ARMOUR.rest - y.p.armour)); if (a > 0) { y.p.armour += a; e.put.push([y.r, a]); } } if (I.fx.glint) e.p += n * .08; }
   // Water: mends the most hurt, or grows
@@ -92,7 +93,7 @@ export function flow(sys) {
   const I = read(sys), on = I.on, T = { s: 0, p: 0, hit: 0, put: 0, mend: 0, grow: 0, wall: 0, acts: 0, each: {} }, R = on.map((x) => ({ x, own: x.laps, set: 0, wt: 0, lit: 0 })), reach = 1 + (I.sets.shadow > 1 ? 1 : 0) + (I.fx.deep ? 1 : 0), four = I.sets.light > 1 ? CHARGE.four : CHARGE.one;
   for (const z of R) { const j = z.x.j, give = (q, sc) => { if (q) { q.set += z.own; q.wt += z.own * sc; } }; if (z.x.own.includes('shadow')) for (let i = 1; i <= reach; i++) give(R[j - i], i > 1 ? .7 : 1); const n = count(z.x.p, 'relay'); if (n) { if (z.x.won === 'relay') for (let i = j + 1; i < R.length; i++) give(R[i], .75); else give(R[j + 1], BUILD.relay.up * n); } }
   for (const z of R) if (z.x.own.includes('light')) for (const y of z.x.near) R[y.j].lit += z.own + z.set;
-  let armour = 0; for (const z of R) { const { x } = z, w = x.w, A = z.own + z.set, f = Math.min(.95, z.lit / Math.max(.1, A)), W = (z.own + z.wt) * (1 + f * (four - 1)), m = size(x); const e = { r: x.r, acts: A, lit: f, s: w.s * m * W + x.vault * A, p: w.p * m * W + (x.won === 'vault' ? w.s * m * W + x.vault * A : 0), hit: w.power * m * W * x.strike * (1 + (w.fx.war ?? 0) * .8) * (w.fx.all ? 1.35 : 1), put: 0, mend: 0, grow: 0 };
+  let armour = 0; for (const z of R) { const { x } = z, w = x.w, A = z.own + z.set, f = Math.min(.95, z.lit / Math.max(.1, A)), W = (z.own + z.wt) * (1 + f * (four - 1)), m = size(x); const e = { r: x.r, acts: A, lit: f, s: w.s * m * W + x.vault * A, p: w.p * m * W + (x.won === 'vault' ? (w.s * m * W + x.vault * A) * VAULT : 0), hit: w.power * m * W * x.strike * (1 + (w.fx.war ?? 0) * .8) * (w.fx.all ? 1.35 : 1), put: 0, mend: 0, grow: 0 };
     if (x.own.includes('heat')) e.hit *= 1 + .55 * (1 + (w.fx.burn ?? 0)) * (I.sets.heat ? 1.25 : 1) * (I.fx.nofade ? 1.6 : 1); if (x.own.includes('cold')) { e.put = w.power * m * W * ARMOUR.put * (1 + (w.fx.armour ?? 0)) * (I.sets.cold ? 1.5 : 1); if (I.fx.glint) e.p += e.put * .08; }
     if (x.own.includes('water')) { e.mend = w.power * m * W * GROW.mend; e.grow = GROW.act * x.mult * W * (I.sets.water ? 1.5 : 1) * (1 + (w.fx.grow ?? 0)); } if (w.fx.calm) { e.s *= 1 + w.fx.calm; e.p *= 1 + w.fx.calm; }
     T.each[x.r] = e; for (const k of ['s', 'p', 'hit', 'put', 'mend', 'grow', 'acts']) T[k] += e[k]; T.wall += wall(x); armour += e.put; }

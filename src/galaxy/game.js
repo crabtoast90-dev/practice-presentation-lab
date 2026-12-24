@@ -9,9 +9,10 @@ export function newGame({ seed = 1, builds = null, rivals = 2, first = null } = 
   const G = { seed, map, nodes: map.nodes, t: 0, news: [], rnd, sys: [], raiders: [], fights: [], raid: RAID.from, left: 0, over: false, nextRaid: 1, heart: false, rumours: map.legends.map((id) => ({ id, clue: 0 })), stats: { fights: [], raids: 0 } };
   G.nodes.forEach((n) => { n.known = [false, false, false]; n.seen = [false, false, false]; n.taken = -1; });
   for (let i = 0; i <= rivals; i++) { const h = G.nodes[1 + i], s = { side: i, name: i ? RIVALS[i - 1].name : 'You', build: builds?.[i] ?? (i ? deck[i - 1] : null), rings: Array(6).fill(null), dirty: true, at: h.id, home: h.id, last: h.id, path: [], leg: null, x: h.x, y: h.y, supply: PRICE.start, score: 0, moons: [], probes: Array.from({ length: TRAVEL.probes }, (_, n) => ({ n, at: h.id, path: [], x: h.x, y: h.y })), truce: 0, hunt: null, gifts: {}, room: ROOM.start, won: 0, lost: 0, seenYear: 0 };
-    const p = planet('hearth'); s.rings[2] = p; fresh(s); G.sys.push(s); see(G, i, h.id, TRAVEL.see); }
+    const p = planet('hearth'); p.moon = i === 0 ? first : KIND_OF[s.build] ?? null; s.rings[2] = p; fresh(s); G.sys.push(s); see(G, i, h.id, TRAVEL.see); }
   return G;
 }
+export const KIND_OF = { burn: 'heat', armour: 'cold', growth: 'water', charge: 'light', echo: 'shadow' };
 export const tell = (G, k, o = {}) => G.news.push({ k, t: G.t, ...o });
 export const known = (G, i, id) => G.nodes[id].known[i];
 export function see(G, i, id, jumps) { let q = [id]; const got = new Set(q); G.nodes[id].seen[i] = true; for (let j = 0; j < jumps; j++) { const next = []; for (const a of q) for (const b of G.nodes[a].to) if (!got.has(b)) { got.add(b); G.nodes[b].seen[i] = true; next.push(b); } q = next; } }
@@ -52,18 +53,24 @@ export const guarded = (G, id) => G.raiders.some((r) => r.guard === id);
 export function capture(G, i, ring, leave = null) {
   const s = G.sys[i], id = s.at, n = G.nodes[id]; if (id == null || !n?.world || n.taken >= 0 || !n.known[i] || s.fight || guarded(G, id) || (n.heart && !G.heart) || n.hold?.[i] > G.t) return false; const full = !free(s); if (full && (leave == null || !s.rings[leave])) return false;
   const gone = full ? s.rings[leave] : null, c = priceOf(n.world, s); if (s.supply < c || (gone && gone.dark)) return false; s.supply -= c; if (gone) s.rings[leave] = null;
-  const w = byId[n.world], p = planet(n.world); if (gone) { p.b = [...moved(gone), ...p.b].slice(0, 3); p.moon = gone.moon; } if (s.rings[ring]) { const o = [0, 1, 2, 3, 4, 5].filter((r) => !s.rings[r]).sort((a, b) => Math.abs(a - ring) - Math.abs(b - ring))[0]; s.rings[o] = s.rings[ring]; } s.rings[ring] = p; s.dirty = true; p.hp = wall(read(s).at[ring]); n.taken = i; tell(G, 'took', { side: i, id: w.id, node: id });
+  const w = byId[n.world], p = planet(n.world); if (gone) { p.b = [...moved(gone), ...p.b].slice(0, 3); p.moon = gone.moon; p.rich = gone.rich; } if (s.rings[ring]) { const o = [0, 1, 2, 3, 4, 5].filter((r) => !s.rings[r]).sort((a, b) => Math.abs(a - ring) - Math.abs(b - ring))[0]; s.rings[o] = s.rings[ring]; } s.rings[ring] = p; s.dirty = true; p.hp = wall(read(s).at[ring]); n.taken = i; tell(G, 'took', { side: i, id: w.id, node: id });
   if (!s.gifts[w.id]) { s.gifts[w.id] = 1; s.supply += w.fx.gift ?? 0; s.score += w.fx.gp ?? 0; }
   if (gone) { if (gone.id !== 'hearth') { n.world = gone.id; n.taken = -1; n.known[i] = true; (n.hold ??= [0, 0, 0])[i] = G.t + 3; n.left = true; } } return true;
 }
 export function build(G, i, ring, b) { const s = G.sys[i], p = s.rings[ring]; if (!p || p.b.length >= 3 || p.dark || s.fight) return false; const c = buildPrice(p.b.length, s); if (s.supply < c) return false; s.supply -= c; const w = wall(read(s).at[ring]), full = p.hp / w; p.b.push(b); s.dirty = true; p.hp = wall(read(s).at[ring]) * full; if (p.b.length === 3 && p.b.every((x) => x === b)) tell(G, 'wonder', { side: i, id: p.id, b }); return true; }
+// Takes a building down to make room for another. Nothing comes back.
+export const richPrice = (s) => Math.round(PRICE.rich * Math.pow(PRICE.richer, live(s).reduce((a, x) => a + (x.p.rich ?? 0), 0)));
+export function enrich(G, i, ring) { const s = G.sys[i], p = s.rings[ring], c = richPrice(s); if (!p || p.b.length < 3 || p.dark || s.fight || s.supply < c) return false; s.supply -= c; p.rich = (p.rich ?? 0) + 1; s.dirty = true; return true; }
+export function raze(G, i, ring, n) { const s = G.sys[i], p = s.rings[ring]; if (!p || s.fight || p.dark || p.b[n] == null) return false; const f = p.hp / wall(read(s).at[ring]); p.b.splice(n, 1); s.dirty = true; p.hp = wall(read(s).at[ring]) * f; return true; }
 export function setMoon(G, i, ring, k) { const s = G.sys[i], p = s.rings[ring], j = s.moons.indexOf(k); if (!p || j < 0 || s.fight) return false; s.moons.splice(j, 1); if (p.moon) s.moons.push(p.moon); p.moon = k; s.dirty = true; return true; }
-export function order(G, i, rings) { const s = G.sys[i]; if (s.fight || rings.length !== 6 || rings.filter(Boolean).length !== planets(s) || rings.some((p) => p && !s.rings.includes(p))) return false; const f = new Map(read(s).L.map((x) => [x.p, x.p.hp / wall(x)])); s.rings = rings.slice(); s.dirty = true; for (const x of read(s).L) x.p.hp = Math.min(1, f.get(x.p)) * wall(x); return true; }
+// A planet that changes rings loses its lap and half a lap more.
+const MOVE = .5;
+export function order(G, i, rings) { const s = G.sys[i]; if (s.fight || rings.length !== 6 || rings.filter(Boolean).length !== planets(s) || rings.some((p) => p && !s.rings.includes(p))) return false; const f = new Map(read(s).L.map((x) => [x.p, x.p.hp / wall(x)])); rings.forEach((p, r) => { if (p && s.rings[r] !== p) p.lap = Math.min(p.lap, -MOVE); }); s.rings = rings.slice(); s.dirty = true; for (const x of read(s).L) x.p.hp = Math.min(1, f.get(x.p)) * wall(x); return true; }
 
 // ---- Raiders: small systems of hollow worlds
 const RAW = { heat: ['Cinders', 'Burn'], cold: ['Shards', 'Armour'], shadow: ['Husks', 'Echo'], light: ['Lamps', 'Charge'], water: ['Bloom', 'Growth'] };
 export function raider(G, node, mul = 1, guard = null, extra = 0) {
-  const k = Object.keys(RAW)[Math.floor(G.rnd() * 5)], t = G.t, n = Math.min(6, RAID.size[0] + Math.floor(t / RAID.size[1]) + extra), rings = Array(6).fill(null), id = 'r' + G.nextRaid++; for (let i = 0; i < n; i++) { const w = { id: `${id}-${i}`, name: RAW[k][0], rarity: 'common', kinds: [k], power: (RAID.power[0] + RAID.power[1] * t) * mul, s: 0, p: 0, fx: {}, hull: (RAID.hull[0] + RAID.hull[1] * t) * mul, traits: [], look: (Math.floor(G.rnd() * 3)) }; rings[5 - i] = { ...planet('hearth'), id: w.id, b: [], w }; }
+  const k = Object.keys(RAW)[Math.floor(G.rnd() * 5)], t = extra ? Math.max(G.t, RAID.old) : G.t, n = Math.min(6, RAID.size[0] + Math.floor(t / RAID.size[1]) + extra), rings = Array(6).fill(null), id = 'r' + G.nextRaid++; for (let i = 0; i < n; i++) { const w = { id: `${id}-${i}`, name: RAW[k][0], rarity: 'common', kinds: [k], power: (RAID.power[0] + RAID.power[1] * t) * mul, s: 0, p: 0, fx: {}, hull: (RAID.hull[0] + RAID.hull[1] * t) * mul, traits: [], look: (Math.floor(G.rnd() * 3)) }; rings[5 - i] = { ...planet('hearth'), id: w.id, b: [], w }; }
   const N = G.nodes[node], r = { raider: true, id, side: 9, name: RAW[k][0], kind: k, build: RAW[k][1], rings, dirty: true, at: node, path: [], leg: null, x: N.x, y: N.y, guard, born: t, truce: 0, last: node }; fresh(r); G.raiders.push(r); return r;
 }
 function raids(G) {
