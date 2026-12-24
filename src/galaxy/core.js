@@ -41,7 +41,7 @@ const hurt = (sys, x, n, thru, out) => { // damage to one planet: armour first, 
   if (dead) { p.hp = 0; p.dark = FIGHT.dark; p.armour = 0; p.burn = 0; p.charge = 0; p.lap = 0; sys.dirty = true; } if (lost || stop) out.push({ side: sys.side, r: x.r, id: p.id, lost, stop, dead, burn: !!thru }); return dead;
 };
 // One act. sys: whose planet; foe: the system it is fighting, or null in peace; set: true when another planet set this one off (such an act sets off nothing itself). Returns what happened, for the picture; bank(s, p) receives the income.
-export function act(sys, r, foe, bank, { scale = 1, set = false, log = null } = {}) {
+export function act(sys, r, foe, bank, { scale = 1, set = false, log = null, heat = 1 } = {}) {
   const I = read(sys), x = I.at[r]; if (!x || x.p.dark) return; const p = x.p, w = x.w, k = x.own, on = I.on; let m = size(x) * scale; const charged = p.charge > 0; if (charged) { m *= I.sets.light > 1 ? CHARGE.four : CHARGE.one; p.charge = 0; }
   const e = { side: sys.side, r, id: p.id, kinds: k, m, charged, set, hits: [], s: 0, p: 0, mend: [], grew: [], put: [], charge: [], echo: [], at: 0 };
   if (log) log.push(e); const calm = foe ? 1 : 1 + (w.fx.calm ?? 0); e.s = w.s * m * calm + x.vault; e.p = w.p * m * calm + (x.won === 'vault' ? e.s * VAULT : 0);
@@ -56,7 +56,7 @@ export function act(sys, r, foe, bank, { scale = 1, set = false, log = null } = 
   // The hit
   if (foe) {
     const F = read(foe); if (F.on.length) {
-      let n = w.power * m * x.strike * (1 + (w.fx.war ?? 0)); if (k.includes('cold')) { let a = 0; for (const y of on) a += y.p.armour; n += a * ARMOUR.hit * (I.sets.cold > 1 ? 2 : 1); }
+      let n = heat * w.power * m * x.strike * (1 + (w.fx.war ?? 0)); if (k.includes('cold')) { let a = 0; for (const y of on) a += y.p.armour; n += a * ARMOUR.hit * (I.sets.cold > 1 ? 2 : 1); }
       const to = w.fx.all ? F.on.slice() : [F.on.at(-1)], each = w.fx.all ? n * Math.max(.35, 1 / Math.sqrt(to.length) * .9) : n, burns = k.includes('heat') || I.sets.heat > 1;
       for (const y of to) { const dead = hurt(foe, y, each, false, e.hits); if (dead) { if (w.fx.pay) e.s += w.fx.pay; } else if (burns) { const b = each * BURN.leave * (k.includes('heat') ? 1 : .6) * (1 + (w.fx.burn ?? 0)) * (I.sets.heat ? 1.5 : 1); y.p.burn += b; } }
       // Burn already there hurts again
@@ -69,7 +69,7 @@ export function act(sys, r, foe, bank, { scale = 1, set = false, log = null } = 
   if (k.includes('light')) for (const y of x.near) if (!y.p.dark && !y.p.charge) { y.p.charge = 1; e.charge.push(y.r); }
   if (set) return e;
   // Shadow: the next planet inward acts again. Relay: the next outward acts at half strength.
-  const go = (y, sc) => { if (y && !y.p.dark) { e.echo.push(y.r); act(sys, y.r, foe, bank, { scale: sc, set: true, log }); } };
+  const go = (y, sc) => { if (y && !y.p.dark) { e.echo.push(y.r); act(sys, y.r, foe, bank, { scale: sc, set: true, log, heat }); } };
   if (k.includes('shadow')) { const reach = 1 + (I.sets.shadow > 1 ? 1 : 0) + (I.fx.deep ? 1 : 0); for (let i = 1; i <= reach; i++) go(on[x.j - i], i > 1 ? .7 : 1); }
   const relays = count(p, 'relay'); if (relays) { if (x.won === 'relay') for (const y of on.slice(x.j + 1)) go(y, .75); else go(on[x.j + 1], BUILD.relay.up * relays); }
   return e;
@@ -77,16 +77,17 @@ export function act(sys, r, foe, bank, { scale = 1, set = false, log = null } = 
 function grow(I, x, share, e) { const to = I.sets.water > 1 || I.fx.shared || I.fx.gate ? I.on : [x, ...x.near]; for (const y of to) { const a = GROW.act * share * (I.sets.water ? 1.5 : 1) * Math.max(0, 1 - y.p.grown / (y.k.includes('water') ? GROW.cap : GROW.other)); if (a < 1e-4) continue; y.p.grown += a; y.p.hp += y.wall * a; e.grew.push([y.r, a]); } }
 
 // Time passes for one system. foe: null in peace.
-export function run(sys, dt, foe, bank, log) {
+export function run(sys, dt, foe, bank, log, t = 0, edge = 1) { // t: how long this fight has lasted; the longer, the harder everything hits, so none drags on
+  const heat = foe ? edge * (1 + FIGHT.tire * Math.max(0, t - FIGHT.tireFrom)) : 1;
   const I = read(sys); for (const x of I.L) { const p = x.p; if (p.dark) { if (!foe) { p.dark = Math.max(0, p.dark - dt); if (!p.dark) { p.hp = wall(x) * FIGHT.back; sys.dirty = true; } } continue; } if (!foe) { const W = wall(x); if (p.hp < W) p.hp = Math.min(W, p.hp + W * HULL.mend * dt); if (p.burn) p.burn = 0; } p.lap += x.laps * dt; }
-  for (const x of I.L) if (!x.p.dark && x.p.lap >= 1) { x.p.lap -= 1; act(sys, x.r, foe, bank, { log }); }
+  for (const x of I.L) if (!x.p.dark && x.p.lap >= 1) { x.p.lap -= 1; act(sys, x.r, foe, bank, { log, heat }); }
 }
 export const out = (sys) => !read(sys).on.length;
 export const copy = (sys) => ({ side: sys.side, rings: sys.rings.map((p) => (p ? { ...p } : null)), dirty: true });
 export const fresh = (sys) => { sys.dirty = true; for (const x of read(sys).L) { x.p.hp = wall(x); x.p.dark = 0; x.p.armour = 0; x.p.burn = 0; } sys.dirty = true; return sys; };
 // A trial fight between copies. Returns who wins (0, 1 or null), how long it took, and the share of walls left on each side.
-export function trial(a, b, { years = FIGHT.longest, dt = .04 } = {}) {
-  const A = copy(a), B = copy(b), none = () => {}; A.side = 0; B.side = 1; let t = 0; while (t < years && !out(A) && !out(B)) { run(A, dt, B, none); run(B, dt, A, none); t += dt; }
+export function trial(a, b, { years = FIGHT.longest, dt = .04, edge = [1, 1] } = {}) {
+  const A = copy(a), B = copy(b), none = () => {}; A.side = 0; B.side = 1; let t = 0; while (t < years && !out(A) && !out(B)) { run(A, dt, B, none, null, t, edge[0]); run(B, dt, A, none, null, t, edge[1]); t += dt; }
   const left = (s) => { const I = read(s); let h = 0, w = 0; for (const x of I.L) { h += x.p.hp; w += wall(x); } return w ? h / w : 0; }, l = [left(A), left(B)]; return { win: out(A) ? 1 : out(B) ? 0 : null, t, left: l, margin: l[0] - l[1] };
 }
 // A year of a system worked out on paper instead of by letting it run: quick, for choices and for the numbers on the page.

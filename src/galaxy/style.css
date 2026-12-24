@@ -65,3 +65,5 @@ body:not(.fighting) #fightbar.bout { bottom: calc(var(--board) + 8px); }
 @media (max-aspect-ratio: 1/1) { #fightbar.why i { font-size: 13px; } #pop { max-height: calc(100vh - var(--board) - 112px); } .sets { flex-wrap: nowrap; } }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { #pop, #pop.planet { max-height: calc(100vh - 12px); } }
 #title.final:has(#traits > :nth-child(4)) { width: min(560px, 44vw); } #traits:has(> :nth-child(4)) { gap: 5px; }
+#fightbar .when { position: absolute; left: 0; right: 0; bottom: 100%; text-align: center; font-size: 15px; color: var(--soft); pointer-events: none; }
+[data-act='again'] { margin: 14px 0 18px; justify-self: start; }

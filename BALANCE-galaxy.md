@@ -1,58 +1,58 @@
 # Balance of the open galaxy
 
-Made by `npm run galaxy-sim`. 600 whole games between three automatic players, each following one build, and 300 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+Made by `npm run galaxy-sim`. 120 whole games between three automatic players, each following one build, and 60 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
 
 | Build | Wins its game (a third is even) | Prosperity at the end |
 |---|---|---|
-| Burn | 32% | 88954 |
-| Armour | 34% | 86662 |
-| Growth | 29% | 79390 |
-| Charge | 33% | 89522 |
-| Echo | 41% | 97473 |
+| Burn | 28% | 84624 |
+| Armour | 35% | 81906 |
+| Growth | 37% | 107113 |
+| Charge | 33% | 90665 |
+| Echo | 40% | 108985 |
 
 | Fights between systems: row beats column | Burn | Armour | Growth | Charge | Echo |
 |---|---|---|---|---|---|
-| Burn | - | 50% | 59% | 56% | 56% |
-| Armour | 50% | - | 58% | 59% | 55% |
-| Growth | 41% | 42% | - | 60% | 46% |
-| Charge | 44% | 41% | 40% | - | 55% |
-| Echo | 44% | 45% | 54% | 45% | - |
+| Burn | - | 40% | 45% | 52% | 49% |
+| Armour | 60% | - | 46% | 63% | 43% |
+| Growth | 55% | 54% | - | 70% | 79% |
+| Charge | 48% | 37% | 30% | - | 50% |
+| Echo | 51% | 57% | 21% | 50% | - |
 
 | Way of playing (first player) | Wins |
 |---|---|
-| One build, rings sorted | 33% |
-| Takes the best of everything | 36% |
-| Always the richest planets innermost | 10% |
-| Never moves a planet | 26% |
-| Hardly cares for strength | 31% |
-| Lives for fights | 31% |
-| Best of everything, mostly for income | 36% |
+| One build, rings sorted | 34% |
+| Takes the best of everything | 38% |
+| Always the richest planets innermost | 15% |
+| Never moves a planet | 20% |
+| Hardly cares for strength | 37% |
+| Lives for fights | 28% |
+| Best of everything, mostly for income | 45% |
 
 | Measure | Now |
 |---|---|
-| First fight of the first player, middle game | year 14 |
-| First fight between two systems, middle game | year 43 (100% of games have one) |
-| Fights of the first player in a game | 10.2 |
+| First fight of the first player, middle game | year 13 |
+| First fight between two systems, middle game | year 39 (100% of games have one) |
+| Fights of the first player in a game | 10.3 |
 | Of its fights with raiders, lost | 4% |
-| Fights between systems in a game | 4.2 |
+| Fights between systems in a game | 4.7 |
 | Length of a fight between systems | 0.8 years |
 | Map unseen at the end | 20% |
 | Worlds surveyed by the first player | 26 of 40 |
-| Leader at year 60 wins | 70% |
-| First beats second by (middle game) | 1.6 times |
-| Loser of the first big fight wins (a third is even) | 20% |
-| Best order puts the richest planet on a hot ring | 42%, 30% when it is not a Heat world |
-| Orbit full (six planets) | year 41 |
-| Worlds taken, and after year 60 | 8.2, 1.7 |
-| Buildings bought, Wonders | 17.2, 3.0 |
-| The Heart is taken | 96% |
-| Buildings chosen | Accelerator 31%, Foundry 25%, Relay 17%, Kinship 12%, Bastion 7%, Vault 7% |
+| Leader at year 60 wins | 66% |
+| First beats second by (middle game) | 1.5 times |
+| Loser of the first big fight wins (a third is even) | 28% |
+| Best order puts the richest planet on a hot ring | 48%, 40% when it is not a Heat world |
+| Orbit full (six planets) | year 37 |
+| Worlds taken, and after year 60 | 8.6, 1.5 |
+| Buildings bought, Wonders | 17.2, 2.9 |
+| The Heart is taken | 95% |
+| Buildings chosen | Accelerator 32%, Foundry 20%, Relay 18%, Vault 11%, Kinship 11%, Bastion 7% |
 
 | Year | Supply a year | Prosperity a year | Strength | Planets | Buildings | Supply in hand |
 |---|---|---|---|---|---|---|
-| 15 | 116 | 57 | 169 | 3.3 | 6 | 167 |
-| 30 | 388 | 415 | 736 | 4.7 | 12 | 717 |
-| 45 | 749 | 970 | 1566 | 5.4 | 15 | 1268 |
-| 60 | 1053 | 1531 | 2364 | 5.7 | 16 | 2616 |
-| 75 | 1287 | 2061 | 3295 | 5.9 | 17 | 4459 |
-| 89 | 1541 | 2573 | 4139 | 5.9 | 17 | 6452 |
+| 15 | 134 | 73 | 191 | 3.4 | 6 | 198 |
+| 30 | 429 | 469 | 809 | 4.9 | 12 | 741 |
+| 45 | 777 | 1066 | 1605 | 5.6 | 15 | 1479 |
+| 60 | 1098 | 1698 | 2363 | 5.8 | 17 | 2819 |
+| 75 | 1409 | 2365 | 3343 | 5.9 | 17 | 4714 |
+| 89 | 1435 | 2720 | 3806 | 5.9 | 17 | 6968 |

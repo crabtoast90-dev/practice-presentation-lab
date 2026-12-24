@@ -1,12 +1,12 @@
 // The rules of the open galaxy: places, travel, probes, taking worlds, moons, building, fights, raiders, the Heart, the hunt. No picture in here. Everything moves in small steps of tick(G); what the page should show is pushed to G.news.
 import { EASE, WILD, TIME, PRICE, ROOM, TRAVEL, FIGHT, RAID, RIVALS, KINDS, MAP } from './data.js';
 import { byId, HEART } from './worlds.js';
-import { act, copy, fresh, live, out, planet, read, run, trial, wall, worldOf } from './core.js';
+import { act, copy, flow, fresh, live, out, planet, read, run, trial, wall, worldOf } from './core.js';
 import { makeMap, seeded, ways } from './map.js';
 
-export function newGame({ seed = 1, builds = null, rivals = 2, first = null } = {}) {
+export function newGame({ seed = 1, builds = null, rivals = 2, first = null, fair = false } = {}) {
   const map = makeMap(seed), rnd = seeded(seed * 31 + 5), names = Object.keys(KINDS), all = ['burn', 'armour', 'growth', 'charge', 'echo']; const deck = all.slice().sort(() => rnd() - .5);
-  const G = { seed, map, nodes: map.nodes, t: 0, news: [], rnd, sys: [], raiders: [], fights: [], raid: RAID.from, left: 0, over: false, nextRaid: 1, heart: false, rumours: map.legends.map((id) => ({ id, clue: 0 })), stats: { fights: [], raids: 0 } };
+  const G = { seed, fair, map, nodes: map.nodes, t: 0, news: [], rnd, sys: [], raiders: [], fights: [], raid: RAID.from, left: 0, over: false, nextRaid: 1, heart: false, rumours: map.legends.map((id) => ({ id, clue: 0 })), stats: { fights: [], raids: 0 } };
   G.nodes.forEach((n) => { n.known = [false, false, false]; n.seen = [false, false, false]; n.taken = -1; });
   for (let i = 0; i <= rivals; i++) { const h = G.nodes[1 + i], s = { side: i, name: i ? RIVALS[i - 1].name : 'You', build: builds?.[i] ?? (i ? deck[i - 1] : null), rings: Array(6).fill(null), dirty: true, at: h.id, home: h.id, last: h.id, path: [], leg: null, x: h.x, y: h.y, supply: PRICE.start, score: 0, moons: [], probes: Array.from({ length: TRAVEL.probes }, (_, n) => ({ n, at: h.id, path: [], x: h.x, y: h.y })), truce: 0, hunt: null, gifts: {}, room: ROOM.start, won: 0, lost: 0, seenYear: 0 };
     const p = planet('hearth'); p.moon = i === 0 ? first : KIND_OF[s.build] ?? null; s.rings[2] = p; fresh(s); G.sys.push(s); see(G, i, h.id, TRAVEL.see); }
@@ -21,16 +21,17 @@ export const near = (G, id, jumps) => { const d = new Map([[id, 0]]), q = [id]; 
 // ---- Travel. A thing on the lanes has at (a place) or leg { a, b, d }, and path: the places still to come.
 const speedOf = (G, u) => (u.raider ? RAID.speed : TRAVEL.speed * (read(u).fx.speed ?? 1));
 export const probeSpeed = () => TRAVEL.probe;
-const danger = (G, i) => (id) => { const n = G.nodes[id]; return (n.type === 'camp' && !n.done && n.seen[i]) || (n.heart && !n.done); };
+const danger = (G, i) => (id) => { if (i < 0) return false; const n = G.nodes[id]; return (n.type === 'camp' && !n.done && n.seen[i]) || (n.heart && !n.done); };
 export function route(G, u, to, i = u.side) { // where it would go and how far: from where it stands, or from either end of the lane it is on
   const shy = danger(G, i), pick = (from) => ways(G.map, from, (id) => id !== to && shy(id)); if (u.at != null) { const w = pick(u.at), p = w.path(to); return p && { path: p.slice(1), d: length(G, p) }; }
   const { a, b, d } = u.leg, L = G.map.lane(a, b), A = pick(a).path(to), B = pick(b).path(to), la = A ? d + length(G, A) : 1e9, lb = B ? L - d + length(G, B) : 1e9; if (la > 1e8 && lb > 1e8) return null; return la < lb ? { path: A, d: la, back: true } : { path: B, d: lb };
 }
 const length = (G, p) => { let d = 0; for (let i = 1; i < p.length; i++) d += G.map.lane(p[i - 1], p[i]); return d; };
+export const detour = (G, u, to) => { const a = route(G, u, to), b = route(G, u, to, -1); return a && b ? (a.d - b.d) / speedOf(G, u) : 0; }; // years lost by going round raiders
 export const years = (G, u, to) => { const r = route(G, u, to); return r ? r.d / speedOf(G, u) : null; };
 export function send(G, i, to) { const s = G.sys[i]; if (s.fight || G.over) return false; s.hunt = null; return steer(G, s, to); }
 function steer(G, s, to) { if (to == null) { s.path = []; return true; } const r = route(G, s, to); if (!r) return false; if (r.back) { const { a, b, d } = s.leg; s.leg = { a: b, b: a, d: G.map.lane(a, b) - d }; r.path = r.path.slice(1); } else if (s.at == null) r.path = r.path.slice(1); s.path = r.path; return true; }
-export function hunt(G, i, j) { const s = G.sys[i]; if (s.fight || G.sys[j].truce > 0 || s.truce > 0) return false; s.hunt = j; follow(G, s); return true; }
+export function hunt(G, i, j) { const s = G.sys[i]; if (s.fight || G.sys[j].truce > 0 || s.truce > 0) return false; if (s.hunt !== j) tell(G, 'hunt', { side: i, on: j }); s.hunt = j; follow(G, s); return true; }
 const place = (u) => u.at ?? (u.leg.d > 0 ? u.leg.b : u.leg.a);
 function follow(G, s) { const f = G.sys[s.hunt]; if (!f || f.truce > 0 || f.out) { s.hunt = null; return; } if (s.at != null && f.at == null && (s.at === f.leg.a || s.at === f.leg.b)) { steer(G, s, s.at === f.leg.a ? f.leg.b : f.leg.a); return; } steer(G, s, f.at ?? f.leg.b); }
 export function sendProbe(G, i, n, to) { const p = G.sys[i].probes[n]; if (G.over) return false; const from = p.at ?? (p.leg.d > G.map.lane(p.leg.a, p.leg.b) / 2 ? p.leg.b : p.leg.a), w = ways(G.map, from).path(to); if (!w) return false; if (p.at != null) p.path = w.slice(1); else if (from === p.leg.b) p.path = w.slice(1); else { p.leg = { a: p.leg.b, b: p.leg.a, d: G.map.lane(p.leg.a, p.leg.b) - p.leg.d }; p.path = w.slice(1); } p.to = to; return true; }
@@ -97,7 +98,7 @@ function endFight(G, f, win, broke = false) {
   G.stats.fights.push({ t: G.t, a: A.side, b: B.side, win: win == null ? null : win ? B.side : A.side, len: f.t }); tell(G, 'fightEnd', { f, win, broke, pays });
 }
 function arrive(G, s, id) {
-  const i = s.side, n = G.nodes[id]; see(G, i, id, TRAVEL.see); touch(G, i, id, s); if (n.type === 'camp' || n.guardK) guards(G, s);
+  const i = s.side, n = G.nodes[id]; see(G, i, id, TRAVEL.see); touch(G, i, id, s); if (n.world && n.taken < 0 && n.known[i] && !s.path.length) tell(G, 'here', { side: i, node: id }); if (n.type === 'camp' || n.guardK) guards(G, s);
 }
 function touch(G, i, id, s) { // whatever lies there and can be had by coming by
   const n = G.nodes[id]; if (n.world && n.taken < 0 && !n.known[i] && (!n.heart || G.heart)) { (n.found ??= [false, false, false])[i] = true; tell(G, 'found', { side: i, node: id }); }
@@ -108,18 +109,18 @@ export function clue(G, legend, quiet) { const r = G.rumours.find((x) => x.id ==
 export const ring = (r) => (r.clue === 1 ? { x: r.spot[0], y: r.spot[1], r: 36 } : r.clue === 2 ? { x: r.spot2[0], y: r.spot2[1], r: 17 } : null);
 
 export function tick(G, dt = TIME.tick) {
-  if (G.over) return; G.t += dt; raids(G); { const top = Math.max(...G.sys.map((s) => s.score)); for (const s of G.sys) s.ease = G.t < EASE.from || top < 40 ? 1 : 1 - EASE.most * (1 - s.score / top); }
+  if (G.over) return; G.t += dt; raids(G); { const top = Math.max(...G.sys.map((s) => s.score)); for (const s of G.sys) s.ease = (s.side && !G.fair ? EASE.rival : 1) * (G.t < EASE.from || top < 40 ? 1 : 1 - EASE.most * (1 - s.score / top)); }
   if (!G.heart && G.t >= TIME.heart) { G.heart = true; const n = G.nodes[0]; n.guardK = RAID.heart; n.guardMade = true; n.type = 'planet'; tell(G, 'heart'); for (const s of G.sys) if (s.at === 0) touch(G, s.side, 0, s); }
   for (const [y, k] of [[2, 0], [16, 1], [30, 2]]) if (G.t >= y && G.t - dt < y) { const d = near(G, G.sys[0].home, 99), L = G.map.legends.slice().sort((a, b) => d.get(a) - d.get(b)), r = G.rumours.find((x) => x.id === L[k]); if (r && !r.clue && G.nodes[r.id].taken < 0) clue(G, r.id); }
   for (const s of G.sys) {
     const foe = s.fight ? s.foe : null; s.truce = Math.max(0, (s.truce ?? 0) - dt); s.log = foe ? s.log ?? [] : s.log;
-    run(s, dt, foe, (a, b) => { s.supply += a; s.score += b; if (s.fight) { s.fight.sum[s.fight.a === s ? 0 : 1] += b; } }, s.acts ?? null);
+    run(s, dt, foe, (a, b) => { s.supply += a; s.score += b; if (s.fight) { s.fight.sum[s.fight.a === s ? 0 : 1] += b; } }, s.acts ?? null, s.fight?.t);
     const room = ROOM.start + ROOM.marks.filter((m) => s.score >= m).length; if (room > s.room) { s.room = room; tell(G, 'room', { side: s.side, room }); }
     for (const p of s.probes) if (p.path.length || p.leg) for (const id of move(G, p, TRAVEL.probe * dt)) { see(G, s.side, id, 1); if (!p.path.length || G.nodes[id].type === 'beacon') touch(G, s.side, id, null); if (!p.path.length) p.to = null; }
     if (s.fight) continue; if (s.hunt != null && s.at != null) follow(G, s); if (s.path.length || s.leg) { for (const id of move(G, s, speedOf(G, s) * dt)) arrive(G, s, id); } guards(G, s);
   }
   for (const r of G.raiders) {
-    if (r.fight) { run(r, dt, r.foe, () => {}, r.acts ?? null); continue; } run(r, dt, null, () => {}, null); if (r.guard != null) continue; r.roam = Math.max(r.roam, 0);
+    if (r.fight) { run(r, dt, r.foe, () => {}, r.acts ?? null, r.fight.t); continue; } run(r, dt, null, () => {}, null); if (r.guard != null) continue; r.roam = Math.max(r.roam, 0);
     if (r.at != null && !r.path.length && G.t > r.roam) { const prey = G.sys.filter((s) => !s.fight && s.truce <= 0 && (r.eager || between(s, r) < RAID.eyes)).sort((a, b) => between(a, r) - between(b, r))[0], N = G.nodes[r.at], to = prey ? N.to.slice().sort((a, b) => dist(G, a, prey) - dist(G, b, prey))[0] : N.to[Math.floor(G.rnd() * N.to.length)]; if (prey && prey.at === r.at) { /* already here */ } else if (to && !G.nodes[to].heart) r.path = [to]; }
     if (r.path.length || r.leg) move(G, r, RAID.speed * dt);
   }
@@ -132,6 +133,16 @@ export function tick(G, dt = TIME.tick) {
 }
 const dist = (G, id, u) => Math.hypot(G.nodes[id].x - u.x, G.nodes[id].y - u.y);
 export const final = (G) => G.sys.map((s) => ({ side: s.side, score: Math.floor(s.score) + Math.floor(s.supply / 4) })).sort((a, b) => b.score - a.score);
-// How a fight would go, in words.
-export function forecast(a, b) { const r = trial(a, b, { dt: .05 }), m = r.margin; return { m, r, word: r.win === null ? 'No winner' : m > .55 ? 'You should win easily' : m > .2 ? 'You should win' : m > 0 ? 'You might just win' : m > -.2 ? 'You would probably lose' : 'You would lose badly', good: m > .2 ? 2 : m > 0 ? 1 : 0 }; }
+// How a fight would go, in words. Tried three times: as things stand, and with either side hitting a third harder, because both keep changing until they meet. Only a fight that comes out the same each time is called certain.
+export function forecast(a, b) {
+  const o = { dt: .05 }, r = trial(a, b, o), m = r.margin, up = trial(a, b, { ...o, edge: [1.33, 1] }).margin, down = trial(a, b, { ...o, edge: [1, 1.33] }).margin, sure = m > 0 ? down > 0 : up < 0;
+  const word = r.win === null ? 'Nobody would win' : !sure ? `It could go either way${m > .1 ? ', and you are ahead' : m < -.1 ? ', and they are ahead' : ''}` : m > .55 ? 'You should win easily' : m > 0 ? 'You should win' : m > -.3 ? 'You would probably lose' : 'You would lose badly';
+  return { m, r, word, sure, why: m < .2 || !sure ? why(a, b) : '', good: r.win === null || !sure ? 1 : m > 0 ? 2 : 0 };
+}
+// The one thing about them that hurts you most, and what answers it.
+function why(a, b) { const A = flow(a), B = flow(b), burn = read(a).n.heat, stop = B.put / Math.max(1, A.hit), mend = B.mend / Math.max(1, A.hit); if (stop > .45 && stop >= mend) return burn ? 'Their armour stops most of what you throw. Your Burn goes through it, so more Heat would help.' : 'Their armour stops most of what you throw. Burn goes through it: you have no Heat planet.'; if (mend > .45) return 'They mend almost as fast as you hit. Hit harder in fewer blows, or bring Burn.'; if (B.hit > A.hit * 1.25) return 'They hit harder than you do. Armour or thicker walls on your outermost planet would buy you time.'; if (B.wall > A.wall * 1.25) return 'Their walls outlast yours. You need stronger hits.'; return ''; }
 export { act, copy, HEART };
+// ---- Saving. A game is plain facts, except the map (made again from its seed) and what is only worked out from the rest.
+const DROP = new Set(['info', 'foe', 'fight', 'acts', 'log', 'dirty']);
+export const pack = (G) => JSON.stringify({ ...G, map: undefined, rnd: undefined, news: [], fights: [], stats: { fights: [], raids: 0 } }, (k, v) => (DROP.has(k) ? undefined : v));
+export function unpack(text) { const o = JSON.parse(text), G = newGame({ seed: o.seed, fair: o.fair }), nodes = G.nodes; o.nodes.forEach((n, i) => Object.assign(nodes[i], n)); delete o.nodes; for (const k of Object.keys(o)) G[k] = o[k]; G.nodes = nodes; G.rnd = seeded(G.seed + Math.floor(G.t * 1000)); for (const s of [...G.sys, ...G.raiders]) { s.dirty = true; read(s); } return G; }
