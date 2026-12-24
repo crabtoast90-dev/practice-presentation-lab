@@ -136,7 +136,15 @@ A choreographed move for 2, 3, 4 and 5 drops in a row, growing in power and cere
 The game deals the combos to a chart of the song, which plays once with no loops or skips. Page `strike.html` (version J; G, H and I unchanged).
 - [x] **J1. Chart, six combos, the coming rhythm on screen, power, a song that can run out.**
 - [x] **J2. Balance** (`npm run sim`) and its own check (`--part=nonstop`).
-- [ ] **J3. Brian scores fun (one decimal),** against I's 4.8: is losing the choice worth the variety and the pace, does it feel too much like a rhythm game, and is it still repetitive on a second fight?
+- [x] **J3. Brian played it, no number:** "I think this has promise", and five changes that became version K. Asked: is losing the choice worth the variety and the pace, does it feel too much like a rhythm game, and is it still repetitive on a second fight?
+
+## Finishers, Strike version K (Brian, 2026-12-24)
+Brian's five changes to J: energy sets off the finishers, the drop has to be earned, two versions of the song, no health for the hero, and a combo you can see coming. Page `strike.html` (version K; G to J unchanged).
+- [x] **K1. Four finishers set off by energy,** each once a fight, with a build of their own.
+- [x] **K2. A quiet and a big version of the whole song,** switched by whether the drop was landed.
+- [x] **K3. A lane that shows every press on its way,** and new combos played to you first. No enemy attacks, no hero health.
+- [x] **K4. Balance** (`npm run sim`) and its own check (`--part=finishers`).
+- [ ] **K5. Brian scores fun (one decimal),** against I's 4.8, and decides if this direction is worth pursuing: can he now see a combo coming the first time, and does a landed drop feel earned?
 
 ## The simple space 4X (Brian, 2026-12-24)
 Is the simplest game around the planet reveal fun: you explore a star map, one rival does the same, and finding a planet plays the reveal? Page `space.html`; design in KellyNToast1 `prototypes/2026-12-23-space-4x/DESIGN.md`. Scored for fun.
