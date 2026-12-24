@@ -65,3 +65,5 @@ body:not([data-mode='map']) :is(#hud, #word, #end, #cut, #tools) { display: none
 @media (prefers-reduced-motion: reduce) { #sky, #cv { transition: opacity .5s; } #sky.leaving, [data-mode='fight'] #sky, [data-mode='fight'] #cv { transform: none; } }
 
 @media (min-width: 900px) { #pop.swap { width: 560px; max-width: none; } #pop.swap .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #pop.swap .acts .quiet { grid-column: 1 / -1; } }
+#type small { display: block; font: 500 18px/1.4 Figtree, system-ui, sans-serif; color: var(--ink); opacity: .8; }
+@media (max-width: 520px), (max-height: 520px) { #type small { font-size: 15px; } }

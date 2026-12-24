@@ -178,4 +178,4 @@ Joined at the smallest size, are the two halves fun together: does a planet with
 - [x] **W3. Reading a system at a glance,** fresh viewers before and after one more pass.
 - [x] **W4. New footage:** seven clips, and one more each for Threshold and Vigil.
 - [x] **W5. A fresh player plays a whole game.**
-- [ ] **W6. Brian scores** fun, look, and answers on the next planet, rings, reading the rival, and losing a fight.
+- [x] **W6. Brian scored** it: fun 3.7, look 3.9, reveals with clips 4.6. After his notes every reveal names the rarity, and rare and legendary worlds always play their clips.

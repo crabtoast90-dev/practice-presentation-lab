@@ -32,7 +32,7 @@ const stage = new Stage($('#cv')), sound = new Sound(SOUND), fx = new FightSound
 let S = null, mode = 'start', open = null, card = null, swapFor = null, foeOpen = q.has('foe'), mapAmb = null, fps = 60, again = false, busy = false, news = '', timers = [], lastTotals = null, pops = [];
 let shown = [{ x: 0, y: 0 }, { x: 0, y: 0 }], fly = null, bout = null, zoom = 0, still = 0, cuts = [], cutOn = false, probesAt = [];
 const later = (ms, f) => timers.push({ ms, f }), watched = new Set((() => { try { return JSON.parse(localStorage.getItem('system.watched') ?? '[]'); } catch { return []; } })()), saw = (id) => { watched.add(id); try { localStorage.setItem('system.watched', JSON.stringify([...watched])); } catch { /* private window */ } };
-const brief = (id) => watched.has(id) || (SECOND[id] ? 'new' : SEEN_CLIPS.includes(id)), me = () => S.sides[0], him = () => S.sides[1], known = (w) => w.seen[0] || w.taken >= 0;
+const brief = (id) => byId[id].rarity === 'common' && (watched.has(id) || (SECOND[id] ? 'new' : SEEN_CLIPS.includes(id))), me = () => S.sides[0], him = () => S.sides[1], known = (w) => w.seen[0] || w.taken >= 0;
 
 // ---- Places on the screen. A tall screen turns the map, with home at the bottom.
 const tall = () => innerHeight > innerWidth, low = () => !tall() && innerHeight < 520;
@@ -98,7 +98,7 @@ const shut = () => { open = card = swapFor = null; $('#pop').hidden = true; };
 function place(p, x, y, dx = 56) { p.hidden = false; if (tall()) { p.style.cssText = ''; return; } const w = p.offsetWidth, h = p.offsetHeight, right = x + dx + w < innerWidth - 10; p.style.left = Math.max(10, Math.min(innerWidth - w - 10, right ? x + dx : x - dx - w)) + 'px'; p.style.top = Math.max(10, Math.min(innerHeight - h - 12, y - h / 2)) + 'px'; }
 const nearest = (w) => me().probes.filter((p) => p.at !== w.id && p.to !== w.id).sort((a, b) => (a.to ? 50 : 0) - (b.to ? 50 : 0) || R.turnsTo(a, w, R.probeSpeed(S, 0)) - R.turnsTo(b, w, R.probeSpeed(S, 0)))[0];
 const eta = (i, id) => { const s = S.sides[i], w = R.world(S, id), l = [...(s.to === id ? [R.turnsTo(s, w, R.speed(S, i))] : []), ...s.probes.filter((p) => p.to === id).map((p) => R.turnsTo(p, w, R.probeSpeed(S, i)))]; return l.length ? Math.min(...l) : 0; };
-const headOf = (d, n) => `<div class="top"><img src="${disc(d.id)}" alt=""><div><h3>${d.name}</h3><p class="soft">${d.rarity === 'common' ? '' : RARITY[d.rarity] + '. '}${d.type}</p></div>${badge(d.id, n)}</div>`;
+const headOf = (d, n) => `<div class="top"><img src="${disc(d.id)}" alt=""><div><h3>${d.name}</h3><p class="soft">${RARITY[d.rarity]}. ${d.type}</p></div>${badge(d.id, n)}</div>`;
 function worldCard(id) {
   const p = $('#pop'), w = R.world(S, id), d = byId[id], act = [], here = R.canSurvey(S, 0, id), at = me().at === id, go = R.turnsTo(me(), w, R.speed(S, 0)), c = R.price(id), full = R.full(S, 0), his = eta(1, id); let h = ''; if (!w || w.taken >= 0) return shut();
   if (swapFor === id) return swapCard(id);

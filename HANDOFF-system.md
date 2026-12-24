@@ -17,4 +17,5 @@ See the bottom of this file; the newest line is last.
 - A fresh player who did not build it played a whole laptop game (won 1134 to 759). Fixed from their notes: a world's gift ("+8 at once") pays once a game (it could be farmed by swapping), a world you leave cannot be retaken the same turn, "hits everyone" counts once per enemy planet in the damage totals, the end of a fight says what income planets earned, both arriving together means the player chooses first, stopping beside a world counts as being there, the player's star is never pushed aside on the picture, probes fly 14 instead of 10, the Vanth spend late Supply and arm after a loss, the map says that left-over Supply counts.
 - Retuned after that: truce 4, spoils 10 and 2 a building. `BALANCE-system.md` is the current table.
 - Still thin by the player's own words: turns 22 to 30, fights with nothing to do in them, shields.
-- Still to come: Brian's scores, then REPORT.md, README, BOARD and the recipe in KellyNToast1, LOG row and time log.
+- Brian scored it: fun 3.7, look 3.9, reveals with clips 4.6. After his notes every reveal ends with the rarity and the kind of world, and rare and legendary worlds always play their clips.
+- Finished. What comes next is a new page: KellyNToast1 `prototypes/2026-12-24-open-galaxy-4x/` (design and draft kickoff, not approved yet).
