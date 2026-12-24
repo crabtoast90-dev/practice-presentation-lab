@@ -145,7 +145,7 @@ Brian's five changes to J: energy sets off the finishers, the drop has to be ear
 - [x] **K3. A lane that shows every press on its way,** and new combos played to you first. No enemy attacks, no hero health.
 - [x] **K4. Balance** (`npm run sim`) and its own check (`--part=finishers`).
 - [x] **K4b. The lane moved to just above the fighters** (Brian), old place at `?lane=low`.
-- [ ] **K5. Brian scores fun (one decimal),** against I's 4.8, and decides if this direction is worth pursuing: can he now see a combo coming the first time, and does a landed drop feel earned?
+- [x] **K5. Brian scored fun 4.7** and closed the direction for now (2026-12-24). The bar does not stay in this form. Close-out: KellyNToast1 `prototypes/2026-12-22-timed-press-music/CLOSEOUT.md`.
 
 ## The simple space 4X (Brian, 2026-12-24)
 Is the simplest game around the planet reveal fun: you explore a star map, one rival does the same, and finding a planet plays the reveal? Page `space.html`; design in KellyNToast1 `prototypes/2026-12-23-space-4x/DESIGN.md`. Scored for fun.
