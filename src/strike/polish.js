@@ -21,7 +21,7 @@ export const SWITCHES = [
 export function createPolish(query, active) {
   const off = (query.get('off') || '').split(','), set = Object.fromEntries(SWITCHES.map((s) => [s.id, !off.includes('all') && !off.includes(s.id)])), heard = [];
   const P = {
-    list: SWITCHES, on: (id) => active() && !!set[id], get: (id) => set[id], count: () => SWITCHES.filter((s) => set[s.id]).length,
+    list: SWITCHES, isH: active, on: (id) => active() && !!set[id], get: (id) => set[id], count: () => SWITCHES.filter((s) => set[s.id]).length,
     set(id, v) { if (id === 'all') for (const s of SWITCHES) set[s.id] = v; else set[id] = v; P.apply(); },
     apply() { for (const s of SWITCHES) document.body.classList.toggle('p-' + s.id, P.on(s.id)); document.body.classList.toggle('vH', active()); for (const f of heard) f(); },
     changed: (f) => heard.push(f),

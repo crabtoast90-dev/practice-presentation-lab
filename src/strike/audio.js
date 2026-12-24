@@ -50,6 +50,7 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
     (async () => { const o = new OfflineAudioContext(1, 4800, 48000), l = o.createDynamicsCompressor(), s = o.createConstantSource(), g = o.createGain(); for (const p of ['threshold', 'knee', 'ratio', 'attack', 'release']) l[p].value = lim[p].value; g.gain.value = 0.05; s.connect(g); g.connect(l); l.connect(o.destination); s.start(); const d = (await o.startRendering()).getChannelData(0), i = d.findIndex((x) => x > 0.01); if (i > 0 && i < 1000) limLag = i / 48000; })().catch(() => {}); // measured, in case a browser differs
   }
   let shelf = 0; function shine(db, at = 0) { if (db === shelf) return; shelf = db; if (!silent) air.gain.setTargetAtTime(db, Math.max(at, aNow()), 0.02); } // version H: how bright the song is between hits
+  function plain() { if (!shelf) return; shelf = 0; if (!silent) { const t = aNow(); air.gain.cancelScheduledValues(t); air.gain.setTargetAtTime(0, t, 0.02); } } // a new fight: no brightness left over from the last one
   function answer({ air: up, ms, echo, echoMs }, at = 0) {
     const t = Math.max(at, aNow()); log.push({ name: 'answer', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1), echo }); if (silent) return;
     air.gain.cancelScheduledValues(t); air.gain.setTargetAtTime(up + shelf * 0.5, t, 0.004); air.gain.setTargetAtTime(shelf, t + ms / 1000, 0.08);
@@ -77,15 +78,16 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
   const toHeard = (t) => (t - K) * 1000;
   const lagMs = () => (silent || K === null ? 0 : Math.max(0, (aNow() - toAudio(clock())) * 1000));
 
+  async function grab(url) { for (let i = 0; ; i++) { try { const r = await fetch(url); if (r.ok) return r; if (i) return r; } catch (e) { if (i) throw e; } await new Promise((r) => setTimeout(r, 500)); } } // one hiccup of the network is not a failure
   async function load(progress = () => {}) {
     if (silent) { loaded = true; return; }
-    meta = await (await fetch('strike/audio/sounds.json')).json();
-    const sfx = await (await fetch('audio/sfx.json')).json();
+    meta = await (await grab('strike/audio/sounds.json')).json();
+    const sfx = await (await grab('audio/sfx.json')).json();
     const jobs = Object.keys(meta.files).filter((n) => !PARTS.includes(n)).map((n) => [n, `strike/audio/${n}.mp3`, true]);
     for (const [n, id] of Object.entries(SFX)) sfx[id].forEach((t, i) => jobs.push([`${n}_${i}`, t.file, false]));
     let done = 0;
     await Promise.all(jobs.map(async ([n, url, marked]) => {
-      const r = await fetch(url); if (!r.ok) throw new Error(`sound failed to load: ${url} (${r.status})`);
+      const r = await grab(url); if (!r.ok) throw new Error(`sound failed to load: ${url} (${r.status})`);
       const b = await ac.decodeAudioData(await r.arrayBuffer());
       buf[n] = { b, off: marked ? start(b) : lead(b), midi: meta.files[n]?.midi };
       progress(++done / jobs.length);
@@ -102,8 +104,8 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
   let songIn = 0; // how much of the long song has arrived, 0 to 1
   async function counted(r) { const all = +r.headers.get('content-length') || 0, rd = r.body?.getReader(); if (!rd) return r.arrayBuffer(); const parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; if (all) songIn = Math.min(1, n / all); } songIn = 1; const o = new Uint8Array(n); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o.buffer; }
   const loadPack = (pack) => (packs[pack] ??= (async () => {
-    if (!silent) { const m = await (await fetch('strike/audio/sounds2.json')).json(), kind = (f) => f.pack || (f.loop ? 'stems' : 'hit');
-      await Promise.all(Object.keys(m.files).filter((n) => kind(m.files[n]) === pack).map(async (n) => { const r = await fetch(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await (pack === 'long' ? counted(r) : r.arrayBuffer())); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
+    if (!silent) { const m = await (await grab('strike/audio/sounds2.json')).json(), kind = (f) => f.pack || (f.loop ? 'stems' : 'hit');
+      await Promise.all(Object.keys(m.files).filter((n) => kind(m.files[n]) === pack).map(async (n) => { const r = await grab(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await (n === 'f_long' ? counted(r) : r.arrayBuffer())); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
     got.add(pack);
   })().catch((e) => { packs[pack] = null; throw e; }));
   const loadOwn = (v) => 'ABC'.includes(v) ? loadBand() : Promise.all([loadPack('hit'), loadPack(packOf(v)), ...(v === 'H' ? [loadPack('polish')] : [])]);
@@ -209,7 +211,7 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
   }
   function unduck(at = 0) { const t = Math.max(at, aNow()); log.push({ name: 'unduck', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1) }); if (silent) return; duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(1, t, 0.004); }
   return {
-    fresh() { readings.length = 0; }, get live() { return silent || ac.state === 'running'; }, get songIn() { return songIn; }, load, loadOwn, unduck, shine, windDown, drop, answer, jump, ownReady: (v) => silent || ('ABC'.includes(v) ? got.has('band') : got.has('hit') && got.has(packOf(v)) && (v !== 'H' || got.has('polish'))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
+    fresh() { readings.length = 0; }, get live() { return silent || ac.state === 'running'; }, get songIn() { return songIn; }, load, loadOwn, unduck, shine, plain, windDown, drop, answer, jump, ownReady: (v) => silent || ('ABC'.includes(v) ? got.has('band') : got.has('hit') && got.has(packOf(v)) && (v !== 'H' || got.has('polish'))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
     now: aNow,
     async unlock() { if (!silent && ac.state !== 'running') await ac.resume(); },
     pause() { if (!silent) ac.suspend(); }, resume() { readings.length = 0; if (!silent) ac.resume(); },

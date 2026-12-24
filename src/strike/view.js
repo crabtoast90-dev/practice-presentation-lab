@@ -168,8 +168,8 @@ export function createView(D, now, P = { on: () => false }) {
     if (P.on('grade')) { missPop = grade('miss', word); } else missPop = pop(x, y - 120, word, '#FF8A8A', tall ? 76 : 70, 900); set(u, 'recoil'); const x0 = u.x, y0 = u.y;
     tween(260, (p) => { u.x = x0 - 60 * L.size * p; u.y = y0 * (1 - p); u.rot = -4 * Math.sin(p * 3.14); u.glow = 0; }, out3);
   }
-  async function home(fast) { const u = units.hero, x0 = u.x; run && (run.ended = true); $('pips').innerHTML = ''; hideSquare(); heat = heat > 0.9 ? 0.45 : 0; if (u.pose === 'release') await swap(u, 'idle', 'release-idle'); else set(u, 'recoil');
-    await tween(fast ? 300 : 380, (p) => { u.x = lerp(x0, 0, p); u.y = -90 * L.size * Math.sin(p * 3.14); u.glow = 0; u.rot = 0; }, io); ring(L.heroX, L.groundY, 20, 120, '#fff', 300, 5, 0.22); await swap(u, 'idle', u.pose === 'recoil' ? 'recoil-idle' : null); run = null; }
+  async function home(fast) { const u = units.hero, x0 = u.x, mine = run, gone = () => P.isH() && run !== mine; /* version H: a new combo has begun while she walks back, so leave it alone */ run && (run.ended = true); $('pips').innerHTML = ''; hideSquare(); heat = heat > 0.9 ? 0.45 : 0; if (u.pose === 'release') await swap(u, 'idle', 'release-idle'); else set(u, 'recoil'); if (gone()) return;
+    await tween(fast ? 300 : 380, (p) => { if (gone()) return; u.x = lerp(x0, 0, p); u.y = -90 * L.size * Math.sin(p * 3.14); u.glow = 0; u.rot = 0; }, io); if (gone()) return; ring(L.heroX, L.groundY, 20, 120, '#fff', 300, 5, 0.22); await swap(u, 'idle', u.pose === 'recoil' ? 'recoil-idle' : null); if (!gone()) run = null; }
 
   // ---- the enemy's turn, on the page clock: wind up at t0, let go, land at tHit
   async function enemyCast(tGo, tHit, until, alive, onGo, onHit) {
