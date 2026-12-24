@@ -375,5 +375,91 @@ date | service | what | credits | running credits
 2026-12-23 | fal | Planet reveal, call 2: bake-off clip, cheap (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $0.28 · fal ~$41.59
 2026-12-23 | fal | Planet reveal, call 3: bake-off clip, middle (meta/muse-video-2/image-to-video) | $0.400 | this test $0.68 · fal ~$41.99
 2026-12-24 | fal | Planet reveal, call 4: bake-off clip, top (kling/v4.5-preview/image-to-video) | $1.230 | this test $1.91 · fal ~$43.22
+2026-12-24 | fal | Planet reveal, call 5: still vesper-3 (google/nano-banana-3/edit) | $0.069 | this test $1.98 · fal ~$43.29
+2026-12-24 | fal | Planet reveal, call 6: still boreas-2 (google/nano-banana-3/edit) | $0.074 | this test $2.05 · fal ~$43.36
+2026-12-24 | fal | Planet reveal, call 7: still cinder-1 (google/nano-banana-3/edit) | $0.068 | this test $2.12 · fal ~$43.43
+2026-12-24 | fal | Planet reveal, call 8: still vesper-2 (google/nano-banana-3/edit) | $0.069 | this test $2.19 · fal ~$43.50
+2026-12-24 | fal | Planet reveal, call 9: still boreas-1 (google/nano-banana-3/edit) | $0.073 | this test $2.26 · fal ~$43.57
+2026-12-24 | fal | Planet reveal, call 10: still cinder-2 (google/nano-banana-3/edit) | $0.069 | this test $2.33 · fal ~$43.64
+2026-12-24 | fal | Planet reveal, call 11: still vesper-3+2 (google/nano-banana-3/edit) | $0.081 | this test $2.41 · fal ~$43.72
+2026-12-24 | fal | Planet reveal, call 12: still vesper-1 (google/nano-banana-3/edit) | $0.090 | this test $2.50 · fal ~$43.81
+2026-12-24 | fal | Planet reveal, call 13: still vesper-2+2 (google/nano-banana-3/edit) | $0.086 | this test $2.59 · fal ~$43.90
+2026-12-24 | fal | Planet reveal, call 14: still vesper-3+3 (google/nano-banana-3/edit) | $0.091 | this test $2.68 · fal ~$43.99
+2026-12-24 | fal | Planet reveal, call 15: still vesper-3+4 (google/nano-banana-3/edit) | $0.095 | this test $2.77 · fal ~$44.08
+2026-12-24 | fal | Planet reveal, call 16: sound amb-temperate take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $2.80 · fal ~$44.11
+2026-12-24 | fal | Planet reveal, call 17: sound amb-gas take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $2.83 · fal ~$44.14
+2026-12-24 | fal | Planet reveal, call 18: sound amb-fire take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $2.86 · fal ~$44.17
+2026-12-24 | fal | Planet reveal, call 19: sound amb-temperate take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $2.89 · fal ~$44.20
+2026-12-24 | fal | Planet reveal, call 20: sound amb-gas take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $2.91 · fal ~$44.22
+2026-12-24 | fal | Planet reveal, call 21: sound amb-fire take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $2.94 · fal ~$44.25
+2026-12-24 | fal | Planet reveal, call 22: sound amb-desert take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $2.97 · fal ~$44.28
+2026-12-24 | fal | Planet reveal, call 23: sound amb-desert take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.00 · fal ~$44.31
+2026-12-24 | fal | Planet reveal, call 24: sound amb-ice take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.03 · fal ~$44.34
+2026-12-24 | fal | Planet reveal, call 25: sound amb-ice take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.05 · fal ~$44.36
+2026-12-24 | fal | Planet reveal, call 26: sound amb-barren take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.08 · fal ~$44.39
+2026-12-24 | fal | Planet reveal, call 27: sound amb-barren take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.11 · fal ~$44.42
+2026-12-24 | fal | Planet reveal, call 28: sound amb-legend take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.14 · fal ~$44.45
+2026-12-24 | fal | Planet reveal, call 29: sound amb-legend take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.17 · fal ~$44.48
+2026-12-24 | fal | Planet reveal, call 30: sound amb-haze take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.19 · fal ~$44.50
+2026-12-24 | fal | Planet reveal, call 31: sound amb-haze take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.22 · fal ~$44.53
+2026-12-24 | fal | Planet reveal, call 32: sound amb-wind take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.25 · fal ~$44.56
+2026-12-24 | fal | Planet reveal, call 33: sound amb-crystal take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.28 · fal ~$44.59
+2026-12-24 | fal | Planet reveal, call 34: sound amb-wind take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.31 · fal ~$44.62
+2026-12-24 | fal | Planet reveal, call 35: sound amb-crystal take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.33 · fal ~$44.64
+2026-12-24 | fal | Planet reveal, call 36: sound amb-sulphur take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.36 · fal ~$44.67
+2026-12-24 | fal | Planet reveal, call 37: sound amb-sulphur take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.39 · fal ~$44.70
+2026-12-24 | fal | Planet reveal, call 38: sound amb-gasice take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.42 · fal ~$44.73
+2026-12-24 | fal | Planet reveal, call 39: sound amb-gasice take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.028 | this test $3.45 · fal ~$44.76
+2026-12-24 | fal | Planet reveal, call 40: sound clip-cinder-1 take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.46 · fal ~$44.77
+2026-12-24 | fal | Planet reveal, call 41: sound clip-cinder-1 take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.47 · fal ~$44.78
+2026-12-24 | fal | Planet reveal, call 42: sound clip-cinder-2 take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.48 · fal ~$44.79
+2026-12-24 | fal | Planet reveal, call 43: sound clip-cinder-2 take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.50 · fal ~$44.81
+2026-12-24 | fal | Planet reveal, call 44: sound clip-boreas-1 take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.51 · fal ~$44.82
+2026-12-24 | fal | Planet reveal, call 45: sound clip-boreas-1 take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.52 · fal ~$44.83
+2026-12-24 | fal | Planet reveal, call 46: sound clip-boreas-2 take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.54 · fal ~$44.85
+2026-12-24 | fal | Planet reveal, call 47: sound clip-boreas-2 take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.55 · fal ~$44.86
+2026-12-24 | fal | Planet reveal, call 48: sound clip-vesper-1 take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.56 · fal ~$44.87
+2026-12-24 | fal | Planet reveal, call 49: sound clip-vesper-1 take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.58 · fal ~$44.89
+2026-12-24 | fal | Planet reveal, call 50: sound clip-vesper-2 take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.59 · fal ~$44.90
+2026-12-24 | fal | Planet reveal, call 51: sound clip-vesper-2 take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.60 · fal ~$44.91
+2026-12-24 | fal | Planet reveal, call 52: sound clip-vesper-3 take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.61 · fal ~$44.92
+2026-12-24 | fal | Planet reveal, call 53: sound clip-vesper-3 take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $3.63 · fal ~$44.94
+2026-12-24 | fal | Planet reveal, call 54: sound signal take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.63 · fal ~$44.94
+2026-12-24 | fal | Planet reveal, call 55: sound signal take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.63 · fal ~$44.94
+2026-12-24 | fal | Planet reveal, call 56: sound signal take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.64 · fal ~$44.95
+2026-12-24 | fal | Planet reveal, call 57: sound survey take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $3.64 · fal ~$44.95
+2026-12-24 | fal | Planet reveal, call 58: sound survey take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $3.65 · fal ~$44.96
+2026-12-24 | fal | Planet reveal, call 59: sound survey take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $3.65 · fal ~$44.96
+2026-12-24 | fal | Planet reveal, call 60: sound arrive take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $3.66 · fal ~$44.97
+2026-12-24 | fal | Planet reveal, call 61: sound arrive take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $3.67 · fal ~$44.98
+2026-12-24 | fal | Planet reveal, call 62: sound arrive take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $3.68 · fal ~$44.99
+2026-12-24 | fal | Planet reveal, call 63: sound stamp take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.68 · fal ~$44.99
+2026-12-24 | fal | Planet reveal, call 64: sound stamp take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.68 · fal ~$44.99
+2026-12-24 | fal | Planet reveal, call 65: sound stamp take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.68 · fal ~$44.99
+2026-12-24 | fal | Planet reveal, call 66: sound tick take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.002 | this test $3.69 · fal ~$45.00
+2026-12-24 | fal | Planet reveal, call 67: sound tick take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.002 | this test $3.69 · fal ~$45.00
+2026-12-24 | fal | Planet reveal, call 68: sound tick take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.002 | this test $3.69 · fal ~$45.00
+2026-12-24 | fal | Planet reveal, call 69: sound breath take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.69 · fal ~$45.00
+2026-12-24 | fal | Planet reveal, call 70: sound breath take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.70 · fal ~$45.01
+2026-12-24 | fal | Planet reveal, call 71: sound breath take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.70 · fal ~$45.01
+2026-12-24 | fal | Planet reveal, call 72: sound sting take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.010 | this test $3.71 · fal ~$45.02
+2026-12-24 | fal | Planet reveal, call 73: sound sting take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.010 | this test $3.72 · fal ~$45.03
+2026-12-24 | fal | Planet reveal, call 74: sound sting take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.010 | this test $3.73 · fal ~$45.04
+2026-12-24 | fal | Planet reveal, call 75: sound name take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $3.73 · fal ~$45.04
+2026-12-24 | fal | Planet reveal, call 76: sound name take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $3.74 · fal ~$45.05
+2026-12-24 | fal | Planet reveal, call 77: sound name take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $3.74 · fal ~$45.05
+2026-12-24 | fal | Planet reveal, call 78: still boreas-1, corrected after review (google/nano-banana-3/edit) | $0.067 | this test $3.81 · fal ~$45.12
+2026-12-24 | fal | Planet reveal, call 79: still vesper-3, corrected after review (google/nano-banana-3/edit) | $0.080 | this test $3.89 · fal ~$45.20
+2026-12-24 | fal | Planet reveal, call 80: still vesper-1, corrected after review (google/nano-banana-3/edit) | $0.077 | this test $3.97 · fal ~$45.28
+2026-12-24 | fal | Planet reveal, call 81: still vesper-2, corrected after review (google/nano-banana-3/edit) | $0.090 | this test $4.06 · fal ~$45.37
+2026-12-24 | fal | Planet reveal, call 82: music leg try 2 (google/lyria-3.5) | $0.100 | this test $4.16 · fal ~$45.47
+2026-12-24 | fal | Planet reveal, call 83: music leg try 3 (google/lyria-3.5) | $0.100 | this test $4.26 · fal ~$45.57
+2026-12-24 | fal | Planet reveal, call 84: music leg try 1 (google/lyria-3.5) | $0.100 | this test $4.36 · fal ~$45.67
+2026-12-24 | fal | Planet reveal, call 85: music rare try 1 (google/lyria-3.5) | $0.100 | this test $4.46 · fal ~$45.77
+2026-12-24 | fal | Planet reveal, call 86: music rare try 2 (google/lyria-3.5) | $0.100 | this test $4.56 · fal ~$45.87
+2026-12-24 | fal | Planet reveal, call 87: music leg try 4 (google/lyria-3.5) | $0.100 | this test $4.66 · fal ~$45.97
+2026-12-24 | fal | Planet reveal, call 88: music rare try 3 (google/lyria-3.5) | $0.100 | this test $4.76 · fal ~$46.07
+2026-12-24 | fal | Planet reveal, call 89: music map try 1 (google/lyria-3.5) | $0.100 | this test $4.86 · fal ~$46.17
+2026-12-24 | fal | Planet reveal, call 90: 6 listens to judge the music tracks (openrouter/router/audio (gemini-3.1-pro)) | $0.104 | this test $4.96 · fal ~$46.27
 
 **Totals:** fal ~$41.31 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$58.37 plus the unpriced Atlas calls. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.

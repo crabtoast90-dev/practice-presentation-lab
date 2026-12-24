@@ -1,0 +1,65 @@
+[
+ {
+  "ep": "google/nano-banana-3/edit",
+  "out": "hero/planets/stills/boreas-1-fix",
+  "note": "still boreas-1, corrected after review",
+  "max": 0.25,
+  "input": {
+   "prompt": "Keep the composition, camera, framing and every large shape exactly as they are. Photographic, realistic, space documentary, fine grain. Nothing living: no grass, no moss, no plants. Remove the thin straight white streak in the sky at the left; leave clean blue sky. Change nothing else.",
+   "image_urls": [
+    "file:hero/planets/stills/cut/boreas-1.jpg"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2K",
+   "output_format": "jpeg"
+  }
+ },
+ {
+  "ep": "google/nano-banana-3/edit",
+  "out": "hero/planets/stills/vesper-1-fix",
+  "note": "still vesper-1, corrected after review",
+  "max": 0.25,
+  "input": {
+   "prompt": "Keep the composition, camera, framing and every large shape exactly as they are. Photographic, realistic, space documentary, fine grain. Nothing living: no grass, no moss, no plants. The second picture shows this planet from orbit; match its colours. Make the horizon perfectly level. Tint the sea deep indigo violet instead of grey black, and let the cyan light inside the water spread wider and softer, in broad glowing sheets as well as the bright veins. The tops of the rocks and cliffs are bare black wet stone.",
+   "image_urls": [
+    "file:hero/planets/stills/cut/vesper-1.jpg",
+    "file:hero/planets/globes/vesper-night.jpg"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2K",
+   "output_format": "jpeg"
+  }
+ },
+ {
+  "ep": "google/nano-banana-3/edit",
+  "out": "hero/planets/stills/vesper-2-fix",
+  "note": "still vesper-2, corrected after review",
+  "max": 0.25,
+  "input": {
+   "prompt": "Keep the composition, camera, framing and every large shape exactly as they are. Photographic, realistic, space documentary, fine grain. Nothing living: no grass, no moss, no plants. The second picture shows this planet from orbit; match its colours. Make the sea a much deeper, richer indigo violet, make the sky a deeper violet, darker toward the top, keep the warm low sun and cream clouds. Make the drained sea floor look deeper and much farther below, with more cyan light glowing in the pools and channels. Make the two edges less symmetrical: the right hand edge bends and is broken by one bay.",
+   "image_urls": [
+    "file:hero/planets/stills/cut/vesper-2.jpg",
+    "file:hero/planets/globes/vesper-day.jpg"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2K",
+   "output_format": "jpeg"
+  }
+ },
+ {
+  "ep": "google/nano-banana-3/edit",
+  "out": "hero/planets/stills/vesper-3-fix",
+  "note": "still vesper-3, corrected after review",
+  "max": 0.25,
+  "input": {
+   "prompt": "Keep the composition, camera, framing and every large shape exactly as they are. Photographic, realistic, space documentary, fine grain. Nothing living: no grass, no moss, no plants. The second picture shows this planet from orbit; match its colours. It is deep night: darken the sea to deep indigo violet, so that the only light in the water comes from the cyan veins and soft glowing patches; no turquoise daylight water. Foreground rock is bare dark wet stone. The colossal ring, the planet rings and the clouds stay exactly the same.",
+   "image_urls": [
+    "file:hero/planets/stills/cut/vesper-3.jpg",
+    "file:hero/planets/globes/vesper-night.jpg"
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "2K",
+   "output_format": "jpeg"
+  }
+ }
+]

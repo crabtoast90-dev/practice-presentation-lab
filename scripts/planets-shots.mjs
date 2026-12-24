@@ -1,0 +1,7 @@
+// Pictures of globes from the workbench page.   node scripts/planets-shots.mjs <outdir> <q> <w>x<h> id[:sun:cam:lat:k] ...     (needs `npx vite --port 4401` running)
+import { chromium } from 'playwright-core'; import { mkdirSync } from 'node:fs';
+const [out, q, size, ...ids] = process.argv.slice(2), [w, h] = size.split('x').map(Number); mkdirSync(out, { recursive: true });
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: w, height: h } });
+p.on('console', (m) => { if (m.type() !== 'debug' && !/GPU stall|vite/.test(m.text())) console.log(m.text().slice(0, 900)); }); p.on('pageerror', (e) => console.log('ERR', e.message)); p.setDefaultTimeout(110000);
+let first = true; for (const s of ids) { const [id, sun = 50, cam = 0, lat = 8, k = .8] = s.split(':'); const t = Date.now(); if (first) { await p.goto(`http://localhost:4401/planet-lab.html?test&q=${q}&w=${id}`); await p.waitForFunction(() => window.__lab?.ready); first = false; } const r = await p.evaluate((o) => window.__lab.show(o), { w: id, sun: +sun, cam: +cam, lat: +lat, k: +k }); await p.locator('canvas').screenshot({ path: `${out}/${id}${s.includes(':') ? '-' + s.split(':').slice(1).join('_') : ''}.png` }); console.log(id, r.join(' '), Date.now() - t, 'ms'); }
+await b.close();

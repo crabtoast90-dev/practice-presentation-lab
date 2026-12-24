@@ -2,3 +2,89 @@
 {"out": "hero/planets/bakeoff/cheap", "ep": "minimax/h3-max-turbo/image-to-video", "note": "bake-off clip, cheap", "usd": 0.2, "units": "8.0", "secs": 4, "server": 2.986999988555908}
 {"out": "hero/planets/bakeoff/middle", "ep": "meta/muse-video-2/image-to-video", "note": "bake-off clip, middle", "usd": 0.4, "units": "5", "secs": 33, "server": 30.098000049591064}
 {"out": "hero/planets/bakeoff/top", "ep": "kling/v4.5-preview/image-to-video", "note": "bake-off clip, top", "usd": 1.23, "units": "5.0", "secs": 190, "server": 188.7850000858307}
+{"out": "hero/planets/stills/vesper-3", "ep": "google/nano-banana-3/edit", "note": "still vesper-3", "usd": 0.068717127, "units": "0.068717127", "secs": 12, "server": 9.219000101089478}
+{"out": "hero/planets/stills/boreas-2", "ep": "google/nano-banana-3/edit", "note": "still boreas-2", "usd": 0.074402721, "units": "0.074402721", "secs": 16, "server": 12.872000217437744}
+{"out": "hero/planets/stills/cinder-1", "ep": "google/nano-banana-3/edit", "note": "still cinder-1", "usd": 0.068413662, "units": "0.068413662", "secs": 16, "server": 12.462000131607056}
+{"out": "hero/planets/stills/vesper-2", "ep": "google/nano-banana-3/edit", "note": "still vesper-2", "usd": 0.068821275, "units": "0.068821275", "secs": 16, "server": 12.492000102996826}
+{"out": "hero/planets/stills/boreas-1", "ep": "google/nano-banana-3/edit", "note": "still boreas-1", "usd": 0.073414536, "units": "0.073414536", "secs": 16, "server": 12.5239999294281}
+{"out": "hero/planets/stills/cinder-2", "ep": "google/nano-banana-3/edit", "note": "still cinder-2", "usd": 0.069479478, "units": "0.069479478", "secs": 16, "server": 12.340999841690063}
+{"out": "hero/planets/stills/vesper-3-try2", "ep": "google/nano-banana-3/edit", "note": "still vesper-3+2", "usd": 0.081492831, "units": "0.081492831", "secs": 24, "server": 22.532999992370605}
+{"out": "hero/planets/stills/vesper-1", "ep": "google/nano-banana-3/edit", "note": "still vesper-1", "usd": 0.090409398, "units": "0.090409398", "secs": 28, "server": 25.746999979019165}
+{"out": "hero/planets/stills/vesper-2-try2", "ep": "google/nano-banana-3/edit", "note": "still vesper-2+2", "usd": 0.08565729, "units": "0.085657290", "secs": 28, "server": 25.801000118255615}
+{"out": "hero/planets/stills/vesper-3-try3", "ep": "google/nano-banana-3/edit", "note": "still vesper-3+3", "usd": 0.090598128, "units": "0.090598128", "secs": 32, "server": 30.539999961853027}
+{"out": "hero/planets/stills/vesper-3-try4", "ep": "google/nano-banana-3/edit", "note": "still vesper-3+4", "usd": 0.094815522, "units": "0.094815522", "secs": 36, "server": 34.88100004196167}
+{"out": "hero/planets/sound/amb-temperate_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-temperate take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.628000020980835}
+{"out": "hero/planets/sound/amb-gas_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-gas take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.763000011444092}
+{"out": "hero/planets/sound/amb-fire_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-fire take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.942999839782715}
+{"out": "hero/planets/sound/amb-temperate_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-temperate take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.809000015258789}
+{"out": "hero/planets/sound/amb-gas_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-gas take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 3.0450000762939453}
+{"out": "hero/planets/sound/amb-fire_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-fire take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.9559998512268066}
+{"out": "hero/planets/sound/amb-desert_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-desert take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.992000102996826}
+{"out": "hero/planets/sound/amb-desert_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-desert take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.760999917984009}
+{"out": "hero/planets/sound/amb-ice_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-ice take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.9050002098083496}
+{"out": "hero/planets/sound/amb-ice_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-ice take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.740999937057495}
+{"out": "hero/planets/sound/amb-barren_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-barren take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.819000005722046}
+{"out": "hero/planets/sound/amb-barren_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-barren take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.497999906539917}
+{"out": "hero/planets/sound/amb-legend_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-legend take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.9189999103546143}
+{"out": "hero/planets/sound/amb-legend_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-legend take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 3.2639999389648438}
+{"out": "hero/planets/sound/amb-haze_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-haze take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.754999876022339}
+{"out": "hero/planets/sound/amb-haze_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-haze take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.9790000915527344}
+{"out": "hero/planets/sound/amb-wind_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-wind take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 3.1610000133514404}
+{"out": "hero/planets/sound/amb-crystal_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-crystal take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.7760000228881836}
+{"out": "hero/planets/sound/amb-wind_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-wind take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.5910000801086426}
+{"out": "hero/planets/sound/amb-crystal_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-crystal take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.800999879837036}
+{"out": "hero/planets/sound/amb-sulphur_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-sulphur take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.7680001258850098}
+{"out": "hero/planets/sound/amb-sulphur_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-sulphur take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 2.7849998474121094}
+{"out": "hero/planets/sound/amb-gasice_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-gasice take 1", "usd": 0.028, "units": "14", "secs": 4, "server": 2.869999885559082}
+{"out": "hero/planets/sound/amb-gasice_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound amb-gasice take 2", "usd": 0.028, "units": "14", "secs": 4, "server": 3.1130001544952393}
+{"out": "hero/planets/sound/clip-cinder-1_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-cinder-1 take 1", "usd": 0.013, "units": "7", "secs": 4, "server": 1.7639999389648438}
+{"out": "hero/planets/sound/clip-cinder-1_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-cinder-1 take 2", "usd": 0.013, "units": "7", "secs": 4, "server": 1.9010000228881836}
+{"out": "hero/planets/sound/clip-cinder-2_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-cinder-2 take 1", "usd": 0.013, "units": "7", "secs": 4, "server": 1.9539999961853027}
+{"out": "hero/planets/sound/clip-cinder-2_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-cinder-2 take 2", "usd": 0.013, "units": "7", "secs": 4, "server": 1.9459998607635498}
+{"out": "hero/planets/sound/clip-boreas-1_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-boreas-1 take 1", "usd": 0.013, "units": "7", "secs": 4, "server": 1.74399995803833}
+{"out": "hero/planets/sound/clip-boreas-1_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-boreas-1 take 2", "usd": 0.013, "units": "7", "secs": 4, "server": 1.941999912261963}
+{"out": "hero/planets/sound/clip-boreas-2_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-boreas-2 take 1", "usd": 0.013, "units": "7", "secs": 4, "server": 1.8029999732971191}
+{"out": "hero/planets/sound/clip-boreas-2_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-boreas-2 take 2", "usd": 0.013, "units": "7", "secs": 4, "server": 1.9719998836517334}
+{"out": "hero/planets/sound/clip-vesper-1_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-vesper-1 take 1", "usd": 0.013, "units": "7", "secs": 4, "server": 1.941999912261963}
+{"out": "hero/planets/sound/clip-vesper-1_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-vesper-1 take 2", "usd": 0.013, "units": "7", "secs": 4, "server": 1.6619999408721924}
+{"out": "hero/planets/sound/clip-vesper-2_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-vesper-2 take 1", "usd": 0.013, "units": "7", "secs": 4, "server": 1.8499999046325684}
+{"out": "hero/planets/sound/clip-vesper-2_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-vesper-2 take 2", "usd": 0.013, "units": "7", "secs": 4, "server": 1.8459999561309814}
+{"out": "hero/planets/sound/clip-vesper-3_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-vesper-3 take 1", "usd": 0.013, "units": "7", "secs": 4, "server": 1.8550000190734863}
+{"out": "hero/planets/sound/clip-vesper-3_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound clip-vesper-3 take 2", "usd": 0.013, "units": "7", "secs": 4, "server": 1.7820000648498535}
+{"out": "hero/planets/sound/signal_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound signal take 1", "usd": 0.0032, "units": "2", "secs": 4, "server": 2.0290000438690186}
+{"out": "hero/planets/sound/signal_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound signal take 2", "usd": 0.0032, "units": "2", "secs": 4, "server": 1.6170001029968262}
+{"out": "hero/planets/sound/signal_3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound signal take 3", "usd": 0.0032, "units": "2", "secs": 4, "server": 1.8500001430511475}
+{"out": "hero/planets/sound/survey_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound survey take 1", "usd": 0.0044, "units": "3", "secs": 4, "server": 1.9730000495910645}
+{"out": "hero/planets/sound/survey_3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound survey take 3", "usd": 0.0044, "units": "3", "secs": 4, "server": 1.4210000038146973}
+{"out": "hero/planets/sound/survey_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound survey take 2", "usd": 0.0044, "units": "3", "secs": 4, "server": 1.5800001621246338}
+{"out": "hero/planets/sound/arrive_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound arrive take 1", "usd": 0.009, "units": "5", "secs": 4, "server": 1.6970000267028809}
+{"out": "hero/planets/sound/arrive_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound arrive take 2", "usd": 0.009, "units": "5", "secs": 4, "server": 1.9160001277923584}
+{"out": "hero/planets/sound/arrive_3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound arrive take 3", "usd": 0.009, "units": "5", "secs": 4, "server": 1.8870000839233398}
+{"out": "hero/planets/sound/stamp_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound stamp take 1", "usd": 0.0026, "units": "2", "secs": 4, "server": 1.5120000839233398}
+{"out": "hero/planets/sound/stamp_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound stamp take 2", "usd": 0.0026, "units": "2", "secs": 4, "server": 1.5530002117156982}
+{"out": "hero/planets/sound/stamp_3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound stamp take 3", "usd": 0.0026, "units": "2", "secs": 4, "server": 1.5239999294281006}
+{"out": "hero/planets/sound/tick_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound tick take 1", "usd": 0.0016, "units": "1", "secs": 4, "server": 1.4839999675750732}
+{"out": "hero/planets/sound/tick_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound tick take 2", "usd": 0.0016, "units": "1", "secs": 4, "server": 1.5199999809265137}
+{"out": "hero/planets/sound/tick_3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound tick take 3", "usd": 0.0016, "units": "1", "secs": 4, "server": 1.4210000038146973}
+{"out": "hero/planets/sound/breath_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound breath take 1", "usd": 0.0032, "units": "2", "secs": 4, "server": 1.5230000019073486}
+{"out": "hero/planets/sound/breath_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound breath take 2", "usd": 0.0032, "units": "2", "secs": 4, "server": 1.5870001316070557}
+{"out": "hero/planets/sound/breath_3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound breath take 3", "usd": 0.0032, "units": "2", "secs": 4, "server": 1.5829999446868896}
+{"out": "hero/planets/sound/sting_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound sting take 1", "usd": 0.01, "units": "5", "secs": 4, "server": 2.2699999809265137}
+{"out": "hero/planets/sound/sting_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound sting take 2", "usd": 0.01, "units": "5", "secs": 4, "server": 1.7549998760223389}
+{"out": "hero/planets/sound/sting_3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound sting take 3", "usd": 0.01, "units": "5", "secs": 4, "server": 1.7049999237060547}
+{"out": "hero/planets/sound/name_1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound name take 1", "usd": 0.0048, "units": "3", "secs": 4, "server": 1.5959999561309814}
+{"out": "hero/planets/sound/name_2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound name take 2", "usd": 0.0048, "units": "3", "secs": 4, "server": 1.5490000247955322}
+{"out": "hero/planets/sound/name_3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound name take 3", "usd": 0.0048, "units": "3", "secs": 4, "server": 1.505000114440918}
+{"out": "hero/planets/stills/boreas-1-fix", "ep": "google/nano-banana-3/edit", "note": "still boreas-1, corrected after review", "usd": 0.066545718, "units": "0.066545718", "secs": 20, "server": 16.780999898910522}
+{"out": "hero/planets/stills/vesper-3-fix", "ep": "google/nano-banana-3/edit", "note": "still vesper-3, corrected after review", "usd": 0.079920684, "units": "0.079920684", "secs": 28, "server": 26.12999987602234}
+{"out": "hero/planets/stills/vesper-1-fix", "ep": "google/nano-banana-3/edit", "note": "still vesper-1, corrected after review", "usd": 0.077414955, "units": "0.077414955", "secs": 29, "server": 26.433000087738037}
+{"out": "hero/planets/stills/vesper-2-fix", "ep": "google/nano-banana-3/edit", "note": "still vesper-2, corrected after review", "usd": 0.090031833, "units": "0.090031833", "secs": 41, "server": 39.138999938964844}
+{"out": "hero/planets/music/leg_2", "ep": "google/lyria-3.5", "note": "music leg try 2", "usd": 0.1, "units": "1", "secs": 28, "server": 23.02999997138977}
+{"out": "hero/planets/music/leg_3", "ep": "google/lyria-3.5", "note": "music leg try 3", "usd": 0.1, "units": "1", "secs": 28, "server": 24.549000024795532}
+{"out": "hero/planets/music/leg_1", "ep": "google/lyria-3.5", "note": "music leg try 1", "usd": 0.1, "units": "1", "secs": 32, "server": 28.44700002670288}
+{"out": "hero/planets/music/rare_1", "ep": "google/lyria-3.5", "note": "music rare try 1", "usd": 0.1, "units": "1", "secs": 32, "server": 17.39800000190735}
+{"out": "hero/planets/music/rare_2", "ep": "google/lyria-3.5", "note": "music rare try 2", "usd": 0.1, "units": "1", "secs": 53, "server": 25.605000019073486}
+{"out": "hero/planets/music/leg_4", "ep": "google/lyria-3.5", "note": "music leg try 4", "usd": 0.1, "units": "1", "secs": 53, "server": 28.953999996185303}
+{"out": "hero/planets/music/rare_3", "ep": "google/lyria-3.5", "note": "music rare try 3", "usd": 0.1, "units": "1", "secs": 57, "server": 23.074999809265137}
+{"out": "hero/planets/music/map_1", "ep": "google/lyria-3.5", "note": "music map try 1", "usd": 0.1, "units": "1", "secs": 73, "server": 22.11299991607666}
+{"out": "(opinion only)", "ep": "openrouter/router/audio (gemini-3.1-pro)", "note": "6 listens to judge the music tracks", "usd": 0.104, "units": "6"}
