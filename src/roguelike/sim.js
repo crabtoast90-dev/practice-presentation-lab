@@ -29,7 +29,7 @@ export const windowOf = (D, s, times, k, hold = null) => s.w * (hold?.includes(k
 // ---- a fight. party = [{ id, hp, max, lands, trained, slots }], relics = ids, feather = the Phoenix Feather has not been used yet
 export function createFight(D, spec, { party, seed = 1, relics = [], feather = true, supplies = [] } = {}) {
   const R = relicSum(D, relics), s = { rng: (seed * 7919) | 0, over: null, turns: 0, relics, R, w: R.window, feather: feather && R.revive > 0, block: 0, bless: { n: 0, left: 0 }, mercy: R.mercies, finishers: !!spec.finishers, pace: spec.pace || 1, kills: 0, gold: 0, supplies: [...supplies], used: [], atk: null, units: [] };
-  party.forEach((p, i) => { const H = D.heroes[p.id], max = p.max || H.hp; s.units.push({ uid: 'h' + i, side: 'hero', id: p.id, hp: Math.min(max, p.hp), max, next: (R.first1 ? i * 3 : 14 + i * 11 + Math.floor(rand(s) * 8)), focus: H.blood ? 0 : Math.min(D.focus.max, D.focus.start + R.startFocus), marks: spec.finishers ? Math.min(D.meter, D.meterStart + R.marks) : 0, lands: { ...p.lands }, trained: p.trained || {}, slots: p.slots.filter(Boolean), again: 0, lit: !R.lit, grow: {}, pay: 0, streak: p.id === 'rogue' ? R.streak0 : 0, embers: p.id === 'mage' ? R.ember0 : 0, bold: 0, oil: 0, fresh: 1, echo: R.echo ? 1 : 0, skin: R.skin, wing: 0 }); });
+  party.forEach((p, i) => { const H = D.heroes[p.id], max = p.max || H.hp; s.units.push({ uid: 'h' + i, side: 'hero', id: p.id, hp: Math.min(max, p.hp), max, next: (R.first1 ? i * 3 : 14 + i * 11 + Math.floor(rand(s) * 8)), focus: H.blood ? 0 : Math.min(D.focus.max, D.focus.start + R.startFocus), marks: spec.finishers ? Math.min(D.meter, D.meterStart + R.marks) : 0, lands: { ...p.lands }, trained: p.trained || {}, drill: R.drill, slots: p.slots.filter(Boolean), again: 0, lit: !R.lit, grow: {}, pay: 0, streak: p.id === 'rogue' ? R.streak0 : 0, embers: p.id === 'mage' ? R.ember0 : 0, bold: 0, oil: 0, fresh: 1, echo: R.echo ? 1 : 0, skin: R.skin, wing: 0 }); });
   spec.foes.forEach((id, i) => { const f = D.foes[id], hp = Math.round(f.hp * spec.hp); s.units.push({ uid: 'f' + i, side: 'foe', id, hp, max: hp, next: Math.floor((28 + i * 8 + f.delay * 0.4 * rand(s)) * (spec.pace || 1)), power: spec.dmg, step: Math.floor(rand(s) * (f.big ? 1 : f.loop.length)), stun: 0, steady: 0, ward: 0, burn: 0, burnFor: 0, crack: 0, prey: 0, rage: 0, plan: null }); });
   for (const u of s.units) if (u.side === 'foe') { if (D.foes[u.id].moves[D.foes[u.id].loop[u.step]].big) u.step--; plan(D, s, u); }
   return s;
@@ -39,7 +39,9 @@ export const alive = (s, side) => s.units.filter((u) => u.side === side && u.hp 
 export const actor = (s) => s.units.reduce((a, u) => (u.hp > 0 && (!a || u.next < a.next) ? u : a), null);
 
 // ---- attacks
-export const attackOf = (D, u, id) => (id === 'finisher' ? D.finishers[u.id] : D.attacks[id]);
+// an attack as this hero does it: from a certain rank on it has its second effect. (u.drill = the Drill Book, set when a fight is made)
+export const mastered = (D, u, id, drill = u.drill || 1) => id !== 'finisher' && !!D.mastered[id] && rankOf(D, u, id, drill) >= D.rank.master;
+export const attackOf = (D, u, id) => (id === 'finisher' ? D.finishers[u.id] : mastered(D, u, id) ? D.mastered[id] : D.attacks[id]);
 export const rankOf = (D, u, id, drill = 1) => (id === 'finisher' ? 1 : Math.min(D.rank.max, 1 + D.rank.at.filter((n) => (u.lands[id] || 0) >= Math.ceil(n * drill)).length + (u.trained?.[id] || 0)));
 export const powerOf = (D, u, id, drill = 1) => 1 + D.rank.step * (rankOf(D, u, id, drill) - 1);
 export const costOf = (D, id) => (id === 'finisher' || D.heroes[D.attacks[id].hero].blood ? 0 : D.focus.cost[D.attacks[id].kind] || 0);
@@ -64,9 +66,9 @@ const settle = (s) => { if (!alive(s, 'foe').length) s.over = 'win'; else if (!a
 
 // ---- what makes a hero's next attack stronger, on top of its rank. Two pools: Relics, then the heroes' own ways
 export function boost(D, s, u, id) {
-  const a = attackOf(D, u, id), R = s.R, M = D.mech, fin = id === 'finisher', n = a.at.length, spend = a.kind === 'heavy' || a.kind === 'special';
+  const a = attackOf(D, u, id), R = s.R, M = D.mech, n = a.at.length, spend = a.kind === 'heavy' || a.kind === 'special';
   const own = { bless: s.bless.left ? s.bless.n : 0, bold: u.bold, oil: u.oil, ember: u.id === 'mage' && spend ? u.embers * M.ember * (a.emberx || 1) : 0, wound: D.heroes[u.id].blood ? (M.wound + R.oathMax) * (1 - u.hp / u.max) : 0, low: a.low && u.hp < u.max / 2 ? a.low - 1 : 0, grow: (a.grow || 0) * (u.grow[id] || 0) };
-  return { x: (1 + R.all + (n >= 5 && !fin ? R.long : 0) + (a.kind === 'quick' ? R.quick : 0) + (a.all && !fin ? R.wide : 0) + (u.fresh && !fin ? R.first : 0)) * (1 + Object.values(own).reduce((x, y) => x + y)), own };
+  return { x: (1 + R.all + (n >= 5 ? R.long : 0) + (a.kind === 'quick' ? R.quick : 0) + (a.all ? R.wide : 0) + (u.fresh ? R.first : 0)) * (1 + Object.values(own).reduce((x, y) => x + y)), own };
 }
 const payback = (D, s, u, id) => { const a = attackOf(D, u, id); return u.id === 'knight' && u.pay && (a.kind === 'heavy' || (a.kind === 'special' && s.R.payAll)) ? u.pay : 0; };
 // how much one press of an attack does to one enemy, before the verdict
@@ -116,16 +118,17 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
     if (f && f.hp > 0 && (a.stun || (a.kind === 'heavy' && winding(f)))) { if (f.steady && !winding(f)) out.steady = true; else { out.broke = winding(f); f.stun = 1; out.stun = true; } }
     if (a.all && a.kind === 'heavy') for (const o of alive(s, 'foe')) if (winding(o)) { o.stun = 1; (out.stuns ??= []).push(o.uid); }
     if (a.encore) for (let i = 0; i < a.encore; i++) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1), 'encore'); }
-    if (a.spread) for (const o of alive(s, 'foe')) if (o !== f) extra(o, A.sum * a.spread * (armoured(D, o) ? 0.5 : 1), 'splinter');
+    const main = A.sum; if (a.spread) for (const o of alive(s, 'foe')) if (o !== f) extra(o, main * a.spread * (armoured(D, o) ? 0.5 : 1), 'splinter');
     if (s.R.bolt && a.kind === 'heavy') for (const o of alive(s, 'foe')) extra(o, s.R.bolt * (1 + s.R.all), 'bolt');
     if (u.echo && !a.heal) { u.echo = 0; for (const [q, n] of Object.entries(A.dealt)) { const t = unit(s, q).hp > 0 ? unit(s, q) : someFoe(); if (t) extra(t, n * s.R.echo, 'echo'); } }
     if (a.burn) { const t = someFoe(); if (t) burnOn(t, a.burn * P); } if (!u.lit && !a.heal) { u.lit = true; const t = f || a.all ? someFoe() : null; if (t) burnOn(t, s.R.lit); }
     if (a.rally) { for (const h of alive(s, 'hero')) focus(D, s, h, a.rally); out.rally = true; } if (a.lend) { const l = alive(s, 'hero').filter((h) => h !== u), h = l.length ? pickOf(s, l) : u; focus(D, s, h, a.lend); out.lend = h.uid; }
-    if (a.block) { s.block = Math.max(s.block, a.block); out.block = s.block; } if (a.slow) { for (const o of alive(s, 'foe')) o.next += a.slow * s.pace; out.slow = true; } if (a.pay) { u.pay = Math.min(M.payMax, u.pay + a.pay * (1 + s.R.payx)); out.pay = u.pay; }
+    if (a.block) { s.block = Math.min(D.blockMax, s.block + a.block); out.block = s.block; } if (a.slow) { for (const o of alive(s, 'foe')) o.next += a.slow * s.pace; out.slow = true; } if (a.pay) { u.pay = Math.min(M.payMax, u.pay + a.pay * (1 + s.R.payx)); out.pay = u.pay; }
     if (a.grow) { u.grow[id] = (u.grow[id] || 0) + 1; out.grow = u.grow[id]; } if (a.embolden) { for (const h of alive(s, 'hero')) h.bold = Math.max(h.bold, a.embolden); out.bold = true; }
     if (a.gift) for (const h of alive(s, 'hero')) if (h !== u) heal(h, A.blood * a.gift); if (D.heroes[u.id].blood) heal(u, (a.kind === 'quick' ? M.oathQuick * u.max : A.blood * M.oathBack) * (1 + s.R.oathHeal));
     if (a.again) { if (wasAgain) out.spent = true; else out.again = true; }
   }
+  if (!full && A.pay && done < a.at.length) { u.pay = A.pay; out.kept = true; } // the stored blow rides on the last press: missed before that, it stays with him
   if (!fin) { if (a.leech) heal(u, A.sum * a.leech); if (a.bounty && A.kills) { s.gold += a.bounty; out.bounty = a.bounty; focus(D, s, u, 2); } if (a.killAgain && A.kills && !wasAgain) out.again = true; if (a.killAgain && A.kills && wasAgain) out.spent = true; }
   if (a.mercy) for (const h of alive(s, 'hero')) heal(h, A.sum * a.mercy);
   if (A.bless) { s.bless.n = Math.min(M.blessMax * (1 + s.R.blessing) * (a.blessx || 1), Math.max(s.bless.n, A.bless)); s.bless.left = 1 + s.R.choir; out.bless = s.bless.n; }
@@ -137,11 +140,11 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
 
 // ---- supplies: used on a hero's turn, without ending it
 export function useSupply(D, s, uid, i) {
-  const id = s.supplies[i], S = D.supplies[id], u = unit(s, uid), out = { id, hits: [], heals: [], stuns: [] }; if (!S) return null; s.supplies.splice(i, 1); s.used.push(id);
+  const id = s.supplies[i], S = D.supplies[id], u = unit(s, uid), out = { id, hits: [], heals: [], stuns: [] }; if (!S || (S.oil && u.oil) || (S.wing && u.wing)) return null; s.supplies.splice(i, 1); s.used.push(id);
   if (S.healAll) for (const h of alive(s, 'hero')) out.heals.push({ uid: h.uid, n: mend(s, h, h.max * S.healAll) }); if (S.focus) for (const h of alive(s, 'hero')) focus(D, s, h, S.focus);
   if (S.blast) for (const f of alive(s, 'foe')) { hurt(D, s, f, S.blast); out.hits.push({ uid: f.uid, dmg: S.blast, killed: f.hp <= 0 }); if (f.hp > 0) { f.burn = D.burnTurns; f.burnFor = Math.max(f.burnFor || 0, Math.round(S.burn * s.R.fire)); } }
-  if (S.block) s.block = Math.max(s.block, S.block); if (S.oil) u.oil = S.oil; if (S.wing) u.wing = 1;
-  if (S.gong) { let l = alive(s, 'foe').filter(winding); if (!l.length) l = alive(s, 'foe').sort((a, b) => a.next - b.next).slice(0, 1); for (const f of l) { f.stun = 1; out.stuns.push(f.uid); } }
+  if (S.block) s.block = Math.min(D.blockMax, s.block + S.block); if (S.oil) u.oil = S.oil; if (S.wing) u.wing = 1;
+  if (S.gong) { const up = alive(s, 'foe').filter((f) => !f.stun); let l = up.filter(winding); if (!l.length) l = up.sort((a, b) => a.next - b.next).slice(0, 1); for (const f of l) { f.stun = 1; out.stuns.push(f.uid); } }
   if (S.ash) { const d = s.units.find((h) => h.side === 'hero' && h.hp <= 0); if (d) { d.hp = Math.round(d.max * S.ash); d.next = u.next + 30; out.rose = d.uid; } else { const w = alive(s, 'hero').reduce((x, h) => (h.hp / h.max < x.hp / x.max ? h : x)); out.heals.push({ uid: w.uid, n: mend(s, w, w.max * S.ash) }); } }
   return out;
 }
@@ -152,13 +155,16 @@ export function plan(D, s, f) {
   let pick = null; if (heroes.length) { if (m.hunt) pick = heroes.reduce((a, h) => (h.hp / h.max < a.hp / a.max ? h : a)).uid; else { const w = heroes.map((h) => D.heroes[h.id].taunt || 1), sum = w.reduce((x, y) => x + y); let r = rand(s) * sum; pick = heroes[Math.max(0, w.findIndex((x) => (r -= x) < 0))].uid; } }
   f.plan = { id, ...m, blows: m.dmg ? (m.at || [0]).length : 0, target: m.all || m.charge || m.ward || m.heal ? null : pick, spare: pick };
 }
+// a healer with nobody to heal strikes instead
+const ailing = (s) => alive(s, 'foe').filter((x) => x.hp < x.max * 0.93).sort((a, b) => a.hp / a.max - b.hp / b.max)[0], smite = (D, f) => { const m = D.foes[f.id].moves.smite; return { id: 'smite', ...m, blows: (m.at || [0]).length, target: f.plan.spare, spare: f.plan.spare }; };
+export const planNow = (D, s, f) => (f.plan?.heal && !ailing(s) ? smite(D, f) : f.plan);
 // call at the start of an enemy's turn: burning, a lost turn, or the move it will make now
 export function foeStart(D, s, uid) {
   const f = unit(s, uid), F = D.foes[f.id], out = { uid, plan: null }; s.turns++; f.ward = 0; f.news = false;
   if (f.burn) { f.burn--; out.burn = hurt(D, s, f, f.burnFor); if (!f.burn) f.burnFor = 0; if (!f.hp) { out.dead = true; return out; } }
   if (f.stun) { f.stun = 0; f.steady = 1; out.stunned = true; if (f.plan.charge) f.step += 2; else if (f.plan.big) f.step++; plan(D, s, f); f.next += F.delay * s.pace; return out; }
   f.steady = 0; let p = f.plan;
-  if (p.heal) { const hurtest = alive(s, 'foe').filter((x) => x.hp < x.max * 0.93).sort((a, b) => a.hp / a.max - b.hp / b.max)[0]; if (hurtest) p = { ...p, target: hurtest.uid }; else p = { id: 'smite', ...F.moves.smite, blows: (F.moves.smite.at || [0]).length, target: p.spare }; }
+  if (p.heal) { const t = ailing(s); p = t ? { ...p, target: t.uid } : smite(D, f); }
   if (p.dmg && !p.all && !(unit(s, p.target)?.hp > 0)) p = { ...p, target: pickOf(s, alive(s, 'hero')).uid };
   out.plan = p; return out;
 }
@@ -179,7 +185,7 @@ export function foeEnd(D, s, uid, p, perfects = 0) {
   if (p.heal) { const t = unit(s, p.target), g = Math.min(t.max - t.hp, Math.round(p.heal * (D.foes[f.id].healScale || 1))); t.hp += g; out.heal = { uid: t.uid, n: g }; }
   if (p.ward && !f.crack) f.ward = 1;
   const by = p.dmg ? (p.all ? alive(s, 'hero').sort((a, b) => D.heroes[b.id].counter - D.heroes[a.id].counter)[0] : unit(s, p.target)) : null, spike = s.R.spike * (f.spiked || 0); f.spiked = 0;
-  if ((perfects || spike) && by?.hp > 0) { out.by = by.uid; const hit = (n) => { const d = Math.round(n * (1 + s.R.all) * (f.crack ? D.crack : 1) * (1 + f.prey * D.mech.mark * (1 + s.R.markx))); hurt(D, s, f, d); out.counter.push(d); }; for (let i = 0; i < perfects && f.hp > 0; i++) hit((D.heroes[by.id].counter * D.counterScale[s.act || 0]) * s.R.counter); if (spike && f.hp > 0) { hurt(D, s, f, spike); out.spike = spike; } out.killed = f.hp <= 0; }
+  if (perfects && by?.hp > 0) { out.by = by.uid; const hit = (n) => { const d = Math.round(n * (1 + s.R.all) * (f.crack ? D.crack : 1) * (1 + f.prey * D.mech.mark * (1 + s.R.markx))); hurt(D, s, f, d); out.counter.push(d); }; for (let i = 0; i < perfects && f.hp > 0; i++) hit((D.heroes[by.id].counter * D.counterScale[s.act || 0]) * s.R.counter); out.killed = f.hp <= 0; } if (spike && f.hp > 0) { hurt(D, s, f, spike); out.spike = spike; out.killed = f.hp <= 0; }
   if (s.R.mirror && p.dmg && f.kept && f.hp > 0 && !f.steady) { f.stun = 1; out.mirror = true; }
   if (f.hp > 0) { f.step++; f.next += D.foes[f.id].delay * s.pace; if (!s.over) plan(D, s, f); } return out;
 }

@@ -5,19 +5,21 @@ import { ATTACKS, FINISHERS } from './attacks.js';
 import { EVENTS } from './events.js';
 import { FOES, mirrorFoes } from './foes.js';
 import { MULTIPLY, RELICS, SUPPLIES } from './items.js';
+import { MASTERY } from './mastery.js';
 
 const HEROES = {
-  knight: { name: 'Aldric', role: 'Steady', hp: 160, color: '#7FB4FF', feel: 'Even beats, like a march', counter: 62, taunt: 2, start: ['twin', 'split', 'bash'], blurb: 'Enemies go for him. He takes it, then gives it back.', way: 'Payback', how: 'Damage his guards stop is stored in his shield. His next heavy attack lets it all out with the last blow.' },
-  rogue: { name: 'Wren', role: 'Fast, for quick fingers', hp: 125, color: '#8FF0D0', feel: 'Rapid, almost a roll', counter: 52, start: ['fangs', 'flurry', 'knives'], blurb: 'Short turns and long runs of hits. The hardest to play, and the fastest to snowball.', way: 'Streak', how: 'Every press she lands in a row makes the next hit 2.5% harder, up to 20 presses, from turn to turn. A miss or an unguarded blow halves it.' },
-  mage: { name: 'Odile', role: 'Late', hp: 118, color: '#FFB066', feel: 'Pauses, then a late hit', counter: 56, start: ['ember', 'meteor', 'hearth'], blurb: 'Her last blow hangs, then falls. The hardest single hits in the party.', way: 'Embers', how: 'Every late press she lands leaves an ember, up to 4. Her next heavy or special burns them all: 20% stronger for each.' },
+  knight: { name: 'Aldric', role: 'Steady', hp: 170, color: '#7FB4FF', feel: 'Even beats, like a march', counter: 62, taunt: 2, start: ['twin', 'split', 'bash'], blurb: 'Enemies go for him. He takes it, then gives it back.', way: 'Payback', how: 'Damage his guards stop is stored in his shield. His next heavy attack lets it all out with the last blow.' },
+  rogue: { name: 'Wren', role: 'Fast, for quick fingers', hp: 134, color: '#8FF0D0', feel: 'Rapid, almost a roll', counter: 52, start: ['fangs', 'flurry', 'knives'], blurb: 'Short turns and long runs of hits. The hardest to play, and the fastest to snowball.', way: 'Streak', how: 'Every press she lands in a row makes the next hit 2.5% harder, up to 20 presses, from turn to turn. A miss or an unguarded blow halves it.' },
+  mage: { name: 'Odile', role: 'Late', hp: 128, color: '#FFB066', feel: 'Pauses, then a late hit', counter: 56, start: ['ember', 'meteor', 'hearth'], blurb: 'Her last blow hangs, then falls. The hardest single hits in the party.', way: 'Embers', how: 'Every late press she lands leaves an ember, up to 4. Her next heavy or special burns them all: 20% stronger for each.' },
   hunter: { name: 'Fenn', role: 'Hold and release', hp: 128, color: '#9FC0FF', feel: 'Hold to draw, let go on the beat', counter: 54, start: ['loose', 'pierce', 'volley'], blurb: 'Press and hold to draw the bow, let go as the box closes. Marks prey for the whole party.', way: 'Marked prey', how: 'Every perfect press marks the target, up to 6 marks. Everyone hits it 8% harder for each. When it dies, half the marks jump to another.' },
   paladin: { name: 'Bram', role: 'Pays in blood', hp: 175, color: '#FFD27A', feel: 'Short-long, like a heartbeat', counter: 60, blood: { heavy: 0.1, special: 0.07 }, start: ['knock', 'judge', 'ground'], blurb: 'No Focus at all. His big attacks cost health, and landing them in full gives most of it back.', way: 'Blood oath', how: 'The more he is hurt, the harder he hits: up to 50% more. What would give him Focus heals him instead.' },
-  priest: { name: 'Isolde', role: 'Makes others strong', hp: 118, color: '#FFE9A8', feel: 'One, two, three, like a waltz', counter: 48, start: ['chime', 'lance', 'hymn'], blurb: 'Slow threes that keep everyone standing, and hand her rhythm on to the next fighter.', way: 'Blessing', how: 'Every perfect press makes the next attack 12% stronger, whoever makes it, up to 60%.' },
+  priest: { name: 'Isolde', role: 'Makes others strong', hp: 118, color: '#FFE9A8', feel: 'One, two, three, like a waltz', counter: 48, start: ['chime', 'lance', 'hymn'], blurb: 'Slow threes that keep everyone standing, and hand her rhythm on to the next fighter.', way: 'Blessing', how: 'Every perfect press makes the next attack 11% stronger, whoever makes it, up to 60%.' },
 };
 const sheet = (h, more) => ({ a: [`${h}-pixel-blue`, 'attack'], b: [`${h}-pixel-blue`, 'special'], heavy: [`${h}-heavy-pixel-blue`, 'heavy'], fin: [`${h}-finisher-pixel-blue`, 'finisher'], wind: [`${h}-wind-pixel-blue`, 'wind'], base: [`${h}-pixel-blue`], ...more });
 const F = (sets, hp, dmg, pace, gold, bg, more) => ({ sets, hp, dmg, pace, gold, bg, ...more });
 
 export const GAME = {
+  mastery: MASTERY, mastered: Object.fromEntries(Object.entries(MASTERY).map(([id, [, more]]) => [id, { ...ATTACKS[id], ...more }])),
   press: { halfWindowMs: 75, perfectMs: 35, boxLeadMs: 800, bounceMs: 90, graceKeyMs: 25, graceTapMs: 60, lateLeadMs: 1150, lateHang: 0.34, lateFallMs: 480, lateSnapMs: 230,
     fastMs: 380, fastWide: 1.18, holdWide: 1.25, holdMinMs: 160, ahead: 3 }, // a press that comes sooner than fastMs after the last one has a wider window; so has letting go of a bow. ahead = how many boxes show at once
   // the cues: how the body, the sound and the camera say when. Every wind-up ends exactly on its press.
@@ -27,11 +29,11 @@ export const GAME = {
   counterPose: { knight: ['heavy:3', 'heavy:6'], rogue: ['heavy:2', 'heavy:7'], mage: ['a:3', 'c:4'], hunter: ['heavy:5', 'heavy:6'], paladin: ['heavy:4', 'heavy:2'], priest: ['heavy:2', 'heavy:3'] },
   perfectBonus: 1.15,
   // an attack's rank: landed in full this many times, and +1 each time it is trained at a campfire. Each rank adds this much damage
-  rank: { at: [3, 8, 15, 24], step: 0.15, max: 8 },
+  rank: { at: [2, 5, 9, 15], step: 0.15, max: 8, master: 4 },   // at rank 'master' an attack gains its second effect (mastery.js)
   // Focus. A quick attack builds 2, however many presses it has; a perfect guard 1; ordinary guards nothing
   focus: { max: 6, start: 2, quick: 2, perfectGuard: 1, cost: { heavy: 4, special: 3 } },
   // each hero's own way
-  mech: { payback: 1.4, payMax: 260, streak: 0.025, streakMax: 20, ember: 0.2, emberMax: 4, mark: 0.08, markMax: 6, bless: 0.12, blessMax: 0.6, wound: 0.5, oathFocus: 4, oathQuick: 0.045, oathBack: 0.75 },
+  mech: { payback: 1.4, payMax: 260, streak: 0.025, streakMax: 20, ember: 0.2, emberMax: 4, mark: 0.08, markMax: 6, bless: 0.11, blessMax: 0.6, wound: 0.5, oathFocus: 4, oathQuick: 0.038, oathBack: 0.75 },
   broken: 0.6,                                    // a broken attack costs this share of its time (rising to all of it)
   meter: 5, meterStart: 2,                        // finisher marks needed, and how many each hero brings to a boss; only counted there
   armour: 0.12,                                   // what a light attack keeps against armour
@@ -58,7 +60,7 @@ export const GAME = {
     // backdrops with little floor: [cut this much of the sky, where the floor starts in the picture, where it should start on screen]
     floorTall: [0, 0.47, 0.3],
     floor: { 'rhythm/crypt.webp': [0.1, 0.72, 0.42], 'rhythm/shrine.webp': [0.08, 0.6, 0.42] },
-    ground: { marsh: 0.6, wood: 0.62, ferry: 0.55, antlers: 0.58, ashfield: 0.6, gate: 0.69, gallery: 0.63, throne: 0.6 }, // where the floor starts in our own backdrops
+    ground: { marsh: 0.6, wood: 0.62, ferry: 0.55, antlers: 0.58, ashfield: 0.6, gate: 0.69, gallery: 0.63, throne: 0.6 }, groundTall: { 'backdrops/1b-ground.webp': 0.56, 'backdrops/1a-ground.webp': 0.63, 'backdrops/2a-ground.webp': 0.6, 'backdrops/2b-ground.webp': 0.6, 'rhythm/shrine.webp': 0.66, 'rhythm/crypt.webp': 0.73 }, // where the floor starts in our own backdrops
     wide: { w: 1600, h: 900, size: 180, heroes: { 1: [[430, 540]], 2: [[560, 440], [370, 565]], 3: [[620, 400], [400, 470], [535, 585]] }, foes: { 1: [[1160, 540]], 2: [[1060, 440], [1290, 570]], 3: [[1000, 405], [1190, 495], [1390, 585]], 4: [[1010, 380], [1290, 392], [1120, 580], [1410, 588]] }, big: { 1: [[1160, 565]], 2: [[1110, 540], [1385, 585]], 3: [[920, 405], [1165, 545], [1420, 588]] }, box: 118, zoom: 1.85, zoomFar: 1.62, zoomAll: 1.3, zoomFin: 1.62 },
     tall: { w: 900, h: 1600, size: 168, heroes: { 1: [[230, 740]], 2: [[255, 560], [215, 860]], 3: [[275, 440], [165, 665], [255, 890]] }, foes: { 1: [[665, 720]], 2: [[640, 530], [675, 850]], 3: [[590, 395], [750, 650], [590, 915]], 4: [[575, 402], [745, 562], [575, 735], [745, 908]] }, big: { 1: [[640, 760]], 2: [[640, 660], [700, 920]], 3: [[480, 385], [745, 620], [690, 905]] }, box: 118, zoom: 1.72, zoomFar: 1.5, zoomAll: 1.12, zoomFin: 1.5 },
   },
@@ -77,33 +79,34 @@ export const GAME = {
       fights: {
         0: F([['quick', 'priest'], ['cut', 'quick'], ['hex', 'priest']], 0.85, 0.5, 1, 34, 'backdrops/1b-ground.webp'),
         2: F([['cut', 'hex'], ['iron', 'quick'], ['cut', 'cut'], ['quick', 'hex']], 0.85, 0.52, 1, 38, 'backdrops/1a-ground.webp'),
-        5: F([['iron', 'priest', 'quick'], ['cut', 'hex', 'quick'], ['cut', 'priest', 'cut'], ['hex', 'iron', 'cut']], 1, 0.72, 0.8, 42, 'backdrops/2a-ground.webp'),
-        7: F([['iron', 'cut', 'hex', 'quick'], ['cut', 'quick', 'cut', 'priest'], ['hex', 'quick', 'iron', 'priest']], 1, 0.75, 0.82, 46, 'backdrops/2b-ground.webp', { elite: F([['captain', 'quick', 'priest']], 1, 0.83, 0.8, 60, 'rhythm/shrine.webp') }),
-        9: F([['iron', 'hex', 'cut', 'quick'], ['hex', 'quick', 'hex', 'cut'], ['iron', 'quick', 'iron', 'priest'], ['cut', 'hex', 'cut', 'quick']], 1, 0.78, 0.78, 50, 'rhythm/shrine.webp'),
-        11: F([['quick', 'boss', 'priest']], 1, 1.25, 0.72, 0, 'rhythm/crypt.webp'),
+        5: F([['iron', 'priest', 'quick'], ['cut', 'hex', 'quick'], ['cut', 'priest', 'cut'], ['hex', 'iron', 'cut']], 1.0, 0.82, 0.8, 42, 'backdrops/2a-ground.webp'),
+        7: F([['iron', 'cut', 'hex', 'quick'], ['cut', 'quick', 'cut', 'priest'], ['hex', 'quick', 'iron', 'priest']], 1.0, 0.85, 0.82, 46, 'backdrops/2b-ground.webp', { elite: F([['captain', 'quick', 'priest']], 1.0, 0.95, 0.8, 60, 'rhythm/shrine.webp') }),
+        9: F([['iron', 'hex', 'cut', 'quick'], ['hex', 'quick', 'hex', 'cut'], ['iron', 'quick', 'iron', 'priest'], ['cut', 'hex', 'cut', 'quick']], 1.0, 0.89, 0.78, 50, 'rhythm/shrine.webp'),
+        11: F([['quick', 'boss', 'priest']], 1.0, 1.4, 0.72, 0, 'rhythm/crypt.webp'),
       } },
     { name: 'The Drowned Wood', line: 'The road goes under water, and the trees keep count of who walks here.', boss: 'The Antler King', elite: 'The Ferryman', songs: { fight: 'battle-A', map: 'menu-C', boss: 'battle-D' },
       layers: [['join'], ['fight', 'fight'], ['event', 'chest', 'event'], ['fight', 'fight', 'fight'], ['camp', 'shop'], ['event', 'event', 'chest'], ['elite', 'fight'], ['shop', 'event', 'chest'], ['fight', 'fight', 'fight'], ['event', ['chest', 'shop'], 'event'], ['fight', 'fight'], ['camp'], ['boss']],
       fights: {
-        1: F([['mire', 'wisp'], ['mire', 'thorn', 'mire'], ['wisp', 'thorn', 'wisp']], 1.5, 0.8, 0.72, 46, 'roguelike/bg/marsh.webp'),
-        3: F([['stump', 'wisp', 'mire'], ['mire', 'thorn', 'wisp'], ['stump', 'thorn', 'mire'], ['wisp', 'mire', 'wisp']], 1.6, 0.85, 0.7, 50, 'roguelike/bg/marsh.webp'),
-        6: F([['stump', 'mire', 'thorn', 'mire'], ['wisp', 'wisp', 'mire', 'thorn'], ['stump', 'wisp', 'stump', 'thorn']], 1.6, 0.85, 0.7, 54, 'roguelike/bg/wood.webp', { elite: F([['wisp', 'ferryman', 'mire']], 1.7, 0.95, 0.66, 74, 'roguelike/bg/ferry.webp') }),
-        8: F([['stump', 'wisp', 'mire', 'thorn'], ['mire', 'mire', 'wisp', 'wisp'], ['stump', 'mire', 'thorn', 'wisp']], 1.75, 0.9, 0.68, 58, 'roguelike/bg/wood.webp'),
-        10: F([['stump', 'thorn', 'stump', 'wisp'], ['mire', 'wisp', 'stump', 'mire'], ['wisp', 'thorn', 'mire', 'mire']], 1.85, 0.95, 0.66, 62, 'roguelike/bg/ferry.webp'),
-        12: F([['thorn', 'antler', 'mire']], 1.75, 1.3, 0.62, 0, 'roguelike/bg/antlers.webp'),
+        1: F([['mire', 'wisp'], ['mire', 'thorn', 'mire'], ['wisp', 'thorn', 'wisp']], 1.71, 1.58, 0.72, 46, 'roguelike/bg/marsh.webp'),
+        3: F([['stump', 'wisp', 'mire'], ['mire', 'thorn', 'wisp'], ['stump', 'thorn', 'mire'], ['wisp', 'mire', 'wisp']], 1.81, 1.67, 0.7, 50, 'roguelike/bg/marsh.webp'),
+        6: F([['stump', 'mire', 'thorn', 'mire'], ['wisp', 'wisp', 'mire', 'thorn'], ['stump', 'wisp', 'stump', 'thorn']], 1.81, 1.67, 0.7, 54, 'roguelike/bg/wood.webp', { elite: F([['wisp', 'ferryman', 'mire']], 1.92, 1.79, 0.66, 74, 'roguelike/bg/ferry.webp') }),
+        8: F([['stump', 'wisp', 'mire', 'thorn'], ['mire', 'mire', 'wisp', 'wisp'], ['stump', 'mire', 'thorn', 'wisp']], 1.99, 1.79, 0.68, 58, 'roguelike/bg/wood.webp'),
+        10: F([['stump', 'thorn', 'stump', 'wisp'], ['mire', 'wisp', 'stump', 'mire'], ['wisp', 'thorn', 'mire', 'mire']], 2.1, 1.87, 0.66, 62, 'roguelike/bg/ferry.webp'),
+        12: F([['thorn', 'antler', 'mire']], 1.89, 2.09, 0.62, 0, 'roguelike/bg/antlers.webp'),
       } },
     { name: 'The Ashen Court', line: 'Past the wood the sky is red. The Queen has been expecting someone. Not you, she says.', boss: 'The Ashen Queen', elite: 'The Headsman', songs: { fight: 'battle-B', map: 'menu-D', boss: 'battle-D' },
       layers: [['shop', 'camp'], ['fight', 'fight'], ['event', 'chest', 'event'], ['fight', 'fight', 'fight'], ['camp', 'shop'], ['event', 'chest', 'event'], ['elite', 'fight'], ['shop', 'event', 'chest'], ['fight', 'fight', 'fight'], ['event', ['chest', 'shop'], 'event'], ['fight', 'fight'], ['camp'], ['boss']],
       fights: {
-        1: F([['cinder', 'duelist', 'seer'], ['duelist', 'cinder', 'duelist'], ['cinder', 'seer', 'cinder']], 2.3, 1.05, 0.62, 58, 'roguelike/bg/ashfield.webp'),
-        3: F([['gargoyle', 'duelist', 'seer'], ['cinder', 'gargoyle', 'duelist'], ['duelist', 'seer', 'cinder']], 2.4, 1.1, 0.6, 62, 'roguelike/bg/ashfield.webp'),
-        6: F([['gargoyle', 'cinder', 'seer', 'duelist'], ['duelist', 'duelist', 'cinder', 'seer'], ['gargoyle', 'seer', 'gargoyle', 'duelist']], 2.4, 1.1, 0.62, 66, 'roguelike/bg/gate.webp', { elite: F([['seer', 'headsman', 'duelist']], 2.4, 1.15, 0.6, 90, 'roguelike/bg/gate.webp') }),
-        8: F([['cinder', 'gargoyle', 'duelist', 'seer'], ['duelist', 'cinder', 'cinder', 'seer'], ['gargoyle', 'duelist', 'duelist', 'cinder']], 2.6, 1.15, 0.6, 70, 'roguelike/bg/gallery.webp'),
-        10: F([['gargoyle', 'cinder', 'gargoyle', 'seer'], ['cinder', 'duelist', 'seer', 'cinder'], ['duelist', 'gargoyle', 'duelist', 'seer']], 2.7, 1.2, 0.58, 74, 'roguelike/bg/gallery.webp'),
-        12: F([['duelist', 'queen', 'seer']], 2.5, 1.55, 0.56, 0, 'roguelike/bg/throne.webp'),
+        1: F([['cinder', 'duelist', 'seer'], ['duelist', 'cinder', 'duelist'], ['cinder', 'seer', 'cinder']], 3.17, 2.28, 0.62, 58, 'roguelike/bg/ashfield.webp'),
+        3: F([['gargoyle', 'duelist', 'seer'], ['cinder', 'gargoyle', 'duelist'], ['duelist', 'seer', 'cinder']], 3.31, 2.38, 0.6, 62, 'roguelike/bg/ashfield.webp'),
+        6: F([['gargoyle', 'cinder', 'seer', 'duelist'], ['duelist', 'duelist', 'cinder', 'seer'], ['gargoyle', 'seer', 'gargoyle', 'duelist']], 3.31, 2.38, 0.62, 66, 'roguelike/bg/gate.webp', { elite: F([['seer', 'headsman', 'duelist']], 3.31, 2.42, 0.6, 90, 'roguelike/bg/gate.webp') }),
+        8: F([['cinder', 'gargoyle', 'duelist', 'seer'], ['duelist', 'cinder', 'cinder', 'seer'], ['gargoyle', 'duelist', 'duelist', 'cinder']], 3.59, 2.49, 0.6, 70, 'roguelike/bg/gallery.webp'),
+        10: F([['gargoyle', 'cinder', 'gargoyle', 'seer'], ['cinder', 'duelist', 'seer', 'cinder'], ['duelist', 'gargoyle', 'duelist', 'seer']], 3.73, 2.59, 0.58, 74, 'roguelike/bg/gallery.webp'),
+        12: F([['duelist', 'queen', 'seer']], 2.88, 2.75, 0.56, 0, 'roguelike/bg/throne.webp'),
       } },
   ],
   gold: { start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35 },
+  blockMax: 6,          // blows that can be blocked ahead
   supplyChance: 0.4,    // how often a won fight finds one
   rest: 0.5,            // a campfire rest gives back this share of full health
   reviveAt: 0.3,        // a fallen hero whose friend wins gets up with this much

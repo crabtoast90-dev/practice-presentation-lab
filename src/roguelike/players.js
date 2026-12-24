@@ -1,6 +1,6 @@
 // Automatic players: they choose, press, guard, and walk the maps. Used by npm run roguelike-sim and the check.
 import { actor, alive, armoured, attackOf, bloodOf, boost, canUse, copy, costOf, endAttack, foeBlow, foeEnd, foeStart, healOf, landPress, missPress, optionsOf, pay, powerOf, pressDamage, quickFocus, rand, unit, useSupply, windowOf, winding } from './sim.js';
-import { apply, arrive, buy, canPay, choose, equip, gain, healAll, heroOf, join, maxOf, newRun, nextAct, nextNodes, node, rankIn, specOf, startFight, sumOf, trainUp, wonFight } from './run.js';
+import { apply, arrive, buy, canPay, choose, equip, gain, healAll, heroOf, join, maxOf, newRun, nextAct, nextNodes, node, pouchOf, practise, rankIn, specOf, startFight, sumOf, trainUp, wonFight } from './run.js';
 // land = chance a press lands; half of the landed ones are perfect (all of them for flawless). guard = chance to guard in time
 export const SKILL = { flawless: { land: 1, guard: 1, sharp: 1 }, perfect: { land: 1, guard: 1 }, good: { land: 0.88, guard: 0.82 }, twothirds: { land: 0.67, guard: 0.62 }, half: { land: 0.5, guard: 0.45 } };
 // a tighter window costs a player who is not certain: misses grow as the window shrinks
@@ -46,7 +46,7 @@ export function sensible(D, s, u, skill, weigh = null) {
 // when a sensible player reaches into the pouch
 export function wantSupply(D, s, u, hard = true) {
   const us = alive(s, 'hero'), foes = alive(s, 'foe'), low = us.reduce((a, h) => a + h.hp / h.max, 0) / us.length, down = s.units.some((h) => h.side === 'hero' && h.hp <= 0), danger = foes.filter((f) => f.plan?.big && !f.stun && threat(D, f) > 45), i = (id) => s.supplies.indexOf(id);
-  for (const [id, yes] of [['ash', down || (low < 0.35)], ['draught', low < 0.5], ['gong', danger.length && hard], ['smoke', danger.length > 0], ['salts', hard && us.every((h) => D.heroes[h.id].blood || h.focus < 2)], ['pot', hard && foes.length > 2], ['oil', hard && u.focus >= 4], ['wing', hard]]) if (yes && i(id) >= 0) return i(id); return -1;
+  for (const [id, yes] of [['ash', down || (low < 0.35)], ['draught', low < 0.5], ['gong', danger.length && hard], ['smoke', danger.length > 0], ['salts', hard && us.every((h) => D.heroes[h.id].blood || h.focus < 2)], ['pot', hard && foes.length > 2], ['oil', hard && u.focus >= 4 && !u.oil], ['wing', hard && !u.wing]]) if (yes && i(id) >= 0) return i(id); return -1;
 }
 export function play(D, s, skill, pick = sensible, t = null, max = 400) {
   const hard = s.finishers || s.units.some((u) => D.foes[u.id]?.big);
@@ -79,7 +79,7 @@ export function playRun(D, hero, seed, skill, o = {}) {
     if (o.until && R.act * 100 + nextNodes(R)[0].y >= o.until) { if (R.stop) R.stop.done = true; return out; }
     const n = road(D, R, o), st = arrive(D, R, n.id); out.nodes.push(n.kind);
     if (['fight', 'elite', 'boss'].includes(n.kind)) {
-      const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); if (st.relicOffer) get(D, R, best(D, R, st.relicOffer, o)); if (st.offer) get(D, R, best(D, R, st.offer, o));
+      const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); if (st.relicOffer) get(D, R, best(D, R, st.relicOffer, o)); if (n.kind === 'fight') { const b = best(D, R, st.offer, o), few = b && heroOf(R, b.hero).own.length < D.slots + R.act + 1; if (b && (o.luck ? rand(R) < 0.5 : o.prefer === 'rank' ? false : o.prefer === 'attack' || few)) get(D, R, b); else practise(D, R); } else if (st.offer) get(D, R, best(D, R, st.offer, o));
       if (n.kind === 'boss') { out.acts++; if (R.act === D.acts.length - 1 || o.acts === out.acts) { out.won = true; return out; } nextAct(D, R); } continue;
     }
     out.stops++;
@@ -91,7 +91,7 @@ export function playRun(D, hero, seed, skill, o = {}) {
       const pickd = o.luck ? c[Math.floor(rand(R) * c.length)] : c.map((x) => [w(x), x]).sort((a, b) => b[0] - a[0])[0][1], r = choose(D, R, pickd); after(r);
       if (r.trial) after(apply(D, R, rand(R) < skill.land ** 4 ? r.trial.win : r.trial.lose)); if (r.fight) { st.fight = r.fight; const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); st.fight = null; after(apply(D, R, r.fight.win)); }
     }
-    if (n.kind === 'shop') for (let i = 0; i < 6; i++) { const can = st.goods.map((g, k) => [g, k]).filter(([g]) => !g.sold && g.price <= R.gold); if (!can.length) break; const heal = can.find(([g]) => g.kind === 'heal'); let g = heal && health(D, R) < 0.55 ? heal : null; if (!g) { const b = best(D, R, can.map(([x]) => x).filter((x) => x.kind !== 'heal' && (x.kind !== 'supply' || R.supplies.length < D.pouch)), o); g = can.find(([x]) => x === b); } if (!g) break; const [x, k] = g; const r = buy(D, R, k); if (r && !r.placed && x.kind === 'attack') settleIn(D, R, x); if (!r) break; }
+    if (n.kind === 'shop') for (let i = 0; i < 6; i++) { const can = st.goods.map((g, k) => [g, k]).filter(([g]) => !g.sold && g.price <= R.gold); if (!can.length) break; const heal = can.find(([g]) => g.kind === 'heal'); let g = heal && health(D, R) < 0.55 ? heal : null; if (!g) { const b = best(D, R, can.map(([x]) => x).filter((x) => x.kind !== 'heal' && (x.kind !== 'supply' || R.supplies.length < pouchOf(D, R))), o); g = can.find(([x]) => x === b); } if (!g) break; const [x, k] = g; const r = buy(D, R, k); if (r && !r.placed && x.kind === 'attack') settleIn(D, R, x); if (!r) break; }
   }
 }
 export { node, specOf };
