@@ -195,3 +195,11 @@ Study base for Royal Squad: one hunt on a timeline of 0 to 100, three fighters, 
 - [x] The page: timeline, previews, half-way line, interruption, delayed strike. SHARED: `vite.config.js`, `scripts/check.mjs`.
 - [x] Check with real clicks, screenshots opened; a fresh player's game and a pass on it.
 - [ ] Brian's scores: fun, how close it feels, figures, place. Then the KellyNToast1 records.
+## The open galaxy (Brian, 2026-12-24)
+At three times the size, in real time, does he still want the next planet at the end, does he have a build of his own, and is placing a planet a real choice? Page `galaxy.html`; kickoff in KellyNToast1 `prototypes/2026-12-24-open-galaxy-4x/`.
+- [x] **O1. Rules, kinds, buildings, rivals that follow a build,** measured before any picture.
+- [x] **O2. The map, the clock, travel, the board, building.**
+- [x] **O3. Two rivals, raiders, fights on the map, the Heart.**
+- [x] **O4. Teaching:** every number before you let go, lines between planets that help each other, first-time tips.
+- [x] **O5. Hybrid worlds and the legendary hunt,** from footage we had.
+- [ ] **O6. Brian scores it:** fun and look, one decimal each.

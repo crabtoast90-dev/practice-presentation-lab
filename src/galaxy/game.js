@@ -1,5 +1,5 @@
 // The rules of the open galaxy: places, travel, probes, taking worlds, moons, building, fights, raiders, the Heart, the hunt. No picture in here. Everything moves in small steps of tick(G); what the page should show is pushed to G.news.
-import { TIME, PRICE, ROOM, TRAVEL, FIGHT, RAID, RIVALS, KINDS, MAP } from './data.js';
+import { EASE, WILD, TIME, PRICE, ROOM, TRAVEL, FIGHT, RAID, RIVALS, KINDS, MAP } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { act, copy, fresh, live, out, planet, read, run, trial, wall, worldOf } from './core.js';
 import { makeMap, seeded, ways } from './map.js';
@@ -41,7 +41,8 @@ function move(G, u, step) { const got = []; while (step > 0) { if (u.at != null)
 // ---- Worlds
 // A world left behind keeps only the building it came with. Everything you put on it, and its moon, comes along to the new one.
 export const moved = (p) => { const own = byId[p.id].fx.built; if (!own) return p.b.slice(); const b = p.b.slice(), i = b.indexOf(own); if (i >= 0) b.splice(i, 1); return b; };
-export const weight = (s, k = PRICE.more) => Math.pow(k, Math.max(0, builtOn(s) + planets(s) - 1));
+export const wild = (G) => Math.floor(G.t / WILD); // how often a world nobody took has been enriched by now
+export const weight = (s, k = PRICE.more) => (s.ease ?? 1) * Math.pow(k, Math.max(0, builtOn(s) + planets(s) - 1));
 export const priceOf = (id, s) => Math.round(byId[id].cost * weight(s, PRICE.world));
 export const planets = (s) => live(s).length;
 export const free = (s) => planets(s) < s.room;
@@ -53,14 +54,14 @@ export const guarded = (G, id) => G.raiders.some((r) => r.guard === id);
 export function capture(G, i, ring, leave = null) {
   const s = G.sys[i], id = s.at, n = G.nodes[id]; if (id == null || !n?.world || n.taken >= 0 || !n.known[i] || s.fight || guarded(G, id) || (n.heart && !G.heart) || n.hold?.[i] > G.t) return false; const full = !free(s); if (full && (leave == null || !s.rings[leave])) return false;
   const gone = full ? s.rings[leave] : null, c = priceOf(n.world, s); if (s.supply < c || (gone && gone.dark)) return false; s.supply -= c; if (gone) s.rings[leave] = null;
-  const w = byId[n.world], p = planet(n.world); if (gone) { p.b = [...moved(gone), ...p.b].slice(0, 3); p.moon = gone.moon; p.rich = gone.rich; } if (s.rings[ring]) { const o = [0, 1, 2, 3, 4, 5].filter((r) => !s.rings[r]).sort((a, b) => Math.abs(a - ring) - Math.abs(b - ring))[0]; s.rings[o] = s.rings[ring]; } s.rings[ring] = p; s.dirty = true; p.hp = wall(read(s).at[ring]); n.taken = i; tell(G, 'took', { side: i, id: w.id, node: id });
+  const w = byId[n.world], p = planet(n.world); p.wild = n.left || n.heart ? 0 : wild(G); /* one somebody carried starts over, or trading two worlds back and forth would pay */ if (gone) { p.b = [...moved(gone), ...p.b].slice(0, 3); p.moon = gone.moon; p.rich = gone.rich; p.grown = gone.grown; } if (s.rings[ring]) { const o = [0, 1, 2, 3, 4, 5].filter((r) => !s.rings[r]).sort((a, b) => Math.abs(a - ring) - Math.abs(b - ring))[0]; s.rings[o] = s.rings[ring]; } s.rings[ring] = p; s.dirty = true; p.hp = wall(read(s).at[ring]); n.taken = i; tell(G, 'took', { side: i, id: w.id, node: id });
   if (!s.gifts[w.id]) { s.gifts[w.id] = 1; s.supply += w.fx.gift ?? 0; s.score += w.fx.gp ?? 0; }
   if (gone) { if (gone.id !== 'hearth') { n.world = gone.id; n.taken = -1; n.known[i] = true; (n.hold ??= [0, 0, 0])[i] = G.t + 3; n.left = true; } } return true;
 }
 export function build(G, i, ring, b) { const s = G.sys[i], p = s.rings[ring]; if (!p || p.b.length >= 3 || p.dark || s.fight) return false; const c = buildPrice(p.b.length, s); if (s.supply < c) return false; s.supply -= c; const w = wall(read(s).at[ring]), full = p.hp / w; p.b.push(b); s.dirty = true; p.hp = wall(read(s).at[ring]) * full; if (p.b.length === 3 && p.b.every((x) => x === b)) tell(G, 'wonder', { side: i, id: p.id, b }); return true; }
 // Takes a building down to make room for another. Nothing comes back.
-export const richPrice = (s) => Math.round(PRICE.rich * Math.pow(PRICE.richer, live(s).reduce((a, x) => a + (x.p.rich ?? 0), 0)));
-export function enrich(G, i, ring) { const s = G.sys[i], p = s.rings[ring], c = richPrice(s); if (!p || p.b.length < 3 || p.dark || s.fight || s.supply < c) return false; s.supply -= c; p.rich = (p.rich ?? 0) + 1; s.dirty = true; return true; }
+export const richPrice = (s) => Math.round((s.ease ?? 1) * PRICE.rich * Math.pow(PRICE.richer, s.bought ?? 0));
+export function enrich(G, i, ring) { const s = G.sys[i], p = s.rings[ring], c = richPrice(s); if (!p || p.b.length < 3 || p.dark || s.fight || s.supply < c) return false; s.supply -= c; p.rich = (p.rich ?? 0) + 1; s.bought = (s.bought ?? 0) + 1; s.dirty = true; return true; }
 export function raze(G, i, ring, n) { const s = G.sys[i], p = s.rings[ring]; if (!p || s.fight || p.dark || p.b[n] == null) return false; const f = p.hp / wall(read(s).at[ring]); p.b.splice(n, 1); s.dirty = true; p.hp = wall(read(s).at[ring]) * f; return true; }
 export function setMoon(G, i, ring, k) { const s = G.sys[i], p = s.rings[ring], j = s.moons.indexOf(k); if (!p || j < 0 || s.fight) return false; s.moons.splice(j, 1); if (p.moon) s.moons.push(p.moon); p.moon = k; s.dirty = true; return true; }
 // A planet that changes rings loses its lap and half a lap more.
@@ -68,17 +69,19 @@ const MOVE = .5;
 export function order(G, i, rings) { const s = G.sys[i]; if (s.fight || rings.length !== 6 || rings.filter(Boolean).length !== planets(s) || rings.some((p) => p && !s.rings.includes(p))) return false; const f = new Map(read(s).L.map((x) => [x.p, x.p.hp / wall(x)])); rings.forEach((p, r) => { if (p && s.rings[r] !== p) p.lap = Math.min(p.lap, -MOVE); }); s.rings = rings.slice(); s.dirty = true; for (const x of read(s).L) x.p.hp = Math.min(1, f.get(x.p)) * wall(x); return true; }
 
 // ---- Raiders: small systems of hollow worlds
+// How strong they are for whoever they will meet: trial fights find where it would be even, and they get a share of the way there. Growing strong still pays, but never makes them harmless.
+function toughen(G, r, prey, share) { const W = r.rings.filter(Boolean).map((p) => p.w), at = W.map((w) => [w.power, w.hull]), put = (k) => { W.forEach((w, i) => { w.power = at[i][0] * k; w.hull = at[i][1] * k; }); r.dirty = true; fresh(r); }, me = copy(prey); for (const p of me.rings) if (p) p.dark = 0; fresh(me); let lo = 1, hi = 1; while (hi < 4000 && trial(me, r, { dt: .08 }).margin > 0) { lo = hi; hi *= 2.2; put(hi); } if (hi === 1) return; for (let i = 0; i < 4; i++) { const m = Math.sqrt(lo * hi); put(m); if (trial(me, r, { dt: .08 }).margin > 0) lo = m; else hi = m; } put(Math.max(1, Math.pow(lo, RAID.match.keep) * share)); }
 const RAW = { heat: ['Cinders', 'Burn'], cold: ['Shards', 'Armour'], shadow: ['Husks', 'Echo'], light: ['Lamps', 'Charge'], water: ['Bloom', 'Growth'] };
-export function raider(G, node, mul = 1, guard = null, extra = 0) {
-  const k = Object.keys(RAW)[Math.floor(G.rnd() * 5)], t = extra ? Math.max(G.t, RAID.old) : G.t, n = Math.min(6, RAID.size[0] + Math.floor(t / RAID.size[1]) + extra), rings = Array(6).fill(null), id = 'r' + G.nextRaid++; for (let i = 0; i < n; i++) { const w = { id: `${id}-${i}`, name: RAW[k][0], rarity: 'common', kinds: [k], power: (RAID.power[0] + RAID.power[1] * t) * mul, s: 0, p: 0, fx: {}, hull: (RAID.hull[0] + RAID.hull[1] * t) * mul, traits: [], look: (Math.floor(G.rnd() * 3)) }; rings[5 - i] = { ...planet('hearth'), id: w.id, b: [], w }; }
-  const N = G.nodes[node], r = { raider: true, id, side: 9, name: RAW[k][0], kind: k, build: RAW[k][1], rings, dirty: true, at: node, path: [], leg: null, x: N.x, y: N.y, guard, born: t, truce: 0, last: node }; fresh(r); G.raiders.push(r); return r;
+export function raider(G, node, mul = 1, guard = null, extra = 0, prey = null) {
+  const k = Object.keys(RAW)[guard != null ? (guard * 7 + G.seed) % 5 : Math.floor(G.rnd() * 5)], t = extra ? Math.max(G.t, RAID.old) : G.t, n = Math.min(6, RAID.size[0] + Math.floor(t / RAID.size[1]) + extra), rings = Array(6).fill(null), id = 'r' + G.nextRaid++; for (let i = 0; i < n; i++) { const w = { id: `${id}-${i}`, name: RAW[k][0], rarity: 'common', kinds: [k], power: (RAID.power[0] + RAID.power[1] * t) * mul, s: 0, p: 0, fx: {}, hull: (RAID.hull[0] + RAID.hull[1] * t) * mul, traits: [], look: (Math.floor(G.rnd() * 3)) }; rings[5 - i] = { ...planet('hearth'), id: w.id, b: [], w }; }
+  const N = G.nodes[node], r = { raider: true, id, side: 9, name: RAW[k][0], kind: k, build: RAW[k][1], rings, dirty: true, at: node, path: [], leg: null, x: N.x, y: N.y, guard, born: t, truce: 0, last: node }; fresh(r); if (prey && G.t > 10) toughen(G, r, prey, guard == null ? RAID.match.roam[0] + G.rnd() * RAID.match.roam[1] : RAID.match[node === 0 ? 'heart' : extra ? 'legend' : 'camp']); G.raiders.push(r); return r;
 }
 function raids(G) {
   for (const n of G.nodes) if (!n.guardMade && ((n.type === 'camp') || G.map.legends.includes(n.id))) { n.guardMade = true; n.guardK = n.type === 'camp' ? RAID.camp : RAID.legend; }
-  if (G.t >= G.raid) { const first = G.raid === RAID.from; G.raid += RAID.every; for (let k = 0; k < 3; k++) { const camps = G.nodes.filter((n) => n.type === 'camp' && !n.done && (n.id - 1) % 3 === k); if (!camps.length || G.raiders.filter((r) => !r.guard).length >= 6) continue; const r = raider(G, camps[Math.floor(G.rnd() * camps.length)].id, 1); r.roam = 0; r.eager = first; } }
+  if (G.t >= G.raid) { const first = G.raid === RAID.from; G.raid += RAID.every; for (let k = 0; k < 3; k++) { const camps = G.nodes.filter((n) => n.type === 'camp' && !n.done && (n.id - 1) % 3 === k); if (!camps.length || G.raiders.filter((r) => !r.guard).length >= 6) continue; const at = camps[Math.floor(G.rnd() * camps.length)], prey = G.sys.slice().sort((a, b) => between(a, at) - between(b, at))[0], r = raider(G, at.id, 1, null, 0, prey); r.roam = 0; r.eager = first; } }
 }
 // Guards are made when somebody comes near, as strong as the year asks for.
-function guards(G, s) { if (s.at == null && !s.leg) return; const ids = s.at != null ? near(G, s.at, 1).keys() : [s.leg.b]; for (const id of ids) { const n = G.nodes[id]; if (n.guardK && !n.done && !G.raiders.some((r) => r.guard === id)) raider(G, id, n.guardK, id, n.guardK > 1 ? 1 : 0); } }
+function guards(G, s) { if (s.at == null && !s.leg) return; const ids = s.at != null ? near(G, s.at, 1).keys() : [s.leg.b]; for (const id of ids) { const n = G.nodes[id]; if (n.guardK && !n.done && !G.raiders.some((r) => r.guard === id)) raider(G, id, n.guardK, id, n.guardK > 1 ? 1 : 0, s); } }
 
 // ---- One step of time
 const RANGE = FIGHT.reach; export const between = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -105,7 +108,7 @@ export function clue(G, legend, quiet) { const r = G.rumours.find((x) => x.id ==
 export const ring = (r) => (r.clue === 1 ? { x: r.spot[0], y: r.spot[1], r: 36 } : r.clue === 2 ? { x: r.spot2[0], y: r.spot2[1], r: 17 } : null);
 
 export function tick(G, dt = TIME.tick) {
-  if (G.over) return; G.t += dt; raids(G);
+  if (G.over) return; G.t += dt; raids(G); { const top = Math.max(...G.sys.map((s) => s.score)); for (const s of G.sys) s.ease = G.t < EASE.from || top < 40 ? 1 : 1 - EASE.most * (1 - s.score / top); }
   if (!G.heart && G.t >= TIME.heart) { G.heart = true; const n = G.nodes[0]; n.guardK = RAID.heart; n.guardMade = true; n.type = 'planet'; tell(G, 'heart'); for (const s of G.sys) if (s.at === 0) touch(G, s.side, 0, s); }
   for (const [y, k] of [[2, 0], [16, 1], [30, 2]]) if (G.t >= y && G.t - dt < y) { const d = near(G, G.sys[0].home, 99), L = G.map.legends.slice().sort((a, b) => d.get(a) - d.get(b)), r = G.rumours.find((x) => x.id === L[k]); if (r && !r.clue && G.nodes[r.id].taken < 0) clue(G, r.id); }
   for (const s of G.sys) {

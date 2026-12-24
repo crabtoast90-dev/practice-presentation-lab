@@ -96,3 +96,8 @@ Out of scope for the first study (`grid.html`), kept for later.
 - Bosses with parts to hit and a turn that is more than one marker on the timeline.
 - More delayed and reaction skills, so two fighters' markers can be lined up on purpose.
 - Royal Squad's family layer on top.
+### From the open galaxy
+- Saving a game and coming back to it. A game is about 35 minutes.
+- Rivals that talk: a word when they pass you, and a price for peace.
+- More than one player star class to start from.
+- Legendary worlds that answer each other when both are in one system.
