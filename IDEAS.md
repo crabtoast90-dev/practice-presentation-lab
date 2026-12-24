@@ -47,6 +47,8 @@ Planet reveal, out of scope for the test:
 
 Space 4X, out of scope for the test (left out by the design sheet): fighting, a tech tree, diplomacy, buildings, more rivals, other maps, anything kept between games. The orbiting planets idea is also set aside, not dropped.
 - Its own clips for Threshold and Vigil, which borrow Aurelune's gate and Skadi's lights (about $2).
+- More than one legendary whenever a rival is on the map: in Brian's game the rival took the only one.
+
 
 Orbit, out of scope for the combat toy:
 - Let the player choose what a planet aims at (outermost, weakest, the one that just fired) as something to research.

@@ -144,8 +144,8 @@ Is the simplest game around the planet reveal fun: you explore a star map, one r
 - [x] **S2. With the rival,** which follows one kind of signal and says what it is after.
 - [x] **S3. Automatic players** (`npm run space-sim`, `BALANCE-space.md`): weighing worlds clearly beats grabbing them.
 - [x] **S4. Three new worlds, free part:** a second legendary and two rares have globes, traits and rules. They stay off the map until they have footage.
-- [ ] **S5. Footage:** one clip for each of nine common worlds, two each for the new rares, three for the new legendary (16 clips). Needs Brian's OK for the money.
-- [ ] **S6. Brian scores fun (one decimal):** alone, and with the rival. Did the rival seem to want things? Did he still want the next planet by the end?
+- [ ] **S5. Footage:** one clip for each of nine common worlds, two each for the new rares, three for the new legendary (16 clips). Not bought: Brian has not OK'd the money, and the 3.5 points at the game first.
+- [x] **S6. Brian scored fun 3.5** (one score for the whole). The rival did seem to want things; by the end he no longer wanted the next planet.
 
 ## The orbit combat toy (Brian, 2026-12-24)
 Can he follow a fight between two orbiting systems, and does where he puts a planet matter? Page `orbit.html`; kickoff in KellyNToast1 `prototypes/2026-12-23-orbit-combat-toy/`.
