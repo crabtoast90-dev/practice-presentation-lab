@@ -539,3 +539,5 @@ vesper-3 | the ruined gate | 2 (9 s) | 2 | $1.12 | 4.5
 Clip costs leave out the stills. Web copies: 17.9 MB for all seven, 1.8 to 3.4 MB each. Brian: "quite sold on this being a hook for a game". Look 4.8 overall, legendary and rare 5.0, common 4.4 (2026-12-24). Kelly: legendary and rare 5.0, common 3.0. Total for the test in `COSTS.md`.
 
 Planet reveal, second map (`planets-2.html`, 2026-12-24): seven common worlds with one spare clip each, $0. Look 4.6 for common worlds, up from 4.4 (Brian). Kelly: not yet scored.
+
+Space 4X (`space.html`, 2026-12-24): fun **3.5** (Brian), one score for the whole. $0, one session. The rival read as wanting things once he saw the circle; the reveal still excited, but repeated clips lost their novelty and the game was too simple. Kelly: not yet scored.
