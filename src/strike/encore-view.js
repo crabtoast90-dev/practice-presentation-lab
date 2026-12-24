@@ -30,7 +30,7 @@ export function createEncoreView(D, now, K) { // K = the view's own tools (view.
     e.x = S.ex + S.kx; e.y = S.ey + (reduce ? 0 : 7 * q * Math.sin(now() / 170)) * S.air; e.rot = S.rot; if (S.eyT < 0) S.eyT = Math.min(-S.lift * 0.6, S.eyT + d * 0.05);
     if (S.count !== S.shown) { S.shown = S.count - S.shown < 2 ? S.count : Math.ceil(lerp(S.shown, S.count, 1 - Math.exp(-d / 45))); tally().querySelector('b').textContent = S.shown.toLocaleString('en'); }
   }
-  function hud(tier, X) { const t = tally(); t.hidden = false; t.dataset.n = tier; t.style.color = X.color; t.innerHTML = `<span>${tier} drops in a row</span><b>0</b>`; }
+  function hud(tier, X) { const t = tally(); t.hidden = false; t.dataset.n = tier; t.style.color = X.color; t.innerHTML = `<span>${document.body.classList.contains('vK') ? X.name : `${tier} drops in a row`}</span><b>0</b>`; }
   async function play(plan, tier, T, until, alive, onHit) {
     const my = ++tok, X = D.encore[tier], L = K.L(), q = L.size / 0.42, B = D.beatMs, u = units.hero, e = units.enemy, at = (b) => T + b * B, ok = () => alive() && my === tok, tall = K.tall(), n = plan.hits.length - 1;
     const mid = L.W * (tall ? 0.52 : 0.54) - L.enemyX; // centre stage: room on both sides of her for the hero
@@ -38,7 +38,8 @@ export function createEncoreView(D, now, K) { // K = the view's own tools (view.
     await until(at(0.9)); if (!ok()) return;
     // ---- 1. the sky answers, she steps back into the light, the name
     $('stage').classList.add('encore'); $('stage').style.setProperty('--enc', X.color); $('sky').dataset.n = tier; $('sun').dataset.n = tier; e.hit = (e.hit || 0) + 1; e.sx = e.sy = 1; const ex0 = e.x, ey0 = e.y, er0 = e.rot, hx0 = u.x, back = tall ? -10 : -30 * q;
-    tween(B * 1.6, (p) => { $('sky').style.opacity = (X.sky * p).toFixed(3); }); tween((plan.first - 1) * B, (p) => { $('sun').style.transform = `translate(-50%,${(120 - 120 * p).toFixed(1)}%)`; }, out3); tween(300, (p) => { e.x = ex0 * (1 - p); e.y = ey0 * (1 - p); e.rot = er0 * (1 - p); }, out3); set(e, 'recoil');
+    const sky0 = +$('sky').style.opacity || 0, sun0 = sky0 ? 58 : 120; // version K: the sky is already on its way
+    tween(B * 1.6, (p) => { $('sky').style.opacity = lerp(sky0, X.sky, p).toFixed(3); }); tween((plan.first - 1) * B, (p) => { $('sun').style.transform = `translate(-50%,${(sun0 - sun0 * p).toFixed(1)}%)`; }, out3); tween(300, (p) => { e.x = ex0 * (1 - p); e.y = ey0 * (1 - p); e.rot = er0 * (1 - p); }, out3); set(e, 'recoil');
     ghost(u.pose, u.x, u.y, false, 320); set(u, 'recoil'); u.dash = false; tween(B * 0.7, (p) => { u.x = lerp(hx0, back, p); u.y = -110 * q * Math.sin(p * Math.PI); u.rot = 0; u.glow = p; }, out3).then(() => { if (ok()) { set(u, 'charge'); ring(L.heroX + u.x, L.groundY, 20, 260 * q, X.color, 420, 9 * q, 0.22); } });
     const title = Math.min(3.2, plan.first - 1.8) * B; until(at(1.2)).then(() => ok() && K.title(X.name, tier, title));
     for (let b = 2; b < plan.first - 0.6; b++) until(at(b)).then(() => { if (!ok()) return; const [x, y] = K.chest(u); ring(x, y, 40 * q, (180 + 50 * tier) * q, X.color, 380, 8 * q); spark(x, y, 10 + 6 * tier, X.color, 500 * q, 600, -300); K.kick(0.02 + 0.008 * tier); });

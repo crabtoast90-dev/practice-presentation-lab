@@ -5,15 +5,15 @@ export function rand(state) {
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
-export const createFight = (D, seed = D.seed) => ({ rng: seed, hero: D.hero.hp, enemy: D.enemy.hp, turn: 0, over: null, ...(D.floors ? { energy: 0, part: 0 } : D.power ? { energy: 0 } : D.parts ? { energy: D.startEnergy, part: 0 } : {}), ...(D.chain ? { chain: 0, mark: D.enemy.hp } : {}) });
+export const createFight = (D, seed = D.seed) => ({ rng: seed, hero: D.hero.hp, enemy: D.enemy.hp, turn: 0, over: null, ...(D.levels ? { energy: 0, part: 0 } : D.floors ? { energy: 0, part: 0 } : D.power ? { energy: 0 } : D.parts ? { energy: D.startEnergy, part: 0 } : {}), ...(D.chain ? { chain: 0, mark: D.enemy.hp } : {}) });
 // Version F fights by its own rules: a tougher enemy, and energy that makes every hit stronger.
-export const rulesFor = (D, version) => ('FGHIJ'.includes(version) ? { ...D, ...D.flow2[version].rules, hero: { ...D.hero, ...D.flow2[version].rules.hero }, enemy: { ...D.enemy, ...D.flow2[version].rules.enemy } } : D);
+export const rulesFor = (D, version) => ('FGHIJK'.includes(version) ? { ...D, ...D.flow2[version].rules, hero: { ...D.hero, ...D.flow2[version].rules.hero }, enemy: { ...D.enemy, ...D.flow2[version].rules.enemy } } : D);
 // Version G: her health is six bars. An ordinary combo chips the one in play; the big combo's last blow takes the rest of it.
 function partDamage(D, state, id, big) {
   const size = D.enemy.hp / D.parts, line = D.chain ? Math.max(0, state.mark - size) : size * (D.parts - 1 - state.part), /* what the next drop leaves */ floor = line + (big ? 1 : size * D.chipFloor); let left = state.enemy;
   return D.combos[id].damage.map((d, k, a) => { const n = big && k === a.length - 1 ? left - line : Math.min(Math.max(Math.min(2, left - line - 1), Math.floor(left - floor)), Math.round(d * (big ? D.big : D.chip))); left -= n; return n; });
 }
-export const damageOf = (D, state, id, big = false) => D.parts ? partDamage(D, state, id, big) : D.combos[id].damage.map((d) => (D.power ? Math.round(d * D.power[state.energy] * (big ? D.big : 1)) : d));
+export const damageOf = (D, state, id, big = false) => D.parts ? partDamage(D, state, id, big) : D.combos[id].damage.map((d) => (D.levels ? Math.round(d * D.levels[state.part].power * (big ? D.big : 1)) : D.power ? Math.round(d * D.power[state.energy] * (big ? D.big : 1)) : d));
 
 // One press: how far it was from the perfect moment, in ms (negative = early, null = no press).
 export function judge(D, ms) {
@@ -25,7 +25,7 @@ export function judge(D, ms) {
 export const landed = (v) => v === 'perfect' || v === 'good';
 
 // Version J: the lowest her health can go right now. part = how many of the song's drops have passed, landed or not
-export const floorOf = (D, state, past = 0) => (D.floors ? Math.round(D.enemy.hp * D.floors[Math.min(D.floors.length - 1, state.part + past)]) : 0);
+export const floorOf = (D, state, past = 0) => (D.floors ? Math.round(D.enemy.hp * D.floors[Math.min(D.floors.length - 1, state.part + (D.levels ? 0 : past))]) : 0);
 // A whole combo from its presses. The first press that does not land ends it.
 export function resolveCombo(D, state, id, presses, big = false) {
   const dmg = damageOf(D, state, id, big);
@@ -41,7 +41,7 @@ export function resolveCombo(D, state, id, presses, big = false) {
   if (s.enemy === 0) s.over = 'win';
   const complete = landed(verdicts[dmg.length - 1]);
   if (D.power && (complete || !s.over)) s.energy = Math.min(D.power.length - 1, Math.max(0, state.energy + (complete ? 1 : -1))); // only the player moves it
-  if (D.floors && big) { s.chain = complete ? state.chain + 1 : 0; s.part++; } // version J: the song moves on, landed or not
+  if (D.floors && big && !D.levels) { s.chain = complete ? state.chain + 1 : 0; s.part++; } // version J: the song moves on, landed or not
   if (D.parts) { // ordinary: a finish adds energy, a miss earns none. Big: a finish spends it all and breaks a bar, a miss costs one
     if (big) { s.energy = complete ? 0 : D.need - 1; if (complete) s.part++; if (D.chain) { s.chain = complete ? state.chain + 1 : 0; if (complete) s.mark = s.enemy; } }
     else if (complete) s.energy = Math.min(D.need, state.energy + 1);

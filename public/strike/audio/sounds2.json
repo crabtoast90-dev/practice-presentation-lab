@@ -92,6 +92,12 @@
   },
   "h_ohat": {
    "pack": "polish"
+  },
+  "k_low": {
+   "pack": "two"
+  },
+  "k_lift": {
+   "pack": "two"
   }
  }
 }

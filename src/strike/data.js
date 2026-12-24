@@ -76,7 +76,7 @@ export const STRIKE = {
   },
 
   // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
-  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished'], ['I', 'Drop streak'], ['J', 'Non-stop']], startOn: 'J',
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished'], ['I', 'Drop streak'], ['J', 'Non-stop'], ['K', 'Finishers']], startOn: 'K',
   tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
   looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
   flow2: {
@@ -183,6 +183,26 @@ STRIKE.flow2.J = { ...STRIKE.flow2.G, need: 4, startEnergy: 0, leadBeats: 2, res
       bell: { name: 'Morning Bell', beats: [4, 5.5, 7, 8], damage: [18, 22, 24, 56], art: 'five' },
       six: { name: 'Skylark Dance', beats: [3, 4, 5, 6, 7, 8], damage: [12, 14, 16, 18, 20, 60], art: 'three' },
       rise: { name: 'Rising Dawn', beats: [4, 6, 8, 9, 10, 11, 12], damage: [14, 16, 18, 20, 22, 24, 70], art: 'five' } } } };
+// Version K = J with Brian's notes on it (2026-12-24). Energy is the way to the four finishers: each fires the first time its level is reached (levels.js), and the
+// last one wins the fight. A drop has to be earned: the song has a big and a quiet version of every part (song-k.py), and only a landed combo opens the big one.
+// Nobody hits her; the song running out is the only way to lose. The lane shows every press on its way (lane.js), and a new rhythm is played to her once before she plays it.
+STRIKE.flow2.K = { ...STRIKE.flow2.G, need: 1, startEnergy: 0, leadBeats: 1, restBeats: 2, endBar: 102, rideBeats: 6,
+  stages: [[7, 11], [27, 31], [39, 43], [51, 55], [67, 71], [83, 87]].map(([build, drop]) => ({ build, drop })),
+  two: { low: 1.35, warm: 0.16, warmMax: 2, lift: 0.9, air: 2 }, // the quiet song: its loudness, how much of the full one each finished combo brings back, and up to how often; the big song: loudness of its extra part, brightness
+  call: { times: 2, gain: 0.6, after: 0.75 },            // a combo's rhythm is played to her before she has to play it, the first times she meets it; after = beats of quiet since the last press
+  chart: [
+    [6, 'three'], [9, 'pairs'], [11, 'pairs', 1],
+    [13, 'three'], [15, 'pairs'], [17, 'three'], [21, 'five'], [23, 'three'], [27, 'bell'], [31, 'five', 1],
+    [33, 'three'], [35, 'bell'], [39, 'six'], [41, 'bell'], [43, 'six', 1],
+    [45, 'three'], [51, 'rise'], [55, 'rise', 1],
+    [57, 'pairs'], [59, 'five'], [61, 'bell'], [63, 'six'], [65, 'pairs'], [67, 'five'], [69, 'bell'], [71, 'six', 1],
+    [73, 'bell'], [75, 'five'], [77, 'pairs'], [79, 'six'], [81, 'three'], [83, 'five'], [87, 'rise', 1],
+    [89, 'three'], [91, 'five'], [93, 'pairs'], [95, 'six'], [97, 'bell'], [99, 'five'], [101, 'three'],
+  ].map(([end, id, big]) => ({ end, id, ...(big ? { big } : {}) })),
+  rules: { enemy: { hp: 3000 }, big: 1.6, gain: 1, bigGain: 3, miss: 0,
+    levels: [{ need: 3, power: 1, move: 2 }, { need: 6, power: 1.15, move: 3 }, { need: 7, power: 1.3, move: 4 }, { need: 5, power: 1.5, move: 5 }, { need: 1, power: 1.5 }], // steps of energy to each finisher, and how hard she hits on the way there
+    floors: [0.85, 0.65, 0.42, 0.18, 0], // her health cannot fall below this before the finisher that takes it further
+    moves: { 2: 250, 3: 450, 4: 700, 5: 1500 }, combos: STRIKE.flow2.J.rules.combos } };
 STRIKE.polish = {
   tight: { makeup: 1.2413 },                                   // the limiter lifts everything a little; a hit that skips it needs the same lift
   mix: { foe: 0.5, miss: 0.6, dip: { to: 0.74, holdMs: 70, backMs: 150 } }, // her sounds and the miss, against version G; the song's lean under a press

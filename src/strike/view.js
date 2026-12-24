@@ -111,7 +111,9 @@ export function createView(D, now, P = { on: () => false }) {
   };
   // version I: the streak move is staged in encore-view.js with these tools
   let camTo = null; const encore = createEncoreView(D, now, { L: () => L, tall: () => tall, g, units, tween, wait, addFx, ring, spark, burst, glowFlash, speedLines, slash, softPillar, pop, set, chest, reduce, kick: (v) => { cam.kick = Math.max(cam.kick, reduce ? 0 : v); }, shake: (v) => { shake = Math.max(shake, v); }, hold: (v) => { hold = Math.max(hold, reduce ? 0 : v); }, heat: (v) => { heat = v; }, cam: (c) => { camTo = c; }, clear: (ms) => { clear = { t: 0, ms }; }, title: (name, tier, ms) => { lookTitle = [name, 'e' + tier]; cutIn(tier % 2 ? 'three' : 'five', ms); lookTitle = null; } });
-  function streak(n, lost) { const el = $('streak'); el.hidden = n === null; if (n === null) return; const b = [...el.querySelectorAll('i')]; b.forEach((e, i) => { const on = i < n, fresh = on && !e.classList.contains('on'); e.classList.toggle('on', on); e.classList.toggle('new', fresh); }); el.classList.toggle('lost', !!lost); el.querySelector('em').textContent = lost ? 'Streak lost' : n >= 1 && n < 5 ? D.encore[Math.min(5, n + 1)].name + ' next' : ''; }
+  // version K: one combo away from a finisher
+  function call(X) { pop(L.W / 2, L.H * (tall ? 0.3 : 0.27), 'Finisher ready', X.color, tall ? 78 : 84, 1100); const [x, y] = chest(units.hero); ring(x, y, 40, 420 * (L.size / 0.42), X.color, 620, 12); spark(x, y, 40, X.color, 700, 700, -300); }
+  function streak(n, lost, levels) { if (levels !== undefined) { $('streak').classList.toggle('lv', levels); $('streak').querySelector('span').textContent = levels ? 'Finishers' : 'Drops in a row'; } const el = $('streak'); el.hidden = n === null; if (n === null) return; const b = [...el.querySelectorAll('i')]; b.forEach((e, i) => { const on = i < n, fresh = on && !e.classList.contains('on'); e.classList.toggle('on', on); e.classList.toggle('new', fresh); }); el.classList.toggle('lost', !!lost); el.querySelector('em').textContent = lost ? 'Streak lost' : !el.classList.contains('lv') && n >= 1 && n < 5 ? D.encore[Math.min(5, n + 1)].name + ' next' : ''; }
   let lookTitle = null;
   let run = null;   // the combo on screen: { id, times (page ms of each perfect moment), k, from }
   const contactX = (u, name) => L.enemyX - L.heroX - (u.reach[name] * u.base + 105) * L.size;
@@ -195,7 +197,7 @@ export function createView(D, now, P = { on: () => false }) {
   async function fall(who) { const u = units[who]; u.down = true; u.hit = (u.hit || 0) + 1; const [x, y] = chest(u); speedLines(x, y); shake = 18; hold = reduce ? 0 : 260; cam.kick = 0.16; pop(x, y - 60, 'K.O.!', '#FFE27A', tall ? 150 : 170, 1500); set(u, 'recoil'); await wait(140); await swap(u, 'defeat', who === 'enemy' ? 'recoil-defeat' : null); u.x = 0; u.y = 0; u.rot = 0; }
 
   // ---- cut-in: in fast, drift, out fast
-  function cutIn(id, ms) { const c = $('cut'), i = c.querySelector('img'), n = c.querySelector('.cn'); if (i.src !== cutArt[art(id)].src) i.src = cutArt[art(id)].src; c.dataset.c = lookTitle?.[1] || art(id); n.textContent = lookTitle?.[0] || C[id].name; n.style.fontSize = (tall ? 104 : 132) * Math.min(1, (tall ? 10 : 13) / n.textContent.length) + 'px'; c.hidden = false; $('pips').style.visibility = 'hidden'; const W = L.W + 160, tok = (cutIn.tok = (cutIn.tok || 0) + 1);
+  function cutIn(id, ms, tier = 0) { if (tier) lookTitle = [C[id].name, 'e' + tier]; const c = $('cut'), i = c.querySelector('img'), n = c.querySelector('.cn'); if (i.src !== cutArt[art(id)].src) i.src = cutArt[art(id)].src; c.dataset.c = lookTitle?.[1] || art(id); n.textContent = lookTitle?.[0] || C[id].name; if (tier) lookTitle = null; n.style.fontSize = (tall ? 104 : 132) * Math.min(1, (tall ? 10 : 13) / n.textContent.length) + 'px'; c.hidden = false; $('pips').style.visibility = 'hidden'; const W = L.W + 160, tok = (cutIn.tok = (cutIn.tok || 0) + 1);
     n.style.left = (tall ? W * 0.36 : W * 0.5) + 'px'; n.style.top = tall ? '54%' : '30%';
     return tween(ms, (p) => { if (tok !== cutIn.tok) return; const a = out3(cl(p / 0.22)), z = in2(cl((p - 0.8) / 0.2)); c.style.transform = `translateX(${(-1 + a) * W + z * W}px)`; i.style.transform = `translateX(${(tall ? -40 : 30) + 50 * p}px)`; n.style.transform = `translateX(${70 * (1 - a) - 40 * p}px)`; }).then(() => { if (tok === cutIn.tok) { c.hidden = true; $('pips').style.visibility = ''; } }); }
 
@@ -231,9 +233,10 @@ export function createView(D, now, P = { on: () => false }) {
   // version G: riding the build. From picking the combo to the drop the scene tightens: darker field, brighter hero, embers, camera in
   let restK = 0; const moving = () => encore.on || (run && !run.ended) || Object.values(units).some((u) => u.dash || u.x || u.down);
   let beatPush = 0, beatGlow = 0; // version H: the push and the edge light of the beat now sounding
-  let riding = null; const ride = (t0, end) => { riding = { t0: Math.min(t0, end - 3200), end, beat: D.beatMs }; };
-  function unride() { if (!riding) return; riding = null; $('dim').style.opacity = 0; units.hero.glow = 0; }
+  let riding = null; const ride = (t0, end, tier = 0) => { if (tier) { $('sky').dataset.n = $('sun').dataset.n = tier; $('sun').style.opacity = 1; } riding = { tier, t0: Math.min(t0, end - 3200), end, beat: D.beatMs }; };
+  function unride() { if (!riding) return; if (riding.tier) { const o = +$('sky').style.opacity || 0; tween(500, (p) => { if (!encore.on && !riding) $('sky').style.opacity = (o * (1 - p)).toFixed(3); }); } riding = null; $('dim').style.opacity = 0; units.hero.glow = 0; }
   function rideFrame(d) {
+    if (riding.tier) { const a = cl((now() - riding.t0) / (riding.end - riding.t0)), X = D.encore[riding.tier]; $('sky').style.opacity = (0.6 * X.sky * a).toFixed(3); $('sun').style.transform = `translate(-50%,${(120 - 62 * a * a).toFixed(1)}%)`; } // version K: the finisher's own sky gathers while she earns it
     const t = now(), p = cl((t - riding.t0) / (riding.end - riding.t0)), e = p * p, u = units.hero, q = L.size / 0.42, thump = reduce ? 0 : Math.exp(-5 * ((((t - riding.end) / riding.beat) % 1) + 1) % 1);
     if (P.on('build')) { // on the beat for real: one push a beat, growing; the field closes in from the start, a step darker every bar; the edges beat too
       const B = D.polish.build, left = (riding.end - t) / riding.beat, ph = (((-left) % 1) + 1) % 1, beatHit = reduce ? 0 : Math.exp(-B.snap * ph), bars = Math.max(0, 1 - left / 8), step = 0.5 * p + 0.5 * bars;
@@ -289,5 +292,5 @@ export function createView(D, now, P = { on: () => false }) {
     }
   }
   const boxes = () => Object.fromEntries(Object.entries(units).map(([k, u]) => { const r = u.cur.getBoundingClientRect(); return [k, { x: r.x, y: r.y, w: r.width, h: r.height, shown: u.shown }]; }));
-  return { encore, streak, get ease() { return ease; }, holdBar, breakBar, count, mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get square() { return [...target(), L.square]; }, get tall() { return tall; }, get run() { return run; } };
+  return { encore, streak, call, get ease() { return ease; }, holdBar, breakBar, count, mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get square() { return [...target(), L.square]; }, get tall() { return tall; }, get run() { return run; } };
 }

@@ -62,3 +62,12 @@ Written by `npm run sim` (2,000 fights a row). You win by emptying the enemy's h
 | good | 92% | 80 to 100% yes | 4% | 2.5 | 27.6 | 3.5 of 5 | 92 | 0.96 / 0.53 / 0.32 / 0.16 |
 | sloppy | 0% | 0 to 45% yes | 0% | 2.1 | 25.6 | 0.3 of 5 | 0 | 0.01 / 0.00 / 0.00 / 0.00 |
 | mashing | 0% | 0 to 5% yes | 0% | 1.9 | 23.5 | 0.0 of 5 | 0 | 0.00 / 0.00 / 0.00 / 0.00 |
+
+## Version K (energy sets off the four finishers, the last one wins; nobody hits you, only the song running out loses)
+
+| Player | Wins | Target, met | Minutes | Combos | Drops landed | Sees finisher 1 / 2 / 3 / 4 | Finishers that land on a drop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| perfect | 100% | 100 to 100% yes | 2.0 | 18.0 | 5.0 of 5.0 | 100% / 100% / 100% / 100% | 100% |
+| good | 92% | 80 to 100% yes | 2.3 | 22.7 | 3.9 of 5.5 | 100% / 100% / 100% / 92% | 67% |
+| sloppy | 0% | 0 to 45% yes | 2.6 | 37.7 | 0.5 of 6.0 | 95% / 17% / 0% / 0% | 32% |
+| mashing | 0% | 0 to 5% yes | 2.6 | 40.0 | 0.0 of 6.0 | 0% / 0% / 0% / 0% | 0% |

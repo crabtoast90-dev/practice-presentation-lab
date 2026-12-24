@@ -2,7 +2,7 @@
 // "Heard time": a sound asked for at audio time x is heard later by the machine's output delay. toHeard / toAudio convert
 // between the page clock (ms) and audio time so that what you HEAR lines up with what you see and when you press.
 // Silent mode (?test): nothing plays; every sound is written to the log with its time, so the check can read the score.
-const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop'], LAYERS = ['v_drums', 'v_bass', 'v_music', 'd_drums', 'd_bass', 'd_music', 'x_hat', 'x_arp', 'x_choir'], LONG = ['f_song', 'f_long']; // the battle track; version D's song in two arrangements, version F's long song
+const PARTS = ['drums', 'bass', 'guitar', 'melody'], OWN = ['e_verse', 'e_drop', 'r_verse', 'r_drop'], LAYERS = ['v_drums', 'v_bass', 'v_music', 'd_drums', 'd_bass', 'd_music', 'x_hat', 'x_arp', 'x_choir'], LONG = ['f_song', 'f_long', 'k_low', 'k_lift']; // the battle track; version D's song in two arrangements, version F's long song
 const SFX = { palm: 'palm_strike', sword: 'sword_strike', swing: 'swing', flinch: 'flinch', windup: 'spell_windup', cast: 'spell_cast', spellhit: 'spell_hit', ko: 'knockout', win: 'win', loss: 'loss', button: 'button', beam: 'beam' };
 
 export function createAudio(D, { silent, clock, P = { on: () => false, changed() {} } }) {
@@ -100,7 +100,7 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
     got.add('band');
   })().catch((e) => { packs.band = null; throw e; }));
   // her electronic sounds come after the page is ready, so they cost the first load nothing: the hits, then the song a version needs
-  const packOf = (v) => ({ F: 'song', G: 'long', H: 'long', I: 'long', J: 'long' })[v] || 'stems';
+  const packOf = (v) => ({ F: 'song', G: 'long', H: 'long', I: 'long', J: 'long', K: 'long' })[v] || 'stems';
   let songIn = 0; // how much of the long song has arrived, 0 to 1
   async function counted(r) { const all = +r.headers.get('content-length') || 0, rd = r.body?.getReader(); if (!rd) return r.arrayBuffer(); const parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; if (all) songIn = Math.min(1, n / all); } songIn = 1; const o = new Uint8Array(n); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o.buffer; }
   const loadPack = (pack) => (packs[pack] ??= (async () => {
@@ -108,7 +108,7 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
       await Promise.all(Object.keys(m.files).filter((n) => kind(m.files[n]) === pack).map(async (n) => { const r = await grab(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await (n === 'f_long' ? counted(r) : r.arrayBuffer())); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
     got.add(pack);
   })().catch((e) => { packs[pack] = null; throw e; }));
-  const loadOwn = (v) => 'ABC'.includes(v) ? loadBand() : Promise.all([loadPack('hit'), loadPack(packOf(v)), ...('HIJ'.includes(v) ? [loadPack('polish')] : [])]);
+  const loadOwn = (v) => 'ABC'.includes(v) ? loadBand() : Promise.all([loadPack('hit'), loadPack(packOf(v)), ...('HIJK'.includes(v) ? [loadPack('polish')] : []), ...(v === 'K' ? [loadPack('two')] : [])]);
   // round 2's battle loop: only the two chorus sections, joined end to end, so strings and brass are always there to bring out
   function chorusLoop() {
     for (const p of PARTS) { const { b, off } = buf[p], r = b.sampleRate, n = Math.round(8 * bar * r), f = Math.round(0.01 * r), o = ac.createBuffer(b.numberOfChannels, 2 * n + f, r), from = S.chorusBars.map((k) => Math.round((off + k * bar) * r));
@@ -188,6 +188,7 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
     if (m.loop) { src.loop = true; src.loopStart = z; src.loopEnd = z + len; }
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.006); src.connect(g); g.connect(gains[key]);
     src.start(t, z + (m.loop ? late % len : late)); if (!m.loop) src.stop(at + len + 0.02); song.srcs.push(track({ src, g }));
+    for (const k of m.beside || []) { const w = buf[k], q = ac.createBufferSource(), h = ac.createGain(); q.buffer = w.b; h.gain.setValueAtTime(0, t); h.gain.linearRampToValueAtTime(gain, t + 0.006); q.connect(h); h.connect(gains[k]); q.start(t, w.off + m.bar * bar + late); q.stop(at + len + 0.02); song.srcs.push(track({ src: q, g: h })); } // version K: the same song's quiet and big parts run along, silent until they are faded in
   }
   // the song winds down like a record whose motor is cut: slower and lower until it stands still
   function windDown(secs) {
@@ -211,7 +212,7 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
   }
   function unduck(at = 0) { const t = Math.max(at, aNow()); log.push({ name: 'unduck', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1) }); if (silent) return; duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(1, t, 0.004); }
   return {
-    fresh() { readings.length = 0; }, get live() { return silent || ac.state === 'running'; }, get songIn() { return songIn; }, load, loadOwn, unduck, shine, plain, windDown, drop, answer, jump, ownReady: (v) => silent || ('ABC'.includes(v) ? got.has('band') : got.has('hit') && got.has(packOf(v)) && (!'HIJ'.includes(v) || got.has('polish'))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
+    fresh() { readings.length = 0; }, get live() { return silent || ac.state === 'running'; }, get songIn() { return songIn; }, load, loadOwn, unduck, shine, plain, windDown, drop, answer, jump, ownReady: (v) => silent || ('ABC'.includes(v) ? got.has('band') : got.has('hit') && got.has(packOf(v)) && (!'HIJK'.includes(v) || got.has('polish')) && (v !== 'K' || got.has('two'))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
     now: aNow,
     async unlock() { if (!silent && ac.state !== 'running') await ac.resume(); },
     pause() { if (!silent) ac.suspend(); }, resume() { readings.length = 0; if (!silent) ac.resume(); },

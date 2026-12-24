@@ -13,7 +13,7 @@ const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n
 export const PLAYERS = { perfect: [0, 0, 0], good: [0, 36, 0.02], shaky: [5, 48, 0.03], sloppy: [20, 70, 0.08], none: [0, 0, 1] };
 // what counts as the sound of your own press; everything else that is not the song is "rest"
 const PRESS = 'impact|palm|sword|g_punch|g_clap|g_slam|e_zap|e_saw|e_pluck|crash|h_press|h_perfect|h_good';
-const SONG = 'f_long|f_song|drums|bass|guitar|melody|[erdvx]_(verse|drop|drums|bass|music|hat|arp|choir)';
+const SONG = 'f_long|k_low|k_lift|f_song|drums|bass|guitar|melody|[erdvx]_(verse|drop|drums|bass|music|hat|arp|choir)';
 
 export function harness({ secs, solo, player, seed, think, PRESS, SONG, rate, pick, reaction }) { // runs in the page before its own code
   let s = seed; const rnd = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
