@@ -124,7 +124,7 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
     const main = A.sum; if (a.spread) for (const o of alive(s, 'foe')) if (o !== f) extra(o, main * a.spread * (armoured(D, o) ? 0.5 : 1), 'splinter');
     if (s.R.bolt && a.kind === 'heavy') for (const o of alive(s, 'foe')) extra(o, s.R.bolt * scale * (1 + s.R.all), 'bolt');
     s.fulls++; if (s.R.storm5 && s.fulls % 5 === 0) for (const o of alive(s, 'foe')) extra(o, s.R.storm5 * scale * (1 + s.R.all), 'bolt');
-    if (s.R.streakQuick && u.id === 'rogue' && a.kind === 'quick' && u.streak >= 10) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1), 'encore'); }
+    if (s.R.streakQuick && u.id === 'rogue' && a.kind === 'quick' && u.streak >= 10) for (let i = 0; i < s.R.streakQuick; i++) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1), 'encore'); }
     if (s.R.assist && a.kind === 'heavy') { const l = alive(s, 'hero').filter((h) => h !== u), t = someFoe(); if (l.length && t) { const h = pickOf(s, l), q = h.slots.find((x) => D.attacks[x].kind === 'quick' && !D.attacks[x].heal); if (q) { extra(t, totalOn(D, s, h, q, t), 'assist'); out.assist = h.uid; } } }
     if (s.R.blessHeal && A.blessed) heal(u, s.R.blessHeal);
     if (u.echo && !a.heal) { u.echo = 0; for (const [q, n] of Object.entries(A.dealt)) { const t = unit(s, q).hp > 0 ? unit(s, q) : someFoe(); if (t) extra(t, n * s.R.echo, 'echo'); } }
