@@ -165,7 +165,7 @@ const looks = () => V.setLook(own() && !W.who ? D.looks.neon : null, version ===
 async function restart() {
   if (!A.ownReady(version)) { phase = 'loading'; controls(); $('hint').textContent = own() ? 'Loading her track' : 'Loading the song'; $('hint').classList.add('on'); const mine = ++session, tell = through() && setInterval(() => { $('hint').textContent = `Loading her song ${Math.round(100 * A.songIn)}%`; }, 100); const ok = await A.loadOwn(version).then(() => true, (e) => { console.warn(e.message); return false; }); clearInterval(tell); if (mine !== session) return; hint('');
     if (!ok) { A.stopSong(); phase = 'over'; controls(); $('hint').textContent = 'The song did not load. Press the button to try again.'; $('hint').classList.add('on'); return; } }
-  session++; for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
+  polished.quiet(); session++; for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
   G = rulesFor(D, version); W = version === 'F' ? long : version === 'G' ? straight : version === 'H' ? polished : flow; P.apply(); fight = createFight(G); shown = G.enemy.hp; V.unride(); V.reset(); V.notches(G.parts || 0); bars(); hint('');
   W.reset(flows() ? version : null); looks(); mood(); bars();
   const lead = flows() ? W.open() : 0; if (lead) { phase = 'count'; controls(); const mine = session; V.count?.(lead); await sleep(lead); if (mine !== session) return; } else if (!flows()) A.playFrom(0, A.now() + 0.05), A.mix(idea('build') ? { ...S.between, melody: 0 } : S.full, 0, 0.02);
@@ -187,7 +187,7 @@ function controls() {
   p.classList.toggle('off', phase !== 'choose' && phase !== 'over');
 }
 $('ideas').innerHTML = D.ideas.map((i) => `<button data-i="${i.id}" title="${i.hint}">${i.label}</button>`).join('');
-const go = async () => { if ($('go').disabled || phase !== 'gate') return; phase = 'opening'; await A.unlock(); for (let i = 0; i < 60 && !A.ready; i++) { A.sync(); if (!A.ready) await new Promise((r) => setTimeout(r, 20)); } $('gate').hidden = true; restart(); };
+const go = async () => { if ($('go').disabled || failed || phase !== 'gate') return; phase = 'opening'; if (!await Promise.race([A.unlock().then(() => true, () => false), new Promise((r) => setTimeout(r, 1500, false))])) { phase = 'gate'; $('go').textContent = 'Press again for sound'; return; } for (let i = 0; i < 60 && !A.ready; i++) { A.sync(); if (!A.ready) await new Promise((r) => setTimeout(r, 20)); } $('gate').hidden = true; restart(); };
 $('go').onclick = go;
 $('ver').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.v === version) return; version = b.dataset.v; if (phase === 'gate') controls(); else restart(); };
 $('ideas').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.i; on[id] = !on[id]; if (id === 'build' && phase === 'choose' && version === 'B') A.mix(on.build ? S.between : S.full, 0, 0.05); controls(); };
@@ -205,6 +205,7 @@ $('pick').onclick = (e) => { const b = e.target.closest('button'); if (!b) retur
 const stamp = (e) => { if (TEST) return now(); const t = e.timeStamp; return (Math.abs(performance.now() - t) < 250 ? t : performance.now()) - pausedFor; };
 addEventListener('keydown', (e) => {
   if (e.code === 'Space') { e.preventDefault(); if (e.repeat) return; if (phase === 'gate') go(); else press(stamp(e)); }
+  else if (e.repeat && version === 'H') return;
   else if (e.code === 'Digit1' || e.code === 'Numpad1') start('three'); else if (e.code === 'Digit2' || e.code === 'Numpad2') start('five');
   else if (e.code === 'Enter' && phase === 'over') restart();
 });
@@ -234,10 +235,10 @@ for (const e of ['pointerup', 'keydown', 'touchend']) addEventListener(e, () => 
 function loop(ts) { requestAnimationFrame(loop); const dt = Math.min(100, ts - lastT); lastT = ts; if (pausedAt !== null) return; soundLost(performance.now()); if (pausedAt !== null) return; frames++; if (dt > 50) slow++; if (dt > 3 && dt < 40) frameMs += (dt - frameMs) * 0.05; step(dt); }
 
 controls();
-const loadT = performance.now(); let pa = 0, pv = 0; const prog = () => { $('go').textContent = `Loading ${Math.round((pa + pv) * 50)}%`; };
+const loadT = performance.now(); let pa = 0, pv = 0, failed = false; const prog = () => { if (!failed) $('go').textContent = `Loading ${Math.round((pa + pv) * 50)}%`; };
 Promise.all([A.load((p) => { pa = p; prog(); }), V.load((p) => { pv = p; prog(); })]).then(() => {
   log.loadMs = Math.round(performance.now()); bars(); step(0); $('go').disabled = false; $('go').textContent = 'Fight'; A.loadOwn(version).then(() => A.loadOwn('H')).then(() => OLD && A.loadOwn('A')).catch((e) => console.error(e.message)); if (!TEST) requestAnimationFrame(loop);
-}).catch((e) => { console.error(e.message || e); $('go').textContent = 'Loading failed'; });
+}).catch((e) => { console.error(e.message || e); failed = true; $('go').textContent = 'Loading failed. Try again'; $('go').disabled = false; $('go').onclick = () => location.reload(); });
 if (Q.has('debug')) { const d = document.createElement('div'); d.id = 'dbg'; document.body.append(d); let n = 0; setInterval(() => { const s = A.state(); d.textContent = `${frames - n} fps  slow frames ${slow}\nsound ${s.running}  output delay ${s.lagMs} ms\nlast presses ${log.presses.slice(-5).map((p) => (p.ms === null ? '-' : Math.round(p.ms))).join(' ')} ms`; n = frames; }, 1000); }
 setInterval(() => { const l = A.state().lagMs; if (phase === 'choose' && l > 120) { $('hint').textContent = 'Your speaker or headphones add a delay. Wired sound will feel tighter.'; $('hint').classList.add('on'); } }, 3000);
 

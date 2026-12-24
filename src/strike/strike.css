@@ -143,3 +143,4 @@ body:has(#tip:not([hidden])) #hint{visibility:hidden}
 .p-clean #banner{top:58%;height:150px}.p-clean #banner .bb{top:20px;height:100px}.p-clean #banner .bt{top:12px;font-size:112px;-webkit-text-stroke-width:16px}.p-clean #card{top:auto;bottom:88px}
 @media (max-width:640px){.p-clean #banner{top:56.5%}.p-clean #card{bottom:104px;gap:6px 24px;padding:10px 20px}}
 @media (max-height:480px){.p-clean #banner{top:50%}.p-clean #card{bottom:62px}}
+#tip.low button{display:none} /* mid-combo a tap there is a press */

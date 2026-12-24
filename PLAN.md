@@ -82,12 +82,13 @@ Can the drawn-frame recipe make animal units that clear 4.0, across five body sh
 - [x] **T3c. Strike round 4: the long song in the playable fight (Brian: "Build round 4", 2026-12-23).** Version F, live next to A to E: one long song, five drops, energy gives power. A finished combo always opens a drop not heard yet, even after a miss (changed from the proposal: the song's second stretches turned out to be near copies). *Done when* Brian scores it against D's 4.5. Scored 4.5.
 - [x] **T3d. Strike round 5: the song plays straight through (Brian: "Build round 5", 2026-12-23).** Version G, live next to A to F. The song runs in its own order. Ordinary combos fill the energy; at full energy the song moves into its own build and the big combo lands the drop. Short of energy, the groove repeats whole phrases. *Done when* Brian scores it against D and F (4.5 each), above all on flow. Scored 4.6: "YES!!! This worked really well!!!!"
 - [x] **T3e. Fast polish of version G, then close (Brian, 2026-12-23).** More energy while riding the build and on its drop; hit sounds tuned to the song. **Scored 4.7. The Strike test is closed: G is the version that works.**
-- [ ] **T3f. Polish of version G as version H (Brian, 2026-12-23).** `strike.html` opens on H; `POLISH-LOG.md`. SHARED: `scripts/check.mjs`.
+- [x] **T3f. Polish of version G as version H (Brian, 2026-12-23).** `strike.html` opens on H; `POLISH-LOG.md`. SHARED: `scripts/check.mjs`.
   - [x] A the press, B sound balance, C the build and the drop (rounds 1 to 3).
   - [ ] Brian scores H (G is 4.7).
   - [x] D help for a first-time player (round 4).
   - [x] E phone and performance (round 5).
   - [x] F small visual finish (round 6).
+  - [x] Last sweep for faults (round 7). Waiting for Brian's score.
 - [ ] **T4. Tag team, second try (proposed 2026-12-23, after T3).** One song written as parts that share one drum kit, one bass and one set of chords, with a separate lead for each fighter, and only one lead playing at a time. The parts are written as actual notes, not generated audio, so every pairing can be checked exactly, note by note, for clashes, crowded pitch ranges and rhythm before it reaches Brian; an AI listener is a rough extra opinion at most (Brian, 2026-12-23).
 
 ## Rhythm fight, first playable (Brian, 2026-12-23)

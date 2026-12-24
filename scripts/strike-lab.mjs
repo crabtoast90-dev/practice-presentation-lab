@@ -22,6 +22,7 @@ export function harness({ secs, solo, player, seed, think, PRESS, SONG, rate, pi
   let rafs = []; window.requestAnimationFrame = (f) => rafs.push(f); window.cancelAnimationFrame = () => {};
   const urls = new WeakMap(), ab = Response.prototype.arrayBuffer; Response.prototype.arrayBuffer = async function () { const b = await ab.call(this); urls.set(b, this.url); return b; };
   const keep = { all: () => true, music: (n) => new RegExp(`^(${SONG})$`).test(n), press: (n) => new RegExp(`^(${PRESS}|palm_strike|sword_strike)`).test(n), rest: (n) => !new RegExp(`^(${PRESS}|palm_strike|sword_strike)`).test(n) && !new RegExp(`^(${SONG})$`).test(n) }[solo];
+  Object.defineProperty(Response.prototype, 'body', { get: () => null }); // the page then loads the song in one piece, so its name stays attached to it
   const off = new OfflineAudioContext(2, secs * rate, rate), dec = off.decodeAudioData.bind(off);
   const fake = new Proxy(off, { get(t, k) {
     if (k === 'state') return 'running'; if (k === 'baseLatency') return 1e-9; if (k === 'outputLatency') return 0; if (k === 'getOutputTimestamp') return undefined;

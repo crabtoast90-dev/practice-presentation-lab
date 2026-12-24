@@ -183,3 +183,5 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24: Strike H *(my call)*: the win banner sits low and covers the kneeling loser rather than the winner's face; waiting fighters sway less than one degree, so it reads as breathing and not as rocking.
 - 2026-12-24: Planet reveal *(my call)*: after a fresh look, the sulphur, crystal and dune worlds got their own ground (smooth plains, cracked salt plates, dune fields), because three worlds shared one crumpled relief; the locked world now shows its burnt, green and frozen sides at once.
 - 2026-12-24: Planet reveal *(my call)*: on a common world the globe itself answers each trait with a pulse of light, since there is no footage.
+- 2026-12-24: Strike H *(my call)*: the freeze found in the last sweep is fixed in H only. G has it too, but G is frozen, and it needs a stall of a few tenths of a second at one exact moment.
+- 2026-12-24: Strike H *(my call)*: stopped after seven rounds with time left, because what remains is taste, ears or new art.
