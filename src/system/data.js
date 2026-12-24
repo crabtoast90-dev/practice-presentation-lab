@@ -88,7 +88,9 @@ const W = {
   hearth: [null, 'supply', 1, ['Home', 'Everyone you know was born here.']],
   kor: [null, 'supply', 1, ['Home', 'The Vanth were born here.']],
 };
-const old = Object.fromEntries([...ONE, ...WORLDS_2, ...NEW_WORLDS, ...MORE_WORLDS].map((w) => [w.id, w]));
+// Footage of the three newest worlds, listed here once it exists: src, the sound under it, and which trait it shows.
+export const FILMED = {};
+const old = Object.fromEntries([...ONE, ...WORLDS_2, ...NEW_WORLDS.map((w) => ({ ...w, clips: FILMED[w.id] ?? [] })), ...MORE_WORLDS].map((w) => [w.id, w.id === 'twoash' ? { ...w, clips: [{ ...w.clips[0], trait: 1 }] } : w]));
 export const ALL = Object.entries(W).map(([id, [signal, job, n, ...traits]]) => ({ ...old[id], signal, job, n, family: JOBS[job].family, traits, fx: Object.assign({}, ...traits.map((t) => t[2] ?? {})), cost: GAME.cost[old[id].rarity] }));
 export const byId = Object.fromEntries(ALL.map((w) => [w.id, w]));
 export const WORLDS = ALL.filter((w) => w.home === undefined);

@@ -1,0 +1,5 @@
+// Day and night pictures of a globe, for the image model to match.   npx vite --port 4401, then node tools/system/globes-pics.mjs morrow helion thalor
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+for (const w of process.argv.slice(2)) { const p = await b.newPage({ viewport: { width: 1024, height: 1024 } }); await p.goto(`http://localhost:4401/system-lab.html?files&w=${w}&k=.8&sun=45`); await p.waitForFunction(() => window.__lab?.ready, null, { timeout: 120000 }); for (const [n, sun] of [['day', 45], ['night', 128]]) { await p.evaluate(async ([w, sun]) => { for (let i = 0; i < 60; i++) { await window.__lab.show({ w, k: .62, cam: 10, lat: 9, sun }); if (window.__lab.st.planet.ready && !window.__lab.st.baker.busy) break; await new Promise((r) => setTimeout(r, 200)); } await window.__lab.show({ w, k: .62, cam: 10, lat: 9, sun }); }, [w, sun]); await p.screenshot({ path: `hero/system/globes/${w}-${n}.jpg`, type: 'jpeg', quality: 88 }); } await p.close(); console.log(w); }
+await b.close();
