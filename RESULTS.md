@@ -471,7 +471,7 @@ Two fresh reviewers (agents, pictures only, no sound) played fights two and thre
 
 ## Zoo loop, first playable (2026-12-23)
 
-Question: does the hand now give a real decision, and is the loop of brew, fight, reward fun? Page `zoo.html`. Design: KellyNToast1 `prototypes/2026-12-23-animal-genes-hand/DESIGN.md`. Not yet scored by Brian.
+Question: does the hand now give a real decision, and is the loop of brew, fight, reward fun? Page `zoo.html`. Design: KellyNToast1 `prototypes/2026-12-23-animal-genes-hand/DESIGN.md`. **Fun 3.7 (Brian, 2026-12-23), shelved for now:** "There is something fun in a silly and whimsical way about the animal auto battling, but the core loop of playing the cards and getting an animal isn't really working. I'd give this a 3.7 on fun, going to shelve this for now I think". Look of the new animals: not scored.
 
 **Automatic players** (300 runs each, full numbers in `BALANCE-zoo.md`):
 

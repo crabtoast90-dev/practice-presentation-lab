@@ -114,7 +114,7 @@ Does the hand now give a real decision, and is the loop of brew, fight, reward f
 - [x] **Z2. Automatic players** (`npm run zoo-sim`, `BALANCE-zoo.md`): the one that weighs everything is clearly ahead.
 - [x] **Z3. Twenty-five new animals drawn,** commons to epics, and a drawn wave for the sea animals.
 - [x] **Z4. Two fresh reviewers** (one played a run, one looked at every animal in motion) and one more pass on their notes.
-- [ ] **Z5. Brian scores:** fun (one decimal), then a look score for the new animals as a set.
+- [x] **Z5. Brian scores:** fun 3.7, shelved for now (2026-12-23). The new animals were not given a look score.
 
 ## The planet reveal (Brian, 2026-12-23)
 Can we make a planet reveal that looks great, with generated video of the world's wonders? And after one, does he want to see the next? Page `planets.html`; design in KellyNToast1 `prototypes/2026-12-23-planet-reveal/DESIGN.md`.
