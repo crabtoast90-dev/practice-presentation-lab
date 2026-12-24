@@ -9,7 +9,7 @@ export const copy = (s) => ({ ...s, supplies: [...s.supplies], used: [...s.used]
 const pickOf = (s, a) => a[Math.floor(rand(s) * a.length)];
 
 // ---- Relics: what the ones you carry add up to
-const KEYS = ['perfect', 'lit', 'guardFocus', 'killHeal', 'killFocus', 'startFocus', 'long', 'stunned', 'revive', 'mercies', 'hp', 'after', 'train', 'mirror', 'weak', 'first', 'spike', 'choice', 'pouch', 'first1', 'quick', 'wide', 'skin', 'marks', 'payx', 'payAll', 'streak0', 'keep', 'emberMax', 'ember0', 'pass', 'markx', 'oathHeal', 'oathMax', 'choir', 'blessing', 'slot', 'bolt', 'tick', 'echo', 'all', 'carry', 'quickEcho', 'storm5', 'eternal', 'wedge', 'miser', 'wounded', 'anvilhit', 'masterx', 'guardParty', 'payKeep', 'streakQuick', 'streak2', 'emberBurn', 'emberKeep', 'markQuick', 'markHeal', 'bloodCut', 'thorn', 'blessHeal', 'spill', 'lastx', 'assist', 'cheap'];
+const KEYS = ['perfect', 'fullBurn', 'lit', 'guardFocus', 'killHeal', 'killFocus', 'startFocus', 'long', 'stunned', 'revive', 'mercies', 'hp', 'after', 'train', 'mirror', 'weak', 'first', 'spike', 'choice', 'pouch', 'first1', 'quick', 'wide', 'skin', 'marks', 'payx', 'payAll', 'streak0', 'keep', 'emberMax', 'ember0', 'pass', 'markx', 'oathHeal', 'oathMax', 'choir', 'blessing', 'slot', 'bolt', 'tick', 'echo', 'all', 'carry', 'quickEcho', 'storm5', 'eternal', 'wedge', 'miser', 'wounded', 'anvilhit', 'masterx', 'guardParty', 'payKeep', 'streakQuick', 'streak2', 'emberBurn', 'emberKeep', 'markQuick', 'markHeal', 'bloodCut', 'thorn', 'blessHeal', 'spill', 'lastx', 'assist', 'cheap'];
 export function relicSum(D, ids) {
   const t = Object.fromEntries([...KEYS.map((k) => [k, 0]), ...D.multiply.map((k) => [k, 1])]);
   for (const id of ids) for (const [k, v] of Object.entries(D.relics[id] || D.boons[id])) if (typeof v === 'number') { if (D.multiply.includes(k)) t[k] *= v; else t[k] += v; } return t;
@@ -56,8 +56,10 @@ const mend = (s, h, n) => { if (h.hp <= 0) return 0; const g = Math.min(h.max - 
 // Focus; for the one who has none, health
 const focus = (D, s, u, n) => { if (D.heroes[u.id].blood) { if (n > 0) mend(s, u, n * D.mech.oathFocus); return 0; } const was = u.focus; u.focus = Math.max(0, Math.min(D.focus.max, u.focus + n)); return u.focus - was; };
 
+// a last boss cannot be taken past half health in one go: he stops there, the fight changes, and the next turn is his
+function turnOver(D, s, f) { f.held = 0; f.stun = f.steady = 0; if (!f.rage) plan(D, s, f); f.next = Math.min(...s.units.filter((x) => x.hp > 0 && x !== f).map((x) => x.next)) - 0.7; }
 function hurt(D, s, u, n) {
-  const was = u.hp; u.hp = Math.max(0, u.hp - n);
+  const was = u.hp, half = Math.ceil(u.max / 2) - 1; u.hp = Math.max(0, u.hp - n); if (u.side === 'foe' && D.foes[u.id].gate && was > 0 && (u.held || (!u.turned && u.hp <= half))) { u.hp = half; u.turned = 1; u.held = 1; if (!s.atk) turnOver(D, s, u); }
   if (was && !u.hp) { if (u.side === 'hero' && s.feather) { s.feather = false; u.hp = Math.round(u.max * s.R.revive); u.rose = true; } else { u.stun = u.ward = u.burn = 0; if (u.side === 'foe') { s.kills++; if (s.atk) s.atk.kills++; for (const h of alive(s, 'hero')) { if (s.R.killHeal) mend(s, h, s.R.killHeal); if (s.R.killFocus) focus(D, s, h, s.R.killFocus); }
     if (u.prey) { if (s.R.markHeal) for (const h of alive(s, 'hero')) mend(s, h, s.R.markHeal * u.prey); const t = alive(s, 'foe').sort((a, b) => a.hp - b.hp)[0]; if (t) { t.prey = Math.min(D.mech.markMax, t.prey + Math.ceil(u.prey * (s.R.pass ? 1 : 0.5))); s.passed = t.uid; } u.prey = 0; } } } }
   if (!s.atk) settle(s); return was - u.hp;
@@ -142,11 +144,13 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
   }
   if (full) {
     s.fulls++; if (s.R.storm5 && s.fulls % 5 === 0) for (const o of alive(s, 'foe')) extra(o, s.R.storm5 * D.counterScale[s.act || 0] * (1 + s.R.all), 'bolt');
+    if (s.R.fullBurn && !a.heal) for (const q of A.on) { const t = unit(s, q); if (t?.hp > 0) burnOn(t, s.R.fullBurn * D.counterScale[s.act || 0]); }
     if (s.R.blessHeal && A.blessed) heal(u, s.R.blessHeal);
   }
   if (!full && A.pay && done < a.at.length) { u.pay = A.pay; out.kept = true; } // the stored blow rides on the last press: missed before that, it stays with him
   if (!fin) { if (a.leech) heal(u, A.sum * a.leech); if (a.bounty && A.kills) { s.gold += a.bounty; out.bounty = a.bounty; focus(D, s, u, 2); } if (a.killAgain && A.kills && !wasAgain) out.again = true; if (a.killAgain && A.kills && wasAgain) out.spent = true; }
   if (s.R.emberBurn && A.embers && A.sum) { const l = a.all ? alive(s, 'foe') : [someFoe()].filter(Boolean); for (const t of l) burnOn(t, s.R.emberBurn * A.embers * P); }
+  if (!full && !fin && !done) { const n = costOf(D, id, u); if (n) { focus(D, s, u, n); out.back = `${n} Focus back`; } if (A.blood) { u.hp = Math.min(u.max, u.hp + A.blood); out.back = 'No blood spent'; } }
   if (a.mercy) for (const h of alive(s, 'hero')) heal(h, A.sum * a.mercy);
   if (s.R.carry && A.over) { const l = alive(s, 'foe'); if (l.length) extra(pickOf(s, l), A.over, 'domino'); }
   if (s.R.spill && s.spill > 3) { const l = alive(s, 'foe'); if (l.length) extra(pickOf(s, l), s.spill * s.R.spill, 'spill'); }
@@ -154,6 +158,7 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
   if (u.wing) { u.wing = 0; out.again = true; out.wing = true; } if (out.again && !out.wing) u.again = 1; s.atk = null;
   u.next += (full || fin ? a.delay * (full && a.haste ? a.haste : 1) * (full ? 1 - s.R.tick : 1) : a.delay * (D.broken + (1 - D.broken) * (done / a.at.length))); // a broken attack is a shorter one: the next turn comes sooner
   if (out.again) { const first = Math.min(...s.units.filter((x) => x.hp > 0 && x !== u).map((x) => x.next)); u.next = Math.min(u.next, first - 0.5); }
+  for (const x of alive(s, 'foe')) if (x.held) { turnOver(D, s, x); out.turned = x.uid; out.stun = out.broke = false; if (out.stuns) out.stuns = out.stuns.filter((q) => q !== x.uid); }
   settle(s); return out;
 }
 

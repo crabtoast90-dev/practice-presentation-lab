@@ -106,7 +106,7 @@ export const GAME = {
         6: F([['gargoyle', 'cinder', 'seer', 'duelist'], ['duelist', 'duelist', 'cinder', 'seer'], ['gargoyle', 'seer', 'gargoyle', 'duelist'], ['hound', 'cinder', 'hound', 'seer']], 3.71, 2.69, 0.62, 66, 'roguelike/bg/gate.webp', { elite: F([['seer', 'headsman', 'duelist'], ['cinder', 'clockwork', 'seer']], 3.71, 2.73, 0.6, 90, 'roguelike/bg/gate.webp') }),
         8: F([['cinder', 'gargoyle', 'duelist', 'seer'], ['duelist', 'cinder', 'cinder', 'seer'], ['gargoyle', 'duelist', 'duelist', 'cinder'], ['hound', 'duelist', 'gargoyle', 'seer']], 4.02, 2.81, 0.6, 70, 'roguelike/bg/gallery.webp'),
         10: F([['gargoyle', 'cinder', 'gargoyle', 'seer'], ['cinder', 'duelist', 'seer', 'cinder'], ['duelist', 'gargoyle', 'duelist', 'seer'], ['hound', 'hound', 'cinder', 'gargoyle']], 4.18, 2.93, 0.58, 74, 'roguelike/bg/gallery.webp'),
-        12: F([['duelist', 'queen', 'seer'], ['hound', 'hollow', 'seer']], 3.8, 3.08, 0.56, 0, 'roguelike/bg/throne.webp'),
+        12: F([['duelist', 'queen', 'seer'], ['hound', 'hollow', 'seer']], 3.8, 2.6, 0.56, 0, 'roguelike/bg/throne.webp'),
       } },
   ],
   gold: { start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35 },
