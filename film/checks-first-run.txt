@@ -1,0 +1,8 @@
+360 frames rendered in 4 s
+PASS  1. longest freeze: 0.067 s, from frame 224 (limit 0.4 s)
+PASS  2. biggest jump: 1.52% of the picture, frame 238 to 239 (the bigger step beside it is 1.37%, limit 3 times that)
+PASS  3. margin: 140 px at frame 0 (limit 60 px)
+PASS  4. seam: last to first frame changes 0.006% (biggest normal step 1.52%)
+PASS  5. seek: 0 pixels differ at frame 200, drawn first against drawn in order
+largest steps: 238 (1.52%), 239 (1.37%), 237 (1.27%), 240 (1.06%), 236 (0.99%), 131 (0.81%)
+5 of 5 pass, 19 s

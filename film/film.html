@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>film</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #F5F3EE; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; width: min(100vw, 177.7778vh); height: auto; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// ---------------------------------------------------------------- CLOCK
+// Every time in the film, in seconds. Nothing below holds a time of its own.
+const T = {
+  loop:     6.00,
+  drop:     0.00,   // ball leaves its starting point
+  hit:      0.42,   // first touch
+  low:      0.46,   // flattest
+  lift:     0.54,   // leaves the floor again
+  land:     1.00,   // second touch
+  split:    1.06,   // flattest: the landing cuts it in five
+  morph:    0.12,   // a cut slice takes this long to become a bar
+  wind:     1.82,   // bars crouch and lean outwards
+  slam:     2.04,   // bars leap to the card's height, one after another
+  shut:     2.16,   // and all slam inwards together
+  crash:    2.31,   // the bars meet: one hit
+  level:    0.05,   // the tops line up over this long, ending on the hit
+  play:     2.42,   // play button pops
+  track:    2.48,   // progress line grows
+  curIn:    2.50,   // cursor sets off
+  curAt:    3.52,   // cursor over play
+  click:    3.80,   // press
+  collapse: 3.92,   // release: the card snaps shut
+  fall:     4.15,   // the ball it became drops
+  floor2:   4.38,   // and lands
+  curOut:   4.12,   // cursor leaves
+  curGone:  5.05,
+  crouch:   5.10,   // ball gathers itself, sinking all the way to the push
+  push:     5.52,   // legs extend
+  jump:     5.58,   // leaves the floor, reaches the starting point at 6.00
+  burst:    0.34,   // life of the impact marks
+  splash:   0.20,   // life of the marks at the split, gone before the bars reach them
+  ring:     0.19,   // life of the marks at the click
+  gapSplit: 0.040,  // piece to piece
+  gapSlam:  0.040,
+  gapFold:  0.040,  // card: width first, height this much later
+};
+
+// ---------------------------------------------------------------- SPRINGS: [turns per second, damping]
+const BAR = [2.7, 0.50], CARD = [3.3, 0.78], SLAM = [4.8, 0.78], SHUT = [4.2, 0.78], FOLD = [3.7, 0.80];
+
+// ---------------------------------------------------------------- LOOK
+const PAPER = '#F5F3EE', INK = '#1D1C1A', ORANGE = '#D97757';
+const CX = 960, FLOOR = 820, R = 110, APEX = 250;           // APEX: height of the ball's centre at the start
+const BAR_W = 88, BAR_H = [210, 350, 450, 290, 390], BAR_STEP = 220, WIND_STEP = 252, WIND_H = 0.68;
+const CARD_W = 880, CARD_H = 495, CARD_R = 44, SLOT = CARD_W / 5;
+const ORDER_SPLIT = [3, 1, 0, 2, 4], ORDER_SLAM = [0, 2, 4, 3, 1];
+const FLAT = 0.46, LOW = 0.60, CROUCH = 0.60;
+
+const BTN_X = 966, BTN_Y = FLOOR - CARD_H / 2;                // middle of the play button
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+// ---------------------------------------------------------------- MATHS
+const lerp = (a, b, k) => a + (b - a) * k;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const glide = x => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
+// damped spring from x0 with speed v0, resting at 0
+function free(t, x0, v0, [hz, z]) {
+  if (t <= 0) return x0;
+  const w = 2 * Math.PI * hz, d = w * Math.sqrt(1 - z * z);
+  return Math.exp(-z * w * t) * (x0 * Math.cos(d * t) + (v0 + z * w * x0) / d * Math.sin(d * t));
+}
+// the same spring as a step from 0 to 1
+const step = (t, s) => t <= 0 ? 0 : 1 - free(t, 1, 0, s);
+
+// ---------------------------------------------------------------- THE BALL
+const HANG = FLOOR - (APEX + R);                             // bottom of the ball to the floor
+const G = 2 * HANG / (T.hit - T.drop) ** 2;                  // gravity follows from the clock
+const VMAX = G * (T.hit - T.drop);
+const V1 = G * (T.land - T.lift) / 2;
+const stretch = v => 1 + 0.17 * (v / VMAX) ** 2;
+
+// up = bottom of the ball above the floor, sy = height factor (width is always 1 / sy)
+function ball(t) {
+  if (t < T.hit) { const a = t - T.drop; return { up: HANG - G * a * a / 2, sy: stretch(G * a) }; }
+  if (t < T.low) return { up: 0, sy: lerp(stretch(VMAX), LOW, Math.sin(Math.PI / 2 * (t - T.hit) / (T.low - T.hit))) };
+  if (t < T.lift) return { up: 0, sy: lerp(LOW, stretch(V1), 1 - Math.cos(Math.PI / 2 * (t - T.low) / (T.lift - T.low))) };
+  if (t < T.land) { const a = t - T.lift; return { up: V1 * a - G * a * a / 2, sy: stretch(V1 - G * a) }; }
+  if (t < T.split) return { up: 0, sy: lerp(stretch(V1), FLAT, Math.sin(Math.PI / 2 * (t - T.land) / (T.split - T.land))) };
+  // after the card has folded
+  const drop = FLOOR - CARD_H / 2 + R, high = FLOOR - drop, span = T.floor2 - T.fall, g = 2 * high / span ** 2;
+  if (t < T.fall) return { up: high, sy: 1 };
+  if (t < T.floor2) { const a = t - T.fall; return { up: high - g * a * a / 2, sy: stretch(g * a) }; }
+  if (t < T.push) {
+    const v = g * span;
+    return { up: 0, sy: 1 + free(t - T.floor2, stretch(v) - 1, -v / R * 0.8, BAR) - (1 - CROUCH) * smooth((t - T.crouch) / (T.push - T.crouch)) };
+  }
+  if (t < T.jump) return { up: 0, sy: lerp(CROUCH, stretch(VMAX), 1 - Math.cos(Math.PI / 2 * (t - T.push) / (T.jump - T.push))) };
+  const a = T.loop - t; return { up: HANG - G * a * a / 2, sy: stretch(G * a) };
+}
+
+// ---------------------------------------------------------------- THE FIVE PIECES
+function piece(i, t) {
+  const t1 = t - T.split - T.gapSplit * ORDER_SPLIT[i];
+  const t2 = t - T.wind - T.gapSplit * ORDER_SPLIT[i];
+  const t3 = t - T.slam - T.gapSlam * ORDER_SLAM[i];
+  const cut = t - T.split, apart = step(cut, BAR);              // the cut parts all five at once, then each rises in turn
+  const out = step(t1, BAR), wind = step(t2, CARD), slam = step(t3, SLAM), shut = step(t - T.shut, SHUT);
+  const h0 = 2 * R * FLAT, w0 = 2 * R / FLAT / 5, H = BAR_H[i];
+  const rise = h0 + (H - h0) * out + (H * WIND_H - H) * wind + (CARD_H - H * WIND_H) * slam;
+  const h = lerp(rise, CARD_H, smooth((t - T.crash) / T.level + 1));    // the hit knocks the tops level
+  const m = smooth(cut / T.morph);
+  const bar = lerp(w0, BAR_W * clamp(H / h, 0.8, 1.12), m);     // volume kept
+  const w = lerp(bar, SLOT, shut);
+  const gap = w0 + (BAR_STEP - w0) * apart + (WIND_STEP - BAR_STEP) * wind + (SLOT - WIND_STEP) * shut;
+  const k = clamp(shut);
+  return { x: CX + (i - 2) * gap - w / 2, w, h, m,
+    rl: lerp(w / 2, i === 0 ? CARD_R : 0, k), rr: lerp(w / 2, i === 4 ? CARD_R : 0, k) };
+}
+
+const inset = (d, r) => d >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - d) * (r - d)));
+
+function piecePath(i, p) {
+  const N = 72, top = [], bot = [], W0 = 2 * R / FLAT, h0 = 2 * R * FLAT;
+  for (let n = 0; n <= N; n++) {
+    const u = (1 - Math.cos(Math.PI * n / N)) / 2;
+    const off = Math.max(inset(u * p.w, p.rl), inset((1 - u) * p.w, p.rr));
+    const q = (i + u) / 5 * 2 - 1, e = h0 / 2 * Math.sqrt(Math.max(0, 1 - q * q));   // the same slice of the flat ball
+    const x = p.x + u * p.w;
+    top.push([x, lerp(FLOOR - h0 / 2 - e, FLOOR - p.h + off, p.m)]);
+    bot.push([x, lerp(FLOOR - h0 / 2 + e, FLOOR - off, p.m)]);
+  }
+  top.forEach(([x, y], n) => n ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  bot.reverse().forEach(([x, y]) => ctx.lineTo(x, y));
+  ctx.closePath();
+}
+
+// ---------------------------------------------------------------- INK AND PAPER DETAILS
+function ground(l, r, up) {                                  // the shadow is one flat ink line
+  const k = lerp(1, 0.42, clamp(up / HANG)), c = (l + r) / 2, half = ((r - l) / 2 + 18) * k;
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.roundRect(c - half, FLOOR, half * 2, 9, 4.5); ctx.fill();
+}
+
+// short strokes thrown off by a hit: they grow, travel and shrink to nothing
+function burst(t, at, marks, reach, thick, life = T.burst, colour = INK) {
+  const u = (t - at) / life;
+  if (u <= 0 || u >= 1) return;
+  const head = 1 - (1 - u) ** 3, tail = smooth(u);
+  ctx.strokeStyle = colour; ctx.lineCap = 'round'; ctx.lineWidth = thick * (1 - u * u);
+  for (const [x, y, deg, k] of marks) {
+    const a = deg * Math.PI / 180, dx = Math.cos(a) * reach * k, dy = -Math.sin(a) * reach * k;
+    ctx.beginPath(); ctx.moveTo(x + dx * tail, y + dy * tail); ctx.lineTo(x + dx * head, y + dy * head); ctx.stroke();
+  }
+}
+const sides = (dx, y, k) => [[CX - dx, y, 172, k], [CX - dx, y, 150, 0.75 * k], [CX + dx, y, 8, k], [CX + dx, y, 30, 0.75 * k]];
+
+function controls(t, cx, cy, sx, sy) {                       // play triangle and progress line, cut out in paper
+  const gone = 1 - clamp(step(t - T.collapse, FOLD) * 1.25);
+  const pop = step(t - T.play, BAR) * gone, line = step(t - T.track, CARD) * gone;
+  const hover = 1 + 0.10 * step(t - T.curAt, CARD) - 0.24 * step(t - T.click, CARD);
+  ctx.save();
+  ctx.translate(cx, cy); ctx.scale(sx, sy);
+  ctx.fillStyle = ctx.strokeStyle = PAPER; ctx.lineJoin = 'round';
+  if (pop > 0.001) {
+    ctx.save(); ctx.scale(pop * hover, pop * hover); ctx.lineWidth = 26;
+    ctx.beginPath(); ctx.moveTo(-42, -58); ctx.lineTo(62, 0); ctx.lineTo(-42, 58); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  if (line > 0.001) {
+    const half = (CARD_W / 2 - 60) * line, y = CARD_H / 2 - 56;
+    ctx.beginPath(); ctx.roundRect(-half, y - 5, half * 2, 10, 5); ctx.fill();
+    ctx.beginPath(); ctx.arc(-half, y, 15 * Math.min(1, line), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function cursor(t) {
+  if (t < T.curIn || t > T.curGone) return;
+  const from = [1830, 1180], at = [990, 600], to = [2010, 900];
+  const a = glide((t - T.curIn) / (T.curAt - T.curIn)), b = ((x) => x * x * (2 - x))(clamp((t - T.curOut) / (T.curGone - T.curOut)));
+  const x = lerp(from[0], at[0], a) + (to[0] - at[0]) * b;
+  const y = lerp(from[1], at[1], a) - Math.sin(Math.PI * a) * 70 + (to[1] - at[1]) * b + Math.sin(Math.PI * b) * 60;
+  const s = 3.6 * (1 - 0.16 * (step(t - T.click, CARD) - step(t - T.collapse, BAR)));
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ctx.beginPath();
+  [[0, 0], [0, 25], [5.8, 19.8], [9.6, 28.6], [14, 26.7], [10.2, 18.1], [18, 17.6]].forEach(([px, py], n) => n ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+  ctx.closePath();
+  ctx.strokeStyle = PAPER; ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = INK; ctx.fill();
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- ONE FRAME
+function renderAt(time) {
+  const t = ((time % T.loop) + T.loop) % T.loop;
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, cv.width, cv.height);
+
+  const press = 1 + free(t - T.crash, 0, 2.2, SLAM) - 0.055 * (step(t - T.click, CARD) - step(t - T.collapse, CARD));   // height of the pressed card
+
+  if (t >= T.split && t < T.collapse) {                      // bars and card
+    const ps = BAR_H.map((_, i) => piece(i, t));
+    const l = Math.min(...ps.map(p => p.x)), r = Math.max(...ps.map(p => p.x + p.w));
+    ground(CX + (l - CX) / press, CX + (r - CX) / press, 0);
+    ctx.save();
+    ctx.translate(CX, FLOOR); ctx.scale(1 / press, press); ctx.translate(-CX, -FLOOR);
+    ctx.fillStyle = ORANGE;
+    ctx.beginPath(); ps.forEach((p, i) => piecePath(i, p)); ctx.fill();   // one path, one fill: no seams between pieces
+    ctx.restore();
+    controls(t, CX, FLOOR - CARD_H / 2 * press, 1 / press, press);
+  } else if (t >= T.collapse && t < T.floor2) {              // card folding into the ball
+    const a = step(t - T.collapse, FOLD), b = step(t - T.collapse - T.gapFold, FOLD);
+    const s = ball(t), w = lerp(CARD_W, 2 * R, a) / press, h = lerp(CARD_H, 2 * R, b) * press;
+    const rad = Math.min(lerp(CARD_R, R, clamp(a * 1.4)), w / 2, h / 2);
+    const mid = FLOOR - s.up - R * s.sy;                     // centre of the shape
+    const cy = lerp(FLOOR - CARD_H / 2 * press, mid, clamp(b));
+    ground(CX - w / 2 / s.sy, CX + w / 2 / s.sy, FLOOR - cy - h / 2 * s.sy);
+    ctx.save();
+    ctx.translate(CX, cy); ctx.scale(1 / s.sy, s.sy);
+    ctx.fillStyle = ORANGE; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, rad); ctx.fill();
+    ctx.restore();
+    controls(t, CX, cy, w / CARD_W, h / CARD_H);
+  } else {                                                   // ball
+    const s = ball(t), rx = R / s.sy, ry = R * s.sy;
+    ground(CX - rx, CX + rx, s.up);
+    ctx.fillStyle = ORANGE;
+    ctx.beginPath(); ctx.ellipse(CX, FLOOR - s.up - ry, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  burst(t, T.hit, sides(175, FLOOR - 14, 1), 120, 9);
+  burst(t, T.land, sides(255, FLOOR - 14, 1), 230, 11, T.splash);
+  burst(t, T.crash, [[CX - 470, 480, 160, 1], [CX - 470, 572, 180, 1.2], [CX - 470, 664, 200, 1], [CX + 470, 480, 20, 1], [CX + 470, 572, 0, 1.2], [CX + 470, 664, -20, 1]], 110, 11);
+  burst(t, T.floor2, sides(165, FLOOR - 14, 0.8), 110, 8);
+  // the click rings the button, in paper, and is gone before the card has shut
+  burst(t, T.click, [0, 45, 90, 135, 180, 225, 270, 315].map(d => [BTN_X + 112 * Math.cos(d * Math.PI / 180), BTN_Y - 112 * Math.sin(d * Math.PI / 180), d, 1]), 62, 11, T.ring, PAPER);
+  cursor(t);
+}
+window.renderAt = renderAt;
+
+// ---------------------------------------------------------------- PLAY
+const play = now => { renderAt(now / 1000); requestAnimationFrame(play); };
+requestAnimationFrame(play);
+</script>
+</body>
+</html>
