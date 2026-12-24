@@ -230,8 +230,9 @@ async function run() {
     if (r === 'end') { const win = kind === 'boss' && !!R.stop.won, mins = Math.max(1, Math.round(R.ms / 60000)), act = actOf(D, R), where = kind === 'boss' || kind === 'elite' ? ((f) => f.title || f.name)(leader(D, node(R, R.at).foes)) : `fight ${R.fights + 1}`, done = R; log.end = { win, ms: R.ms, act: R.act, fights: R.fights }; R = null; save(); R = done; A.song(null); const v = await ask('end', X.end(done, win, mins, where), 'wide'); if (v === 'new') return heroPick(); return menu(); }
   }
 }
-async function heroPick() { reset(); const v = await ask('pick', X.pick(), 'wide'); if (v === 'back') return menu(); begin(v, +Q.get('seed') || 1 + Math.floor(Math.random() * 1e6)); }
-function begin(hero, seed) { reset(); R = newRun(D, hero, seed); run(); }
+let road = D.roads[store('rogue-road')] ? store('rogue-road') : 'normal';
+async function heroPick() { reset(); let v; for (;;) { v = await ask('pick', X.pick(road), 'wide'); if (!v.startsWith('road:')) break; road = v.slice(5); store('rogue-road', road); } if (v === 'back') return menu(); begin(v, +Q.get('seed') || 1 + Math.floor(Math.random() * 1e6)); }
+function begin(hero, seed) { reset(); R = newRun(D, hero, seed, road); run(); }
 function reset() { session++; for (const w of waits) w.res(); waits = []; cur?.hush?.(); cur?.end?.(); cur = null; yard = null; asking = null; hint(''); if (pausedAt !== null) pause(false); }
 const saved = () => { try { const r = JSON.parse(store('rogue-run')); return r?.v === 1 ? r : null; } catch { return null; } };
 

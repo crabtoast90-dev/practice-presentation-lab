@@ -74,6 +74,8 @@ export const GAME = {
   what: { fight: 'Pays gold, and now and then a supply', elite: 'Hard. Pays an attack, a Relic and gold', boss: 'The end of the act', shop: 'Attacks, Relics, supplies, healing', camp: 'Rest, or train an attack', event: 'Something on the road', chest: 'Take one of three', join: 'Another hero joins you' },
   // layers: the stops each can hold; a list inside means "one of these". Six fights on every road through an act.
   // fights by layer: which enemies; hp and dmg multiply the enemy's own numbers; pace multiplies the time between its turns (lower = sooner). Never raise danger with health
+  // how hard the road is, chosen at the start of a run. dmg multiplies what enemies do, pace the time between their turns, window how wide the presses are
+  roads: { calm: { name: 'Calm', what: 'Press windows are 35% wider and enemies hit 30% softer. For learning the rhythms.', dmg: 0.7, pace: 1, window: 1.35 }, normal: { name: 'Normal', what: 'The road as it is meant to be.', dmg: 1, pace: 1, window: 1 }, harsh: { name: 'Harsh', what: 'Enemies hit 50% harder and act sooner. For hands that rarely miss.', dmg: 1.5, pace: 0.8, window: 1 } },
   acts: [
     { name: 'The Broken Road', line: 'Bandits hold the road, and someone worse holds the bandits.', songs: { fight: 'battle-C', map: 'menu-B', boss: 'battle-D' },
       layers: [['fight', 'fight'], ['event', ['chest', 'shop'], 'event'], ['fight', 'fight', 'fight'], ['camp', 'shop'], ['join'], ['fight', 'fight', 'fight'], ['chest', 'event', 'shop'], ['elite', 'fight'], ['event', 'shop', 'chest'], ['fight', 'fight'], ['camp'], ['boss']],

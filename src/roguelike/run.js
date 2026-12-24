@@ -13,8 +13,9 @@ export const bossOf = (D, R) => leader(D, R.map.at(-1)[0].foes);
 export const pouchOf = (D, R) => D.pouch + sumOf(D, R).pouch;
 
 const newHero = (D, R, id) => ({ id, hp: maxOf(D, R, id), lands: {}, trained: {}, own: [...D.heroes[id].start], slots: [...D.heroes[id].start] });
-export function newRun(D, hero, seed) {
-  const R = { v: 1, seed, rng: (seed * 48271 + 11) | 0, act: 0, party: [], gold: D.gold.start, relics: [], supplies: [], boons: [], more: 0, feather: true, map: null, at: null, path: [], stop: null, met: [], fights: 0, ms: 0, log: [] };
+export const roadOf = (D, R) => D.roads[R?.road] || D.roads.normal;
+export function newRun(D, hero, seed, road = 'normal') {
+  const R = { v: 1, seed, road, rng: (seed * 48271 + 11) | 0, act: 0, party: [], gold: D.gold.start, relics: [], supplies: [], boons: [], more: 0, feather: true, map: null, at: null, path: [], stop: null, met: [], fights: 0, ms: 0, log: [] };
   R.party.push(newHero(D, R, hero)); fillSlots(D, R); R.map = makeMap(D, R); return R;
 }
 // every hero has the right number of slots, and an empty one takes an attack lying idle
@@ -69,11 +70,12 @@ export function arrive(D, R, id) {
   return st;
 }
 // what this stop's fight is: the map's, or one an event started
-export function specOf(D, R) {
+export function specOf(D, R) { const p = specBase(D, R), k = roadOf(D, R); return { ...p, dmg: p.dmg * k.dmg, pace: p.pace * k.pace }; }
+function specBase(D, R) {
   const n = node(R, R.at), A = actOf(D, R), st = R.stop; if (st.fight) { const y = Object.keys(A.fights).map(Number).filter((k) => k <= n.y).at(-1) ?? Number(Object.keys(A.fights)[0]), F = A.fights[y]; return { foes: st.fight.mirror ? R.party.map((p) => 'm-' + p.id) : st.fight.foes, hp: F.hp, dmg: F.dmg, pace: F.pace, gold: Math.round(F.gold * 0.5), bg: F.bg, finishers: false, kind: 'event', act: R.act }; }
   const F = A.fights[n.y], e = n.kind === 'elite' ? F.elite : F; return { foes: n.foes, hp: e.hp, dmg: e.dmg, pace: e.pace, gold: e.gold, bg: n.foes.map((f) => D.foes[f].bg).find(Boolean) || e.bg, finishers: n.kind === 'boss', kind: n.kind, act: R.act };
 }
-export function startFight(D, R) { const s = createFight(D, specOf(D, R), { party: R.party.map((p) => ({ ...p, max: maxOf(D, R, p.id) })), seed: R.seed * 31 + R.act * 101 + node(R, R.at).y * 7 + node(R, R.at).x, relics: holds(R), gold: R.gold, feather: R.feather, supplies: R.supplies }); s.act = R.act; return s; }
+export function startFight(D, R) { const s = createFight(D, specOf(D, R), { party: R.party.map((p) => ({ ...p, max: maxOf(D, R, p.id) })), seed: R.seed * 31 + R.act * 101 + node(R, R.at).y * 7 + node(R, R.at).x, relics: holds(R), gold: R.gold, feather: R.feather, supplies: R.supplies }); s.act = R.act; s.w *= roadOf(D, R).window; return s; }
 // after a won fight: health and ranks carry over, gold is paid, the elite and the boss offer something
 export function wonFight(D, R, s) {
   R.fights++; const S = sumOf(D, R); R.feather = s.feather || (R.feather && !R.relics.includes('feather')); R.supplies = [...s.supplies]; const sp = specOf(D, R), st = R.stop;
