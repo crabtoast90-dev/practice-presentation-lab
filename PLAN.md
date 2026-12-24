@@ -170,3 +170,12 @@ Is choosing an attack, then landing its timed presses, fun with a party and shor
 - [x] **T2. A three-fight run** with three rewards to pick from and a boss.
 - [ ] **T3. A fresh reviewer** reads it from recordings, and one more pass on the notes.
 - [ ] **T4. Brian scores** the single fight and the run, and answers his five questions.
+
+## The wandering system (Brian, 2026-12-24)
+Joined at the smallest size, are the two halves fun together: does a planet with a lasting job make him want the next one, does he care where he puts it, can he read an enemy system at a glance? Page `system.html`; kickoff in KellyNToast1 `prototypes/2026-12-23-system-4x/`.
+- [x] **W1. The map, the moving system, two probes, capture into orbit, building.** Thirty worlds, two legendary.
+- [x] **W2. The rival as a moving system, and fights on the map.** Deployed together with W1.
+- [x] **W3. Reading a system at a glance,** fresh viewers before and after one more pass.
+- [x] **W4. New footage:** seven clips, and one more each for Threshold and Vigil.
+- [x] **W5. A fresh player plays a whole game.**
+- [ ] **W6. Brian scores** fun, look, and answers on the next planet, rings, reading the rival, and losing a fight.

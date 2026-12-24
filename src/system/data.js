@@ -26,14 +26,14 @@ export const FAMILY = {
   green: { name: 'Repair', color: '#4fdc7c', soft: '#b9f3ca' }, gold: { name: 'Income', color: '#f5bd3d', soft: '#ffe5a6' },
 };
 export const JOBS = {
-  beam: { family: 'red', name: 'Beam', up: 4, does: (n) => `hits the front planet for ${n}` },
-  grow: { family: 'red', name: 'Forge', up: 3, does: (n) => `hits the front planet for ${n}, and 2 more each time it fires in a fight`, growth: 2 },
-  cannon: { family: 'red', name: 'Cannon', up: 4, does: (n) => `hits the front planet for ${n}. The further out it flies, the harder it hits`, ring: 3 },
-  pulse: { family: 'red', name: 'Pulse', up: 1, does: (n) => `hits every enemy planet for ${n}` },
-  shield: { family: 'blue', name: 'Shield', up: 5, does: (n) => `shields the next planet outward, stopping ${n}` },
-  repair: { family: 'green', name: 'Repair', up: 4, does: (n) => `rebuilds ${n} on your most damaged planet` },
-  supply: { family: 'gold', name: 'Supply', up: 0, does: (n) => `earns ${n} Supply` },
-  prosper: { family: 'gold', name: 'Prosperity', up: 0, does: (n) => `earns ${n} Prosperity` },
+  beam: { family: 'red', name: 'Beam', word: 'Hits the front', up: 4, does: (n) => `hits the front planet for ${n}` },
+  grow: { family: 'red', name: 'Forge', word: 'Front, and grows', up: 3, does: (n) => `hits the front planet for ${n}, and 2 more each time it fires in a fight`, growth: 2 },
+  cannon: { family: 'red', name: 'Cannon', word: 'Heavy front hit', up: 4, does: (n) => `hits the front planet for ${n}. The further out it flies, the harder it hits`, ring: 3 },
+  pulse: { family: 'red', name: 'Pulse', word: 'Hits everyone', up: 1, does: (n) => `hits every enemy planet for ${n}` },
+  shield: { family: 'blue', name: 'Shield', word: 'Shields next', up: 5, does: (n) => `shields the next planet outward, stopping ${n}` },
+  repair: { family: 'green', name: 'Repair', word: 'Repairs damage', up: 4, does: (n) => `rebuilds ${n} on your most damaged planet` },
+  supply: { family: 'gold', name: 'Supply', word: 'Earns Supply', up: 0, does: (n) => `earns ${n} Supply` },
+  prosper: { family: 'gold', name: 'Prosperity', word: 'Earns Prosperity', up: 0, does: (n) => `earns ${n} Prosperity` },
 };
 
 // What a signal hints at. The Vanth have a taste for one of the first four.
@@ -89,8 +89,14 @@ const W = {
   kor: [null, 'supply', 1, ['Home', 'The Vanth were born here.']],
 };
 // Footage of the three newest worlds, listed here once it exists: src, the sound under it, and which trait it shows.
-export const FILMED = {};
-const old = Object.fromEntries([...ONE, ...WORLDS_2, ...NEW_WORLDS.map((w) => ({ ...w, clips: FILMED[w.id] ?? [] })), ...MORE_WORLDS].map((w) => [w.id, w.id === 'twoash' ? { ...w, clips: [{ ...w.clips[0], trait: 1 }] } : w]));
+export const FILMED = {
+  morrow: [{ src: 'morrow-1', snd: 'boreas-1', trait: 0 }, { src: 'morrow-2', snd: 'cinder-1', trait: 1 }, { src: 'morrow-3', snd: 'vesper-3', trait: 2 }],
+  helion: [{ src: 'helion-1', snd: 'boreas-1', trait: 1 }, { src: 'helion-2', snd: 'cinder-1', trait: 0 }],
+  thalor: [{ src: 'thalor-1', snd: 'vesper-2', trait: 0 }, { src: 'thalor-2', snd: 'cinder-2', trait: 1 }],
+};
+// A second clip for two common worlds whose first one Brian has seen.
+export const SECOND = { twolight: { src: 'light-2', snd: 'boreas-2', trait: 1 }, twogate: { src: 'gate-2', snd: 'vesper-3', trait: 1 } };
+const old = Object.fromEntries([...ONE, ...WORLDS_2.map((w) => SECOND[w.id] ? { ...w, clips: [...w.clips, SECOND[w.id]] } : w), ...NEW_WORLDS.map((w) => ({ ...w, clips: FILMED[w.id] ?? [] })), ...MORE_WORLDS].map((w) => [w.id, w.id === 'twoash' ? { ...w, clips: [{ ...w.clips[0], trait: 1 }] } : w]));
 export const ALL = Object.entries(W).map(([id, [signal, job, n, ...traits]]) => ({ ...old[id], signal, job, n, family: JOBS[job].family, traits, fx: Object.assign({}, ...traits.map((t) => t[2] ?? {})), cost: GAME.cost[old[id].rarity] }));
 export const byId = Object.fromEntries(ALL.map((w) => [w.id, w]));
 export const WORLDS = ALL.filter((w) => w.home === undefined);

@@ -26,7 +26,7 @@ export function makeReveal({ stage, sound, test, onEnd }) {
   const clipLoad = (w) => (w.clips ?? []).map((c) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; const pic = new Image(); pic.src = `./planets/clips/${c.src}.jpg`; const o = { v, ok: false, c }; fetch(`./planets/clips/${c.src}.mp4`).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { if (o.gone) return; o.url = URL.createObjectURL(b); v.src = o.url; v.load(); v.addEventListener('loadeddata', () => prime(v).then(() => { o.ok = true; }), { once: true }); }).catch(() => { v.poster = pic.src; o.ok = o.failed = true; }); return o; });
 
   function play(world, x, y, brief = false) {
-    const w = brief ? { ...world, clips: [] } : world;
+    const w = brief ? { ...world, clips: brief === 'new' ? world.clips.slice(-1) : [] } : world;
     drag = { yaw: 0, lat: 0, vy: 0, vl: 0, on: false }; const P = plan(w), clips = clipLoad(w), planet = stage.setPlanet(w);
     R = { w, P, clips, planet, t: -1.5, x: x / innerWidth - .5, y: .5 - y / innerHeight, did: {}, snd: {}, wait: 0 };
     document.body.dataset.rarity = 'unknown'; $('#reveal').hidden = false; $('#after').hidden = true; $('#skip').hidden = false; $('#traits').innerHTML = ''; $('#title').className = ''; $('#stamp').className = ''; $('#type').textContent = w.type; $('#hint').className = ''; $('#film').className = ''; $('#vids').replaceChildren(...clips.map((c) => c.v)); $('#signal').className = 'on'; $('#signal').style.cssText = `left:${x}px;top:${y}px`; $('#skip').focus({ preventScroll: true });
@@ -57,7 +57,7 @@ export function makeReveal({ stage, sound, test, onEnd }) {
       if (!T.quick && t >= P.last) once('breath', () => { $('#film').classList.add('held'); clips[n - 1].v.pause(); R.snd.clip?.stop?.(.25); R.snd.amb?.level?.(0, .3); sound.any('breath', { gain: .5 }); });
       if (!T.quick && t >= P.drop - .2) once('reroll', () => { if (!clips[n - 1].failed) clips[n - 1].v.play().catch(() => {}); });
       if (!T.quick && t >= P.drop) once('drop', () => { if (R.snd.music?.dropAt) { R.dropErr = sound.ctx.currentTime - R.snd.music.dropAt; R.dropDt = dt; } document.body.dataset.rarity = w.rarity; $('#film').classList.remove('held'); $('#film').classList.add('lit'); stamp(clips[n - 1].c.trait, true); sound.any('sting', { gain: leg ? .95 : .75 }); if (!still) { $('#flash').className = ''; void $('#flash').offsetWidth; $('#flash').className = 'go'; } if (navigator.vibrate && leg) navigator.vibrate(60); });
-      if (t >= P.drop + (T.quick ? 0 : T.land * .47)) once('orbit', () => { if (T.quick) R.snd.clip?.stop?.(.8); $('#film').className = ''; $('#stamp').className = ''; $('#title').classList.add('type', 'final'); $('#type').textContent = T.quick ? w.type : `${RARITY[w.rarity]} world`; R.snd.amb?.level?.(.35, 1.5); w.traits.forEach((_, i) => traitRow(i, !T.quick && i === w.traits.length - 1)); planet.pulse = 1; });
+      if (t >= P.drop + (T.quick ? 0 : T.land * .47)) once('orbit', () => { if (T.quick) R.snd.clip?.stop?.(.8); $('#film').className = ''; $('#stamp').className = ''; $('#title').classList.add('type', 'final'); $('#type').textContent = T.quick ? w.type : `${RARITY[w.rarity]} world`; R.snd.amb?.level?.(.35, 1.5); w.traits.forEach((_, i) => traitRow(i, !T.quick && i === clips[n - 1]?.c.trait)); planet.pulse = 1; });
     }
     if (t >= P.end && !R.finished) finish();
     // Camera and star
@@ -77,7 +77,7 @@ export function makeReveal({ stage, sound, test, onEnd }) {
   }
   function finish(skipped = false) {
     if (!R || R.finished) return; const { w, P, clips } = R; R.finished = true; R.skipped = skipped; if (skipped) { R.t = Math.max(R.t, P.end); R.snd.clip?.stop?.(.3); R.snd.music?.stop(1.2); R.musicPending = false; }
-    document.body.dataset.rarity = w.rarity; $('#sky').hidden = true; $('#signal').className = ''; $('#film').className = ''; $('#stamp').className = ''; $('#hint').className = 'on'; $('#type').textContent = w.rarity !== 'common' ? `${RARITY[w.rarity]} world` : w.type; $('#title').className = 'type final'; if ($('#traits').children.length < w.traits.length) { $('#traits').innerHTML = ''; w.traits.forEach((_, i) => traitRow(i, w.rarity !== 'common' && i === w.traits.length - 1)); }
+    document.body.dataset.rarity = w.rarity; $('#sky').hidden = true; $('#signal').className = ''; $('#film').className = ''; $('#stamp').className = ''; $('#hint').className = 'on'; $('#type').textContent = w.rarity !== 'common' ? `${RARITY[w.rarity]} world` : w.type; $('#title').className = 'type final'; if ($('#traits').children.length < w.traits.length) { $('#traits').innerHTML = ''; w.traits.forEach((_, i) => traitRow(i, w.rarity !== 'common' && i === (w.clips?.at(-1)?.trait ?? w.traits.length - 1))); }
     if (!R.snd.amb) once('light', () => amb(.4, 1.5)); else R.snd.amb.level?.(.4, 1);
     $('#skip').hidden = true; clips.forEach((c) => c.v.pause()); $('#after').hidden = false; onEnd(w);
   }

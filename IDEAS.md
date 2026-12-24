@@ -68,3 +68,13 @@ Party (`party.html`), out of scope for the test:
 - Two heroes sharing one string, each pressing for their own blows.
 - Enemies that bend the string you know: a frost that slows it, a parry that asks for one more press.
 - The more dangerous the string, the faster or stranger its rhythm, as a cursed reward.
+
+## System
+Out of scope for the wandering system (2026-12-24):
+- Real time on the map with pause, now that both systems move as one piece.
+- Something worth buying late in a game: a fourth building that changes a planet's job, or moons that carry one more.
+- Rings with a nature (hot inside, cold outside) that suit some planets, so the best ring is not only about speed and danger.
+- Planets that remember: fights survived, planets put out, a name you give it.
+- A second rival, so the rich middle is fought over from three sides.
+- Planet pairs that do something together when they share an edge.
+- Kickoff list, not built: technology tree, population, gates, more than one job per planet, anything kept between games.

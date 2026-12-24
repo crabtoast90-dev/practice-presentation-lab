@@ -257,3 +257,13 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24: Party *(my call)*: rewards are always one new attack, one longer combo (a press added to an attack you have) and one heal of a quarter of everyone's health. Levels and finisher marks carry through the run; a fallen hero returns with 30%.
 - 2026-12-24: Party *(my call)*: `strike.html` has no latency setting a player can see (it allows for delay by itself), so this page has a new one: a slider and a 12-press check in the menu.
 - 2026-12-24: Party, numbers changed after the automatic players *(my call)*: enemies got about twice their first health (fights were 2 minutes); heavy attacks were the best choice on up to 83% of turns, so quick ones hit harder and armour blocks nine tenths of them instead of three quarters; the big telegraphed blows hurt more, so stunning is worth it; the healer heals less; healing the party heals less; new attacks and longer combos hit harder, the heal reward dropped from half to a quarter.
+
+- 2026-12-24: Wandering system: Brian's rulings for the wandering system are in KellyNToast1 `prototypes/2026-12-23-system-4x/README.md`: temporary dark planets, a map half again as large, $10 of footage.
+- 2026-12-24: Wandering system: The short queue *(my call)*: never less than 0.42 s between two actions, inner ring first on a tie. The rings also start at chosen points of their lap, so an action waits at most 0.04 s and the queue is never felt.
+- 2026-12-24: Wandering system: Two sides, two colours *(my call)*: yours white, the Vanth violet, so red, blue, green and gold only ever mean a job.
+- 2026-12-24: Wandering system: The rival decides at the start of your turn, so the path you see is the one it will fly *(my call)*.
+- 2026-12-24: Wandering system: The Vanth set their rings by a simple habit (income inside, then damage, repair and shields, toughest in front) and do not look at your rings first *(my call)*: it can be read and beaten.
+- 2026-12-24: Wandering system: Fight results *(my call)*: a fight lasts at most two years (32 s); then the side with more of its walls standing wins. Spoils 12 Supply and 3 for each building knocked out. The loser falls back, and nobody can attack for 3 turns. Dark planets relight after 2.
+- 2026-12-24: Wandering system: Footage he has seen: a short globe reveal with a button for the whole film. Threshold and Vigil show only their new clip *(my call)*.
+- 2026-12-24: Wandering system: Left-over Supply counts at the end, 4 for 1 Prosperity *(my call)*, so saving is weak but not nothing.
+- 2026-12-24: Wandering system: The page is called The Wandering Star *(my call)*.
