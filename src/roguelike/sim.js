@@ -43,7 +43,7 @@ export const actor = (s) => s.units.reduce((a, u) => (u.hp > 0 && (!a || u.next 
 export const mastered = (D, u, id, drill = u.drill || 1) => id !== 'finisher' && !!D.mastered[id] && rankOf(D, u, id, drill) >= D.rank.master;
 export const attackOf = (D, u, id) => (id === 'finisher' ? D.finishers[u.id] : mastered(D, u, id) ? D.mastered[id] : D.attacks[id]);
 export const rankOf = (D, u, id, drill = 1) => (id === 'finisher' ? 1 : Math.min(D.rank.max, 1 + D.rank.at.filter((n) => (u.lands[id] || 0) >= Math.ceil(n * drill)).length + (u.trained?.[id] || 0)));
-export const powerOf = (D, u, id, drill = 1) => 1 + D.rank.step * (rankOf(D, u, id, drill) - 1);
+export const powerOf = (D, u, id, drill = 1) => id === 'finisher' ? 1 + D.finRank * u.slots.reduce((n, a) => n + (a ? rankOf(D, u, a, drill) - 1 : 0), 0) : 1 + D.rank.step * (rankOf(D, u, id, drill) - 1);
 export const costOf = (D, id) => (id === 'finisher' || D.heroes[D.attacks[id].hero].blood ? 0 : D.focus.cost[D.attacks[id].kind] || 0);
 export const bloodOf = (D, u, id) => (id === 'finisher' || !D.heroes[u.id].blood ? 0 : Math.round((D.heroes[u.id].blood[D.attacks[id].kind] || 0) * u.max));
 export const optionsOf = (D, s, u) => [...u.slots, ...(s.finishers && u.marks >= D.meter ? ['finisher'] : [])];

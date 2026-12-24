@@ -1,0 +1,77 @@
+[
+ {
+  "out": "hero/roguelike/scenes-0",
+  "note": "six event pictures, sheet 1",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same painted pixel-art look and soft storybook light. Make one sheet of exactly six separate small scenes on an even grid of 3 columns and 2 rows, read left to right, top to bottom, each cell the same size, filled edge to edge, separated by thin straight pure black lines. Each scene is a wide establishing picture with its subject in the middle and calm edges. 1: an old grey swordsman sitting on a low stone wall by a road, a sheathed sword across his knees, evening light. 2: a small dark stone shrine niche in a forest with a bronze bowl and something golden shining inside, red candles. 3: a worried trader beside an empty wooden cart on a road, one locked chest left on it. 4: an empty training yard with straw dummies, wooden posts and a rack of swords, morning mist. 5: a beautiful sword stuck upright in a mossy stone, humming with violet light, a dark path. 6: a travelling theatre wagon with an open stage, colourful cloths, drums and paper lanterns at dusk. No text, no letters, no numbers, no frames inside the scenes.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "output_format": "png",
+   "image_size": {
+    "width": 2304,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/scenes-1",
+  "note": "six event pictures, sheet 2",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same painted pixel-art look and soft storybook light. Make one sheet of exactly six separate small scenes on an even grid of 3 columns and 2 rows, read left to right, top to bottom, each cell the same size, filled edge to edge, separated by thin straight pure black lines. Each scene is a wide establishing picture with its subject in the middle and calm edges. 1: an old fairground after closing with a tall strength-tester tower with a bell on top and a big mallet, string lights. 2: a man in a wide hat sitting at a small table by the road, one playing card in his hand, a stack of gold coins. 3: a deep old stone well seen from the edge, coins glittering far below in blue light. 4: a strong woman blacksmith beside an anvil on a sledge, a glowing hammer, sparks, open hills. 5: a steaming turquoise hot spring between tall rocks, lanterns, nobody there. 6: an old battlefield with rusty swords, broken shields and torn banners in tall grass, crows on a spear. No text, no letters, no numbers, no frames inside the scenes.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "output_format": "png",
+   "image_size": {
+    "width": 2304,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/scenes-2",
+  "note": "six event pictures, sheet 3",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same painted pixel-art look and soft storybook light. Make one sheet of exactly six separate small scenes on an even grid of 3 columns and 2 rows, read left to right, top to bottom, each cell the same size, filled edge to edge, separated by thin straight pure black lines. Each scene is a wide establishing picture with its subject in the middle and calm edges. 1: a field healer's tent with bandages, bottles and a small lamp, an old healer grinding herbs. 2: three other adventurers standing on a road facing the viewer, arms folded, friendly but wary, sunset behind. 3: a farm on a hill with black smoke rising, small figures of bandits carrying sacks. 4: two tall stone statues on either side of a path, one holding out an empty open hand, the other holding a glowing golden orb. 5: a red fox sitting on a forest path with a golden ring in its mouth. 6: a rope bridge of old planks over a gorge with a very large bearded toll collector standing in front of it. No text, no letters, no numbers, no frames inside the scenes.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "output_format": "png",
+   "image_size": {
+    "width": 2304,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/scenes-3",
+  "note": "six event pictures, sheet 4",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same painted pixel-art look and soft storybook light. Make one sheet of exactly six separate small scenes on an even grid of 3 columns and 2 rows, read left to right, top to bottom, each cell the same size, filled edge to edge, separated by thin straight pure black lines. Each scene is a wide establishing picture with its subject in the middle and calm edges. 1: a ring of glowing blue and red mushrooms on a dark forest floor. 2: a drowned chapel, water on the floor reflecting coloured windows, a bell rope hanging in the middle. 3: a crooked witch's hut on stilts in a swamp with a washing line of hoods, bones and socks, one shining belt. 4: a tall ornate mirror in a dark burnt hall, a red shadow of a warrior standing inside the glass. 5: a burnt library, one single intact shelf of golden books among black ruins. 6: a tired guard in black armour without a helmet eating bread alone on castle steps, his helmet beside him. No text, no letters, no numbers, no frames inside the scenes.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "output_format": "png",
+   "image_size": {
+    "width": 2304,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/scenes-4",
+  "note": "six event pictures, sheet 5",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same painted pixel-art look and soft storybook light. Make one sheet of exactly six separate small scenes on an even grid of 3 columns and 2 rows, read left to right, top to bottom, each cell the same size, filled edge to edge, separated by thin straight pure black lines. Each scene is a wide establishing picture with its subject in the middle and calm edges. 1: a stone fountain in a castle court pouring glowing embers instead of water. 2: a ruined ballroom with ghostly grey dancers and an orchestra made of ash, one partner holding out a hand. 3: a merchant's covered stall by the road full of potions, trinkets and weapons, warm lantern light. 4: a campfire at night under big stars with bedrolls and a cooking pot, tall trees. 5: an old iron-bound treasure chest half open in a ruin, golden light spilling out. 6: sunrise over a black castle, the dark sky breaking open, gold light on the towers, birds. No text, no letters, no numbers, no frames inside the scenes.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "output_format": "png",
+   "image_size": {
+    "width": 2304,
+    "height": 1024
+   }
+  }
+ }
+]

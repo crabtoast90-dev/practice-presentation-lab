@@ -789,5 +789,39 @@ date | service | what | credits | running credits
 2026-12-24 | fal | Timed-press roguelike, call 140: arrows hit effect (Nano Banana 3) | $0.107 | this test $4.02 · fal ~$63.21
 2026-12-24 | fal | Timed-press roguelike, call 141: wings hit effect (Nano Banana 3) | $0.078 | this test $4.09 · fal ~$63.28
 2026-12-24 | fal | Timed-press roguelike, call 142: spear hit effect (Nano Banana 3) | $0.079 | this test $4.17 · fal ~$63.36
+2026-12-24 | fal | Timed-press roguelike, call 143: crosscut hit effect (Nano Banana 3) | $0.073 | this test $4.25 · fal ~$63.44
+2026-12-24 | fal | Timed-press roguelike, call 144: needle hit effect (Nano Banana 3) | $0.067 | this test $4.31 · fal ~$63.50
+2026-12-24 | fal | Timed-press roguelike, call 145: cleave hit effect (Nano Banana 3) | $0.074 | this test $4.39 · fal ~$63.58
+2026-12-24 | fal | Timed-press roguelike, call 146: knives hit effect (Nano Banana 3) | $0.085 | this test $4.47 · fal ~$63.66
+2026-12-24 | fal | Timed-press roguelike, call 147: charge hit effect (Nano Banana 3) | $0.078 | this test $4.55 · fal ~$63.74
+2026-12-24 | fal | Timed-press roguelike, call 148: riposte hit effect (Nano Banana 3) | $0.081 | this test $4.63 · fal ~$63.82
+2026-12-24 | fal | Timed-press roguelike, call 149: flurry hit effect (Nano Banana 3) | $0.092 | this test $4.72 · fal ~$63.91
+2026-12-24 | fal | Timed-press roguelike, call 150: vanish hit effect (Nano Banana 3) | $0.067 | this test $4.79 · fal ~$63.98
+2026-12-24 | fal | Timed-press roguelike, call 151: fireflower hit effect (Nano Banana 3) | $0.071 | this test $4.86 · fal ~$64.05
+2026-12-24 | fal | Timed-press roguelike, call 152: candle hit effect (Nano Banana 3) | $0.072 | this test $4.93 · fal ~$64.12
+2026-12-24 | fal | Timed-press roguelike, call 153: crescent hit effect (Nano Banana 3) | $0.075 | this test $5.01 · fal ~$64.20
+2026-12-24 | fal | Timed-press roguelike, call 154: fangs hit effect (Nano Banana 3) | $0.093 | this test $5.10 · fal ~$64.29
+2026-12-24 | fal | Timed-press roguelike, call 155: pin hit effect (Nano Banana 3) | $0.079 | this test $5.18 · fal ~$64.37
+2026-12-24 | fal | Timed-press roguelike, call 156: hearth hit effect (Nano Banana 3) | $0.082 | this test $5.26 · fal ~$64.45
+2026-12-24 | fal | Timed-press roguelike, call 157: hammer hit effect (Nano Banana 3) | $0.074 | this test $5.34 · fal ~$64.53
+2026-12-24 | fal | Timed-press roguelike, call 158: arrowhit hit effect (Nano Banana 3) | $0.086 | this test $5.42 · fal ~$64.61
+2026-12-24 | fal | Timed-press roguelike, call 159: chimes hit effect (Nano Banana 3) | $0.084 | this test $5.51 · fal ~$64.70
+2026-12-24 | fal | Timed-press roguelike, call 160: forge hit effect (Nano Banana 3) | $0.087 | this test $5.59 · fal ~$64.78
+2026-12-24 | fal | Timed-press roguelike, call 161: sunrise hit effect (Nano Banana 3) | $0.083 | this test $5.68 · fal ~$64.87
+2026-12-24 | fal | Timed-press roguelike, call 162: heart hit effect (Nano Banana 3) | $0.095 | this test $5.77 · fal ~$64.96
+2026-12-24 | fal | Timed-press roguelike, call 163: dome hit effect (Nano Banana 3) | $0.085 | this test $5.86 · fal ~$65.05
+2026-12-24 | fal | Timed-press roguelike, call 164: pages hit effect (Nano Banana 3) | $0.085 | this test $5.94 · fal ~$65.13
+2026-12-24 | fal | Timed-press roguelike, call 165: cutpurse enemy sheet (Nano Banana 3) | $0.077 | this test $6.02 · fal ~$65.21
+2026-12-24 | fal | Timed-press roguelike, call 166: hexer enemy sheet (Nano Banana 3) | $0.077 | this test $6.09 · fal ~$65.28
+2026-12-24 | fal | Timed-press roguelike, call 167: gilded enemy sheet (Nano Banana 3) | $0.078 | this test $6.17 · fal ~$65.36
+2026-12-24 | fal | Timed-press roguelike, call 168: boar enemy sheet (Nano Banana 3) | $0.070 | this test $6.24 · fal ~$65.43
+2026-12-24 | fal | Timed-press roguelike, call 169: warden enemy sheet (Nano Banana 3) | $0.078 | this test $6.32 · fal ~$65.51
+2026-12-24 | fal | Timed-press roguelike, call 170: archer enemy sheet (Nano Banana 3) | $0.078 | this test $6.40 · fal ~$65.59
+2026-12-24 | fal | Timed-press roguelike, call 171: mender enemy sheet (Nano Banana 3) | $0.080 | this test $6.48 · fal ~$65.67
+2026-12-24 | fal | Timed-press roguelike, call 172: six event pictures, sheet 5 (Nano Banana 3) | $0.068 | this test $6.55 · fal ~$65.74
+2026-12-24 | fal | Timed-press roguelike, call 173: six event pictures, sheet 4 (Nano Banana 3) | $0.068 | this test $6.61 · fal ~$65.80
+2026-12-24 | fal | Timed-press roguelike, call 174: six event pictures, sheet 1 (Nano Banana 3) | $0.068 | this test $6.68 · fal ~$65.87
+2026-12-24 | fal | Timed-press roguelike, call 175: six event pictures, sheet 2 (Nano Banana 3) | $0.074 | this test $6.76 · fal ~$65.95
+2026-12-24 | fal | Timed-press roguelike, call 176: six event pictures, sheet 3 (Nano Banana 3) | $0.079 | this test $6.84 · fal ~$66.03
 
 **Totals:** fal ~$59.81 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$76.87 plus the unpriced Atlas calls. The 3D grid fight (2026-12-24) has its own $5 cap, no call over $1, and used $0.14 of it in 54 calls, all sound effects. The timed-press act (2026-12-24) has its own $10 cap and used $0.31 of it in 45 calls. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.
