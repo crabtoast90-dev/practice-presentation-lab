@@ -1,0 +1,19 @@
+{
+ "unit": "priest-finisher",
+ "stand": 92,
+ "pixel": true,
+ "colours": 56,
+ "anims": {
+  "finisher": {
+   "sheets": [
+    "hero/roguelike/priest-finisher-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "ms": 100,
+   "height": 386.40000000000003,
+   "pitch": 4.2,
+   "align": "feet"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "unit": "priest-heavy",
+ "stand": 103,
+ "pixel": true,
+ "colours": 56,
+ "anims": {
+  "heavy": {
+   "sheets": [
+    "hero/roguelike/priest-heavy-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 412.0,
+   "pitch": 4.0,
+   "align": "feet"
+  }
+ }
+}

@@ -1,0 +1,106 @@
+[
+ {
+  "out": "hero/roguelike/bg-marsh",
+  "note": "marsh backdrop",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: same painted pixel-art look, same viewing angle and same height of the ground. Paint a different place, a background for a side-view fighting scene: a wide misty marsh at dusk: a broad flat bank of trodden mossy ground across the whole lower half, dark still water and leaning dead trees behind, hanging lanterns far off, green and violet evening light. The ground is seen slightly from above, open and empty so fighters can stand anywhere on it. No people, no creatures, no text, no frame.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ },
+ {
+  "out": "hero/roguelike/bg-wood",
+  "note": "wood backdrop",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: same painted pixel-art look, same viewing angle and same height of the ground. Paint a different place, a background for a side-view fighting scene: an ancient drowned forest: a broad flat floor of roots and wet stone across the whole lower half, giant mossy trunks and shafts of pale green light behind, glowing mushrooms. The ground is seen slightly from above, open and empty so fighters can stand anywhere on it. No people, no creatures, no text, no frame.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ },
+ {
+  "out": "hero/roguelike/bg-ferry",
+  "note": "ferry backdrop",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: same painted pixel-art look, same viewing angle and same height of the ground. Paint a different place, a background for a side-view fighting scene: a foggy river landing at night: a broad flat wooden and stone quay across the whole lower half, black water, a long boat, a row of pale blue lamps in the fog. The ground is seen slightly from above, open and empty so fighters can stand anywhere on it. No people, no creatures, no text, no frame.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ },
+ {
+  "out": "hero/roguelike/bg-antlers",
+  "note": "antlers backdrop",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: same painted pixel-art look, same viewing angle and same height of the ground. Paint a different place, a background for a side-view fighting scene: the forest king's hall under a colossal hollow tree: a broad flat floor of packed earth and old bronze shields across the whole lower half, a throne of antlers far behind, warm fires among huge roots. The ground is seen slightly from above, open and empty so fighters can stand anywhere on it. No people, no creatures, no text, no frame.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ },
+ {
+  "out": "hero/roguelike/bg-ashfield",
+  "note": "ashfield backdrop",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: same painted pixel-art look, same viewing angle and same height of the ground. Paint a different place, a background for a side-view fighting scene: a burnt plain under a dark red sky: a broad flat ground of grey ash and cracked stone across the whole lower half, ruined black towers and falling embers behind. The ground is seen slightly from above, open and empty so fighters can stand anywhere on it. No people, no creatures, no text, no frame.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ },
+ {
+  "out": "hero/roguelike/bg-gate",
+  "note": "gate backdrop",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: same painted pixel-art look, same viewing angle and same height of the ground. Paint a different place, a background for a side-view fighting scene: the gate of a black castle: a broad flat paved courtyard across the whole lower half, tall iron gates, torn banners and braziers behind, orange sparks in the night air. The ground is seen slightly from above, open and empty so fighters can stand anywhere on it. No people, no creatures, no text, no frame.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ },
+ {
+  "out": "hero/roguelike/bg-gallery",
+  "note": "gallery backdrop",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: same painted pixel-art look, same viewing angle and same height of the ground. Paint a different place, a background for a side-view fighting scene: a long royal gallery in a burnt palace: a broad flat checkered stone floor across the whole lower half, cracked tall mirrors and violet candlelight behind. The ground is seen slightly from above, open and empty so fighters can stand anywhere on it. No people, no creatures, no text, no frame.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ },
+ {
+  "out": "hero/roguelike/bg-throne",
+  "note": "throne backdrop",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: same painted pixel-art look, same viewing angle and same height of the ground. Paint a different place, a background for a side-view fighting scene: the throne room of the Ashen Queen: a broad flat dark marble floor across the whole lower half, a high black throne on steps far behind, a huge round window with a burning orange eclipse, drifting embers. The ground is seen slightly from above, open and empty so fighters can stand anywhere on it. No people, no creatures, no text, no frame.",
+   "image_urls": [
+    "file:public/backdrops/1b-ground.webp"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ }
+]

@@ -1,0 +1,115 @@
+{
+ "unit": "wisp",
+ "stand": 77,
+ "pixel": true,
+ "colours": 56,
+ "anims": {
+  "idle": {
+   "sheets": [
+    "hero/roguelike/wisp-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "cells": [
+    0,
+    1
+   ],
+   "ms": 520,
+   "hit": null,
+   "loop": true,
+   "height": 394.24,
+   "pitch": 5.12,
+   "align": "mass"
+  },
+  "attack": {
+   "sheets": [
+    "hero/roguelike/wisp-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "cells": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "ms": 90,
+   "hit": 2,
+   "loop": false,
+   "height": 394.24,
+   "pitch": 5.12,
+   "align": "mass"
+  },
+  "special": {
+   "sheets": [
+    "hero/roguelike/wisp-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "cells": [
+    6,
+    7,
+    5
+   ],
+   "ms": 90,
+   "hit": 1,
+   "loop": false,
+   "height": 394.24,
+   "pitch": 5.12,
+   "align": "mass"
+  },
+  "cast": {
+   "sheets": [
+    "hero/roguelike/wisp-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "cells": [
+    8,
+    9
+   ],
+   "ms": 200,
+   "hit": 1,
+   "loop": false,
+   "height": 394.24,
+   "pitch": 5.12,
+   "align": "mass"
+  },
+  "flinch": {
+   "sheets": [
+    "hero/roguelike/wisp-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "cells": [
+    10,
+    11
+   ],
+   "ms": 130,
+   "hit": null,
+   "loop": false,
+   "height": 394.24,
+   "pitch": 5.12,
+   "align": "mass"
+  },
+  "defeat": {
+   "sheets": [
+    "hero/roguelike/wisp-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "cells": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "ms": 130,
+   "hit": null,
+   "loop": false,
+   "height": 394.24,
+   "pitch": 5.12,
+   "align": "mass"
+  }
+ }
+}
