@@ -29,4 +29,5 @@ for k, (src, ramp) in HUE.items():
         l = np.clip((c[..., :3] @ [0.3, 0.55, 0.15]) / 255, 0, 1); l = l ** 0.8 * 3
         for i in range(3): c[..., i] = np.interp(l, range(4), R[:, i])
     save(k, cs, kinds[src], HIT[src])
+F['pillar']['hit'], F['quake']['hit'], F['ice']['hit'] = 3, 2, 3   # older sheets, used as whole hits too
 json.dump(F, open(p, 'w'))
