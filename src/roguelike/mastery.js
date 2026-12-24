@@ -60,6 +60,18 @@ export const MASTERY = {
   dawn: ['The blessing is three times as strong instead', { blessx: 3 }, 'The blessing it leaves is three times as strong'],
   psalm: ['Land it all: they lose their next turn', { stun: true }],
   mercy: ['Heals everyone for a fifth of the damage instead', { mercy: 0.2 }, 'Heals everyone for a fifth of the damage it does'],
+  giant: ['Up to 120% stronger instead', { hale: 1.2 }, 'Up to 120% stronger, the healthier he is'],
+  decree: ['Everyone gains 1 Focus too', { rally: 1 }],
+  moth: ['8 more on her streak instead', { streaky: 8 }, 'Land it all: 8 more on her streak'],
+  petals: ['Every perfect press strikes twice more', { replay: 2 }, 'Land it all: every perfect press strikes twice more'],
+  dragon: ['Sets them all on fire on every perfect press', { ignite: 18 }],
+  nova: ['Half the damage also hits every other enemy', { spread: 0.5 }],
+  stag: ['8 health for each mark instead', { stag: 8 }, 'Land it all: everyone gets back 8 health for each mark on them'],
+  falcon: ['A perfect release leaves one more mark', { mark: 1 }],
+  fist: ['Each press takes 4% instead', { rend: 0.04 }, 'Each press also takes 4% of their full health'],
+  lion: ['Everyone\u2019s next attack hits 35% harder instead', { embolden: 0.35 }, 'Land it all: everyone\u2019s next attack hits 35% harder'],
+  angel: ['They stand up with half their health instead', { raise: 0.5 }, 'Heals the whole party. Land it all: a fallen hero stands up with half their health'],
+  stars: ['Every perfect press makes it 60% harder', { stars: 0.6 }, 'Every perfect press makes the last blow 60% harder'],
 };
 // what an attack does, in words, for the cards
 export const ruleOf = (a, id, isMastered) => { const m = MASTERY[id]; return !isMastered || !m ? a.what : m[2] ? `<i class="mst">\u2605 ${m[2]}</i>` : `${a.what}<i class="mst">\u2605 ${m[0]}</i>`; };

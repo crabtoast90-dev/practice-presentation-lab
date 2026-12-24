@@ -181,3 +181,15 @@
 {"out": "hero/roguelike/drummer-a1", "note": "drummer enemy sheet", "usd": 0.08968644, "usage": {"input_tokens": 1584, "output_text_tokens": 3128, "output_image_tokens": 1680, "cost": 0.08968644}, "secs": 24}
 {"out": "hero/roguelike/scenes-6", "note": "six event pictures, sheet 7", "usd": 0.078626049, "usage": {"input_tokens": 1381, "output_text_tokens": 1915, "output_image_tokens": 1680, "cost": 0.078626049}, "secs": 26}
 {"out": "hero/roguelike/scenes-5", "note": "six event pictures, sheet 6", "usd": 0.086370876, "usage": {"input_tokens": 1385, "output_text_tokens": 2792, "output_image_tokens": 1680, "cost": 0.086370876}, "secs": 31}
+{"out": "hero/roguelike/fx-petals-a1", "note": "petals hit effect", "usd": 0.073552848, "usage": {"input_tokens": 1341, "output_text_tokens": 1348, "output_image_tokens": 1680, "cost": 0.073552848}, "secs": 17}
+{"out": "hero/roguelike/fx-nova-a1", "note": "nova hit effect", "usd": 0.078403728, "usage": {"input_tokens": 1350, "output_text_tokens": 1896, "output_image_tokens": 1680, "cost": 0.078403728}, "secs": 26}
+{"out": "hero/roguelike/fx-falcon-a1", "note": "falcon hit effect", "usd": 0.082926393, "usage": {"input_tokens": 1358, "output_text_tokens": 2407, "output_image_tokens": 1680, "cost": 0.082926393}, "secs": 29}
+{"out": "hero/roguelike/fx-stag-a1", "note": "stag hit effect", "usd": 0.082321134, "usage": {"input_tokens": 1360, "output_text_tokens": 2338, "output_image_tokens": 1680, "cost": 0.082321134}, "secs": 29}
+{"out": "hero/roguelike/fx-giant-a1", "note": "giant hit effect", "usd": 0.085536228, "usage": {"input_tokens": 1372, "output_text_tokens": 2700, "output_image_tokens": 1680, "cost": 0.085536228}, "secs": 32}
+{"out": "hero/roguelike/fx-crown-a1", "note": "crown hit effect", "usd": 0.076836753, "usage": {"input_tokens": 1367, "output_text_tokens": 1715, "output_image_tokens": 1680, "cost": 0.076836753}, "secs": 33}
+{"out": "hero/roguelike/fx-dragon-a1", "note": "dragon hit effect", "usd": 0.092426997, "usage": {"input_tokens": 1362, "output_text_tokens": 3483, "output_image_tokens": 1680, "cost": 0.092426997}, "secs": 33}
+{"out": "hero/roguelike/fx-butterfly-a1", "note": "butterfly hit effect", "usd": 0.095545062, "usage": {"input_tokens": 1334, "output_text_tokens": 3842, "output_image_tokens": 1680, "cost": 0.095545062}, "secs": 41}
+{"out": "hero/roguelike/fx-lion-a1", "note": "lion hit effect", "usd": 0.073953402, "usage": {"input_tokens": 1358, "output_text_tokens": 1390, "output_image_tokens": 1680, "cost": 0.073953402}, "secs": 18}
+{"out": "hero/roguelike/fx-fist-a1", "note": "fist hit effect", "usd": 0.095260938, "usage": {"input_tokens": 1373, "output_text_tokens": 3802, "output_image_tokens": 1680, "cost": 0.095260938}, "secs": 33}
+{"out": "hero/roguelike/fx-stars-a1", "note": "stars hit effect", "usd": 0.089995383, "usage": {"input_tokens": 1354, "output_text_tokens": 3209, "output_image_tokens": 1680, "cost": 0.089995383}, "secs": 32}
+{"out": "hero/roguelike/fx-angel-a1", "note": "angel hit effect", "usd": 0.088326063, "usage": {"input_tokens": 1368, "output_text_tokens": 3017, "output_image_tokens": 1680, "cost": 0.088326063}, "secs": 32}
