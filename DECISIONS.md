@@ -179,3 +179,5 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24: Planet reveal *(my call)*: on a phone held upright the clips fill the top two thirds and the words sit below them.
 - 2026-12-24: Planet reveal *(my call)*: the ruin is one broken ring five kilometres across, standing in the sea, and its mark can be found on the globe.
 - 2026-12-24: Planet reveal *(my call)*: the atlas can replay any reveal, so nothing seen once is lost.
+- 2026-12-23: Brian on the Strike page: "I want all the polish going to direction G, you don't need to polish or even keep the other gameplay directions". The picker shows only G and H. The older versions still open by link, because the results page points at them *(my call)*.
+- 2026-12-24: Strike H *(my call)*: the win banner sits low and covers the kneeling loser rather than the winner's face; waiting fighters sway less than one degree, so it reads as breathing and not as rocking.

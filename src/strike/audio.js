@@ -81,7 +81,7 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
     if (silent) { loaded = true; return; }
     meta = await (await fetch('strike/audio/sounds.json')).json();
     const sfx = await (await fetch('audio/sfx.json')).json();
-    const jobs = Object.keys(meta.files).map((n) => [n, `strike/audio/${n}.mp3`, true]);
+    const jobs = Object.keys(meta.files).filter((n) => !PARTS.includes(n)).map((n) => [n, `strike/audio/${n}.mp3`, true]);
     for (const [n, id] of Object.entries(SFX)) sfx[id].forEach((t, i) => jobs.push([`${n}_${i}`, t.file, false]));
     let done = 0;
     await Promise.all(jobs.map(async ([n, url, marked]) => {
@@ -90,16 +90,23 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
       buf[n] = { b, off: marked ? start(b) : lead(b), midi: meta.files[n]?.midi };
       progress(++done / jobs.length);
     }));
-    chorusLoop(); loaded = true;
+    loaded = true;
   }
+  // the battle track is 2 MB that only versions A to C play: fetched when one of them is picked, or once everything else is in
+  const loadBand = () => (packs.band ??= (async () => {
+    if (!silent) { await Promise.all(PARTS.map(async (n) => { const r = await fetch(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await r.arrayBuffer()); buf[n] = { b, off: start(b), midi: meta.files[n]?.midi }; })); chorusLoop(); }
+    got.add('band');
+  })().catch((e) => { packs.band = null; throw e; }));
   // her electronic sounds come after the page is ready, so they cost the first load nothing: the hits, then the song a version needs
   const packOf = (v) => ({ F: 'song', G: 'long', H: 'long' })[v] || 'stems';
+  let songIn = 0; // how much of the long song has arrived, 0 to 1
+  async function counted(r) { const all = +r.headers.get('content-length') || 0, rd = r.body?.getReader(); if (!rd) return r.arrayBuffer(); const parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; if (all) songIn = Math.min(1, n / all); } songIn = 1; const o = new Uint8Array(n); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o.buffer; }
   const loadPack = (pack) => (packs[pack] ??= (async () => {
     if (!silent) { const m = await (await fetch('strike/audio/sounds2.json')).json(), kind = (f) => f.pack || (f.loop ? 'stems' : 'hit');
-      await Promise.all(Object.keys(m.files).filter((n) => kind(m.files[n]) === pack).map(async (n) => { const r = await fetch(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await r.arrayBuffer()); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
+      await Promise.all(Object.keys(m.files).filter((n) => kind(m.files[n]) === pack).map(async (n) => { const r = await fetch(`strike/audio/${n}.mp3`); if (!r.ok) throw new Error(`sound failed to load: ${n} (${r.status})`); const b = await ac.decodeAudioData(await (pack === 'long' ? counted(r) : r.arrayBuffer())); buf[n] = { b, off: start(b), midi: m.files[n].midi, loop: m.files[n].loop }; })); }
     got.add(pack);
   })().catch((e) => { packs[pack] = null; throw e; }));
-  const loadOwn = (v) => Promise.all([loadPack('hit'), loadPack(packOf(v)), ...(v === 'H' ? [loadPack('polish')] : [])]);
+  const loadOwn = (v) => 'ABC'.includes(v) ? loadBand() : Promise.all([loadPack('hit'), loadPack(packOf(v)), ...(v === 'H' ? [loadPack('polish')] : [])]);
   // round 2's battle loop: only the two chorus sections, joined end to end, so strings and brass are always there to bring out
   function chorusLoop() {
     for (const p of PARTS) { const { b, off } = buf[p], r = b.sampleRate, n = Math.round(8 * bar * r), f = Math.round(0.01 * r), o = ac.createBuffer(b.numberOfChannels, 2 * n + f, r), from = S.chorusBars.map((k) => Math.round((off + k * bar) * r));
@@ -202,7 +209,7 @@ export function createAudio(D, { silent, clock, P = { on: () => false, changed()
   }
   function unduck(at = 0) { const t = Math.max(at, aNow()); log.push({ name: 'unduck', t: +t.toFixed(4), ms: +(t * 1000 - (K ?? 0) * 1000).toFixed(1) }); if (silent) return; duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(1, t, 0.004); }
   return {
-    load, loadOwn, unduck, shine, windDown, drop, answer, jump, ownReady: (v) => silent || (got.has('hit') && got.has(packOf(v)) && (v !== 'H' || got.has('polish'))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
+    fresh() { readings.length = 0; }, get live() { return silent || ac.state === 'running'; }, get songIn() { return songIn; }, load, loadOwn, unduck, shine, windDown, drop, answer, jump, ownReady: (v) => silent || ('ABC'.includes(v) ? got.has('band') : got.has('hit') && got.has(packOf(v)) && (v !== 'H' || got.has('polish'))), sync, play, note, cancel, songAt, nextBar, playFrom, stopSong, mix, duck, toAudio, toHeard, lagMs, log, bar, beat,
     now: aNow,
     async unlock() { if (!silent && ac.state !== 'running') await ac.resume(); },
     pause() { if (!silent) ac.suspend(); }, resume() { readings.length = 0; if (!silent) ac.resume(); },

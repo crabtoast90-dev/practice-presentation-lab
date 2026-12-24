@@ -86,7 +86,8 @@ Can the drawn-frame recipe make animal units that clear 4.0, across five body sh
   - [x] A the press, B sound balance, C the build and the drop (rounds 1 to 3).
   - [ ] Brian scores H (G is 4.7).
   - [x] D help for a first-time player (round 4).
-  - [ ] E phone and performance, F small visual finish.
+  - [x] E phone and performance (round 5).
+  - [x] F small visual finish (round 6).
 - [ ] **T4. Tag team, second try (proposed 2026-12-23, after T3).** One song written as parts that share one drum kit, one bass and one set of chords, with a separate lead for each fighter, and only one lead playing at a time. The parts are written as actual notes, not generated audio, so every pairing can be checked exactly, note by note, for clashes, crowded pitch ranges and rhythm before it reaches Brian; an AI listener is a rough extra opinion at most (Brian, 2026-12-23).
 
 ## Rhythm fight, first playable (Brian, 2026-12-23)

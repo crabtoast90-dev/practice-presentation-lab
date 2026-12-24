@@ -156,7 +156,9 @@ STRIKE.polish = {
   mix: { foe: 0.5, miss: 0.6, dip: { to: 0.74, holdMs: 70, backMs: 150 } }, // her sounds and the miss, against version G; the song's lean under a press
   build: { push: 0.05, snap: 5, dark: 0.7 },                 // riding the build: the camera's push on each beat, how fast it lets go, how dark the field gets
   drop: { clear: 0.9 },                                      // how much of the light is kept off the hero at a finisher
-  enemy: { push: 1.7, last: 1.15, lastTall: 0.6, lean: 9, squash: 0.12, break: 0.5 }, // her flinch against version G, and the shatter one beat after a drop; lastTall: on an upright phone there is less room behind her
+  enemy: { push: 1.7, last: 1.15, lastTall: 0.3, lean: 9, squash: 0.12, break: 0.5 }, // her flinch against version G, and the shatter one beat after a drop; lastTall: on an upright phone there is less room behind her
+  steady: { frames: 10, slowMs: 25, share: 0.25, step: 0.7, least: 0.49 }, // effects drawn with fewer dots once a quarter of the frames in one burst of effects come late
+  idle: { sway: 0.9 },                                       // degrees each figure leans while waiting, over two bars
   // what a repeated phrase wears, in turn. thin = the low end stays out for the first bars; hat / ohat / clap = beats inside a bar
   loops: { looks: {
     hats: { ohat: [0.5, 1.5, 2.5, 3.5], air: 3 },

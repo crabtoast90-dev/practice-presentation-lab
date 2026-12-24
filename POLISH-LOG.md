@@ -1,12 +1,13 @@
 # Polish log: Strike version H
 
-## Handoff (kept current, last updated at the end of round 4, 2026-12-23)
+## Handoff (kept current, last updated at the end of round 6, 2026-12-24 00:45 UTC)
 
 **The rule for this file (Brian, 2026-12-23, replacing rule 9):** memory compression is not a reason to stop. Keep this handoff current and update it at the end of every round. After a compression, re-read this handoff, the ground rules in `prototypes/2026-12-23-strike-polish/KICKOFF.md` in KellyNToast1, and `RULES.md` there, then start the next round. Stop only when the worthwhile polish runs out (rule 8), the 8 hours are up (about 05:50 UTC on 2026-12-24), or something cannot be worked around. Do not wait for a score: Brian scores whatever is live at the end.
 
-- **Done and live:** rounds 1 to 4, backlog A, B, C and D.
+- **Done and live:** rounds 1 to 6, backlog A to F.
 - **In progress:** nothing half-built.
-- **Next:** round 5, E (H in real time: load, dropped frames at the drop, sound after the first touch, phone layouts), then F (idle motion, interface spacing, tidier version picker).
+- **Next:** round 7, a last sweep: final recordings against G, a fresh read of the code for faults, long play. Then the closing work below.
+- **Brian, 2026-12-23:** "I want all the polish going to direction G, you don't need to polish or even keep the other gameplay directions". The picker shows G and H only; A to F still open by link (`?v=D`, or `?old` for all).
 - **At the end:** update README.md and REPORT.md in that prototype folder and the Timed-press row of `prototypes/BOARD.md`; report as the kickoff says.
 
 Version H is version G plus the changes below, each behind a switch in the page's **Polish** panel. G is frozen: `node scripts/strike-same.mjs` plays the same fights in the build Brian scored and in today's, and compares sound and picture. H with every switch off must match G too.
@@ -19,6 +20,8 @@ Version H is version G plus the changes below, each behind a switch in the page'
 - **Round 2** (21:20 to 21:33 UTC): *Fresh repeats*, *Record skip*, *Start, win, loss*. $0.01 of sound effects. No reviewer for this one: it is all sound and none of us can hear, so it stands on measurements only. Live.
 - **Round 3** (21:33 to 21:50 UTC): *Build on the beat*, *Hero in the light*, *She feels it*. A blind reviewer kept H. The phone check failed once (at the drop her new knock-back took her off the edge of an upright phone); fixed with a smaller knock-back there, made after the review. Live.
 - **Round 4** (22:53 to 23:15 UTC): *Energy and build*, *First-fight tips*, *Result card* (`src/strike/hud.js`). A reviewer playing a first-timer, not told which was which, kept H: "explains better: X, by a lot". Its faults were fixed: the key's name covered her face, two tips misled, "100% perfect" after a miss. Live.
+- **Round 5** (23:15 to 00:20 UTC): *Steady phone*, faster loading, H drawn with less work, picker cut to G and H. Real-time play of H is now in the check. No blind review: nothing here is meant to be seen. Live.
+- **Round 6** (00:20 to 00:45 UTC): *Clean finish*, *Alive at rest*. A blind reviewer kept H "on every category"; three phone faults it named were fixed after the review (a grey bite in the light column, the enemy half off the screen, "Perfect!" at the edge). Live.
 
 ## Changes
 
@@ -37,6 +40,11 @@ Version H is version G plus the changes below, each behind a switch in the page'
 | Energy and build | A bigger energy meter, and once it is full a bar that fills over the last 16 beats and ends exactly at the drop. The words are "Build coming", then "Build". | Backlog D | Reviewer on G: "A small FULL... Slow to notice, and I wouldn't know what is coming"; time to the big moment: "No idea" | "Seen instantly"; read the bar as two thirds, then three quarters full | High |
 | First-fight tips | One sentence at a time about what you are doing now, and the key's name under the square, swelling as it closes and gold on the beat. Gone after one fight or on Skip. Turning the switch on again brings them back. | Backlog D | Reviewer on G's first screen: "Click one of two buttons, as a guess" | "Clear"; when to press: "Unmistakable". One doubt: a grey "SPACE" while waiting "could bait an early press" | High for a new player, no effect after the first fight |
 | Result card | Combos finished, presses perfect, drops landed, longest streak. The check plays a fight and compares all four numbers. | Backlog D | "I won with under half health. Nothing else." | Read back all four numbers | High |
+| Steady phone | If a burst of effects makes frames late, later effects are drawn with fewer dots (down to about half), changed only when nothing is on screen. If a phone takes the sound away (a call), the fight waits and your next tap brings both back on the beat. | Measured, backlog E | Frames drawn in the 0.9 s after three drops, on a phone made 4 times slower without a graphics card: 34 and 35. Sound taken away: never came back, the fight ran on without the song | 57 to 74. Sound back 5 times of 5, last press still exactly on the beat | High for the sound; high on weak devices, no effect on others |
+| Clean finish | The column of light has soft sides and a round foot. The enemy whitens less, the light keeps off her face a little, and the big number stands beside her (over her head on a phone). The win banner and result card sit low, so both faces are free. | Backlog F and three reviewers in a row | Blind reviewer: "stacked hard-edged rectangles with a flat, cut-off bottom", "banner over the hero's head" | "Keeps her face, arm and lunge readable throughout", "shows both faces" | High |
+| Alive at rest | Between attacks both fighters lean up to 0.9 degrees over two bars, out of step, and breathe about twice as deep, on the beat. It stops during an attack and when the device asks for less motion. | Backlog F | "Mechanical, synchronised bob" | "Y, slightly"; feet stay planted. They are still single drawings, so hair and cape do not move on their own | Medium |
+| (no switch) Lighter drawing | Glows and the field's darkening get a layer of their own, so they are not painted again every frame. | Measured: rounds 1 to 3 had made H draw three times as much as G, which also delayed taps by 10 to 20 ms on the test phone | Drawing per frame: G 2.3 ms in a combo, 8.1 in the build. H before the fix: 7.4 and 24 | 2.0 and 1.8 | High |
+| (no switch) Faster loading | The battle track only A to C play (2.2 MB) is no longer fetched; the song shows how far it is when you press Fight early. | Backlog E: under 5 seconds | Slowed phone on 4G: 6.4 s until you can press Fight | 4.4 s. Then up to 3.8 s more for the song itself if you press at once | High |
 
 ## Checked and left alone
 
@@ -48,10 +56,12 @@ Version H is version G plus the changes below, each behind a switch in the page'
 - A first set of repeat treatments that was too quiet: three of the five changed nothing by more than 1 dB. Replaced.
 - A plate drawn over the target's own line, which greyed it. Replaced.
 - An enemy knock-back at the drop 15% stronger than G's on every screen. On an upright phone it left the frame, so there it is smaller than G's.
+- Giving every moving glow its own layer: frames after a drop got slower. Only the layers that paid for themselves stayed.
 
 ## Seen by the last reviewer and left
 
-The enemy goes pale and see-through at a finisher, "MISSED" covers her feet, the light columns have hard edges and a flat bottom (also in G), and "152" partly covers her face (also in G).
+On a phone the enemy is still partly washed out at the drop. On a laptop the win banner hides the kneeling enemy's body. Damage numbers are tiny in the first moment of a hit (also in G). "Perfect!" for a drop comes half a second after the blow, so a still of the blow shows no word.
+
 
 ## Before and after, whole fight, good player (78% of combos landed)
 
@@ -83,5 +93,5 @@ The enemy goes pale and see-through at a finisher, "MISSED" covers her feet, the
 ## Not checked
 
 - How any of it sounds or feels. Any real phone, or a computer with a graphics card.
-- H played in real time: the real-time check plays an older version on the same page. Dropped frames at H's drop are therefore unmeasured.
+- Frame rate on a machine with a graphics card. This one has none, so frame numbers only compare G with H.
 - Round 2 had no blind reviewer, and nobody but the builder looked at the phone knock-back fix.
