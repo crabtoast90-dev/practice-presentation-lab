@@ -1,6 +1,6 @@
 // Automatic players: they choose, press, guard, and walk the maps. Used by npm run roguelike-sim and the check.
 import { actor, alive, armoured, attackOf, bloodOf, boost, canUse, copy, costOf, endAttack, foeBlow, foeEnd, foeStart, healOf, landPress, missPress, optionsOf, pay, powerOf, pressDamage, quickFocus, rand, unit, useSupply, windowOf, winding } from './sim.js';
-import { apply, arrive, buy, canPay, choose, equip, gain, healAll, heroOf, join, maxOf, newRun, nextAct, nextNodes, node, pouchOf, practise, rankIn, specOf, startFight, sumOf, trainUp, wonFight } from './run.js';
+import { apply, arrive, buy, canPay, choose, equip, gain, healAll, heroOf, join, maxOf, newRun, nextAct, nextNodes, node, pouchOf, practise, rankIn, slotsOf, specOf, startFight, sumOf, trainUp, wonFight } from './run.js';
 // land = chance a press lands; half of the landed ones are perfect (all of them for flawless). guard = chance to guard in time
 export const SKILL = { flawless: { land: 1, guard: 1, sharp: 1 }, perfect: { land: 1, guard: 1 }, good: { land: 0.88, guard: 0.82 }, twothirds: { land: 0.67, guard: 0.62 }, half: { land: 0.5, guard: 0.45 } };
 // a tighter window costs a player who is not certain: misses grow as the window shrinks
@@ -21,7 +21,7 @@ const targets = (D, s, u, id) => { const a = attackOf(D, u, id); return a.all ||
 export const choices = (D, s, u) => optionsOf(D, s, u).filter((id) => canUse(D, u, id)).flatMap((id) => targets(D, s, u, id).map((t) => [id, t]));
 
 // how dangerous an enemy's next move is, in health
-const threat = (D, f) => { const F = D.foes[f.id], p = f.plan, m = p.charge ? F.moves[p.charge] : p.heal ? { dmg: 26 } : p; return (m.dmg || 0) * (m.at?.length || 1) * (m.all ? 1.7 : 1) * f.power; };
+const threat = (D, f) => { const F = D.foes[f.id], p = f.plan, m = p.raise ? { dmg: 40 } : p.charge ? F.moves[p.charge] : p.heal ? { dmg: 26 } : p; return (m.dmg || 0) * (m.at?.length || 1) * (m.all ? 1.7 : 1) * f.power; };
 // a sensible player: expected damage for the time it costs, kills and broken wind-ups first
 export function sensible(D, s, u, skill, weigh = null) {
   let best = null, top = -1e9; const p = chance(skill.land, s.w), pf = skill.sharp || 0.5, foes = alive(s, 'foe'), us = alive(s, 'hero'), act = s.act || 0, unitV = 1 + act * 0.55, heavyD = 380 * unitV;
@@ -38,7 +38,7 @@ export function sensible(D, s, u, skill, weigh = null) {
     if (a.healWeak) { const w = us.reduce((x, h) => (h.hp / h.max < x.hp / x.max ? h : x)); v += healV(w, a.healWeak * P * landedN); } if (a.mercy) for (const h of us) v += healV(h, sum * a.mercy); if (a.leech) v += healV(u, sum * a.leech); if (a.haste) v += full * 40 * unitV;
     if (u.id === 'priest') v += Math.min(D.mech.blessMax, landedN * pf * D.mech.bless * (a.blessx || 1)) * heavyD * 0.5; if (u.id === 'mage' && a.late) v += a.late.length * p * (1 + (a.embers || 0)) * D.mech.ember * heavyD * 0.4 * (u.embers >= D.mech.emberMax ? 0 : 1); if (u.id === 'rogue') v += landedN * 6 * unitV;
     const blood = bloodOf(D, u, id); if (blood) v -= blood * (1 - 0.75 * full) * (u.hp - blood < u.max * 0.25 ? 5 : 1.6) * unitV; if (a.gift) for (const h of us) if (h !== u) v += full * healV(h, blood * a.gift); if (D.heroes[u.id].blood && a.kind === 'quick') v += full * healV(u, D.mech.oathQuick * u.max);
-    const gainF = D.heroes[u.id].blood ? 0 : a.kind === 'quick' ? Math.min(D.focus.max - u.focus, a.at.reduce((x, _, k) => x + quickFocus(D, a, k) * p ** (k + 1), 0)) : a.refund ? pf * p * n : 0; v += (gainF - costOf(D, id) * (foes.length === 1 && foes[0].hp < 200 ? 0.5 : 1)) * 24 * unitV;
+    const gainF = D.heroes[u.id].blood ? 0 : a.kind === 'quick' ? Math.min(D.focus.max - u.focus, a.at.reduce((x, _, k) => x + quickFocus(D, a, k) * p ** (k + 1), 0)) : a.refund ? pf * p * n : 0; v += (gainF - costOf(D, id, u) * (foes.length === 1 && foes[0].hp < 200 ? 0.5 : 1)) * 24 * unitV;
     v /= a.delay + 14; if (weigh) v *= weigh[id] ?? 1; if (v > top) { top = v; best = [id, t]; }
   }
   return best;
@@ -46,11 +46,11 @@ export function sensible(D, s, u, skill, weigh = null) {
 // when a sensible player reaches into the pouch
 export function wantSupply(D, s, u, hard = true) {
   const us = alive(s, 'hero'), foes = alive(s, 'foe'), low = us.reduce((a, h) => a + h.hp / h.max, 0) / us.length, down = s.units.some((h) => h.side === 'hero' && h.hp <= 0), danger = foes.filter((f) => f.plan?.big && !f.stun && threat(D, f) > 45), i = (id) => s.supplies.indexOf(id);
-  for (const [id, yes] of [['ash', down || (low < 0.35)], ['draught', low < 0.5], ['gong', danger.length && hard], ['smoke', danger.length > 0], ['salts', hard && us.every((h) => D.heroes[h.id].blood || h.focus < 2)], ['pot', hard && foes.length > 2], ['oil', hard && u.focus >= 4 && !u.oil], ['wing', hard && !u.wing]]) if (yes && i(id) >= 0) return i(id); return -1;
+  for (const [id, yes] of [['ash', down || (low < 0.35)], ['draught', low < 0.5], ['gong', danger.length && hard], ['smoke', danger.length > 0], ['salts', hard && us.every((h) => D.heroes[h.id].blood || h.focus < 2)], ['pot', hard && foes.length > 2], ['oil', hard && u.focus >= 4 && !u.oil], ['paint', hard], ['acid', hard && foes.length > 1], ['echob', hard && u.focus >= 4 && !u.twice], ['chalk', hard && u.focus >= 4 && !u.sure], ['wing', hard && !u.wing]]) if (yes && i(id) >= 0) return i(id); return -1;
 }
 export function play(D, s, skill, pick = sensible, t = null, max = 400) {
   const hard = s.finishers || s.units.some((u) => D.foes[u.id]?.big);
-  for (let i = 0; i < max && !s.over; i++) { const u = actor(s); if (u.side === 'foe') { doFoe(D, s, u.uid, skill, t); continue; } for (let k = 0; k < 3 && !s.over; k++) { const w = s.supplies.length ? wantSupply(D, s, u, hard) : -1; if (w < 0) break; useSupply(D, s, u.uid, w); if (t) t.supplies++; } if (s.over) break; const [id, q] = pick(D, s, u, skill); if (t) { t.used[id] = (t.used[id] || 0) + 1; const k = attackOf(D, u, id).kind; t.kinds[k] = (t.kinds[k] || 0) + 1; if (!D.heroes[u.id].blood) { t.turnsF++; t.could += optionsOf(D, s, u).some((x) => costOf(D, x) > 0 && canUse(D, u, x)); t.spent += costOf(D, id) > 0; } } doHero(D, s, u.uid, id, q, skill, t); }
+  for (let i = 0; i < max && !s.over; i++) { const u = actor(s); if (u.side === 'foe') { doFoe(D, s, u.uid, skill, t); continue; } for (let k = 0; k < 3 && !s.over; k++) { const w = s.supplies.length ? wantSupply(D, s, u, hard) : -1; if (w < 0) break; useSupply(D, s, u.uid, w); if (t) t.supplies++; } if (s.over) break; const [id, q] = pick(D, s, u, skill); if (t) { t.used[id] = (t.used[id] || 0) + 1; const k = attackOf(D, u, id).kind; t.kinds[k] = (t.kinds[k] || 0) + 1; if (!D.heroes[u.id].blood) { t.turnsF++; t.could += optionsOf(D, s, u).some((x) => costOf(D, x, u) > 0 && canUse(D, u, x)); t.spent += costOf(D, id, u) > 0; } } doHero(D, s, u.uid, id, q, skill, t); }
   if (!s.over) s.over = 'loss'; return s;
 }
 const worth = (s) => { const h = s.units.filter((u) => u.side === 'hero'); return (s.over === 'win' ? 1 : 0) + 0.8 * h.reduce((a, u) => a + u.hp / u.max, 0) / h.length - 0.0005 * Math.min(...s.units.filter((u) => u.hp > 0).map((u) => u.next)); }; // health kept, then speed on the fight's own clock
@@ -79,7 +79,7 @@ export function playRun(D, hero, seed, skill, o = {}) {
     if (o.until && R.act * 100 + nextNodes(R)[0].y >= o.until) { if (R.stop) R.stop.done = true; return out; }
     const n = road(D, R, o), st = arrive(D, R, n.id); out.nodes.push(n.kind);
     if (['fight', 'elite', 'boss'].includes(n.kind)) {
-      const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); if (st.relicOffer) get(D, R, best(D, R, st.relicOffer, o)); if (n.kind === 'fight') { const b = best(D, R, st.offer, o), few = b && heroOf(R, b.hero).own.length < D.slots + R.act + 1; if (b && (o.luck ? rand(R) < 0.5 : o.prefer === 'rank' ? false : o.prefer === 'attack' || few)) get(D, R, b); else practise(D, R); } else if (st.offer) get(D, R, best(D, R, st.offer, o));
+      const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); if (st.relicOffer) get(D, R, best(D, R, st.relicOffer, o)); if (n.kind === 'fight') { const b = best(D, R, st.offer, o), few = b && heroOf(R, b.hero).own.length < slotsOf(D, R) + 1; if (b && (o.luck ? rand(R) < 0.5 : o.prefer === 'rank' ? false : o.prefer === 'attack' || few)) get(D, R, b); else practise(D, R); } else if (st.offer) get(D, R, best(D, R, st.offer, o));
       if (n.kind === 'boss') { out.acts++; if (R.act === D.acts.length - 1 || o.acts === out.acts) { out.won = true; return out; } nextAct(D, R); } continue;
     }
     out.stops++;
@@ -87,7 +87,7 @@ export function playRun(D, hero, seed, skill, o = {}) {
     if (n.kind === 'join') { const id = o.friends?.find((h) => st.heroes.includes(h)) || st.heroes[Math.floor(rand(R) * st.heroes.length)]; join(D, R, id); }
     if (n.kind === 'camp') { if (health(D, R) < 0.62 && !o.train) healAll(D, R, D.rest); else { const p = R.party[Math.floor(rand(R) * R.party.length)], a = p.slots.filter((x) => x && rankIn(D, R, p, x) < D.rank.max); if (a.length) trainUp(R, p.id, a[Math.floor(rand(R) * a.length)], 1 + sumOf(D, R).train); } }
     if (n.kind === 'event') {
-      const E = D.events[st.event], c = E.choices.filter((x) => canPay(R, x)), h = health(D, R), w = (x) => { const e = x[2], f = (e.luck ? e.luck[0] : e); return (f.hp > 0 ? (h < 0.6 ? 6 : 1) : (f.hp || 0) * (h < 0.45 ? 30 : 6)) + (f.attack ? 5 : 0) + (f.relic ? 5 : 0) + (f.risk ? (skill.land >= 1 ? 3 : 0) : 0) + (f.rank || f.rank2 ? 3 : 0) + (f.gold || 0) / 18 + (f.max || 0) * 40 + (e.supply || 0) * 1.5 + (e.swap ? 4 : 0) + (e.trial ? 4 * skill.land ** 3 : 0) + (e.fight ? (h > 0.65 ? 5 : -3) : 0) + rand(R); };
+      const E = D.events[st.event], c = E.choices.filter((x) => canPay(R, x)), h = health(D, R), w = (x) => { const e = x[2], f = (e.luck ? e.luck[0] : e); return (f.hp > 0 ? (h < 0.6 ? 6 : 1) : (f.hp || 0) * (h < 0.45 ? 30 : 6)) + (f.attack ? 5 : 0) + (f.relic ? 5 : 0) + (f.risk ? (skill.land >= 1 ? 3 : 0) : 0) + (f.rank || f.rank2 ? 3 : 0) + (f.boon ? 3.5 : 0) + (f.master ? 5 : 0) + (f.gold || 0) / 18 + (f.max || 0) * 40 + (e.supply || 0) * 1.5 + (e.swap ? 4 : 0) + (e.trial ? 4 * skill.land ** 3 : 0) + (e.fight ? (h > 0.65 ? 5 : -3) : 0) + rand(R); };
       const pickd = o.luck ? c[Math.floor(rand(R) * c.length)] : c.map((x) => [w(x), x]).sort((a, b) => b[0] - a[0])[0][1], r = choose(D, R, pickd); after(r);
       if (r.trial) after(apply(D, R, rand(R) < skill.land ** 4 ? r.trial.win : r.trial.lose)); if (r.fight) { st.fight = r.fight; const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); st.fight = null; after(apply(D, R, r.fight.win)); }
     }

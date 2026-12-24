@@ -2,15 +2,19 @@
 import { createFight, rand, rankOf, relicSum } from './sim.js';
 const pick = (r, a) => a[Math.floor(rand(r) * a.length)];
 export const shuffle = (r, a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand(r) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-export const sumOf = (D, R) => relicSum(D, R.relics);
+const holds = (R) => [...R.relics, ...(R.boons || []).map((b) => b.id)]; // Relics, and what an event gave for a few fights
+export const sumOf = (D, R) => relicSum(D, holds(R));
 export const maxOf = (D, R, id) => Math.round(D.heroes[id].hp * (1 + sumOf(D, R).hp + (R.more || 0)));
 export const slotsOf = (D, R) => D.slots[R.act] + sumOf(D, R).slot;
 export const actOf = (D, R) => D.acts[R.act];
+// whoever leads the elite or boss fight at a stop: { name, plural }
+export const leader = (D, foes) => { const F = foes.map((f) => D.foes[f]).find((x) => x.big); return { name: F.title || F.name, plural: !!F.plural, note: F.note }; };
+export const bossOf = (D, R) => leader(D, R.map.at(-1)[0].foes);
 export const pouchOf = (D, R) => D.pouch + sumOf(D, R).pouch;
 
 const newHero = (D, R, id) => ({ id, hp: maxOf(D, R, id), lands: {}, trained: {}, own: [...D.heroes[id].start], slots: [...D.heroes[id].start] });
 export function newRun(D, hero, seed) {
-  const R = { v: 1, seed, rng: (seed * 48271 + 11) | 0, act: 0, party: [], gold: D.gold.start, relics: [], supplies: [], more: 0, feather: true, map: null, at: null, path: [], stop: null, met: [], fights: 0, ms: 0, log: [] };
+  const R = { v: 1, seed, rng: (seed * 48271 + 11) | 0, act: 0, party: [], gold: D.gold.start, relics: [], supplies: [], boons: [], more: 0, feather: true, map: null, at: null, path: [], stop: null, met: [], fights: 0, ms: 0, log: [] };
   R.party.push(newHero(D, R, hero)); fillSlots(D, R); R.map = makeMap(D, R); return R;
 }
 // every hero has the right number of slots, and an empty one takes an attack lying idle
@@ -20,7 +24,7 @@ export function makeMap(D, r) {
   const A = D.acts[r.act], L = A.layers.map((row, y) => { let kinds = row.map((k) => (Array.isArray(k) ? pick(r, k) : k)); kinds = shuffle(r, kinds); return kinds.map((kind, x) => ({ id: `${y}-${x}`, y, x, n: kinds.length, kind, to: [] })); });
   const can = Object.keys(D.events).filter((e) => !r.met.includes(e) && (!D.events[e].acts || D.events[e].acts.includes(r.act))), here = shuffle(r, can.filter((e) => D.events[e].acts)), ev = [...here, ...shuffle(r, can.filter((e) => !D.events[e].acts))].slice(0, 40), bag = {}; let e = 0;
   const order = shuffle(r, ev.slice(0, Math.max(9, here.length + 4))).concat(ev.slice(Math.max(9, here.length + 4)));
-  for (const row of L) for (const n of row) { if (n.kind === 'event') n.event = order[e++ % order.length]; const F = A.fights[n.y]; if (F && ['fight', 'elite', 'boss'].includes(n.kind)) n.foes = n.kind === 'elite' ? F.elite.sets[0] : (bag[n.y] ??= shuffle(r, F.sets)).pop(); }
+  for (const row of L) for (const n of row) { if (n.kind === 'event') n.event = order[e++ % order.length]; const F = A.fights[n.y]; if (F && ['fight', 'elite', 'boss'].includes(n.kind)) n.foes = n.kind === 'elite' ? pick(r, F.elite.sets) : (bag[n.y] ??= shuffle(r, F.sets)).pop(); }
   for (let y = 0; y < L.length - 1; y++) { const a = L[y], b = L[y + 1], link = (i, j) => { const id = b[j].id; if (!a[i].to.includes(id)) a[i].to.push(id); }; let i = 0, j = 0; link(0, 0); while (i < a.length - 1 || j < b.length - 1) { const fi = (i + 1) / a.length, fj = (j + 1) / b.length; if (j === b.length - 1 || (i < a.length - 1 && fi < fj - 0.01)) i++; else if (i === a.length - 1 || fj < fi - 0.01) j++; else if (rand(r) < 0.5) { i++; link(i, j); j++; } else { j++; link(i, j); i++; } link(i, j); } }
   return L;
 }
@@ -37,7 +41,7 @@ export const relicsLeft = (D, R, tier = null) => Object.keys(D.relics).filter((i
 // n attacks to choose from, a different hero for each while there are enough
 export function offerAttacks(D, R, n, not = []) { const all = shuffle(R, learnable(D, R).filter((x) => !not.includes(x.id))), out = []; const turn = shuffle(R, R.party.map((p) => p.id)); for (let i = 0; out.length < n && all.length; i++) { const h = turn[i % turn.length], k = all.findIndex((x) => x.hero === h); if (k >= 0) out.push(...all.splice(k, 1)); else if (i > 12) out.push(all.pop()); } return out; }
 // a Relic for one of your heroes turns up a little more often than one for everybody
-export function offerRelics(D, R, n, tier = null) { const l = shuffle(R, relicsLeft(D, R, tier)).map((x) => [rand(R) + (D.relics[x.id].hero ? 0.18 : 0), x]).sort((a, b) => b[0] - a[0]).map((x) => x[1]); return l.slice(0, n); }
+export function offerRelics(D, R, n, tier = null) { const l = shuffle(R, relicsLeft(D, R, tier)).map((x) => [rand(R) + (D.relics[x.id].hero ? 0.05 : 0), x]).sort((a, b) => b[0] - a[0]).map((x) => x[1]); return l.slice(0, n); }
 export const offerSupplies = (D, R, n) => shuffle(R, Object.keys(D.supplies)).slice(0, n).map((id) => ({ kind: 'supply', id }));
 
 export function healAll(D, R, share) { const out = []; for (const p of R.party) { const m = maxOf(D, R, p.id), was = p.hp; p.hp = Math.max(1, Math.min(m, Math.round(p.hp + m * share))); out.push(p.hp - was); } return out; }
@@ -67,27 +71,28 @@ export function arrive(D, R, id) {
 // what this stop's fight is: the map's, or one an event started
 export function specOf(D, R) {
   const n = node(R, R.at), A = actOf(D, R), st = R.stop; if (st.fight) { const y = Object.keys(A.fights).map(Number).filter((k) => k <= n.y).at(-1) ?? Number(Object.keys(A.fights)[0]), F = A.fights[y]; return { foes: st.fight.mirror ? R.party.map((p) => 'm-' + p.id) : st.fight.foes, hp: F.hp, dmg: F.dmg, pace: F.pace, gold: Math.round(F.gold * 0.5), bg: F.bg, finishers: false, kind: 'event', act: R.act }; }
-  const F = A.fights[n.y], e = n.kind === 'elite' ? F.elite : F; return { foes: n.foes, hp: e.hp, dmg: e.dmg, pace: e.pace, gold: e.gold, bg: e.bg, finishers: n.kind === 'boss', kind: n.kind, act: R.act };
+  const F = A.fights[n.y], e = n.kind === 'elite' ? F.elite : F; return { foes: n.foes, hp: e.hp, dmg: e.dmg, pace: e.pace, gold: e.gold, bg: n.foes.map((f) => D.foes[f].bg).find(Boolean) || e.bg, finishers: n.kind === 'boss', kind: n.kind, act: R.act };
 }
-export function startFight(D, R) { const s = createFight(D, specOf(D, R), { party: R.party.map((p) => ({ ...p, max: maxOf(D, R, p.id) })), seed: R.seed * 31 + R.act * 101 + node(R, R.at).y * 7 + node(R, R.at).x, relics: R.relics, feather: R.feather, supplies: R.supplies }); s.act = R.act; return s; }
+export function startFight(D, R) { const s = createFight(D, specOf(D, R), { party: R.party.map((p) => ({ ...p, max: maxOf(D, R, p.id) })), seed: R.seed * 31 + R.act * 101 + node(R, R.at).y * 7 + node(R, R.at).x, relics: holds(R), gold: R.gold, feather: R.feather, supplies: R.supplies }); s.act = R.act; return s; }
 // after a won fight: health and ranks carry over, gold is paid, the elite and the boss offer something
 export function wonFight(D, R, s) {
   R.fights++; const S = sumOf(D, R); R.feather = s.feather || (R.feather && !R.relics.includes('feather')); R.supplies = [...s.supplies]; const sp = specOf(D, R), st = R.stop;
   for (const u of s.units) if (u.side === 'hero') { const p = heroOf(R, u.id); p.hp = u.hp > 0 ? Math.min(u.max, Math.round(u.hp + u.max * S.after)) : Math.round(u.max * D.reviveAt); p.lands = { ...u.lands }; }
-  const gold = Math.round(sp.gold * S.gold) + s.gold; R.gold += gold; st.won = true; st.gold = gold;
+  const gold = Math.round(sp.gold * S.gold) + s.gold; R.gold += gold; R.boons = (R.boons || []).map((b) => ({ ...b, left: b.left - 1 })).filter((b) => b.left > 0); st.won = true; st.gold = gold;
   if ((S.pouch || rand(R) < D.supplyChance) && (S.pouch || sp.kind !== 'boss') && R.supplies.length < pouchOf(D, R)) { const x = offerSupplies(D, R, 1)[0]; gain(D, R, x); st.found = x.id; }
   if (sp.kind === 'fight') st.offer = offerAttacks(D, R, 2 + S.choice); // or practise() instead
   if (sp.kind === 'elite') { st.offer = offerAttacks(D, R, 3 + S.choice); st.relicOffer = offerRelics(D, R, 2 + S.choice); } if (sp.kind === 'boss') { st.offer = offerAttacks(D, R, 3 + S.choice); if (R.act < D.acts.length - 1) st.relicOffer = offerRelics(D, R, 3, 'boss'); } return st;
 }
 export const join = (D, R, id) => { const p = newHero(D, R, id), more = R.stop.extra[id]; p.own.push(...more); if (R.act) for (const a of p.own) p.trained[a] = R.act; R.party.push(p); fillSlots(D, R); healAll(D, R, D.joinHeal); R.log.push('join:' + id); return more; };
-export const canPay = (R, c) => R.gold + Math.min(0, c[2].gold || 0) >= 0 && (!c[2].stake || R.gold >= c[2].stake) && !(c[2].supply < 0 && !R.supplies.length);
+export const canPay = (R, c) => R.gold + Math.min(0, c[2].gold || 0) >= 0 && (!c[2].stake || R.gold >= c[2].stake) && !(c[2].supply < 0 && !R.supplies.length) && !(c[2].lose && !R.relics.length);
 // is the pouch too full for what this choice gives? Then the page says so; a choice that gives nothing else cannot be taken
-export const pouchFull = (D, R, c) => c[2].supply > 0 && R.supplies.length >= pouchOf(D, R), hollow = (D, R, c) => pouchFull(D, R, c) && !['relic', 'attack', 'rank', 'max', 'fight', 'trial', 'luck'].some((k) => c[2][k]) && !(c[2].hp > 0) && !(c[2].gold > 0);
+export const pouchFull = (D, R, c) => c[2].supply > 0 && R.supplies.length >= pouchOf(D, R), hollow = (D, R, c) => pouchFull(D, R, c) && !['relic', 'attack', 'boon', 'master', 'rank', 'max', 'fight', 'trial', 'luck'].some((k) => c[2][k]) && !(c[2].hp > 0) && !(c[2].gold > 0);
 // what a choice (or a won try, or a won fight) does. Says what happened: { hp: [...], gold, relics, ranks, supplies, offer, trial, fight }
 export function apply(D, R, e, out = {}) {
   if (e.luck) { apply(D, R, pick(R, e.luck), out); if (!Object.keys(out).length) out.nothing = true; }
   if (e.hp) out.hp = healAll(D, R, e.hp); if (e.gold) { const g = Math.max(-R.gold, e.gold); R.gold += g; out.gold = (out.gold || 0) + g; } if (e.max) { grown(D, R, () => (R.more = (R.more || 0) + e.max)); out.max = e.max; }
-  const relic = (tier) => { const x = offerRelics(D, R, 1, tier)[0]; if (x) { gain(D, R, x); (out.relics ??= []).push(x.id); } else { R.gold += 60; out.gold = (out.gold || 0) + 60; } }; if (e.relic) relic(null); if (e.risk) relic('risk');
+  const relic = (tier) => { const x = offerRelics(D, R, 1, tier)[0]; if (x) { gain(D, R, x); (out.relics ??= []).push(x.id); } else { R.gold += 60; out.gold = (out.gold || 0) + 60; } }; if (e.lose && R.relics.length) { const l = R.relics.filter((x) => D.relics[x].tier !== 'boss'), id = pick(R, l.length ? l : R.relics); grownDrop(D, R, id); out.lost = id; } for (let i = 0; i < (e.relic || 0); i++) relic(null); if (e.boon) { R.boons = [...(R.boons || []).filter((b) => b.id !== e.boon), { id: e.boon, left: D.boonFights }]; out.boon = e.boon; }
+  if (e.master) { const all = R.party.flatMap((p) => p.slots.filter((a) => a && rankIn(D, R, p, a) < D.rank.master).map((a) => [p, a])); if (all.length) { const [p, a] = pick(R, all); trainUp(R, p.id, a, D.rank.master - rankIn(D, R, p, a)); out.master = a; } else e = { ...e, rank: 2 }; } if (e.risk) relic('risk');
   if (e.swap && R.relics.length) { const id = pick(R, R.relics.filter((x) => D.relics[x].tier !== 'boss').length ? R.relics.filter((x) => D.relics[x].tier !== 'boss') : R.relics); grownDrop(D, R, id); out.lost = id; out.offer = offerRelics(D, R, e.swap, 'boss'); } if (e.boss) out.offer = offerRelics(D, R, e.boss, 'boss');
   for (let i = 0; i < (e.rank || 0) + (e.rank2 || 0); i++) { const all = R.party.flatMap((p) => p.slots.filter((a) => a && rankIn(D, R, p, a) < D.rank.max).map((a) => [p, a])), fresh = all.filter(([, a]) => !(out.ranks || []).includes(a)); if (all.length) { const [p, a] = pick(R, fresh.length ? fresh : all); trainUp(R, p.id, a, e.rank2 ? 2 : 1); (out.ranks ??= []).push(a); } }
   if (e.supply > 0) for (const x of offerSupplies(D, R, e.supply)) if (gain(D, R, x).placed) (out.supplies ??= []).push(x.id); else out.full = true; if (e.supply < 0) out.gave = R.supplies.splice(Math.floor(rand(R) * R.supplies.length), 1)[0];

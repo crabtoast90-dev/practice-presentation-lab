@@ -174,3 +174,10 @@
 {"out": "hero/roguelike/scenes-0", "note": "six event pictures, sheet 1", "usd": 0.068359614, "usage": {"input_tokens": 1368, "output_text_tokens": 754, "output_image_tokens": 1680, "cost": 0.068359614}, "secs": 20}
 {"out": "hero/roguelike/scenes-1", "note": "six event pictures, sheet 2", "usd": 0.074406897, "usage": {"input_tokens": 1370, "output_text_tokens": 1439, "output_image_tokens": 1680, "cost": 0.074406897}, "secs": 21}
 {"out": "hero/roguelike/scenes-2", "note": "six event pictures, sheet 3", "usd": 0.079042503, "usage": {"input_tokens": 1367, "output_text_tokens": 1965, "output_image_tokens": 1680, "cost": 0.079042503}, "secs": 22}
+{"out": "hero/roguelike/clockwork-a1", "note": "clockwork enemy sheet", "usd": 0.075433764, "usage": {"input_tokens": 1587, "output_text_tokens": 1512, "output_image_tokens": 1680, "cost": 0.075433764}, "secs": 21}
+{"out": "hero/roguelike/snapper-a1", "note": "snapper enemy sheet", "usd": 0.077611284, "usage": {"input_tokens": 1581, "output_text_tokens": 1760, "output_image_tokens": 1680, "cost": 0.077611284}, "secs": 21}
+{"out": "hero/roguelike/shepherd-a1", "note": "shepherd enemy sheet", "usd": 0.076781922, "usage": {"input_tokens": 1581, "output_text_tokens": 1666, "output_image_tokens": 1680, "cost": 0.076781922}, "secs": 21}
+{"out": "hero/roguelike/brother-a1", "note": "brother enemy sheet", "usd": 0.07786362, "usage": {"input_tokens": 1584, "output_text_tokens": 1788, "output_image_tokens": 1680, "cost": 0.07786362}, "secs": 22}
+{"out": "hero/roguelike/drummer-a1", "note": "drummer enemy sheet", "usd": 0.08968644, "usage": {"input_tokens": 1584, "output_text_tokens": 3128, "output_image_tokens": 1680, "cost": 0.08968644}, "secs": 24}
+{"out": "hero/roguelike/scenes-6", "note": "six event pictures, sheet 7", "usd": 0.078626049, "usage": {"input_tokens": 1381, "output_text_tokens": 1915, "output_image_tokens": 1680, "cost": 0.078626049}, "secs": 26}
+{"out": "hero/roguelike/scenes-5", "note": "six event pictures, sheet 6", "usd": 0.086370876, "usage": {"input_tokens": 1385, "output_text_tokens": 2792, "output_image_tokens": 1680, "cost": 0.086370876}, "secs": 31}
