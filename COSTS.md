@@ -474,5 +474,44 @@ date | service | what | credits | running credits
 2026-12-24 | fal | Planet reveal, call 101: clip cinder-2 try 2 (meta/muse-video-2/image-to-video) | $0.640 | this test $9.60 · fal ~$50.91
 2026-12-24 | fal | Planet reveal, call 102: clip boreas-2 try 2 (meta/muse-video-2/image-to-video) | $0.640 | this test $10.24 · fal ~$51.55
 2026-12-24 | fal | Planet reveal, call 103: clip vesper-3 try 2 (meta/muse-video-2/image-to-video) | $0.720 | this test $10.96 · fal ~$52.27
+2026-12-24 | fal | Orbit combat toy, call 1: sound beam take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.00 · fal ~$52.27
+2026-12-24 | fal | Orbit combat toy, call 2: sound forge take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.01 · fal ~$52.28
+2026-12-24 | fal | Orbit combat toy, call 3: sound forge take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.01 · fal ~$52.28
+2026-12-24 | fal | Orbit combat toy, call 4: sound beam take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.01 · fal ~$52.28
+2026-12-24 | fal | Orbit combat toy, call 5: sound beam take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.01 · fal ~$52.28
+2026-12-24 | fal | Orbit combat toy, call 6: sound cannon take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.02 · fal ~$52.29
+2026-12-24 | fal | Orbit combat toy, call 7: sound cannon take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.02 · fal ~$52.29
+2026-12-24 | fal | Orbit combat toy, call 8: sound cannon take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.02 · fal ~$52.29
+2026-12-24 | fal | Orbit combat toy, call 9: sound forge take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.03 · fal ~$52.30
+2026-12-24 | fal | Orbit combat toy, call 10: sound pulse take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.03 · fal ~$52.30
+2026-12-24 | fal | Orbit combat toy, call 11: sound pulse take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.03 · fal ~$52.30
+2026-12-24 | fal | Orbit combat toy, call 12: sound pulse take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.04 · fal ~$52.31
+2026-12-24 | fal | Orbit combat toy, call 13: sound shield take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0026 | this test $0.04 · fal ~$52.31
+2026-12-24 | fal | Orbit combat toy, call 14: sound shield take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0026 | this test $0.04 · fal ~$52.31
+2026-12-24 | fal | Orbit combat toy, call 15: sound shield take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0026 | this test $0.04 · fal ~$52.32
+2026-12-24 | fal | Orbit combat toy, call 16: sound repair take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.05 · fal ~$52.32
+2026-12-24 | fal | Orbit combat toy, call 17: sound repair take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.05 · fal ~$52.32
+2026-12-24 | fal | Orbit combat toy, call 18: sound repair take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.05 · fal ~$52.32
+2026-12-24 | fal | Orbit combat toy, call 19: sound hit take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.06 · fal ~$52.33
+2026-12-24 | fal | Orbit combat toy, call 20: sound hit take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.06 · fal ~$52.33
+2026-12-24 | fal | Orbit combat toy, call 21: sound hit take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.06 · fal ~$52.33
+2026-12-24 | fal | Orbit combat toy, call 22: sound bighit take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.06 · fal ~$52.33
+2026-12-24 | fal | Orbit combat toy, call 23: sound bighit take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.07 · fal ~$52.34
+2026-12-24 | fal | Orbit combat toy, call 24: sound bighit take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.07 · fal ~$52.34
+2026-12-24 | fal | Orbit combat toy, call 25: sound block take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.07 · fal ~$52.34
+2026-12-24 | fal | Orbit combat toy, call 26: sound block take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.07 · fal ~$52.34
+2026-12-24 | fal | Orbit combat toy, call 27: sound block take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.08 · fal ~$52.35
+2026-12-24 | fal | Orbit combat toy, call 28: sound dark take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.08 · fal ~$52.35
+2026-12-24 | fal | Orbit combat toy, call 29: sound dark take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.09 · fal ~$52.36
+2026-12-24 | fal | Orbit combat toy, call 30: sound dark take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.09 · fal ~$52.36
+2026-12-24 | fal | Orbit combat toy, call 31: sound win take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0064 | this test $0.10 · fal ~$52.37
+2026-12-24 | fal | Orbit combat toy, call 32: sound win take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0064 | this test $0.11 · fal ~$52.38
+2026-12-24 | fal | Orbit combat toy, call 33: sound win take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0064 | this test $0.11 · fal ~$52.38
+2026-12-24 | fal | Orbit combat toy, call 34: sound lose take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0064 | this test $0.12 · fal ~$52.39
+2026-12-24 | fal | Orbit combat toy, call 35: sound lose take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0064 | this test $0.13 · fal ~$52.40
+2026-12-24 | fal | Orbit combat toy, call 36: sound lose take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0064 | this test $0.13 · fal ~$52.40
+2026-12-24 | fal | Orbit combat toy, call 37: sound start take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0040 | this test $0.14 · fal ~$52.41
+2026-12-24 | fal | Orbit combat toy, call 38: sound start take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0040 | this test $0.14 · fal ~$52.41
+2026-12-24 | fal | Orbit combat toy, call 39: sound start take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0040 | this test $0.14 · fal ~$52.41
 
-**Totals:** fal ~$52.27 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$69.33 plus the unpriced Atlas calls. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.
+**Totals:** fal ~$52.42 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$69.48 plus the unpriced Atlas calls. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.

@@ -1,0 +1,8 @@
+// Pictures of the space 4X at chosen moments.   node scripts/space-look.mjs <outdir> <WxH> "name|query|js to run|ms" ...   (needs `npx vite --port 4401`; js runs in the page, then the clock moves ms)
+import { chromium } from 'playwright-core'; import { mkdirSync } from 'node:fs';
+const [out, size, ...shots] = process.argv.slice(2), [w, h] = size.split('x').map(Number); mkdirSync(out, { recursive: true });
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+await Promise.all(shots.map(async (x) => { const [n, query, js, ms = 300] = x.split('|'), p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: w < h }); p.setDefaultTimeout(90000); p.on('console', (m) => { if (m.type() === 'error') console.log(n, m.text().slice(0, 400)); }); p.on('pageerror', (e) => console.log(n, 'ERR', e.stack.slice(0, 500)));
+  await p.goto(`http://localhost:4401/space.html?test&q=low&${query}`); await p.waitForFunction(() => window.__space?.ready); await p.evaluate(async () => { for (let i = 0; i < 40 && __space.stage.baker.busy; i++) { __space.advance(33); await new Promise((r) => setTimeout(r, 50)); } });
+  if (js) await p.evaluate(js); if (query.includes('reveal')) await p.waitForFunction(() => { __space.advance(33); const r = __space.state().reveal; return r?.ready && r.clips.every((c) => c.ok); }, null, { polling: 30 }); await p.evaluate(async (ms) => { for (let k = 0; k < ms; k += 200) { __space.advance(Math.min(200, ms - k), 100); await new Promise((r) => setTimeout(r, 0)); } }, +ms); await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/${n}.png` }); await p.close(); }));
+await b.close();

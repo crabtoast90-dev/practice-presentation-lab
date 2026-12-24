@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two systems meet</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="./src/orbit/style.css">
+</head>
+<body>
+<canvas id="back"></canvas>
+<canvas id="front"></canvas>
+<header id="top">
+  <div class="seg" id="matches" role="group" aria-label="Matchup"></div>
+  <div class="seg" id="versions" role="group" aria-label="Version"></div>
+  <button id="mute" class="round" aria-label="Sound"></button>
+</header>
+<div id="score" hidden>
+  <span class="mine"><b id="nMine">0</b><i>Your buildings</i></span>
+  <div class="bar"><u id="barMine"></u><u id="barTheirs"></u></div>
+  <span class="theirs"><i>Enemy buildings</i><b id="nTheirs">0</b></span>
+</div>
+<p id="say" aria-live="polite"></p>
+<section id="card" hidden></section>
+<footer id="controls"></footer>
+<section id="end" hidden></section>
+<p id="wait">Loading planets</p>
+<script type="module" src="./src/orbit/main.js"></script>
+</body>
+</html>

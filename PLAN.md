@@ -137,3 +137,19 @@ The game deals the combos to a chart of the song, which plays once with no loops
 - [x] **J1. Chart, six combos, the coming rhythm on screen, power, a song that can run out.**
 - [x] **J2. Balance** (`npm run sim`) and its own check (`--part=nonstop`).
 - [ ] **J3. Brian scores fun (one decimal),** against I's 4.8: is losing the choice worth the variety and the pace, does it feel too much like a rhythm game, and is it still repetitive on a second fight?
+
+## The simple space 4X (Brian, 2026-12-24)
+Is the simplest game around the planet reveal fun: you explore a star map, one rival does the same, and finding a planet plays the reveal? Page `space.html`; design in KellyNToast1 `prototypes/2026-12-23-space-4x/DESIGN.md`. Scored for fun.
+- [x] **S1. Alone:** map, two ships, surveying, settling, building a ship, a target score, results.
+- [x] **S2. With the rival,** which follows one kind of signal and says what it is after.
+- [x] **S3. Automatic players** (`npm run space-sim`, `BALANCE-space.md`): weighing worlds clearly beats grabbing them.
+- [x] **S4. Three new worlds, free part:** a second legendary and two rares have globes, traits and rules. They stay off the map until they have footage.
+- [ ] **S5. Footage:** one clip for each of nine common worlds, two each for the new rares, three for the new legendary (16 clips). Not bought: Brian has not OK'd the money, and the 3.5 points at the game first.
+- [x] **S6. Brian scored fun 3.5** (one score for the whole). The rival did seem to want things; by the end he no longer wanted the next planet.
+
+## The orbit combat toy (Brian, 2026-12-24)
+Can he follow a fight between two orbiting systems, and does where he puts a planet matter? Page `orbit.html`; kickoff in KellyNToast1 `prototypes/2026-12-23-orbit-combat-toy/`.
+- [x] **O1. Rules and three matchups** where a good arrangement wins and the lazy one loses (`npm run orbit-sim`, `BALANCE-orbit.md`).
+- [x] **O2. Four versions of the same fight,** one click apart, effects and sounds.
+- [x] **O3. Fresh viewers on every version,** and one more pass on the weakest version's notes. Before the pass, out of 24: A 11, B 6, C 7, D 17. After: A 18, B 18, C 20, D 17.
+- [ ] **O4. Brian scores:** how well he could follow each version (one decimal), which version, whether moving planets was a real choice, whether he saw what makes a planet fire, look.
