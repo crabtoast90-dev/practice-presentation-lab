@@ -29,8 +29,11 @@ export function habit(list) { const hull = (p) => p.b.reduce((n, b) => n + (b &&
 // o: taste, love, like, dare, war, econ (0 all military .. 1 all economy), rings ('none' | 'smart' | 'earn' | 'habit'), rare (always the rarest), timid (never attacks), rnd, fickle
 export function think(o = {}) {
   o = { like: RIVAL.taste, love: 1, dare: RIVAL.dare, war: RIVAL.war, econ: null, rings: 'smart', ...o };
+  const o0 = o;
   return (S, i) => {
     const me = S.sides[i], foe = S.sides[1 - i], t = o.taste === 'state' ? S.taste : o.taste, left = G.turns - S.turn + 1, su = purse(left), v = R.speed(S, i), wv = (id) => worth(S, i, id, { ...o, taste: t }); let plan = null;
+    // For a while after a lost fight it arms, and keeps away from the winner.
+    const hurt = me.lostAt && S.turn - me.lostAt <= 6; if (hurt) o = { ...o0, war: o0.war * 1.35 }; else o = o0;
     for (const id of [me.at, ...me.probes.map((p) => p.at)]) if (id) R.survey(S, i, id);
     // Capture what it came for, giving up its least useful world if there is no room.
     const weakest = () => [...me.list].filter((p) => !byId[p.id].home && byId[p.id].home !== 0 || me.list.length > 4).sort((a, b) => keep(S, i, a, { ...o, taste: t }) - keep(S, i, b, { ...o, taste: t }))[0] ?? me.list[0];
@@ -41,18 +44,18 @@ export function think(o = {}) {
     for (let k = 0; k < 12; k++) {
       const list = me.list.flatMap((p) => { const c = R.canBuild(S, i, p.id) && R.buildPrice(p, R.openSlot(p)); if (!c || me.supply - c < saving && !(m0 < -.1 && canMeet)) return []; const w = byId[p.id], ring = me.list.indexOf(p), laps = G.laps[ring], gold = w.family === 'gold';
         const e = gold ? laps * (w.job === 'supply' ? su : 1) : G.econ.flat * su, a = (gold ? .5 : POWER[w.rarity] * .9 + laps * .35) * (m0 < 0 ? 1.5 : .9) * o.war, pick = o.econ === null ? (e >= a ? 'econ' : 'army') : o.econ === 1 ? 'econ' : o.econ === 0 ? 'army' : o.rnd() < o.econ ? 'econ' : 'army', b = pick === 'econ' ? e : a; return [{ p, pick, v: (b + G.pride) * left / c }]; }).sort((x, y) => y.v - x.v)[0];
-      if (!list || list.v < .9) break; R.build(S, i, list.p.id, list.pick);
+      if (!list || list.v < .9 * Math.min(1, su)) break; R.build(S, i, list.p.id, list.pick);
     }
     // Rings: for the fight if one can happen, otherwise for income.
     if (o.rings === 'habit') R.arrange(S, i, habit(me.list).map((p) => p.id)); else if (o.rings !== 'none' && me.list.length > 1) { const fight = o.rings === 'smart' && canMeet, earn = earning(S, i, su), order = bestOrder(me.list, fight ? (l) => margin(l, foe.list) * 60 + earn(l) * .4 : (l) => earn(l) + (byId[l.at(-1).id].family === 'gold' ? 0 : .1)); R.arrange(S, i, order.map((p) => p.id)); }
     // One goal for the system: a world, or the other system.
     const m = margin(me.list, foe.list), power = clamp(m, -1, 1), reachable = (w) => R.turnsTo(me, w, v), goals = [];
     for (const w of S.worlds) { if (w.taken >= 0) continue; const d = reachable(w); if (d >= left) continue; const known = w.seen[i], c = R.price(w.id), wait = known ? Math.max(0, Math.ceil((c - me.supply) / Math.max(3, R.income(S, i).s)) - d) : 0; let g = known ? gain(w.id) : 26 * left / G.turns * (R.full(S, i) ? .35 : 1) * (byId[w.id].signal === t ? o.like : 1) * (w.x > 40 && w.x < 80 ? 1.25 : 1) - 4; if (g <= 0 || wait > 5) continue; if (o.rare && known) g += 200 * (POWER[byId[w.id].rarity] - 1);
-      const close = Math.max(0, 1 - R.dist(w, foe) / 26); if (!S.truce) g *= 1 + close * power * .6; if (foe.at === w.id && power < 0) g *= .4; goals.push({ k: 'world', id: w.id, d, wait, v: g / (d + wait + 1.2) * (known ? 1 : .7) * (me.want === w.id ? 1.25 : 1) * (1 + (o.rnd ? o.rnd() * (o.fickle ?? 0) : 0)) }); }
+      const close = Math.max(0, 1 - R.dist(w, foe) / 26); if (!S.truce) g *= Math.max(.1, 1 + close * power * (hurt ? 1.3 : .6)); if (foe.at === w.id && power < 0) g *= .4; goals.push({ k: 'world', id: w.id, d, wait, v: g / (d + wait + 1.2) * (known ? 1 : .7) * (me.want === w.id ? 1.25 : 1) * (1 + (o.rnd ? o.rnd() * (o.fickle ?? 0) : 0)) }); }
     if (!o.timid) { const d = Math.ceil(Math.max(0, R.dist(me, foe) - G.reach) / v), late = Math.max(0, S.truce - 1); if (m > o.dare && d + late < left) { const pot = (G.spoils.win + G.spoils.each * 6) * su + 14; goals.push({ k: 'attack', d, v: pot * (1 + m) * o.war / (Math.max(d, late) + 1.4) * (d > 3 ? .5 : 1) }); } }
     goals.sort((a, b) => b.v - a.v); const g = goals[0]; me.want = null;
     if (g?.k === 'attack') { R.sendSystem(S, i, 'foe'); plan = { k: 'attack', d: Math.max(1, g.d) }; } else if (g) { me.want = g.id; if (me.at === g.id) { me.to = null; plan = { k: 'save', id: g.id, wait: Math.max(1, g.wait) }; } else { R.sendSystem(S, i, g.id); plan = { k: 'go', id: g.id, d: g.d, liked: byId[g.id].signal === t }; } }
-    else { me.to = null; const safe = R.dist(me, me.home) > 6 && m < -.1; if (safe) R.sendSystem(S, i, { ...me.home }); plan = { k: 'rest' }; }
+    else { me.to = null; const safe = R.dist(me, me.home) > 6 && m < -.1; if (safe) R.sendSystem(S, i, { ...me.home }); plan = { k: safe ? 'home' : 'rest' }; }
     // Probes: the signal they like best for the distance, never two for one.
     for (const p of me.probes) if (p.to && (R.world(S, p.to).taken >= 0 || R.world(S, p.to).seen[i])) p.to = null;
     for (const p of me.probes) { if (p.to) continue; const pv = R.probeSpeed(S, i), busy = [...me.probes.map((q) => q.to), me.to], to = S.worlds.filter((w) => w.taken < 0 && !w.seen[i] && !busy.includes(w.id)).map((w) => { const d = R.turnsTo(p, w, pv); return { w, d, v: (byId[w.id].signal === t ? o.like : 1) * (w.x > 40 && w.x < 80 ? 1.3 : 1) / (d + .7) / (1 + R.dist(me, w) / 60) * (1 + (o.rnd ? o.rnd() * (o.fickle ?? 0) : 0)) }; }).filter((x) => x.d < left).sort((a, b) => b.v - a.v)[0]; if (to) R.sendProbe(S, i, p.n, to.w.id); }

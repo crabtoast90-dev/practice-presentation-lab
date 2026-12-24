@@ -6,15 +6,15 @@ import { MORE_WORLDS } from './more-worlds.js';
 
 export const GAME = {
   turns: 30, start: 18, star: 4,                       // star: Supply your star gives every turn, whatever happens to your planets
-  speed: 10, probe: 10, probes: 2, reach: 7,           // how far a system and a probe move in a turn; how close two systems must come to fight
+  speed: 10, probe: 14, probes: 2, reach: 7, near: 2.5, // how far a system and a probe move in a turn; how close two systems must come to fight; how close to a world counts as there
   laps: [3, 3, 2, 2, 1, 1],                            // laps a turn, innermost ring first. A planet does its job once a lap
   room: [4, 5, 6], marks: [100, 300],                   // planets you can hold, and the Prosperity that opens the fifth and the sixth place
   cost: { common: 20, rare: 46, legendary: 80 },
   slots: 3, build: [0, 20, 40], mend: .25, refund: .5,  // the first building comes with the world; mend: share of the price to put a ruin back; refund: share of building costs you get back when you release a world
   econ: { flat: 2, hull: 16 }, army: { hull: 26 },      // economy: +1 to an income world's number, elsewhere this much Supply a turn. hull: what it takes to knock the building out
   pride: 1,                                            // Prosperity every standing building gives a turn
-  relight: 2, truce: 3, fallBack: 14,                  // turns a dark planet stays dark; turns before two systems can fight again; how far the loser is thrown back
-  spoils: { win: 12, each: 3 }, ending: 4,             // Supply for winning a fight, and for every building you knocked out in it; how many Supply make one Prosperity when the game ends
+  relight: 2, truce: 4, fallBack: 14,                  // turns a dark planet stays dark; turns before two systems can fight again; how far the loser is thrown back
+  spoils: { win: 10, each: 2 }, ending: 4,             // Supply for winning a fight, and for every building you knocked out in it; how many Supply make one Prosperity when the game ends
 };
 export const FIGHT = {
   year: 16, years: 2, gap: .42,                     // seconds a full turn of laps takes at normal speed; how many a fight lasts at most; the short queue: no two planets ever act closer together than this
