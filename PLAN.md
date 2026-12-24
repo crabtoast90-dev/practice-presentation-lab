@@ -192,8 +192,8 @@ Is a run fun, does a second run feel different, does the fight stay dangerous fo
 "Lets add the per character mechanics, add 3 new characters, add a 2nd and 3rd act, and lots more item and event content." Page `roguelike.html`; handoff `HANDOFF-roguelike.md`. `act.html` stays as scored.
 - [x] **R6. His changes:** the combo always finishes, scarcer Focus, slots of any kind, coming presses shown early, risky Relics rare.
 - [x] **R7. Six heroes,** each with a way of their own; hold and release for the archer.
-- [x] **R8. Three acts,** a third hero, 24 kinds of enemy, two bosses to meet in acts one and two, two elites in each act.
-- [x] **R9. Content:** 60 attacks that each gain a second effect, 76 Relics, 12 supplies, 38 events with pictures, gifts that last three fights.
+- [x] **R8. Three acts,** a third hero, 25 kinds of enemy, two bosses to meet in acts one and two, two elites in each act.
+- [x] **R9. Content:** 60 attacks that each gain a second effect, 77 Relics, 12 supplies, 38 events with pictures, gifts that last three fights.
 - [ ] **R10. Brian scores it.**
 
 ## The 3D grid fight (Brian, 2026-12-24)
