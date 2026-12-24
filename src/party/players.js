@@ -26,8 +26,8 @@ export function sensible(D, s, u, skill, only = null) {
     const a = attackOf(D, u, id), pw = D.level.power[levelOf(D, u, id)]; let v = 0, q = 1;
     for (const [k, d] of a.dmg.entries()) { q = id === 'finisher' ? p : p ** (k + 1); v += q * d * pw; }
     const full = p ** a.at.length;
-    if (a.heal) { let g = 0; for (const h of alive(s, 'hero')) g += Math.min(h.max - h.hp, v) * (h.hp < h.max * 0.4 ? 1.5 : 0.8); v = g; }
-    else { let w = 0; for (const f of a.all ? alive(s, 'foe') : [unit(s, t)]) { let d = v * (armoured(D, f) && !a.bites ? D.armour : 1) * (a.execute && f.hp < f.max / 2 ? a.execute : 1); d = Math.min(d, f.hp + 6); w += d * (f.id === 'priest' ? 1.35 : f.id === 'quick' ? 1.2 : 1) + (d >= f.hp ? 25 : 0) + 8 * (1 - f.hp / f.max); if (a.stun && !f.steady && !f.stun) w += full * (f.plan.big ? 70 : f.plan.charge ? 45 : f.plan.heal ? 26 : 12); } v = w; if (a.burn) v += full * a.burn[0] * 2.2; if (a.rally) v += 45 * full; if (a.again) v += 35 * full; }
+    if (a.heal) { let g = 0; for (const h of alive(s, 'hero')) g += Math.min(h.max - h.hp, v) * (h.hp < h.max * 0.4 ? 1.5 : 0.8); v = g * 2; }
+    else { let w = 0; for (const f of a.all ? alive(s, 'foe') : [unit(s, t)]) { let d = v * (armoured(D, f) && !a.bites ? D.armour : 1) * (a.execute && f.hp < f.max / 2 ? a.execute : 1); d = Math.min(d, f.hp + 6); w += d * (f.id === 'priest' ? 1.35 : f.id === 'quick' ? 1.2 : 1) + (d >= f.hp ? 90 : 0) + 25 * (1 - f.hp / f.max); if (a.stun && !f.steady && !f.stun) w += full * (f.plan.big ? 240 : f.plan.charge ? 160 : f.plan.heal ? 90 : 45); } v = w; if (a.burn) v += full * a.burn[0] * 2.2; if (a.rally) v += 160 * full; if (a.again) v += 130 * full; }
     v /= a.delay + 20; if (v > top) { top = v; best = [id, t]; }
   }
   return best;

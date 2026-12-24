@@ -14,3 +14,4 @@ See the bottom of this file; keep it current.
 - Done: page, fight, run, check passing on laptop and phone, first deploy.
 - Next: fresh reviewer from recordings, one more pass, REPORT.md, Brian's scores, then KellyNToast1 records.
 - Reviewer pass done, report in `REPORT-party.md`. Waiting for Brian's scores, then KellyNToast1 records, LOG.md, time log.
+- Brian played the first version, gave no scores, asked for 4x damage. Done (`lethal` in data.js). He scores after playing this one.

@@ -6,14 +6,14 @@ Written by `npm run party-sim`. These numbers show where the fight may be hollow
 
 | Player | Guard | Wins | Minutes | Hero turns | Enemy turns | Attacks landed in full | Pressing | Guarding | Choosing | Watching |
 |---|---|---|---|---|---|---|---|---|---|---|
-| perfect (lands 100%) | on | 100% | 2.3 | 12.6 | 11.0 | 100% | 27% | 6% | 40% | 27% |
-| good (lands 88%) | on | 100% | 3.4 | 20.5 | 12.2 | 65% | 23% | 5% | 45% | 27% |
-| twothirds (lands 67%) | on | 100% | 6.7 | 44.2 | 18.8 | 34% | 19% | 4% | 50% | 28% |
-| beginner (lands 50%) | on | 25% | 9.4 | 63.7 | 29.6 | 20% | 16% | 4% | 51% | 29% |
-| perfect (lands 100%) | off | 100% | 2.3 | 12.6 | 11.0 | 100% | 27% | 0% | 40% | 33% |
-| good (lands 88%) | off | 100% | 3.4 | 20.5 | 12.2 | 66% | 23% | 0% | 45% | 32% |
-| twothirds (lands 67%) | off | 100% | 6.7 | 44.1 | 18.5 | 34% | 19% | 0% | 50% | 32% |
-| beginner (lands 50%) | off | 69% | 11.6 | 79.3 | 31.5 | 17% | 16% | 0% | 51% | 32% |
+| perfect (lands 100%) | on | 100% | 0.8 | 5.0 | 1.7 | 100% | 26% | 1% | 46% | 27% |
+| good (lands 88%) | on | 100% | 1.2 | 7.9 | 2.1 | 68% | 22% | 1% | 50% | 27% |
+| twothirds (lands 67%) | on | 99% | 2.2 | 15.1 | 4.9 | 32% | 18% | 3% | 51% | 28% |
+| beginner (lands 50%) | on | 60% | 3.3 | 22.9 | 8.7 | 17% | 16% | 4% | 52% | 29% |
+| perfect (lands 100%) | off | 100% | 0.8 | 5.0 | 1.7 | 100% | 26% | 0% | 46% | 28% |
+| good (lands 88%) | off | 100% | 1.2 | 7.8 | 2.1 | 68% | 22% | 0% | 50% | 28% |
+| twothirds (lands 67%) | off | 99% | 2.2 | 15.1 | 4.9 | 32% | 18% | 0% | 51% | 31% |
+| beginner (lands 50%) | off | 76% | 3.6 | 25.0 | 9.0 | 16% | 16% | 0% | 52% | 32% |
 
 ## Is one attack nearly always right?
 
@@ -21,12 +21,12 @@ At every hero turn of 80 fights, each choice was tried and the rest of the fight
 
 | Player | Hero | Quick | Heavy | Special | Finisher (when ready) | Turns where it mattered little |
 |---|---|---|---|---|---|---|
-| perfect | Aldric | 28% | 35% | 37% | 73% | 80% |
-| perfect | Wren | 33% | 11% | 56% | 85% | 73% |
-| perfect | Odile | 33% | 42% | 25% | 99% | 48% |
-| twothirds | Aldric | 42% | 24% | 35% | 62% | 62% |
-| twothirds | Wren | 52% | 31% | 18% | 52% | 61% |
-| twothirds | Odile | 32% | 14% | 53% | 51% | 51% |
+| perfect | Aldric | 54% | 46% | 0% | 0% | 96% |
+| perfect | Wren | 38% | 15% | 47% | 0% | 75% |
+| perfect | Odile | 49% | 51% | 0% | 0% | 43% |
+| twothirds | Aldric | 40% | 25% | 36% | 92% | 53% |
+| twothirds | Wren | 51% | 34% | 15% | 100% | 50% |
+| twothirds | Odile | 33% | 34% | 33% | 67% | 47% |
 
 ## Spamming one attack
 
@@ -34,34 +34,34 @@ One hero uses only that attack (and finishers) while the other two choose sensib
 
 | Player | Who | Choosing | Only quick | Only heavy | Only special |
 |---|---|---|---|---|---|
-| perfect | Aldric | 100%, 23 turns, 86% health | 100%, 25 turns, 83% health | 100%, 21 turns, 83% health | 100%, 26 turns, 85% health |
-| perfect | Wren | 100%, 23 turns, 86% health | 100%, 26 turns, 85% health | 100%, 23 turns, 85% health | 100%, 23 turns, 86% health |
-| perfect | Odile | 100%, 23 turns, 86% health | 100%, 24 turns, 88% health | 100%, 24 turns, 85% health | 100%, 28 turns, 99% health |
-| perfect | Everyone | 100%, 23 turns, 86% health | 100%, 29 turns, 83% health | 100%, 21 turns, 83% health | 100%, 37 turns, 100% health |
-| good | Aldric | 100%, 33 turns, 75% health | 100%, 34 turns, 72% health | 100%, 31 turns, 72% health | 100%, 33 turns, 78% health |
-| good | Wren | 100%, 33 turns, 75% health | 100%, 37 turns, 76% health | 100%, 34 turns, 74% health | 100%, 34 turns, 73% health |
-| good | Odile | 100%, 33 turns, 75% health | 100%, 36 turns, 73% health | 100%, 33 turns, 74% health | 100%, 43 turns, 97% health |
-| good | Everyone | 100%, 33 turns, 75% health | 100%, 46 turns, 69% health | 100%, 33 turns, 67% health | 100%, 47 turns, 98% health |
-| twothirds | Aldric | 100%, 63 turns, 49% health | 97%, 69 turns, 42% health | 96%, 64 turns, 38% health | 98%, 68 turns, 48% health |
-| twothirds | Wren | 100%, 63 turns, 49% health | 100%, 68 turns, 50% health | 97%, 67 turns, 41% health | 97%, 68 turns, 43% health |
-| twothirds | Odile | 100%, 63 turns, 49% health | 99%, 70 turns, 47% health | 99%, 64 turns, 45% health | 100%, 83 turns, 89% health |
-| twothirds | Everyone | 100%, 63 turns, 49% health | 94%, 87 turns, 34% health | 60%, 69 turns, 15% health | 99%, 97 turns, 88% health |
+| perfect | Aldric | 100%, 7 turns, 96% health | 100%, 7 turns, 100% health | 100%, 6 turns, 96% health | 100%, 9 turns, 93% health |
+| perfect | Wren | 100%, 7 turns, 96% health | 100%, 9 turns, 98% health | 100%, 7 turns, 95% health | 100%, 8 turns, 100% health |
+| perfect | Odile | 100%, 7 turns, 96% health | 100%, 10 turns, 100% health | 100%, 7 turns, 96% health | 100%, 11 turns, 98% health |
+| perfect | Everyone | 100%, 7 turns, 96% health | 100%, 18 turns, 77% health | 100%, 6 turns, 96% health | 100%, 16 turns, 100% health |
+| good | Aldric | 100%, 10 turns, 94% health | 100%, 12 turns, 85% health | 100%, 9 turns, 90% health | 100%, 12 turns, 83% health |
+| good | Wren | 100%, 10 turns, 94% health | 100%, 13 turns, 91% health | 100%, 11 turns, 91% health | 100%, 11 turns, 92% health |
+| good | Odile | 100%, 10 turns, 94% health | 100%, 13 turns, 91% health | 100%, 10 turns, 94% health | 100%, 15 turns, 93% health |
+| good | Everyone | 100%, 10 turns, 94% health | 100%, 21 turns, 66% health | 100%, 9 turns, 85% health | 100%, 20 turns, 95% health |
+| twothirds | Aldric | 98%, 20 turns, 64% health | 98%, 24 turns, 54% health | 96%, 20 turns, 54% health | 98%, 23 turns, 61% health |
+| twothirds | Wren | 98%, 20 turns, 64% health | 99%, 24 turns, 62% health | 97%, 21 turns, 57% health | 95%, 23 turns, 57% health |
+| twothirds | Odile | 98%, 20 turns, 64% health | 97%, 25 turns, 59% health | 97%, 21 turns, 58% health | 94%, 29 turns, 63% health |
+| twothirds | Everyone | 98%, 20 turns, 64% health | 92%, 34 turns, 43% health | 84%, 21 turns, 40% health | 78%, 35 turns, 57% health |
 
 ## The three-fight run
 
 | Player | Guard | Run won | Reached fight 2 | Reached fight 3 | Minutes (won runs) | Minutes per fight | Health after fights 1, 2, 3 |
 |---|---|---|---|---|---|---|---|
-| perfect | on | 100% | 100% | 100% | 9.2 | 2.7, 3.1, 3.5 | 90%, 78%, 61% |
-| good | on | 96% | 100% | 100% | 13.3 | 3.9, 4.3, 5.1 | 81%, 62%, 37% |
-| twothirds | on | 11% | 100% | 65% | 25.3 | 7.6, 8.2, 6.6 | 63%, 35%, 26% |
-| beginner | on | 0% | 77% | 0% | - | 13.4, 6.8, 4.0 | 35%, 57%, 0% |
-| perfect | off | 100% | 100% | 100% | 9.2 | 2.7, 3.1, 3.5 | 83%, 66%, 41% |
-| good | off | 88% | 100% | 100% | 13.3 | 3.9, 4.2, 5.1 | 77%, 56%, 30% |
-| twothirds | off | 7% | 100% | 75% | 24.9 | 7.5, 8.5, 6.5 | 63%, 33%, 24% |
-| beginner | off | 0% | 98% | 5% | - | 13.7, 9.6, 5.9 | 39%, 32%, 0% |
+| perfect | on | 100% | 100% | 100% | 2.8 | 1.0, 0.9, 0.9 | 93%, 93%, 85% |
+| good | on | 100% | 100% | 100% | 4.0 | 1.4, 1.2, 1.4 | 93%, 89%, 74% |
+| twothirds | on | 49% | 100% | 86% | 7.5 | 2.6, 2.5, 2.4 | 71%, 56%, 41% |
+| beginner | on | 0% | 77% | 9% | 8.6 | 4.1, 2.9, 2.4 | 53%, 48%, 49% |
+| perfect | off | 100% | 100% | 100% | 2.8 | 1.0, 0.9, 0.9 | 89%, 89%, 77% |
+| good | off | 100% | 100% | 100% | 4.0 | 1.4, 1.2, 1.5 | 91%, 87%, 69% |
+| twothirds | off | 50% | 100% | 84% | 7.5 | 2.6, 2.5, 2.5 | 71%, 54%, 39% |
+| beginner | off | 2% | 98% | 21% | 10.8 | 4.4, 3.4, 2.9 | 59%, 45%, 31% |
 
 | Always taking this reward (good player) | Run won |
 |---|---|
-| A new attack | 92% |
-| A longer combo | 96% |
+| A new attack | 99% |
+| A longer combo | 100% |
 | A heal | 100% |

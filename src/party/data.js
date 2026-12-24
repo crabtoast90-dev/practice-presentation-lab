@@ -6,7 +6,9 @@
 export const PARTY = {
   press: { halfWindowMs: 75, perfectMs: 35, boxLeadMs: 800, bounceMs: 90, graceKeyMs: 25, graceTapMs: 60, lateLeadMs: 1150, lateHang: 0.34, lateFallMs: 480, lateSnapMs: 230 },
   perfectBonus: 1.15,
-  level: { at: [3, 7], power: [1, 1.2, 1.4] },   // landed in full this many times -> level 2, level 3
+  // how deadly it is (Brian, 2026-12-24: "4x the damage for a first pass"): multiplies every damage number written below
+  lethal: { heroes: 4, foes: 3, heal: 2.5 },      // heal = Odile's healing, raised so it still answers the harder blows
+  level: { at: [2, 4], power: [1, 1.2, 1.4] },   // landed in full this many times -> level 2, level 3
   broken: 0.6,                                    // a broken attack costs this share of its time (rising to all of it)
   meter: 5,                                       // finisher marks needed
   armour: 0.1,                                   // what a light attack keeps against armour
@@ -22,7 +24,7 @@ export const PARTY = {
         heavy: { name: 'Shieldsplitter', kind: 'heavy', what: 'Breaks through armour', bites: true, delay: 122, marks: 2, at: [1000, 1620, 2240, 2860], dmg: [15, 17, 21, 33],
           pose: [['heavy:0', 'heavy:1'], ['heavy:2', 'heavy:3'], ['a:2', 'a:3'], ['heavy:5', 'heavy:6']], plus: { at: 620, dmg: 80, pose: ['heavy:5', 'heavy:6'] } },
         special: { name: 'Shield Bash', kind: 'special', what: 'Stuns, armour or not: they lose their next turn', bites: true, stun: true, delay: 95, marks: 2, at: [1000, 1620, 2240], dmg: [9, 11, 16],
-          pose: [['b:1', 'b:3'], ['b:2', 'b:3'], ['b:1', 'fin:7']], plus: { at: 620, dmg: 73, pose: ['b:2', 'fin:7'] } },
+          pose: [['b:1', 'b:3'], ['b:2', 'b:3'], ['b:1', 'fin:7']], plus: { at: 620, dmg: 52, pose: ['b:2', 'fin:7'] } },
       },
       extra: {
         march: { name: 'Long March', kind: 'heavy', what: 'Six even blows, each harder', bites: true, delay: 135, marks: 2, at: [1000, 1620, 2240, 2860, 3480, 4100], dmg: [12, 17, 23, 30, 41, 54],
@@ -95,11 +97,11 @@ export const PARTY = {
   // windMs = from the start of the enemy's swing to the moment it lands
   foes: {
     iron: { name: 'Ironclad', trait: 'Armoured: light attacks bounce off', tag: 'Armoured', sprite: 'paladin-pixel-red', hp: 700, delay: 115, armoured: true, size: 1.18, windMs: 1500, late: true,
-      loop: ['blow', 'charge', 'hammer'], moves: { blow: { name: 'Hammer blow', dmg: 24 }, charge: { name: 'Winds up', charge: true }, hammer: { name: 'Hammerfall', dmg: 52, big: true } } },
+      loop: ['charge', 'hammer', 'blow'], moves: { blow: { name: 'Hammer blow', dmg: 24 }, charge: { name: 'Winds up', charge: true }, hammer: { name: 'Hammerfall', dmg: 53, big: true } } },
     quick: { name: 'Quickshot', trait: 'Fast: acts twice as often', tag: 'Fast', sprite: 'hunter-pixel-red', hp: 370, delay: 52, size: 1, windMs: 950, ranged: 'arrow',
       loop: ['shot'], moves: { shot: { name: 'Arrow', dmg: 13 } } },
     priest: { name: 'Mender', trait: 'Healer: undoes your work', tag: 'Healer', sprite: 'priest-pixel-red', hp: 350, delay: 105, size: 1, windMs: 1150, ranged: 'light',
-      loop: ['mend'], moves: { mend: { name: 'Mends', heal: 36 }, smite: { name: 'Smite', dmg: 14 } } },
+      loop: ['mend'], moves: { mend: { name: 'Mends', heal: 120 }, smite: { name: 'Smite', dmg: 14 } } },
     boss: { name: 'The Red Warden', trait: 'Raises a shield, then sweeps everyone', tag: 'Boss', sprite: 'knight-drawn-pixel-red', hp: 1300, delay: 78, size: 1.75, windMs: 1300, late: true, boss: true,
       loop: ['slash', 'ward', 'charge', 'sweep'], moves: { slash: { name: 'Greatsword', dmg: 26 }, ward: { name: 'Raises shield', ward: true }, charge: { name: 'Winds up', charge: true }, sweep: { name: 'Red Sweep', dmg: 41, all: true, big: true } } },
   },
@@ -114,3 +116,10 @@ export const PARTY = {
   ],
   between: { reviveAt: 0.3, heal: 0.25 },   // a fallen hero gets up with this much; the heal reward gives this much to everyone
 };
+
+// the numbers above are the first version's; this makes them the ones the page uses
+{ const L = PARTY.lethal, by = (n, k) => Math.round(n * k);
+  for (const h of Object.values(PARTY.heroes)) for (const a of [...Object.values(h.attacks), ...Object.values(h.extra), h.finisher]) {
+    const k = a.heal ? L.heal : L.heroes; a.dmg = a.dmg.map((n) => by(n, k)); if (a.plus) a.plus.dmg = by(a.plus.dmg, k); if (a.burn) a.burn = [by(a.burn[0], k), a.burn[1]];
+  }
+  for (const f of Object.values(PARTY.foes)) for (const m of Object.values(f.moves)) if (m.dmg) m.dmg = by(m.dmg, L.foes); }
