@@ -583,3 +583,7 @@ Not scored yet: fun, how close it feels, figures, place. One agent session, $0.1
 ## The open galaxy (2026-12-24)
 Page `galaxy.html`. Question: three times the size, two rivals, real time with pause and planets that combine: does he still want the next planet at the end? Paid: $0. One agent session, two whole games by fresh players.
 Look and fun: Brian not yet scored.
+
+## Code-drawn film (2026-12-24)
+Folder `film/`. Question: does a posted motion-design workflow, run word for word, give a film good enough to use? All five checks pass, first run and last. Paid: $0. One agent session, six fix rounds.
+Look: Brian not yet scored.
