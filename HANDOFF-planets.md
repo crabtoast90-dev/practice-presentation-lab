@@ -5,5 +5,6 @@ Re-read `prototypes/2026-12-23-planet-reveal/KICKOFF.md` and `DESIGN.md` in Kell
 - Sound: raw takes are not in git; `tools/planets/sound-build.py` made `public/planets/sound/` and `src/planets/sounds.js`.
 ## Done
 Everything in the kickoff up to the report: bake-off, 12 globes, 7 clips, star map, atlas, settling three, automatic check on laptop and phone, two fresh-reviewer rounds on the clips, one on the whole page with a pass on its notes. $10.96 of $30. Live.
+Brian's first click froze Chrome (Dec 24): surfaces are now pictures, see `DECISIONS.md`. Waiting for him to confirm it runs.
 ## Next
 Brian's scores and answers (P6 in `PLAN.md`), then in KellyNToast1: a recipe page for planet reveals, `recipes/README.md`, `REPORT.md` and `README.md` in the prototype folder, the 4X row of `prototypes/BOARD.md`, the index row. Then the `LOG.md` row and the time log last.

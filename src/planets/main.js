@@ -137,9 +137,13 @@ function frame(dt) {
   let film = false; if (mode === 'reveal') film = tick(dt); else { tMap += dt; const a = tMap * .006, c = stage.camera; c.position.set(Math.sin(a) * 5, .6, Math.cos(a) * 5); c.lookAt(0, 0, 0); stage.offset.set(0, 0); stage.sunSize = 0; stage.sky.dim(2.4, .6); stage.exposure = 1; }
   if (mode === 'sheet' && stage.t > .5 && !stage.baker.busy) return; if (film && !stage.baker.busy) return; stage.render(dt);
 }
+// If a world's pictures will not load, or the graphics card gives up, say so and offer a way back. Never leave a dead screen.
+const trouble = (text, label, act) => { document.querySelector('#trouble')?.remove(); const d = document.createElement('div'); d.id = 'trouble'; d.setAttribute('role', 'alert'); d.innerHTML = `<p>${text}</p><button>${label}</button>`; d.querySelector('button').onclick = () => { d.remove(); act(); }; document.body.append(d); };
+stage.baker.onfail = (p) => { if (R?.planet === p) { toMap(); trouble('The signal was lost on the way. Check your connection and try that world again.', 'Back to the map', () => {}); } };
+stage.renderer.domElement.addEventListener('webglcontextlost', () => trouble('Your graphics card stopped drawing this page. Your atlas is safe.', 'Start again, lighter', () => { const u = new URL(location); u.searchParams.set('q', 'low'); location.href = u; }));
 let prev = performance.now(), slow = 0, hid = false;
-function loop() { const now = performance.now(), dt = Math.min((now - prev) / 1000, R && !hid ? 1 : .1); hid = false; prev = now; if (!document.hidden) { frame(dt); fps = mix(fps, 1 / Math.max(dt, .001), .05); // a slow machine gets a smaller picture, never a slideshow
-    if (!stage.baker.busy && mode === 'reveal' && !q.has('q')) { slow = dt > .034 ? slow + dt : Math.max(0, slow - dt * .5); if (slow > 1.2 && stage.scale > .5) { stage.scale = Math.max(.5, stage.scale * .8); stage.resize(); slow = 0; } } } if (dbg) dbg.textContent = `${fps.toFixed(0)} fps  scale ${stage.scale.toFixed(2)}`; requestAnimationFrame(loop); }
+function loop() { const now = performance.now(), dt = Math.min((now - prev) / 1000, R && !hid ? 1 : .1); hid = false; prev = now; if (!document.hidden) { stage.skipped = false; frame(dt); fps = mix(fps, 1 / Math.max(dt, .001), .05); // a slow machine gets a smaller picture, never a slideshow
+    if (!stage.baker.busy && mode === 'reveal' && !q.has('q')) { slow = dt > .034 || stage.skipped ? slow + dt : Math.max(0, slow - dt * .5); if (slow > 1.2 && stage.scale > .5) { stage.scale = Math.max(.5, stage.scale * .8); stage.resize(); slow = 0; } } } if (dbg) dbg.textContent = `${fps.toFixed(0)} fps  scale ${stage.scale.toFixed(2)}`; requestAnimationFrame(loop); }
 const dbg = q.has('debug') ? Object.assign(document.body.appendChild(document.createElement('pre')), { id: 'dbg' }) : null;
 document.addEventListener('visibilitychange', () => { hid = true; prev = performance.now(); if (document.hidden) { sound.ctx?.suspend(); R?.clips.forEach((c) => { c.was = !c.v.paused; c.v.pause(); }); } else { sound.ctx?.resume(); R?.clips.forEach((c) => c.was && c.v.play().catch(() => {})); } });
 
