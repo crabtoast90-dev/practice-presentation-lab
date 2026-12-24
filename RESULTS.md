@@ -576,5 +576,6 @@ One agent session. Scored at 4x the first version's hero damage. Report: `REPORT
 
 ## Timed-press roguelike, act one (2026-12-24)
 Page `act.html`. Question: is a run fun, does a second run feel different, does the fight stay dangerous for a good player? Fun: Brian not yet scored. Paid: $0.31. One agent session. Report: `REPORT-act.md`.
+
 ## 3D grid fight, Tidewatch (2026-12-24)
 Not scored yet: fun, how close it feels, figures, place. One agent session, $0.14. Report: `REPORT-grid.md`.
