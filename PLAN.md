@@ -131,3 +131,10 @@ A choreographed move for 2, 3, 4 and 5 drops in a row, growing in power and cere
 - [x] **I1. Four moves on the song's own accents,** picture and sound, laptop and phone.
 - [x] **I2. Balance** (`npm run sim`) and its own check (`--part=streak`).
 - [ ] **I3. Brian scores fun (one decimal),** against G's 4.7: does the streak make you play for it, and does five feel worth it?
+
+## The orbit combat toy (Brian, 2026-12-24)
+Can he follow a fight between two orbiting systems, and does where he puts a planet matter? Page `orbit.html`; kickoff in KellyNToast1 `prototypes/2026-12-23-orbit-combat-toy/`.
+- [x] **O1. Rules and three matchups** where a good arrangement wins and the lazy one loses (`npm run orbit-sim`, `BALANCE-orbit.md`).
+- [x] **O2. Four versions of the same fight,** one click apart, effects and sounds.
+- [x] **O3. Fresh viewers on every version,** and one more pass on the weakest version's notes. Before the pass, out of 24: A 11, B 6, C 7, D 17. After: A 18, B 18, C 20, D 17.
+- [ ] **O4. Brian scores:** how well he could follow each version (one decimal), which version, whether moving planets was a real choice, whether he saw what makes a planet fire, look.

@@ -536,3 +536,5 @@ vesper-3 | the ruined gate | 2 (9 s) | 2 | $1.12 | 4.5
 Clip costs leave out the stills. Web copies: 17.9 MB for all seven, 1.8 to 3.4 MB each. Brian: "quite sold on this being a hook for a game". Look 4.8 overall, legendary and rare 5.0, common 4.4 (2026-12-24). Kelly: legendary and rare 5.0, common 3.0. Total for the test in `COSTS.md`.
 
 Planet reveal, second map (`planets-2.html`, 2026-12-24): seven common worlds with one spare clip each, $0. Look 4.6 for common worlds, up from 4.4 (Brian). Kelly: not yet scored.
+
+Orbit combat toy (`orbit.html`, 2026-12-24): $0.15 of sound effects, no new pictures. Fresh viewers seeing only silent still frames, right answers out of 24, before and after the extra pass: A free fire 11, 18; B firing line 6, 18; C firing line with emphasis 7, 20; D one at a time 17, 17. Arranging changes who wins in all three matchups (30 of 120, 7 of 24 and 9 of 24 arrangements win; the lazy start loses each). Brian: not yet scored.
