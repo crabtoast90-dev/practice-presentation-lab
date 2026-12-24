@@ -4,6 +4,6 @@ Re-read `prototypes/2026-12-23-planet-reveal/KICKOFF.md` and `DESIGN.md` in Kell
 - Stills: `tools/planets/stills.py`, finals in `hero/planets/stills/cut/`, all seven agreed by a fresh reviewer as the same world as their globe. Clips: `tools/planets/clips.py`, raw in `hero/planets/clips/` (not in git), web copies `public/planets/clips/`.
 - Sound: raw takes are not in git; `tools/planets/sound-build.py` made `public/planets/sound/` and `src/planets/sounds.js`.
 ## Done
-Bake-off (live), 12 globes, stills, sounds and music, page runs start to finish with stand-in clips.
+Everything in the kickoff up to the report: bake-off, 12 globes, 7 clips, star map, atlas, settling three, automatic check on laptop and phone, two fresh-reviewer rounds on the clips, one on the whole page with a pass on its notes. $10.96 of $30. Live.
 ## Next
-Animate the 7 stills, look at every clip, fresh reviewer on clips, `scripts/planets-check.mjs`, put `planets` back in `vite.config.js`, merge, check live, docs, report, ask for scores.
+Brian's scores and answers (P6 in `PLAN.md`), then in KellyNToast1: a recipe page for planet reveals, `recipes/README.md`, `REPORT.md` and `README.md` in the prototype folder, the 4X row of `prototypes/BOARD.md`, the index row. Then the `LOG.md` row and the time log last.

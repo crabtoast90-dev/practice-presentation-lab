@@ -181,3 +181,5 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24: Planet reveal *(my call)*: the atlas can replay any reveal, so nothing seen once is lost.
 - 2026-12-23: Brian on the Strike page: "I want all the polish going to direction G, you don't need to polish or even keep the other gameplay directions". The picker shows only G and H. The older versions still open by link, because the results page points at them *(my call)*.
 - 2026-12-24: Strike H *(my call)*: the win banner sits low and covers the kneeling loser rather than the winner's face; waiting fighters sway less than one degree, so it reads as breathing and not as rocking.
+- 2026-12-24: Planet reveal *(my call)*: after a fresh look, the sulphur, crystal and dune worlds got their own ground (smooth plains, cracked salt plates, dune fields), because three worlds shared one crumpled relief; the locked world now shows its burnt, green and frozen sides at once.
+- 2026-12-24: Planet reveal *(my call)*: on a common world the globe itself answers each trait with a pulse of light, since there is no footage.

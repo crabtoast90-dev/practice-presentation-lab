@@ -1,7 +1,7 @@
 // Every number and word of the planet reveal. One entry per world: its place on the map, its teaser, its traits, and the trait list its globe is built from.
 // Globe fields not given fall back to BASE. Colours c run from low ground to high ground. rarity decides which reveal plays (see REVEAL).
 export const BASE = {
-  seed: 1, freq: 1.5, warp: 1, mount: .5, crater: 0, dune: 0, rift: 0, flow: 0, crack: 0, crackFreq: 3, vents: 0, eye: 0, gas: 0, bands: 6, turb: .5, spots: [],
+  seed: 1, freq: 1.5, warp: 1, mount: .5, crater: 0, dune: 0, rift: 0, flow: 0, crack: 0, crackFreq: 3, vents: 0, flat: 0, plates: 0, haze: 0, eye: 0, gas: 0, bands: 6, turb: .5, spots: [],
   c: ['#3a3029', '#6b5847', '#8f7a63', '#b3a08a', '#d8cdbd'], deep: '#06223f', shallow: '#1f6f86', ice: '#e9f1f6', spotC: '#a5482c', sea: 0, cap: 2, capRough: .4, gloss: 0, rays: 0, vary: .5, pools: 0, bump: .6,
   glow: '#ff5a14', glowDay: 0, glowNight: 0, glowSea: 0, flicker: 0, ringMark: null,
   cloud: .5, cloudFreq: 2, cloudOn: 1, cloudC: '#ffffff', swirl: 1, streak: .4, storms: [], flash: 0,
@@ -29,7 +29,7 @@ export const WORLDS = [
     id: 'sahel', rarity: 'common', type: 'Dune world', name: 'Oriel', amb: 'desert', map: [.21, .52], tall: [0.74, 0.19],
     teaser: 'Nothing but wind. A very old wind.',
     traits: [['Glass Sands', 'Shipyards here build hulls at half price.'], ['Endless Noon', 'Solar farms never go dark.']],
-    globe: { seed: 33, freq: 1.2, warp: 1.5, mount: .45, dune: 1, rift: .55, c: ['#7a4524', '#a8683a', '#c68b52', '#d9a86e', '#ecd0a0'], vary: .6, bump: .25, cap: .96, ice: '#efe2cf', cloud: .22, cloudFreq: 1.6, cloudC: '#f1dcc0', cloudOn: .6, streak: 2.5, air: '#d9a27a', airAbs: '#0b2540', airTop: .05, airDense: .7, airMie: 1.4, moons: [[.07, 3.6, '#a08a78', 2.4, .2], [.05, 4.6, '#8c7d72', .4, -.15]], yaw: 1.1 },
+    globe: { seed: 33, freq: 1.2, warp: 1.5, mount: .45, dune: 1, rift: .35, c: ['#7a4524', '#a8683a', '#c68b52', '#d9a86e', '#ecd0a0'], vary: .6, bump: .2, flat: .7, gloss: .25, cap: .96, ice: '#efe2cf', cloud: .22, cloudFreq: 1.6, cloudC: '#f1dcc0', cloudOn: .6, streak: 2.5, air: '#d9a27a', airAbs: '#0b2540', airTop: .05, airDense: .7, airMie: 1.4, moons: [[.07, 3.6, '#a08a78', 2.4, .2], [.05, 4.6, '#8c7d72', .4, -.15]], yaw: 1.1 },
   },
   {
     id: 'jove', rarity: 'common', type: 'Gas giant', name: 'Bastion', amb: 'gas', map: [.42, .24], tall: [0.24, 0.285],
@@ -47,13 +47,13 @@ export const WORLDS = [
   {
     id: 'mare', rarity: 'common', type: 'Barren world', name: 'Tally', amb: 'barren', map: [.73, .80], tall: [0.73, 0.75],
     teaser: 'Cold, quiet, and hit many times.',
-    traits: [['Open Veins', 'Old impacts left the metal on the surface. Mines start at full output.'], ['Long Silence', 'The best place in the sector to listen.']],
-    globe: { seed: 42, freq: 1.1, warp: .8, mount: .12, crater: 1, c: ['#35332f', '#57534d', '#77726a', '#8f8a81', '#a9a49a'], rays: .9, vary: .5, bump: .42, cloudOn: 0, air: '#8899bb', airDense: 0, moons: [[.17, 5.4, '#6f6a64', 2.5, -.3]], spin: .006, yaw: 1.4, sunPow: 2.1 },
+    traits: [['Open Veins', 'Old impacts left the metal on the surface. Mines start at full output.'], ['Long Silence', 'Listening posts here hear fleets three stars away.']],
+    globe: { seed: 42, freq: 1.1, warp: .8, mount: .12, crater: 1, c: ['#35332f', '#57534d', '#77726a', '#8f8a81', '#a9a49a'], rays: .9, vary: .5, gloss: .12, bump: .36, cloudOn: 0, air: '#8899bb', airDense: 0, moons: [[.17, 5.4, '#6f6a64', 2.5, -.3]], spin: .006, yaw: 1.4, sunPow: 2.1 },
   },
   {
     id: 'vesper', rarity: 'legendary', type: 'Lantern ocean world', name: 'Aurelune', amb: 'legend', map: [.48, .79], tall: [0.28, 0.705],
     teaser: 'A pulse. The same pulse, over and over.',
-    traits: [['Lantern Sea', 'The ocean stores daylight. This world works through its night and takes two turns to every other world\u2019s one.'], ['Breathing Tide', 'Twice a day the sea opens to its floor. Each time, it gives up one resource you do not own.'], ['The Drowned Gate', 'Every world you own now counts as next door to every other.']],
+    traits: [['Lantern Sea', 'The ocean stores daylight. This world works through its night, so it produces twice as much as any other.'], ['Breathing Tide', 'Twice a day the sea opens to its floor. Each time, it gives up one resource you do not own.'], ['The Drowned Gate', 'Every world you own now counts as next door to every other.']],
     clips: [{ src: 'vesper-1', trait: 0 }, { src: 'vesper-2', trait: 1 }, { src: 'vesper-3', trait: 2 }],
     globe: { seed: 77, freq: 1.5, warp: 1.3, mount: .85, sea: .6, c: ['#5b4a52', '#4a3b4d', '#6f5a63', '#a08a86', '#e2d6cd'], deep: '#0a0b2e', shallow: '#1f3f78', cap: 1.2, vary: .5, bump: .3, glow: '#19d8ff', glowDay: .05, glowNight: 1.25, glowSea: 1, flicker: .6, ringMark: [.42, .20, .885, .06], trench: [.35, .82, -.45, .55], cloud: .40, cloudFreq: 1.7, cloudC: '#fff0ea', storms: [[-.6, .4, .69, .2]], air: '#7d6cff', airTop: .07, airDense: 1.15, airMie: 1.4, sun: '#ffe6d2', ring: { in: 1.55, out: 2.55, a: '#e6cfb6', b: '#a48f86', dense: .85, seed: 3 }, moons: [[.16, 6.4, '#b7a6a8', 2.5, .5], [.07, 4.4, '#7b87a8', .7, .3]], tilt: .46, yaw: 0, spin: .009 },
   },
@@ -61,25 +61,25 @@ export const WORLDS = [
     id: 'titan', rarity: 'common', type: 'Veiled world', name: 'Mirk', amb: 'haze', map: [.84, .34], tall: [0.76, 0.33],
     teaser: 'No surface found. We are still looking.',
     traits: [['Closed Sky', 'Bombardment cannot reach the ground.'], ['Rain of Fuel', 'Refineries here need no workers.']],
-    globe: { seed: 60, freq: 1.4, c: ['#4a2f16', '#6e4820', '#8a6130', '#a27a45', '#b8945e'], cloud: .92, cloudFreq: 1.1, cloudC: '#d99a4a', streak: 3, swirl: .4, storms: [[.2, .75, .6, .22]], air: '#ff9d42', airAbs: '#06142c', airTop: .10, airDense: 1.05, airMie: 1.8, sun: '#ffe9c8', moons: [], ring: null, yaw: 1, spin: .01 },
+    globe: { seed: 60, freq: 1.4, c: ['#4a2f16', '#6e4820', '#8a6130', '#a27a45', '#b8945e'], cloud: .92, cloudFreq: 1.1, cloudC: '#d99a4a', haze: 1, streak: 3, swirl: .4, storms: [[.2, .75, .6, .22]], air: '#ff9d42', airAbs: '#06142c', airTop: .10, airDense: 1.05, airMie: 1.8, sun: '#ffe9c8', moons: [], ring: null, yaw: 1, spin: .01 },
   },
   {
     id: 'eyeball', rarity: 'common', type: 'Locked world', name: 'Iris', amb: 'wind', map: [.67, .26], tall: [0.28, 0.425],
     teaser: 'It does not turn. It only watches its star.',
-    traits: [['Twilight Belt', 'One narrow ring of perfect weather. Its cities never sleep.'], ['Two Faces', 'Counts as both a hot world and a cold one.']],
-    globe: { seed: 29, freq: 1.7, warp: 1.1, mount: .6, sea: .47, eye: 1, c: ['#4e5b38', '#5b6b3e', '#8a7044', '#a9632f', '#cf8a4c'], deep: '#07304a', shallow: '#2a7f8c', ice: '#e4eef5', vary: .5, bump: .3, cloud: .37, cloudFreq: 1.9, streak: .2, swirl: .7, storms: [[1, .02, .05, .3]], air: '#5b92ff', airTop: .05, sun: '#ffcf9f', sunPow: 1.8, spin: 0, moons: [], locked: 1 },
+    traits: [['Twilight Belt', 'One narrow ring of perfect weather. Its cities never sleep.'], ['Two Faces', 'Grows hot-world crops and cold-world crops at once.']],
+    globe: { seed: 29, freq: 1.7, warp: 1.1, mount: .6, sea: .47, eye: 1, c: ['#4e5b38', '#5b6b3e', '#8a7044', '#a9632f', '#cf8a4c'], deep: '#07304a', shallow: '#2a7f8c', ice: '#e4eef5', vary: .5, bump: .3, cloud: .24, cloudFreq: 1.9, streak: .2, swirl: .7, storms: [], air: '#5b92ff', airTop: .05, sun: '#ffcf9f', sunPow: 1.8, spin: 0, moons: [], locked: 1, view: 68 },
   },
   {
     id: 'selene', rarity: 'common', type: 'Crystal flats', name: 'Quill', amb: 'crystal', map: [.88, .60], tall: [0.76, 0.61],
     teaser: 'Every pulse we send comes back brighter.',
-    traits: [['Mirror Plains', 'Lasers mined here never miss.'], ['Brine Pools', 'Rare salts. Medicine costs half as much.']],
-    globe: { seed: 51, freq: 1.6, warp: 1.8, mount: .4, flow: .22, c: ['#b7a7ad', '#d8bfc2', '#ead6d3', '#f3e8e2', '#fdfaf5'], deep: '#0b5f6e', shallow: '#3fc3bf', pools: .37, gloss: .55, vary: .6, bump: .16, cloud: .2, cloudFreq: 2.2, cloudOn: .6, air: '#ff9fb8', airAbs: '#00121a', airTop: .045, airDense: .6, sun: '#fff1ea', moons: [[.1, 4.7, '#d7c6c4', 2.3, .3]], yaw: 2.6 },
+    traits: [['Mirror Plains', 'Lenses cut here double the reach of your lasers.'], ['Brine Pools', 'Rare salts. Medicine costs half as much.']],
+    globe: { seed: 51, freq: 1.6, warp: 1.8, mount: .4, flow: .22, c: ['#b7a7ad', '#d8bfc2', '#ead6d3', '#f3e8e2', '#fdfaf5'], deep: '#0b5f6e', shallow: '#3fc3bf', pools: .37, gloss: .8, vary: .6, bump: .12, flat: .95, plates: 1, glow: '#7fe6ff', glowDay: 0, glowNight: .5, cloud: .2, cloudFreq: 2.2, cloudOn: .6, air: '#ff9fb8', airAbs: '#00121a', airTop: .045, airDense: .6, sun: '#fff1ea', moons: [[.1, 4.7, '#d7c6c4', 2.3, .3]], yaw: 2.6 },
   },
   {
     id: 'io', rarity: 'common', type: 'Sulphur world', name: 'Brimhold', amb: 'sulphur', map: [.56, .43], tall: [0.25, 0.845],
     teaser: 'The colour is wrong. We checked twice.',
     traits: [['Acid Lakes', 'Refineries here work at double speed.'], ['Restless Ground', 'Shifts by the hour. No invader can dig in.']],
-    globe: { seed: 17, freq: 1.8, warp: 1.6, mount: .35, flow: .3, vents: 1, c: ['#5f4a1c', '#a8862c', '#d4b548', '#e6d58a', '#f3efd2'], glow: '#ff7a1a', glowDay: .15, glowNight: .9, vary: 1, bump: .14, rays: -1, cloudOn: 0, air: '#b9c86a', airDense: .22, airTop: .05, moons: [[.09, 4.4, '#b9ad95', 2.5, .2]], yaw: 1.9 },
+    globe: { seed: 17, freq: 1.8, warp: 1.6, mount: .35, flow: .3, vents: 1, c: ['#5f4a1c', '#a8862c', '#d4b548', '#e6d58a', '#f3efd2'], glow: '#ff7a1a', glowDay: .15, glowNight: .9, vary: 1, bump: .11, flat: .85, rays: -1, cloudOn: 0, air: '#b9c86a', airDense: .22, airTop: .05, moons: [[.09, 4.4, '#b9ad95', 2.5, .2]], yaw: 1.9 },
   },
   {
     id: 'cyan', rarity: 'common', type: 'Ringed ice giant', name: 'Maren', amb: 'gasice', map: [.36, .43], tall: [0.75, 0.885],
