@@ -11,7 +11,7 @@
    "cols": 4,
    "rows": 1,
    "align": "cell",
-   "pitch": 4,
+   "pitch": 4.0,
    "height": 272,
    "ms": [
     260,
@@ -23,7 +23,7 @@
   },
   "move": {
    "sheets": [
-    "hero/zoo/sheets/crab-move-a1.webp"
+    "hero/zoo/sheets/crab-move-a2.webp"
    ],
    "cols": 4,
    "rows": 2,

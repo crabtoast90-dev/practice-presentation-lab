@@ -2,7 +2,7 @@
 # A job: {"ep": "...", "input": {...}, "out": "hero/planets/x", "note": "what it is", "max": 0.2}   "file:<path>" in the input is sent inline. "max" is the most the call can cost.
 import base64, json, mimetypes, os, sys, threading, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
-LEDGER, STOP, BEFORE = 'hero/planets/calls.jsonl', 30.0, 41.04
+LEDGER, STOP, BEFORE = 'hero/planets/calls.jsonl', 30.0, 41.31
 lock = threading.Lock(); held = [0.0]
 PER_SEC = {'minimax/h3-max-turbo/image-to-video': {'480P': .025, '768P': .04, '1080P': .08}, 'minimax/h3-max/image-to-video': {'768P': .08, '1080P': .16}, 'meta/muse-video-2/image-to-video': {'720p': .08}, 'kling/v4.5-preview/image-to-video': {'480p': .066, '1080p': .246}}
 FLAT = {'google/lyria-3.5': .10}

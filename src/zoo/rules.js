@@ -70,7 +70,7 @@ export function startRound(run) {
   const rank = [...run.zoo].sort((a, b) => strength(b.kind, b.genes) - strength(a.kind, a.genes)), first = pick(rank.slice(0, 2), r);   // one of your two best is always on offer, so a line can go on
   run.offers = shuffle([first, ...shuffle(rank.filter((a) => a !== first), r).slice(0, RUN.offers - 1)], r).map((a) => ({ animal: a, gives: gives(run, a) }));
   for (const a of run.samples) run.offers.push({ animal: a, sample: true, gives: gives(run, a) });
-  run.hand = drawCards(run, HAND.size); return run;
+  const soon = run.next || []; run.next = []; run.hand = [...soon, ...drawCards(run, HAND.size - soon.length)]; return run;   // a card won or raised is in the very next hand
 }
 export function redraw(run, ids) {   // once a hand, up to three cards
   if (run.redrawn || !ids.length || ids.length > HAND.redraw) return false; run.redrawn = true;
@@ -97,12 +97,20 @@ function makeRewards(run) {   // three kinds, each from the squad just beaten
 }
 export function takeReward(run, i, lab = {}) {   // lab: { id, act: 'raise' | 'remove' }
   const w = run.rewards[i];
-  if (w.type === 'card') { const c = { id: ++run.ids, ...w.card }; run.deck.push(c); run.discard.push(c); }
+  if (w.type === 'card') { const c = { id: ++run.ids, ...w.card }; run.deck.push(c); (run.next ||= []).push(c); }
   else if (w.type === 'dna') run.samples.push({ ...w.from, foe: false, sample: true });
-  else { const c = run.deck.find((x) => x.id === lab.id); if (!c) return false; if (lab.act === 'remove') for (const k of ['deck', 'draw', 'discard']) run[k] = run[k].filter((x) => x !== c); else { if (c.grade > 2) return false; c.grade++; } }
+  else { const c = run.deck.find((x) => x.id === lab.id); if (!c) return false; if (lab.act === 'remove') for (const k of ['deck', 'draw', 'discard']) run[k] = run[k].filter((x) => x !== c); else { if (c.grade > 2) return false; c.grade++; for (const k of ['draw', 'discard']) run[k] = run[k].filter((x) => x !== c); (run.next ||= []).push(c); } }
   run.phase = 'next'; return true;
 }
 export function nextRound(run) {
   if (run.lives <= 0 || run.round >= RUN.fights - 1) { run.phase = 'over'; run.cleared = run.lives > 0 && !!run.results.at(-1)?.won; return run; }
   run.round++; return startRound(run);
+}
+
+export function recap(run, squad) {   // what happened in the last fight, for the page: who did what, who fell when, and the plainest reason
+  const out = run.lastFight, line = new Map(), all = [...squad.map((a) => ({ a, side: 0 })), ...run.foe.animals.map((a) => ({ a, side: 1 }))].map((x) => { const v = { ...x, dealt: 0, fell: 0, hp: 0, stats: statsOf(x.a.kind, x.a.genes) }; line.set(x.a.id, v); return v; });
+  for (const u of out.units) { const v = line.get(u.id); v.hp = u.hp; v.max = u.max; }
+  for (const ex of out.log) for (const [by, hits] of [[ex.pre[0]?.by, ex.pre], [ex.blow?.by, ex.blow?.hits], [ex.mid?.[0]?.by, ex.mid], [ex.answer?.by, ex.answer?.hits]]) for (const h of hits || []) { const v = line.get(h.by ?? by); if (v) v.dealt += h.dmg; if (h.ko) line.get(h.at).fell = ex.round; }
+  const of = (s) => all.filter((x) => x.side === s), sum = (s, f) => of(s).reduce((n, x) => n + f(x), 0), hp = [0, 1].map((s) => sum(s, (x) => x.max)), avg = (i) => [0, 1].map((s) => Math.round(sum(s, (x) => x.stats[i]) / of(s).length));
+  return { won: out.winner === 0, sides: [of(0), of(1)], dealt: [0, 1].map((s) => sum(s, (x) => x.dealt)), hp, power: avg(0), speed: avg(1), instinct: avg(3), edge: of(0).filter((x) => counters(x.a.kind, run.foe)).length };
 }

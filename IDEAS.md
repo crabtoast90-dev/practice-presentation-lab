@@ -27,3 +27,11 @@ Anything beyond the current scope goes here, not into the build. The user decide
 ## Strike
 - Longer or second groove phrases in the song itself, so a player who misses hears new music instead of a dressed-up repeat (needs new song material, out of scope for the polish).
 - The enemy's spells land on the beat with a note of the song, so her turn belongs to the music too.
+
+## Zoo
+- Jobs, facilities and resources: animals work in the zoo between fights (Brian wants to try this later).
+- The book of animals carries over between runs, so discovering all thirty becomes a goal across runs.
+- Animals grow or age over a run, so an old favourite has to be replaced or bred on.
+- Brew with two animals from the zoo as parents instead of one parent and a hand.
+- Tell a player which trait would turn a brew they almost have into something new, as a hint they can buy or earn.
+- Rare looks (an all-white or all-black coat) as a reason to keep breeding a strong line.

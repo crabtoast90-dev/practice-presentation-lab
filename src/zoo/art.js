@@ -16,7 +16,7 @@ function hsl([r, g, b], dh, ks, kl) {   // the drawn coat, shifted a little
 export const isTop = (a) => a.genes.includes(3);
 export const sizeOf = (a) => 0.93 + 0.14 * a.look.size;
 function geneLook(a, coat) {   // what an individual's genes look like: coat, pattern, and the gold marker for a top grade
-  const L = a.look, g = {}; if (coat && L.hue > 0.2) g.coat = hsl(coat, (L.hue - 0.6) * 34, 0.8 + 0.5 * L.pattern, 0.74 + 0.5 * L.light); g.pattern = LOOK[a.kind].plain ? 1 : L.pattern < 0.25 ? 0.45 : L.pattern > 0.85 ? 1.4 : 1; if (isTop(a)) g.top = true; return g;
+  const L = a.look, g = {}; if (coat && L.hue > 0.2) g.coat = hsl(coat, (L.hue - 0.6) * (LOOK[a.kind].pale ? 12 : 34), 0.8 + 0.5 * L.pattern, LOOK[a.kind].pale ? 0.86 + 0.2 * L.light : 0.74 + 0.5 * L.light); g.pattern = LOOK[a.kind].plain ? 1 : L.pattern < 0.25 ? 0.45 : L.pattern > 0.85 ? 1.4 : 1; if (isTop(a)) { g.top = true; g.first = ['cheetah', 'cobra', 'elephant', 'frog'].includes(a.kind); } return g;
 }
 export const drawn = (kind) => !TOKENS && !!LOOK[kind].drawn;
 const coats = {}; const coatOf = (kind) => LOOK[kind].coat || (coats[kind] ||= fetch(`animals/${kind}.json`).then((r) => r.json()).then((j) => j.coat));

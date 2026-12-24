@@ -25,9 +25,9 @@ export async function individual(kind, gene = {}, red = false) {
   }
   g.putImageData(D, 0, 0);
   if (!gene.top) return { ...a, im: cv };
-  // top-grade gene: a gold outline all round, and the animal's own markings shine gold (the glow picture, pulsed by draw.js)
-  const [gv, gg, GD] = pixels(cv), q = GD.data;
-  for (let i = 0; i < m.length; i++) { const o = i * 4; if (m[i] === P.outline) { d[o] = 255; d[o + 1] = 206; d[o + 2] = 64; } const lit = m[i] === P.mark ? 1 : 0; q[o] = 255; q[o + 1] = 196; q[o + 2] = 60; q[o + 3] = lit ? 255 : 0; }
+  // top-grade gene: a gold line round the body, pulsing (the glow picture, drawn by draw.js). Only the outer edge is gilded, never dark fur; the five first animals keep their shining markings.
+  const [gv, gg, GD] = pixels(cv), q = GD.data, W = cv.width, H = cv.height, wide = a.stand > 95 && !gene.first ? 2 : 1, open = (x, y) => x < 0 || y < 0 || x >= W || y >= H || !m[y * W + x], edge = (x, y) => { for (let k = 1; k <= wide; k++) if (open(x - k, y) || open(x + k, y) || open(x, y - k) || open(x, y + k)) return true; return false; };
+  for (let i = 0; i < m.length; i++) { const o = i * 4, rim = !!m[i] && (gene.first ? m[i] === P.outline : edge(i % W, Math.floor(i / W))); if (rim) { d[o] = 255; d[o + 1] = 206; d[o + 2] = 64; } const lit = rim || (gene.first && m[i] === P.mark) ? 1 : 0; q[o] = 255; q[o + 1] = 196; q[o + 2] = 60; q[o + 3] = lit ? 255 : 0; }
   g.putImageData(D, 0, 0); gg.putImageData(GD, 0, 0);
   return { ...a, im: cv, glow: gv };
 }
