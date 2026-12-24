@@ -3,7 +3,7 @@ Written from the game's own words by `tools/roguelike/content.mjs`. Attacks mark
 
 ## Heroes and attacks
 
-**Aldric. Steady. Payback:** Damage his guards stop is stored in his shield. His next heavy attack lets it all out with the last blow.
+**Aldric. Steady blows. Easy. Payback:** Damage his guards stop is stored in his shield. His next heavy attack lets it all out with the last blow.
 - Twin Cut (quick). Two steady cuts. *Mastered: The second cut strikes again*
 - Shieldsplitter (heavy). Cuts through armour. *Mastered: Half the damage also hits every other enemy*
 - Shield Bash (special). Land it all: they lose their next turn. *Mastered: The next blow on the party is blocked too*
@@ -17,7 +17,7 @@ Written from the game's own words by `tools/roguelike/content.mjs`. Attacks mark
 - The Old King + (heavy). Up to 70% stronger, the healthier he is. *Mastered: Up to 120% stronger instead*
 - Royal Decree + (special). Hits every enemy. Land it all: breaks the armour of all of them. *Mastered: Everyone gains 1 Focus too*
 
-**Wren. Fast, for quick fingers. Streak:** Every press she lands in a row makes the next hit 2.5% harder, up to 20 presses, from turn to turn. A miss or an unguarded blow halves it.
+**Wren. Fast strings. Hard. Streak:** Every press she lands in a row makes the next hit 2.5% harder, up to 20 presses, from turn to turn. A miss or an unguarded blow halves it.
 - Twin Fangs (quick). Two fast stabs. *Mastered: A perfect press is a critical hit: double damage*
 - Flurry (heavy). Cuts through armour. *Mastered: Her next turn comes twice as soon*
 - Fan of Knives (special). Hits every enemy. *Mastered: Double damage to enemies under half health*
@@ -31,7 +31,7 @@ Written from the game's own words by `tools/roguelike/content.mjs`. Attacks mark
 - Butterfly + (quick). Land it all: 4 more on her streak. *Mastered: 8 more on her streak instead*
 - Thousand Petals + (special). Land it all: every perfect press strikes once more. *Mastered: Every perfect press strikes twice more*
 
-**Odile. Late. Embers:** Every late press she lands leaves an ember, up to 4. Her next heavy or special burns them all: 20% stronger for each.
+**Odile. Late blows. Medium. Embers:** Every late press she lands leaves an ember, up to 4. Her next heavy or special burns them all: 20% stronger for each.
 - Ember (quick). A spark, then a late one. *Mastered: Each perfect press sets them on fire*
 - Meteor (heavy). Burns through armour. *Mastered: Half the damage also hits every other enemy*
 - Hearthlight (special). Heals the whole party. *Mastered: Everyone gains 1 Focus too*
@@ -45,7 +45,7 @@ Written from the game's own words by `tools/roguelike/content.mjs`. Attacks mark
 - Dragon Breath + (heavy). Hits every enemy, 60% harder if they are on fire. *Mastered: Sets them all on fire on every perfect press*
 - Black Sun + (special). One blow, very late. A perfect press does double damage. *Mastered: Half the damage also hits every other enemy*
 
-**Fenn. Hold and release. Marked prey:** Every perfect press marks the target, up to 6 marks. Everyone hits it 8% harder for each. When it dies, half the marks jump to another.
+**Fenn. Hold and let go. Medium. Marked prey:** Every perfect press marks the target, up to 6 marks. Everyone hits it 8% harder for each. When it dies, half the marks jump to another.
 - Loose (quick). Draw, then let go. Twice. *Mastered: The second arrow strikes again*
 - Piercing Shot (heavy). Goes through armour. *Mastered: The arrow flies on: half the damage to every other enemy*
 - Volley (special). Arrows on every enemy. *Mastered: A perfect release leaves one more mark on each*
@@ -59,7 +59,7 @@ Written from the game's own words by `tools/roguelike/content.mjs`. Attacks mark
 - Spirit Stag + (special). Land it all: everyone gets back 5 health for each mark on them. *Mastered: 8 health for each mark instead*
 - Falcon Dive + (quick). Land it all: the falcon strikes the weakest other enemy just as hard. *Mastered: A perfect release leaves one more mark*
 
-**Bram. Pays in blood. Blood oath:** The more he is hurt, the harder he hits: up to 50% more. What would give him Focus heals him instead.
+**Bram. Paired blows. Medium. Blood oath:** The more he is hurt, the harder he hits: up to 50% more. What would give him Focus heals him instead.
 - Hammer Beat (quick). Two blows, close together. *Mastered: A perfect press breaks armour*
 - Judgement (heavy). Crushes through armour. *Mastered: Land it all: they lose their next turn*
 - Groundbreaker (special). Hits every enemy. *Mastered: Their next turns come later*
@@ -73,7 +73,7 @@ Written from the game's own words by `tools/roguelike/content.mjs`. Attacks mark
 - Giant’s Fist + (heavy). Each press also takes 2% of their full health. *Mastered: Each press takes 4% instead*
 - Lion’s Roar + (quick). Land it all: everyone’s next attack hits 20% harder. *Mastered: Everyone’s next attack hits 35% harder instead*
 
-**Isolde. Makes others strong. Blessing:** Every perfect press makes the next attack 11% stronger, whoever makes it, up to 60%.
+**Isolde. Slow threes. Easy. Blessing:** Every perfect press makes the next attack 11% stronger, whoever makes it, up to 60%.
 - Chime (quick). Each press also heals the weakest hero. *Mastered: That healing is twice as strong*
 - Sun Lance (heavy). Burns through armour. *Mastered: Land it all: they burn hard on their next 3 turns*
 - Hymn (special). Heals the whole party. *Mastered: Everyone’s next attack hits 25% harder*

@@ -1,24 +1,9 @@
 [
  {
-  "out": "hero/roguelike/scenes-5",
-  "note": "six event pictures, sheet 6",
+  "out": "hero/roguelike/scenes-7",
+  "note": "six event pictures, sheet 8",
   "input": {
-   "prompt": "Use the image only as the ART STYLE reference: the same painted pixel-art look and soft storybook light. Make one sheet of exactly six separate small scenes on an even grid of 3 columns and 2 rows, read left to right, top to bottom, each cell the same size, filled edge to edge, separated by thin straight pure black lines. Each scene is a wide establishing picture with its subject in the middle and calm edges. 1: an old woman pouring tea from a steaming iron pot at a low table under a huge red maple tree, four empty cups. 2: a big travelling dice table under a striped tent at night, three ivory dice in the air, lanterns, smiling masked dealer. 3: a glowing pottery kiln in a hillside with shelves of strange painted jars, sparks. 4: a circle of standing stones on a hill at sunset, old banners tied to them, one stone with a carved hand print glowing gold. 5: a tired messenger bird the size of a horse with a saddle full of letters, resting on a milestone by a road. 6: a huge cauldron of stew over a fire at a crossroads, a cheerful broad cook with a ladle, hanging sausages and herbs. No text, no letters, no numbers, no frames inside the scenes.",
-   "image_urls": [
-    "file:public/backdrops/1b-ground.webp"
-   ],
-   "output_format": "png",
-   "image_size": {
-    "width": 2304,
-    "height": 1024
-   }
-  }
- },
- {
-  "out": "hero/roguelike/scenes-6",
-  "note": "six event pictures, sheet 7",
-  "input": {
-   "prompt": "Use the image only as the ART STYLE reference: the same painted pixel-art look and soft storybook light. Make one sheet of exactly six separate small scenes on an even grid of 3 columns and 2 rows, read left to right, top to bottom, each cell the same size, filled edge to edge, separated by thin straight pure black lines. Each scene is a wide establishing picture with its subject in the middle and calm edges. 1: a still black lake with an enormous moon reflected in it, a small stone jetty, white moths. 2: a pedlar with a tall backpack covered in hanging charms, masks and little bells standing on a swamp boardwalk, green lamp. 3: a giant bird's nest of shields and swords high in a dead tree, one shining golden egg. 4: a dark castle armoury with racks of black armour and one glowing white-hot blade on a stand. 5: empty stone choir stalls in a ruined cathedral with floating candle flames, one open song book on a stand. 6: a small abandoned side throne in a dusty room, a child's wooden sword and a golden crown lying on it, moonlight through a cracked window. No text, no letters, no numbers, no frames inside the scenes.",
+   "prompt": "Use the image only as the ART STYLE reference: the same painted pixel-art look and soft storybook light. Make one sheet of exactly six separate small scenes on an even grid of 3 columns and 2 rows, read left to right, top to bottom, each cell the same size, filled edge to edge, separated by thin straight pure black lines. Each scene is a wide establishing picture with its subject in the middle and calm edges. 1: a small glowing golden amulet floating above a stone pedestal in a dark hall, rays of light, dust. 2: a dented knight helmet and a broken sword lying on an empty road at night, a small lantern still burning beside them, ravens far away. 3: a long road winding over hills towards a distant black castle under a huge red and gold evening sky, seen from a high place. 4: a painted bird's eye view of autumn hills with a broken stone road, small villages and red woods, soft and calm, low contrast. 5: a painted bird's eye view of a flooded dark green forest with black water, boardwalks and mist, soft and calm, low contrast. 6: a painted bird's eye view of a black castle court with ash fields, walls and thin rivers of glowing embers, soft and calm, low contrast. No text, no letters, no numbers, no frames inside the scenes.",
    "image_urls": [
     "file:public/backdrops/1b-ground.webp"
    ],

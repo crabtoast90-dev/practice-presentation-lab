@@ -89,6 +89,8 @@ export const join = (D, R, id) => { const p = newHero(D, R, id), more = R.stop.e
 export const canPay = (R, c) => R.gold + Math.min(0, c[2].gold || 0) >= 0 && (!c[2].stake || R.gold >= c[2].stake) && !(c[2].supply < 0 && !R.supplies.length) && !(c[2].lose && !R.relics.length);
 // is the pouch too full for what this choice gives? Then the page says so; a choice that gives nothing else cannot be taken
 export const pouchFull = (D, R, c) => c[2].supply > 0 && R.supplies.length >= pouchOf(D, R), hollow = (D, R, c) => pouchFull(D, R, c) && !['relic', 'attack', 'boon', 'master', 'rank', 'max', 'fight', 'trial', 'luck'].some((k) => c[2][k]) && !(c[2].hp > 0) && !(c[2].gold > 0);
+// nobody needs it: a choice that only heals cannot be paid for
+export const wellAlready = (D, R, c) => c[2].hp > 0 && Object.keys(c[2]).every((k) => k === 'hp' || (k === 'gold' && c[2].gold < 0)) && R.party.every((p) => p.hp >= maxOf(D, R, p.id));
 // what a choice (or a won try, or a won fight) does. Says what happened: { hp: [...], gold, relics, ranks, supplies, offer, trial, fight }
 export function apply(D, R, e, out = {}) {
   if (e.luck) { apply(D, R, pick(R, e.luck), out); if (!Object.keys(out).length) out.nothing = true; }
