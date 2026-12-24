@@ -9,6 +9,8 @@ export const SWITCHES = [
   { id: 'drop', name: 'Hero in the light', what: 'The flash of a finisher is held back from the hero, so you see her land it' },
   { id: 'enemy', name: 'She feels it', what: 'A sharper flinch on every hit, and her health bar shatters on each drop' },
   { id: 'steady', name: 'Steady phone', what: 'On a device that falls behind, effects are drawn a little softer to keep the drop smooth. If a call takes the sound away, the fight waits for your next tap' },
+  { id: 'clean', name: 'Clean finish', what: 'The last blow and the end screen keep both faces clear: soft light, the number beside her, the banner lower' },
+  { id: 'idle', name: 'Alive at rest', what: 'Between attacks both fighters shift their weight and breathe deeper, on the beat' },
   { id: 'loops', name: 'Fresh repeats', what: 'When the song repeats a phrase, it comes back dressed differently each time' },
   { id: 'meter', name: 'Energy and build', what: 'A bigger energy meter, and a road to the drop once the energy is full' },
   { id: 'guide', name: 'First-fight tips', what: 'One short tip at a time in your first fight, then never again' },

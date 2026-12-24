@@ -139,3 +139,7 @@ body:has(#tip:not([hidden])) #hint{visibility:hidden}
 #wait{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#0A0C24b8}#wait[hidden]{display:none}#wait p{margin:0;text-align:center;font-size:54px;font-style:italic;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}#wait small{display:block;font-size:26px;color:var(--gold2)}
 /* version H draws less: things that glow and move every frame get a layer of their own, so the glow is painted once and only moved after that */
 .vH .pop,.vH #cue{will-change:transform,opacity}.vH #heat,.vH #dim{will-change:opacity}
+/* Clean finish: the end screen leaves both faces free */
+.p-clean #banner{top:58%;height:150px}.p-clean #banner .bb{top:20px;height:100px}.p-clean #banner .bt{top:12px;font-size:112px;-webkit-text-stroke-width:16px}.p-clean #card{top:auto;bottom:88px}
+@media (max-width:640px){.p-clean #banner{top:56.5%}.p-clean #card{bottom:104px;gap:6px 24px;padding:10px 20px}}
+@media (max-height:480px){.p-clean #banner{top:50%}.p-clean #card{bottom:62px}}
