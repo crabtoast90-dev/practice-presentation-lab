@@ -530,4 +530,4 @@ vesper-1 | glowing ocean under rings | 2 | 2 | $0.80 | 4.4
 vesper-2 | the sea split open to its floor | 2 | 2 | $0.80 | 4.2
 vesper-3 | the ruined gate | 2 (9 s) | 2 | $1.12 | 4.5
 
-Clip costs leave out the stills. Web copies: 17.9 MB for all seven, 1.8 to 3.4 MB each. Brian: "quite sold on this being a hook for a game". Look 4.8 overall, legendary and rare 5.0, common 4.4 (2026-12-24). Total for the test in `COSTS.md`.
+Clip costs leave out the stills. Web copies: 17.9 MB for all seven, 1.8 to 3.4 MB each. Brian: "quite sold on this being a hook for a game". Look 4.8 overall, legendary and rare 5.0, common 4.4 (2026-12-24). Kelly: legendary and rare 5.0, common 3.0. Total for the test in `COSTS.md`.

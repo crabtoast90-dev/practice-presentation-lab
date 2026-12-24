@@ -192,3 +192,4 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24: Planet reveal *(my call)*: each clip now starts moving, unseen, 0.3 s before its cut, the outgoing clip keeps moving through the fade, and the blur at each cut is gone.
 - 2026-12-24: Brian asked for a playable copy in KellyNToast1 to show Kelly. *(my call)*: one file that opens with a double-click, made by `tools/planets/single.mjs`, with lighter surface pictures to fit GitHub's limit.
 - 2026-12-24: Brian's look scores for the planet reveal: "4.8 overall. Legendary/Rare: 5.0, common 4.4". Wanting the next planet: "No, it didn't fade". Clips and globes the same world: "Yes they did".
+- 2026-12-24: Kelly on the planet reveal (Brian's summary, not a quote): rare and legendary 5.0, common 3.0; wants a reason to care about the common ones and has seen that before in other games; likes that the card keeps the planet as you left it after spinning it.
