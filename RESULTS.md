@@ -518,3 +518,16 @@ Hippo (epic) | 1.0 | $0.41 |
 Great white shark (epic) | 1.0 | $0.45 | 
 
 The wave: one try, $0.07. fal in total: $10.78 of $20, 155 calls. No animal is a token.
+
+## Planet reveal (2026-12-24)
+Clip | shows | try used | tries | clip cost | reviewer
+--- | --- | --- | --- | --- | ---
+cinder-1 | volcano chain along a rift | 2 | 2 | $0.80 | 3.9 (lava still pours like water)
+cinder-2 | lightning in an ash column over a lava lake | 2 (8 s) | 2 | $1.04 | 4.0
+boreas-1 | storm wall over a glacier | 1 | 1 | $0.40 | 4.2
+boreas-2 | aurora over an ice canyon | 2 (8 s) | 2 | $1.04 | 4.3
+vesper-1 | glowing ocean under rings | 2 | 2 | $0.80 | 4.4
+vesper-2 | the sea split open to its floor | 2 | 2 | $0.80 | 4.2
+vesper-3 | the ruined gate | 2 (9 s) | 2 | $1.12 | 4.5
+
+Clip costs leave out the stills. Web copies: 17.9 MB for all seven, 1.8 to 3.4 MB each. Brian's scores: not yet given. Total for the test in `COSTS.md`.

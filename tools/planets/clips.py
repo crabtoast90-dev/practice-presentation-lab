@@ -10,9 +10,10 @@ P = {
  'vesper-2': ("gliding slowly and steadily forward along the gap between the two cliffs of sea", "On both sides the sea pours over the edge in unbroken curtains and falls slowly, hundreds of metres, mist rising from the foot. Water drains along the channels of the bare sea floor. The clouds drift slightly.", "The gap stays open and the cliffs keep their exact shape. The planet's rings in the sky are far away and stay perfectly fixed."),
  'vesper-3': ("drifting forward very slowly and steadily over the shore toward the gate", "Only the sea and the cloud move: rivers of cyan light flow slowly through the water toward the foot of the gate, small waves lap the rocks, thin cloud slides slowly past the upper part of the ring.", "The gigantic ruined ring is ancient, solid and completely motionless: it keeps its exact shape, its broken edge and every detail. The planet's rings in the sky and the stars stay perfectly fixed."),
 }
+LONG = {'cinder-2+2': 8, 'boreas-2+2': 8, 'vesper-3+2': 9}  # a world's last clip also plays under the drop, so it runs longer
 EXTRA = json.load(open('hero/planets/clips/tries.json')) if __import__('os').path.exists('hero/planets/clips/tries.json') else {}
 out = []
 for n in sys.argv[1:]:
     k, _, t = n.partition('+'); cam, act, fixed = P[k]
-    out.append(dict(ep='meta/muse-video-2/image-to-video', out=f'hero/planets/clips/{k}' + (f'-try{t}' if t else ''), note=f'clip {k} try {t or 1}', max=.4, input=dict(prompt=EXTRA.get(n) or SHOT.format(cam=cam, act=act, fixed=fixed), image_url=f'file:hero/planets/stills/cut/{k}.jpg', duration=5, resolution='720p')))
+    out.append(dict(ep='meta/muse-video-2/image-to-video', out=f'hero/planets/clips/{k}' + (f'-try{t}' if t else ''), note=f'clip {k} try {t or 1}', max=.08 * LONG.get(n, 5), input=dict(prompt=EXTRA.get(n) or SHOT.format(cam=cam, act=act, fixed=fixed), image_url=f'file:hero/planets/stills/cut/{k}.jpg', duration=LONG.get(n, 5), resolution='720p')))
 print(json.dumps(out, indent=1))

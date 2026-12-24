@@ -114,3 +114,12 @@ Does the hand now give a real decision, and is the loop of brew, fight, reward f
 - [x] **Z3. Twenty-five new animals drawn,** commons to epics, and a drawn wave for the sea animals.
 - [x] **Z4. Two fresh reviewers** (one played a run, one looked at every animal in motion) and one more pass on their notes.
 - [ ] **Z5. Brian scores:** fun (one decimal), then a look score for the new animals as a set.
+
+## The planet reveal (Brian, 2026-12-23)
+Can we make a planet reveal that looks great, with generated video of the world's wonders? And after one, does he want to see the next? Page `planets.html`; design in KellyNToast1 `prototypes/2026-12-23-planet-reveal/DESIGN.md`.
+- [x] **P1. Video bake-off:** `planet-bakeoff.html`, one still, three models.
+- [x] **P2. Twelve globes from trait lists,** $0 each.
+- [x] **P3. Seven probe clips,** each still agreed as the same world before it was animated.
+- [x] **P4. Star map, twelve reveals, naming, postcards, atlas, settling three.**
+- [x] **P5. Fresh reviewer on every clip,** and one more pass on its notes.
+- [ ] **P6. Brian scores:** look (one decimal) for the legendary, rare and common reveals; whether he wanted the next one; whether clips and globes match; the ruins.

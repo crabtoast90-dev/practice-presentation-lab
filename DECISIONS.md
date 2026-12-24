@@ -172,3 +172,10 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-23: Zoo loop *(my call)*: after every fight the page says who did the damage, who fell when and where the biggest gap was.
 - 2026-12-23: Zoo loop *(my call)*: shark, orca and great white ride a drawn wave across the grass. Hippo and crocodile walk; they do so in life.
 - 2026-12-23: Zoo loop *(my call)*: on the new animals a top gene gilds only the outline. Gilded markings turned black manes and saddles yellow.
+- 2026-12-24: Planet reveal *(my call)*: no pick after 20 minutes, so the video model is the middle one of the bake-off, the cheapest the fresh reviewer could not fault.
+- 2026-12-24: Planet reveal *(my call)*: the last clip of each rare and legendary world runs 8 to 9 seconds, because it keeps playing under the drop and slow motion would stutter.
+- 2026-12-24: Planet reveal *(my call)*: rarity is never named until the last trait lands. The footage and the title give it away first, as they should.
+- 2026-12-24: Planet reveal *(my call)*: the picture follows the music's clock, so the last trait always lands on the drop, even on a slow machine.
+- 2026-12-24: Planet reveal *(my call)*: on a phone held upright the clips fill the top two thirds and the words sit below them.
+- 2026-12-24: Planet reveal *(my call)*: the ruin is one broken ring five kilometres across, standing in the sea, and its mark can be found on the globe.
+- 2026-12-24: Planet reveal *(my call)*: the atlas can replay any reveal, so nothing seen once is lost.

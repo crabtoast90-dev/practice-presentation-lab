@@ -461,5 +461,18 @@ date | service | what | credits | running credits
 2026-12-24 | fal | Planet reveal, call 88: music rare try 3 (google/lyria-3.5) | $0.100 | this test $4.76 · fal ~$46.07
 2026-12-24 | fal | Planet reveal, call 89: music map try 1 (google/lyria-3.5) | $0.100 | this test $4.86 · fal ~$46.17
 2026-12-24 | fal | Planet reveal, call 90: 6 listens to judge the music tracks (openrouter/router/audio (gemini-3.1-pro)) | $0.104 | this test $4.96 · fal ~$46.27
+2026-12-24 | fal | Planet reveal, call 91: clip boreas-1 try 1 (meta/muse-video-2/image-to-video) | $0.400 | this test $5.36 · fal ~$46.67
+2026-12-24 | fal | Planet reveal, call 92: clip vesper-3 try 1 (meta/muse-video-2/image-to-video) | $0.400 | this test $5.76 · fal ~$47.07
+2026-12-24 | fal | Planet reveal, call 93: clip boreas-2 try 1 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.16 · fal ~$47.47
+2026-12-24 | fal | Planet reveal, call 94: clip vesper-2 try 1 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.56 · fal ~$47.87
+2026-12-24 | fal | Planet reveal, call 95: clip vesper-1 try 1 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.96 · fal ~$48.27
+2026-12-24 | fal | Planet reveal, call 96: clip cinder-1 try 1 (meta/muse-video-2/image-to-video) | $0.400 | this test $7.36 · fal ~$48.67
+2026-12-24 | fal | Planet reveal, call 97: clip cinder-2 try 1 (meta/muse-video-2/image-to-video) | $0.400 | this test $7.76 · fal ~$49.07
+2026-12-24 | fal | Planet reveal, call 98: clip vesper-1 try 2 (meta/muse-video-2/image-to-video) | $0.400 | this test $8.16 · fal ~$49.47
+2026-12-24 | fal | Planet reveal, call 99: clip vesper-2 try 2 (meta/muse-video-2/image-to-video) | $0.400 | this test $8.56 · fal ~$49.87
+2026-12-24 | fal | Planet reveal, call 100: clip cinder-1 try 2 (meta/muse-video-2/image-to-video) | $0.400 | this test $8.96 · fal ~$50.27
+2026-12-24 | fal | Planet reveal, call 101: clip cinder-2 try 2 (meta/muse-video-2/image-to-video) | $0.640 | this test $9.60 · fal ~$50.91
+2026-12-24 | fal | Planet reveal, call 102: clip boreas-2 try 2 (meta/muse-video-2/image-to-video) | $0.640 | this test $10.24 · fal ~$51.55
+2026-12-24 | fal | Planet reveal, call 103: clip vesper-3 try 2 (meta/muse-video-2/image-to-video) | $0.720 | this test $10.96 · fal ~$52.27
 
 **Totals:** fal ~$41.31 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$58.37 plus the unpriced Atlas calls. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.

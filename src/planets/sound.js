@@ -15,6 +15,6 @@ export class Sound {
   // Any one of a sound's takes.
   any(n, o = {}) { const k = this.info.takes[n] ?? 1; return this.play(k > 1 ? `${n}-${1 + Math.floor(Math.random() * k)}` : n, { rate: .97 + Math.random() * .06, ...o }); }
   // Starts a track so that its drop falls `inSec` seconds from now.
-  music(n, inSec, gain) { const d = this.info.drops[n]; return this.play(n, { gain, offset: Math.max(0, d - inSec), at: Math.max(0, inSec - d), fade: d > inSec ? 1.2 : 0 }); }
+  music(n, inSec, gain) { const d = this.info.drops[n], dropAt = this.ctx ? this.ctx.currentTime + inSec : 0; return this.play(n, { gain, offset: Math.max(0, d - inSec), at: Math.max(0, inSec - d), fade: d > inSec ? 1.2 : 0 }).then((h) => { if (h) h.dropAt = dropAt; return h; }); }
   hush(d = .4) { for (const h of this.live) if (h.kind !== 'keep') h.stop(d); }
 }

@@ -88,3 +88,16 @@
 {"out": "hero/planets/music/rare_3", "ep": "google/lyria-3.5", "note": "music rare try 3", "usd": 0.1, "units": "1", "secs": 57, "server": 23.074999809265137}
 {"out": "hero/planets/music/map_1", "ep": "google/lyria-3.5", "note": "music map try 1", "usd": 0.1, "units": "1", "secs": 73, "server": 22.11299991607666}
 {"out": "(opinion only)", "ep": "openrouter/router/audio (gemini-3.1-pro)", "note": "6 listens to judge the music tracks", "usd": 0.104, "units": "6"}
+{"out": "hero/planets/clips/boreas-1", "ep": "meta/muse-video-2/image-to-video", "note": "clip boreas-1 try 1", "usd": 0.4, "units": "5", "secs": 33, "server": 30.888000011444092}
+{"out": "hero/planets/clips/vesper-3", "ep": "meta/muse-video-2/image-to-video", "note": "clip vesper-3 try 1", "usd": 0.4, "units": "5", "secs": 33, "server": 31.278000116348267}
+{"out": "hero/planets/clips/boreas-2", "ep": "meta/muse-video-2/image-to-video", "note": "clip boreas-2 try 1", "usd": 0.4, "units": "5", "secs": 33, "server": 30.538000106811523}
+{"out": "hero/planets/clips/vesper-2", "ep": "meta/muse-video-2/image-to-video", "note": "clip vesper-2 try 1", "usd": 0.4, "units": "5", "secs": 33, "server": 31.937999963760376}
+{"out": "hero/planets/clips/vesper-1", "ep": "meta/muse-video-2/image-to-video", "note": "clip vesper-1 try 1", "usd": 0.4, "units": "5", "secs": 33, "server": 31.57800006866455}
+{"out": "hero/planets/clips/cinder-1", "ep": "meta/muse-video-2/image-to-video", "note": "clip cinder-1 try 1", "usd": 0.4, "units": "5", "secs": 37, "server": 34.549999952316284}
+{"out": "hero/planets/clips/cinder-2", "ep": "meta/muse-video-2/image-to-video", "note": "clip cinder-2 try 1", "usd": 0.4, "units": "5", "secs": 45, "server": 42.53099989891052}
+{"out": "hero/planets/clips/vesper-1-try2", "ep": "meta/muse-video-2/image-to-video", "note": "clip vesper-1 try 2", "usd": 0.4, "units": "5", "secs": 33, "server": 31.151000022888184}
+{"out": "hero/planets/clips/vesper-2-try2", "ep": "meta/muse-video-2/image-to-video", "note": "clip vesper-2 try 2", "usd": 0.4, "units": "5", "secs": 37, "server": 32.986000061035156}
+{"out": "hero/planets/clips/cinder-1-try2", "ep": "meta/muse-video-2/image-to-video", "note": "clip cinder-1 try 2", "usd": 0.4, "units": "5", "secs": 37, "server": 33.10099983215332}
+{"out": "hero/planets/clips/cinder-2-try2", "ep": "meta/muse-video-2/image-to-video", "note": "clip cinder-2 try 2", "usd": 0.64, "units": "8", "secs": 41, "server": 36.87999987602234}
+{"out": "hero/planets/clips/boreas-2-try2", "ep": "meta/muse-video-2/image-to-video", "note": "clip boreas-2 try 2", "usd": 0.64, "units": "8", "secs": 41, "server": 37.295000076293945}
+{"out": "hero/planets/clips/vesper-3-try2", "ep": "meta/muse-video-2/image-to-video", "note": "clip vesper-3 try 2", "usd": 0.72, "units": "9", "secs": 45, "server": 41.36500000953674}

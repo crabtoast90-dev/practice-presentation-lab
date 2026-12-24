@@ -35,3 +35,8 @@ Anything beyond the current scope goes here, not into the build. The user decide
 - Brew with two animals from the zoo as parents instead of one parent and a hand.
 - Tell a player which trait would turn a brew they almost have into something new, as a hint they can buy or earn.
 - Rare looks (an all-white or all-black coat) as a reason to keep breeding a strong line.
+
+Planet reveal, out of scope for the test:
+- Common worlds could share a small pool of clips by type, tinted to the globe, so every reveal has a second of ground footage.
+- A world could change after you settle it, and its postcard with it.
+- A second survey, years later, that finds one more trait on a world you thought you knew.
