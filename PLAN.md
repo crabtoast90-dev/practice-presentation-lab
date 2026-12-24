@@ -131,3 +131,12 @@ A choreographed move for 2, 3, 4 and 5 drops in a row, growing in power and cere
 - [x] **I1. Four moves on the song's own accents,** picture and sound, laptop and phone.
 - [x] **I2. Balance** (`npm run sim`) and its own check (`--part=streak`).
 - [ ] **I3. Brian scores fun (one decimal),** against G's 4.7: does the streak make you play for it, and does five feel worth it?
+
+## The simple space 4X (Brian, 2026-12-24)
+Is the simplest game around the planet reveal fun: you explore a star map, one rival does the same, and finding a planet plays the reveal? Page `space.html`; design in KellyNToast1 `prototypes/2026-12-23-space-4x/DESIGN.md`. Scored for fun.
+- [x] **S1. Alone:** map, two ships, surveying, settling, building a ship, a target score, results.
+- [x] **S2. With the rival,** which follows one kind of signal and says what it is after.
+- [x] **S3. Automatic players** (`npm run space-sim`, `BALANCE-space.md`): weighing worlds clearly beats grabbing them.
+- [x] **S4. Three new worlds, free part:** a second legendary and two rares have globes, traits and rules. They stay off the map until they have footage.
+- [ ] **S5. Footage:** one clip for each of nine common worlds, two each for the new rares, three for the new legendary (16 clips). Needs Brian's OK for the money.
+- [ ] **S6. Brian scores fun (one decimal):** alone, and with the rival. Did the rival seem to want things? Did he still want the next planet by the end?
