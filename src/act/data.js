@@ -7,7 +7,7 @@ export const ACT = {
   press: { halfWindowMs: 75, perfectMs: 35, boxLeadMs: 800, bounceMs: 90, graceKeyMs: 25, graceTapMs: 60, lateLeadMs: 1150, lateHang: 0.34, lateFallMs: 480, lateSnapMs: 230 },
   // the cues: how the body, the sound and the camera say when. Every wind-up ends exactly on its press.
   // lunge = the last part of a wind-up, when the body or the fire travels; flyMs = how long fire and knives are in the air; creep = how far the camera moves in while the body coils
-  cue: { lunge: 120, lungeLate: 160, lungeFoe: 140, flyMs: { fire: 200, knife: 130 }, deepAt: 0.3, pull: 58, lean: 9, squash: 0.09, creep: 0.2, reach: { wide: 330, tall: 270 }, volume: 0.5, whoosh: 0.55 },
+  cue: { lunge: 170, lungeLate: 200, lungeFoe: 200, cutAt: 0.35, flyMs: { fire: 200, knife: 130 }, deepAt: 0.3, pull: 58, lean: 9, squash: 0.09, creep: 0.2, reach: { wide: 330, tall: 270 }, volume: 0.5, whoosh: 0.55 },
   own: ['knight-wind-pixel-blue', 'rogue-wind-pixel-blue', 'mage-wind-pixel-blue'],
   // wind-ups by letter: [starting, fully coiled]. Knight: Low, Cross, Overhead, Shield. Rogue: Right, Left, Both, Knives. Mage: Staff, Hand, Overhead, Gather
   winds: { knight: { L: [0, 1], C: [2, 3], O: [4, 5], S: [6, 7] }, rogue: { R: [0, 1], L: [2, 3], B: [4, 5], K: [6, 7] }, mage: { S: [0, 1], H: [2, 3], O: [4, 5], G: [6, 7] } },
@@ -95,7 +95,7 @@ export const ACT = {
     floor: { 'rhythm/crypt.webp': [0.1, 0.72, 0.42], 'rhythm/shrine.webp': [0.08, 0.6, 0.42] },
     // heroes by how many there are; enemies by how many there are
     wide: { w: 1600, h: 900, size: 180, heroes: { 1: [[430, 560]], 2: [[545, 455], [360, 595]] }, foes: { 1: [[1160, 560]], 2: [[1060, 455], [1290, 600]], 3: [[1000, 425], [1190, 528], [1375, 622]], 4: [[1010, 372], [1290, 392], [1100, 630], [1400, 645]] }, big: { 1: [[1160, 590]], 2: [[1110, 560], [1385, 622]], 3: [[930, 425], [1165, 560], [1420, 622]] }, box: 118, zoom: 1.85, zoomFar: 1.62, zoomAll: 1.3, zoomFin: 1.62 },
-    tall: { w: 900, h: 1600, size: 168, heroes: { 1: [[230, 780]], 2: [[255, 600], [215, 930]] }, foes: { 1: [[665, 760]], 2: [[640, 570], [675, 930]], 3: [[640, 480], [690, 755], [640, 1030]], 4: [[575, 425], [745, 590], [575, 765], [745, 935]] }, big: { 1: [[640, 800]], 2: [[640, 700], [700, 1020]], 3: [[590, 440], [650, 740], [755, 900]] }, box: 118, zoom: 1.72, zoomFar: 1.5, zoomAll: 1.12, zoomFin: 1.5 },
+    tall: { w: 900, h: 1600, size: 168, heroes: { 1: [[230, 780]], 2: [[255, 600], [215, 930]] }, foes: { 1: [[665, 760]], 2: [[640, 570], [675, 930]], 3: [[590, 360], [750, 680], [590, 985]], 4: [[575, 425], [745, 590], [575, 765], [745, 935]] }, big: { 1: [[640, 800]], 2: [[640, 700], [700, 1020]], 3: [[480, 385], [745, 620], [690, 920]] }, box: 118, zoom: 1.72, zoomFar: 1.5, zoomAll: 1.12, zoomFin: 1.5 },
   },
   flow: { afterFullMs: 760, afterMissMs: 720, foeLeadMs: 220, foeAfterMs: 380, foeMoveMs: 720, counterMs: 170 },
   sound: { master: 0.6, music: 0.2, duck: 0.06 },
@@ -104,13 +104,13 @@ export const ACT = {
   // moves: dmg to one hero for each blow; at = when the later blows of a string land after the first; charge = spends a turn winding up for the next move;
   // all = hits every hero; ward = armour until its next turn. windMs = from the start of the swing to its first blow
   foes: {
-    quick: { name: 'Quickshot', tag: 'Fast', sprite: 'hunter-pixel-red', hp: 290, delay: 50, size: 1, windMs: 900, ranged: 'arrow',
+    quick: { name: 'Quickshot', tag: '', sprite: 'hunter-pixel-red', hp: 290, delay: 50, size: 1, windMs: 900, ranged: 'arrow',
       loop: ['shot', 'shot', 'pair'], moves: { shot: { name: 'Arrow', dmg: 24 }, pair: { name: 'Two arrows', dmg: 19, at: [0, 420] } } },
-    cut: { name: 'Cutpurse', tag: '3 stabs', sprite: 'rogue-pixel-red', hp: 310, delay: 66, size: 1, windMs: 1050,
+    cut: { name: 'Cutpurse', tag: '', sprite: 'rogue-pixel-red', hp: 310, delay: 66, size: 1, windMs: 1050,
       loop: ['string'], moves: { string: { name: 'Three stabs', dmg: 16, at: [0, 360, 720] } } },
     priest: { name: 'Mender', tag: 'Healer', sprite: 'priest-pixel-red', hp: 300, delay: 72, size: 1, windMs: 1150, ranged: 'light',
       loop: ['mend', 'smite'], moves: { mend: { name: 'Mends', heal: 110 }, smite: { name: 'Smite', dmg: 24 } } },
-    hex: { name: 'Hexer', tag: 'Hits everyone', sprite: 'mage-pixel-red', hp: 300, delay: 64, size: 1, windMs: 1350, ranged: 'fire', late: true,
+    hex: { name: 'Hexer', tag: '', sprite: 'mage-pixel-red', hp: 300, delay: 64, size: 1, windMs: 1350, ranged: 'fire', late: true,
       loop: ['charge', 'nova', 'bolt'], moves: { bolt: { name: 'Hex bolt', dmg: 24 }, charge: { name: 'Winds up', charge: 'nova' }, nova: { name: 'Hexstorm', dmg: 50, all: true, big: true } } },
     iron: { name: 'Ironclad', tag: 'Armoured', sprite: 'paladin-pixel-red', hp: 480, delay: 76, armoured: true, size: 1.18, windMs: 1400, late: true,
       loop: ['charge', 'hammer', 'blow'], moves: { blow: { name: 'Hammer blow', dmg: 30 }, charge: { name: 'Winds up', charge: 'hammer' }, hammer: { name: 'Hammerfall', dmg: 72, big: true } } },
@@ -147,7 +147,7 @@ export const ACT = {
     master: { name: 'The old swordmaster', text: 'A grey fighter sits on a wall, tapping a rhythm on the stone. \u201cI can teach you one. It will hurt.\u201d', choices: [['Take the lesson', 'Learn one of two attacks. Lose 15% health', { attack: 2, hp: -0.15 }], ['Ask for a drink instead', 'Get back 20% health', { hp: 0.2 }]] },
     shrine: { name: 'The blood shrine', text: 'A bowl, a blade, and a niche with something shining in it.', choices: [['Give blood', 'Lose 25% health. Gain a Relic', { hp: -0.25, relic: 1 }], ['Take the coins in the bowl', 'Gain 45 gold', { gold: 45 }], ['Walk on', 'Nothing happens', {}]] },
     trader: { name: 'The robbed trader', text: 'A trader stands by an empty cart. One locked box is left.', choices: [['Buy the box for 40 gold', 'Gain a Relic', { gold: -40, relic: 1 }], ['Help push the cart', 'Lose 10% health. Gain 40 gold', { hp: -0.1, gold: 40 }]] },
-    drill: { name: 'The empty drill yard', text: 'Straw figures, worn posts, and nobody watching.', choices: [['Drill until your hands ache', 'One attack you use gains a rank. Lose 12% health', { rank: 1, hp: -0.12 }], ['Sleep in the hay', 'Get back 25% health', { hp: 0.25 }]] },
+    drill: { name: 'The empty drill yard', text: 'Straw figures, worn posts, and nobody watching.', choices: [['Drill until your hands ache', 'A random attack you use gains a rank. Lose 12% health', { rank: 1, hp: -0.12 }], ['Sleep in the hay', 'Get back 25% health', { hp: 0.25 }]] },
     cursed: { name: 'The singing blade', text: 'It hums when you reach for it. It would make you stronger. It would also make you careful.', choices: [['Take it', 'Gain a risky Relic: more power, tighter press windows', { risk: 1 }], ['Sell it to a passer-by', 'Gain 55 gold', { gold: 55 }]] },
     players: { name: 'The travelling players', text: 'Drums, a stage on a wagon, and a dancer who fights better than most soldiers.', choices: [['Pay 25 gold for a lesson', 'Learn one of two attacks', { gold: -25, attack: 2 }], ['Join the dance', 'Get back 15% health and find 20 gold', { hp: 0.15, gold: 20 }]] },
   },

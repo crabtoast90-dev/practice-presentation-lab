@@ -179,3 +179,11 @@ Joined at the smallest size, are the two halves fun together: does a planet with
 - [x] **W4. New footage:** seven clips, and one more each for Threshold and Vigil.
 - [x] **W5. A fresh player plays a whole game.**
 - [x] **W6. Brian scored** it: fun 3.7, look 3.9, reveals with clips 4.6. After his notes every reveal names the rarity, and rare and legendary worlds always play their clips.
+
+## Timed-press roguelike, act one (Brian, 2026-12-24)
+Is a run fun, does a second run feel different, does the fight stay dangerous for a good player? Page `act.html`; kickoff in KellyNToast1 `prototypes/2026-12-24-timed-press-roguelike/`.
+- [x] **R1. The attack tells you when to press; who to hit is its own step.** Live first.
+- [x] **R2. The changed fight:** Focus, guard strings, counters, wind-ups to race, more enemies acting sooner.
+- [x] **R3. The run:** branching map, shop, campfire training, events, chests, Relics, 21 attacks, a second hero, elite and boss.
+- [x] **R4. Measurements, fresh reviewer, one more pass.**
+- [ ] **R5. Brian scores it.**

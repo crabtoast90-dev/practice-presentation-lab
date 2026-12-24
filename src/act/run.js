@@ -45,7 +45,7 @@ export function arrive(D, R, id) {
   if (n.kind === 'shop') st.goods = [...offerAttacks(D, R, 2), ...offerRelics(D, R, 2)].map((x) => ({ ...x, price: D.gold[x.kind], sold: false })).concat({ kind: 'heal', price: D.gold.heal, sold: false });
   if (n.kind === 'chest') { const a = offerAttacks(D, R, R.party.length > 1 ? 2 : 1), r = offerRelics(D, R, 3 - a.length); st.offer = [...a, ...r]; }
   if (n.kind === 'event') st.event = n.event;
-  if (n.kind === 'join') st.heroes = D.order.filter((h) => !heroOf(R, h));
+  if (n.kind === 'join') { st.heroes = D.order.filter((h) => !heroOf(R, h)); st.extra = Object.fromEntries(st.heroes.map((h) => [h, shuffle(R, Object.keys(D.attacks).filter((a) => D.attacks[a].hero === h && D.attacks[a].found))[0]])); }
   return st;
 }
 export function specOf(D, R) { const n = node(R, R.at), F = D.fights[n.y], e = n.kind === 'elite' ? F.elite : F; return { foes: n.foes, hp: e.hp, dmg: e.dmg, pace: e.pace, gold: e.gold, bg: e.bg, finishers: n.kind === 'boss', kind: n.kind }; }
@@ -57,7 +57,7 @@ export function wonFight(D, R, s) {
   const gold = Math.round(sp.gold * relicSum(D, R.relics).gold); R.gold += gold; const st = R.stop; st.won = true; st.gold = gold;
   if (sp.kind !== 'fight') st.offer = offerAttacks(D, R, 3); if (sp.kind === 'elite') st.relicOffer = offerRelics(D, R, 2); return st;
 }
-export const join = (D, R, id) => { const p = newHero(D, id), left = shuffle(R, Object.keys(D.attacks).filter((a) => D.attacks[a].hero === id && D.attacks[a].found)); p.own.push(left[0]); p.slots[3] = left[0]; R.party.push(p); healAll(D, R, D.joinHeal); R.log.push('join:' + id); return left[0]; };
+export const join = (D, R, id) => { const p = newHero(D, id), left = [R.stop.extra[id]]; p.own.push(left[0]); p.slots[3] = left[0]; R.party.push(p); healAll(D, R, D.joinHeal); R.log.push('join:' + id); return left[0]; };
 export const canPay = (R, c) => R.gold + Math.min(0, c[2].gold || 0) >= 0;
 // an event's choice. Says what happened: { hp: [...], gold, relic, offer, rank }
 export function choose(D, R, c) {

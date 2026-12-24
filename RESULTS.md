@@ -573,3 +573,6 @@ Single fight | 4.3 | $0.62 for both
 Three-fight run | 4.4 |
 
 One agent session. Scored at 4x the first version's hero damage. Report: `REPORT-party.md`.
+
+## Timed-press roguelike, act one (2026-12-24)
+Page `act.html`. Question: is a run fun, does a second run feel different, does the fight stay dangerous for a good player? Fun: Brian not yet scored. Paid: $0.31. One agent session. Report: `REPORT-act.md`.

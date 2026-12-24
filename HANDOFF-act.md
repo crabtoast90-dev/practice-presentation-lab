@@ -6,7 +6,8 @@ Kickoff and rulings: KellyNToast1 `prototypes/2026-12-24-timed-press-roguelike/`
 - [x] Step 1: cues and the "Who?" step on the nine existing attacks (this page still plays the party fight and three-fight run underneath)
 - [x] Step 2: the changed fight
 - [x] Step 3: the run
-- [ ] Step 4: numbers, fresh reviewer, one more pass, records
+- [x] Step 4: numbers, fresh reviewer, one more pass
+- [ ] Brian's scores, then KellyNToast1 README, BOARD, REPORT and recipe, LOG row, time log
 
 ## Decided (all *my call* unless the kickoff says it)
 - **Cues:** coiled wind-up drawing, body pulls back and squashes, lunges 120 ms before the press and connects on it (fire and knives are in the air and arrive on it); a rising sound per hero made on the spot, loudest on the press, plus a drawn-in whoosh; camera close and creeping in. Numbers `cue` in `src/act/data.js`.
