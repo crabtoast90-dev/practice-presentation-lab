@@ -30,6 +30,7 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 #controls { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; pointer-events: none; }
 #controls button, #end .row button { pointer-events: auto; height: 46px; padding: 0 20px; border-radius: 10px; background: var(--panel); font-weight: 700; font-size: 15px; }
 #controls button[aria-pressed=true] { background: #e9eeff; color: #0b0e1c; }
+#speeds { display: flex; border-radius: 10px; background: var(--panel); pointer-events: auto; } #controls #speeds button { min-width: 48px; padding: 0 10px; background: none; } #controls #speeds button[aria-pressed=true] { background: #e9eeff; }
 #controls .go, #end .row .go { background: #ffc24a; color: #1a1002; padding: 0 34px; }
 #controls .go:hover, #end .row .go:hover { background: #ffd176; }
 #controls button:not(.go):not([aria-pressed=true]):hover, #end .row button:not(.go):hover { background: #232a48; }
@@ -56,12 +57,12 @@ body.ready #wait { display: none; }
   #say { font-size: 16px; bottom: 66px; }
   #card { padding: 9px 12px; grid-template-columns: 28px 1fr; gap: 1px 10px; bottom: 66px; } #card svg { width: 24px; height: 24px; } #card h2 { font-size: 15px; } #card p { font-size: 12.5px; }
   #end > div { padding: 16px; } #end h1 { font-size: 24px; } #end dl { grid-template-columns: 1fr; gap: 2px; margin: 10px 0; font-size: 14px; } #end dt { margin-top: 5px; }
-  #controls button { padding: 0 15px; }
+  #controls { gap: 8px; } #controls button { padding: 0 13px; } #controls #speeds button { min-width: 38px; padding: 0 6px; }
 }
 @media (max-width: 760px) and (orientation: portrait) { #top { flex-wrap: wrap; } #versions { position: static; transform: none; } #score { top: 108px; } }
 @media (max-height: 520px) {
   #score { top: 52px; width: 400px; } #say { bottom: 10px; }
-  #controls { justify-content: space-between; padding: 0 12px; bottom: 10px; } #controls button { height: 42px; } #controls button:first-child { margin-right: auto; }
+  #controls { justify-content: space-between; padding: 0 12px; bottom: 10px; } #controls button { height: 42px; } #controls > button:first-child { margin-right: auto; }
   #card { bottom: 8px; width: auto; left: 110px; right: 130px; transform: none; padding: 5px 10px; } #card .lore { display: none; } #card h2 { font-size: 13px; } #card h2 small { font-size: 12px; } #card p { font-size: 12px; } #card svg { grid-row: span 2; }
 }
 body.bare #score { top: 14px; }

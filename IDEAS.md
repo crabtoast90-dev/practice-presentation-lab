@@ -57,3 +57,6 @@ Orbit, out of scope for the combat toy:
 - A stance between fights: turn the whole system so the slow cannon fires first.
 - A ring that costs something (heat near the star, cold far out), so the best ring for a fight is not always the best for the city.
 - In real time with pause: pause by itself the first time each job is used.
+- Planet identity you can read at a glance (Brian): colour themes by build (red planets tend to be fire), and effects on a planet that show what its buildings changed, the way an enemy board in The Bazaar can be sized up quickly.
+- One shared health bar for each system instead of planets going dark (Brian's first lean, softened after version C). Worth a side by side if fights turn out to snowball.
+- Fights that end in a partial victory, on the map, without leaving it (Brian).

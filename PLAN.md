@@ -160,4 +160,5 @@ Can he follow a fight between two orbiting systems, and does where he puts a pla
 - [x] **O1. Rules and three matchups** where a good arrangement wins and the lazy one loses (`npm run orbit-sim`, `BALANCE-orbit.md`).
 - [x] **O2. Four versions of the same fight,** one click apart, effects and sounds.
 - [x] **O3. Fresh viewers on every version,** and one more pass on the weakest version's notes. Before the pass, out of 24: A 11, B 6, C 7, D 17. After: A 18, B 18, C 20, D 17.
-- [ ] **O4. Brian scores:** how well he could follow each version (one decimal), which version, whether moving planets was a real choice, whether he saw what makes a planet fire, look.
+- [x] **O4. Brian scored (Dec 23, 2026, Los Angeles):** how well he could follow it: A 3.4, B 3.7, C 4.3, D 4.5. Look 3.7. He picks C, "at faster planet orbit speed".
+- [x] **O5. 2x and 4x speed buttons,** asked for by Brian. C's slow moments keep their full length at every speed.

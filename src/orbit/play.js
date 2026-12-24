@@ -8,9 +8,9 @@ export class Playback {
     Object.assign(this, { fight, version, onfire, onland, onend });
     this.t = 0; this.next = 0; this.live = []; this.shown = fight.start; this.score = null; this.moment = null; this.rate = 1; this.done = false; this.tail = 0; this.real = 0; this.solo = null;
   }
-  // dt in real seconds, already scaled for pause and half speed.
-  step(dt) {
-    if (this.done) return;
+  // dt in real seconds. Faster speeds hurry the orbits and shots, but C's slow moments and the end keep their length.
+  step(dt, speed = 1) {
+    if (this.done) return; dt *= this.moment || this.next >= this.fight.acts.length && !this.live.some((a) => !a.landed) ? Math.min(1, speed) : speed;
     this.real += dt;
     let d = dt;
     if (this.moment) { const m = this.moment; m.age += dt; const x = Math.min(1, m.age / m.time), ease = x < .7 ? 0 : (x - .7) / .3; d = dt * (m.rate + (1 - m.rate) * ease); if (m.age >= m.time) this.moment = null; }
