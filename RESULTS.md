@@ -545,3 +545,20 @@ Planet reveal, second map (`planets-2.html`, 2026-12-24): seven common worlds wi
 
 Space 4X (`space.html`, 2026-12-24): fun **3.5** (Brian), one score for the whole. $0, one session. The rival read as wanting things once he saw the circle; the reveal still excited, but repeated clips lost their novelty and the game was too simple. Kelly: not yet scored.
 Orbit combat toy (`orbit.html`, 2026-12-24): $0.15 of sound effects, no new pictures. Fresh viewers seeing only silent still frames, right answers out of 24, before and after the extra pass: A free fire 11, 18; B firing line 6, 18; C firing line with emphasis 7, 20; D one at a time 17, 17. Arranging changes who wins in all three matchups (30 of 120, 7 of 24 and 9 of 24 arrangements win; the lazy start loses each). Brian (Dec 23, 2026, Los Angeles), how well he could follow it: A 3.4, B 3.7, **C 4.3**, D 4.5; look 3.7. He would put C in the game, faster. Kelly: not yet scored.
+
+## The wandering system (`system.html`, 2026-12-24)
+Clip | shows | try used | tries | clip cost | reviewer
+--- | --- | --- | --- | --- | ---
+morrow-1 | pieces of a moon raining on a dark plain | 1 | 1 | $0.40 | 8
+morrow-2 | a crater with a lake of molten glass | 1 | 1 | $0.40 | 9
+morrow-3 | the broken moon | 2 (9 s) | 2 | $1.44 | first try 7
+helion-1 | a giant star on the horizon | 1 | 1 | $0.40 | 8.5
+helion-2 | a flare coming down to the ground | 1 (8 s) | 1 | $0.64 | 8.5
+thalor-1 | waterspouts standing in the sea | 2 | 2 | $0.80 | first try 6.5
+thalor-2 | a column of sea thrown out of a storm | 1 (8 s) | 1 | $0.64 | 8
+gate-2 | drowned blocks on a quiet shore | 1 | 1 | $0.40 | not sent to the reviewer
+light-2 | a black river under green light | 1 | 1 | $0.40 | not sent to the reviewer
+
+Reviewer scores are out of 10, from still frames. The second tries were judged by Claude only. Eleven stills: $0.80. All: $6.32 of $10. A finished clip came to about $0.70, down from $1.03.
+Reading a system at a glance: six fresh viewers, one picture each of a system they had never seen (three before the extra pass, three after). Each planet's job 30 of 30, which planet is hit first 6 of 6, what the system is built to do 6 of 6. Not known at a glance: that gold domes and steel spires are upgrades was right but always a guess; planet toughness is not shown outside a fight.
+Look and fun: Brian not yet scored.

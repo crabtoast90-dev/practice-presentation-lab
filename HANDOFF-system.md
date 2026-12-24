@@ -12,3 +12,6 @@ One star with planets round it is your empire, and you carry it across the map. 
 ## State
 See the bottom of this file; the newest line is last.
 - Rules, rival and balance done. Pictures of all worlds made.
+- 2026-12-24: page live with map, rival, fights, building, the glance pass and nine new clips. Whole games by real clicks pass on laptop and phone. Paid work finished at $6.32 of $10.
+- A fight where nothing is knocked out pays nothing (the attacker could farm 12 Supply every four turns otherwise).
+- Still to come: a fresh player's report, Brian's scores, then REPORT.md, README, BOARD and the recipe in KellyNToast1, LOG row and time log.

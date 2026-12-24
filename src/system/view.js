@@ -50,7 +50,7 @@ export class View {
 
   // ---- where things are. m: { t, k (0 map .. 1 fight), sides: [{ list, x, y }], area: {top, bottom}, play }
   layout(m) {
-    const { w, h } = this, top = m.area.top, H = m.area.bottom - top, my = top + H / 2, R = this.tall ? Math.min(w / 2 - 26, H / 4 - 14) : Math.min(H / 2 - 30, w / 4 - 40), gap = this.tall ? H / 4 : Math.min(w / 4, R + 90), e = m.k * m.k * (3 - 2 * m.k);
+    const { w, h } = this, top = m.area.top, H = m.area.bottom - top, my = top + H / 2, R = this.tall ? Math.min(w / 2 - 26, H / 4 - 24) : Math.min(H / 2 - 30, w / 4 - 40), gap = this.tall ? H / 4 : Math.min(w / 4, R + 90), e = m.k * m.k * (3 - 2 * m.k);
     const big = this.tall ? [[w / 2, my + gap], [w / 2, my - gap]] : [[w / 2 - gap, my], [w / 2 + gap, my]], aim = this.tall ? [-Math.PI / 2, Math.PI / 2] : [0, Math.PI]; this.aim = aim; this.R = R; this.e = e;
     this.hubs = m.sides.map((s, i) => { const n = Math.max(4, s.list.length), small = this.small(s.list.length), Rn = mix(small, R, e), inner = Rn * mix(.4, .3, e); return { x: mix(s.x, big[i][0], e), y: mix(s.y, big[i][1], e), R: Rn, inner, space: (Rn - inner) / (n - 1), n }; });
     const f = this.hubs[0], g = this.hubs[1]; this.size = this.hubs.map((q) => mix(this.tall ? 6.5 : 8, clamp(Math.min(f.space, g.space) * .66, 11, 34), e)); this.text = clamp(this.size[0] * .5, 11, 15);
