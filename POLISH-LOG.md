@@ -1,14 +1,14 @@
 # Polish log: Strike version H
 
-## Handoff (kept current, last updated at the end of round 6, 2026-12-24 00:45 UTC)
+## Handoff (kept current, last updated at the end of round 7, 2026-12-24 01:25 UTC)
 
 **The rule for this file (Brian, 2026-12-23, replacing rule 9):** memory compression is not a reason to stop. Keep this handoff current and update it at the end of every round. After a compression, re-read this handoff, the ground rules in `prototypes/2026-12-23-strike-polish/KICKOFF.md` in KellyNToast1, and `RULES.md` there, then start the next round. Stop only when the worthwhile polish runs out (rule 8), the 8 hours are up (about 05:50 UTC on 2026-12-24), or something cannot be worked around. Do not wait for a score: Brian scores whatever is live at the end.
 
-- **Done and live:** rounds 1 to 6, backlog A to F.
+- **Done and live:** rounds 1 to 7, the whole backlog.
 - **In progress:** nothing half-built.
-- **Next:** round 7, a last sweep: final recordings against G, a fresh read of the code for faults, long play. Then the closing work below.
+- **Next:** nothing. Stopped under rule 8: what is left is a taste call, needs ears or a real phone, or needs new art. Brian scores H.
 - **Brian, 2026-12-23:** "I want all the polish going to direction G, you don't need to polish or even keep the other gameplay directions". The picker shows G and H only; A to F still open by link (`?v=D`, or `?old` for all).
-- **At the end:** update README.md and REPORT.md in that prototype folder and the Timed-press row of `prototypes/BOARD.md`; report as the kickoff says.
+- **After the score:** put it in `RESULTS.md`, the prototype page and the recipe in KellyNToast1.
 
 Version H is version G plus the changes below, each behind a switch in the page's **Polish** panel. G is frozen: `node scripts/strike-same.mjs` plays the same fights in the build Brian scored and in today's, and compares sound and picture. H with every switch off must match G too.
 
@@ -22,6 +22,7 @@ Version H is version G plus the changes below, each behind a switch in the page'
 - **Round 4** (22:53 to 23:15 UTC): *Energy and build*, *First-fight tips*, *Result card* (`src/strike/hud.js`). A reviewer playing a first-timer, not told which was which, kept H: "explains better: X, by a lot". Its faults were fixed: the key's name covered her face, two tips misled, "100% perfect" after a miss. Live.
 - **Round 5** (23:15 to 00:20 UTC): *Steady phone*, faster loading, H drawn with less work, picker cut to G and H. Real-time play of H is now in the check. No blind review: nothing here is meant to be seen. Live.
 - **Round 6** (00:20 to 00:45 UTC): *Clean finish*, *Alive at rest*. A blind reviewer kept H "on every category"; three phone faults it named were fixed after the review (a grey bite in the light column, the enemy half off the screen, "Perfect!" at the edge). Live.
+- **Round 7** (00:45 to 01:25 UTC): a last sweep. A fresh reader hunted for faults a player could hit and reproduced seven; all fixed in H, and two of them are now in the check. Nothing to see or hear in a normal fight: the recordings before and after give the same numbers. Live.
 
 ## Changes
 
@@ -45,8 +46,11 @@ Version H is version G plus the changes below, each behind a switch in the page'
 | Alive at rest | Between attacks both fighters lean up to 0.9 degrees over two bars, out of step, and breathe about twice as deep, on the beat. It stops during an attack and when the device asks for less motion. | Backlog F | "Mechanical, synchronised bob" | "Y, slightly"; feet stay planted. They are still single drawings, so hair and cape do not move on their own | Medium |
 | (no switch) Lighter drawing | Glows and the field's darkening get a layer of their own, so they are not painted again every frame. | Measured: rounds 1 to 3 had made H draw three times as much as G, which also delayed taps by 10 to 20 ms on the test phone | Drawing per frame: G 2.3 ms in a combo, 8.1 in the build. H before the fix: 7.4 and 24 | 2.0 and 1.8 | High |
 | (no switch) Faster loading | The battle track only A to C play (2.2 MB) is no longer fetched; the song shows how far it is when you press Fight early. | Backlog E: under 5 seconds | Slowed phone on 4G: 6.4 s until you can press Fight | 4.4 s. Then up to 3.8 s more for the song itself if you press at once | High |
+| (no switch) Faults fixed | 1. **The fight could freeze for good** when the screen stalled for about 0.2 s as she walked back before "Now!" and you picked at once. 2. Fight did nothing more if the phone refused to start the sound; now it says "Press again for sound". 3. H's booked sounds (count-in, extra drums, victory phrase) played on over G or over the next fight. 4. G stayed 3 dB brighter after switching over from a dressed repeat in H. 5. One sound failing to load blocked the page; now it tries twice, then offers a retry. 6. A tap on "Skip tips" during a combo swallowed the press; the button is hidden then. 7. The loading number jumped to 100% early. Also: holding a key down no longer picks a combo or skips the result card. | Found by a fresh reader, each one reproduced | All seven happened | The same reproductions pass. **G still has number 1**, because G is frozen | High |
 
 ## Checked and left alone
+
+- **Frames after a drop on a laptop, G against H, three runs each on a quiet machine:** 115, 105, 111 against 90, 110, 111. No real difference.
 
 - **Press windows are fair.** Song beats sit within 0.5 ms of the grid in every section from the first bar to the last, and both combos use the same windows (75 ms either side, 35 for perfect). Nothing to fix.
 - **H is 0.4 dB louder than G over a whole fight** (-14.3 against -14.7), a small head start for H in any comparison. It comes from *Fresh repeats*: with that switch off H is -14.9. The added hats and claps also take back 0.1 to 1.1 dB of the press's lead over the song; every one of those numbers is still better than G's.
