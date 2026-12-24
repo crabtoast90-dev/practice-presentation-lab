@@ -69,13 +69,11 @@ Party (`party.html`), out of scope for the test:
 - Enemies that bend the string you know: a frost that slows it, a parry that asks for one more press.
 - The more dangerous the string, the faster or stranger its rhythm, as a cursed reward.
 
-Party, after act one (2026-12-24), not built:
-- **A core mechanic for each hero, in place of the shared Focus meter.** Aldric, *Debt*: every blow he guards is stored in his shield, and his next heavy gives it all back, so he wants to be hit and to guard well. Wren, *Streak*: perfect presses in a row, across turns, raise her damage; a miss or an unguarded blow drops it, and she can cash the streak in for another turn. Odile, *Embers*: each late press she lands leaves an ember in the air, up to four; her next spell spends them all, and which spell it is decides whether they burn, burst or heal.
-- A second act; a third hero in the party; co-op, one hero each.
+Party, after act one (2026-12-24), not built (a mechanic for each hero, more acts and a third hero came with `roguelike.html`):
+- Co-op, one hero each.
 - A harder setting for players who never miss: enemy strings with a late last blow, two enemies attacking as one.
 - An easier setting for people who land two thirds: a miss skips one blow instead of ending the attack.
 - Enemies that answer a habit (one that punishes the same attack twice).
-- Relics that belong to one hero's rhythm.
 - A view from behind the hero; something kept between runs.
 
 ## System

@@ -3,6 +3,8 @@ Page: https://crabtoast90-dev.github.io/practice-presentation-lab/act.html. Cost
 
 **The questions:** is a run fun, does a second run feel different from the first, and does the fight stay dangerous for someone who is good at it? The first two are Brian's to answer.
 
+**Answered (Dec 24, 2026): fun 4.4. A second run with another hero felt different.** His notes led to the three-act version, `roguelike.html`.
+
 ## The cues
 For every blow the fighter coils back in its own wind-up drawing, the camera creeps in on them, and a sound rises. Then the blade's trail (or the fireball, or the knife) visibly travels and touches the target exactly on the press, where the sound also peaks (within 6 ms). Enemy blows work the same way. The closing box stays.
 
