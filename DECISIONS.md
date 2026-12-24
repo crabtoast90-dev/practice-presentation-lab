@@ -172,3 +172,4 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-23: Zoo loop *(my call)*: after every fight the page says who did the damage, who fell when and where the biggest gap was.
 - 2026-12-23: Zoo loop *(my call)*: shark, orca and great white ride a drawn wave across the grass. Hippo and crocodile walk; they do so in life.
 - 2026-12-23: Zoo loop *(my call)*: on the new animals a top gene gilds only the outline. Gilded markings turned black manes and saddles yellow.
+- 2026-12-23: Brian on the Strike page: "I want all the polish going to direction G, you don't need to polish or even keep the other gameplay directions". The picker shows only G and H. The older versions still open by link, because the results page points at them *(my call)*.

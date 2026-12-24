@@ -17,6 +17,13 @@ export function createView(D, now, P = { on: () => false }) {
 
   // ---- figures
   const JOBS = [];
+  // version H: if this device cannot keep up while effects are drawn, they are drawn with fewer dots. Judged on hits already seen, changed only while nothing is on screen
+  let ease = 1, resized = 0, seen = [];
+  function steady(dt, busy) {
+    if (!P.on('steady')) return; const X = D.polish.steady; if (busy) { if (dt < 1000) seen.push(dt); return; }
+    if (!seen.length) return; const n = seen.length, slow = seen.filter((x) => x > X.slowMs).length / n; seen = []; if (n < X.frames || ease <= X.least) return; /* one burst of effects at a time */ if (slow < X.share) return;
+    ease = Math.max(X.least, ease * X.step); fxr = resized * X.step; resized = fxr; FX.width = L.W * fxr; FX.height = L.H * fxr;
+  }
   const LATER = []; // pictures only the end of a fight needs: fetched once the page is ready
   const img = (src) => { const i = new Image(); i.alt = ''; if (/defeat/.test(src)) { LATER.push([i, src]); return i; } i.src = src; JOBS.push(i.decode().catch(() => console.error('picture failed to load: ' + src))); return i; };
   async function load(progress) {
@@ -64,7 +71,7 @@ export function createView(D, now, P = { on: () => false }) {
     const W = Math.max(L.w, innerWidth / s), H = Math.max(L.h, innerHeight / s);
     st.style.width = W + 'px'; st.style.height = H + 'px'; st.style.transform = `scale(${s})`;
     L = { ...L, W, H, s, heroX: L.heroX + (W - L.w) / 2, enemyX: L.enemyX + (W - L.w) / 2, groundY: L.groundY + (H - L.h) * (tall ? 0.5 : 0.5) };
-    fxr = Math.min(2, Math.max(1, s * Math.min(2, devicePixelRatio || 1))); FX.width = W * fxr; FX.height = H * fxr; FX.style.width = W + 'px'; FX.style.height = H + 'px';
+    fxr = Math.min(2, Math.max(1, s * Math.min(2, devicePixelRatio || 1))) * (P.on('steady') ? ease : 1); resized = fxr; FX.width = W * fxr; FX.height = H * fxr; FX.style.width = W + 'px'; FX.style.height = H + 'px';
     const cover = Math.max(1, (W + 120) / L.bgW, (H + 60) / (L.bgW * 0.5623)), bw = L.bgW * cover; // painting 16:9
     for (const id of ['bgGround', 'bgFar']) Object.assign($(id).style, { left: (tall ? W / 2 - bw * 0.42 : (W - bw) / 2) + 'px', top: (tall ? H - bw * 0.5623 + 10 : (H - bw * 0.5623) / 2) + 'px', width: bw + 'px', height: id === 'bgGround' ? bw * 0.5623 + 'px' : 'auto' });
     const k = tall ? 1.05 : 1, hudTop = (tall ? 142 : innerHeight < 480 ? (innerWidth < 800 ? 108 : 74) : 100) / s;
@@ -248,6 +255,7 @@ export function createView(D, now, P = { on: () => false }) {
     const cxx = Math.min(0, Math.max(L.W * (1 - z), (1 - z) * cam.x)), cyy = (1 - z) * cam.y;
     $('cam').style.transform = `translate(${(cxx + (Math.random() - 0.5) * 2 * j).toFixed(1)}px,${(cyy + (Math.random() - 0.5) * 2 * j).toFixed(1)}px) scale(${z.toFixed(4)})`;
     heatNow += (heat - heatNow) * (1 - Math.exp(-dt / 120)); const pulse = high && beatPos !== null ? (reduce ? 0.25 : (0.65 + 0.08 * Math.min(4, energyGlow)) * Math.exp(-3 * (((beatPos % 1) + 1) % 1))) : 0; $('heat').style.opacity = Math.max(heatNow * 0.5 + beatGlow, pulse).toFixed(2); if (pulse) $('heat').style.setProperty('--heat', look(Math.floor(beatPos) % 2 ? 'five' : 'three').color); else if (run) $('heat').style.setProperty('--heat', look(run.id).color);
+    steady(dt, fxs.length > 0 || parts.length > 0);
     if (fxs.length || parts.length || dirty) {
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, FX.width, FX.height); g.setTransform(fxr, 0, 0, fxr, 0, 0);
       for (let i = fxs.length - 1; i >= 0; i--) { const f = fxs[i]; f.t += hold > 0 ? dt * 0.25 : d; const p = Math.min(1, f.t / f.ms); g.globalCompositeOperation = f.over ? 'source-over' : 'lighter'; g.save(); f.draw(p); g.restore(); if (p >= 1) fxs.splice(i, 1); }
@@ -262,5 +270,5 @@ export function createView(D, now, P = { on: () => false }) {
     }
   }
   const boxes = () => Object.fromEntries(Object.entries(units).map(([k, u]) => { const r = u.cur.getBoundingClientRect(); return [k, { x: r.x, y: r.y, w: r.width, h: r.height, shown: u.shown }]; }));
-  return { holdBar, breakBar, count, mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get square() { return [...target(), L.square]; }, get tall() { return tall; }, get run() { return run; } };
+  return { get ease() { return ease; }, holdBar, breakBar, count, mood, notches, ride, unride, setLook, tagIn, load, layout, frame, begin, land, miss, word, home, enemyCast, hurtPop, fall, cutIn, bars, banner, reset, wait, units, boxes, get square() { return [...target(), L.square]; }, get tall() { return tall; }, get run() { return run; } };
 }

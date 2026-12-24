@@ -44,7 +44,7 @@ function timeOf(c, b) {
 const onBeat = (c, b) => A.toAudio(timeOf(c, b));
 
 async function start(id) {
-  if (phase !== 'choose') return;
+  if (phase !== 'choose' || pausedAt !== null) return;
   phase = 'combo'; active = { ...on }; const mine = session, def = D.combos[id]; controls();
   const c = (combo = { id, def, damage: null, big: false, synced: onTheBeat(), k: 0, presses: [], verdicts: [], ended: false, last: -1e9 });
   if (flows()) { const p = W.plan(def, now()); c.t0 = p.t0; c.big = !!p.big; }
@@ -89,7 +89,7 @@ function tune(c, k) {
 }
 
 function press(t) {
-  const c = combo; if (phase !== 'combo' || !c) return;
+  const c = combo; if (phase !== 'combo' || !c || pausedAt !== null) return;
   if (c.ended) { if (c.verdicts[c.k] === 'missed' && !c.told && t - c.times[c.k] < 260) { c.told = true; V.word('Late'); } return; } // tell a near miss from no press
   const k = c.k, ms = Math.round((t - c.times[k]) * 10) / 10;
   if (t < c.times[0] - D.press.squareLeadMs || (!flows() && t - c.t0 < D.press.ignoreBeforeMs) || t - c.last < D.press.bounceMs) return;
@@ -163,7 +163,7 @@ const mood = () => through() ? V.mood(fight.over === 'win' || shown <= 0 ? W.ste
 // who is fighting: her colours follow the music she fights to
 const looks = () => V.setLook(own() && !W.who ? D.looks.neon : null, version === 'D' && W.who === 1);
 async function restart() {
-  if (own() && !A.ownReady(version)) { phase = 'loading'; controls(); $('hint').textContent = 'Loading her track'; $('hint').classList.add('on'); const mine = ++session; const ok = await A.loadOwn(version).then(() => true, (e) => { console.warn(e.message); return false; }); if (mine !== session) return; hint('');
+  if (!A.ownReady(version)) { phase = 'loading'; controls(); $('hint').textContent = own() ? 'Loading her track' : 'Loading the song'; $('hint').classList.add('on'); const mine = ++session, tell = through() && setInterval(() => { $('hint').textContent = `Loading her song ${Math.round(100 * A.songIn)}%`; }, 100); const ok = await A.loadOwn(version).then(() => true, (e) => { console.warn(e.message); return false; }); clearInterval(tell); if (mine !== session) return; hint('');
     if (!ok) { A.stopSong(); phase = 'over'; controls(); $('hint').textContent = 'The song did not load. Press the button to try again.'; $('hint').classList.add('on'); return; } }
   session++; for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
   G = rulesFor(D, version); W = version === 'F' ? long : version === 'G' ? straight : version === 'H' ? polished : flow; P.apply(); fight = createFight(G); shown = G.enemy.hp; V.unride(); V.reset(); V.notches(G.parts || 0); bars(); hint('');
@@ -191,7 +191,9 @@ const go = async () => { if ($('go').disabled || phase !== 'gate') return; phase
 $('go').onclick = go;
 $('ver').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.v === version) return; version = b.dataset.v; if (phase === 'gate') controls(); else restart(); };
 $('ideas').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.i; on[id] = !on[id]; if (id === 'build' && phase === 'choose' && version === 'B') A.mix(on.build ? S.between : S.full, 0, 0.05); controls(); };
-$('ver').innerHTML = D.versions.map(([v, n]) => `<button data-v="${v}" class="cond">${v}<small>${n}</small></button>`).join('');
+// A to F are finished rounds of the test: off the picker (Brian, 2026-12-23), still there by link (?v=D, or ?old for all of them)
+const OLD = Q.has('old') || !through();
+$('ver').innerHTML = D.versions.filter(([v]) => OLD || 'GH'.includes(v)).map(([v, n]) => `<button data-v="${v}" class="cond">${v}<small>${n}</small></button>`).join('');
 $('tag').onclick = () => { tag = !tag; controls(); bars(); }; // counts from the end of this turn
 // version H's switches: a small panel, one line each
 P.changed(() => { $('polishB').hidden = version !== 'H'; $('polishB').textContent = `Polish ${P.count()}/${P.list.length}`; if (version !== 'H') $('polish').hidden = true; for (const b of $('polish').querySelectorAll('[data-p]')) b.setAttribute('aria-pressed', P.get(b.dataset.p)); });
@@ -209,7 +211,7 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => { if (e.code === 'Space') e.preventDefault(); }); // a focused button must not also fire
 addEventListener('pointerdown', (e) => { if (!e.target.closest?.('button,a,#gate,#polish')) press(stamp(e)); });
 addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
-document.addEventListener('visibilitychange', () => { if (TEST || phase === 'gate') return; if (document.hidden) { pausedAt = performance.now(); A.pause(); } else if (pausedAt !== null) { pausedFor += performance.now() - pausedAt; pausedAt = null; A.resume(); } });
+document.addEventListener('visibilitychange', () => { if (TEST || phase === 'gate' || waiting) return; if (document.hidden) { pausedAt = performance.now(); A.pause(); } else if (pausedAt !== null) { pausedFor += performance.now() - pausedAt; pausedAt = null; A.resume(); } });
 
 // ---- one step
 let frames = 0, slow = 0;
@@ -224,12 +226,17 @@ function step(dt) {
   V.frame(dt, TEST ? 0 : frameMs * D.press.lookAheadFrames, onTheBeat() && !['gate', 'opening', 'loading'].includes(phase) ? A.songAt(A.toAudio(t)) : null, own() && W.high);
 }
 let lastT = 0;
-function loop(ts) { requestAnimationFrame(loop); const dt = Math.min(100, ts - lastT); lastT = ts; if (pausedAt !== null) return; frames++; if (dt > 50) slow++; if (dt > 3 && dt < 40) frameMs += (dt - frameMs) * 0.05; step(dt); }
+// version H: a phone can take the sound away in the middle of a fight (a call, another app). The fight then waits, and your next tap brings both back
+let quietAt = null, waiting = false, kept = null; // the page clock goes back to the moment the sound died, and is trued up against the song once it runs again
+function soundLost(t) { if (waiting || version !== 'H' || !P.on('steady') || ['gate', 'opening', 'loading', 'over'].includes(phase) || A.live) { quietAt = null; return; } if ((quietAt ??= t) + 200 > t) return; waiting = true; pausedAt = quietAt; kept = A.state().K; A.pause(); $('wait').hidden = false; }
+async function soundBack() { if (!waiting) return; await A.unlock(); if (!waiting || !A.live) return; waiting = false; quietAt = null; $('wait').hidden = true; A.resume(); pausedFor += performance.now() - pausedAt; pausedAt = null; const mine = session; setTimeout(() => { if (mine !== session || waiting || pausedAt !== null || kept === null) return; const off = (A.state().K - kept) * 1000; if (Math.abs(off) < 120) pausedFor -= off; kept = null; A.fresh(); }, 250); }
+for (const e of ['pointerup', 'keydown', 'touchend']) addEventListener(e, () => { if (waiting) soundBack().catch(() => {}); });
+function loop(ts) { requestAnimationFrame(loop); const dt = Math.min(100, ts - lastT); lastT = ts; if (pausedAt !== null) return; soundLost(performance.now()); if (pausedAt !== null) return; frames++; if (dt > 50) slow++; if (dt > 3 && dt < 40) frameMs += (dt - frameMs) * 0.05; step(dt); }
 
 controls();
 const loadT = performance.now(); let pa = 0, pv = 0; const prog = () => { $('go').textContent = `Loading ${Math.round((pa + pv) * 50)}%`; };
 Promise.all([A.load((p) => { pa = p; prog(); }), V.load((p) => { pv = p; prog(); })]).then(() => {
-  log.loadMs = Math.round(performance.now()); bars(); step(0); $('go').disabled = false; $('go').textContent = 'Fight'; A.loadOwn(own() ? version : 'H').catch((e) => console.error(e.message)); if (!TEST) requestAnimationFrame(loop);
+  log.loadMs = Math.round(performance.now()); bars(); step(0); $('go').disabled = false; $('go').textContent = 'Fight'; A.loadOwn(version).then(() => A.loadOwn('H')).then(() => OLD && A.loadOwn('A')).catch((e) => console.error(e.message)); if (!TEST) requestAnimationFrame(loop);
 }).catch((e) => { console.error(e.message || e); $('go').textContent = 'Loading failed'; });
 if (Q.has('debug')) { const d = document.createElement('div'); d.id = 'dbg'; document.body.append(d); let n = 0; setInterval(() => { const s = A.state(); d.textContent = `${frames - n} fps  slow frames ${slow}\nsound ${s.running}  output delay ${s.lagMs} ms\nlast presses ${log.presses.slice(-5).map((p) => (p.ms === null ? '-' : Math.round(p.ms))).join(' ')} ms`; n = frames; }, 1000); }
 setInterval(() => { const l = A.state().lagMs; if (phase === 'choose' && l > 120) { $('hint').textContent = 'Your speaker or headphones add a delay. Wired sound will feel tighter.'; $('hint').classList.add('on'); } }, 3000);
