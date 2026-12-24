@@ -1,6 +1,6 @@
 {
  "unit": "paladin-wind",
- "stand": 85,
+ "stand": 93,
  "pixel": true,
  "colours": 56,
  "anims": {
@@ -11,7 +11,7 @@
    "cols": 4,
    "rows": 2,
    "ms": 100,
-   "height": 340,
+   "height": 372,
    "pitch": 4,
    "align": "feet"
   }

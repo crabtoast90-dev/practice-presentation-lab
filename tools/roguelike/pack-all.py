@@ -3,7 +3,7 @@ import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 O, H = 'public/roguelike/sprites', 'hero/roguelike/'
-HERO = {'hunter-wind': (5.07, 82), 'hunter-heavy': (5.04, 82), 'hunter-finisher': (4.84, 82), 'paladin-wind': (4, 85), 'paladin-heavy': (4.27, 79), 'paladin-finisher': (4, 87),
+HERO = {'hunter-wind': (5.07, 82), 'hunter-heavy': (5.04, 82), 'hunter-finisher': (4.84, 82), 'paladin-wind': (4, 93), 'paladin-heavy': (4.27, 80), 'paladin-finisher': (4, 92),
         'priest-wind': (4.96, 89), 'priest-heavy': (4.0, 103), 'priest-finisher': (4.2, 92)}
 FOE = {'mire': 5.12, 'thorn': 5.12, 'stump': 4.1, 'wisp': 5.12, 'ferryman': 4.1, 'antler': 4.27, 'cinder': 4, 'seer': 4.1, 'gargoyle': 3.41, 'duelist': 5.12, 'headsman': 4.1, 'queen': 4}
 TALL = {'mire': 345, 'thorn': 350, 'stump': 350, 'wisp': 392, 'ferryman': 372, 'antler': 422, 'cinder': 400, 'seer': 425, 'gargoyle': 396, 'duelist': 385, 'headsman': 370, 'queen': 409}
