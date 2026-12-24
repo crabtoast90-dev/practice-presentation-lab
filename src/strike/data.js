@@ -189,7 +189,8 @@ STRIKE.flow2.J = { ...STRIKE.flow2.G, need: 4, startEnergy: 0, leadBeats: 2, res
 STRIKE.flow2.K = { ...STRIKE.flow2.G, need: 1, startEnergy: 0, leadBeats: 1, restBeats: 2, endBar: 102, rideBeats: 6,
   stages: [[7, 11], [27, 31], [39, 43], [51, 55], [67, 71], [83, 87]].map(([build, drop]) => ({ build, drop })),
   two: { low: 1.35, warm: 0.16, warmMax: 2, lift: 0.9, air: 2 }, // the quiet song: its loudness, how much of the full one each finished combo brings back, and up to how often; the big song: loudness of its extra part, brightness
-  call: { times: 2, gain: 0.6, after: 0.75 },            // a combo's rhythm is played to her before she has to play it, the first times she meets it; after = beats of quiet since the last press
+  laneUp: { wide: 48, flat: 26, tall: 46 },              // how far down the fighters stand, in screen pixels, so the lane fits between their heads and the health bars
+    call: { times: 2, gain: 0.6, after: 0.75 },            // a combo's rhythm is played to her before she has to play it, the first times she meets it; after = beats of quiet since the last press
   chart: [
     [6, 'three'], [9, 'pairs'], [11, 'pairs', 1],
     [13, 'three'], [15, 'pairs'], [17, 'three'], [21, 'five'], [23, 'three'], [27, 'bell'], [31, 'five', 1],

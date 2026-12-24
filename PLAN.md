@@ -144,6 +144,7 @@ Brian's five changes to J: energy sets off the finishers, the drop has to be ear
 - [x] **K2. A quiet and a big version of the whole song,** switched by whether the drop was landed.
 - [x] **K3. A lane that shows every press on its way,** and new combos played to you first. No enemy attacks, no hero health.
 - [x] **K4. Balance** (`npm run sim`) and its own check (`--part=finishers`).
+- [x] **K4b. The lane moved to just above the fighters** (Brian), old place at `?lane=low`.
 - [ ] **K5. Brian scores fun (one decimal),** against I's 4.8, and decides if this direction is worth pursuing: can he now see a combo coming the first time, and does a landed drop feel earned?
 
 ## The simple space 4X (Brian, 2026-12-24)

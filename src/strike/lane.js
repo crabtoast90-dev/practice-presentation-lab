@@ -2,8 +2,8 @@
 // between the presses. It only shows what main.js planned. items: { key, bar (its first press), beats (from the first press), name, kind: '' | 'drop' | 'fin' | 'call', color, state: ['hit' | 'miss'] }
 export function createLane(el, D) {
   el.innerHTML = '<div class="ln-ticks"></div><div class="ln-in"></div><div class="ln-mark"></div>'; const [ticks, inn, mark] = el.children, live = new Map(); let base = 0, flashT = null;
-  function draw(items, bar, tall) {
-    const w = el.clientWidth, X = w / (tall ? 8 : 11), at = Math.round(w * (tall ? 0.15 : 0.16)), x = (b) => (b - base) * 4 * X; if (bar - base > 40 || bar < base) { base = Math.floor(bar); for (const e of live.values()) e.el.dataset.sig = ''; }
+  function draw(items, bar, tall, mid) { // mid = the mark stands nearer the fighters
+    const w = el.clientWidth, X = w / (tall ? 8 : 11), at = Math.round(w * (mid ? 0.3 : tall ? 0.15 : 0.16)), x = (b) => (b - base) * 4 * X; if (bar - base > 40 || bar < base) { base = Math.floor(bar); for (const e of live.values()) e.el.dataset.sig = ''; }
     const keep = new Set();
     for (const it of items) {
       if ((it.bar - bar) * 4 * X > w || (it.bar + it.beats.at(-1) / 4 - bar) * 4 * X < -at - 80) continue; keep.add(it.key); let o = live.get(it.key);

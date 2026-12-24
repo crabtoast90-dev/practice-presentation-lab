@@ -188,3 +188,10 @@ body:has(#tip:not([hidden])) #hint{visibility:hidden}
 .vK #tip{bottom:124px}
 @media (max-width:640px){#lane{bottom:auto;top:calc(50% + 27vw + 26px);height:92px}.vK.p-meter #energy b,.vK.p-meter #energy b.last{width:38px;height:32px}.vK.p-meter #energy #power:not(:empty){font-size:40px}.vK.p-meter #energy span{flex-basis:100%}.vK #tip{bottom:40px}.vK #road{bottom:auto;top:calc(50% + 27vw + 128px)}.vK #streak span{display:none}}
 @media (max-height:480px){#lane{height:66px;bottom:6px}.ln-it b{font-size:20px;top:2px}.ln-it.fin b{font-size:22px;top:1px}.ln-it.call b{font-size:18px;top:3px}.ln-ticks{top:28px;bottom:6px}.ln-it::before{top:26px}.ln-it::after{top:42px}.ln-it i{top:33px}.ln-it.drop i.last,.ln-it.fin i.last{top:28px}.ln-it.call i{top:38px}.ln-mark{top:24px}.vK #tip{bottom:78px}}
+
+/* the lane over their heads, close to the action; it steps aside while a finisher plays */
+#lane{transition:opacity .25s}#lane.away{opacity:0}
+.laneUp #lane{bottom:auto;top:calc(var(--head) - 104px);width:min(780px,calc(100vw - 480px))}.laneUp #tip{bottom:22px}.laneUp #road{top:calc(var(--head) - 142px)}
+@media (min-width:641px) and (min-height:481px){.laneUp #extra{position:fixed;top:10px;right:128px}}
+@media (max-width:640px){.laneUp #lane{width:94vw;top:calc(var(--head) - 100px)}.laneUp #tip{bottom:40px}.laneUp #road{top:calc(50% + 27vw + 80px)}}
+@media (max-height:480px){.laneUp #lane{width:calc(100vw - 430px);top:calc(var(--head) - 72px)}.laneUp #tip{bottom:8px}.laneUp #road{top:52px}}
