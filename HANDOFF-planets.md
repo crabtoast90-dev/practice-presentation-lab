@@ -8,4 +8,4 @@ Everything in the kickoff up to the report: bake-off, 12 globes, 7 clips, star m
 Brian's first click froze Chrome (Dec 24): surfaces are now pictures, see `DECISIONS.md`. He then played all the way through.
 ## Next
 Finished and scored (4.8). Report, recipe and Kelly's one-file copy are in KellyNToast1. Rebuild that copy with `tools/planets/single.mjs`. Not done: footage for common worlds, separate songs for the rare ones (see `IDEAS.md`).
-Second map `planets-2.html` built from the spare clips on 2026-12-24, free. Not scored yet.
+Second map `planets-2.html` built from the spare clips on 2026-12-24, free. Brian: common worlds 4.6, one short video is enough.
