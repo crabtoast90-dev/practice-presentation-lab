@@ -193,3 +193,4 @@ body.strike #party{opacity:.45;transition:opacity .2s}
 @media (min-aspect-ratio:11/10){#cmd .row.n6:not(.tg){grid-template-columns:repeat(6,1fr);gap:7px}#cmd .row.n6 .a{padding:8px}#cmd .row.n6 .a .t{font-size:18px;line-height:1.05}#cmd .row.n6 .a .w{font-size:13px;line-height:1.2}}
 @media (max-height:480px) and (min-aspect-ratio:11/10){#cmd .row.n6 .a{padding:5px 6px}#cmd .row.n6 .a .t{font-size:15px}#cmd .row.n6 .a .w{display:none!important}#cmd .row.n6 .cost{font-size:12px}}
 .scn[style*=lost]{background-position:center 92%}.scn[style*='/pouch']{background-position:center 70%}
+@media (max-height:480px) and (min-aspect-ratio:11/10){.scn{background-position:center 28%}}

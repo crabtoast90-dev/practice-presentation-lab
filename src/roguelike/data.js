@@ -31,7 +31,7 @@ export const GAME = {
   // an attack's rank: landed in full this many times, and +1 each time it is trained at a campfire. Each rank adds this much damage
   rank: { at: [2, 5, 9, 15], step: 0.15, max: 8, master: 4 },   // at rank 'master' an attack gains its second effect (mastery.js)
   // Focus. A quick attack builds 2, however many presses it has; a perfect guard 1; ordinary guards nothing
-  focus: { max: 6, start: 2, later: 3, quick: 2, perfectGuard: 1, cost: { heavy: 4, special: 3 } },
+  focus: { max: 6, start: 2, eager: 3, quick: 2, perfectGuard: 1, cost: { heavy: 4, special: 3 } },
   // each hero's own way
   mech: { payback: 1.4, payMax: 260, streak: 0.025, streakMax: 20, ember: 0.2, emberMax: 4, mark: 0.08, markMax: 6, bless: 0.11, blessMax: 0.6, wound: 0.5, oathFocus: 4, oathQuick: 0.038, oathBack: 0.75 },
   broken: 0.6,                                    // a broken attack costs this share of its time (rising to all of it)
@@ -75,7 +75,7 @@ export const GAME = {
   // layers: the stops each can hold; a list inside means "one of these". Six fights on every road through an act.
   // fights by layer: which enemies; hp and dmg multiply the enemy's own numbers; pace multiplies the time between its turns (lower = sooner). Never raise danger with health
   // how hard the road is, chosen at the start of a run. dmg multiplies what enemies do, pace the time between their turns, window how wide the presses are
-  roads: { calm: { name: 'Calm', what: 'Press windows are 35% wider and enemies hit 30% softer. For learning the rhythms.', dmg: 0.7, pace: 1, window: 1.35 }, normal: { name: 'Normal', what: 'The road as it is meant to be.', dmg: 1.07, pace: 1, window: 1 }, harsh: { name: 'Harsh', what: 'Enemies hit 50% harder and act sooner. For hands that rarely miss.', dmg: 1.5, pace: 0.8, window: 1 } },
+  roads: { calm: { name: 'Calm', what: 'Press windows are 35% wider and enemies hit 30% softer. For learning the rhythms.', dmg: 0.7, pace: 1, window: 1.35 }, normal: { name: 'Normal', what: 'The road as it is meant to be.', dmg: 1.02, pace: 1, window: 1 }, harsh: { name: 'Harsh', what: 'Enemies hit 50% harder and act sooner. For hands that rarely miss.', dmg: 1.5, pace: 0.8, window: 1 } },
   acts: [
     { name: 'The Broken Road', line: 'Bandits hold the road, and someone worse holds the bandits.', songs: { fight: 'battle-C', map: 'menu-B', boss: 'battle-D' },
       layers: [['fight', 'fight'], ['event', ['chest', 'shop'], 'event'], ['fight', 'fight', 'fight'], ['camp', 'shop'], ['join'], ['fight', 'fight', 'fight'], ['chest', 'event', 'shop'], ['elite', 'fight'], ['event', 'shop', 'chest'], ['fight', 'fight'], ['camp'], ['boss']],
