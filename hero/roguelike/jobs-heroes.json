@@ -1,0 +1,146 @@
+[
+ {
+  "out": "hero/roguelike/hunter-wind-a1",
+  "note": "hunter wind frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. Four different ways of drawing the bow, two frames each: the first frame starts it, the second is the SAME draw at its most extreme, held like a coiled spring, arrow still on the string. 1 arrow nocked, bow lifted level; 2 extreme: full draw, string pulled far back past his ear, body leaning back, one arrow pointing RIGHT. 3 bow lifted to the sky; 4 extreme: full draw pointing steeply up to the right, back arched, knees bent. 5 dropping to one knee, bow held flat; 6 extreme: kneeling low, bow held sideways, THREE arrows on the string pulled all the way back, pointing RIGHT. 7 stepping back, bow swung behind him; 8 extreme: twisted far round, a single glowing blue arrow drawn to the limit, pointing RIGHT. No arrow has left the bow yet: these are only the moments BEFORE a shot.. It is the very same character in every frame: a small sturdy old hunter: a grey wolf pelt worn as a hood with the wolf's head and ears on top, white beard, black eyepatch, blue tunic with leather straps, brown leather boots and bracers, a quiver on his back, a tall brown recurve bow; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-hunter-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/hunter-heavy-a1",
+  "note": "hunter heavy frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. 1 level shot just released to the right, bow arm straight, string hand flung back open, no arrow left; 2 the same follow-through held, pelt swinging; 3 shot just released steeply upward, bow pointing at the sky; 4 kneeling, sideways bow just released, string hand flung back; 5 a big powerful release leaning far forward to the right, blue spark at the bow; 6 leaping backwards in the air while releasing to the right; 7 a kick to the right with a heavy boot; 8 howling at the sky, both arms thrown wide, bow in one hand. It is the very same character in every frame: a small sturdy old hunter: a grey wolf pelt worn as a hood with the wolf's head and ears on top, white beard, black eyepatch, blue tunic with leather straps, brown leather boots and bracers, a quiver on his back, a tall brown recurve bow; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-hunter-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/hunter-finisher-a1",
+  "note": "hunter finisher frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 16 frames on an even grid of 4 columns and 4 rows, read left to right, top to bottom. row 1: 1 head bowed, wolf hood pulled down over the eyes; 2 two fingers on the ground, sniffing the air; 3 rising, arrow nocked; 4 full draw level, pointing right. Row 2: 5 release level to the right; 6 fast second draw; 7 release from a crouch; 8 release while spinning, pelt flying. Row 3: 9 crouched to jump; 10 high leap backwards; 11 in the air, full draw pointing down to the right, a huge glowing blue arrow; 12 in the air, the same at its most extreme, the blue glow shaped like a wolf's head round the arrow. Row 4: 13 RELEASE in the air, body thrown back, blue burst at the bow; 14 landing on one knee; 15 standing, lowering the bow; 16 bow on the shoulder, calm. It is the very same character in every frame: a small sturdy old hunter: a grey wolf pelt worn as a hood with the wolf's head and ears on top, white beard, black eyepatch, blue tunic with leather straps, brown leather boots and bracers, a quiver on his back, a tall brown recurve bow; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-hunter-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 2048
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/paladin-wind-a1",
+  "note": "paladin wind frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. Four different wind-ups, two frames each: the first frame starts the wind-up, the second is the SAME wind-up at its most extreme, held like a coiled spring. 1 hammer lowered behind him; 2 extreme: twisted far away, hammer dragged far behind him to the left near the ground, knees deep. 3 hammer lifted to the shoulder; 4 extreme: hammer overhead in both hands, leaning far back on the back foot, front foot off the ground. 5 hammer swung round his back; 6 extreme: spinning wind-up, back half showing, hammer stretched out behind at arm's length. 7 hammer planted head down, free hand clenched on the chest; 8 extreme: kneeling, forehead on the shaft, the hammer head burning with red-gold light. No weapon trails, no arcs, no impact: these are only the moments BEFORE a blow.. It is the very same character in every frame: a small broad paladin man: short golden hair, bare face, polished gold plate armour, blue tabard, blue cape, a huge square stone war hammer on a brown shaft held in both hands; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-paladin-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/paladin-heavy-a1",
+  "note": "paladin heavy frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. 1 a low upward swing to the right, hammer rising in front, white arc; 2 the hammer finishing high; 3 IMPACT: overhead smash into the ground in front to the right, deep lunge, wide white crescent; 4 the smash held, cape settling; 5 a wide level swing to the right, arms fully out, white arc; 6 the hammer shaft jabbed forward to the right; 7 both hands raising the hammer straight up, the head blazing red-gold; 8 IMPACT: a huge blazing red-gold smash to the right, both feet off the ground. It is the very same character in every frame: a small broad paladin man: short golden hair, bare face, polished gold plate armour, blue tabard, blue cape, a huge square stone war hammer on a brown shaft held in both hands; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-paladin-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/paladin-finisher-a1",
+  "note": "paladin finisher frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 16 frames on an even grid of 4 columns and 4 rows, read left to right, top to bottom. row 1: 1 kneeling, hammer planted, head bowed; 2 a drop of red light runs from his hand into the hammer; 3 rising, the hammer head cracked with glowing red light; 4 low charging stance, hammer dragged behind. Row 2: 5 running charge to the right; 6 a wide glowing swing to the right; 7 a spinning second swing seen from behind; 8 an uppercut swing, hammer finishing high. Row 3: 9 crouched very low about to jump; 10 high leap, hammer overhead; 11 at the top of the leap, the hammer head huge and burning gold and red; 12 diving down hammer first. Row 4: 13 IMPACT: hammer driven into the ground in front, gold and red burst; 14 kneeling behind the planted hammer, cape blown up; 15 rising slowly, breathing hard; 16 hammer on the shoulder, tired smile. It is the very same character in every frame: a small broad paladin man: short golden hair, bare face, polished gold plate armour, blue tabard, blue cape, a huge square stone war hammer on a brown shaft held in both hands; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-paladin-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 2048
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/priest-wind-a1",
+  "note": "priest wind frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. Four different wind-ups, two frames each: the first frame starts the wind-up, the second is the SAME wind-up at its most extreme, held like a coiled spring. 1 staff drawn back at the hip; 2 extreme: leaning back, staff stretched far behind her to the left, the sun top shining. 3 staff lifted; 4 extreme: on tiptoe, staff held overhead in both hands behind her mitre, sun top blazing white-gold. 5 free hand drawn back, a small light in the palm; 6 extreme: twisted away, arm stretched far back with a head-sized ball of golden light. 7 both hands folded round the staff, eyes closed; 8 extreme: kneeling low, curled round the staff, golden light gathered at her chest. No trails, no impact: these are only the moments BEFORE a blow.. It is the very same character in every frame: a small calm grown woman priest: a tall white and gold mitre, long brown hair, white robe with gold trim and a blue stole, a golden sun-topped staff; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-priest-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/priest-heavy-a1",
+  "note": "priest heavy frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. 1 staff thrust to the right, a burst of golden light at its tip; 2 the thrust held, robe swinging; 3 staff swung down hard to the right, sun top leaving a golden arc; 4 free hand thrown forward to the right, open palm, light burst; 5 staff struck on the ground upright, a ring of light at the feet; 6 both arms opened to the sky, golden light around both hands, gentle smile; 7 the same open pose lifted slightly off the ground, robe floating; 8 staff pointed straight up, a bright star above it. It is the very same character in every frame: a small calm grown woman priest: a tall white and gold mitre, long brown hair, white robe with gold trim and a blue stole, a golden sun-topped staff; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-priest-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/priest-finisher-a1",
+  "note": "priest finisher frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 16 frames on an even grid of 4 columns and 4 rows, read left to right, top to bottom. row 1: 1 staff hugged close, head bowed; 2 staff struck on the ground, a ring of gold light; 3 rising off the ground, robe floating; 4 floating higher, two wings of golden light opening behind her. Row 2: 5 floating, staff thrust to the right with a burst of light; 6 floating, free hand thrown to the right, light at the palm; 7 floating, spinning, a ribbon of light around her; 8 floating, staff pointed up. Row 3: 9 both arms raised, a small golden sun above the staff; 10 the same, the sun as large as her head; 11 the same, the sun as large as her body, wings wide; 12 leaning far back, staff drawn behind with all her strength. Row 4: 13 RELEASE: staff swung hard forward and down to the right, white-gold burst; 14 the same pose held, robe blown back; 15 landing softly; 16 the reference stance, eyes closed, calm smile. It is the very same character in every frame: a small calm grown woman priest: a tall white and gold mitre, long brown hair, white robe with gold trim and a blue stole, a golden sun-topped staff; same colours, same proportions and the same size in every cell. The enemy is to the RIGHT and the figure faces RIGHT in every frame unless the frame says otherwise. Every grounded figure stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/roguelike/ref-priest-pixel-blue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 2048
+   }
+  }
+ }
+]

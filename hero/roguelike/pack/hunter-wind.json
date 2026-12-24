@@ -1,0 +1,19 @@
+{
+ "unit": "hunter-wind",
+ "stand": 82,
+ "pixel": true,
+ "colours": 56,
+ "anims": {
+  "wind": {
+   "sheets": [
+    "hero/roguelike/hunter-wind-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 415.74,
+   "pitch": 5.07,
+   "align": "feet"
+  }
+ }
+}
