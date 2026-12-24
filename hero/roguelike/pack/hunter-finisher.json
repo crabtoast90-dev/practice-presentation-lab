@@ -1,0 +1,19 @@
+{
+ "unit": "hunter-finisher",
+ "stand": 82,
+ "pixel": true,
+ "colours": 56,
+ "anims": {
+  "finisher": {
+   "sheets": [
+    "hero/roguelike/hunter-finisher-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "ms": 100,
+   "height": 396.88,
+   "pitch": 4.84,
+   "align": "feet"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "unit": "hunter-heavy",
+ "stand": 82,
+ "pixel": true,
+ "colours": 56,
+ "anims": {
+  "heavy": {
+   "sheets": [
+    "hero/roguelike/hunter-heavy-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 413.28000000000003,
+   "pitch": 5.04,
+   "align": "feet"
+  }
+ }
+}

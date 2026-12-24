@@ -1,0 +1,19 @@
+{
+ "unit": "paladin-finisher",
+ "stand": 87,
+ "pixel": true,
+ "colours": 56,
+ "anims": {
+  "finisher": {
+   "sheets": [
+    "hero/roguelike/paladin-finisher-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 4,
+   "ms": 100,
+   "height": 348,
+   "pitch": 4,
+   "align": "feet"
+  }
+ }
+}

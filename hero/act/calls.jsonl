@@ -43,3 +43,32 @@
 {"out": "hero/act/sound/step_1.mp3", "usd": 0.0012, "note": "step"}
 {"out": "hero/act/sound/step_2.mp3", "usd": 0.0012, "note": "step"}
 {"out": "hero/act/sound/step_3.mp3", "usd": 0.0012, "note": "step"}
+{"out": "hero/roguelike/bg-marsh", "note": "marsh backdrop", "usd": 0.050497292, "usage": {"input_tokens": 1236, "output_text_tokens": 996, "output_image_tokens": 1120, "cost": 0.050497292}, "secs": 17}
+{"out": "hero/roguelike/antler-a1", "note": "antler enemy sheet", "usd": 0.090222885, "usage": {"input_tokens": 1573, "output_text_tokens": 3191, "output_image_tokens": 1680, "cost": 0.090222885}, "secs": 30}
+{"out": "hero/roguelike/hunter-wind-a1", "note": "hunter wind frames", "usd": 0.089869989, "usage": {"input_tokens": 1533, "output_text_tokens": 3159, "output_image_tokens": 1680, "cost": 0.089869989}, "secs": 35}
+{"out": "hero/roguelike/priest-heavy-a1", "note": "priest heavy frames", "usd": 0.068004882, "usage": {"input_tokens": 1447, "output_text_tokens": 698, "output_image_tokens": 1680, "cost": 0.068004882}, "secs": 17}
+{"out": "hero/roguelike/priest-wind-a1", "note": "priest wind frames", "usd": 0.068964789, "usage": {"input_tokens": 1506, "output_text_tokens": 795, "output_image_tokens": 1680, "cost": 0.068964789}, "secs": 18}
+{"out": "hero/roguelike/paladin-wind-a1", "note": "paladin wind frames", "usd": 0.074907957, "usage": {"input_tokens": 1514, "output_text_tokens": 1467, "output_image_tokens": 1680, "cost": 0.074907957}, "secs": 20}
+{"out": "hero/roguelike/paladin-heavy-a1", "note": "paladin heavy frames", "usd": 0.076847289, "usage": {"input_tokens": 1453, "output_text_tokens": 1699, "output_image_tokens": 1680, "cost": 0.076847289}, "secs": 26}
+{"out": "hero/roguelike/paladin-finisher-a1", "note": "paladin finisher frames", "usd": 0.080595252, "usage": {"input_tokens": 1532, "output_text_tokens": 2108, "output_image_tokens": 1680, "cost": 0.080595252}, "secs": 27}
+{"out": "hero/roguelike/priest-finisher-a1", "note": "priest finisher frames", "usd": 0.077268969, "usage": {"input_tokens": 1552, "output_text_tokens": 1727, "output_image_tokens": 1680, "cost": 0.077268969}, "secs": 27}
+{"out": "hero/roguelike/hunter-heavy-a1", "note": "hunter heavy frames", "usd": 0.087830148, "usage": {"input_tokens": 1472, "output_text_tokens": 2940, "output_image_tokens": 1680, "cost": 0.087830148}, "secs": 35}
+{"out": "hero/roguelike/hunter-finisher-a1", "note": "hunter finisher frames", "usd": 0.092864508, "usage": {"input_tokens": 1545, "output_text_tokens": 3496, "output_image_tokens": 1680, "cost": 0.092864508}, "secs": 37}
+{"out": "hero/roguelike/stump-a1", "note": "stump enemy sheet", "usd": 0.076427247, "usage": {"input_tokens": 1565, "output_text_tokens": 1629, "output_image_tokens": 1680, "cost": 0.076427247}, "secs": 24}
+{"out": "hero/roguelike/thorn-a1", "note": "thorn enemy sheet", "usd": 0.083088612, "usage": {"input_tokens": 1565, "output_text_tokens": 2384, "output_image_tokens": 1680, "cost": 0.083088612}, "secs": 27}
+{"out": "hero/roguelike/wisp-a1", "note": "wisp enemy sheet", "usd": 0.077388954, "usage": {"input_tokens": 1565, "output_text_tokens": 1738, "output_image_tokens": 1680, "cost": 0.077388954}, "secs": 20}
+{"out": "hero/roguelike/cinder-a1", "note": "cinder enemy sheet", "usd": 0.077267199, "usage": {"input_tokens": 1561, "output_text_tokens": 1725, "output_image_tokens": 1680, "cost": 0.077267199}, "secs": 20}
+{"out": "hero/roguelike/seer-a1", "note": "seer enemy sheet", "usd": 0.074616768, "usage": {"input_tokens": 1564, "output_text_tokens": 1424, "output_image_tokens": 1680, "cost": 0.074616768}, "secs": 21}
+{"out": "hero/roguelike/mire-a1", "note": "mire enemy sheet", "usd": 0.091382235, "usage": {"input_tokens": 1560, "output_text_tokens": 3325, "output_image_tokens": 1680, "cost": 0.091382235}, "secs": 38}
+{"out": "hero/roguelike/bg-wood", "note": "wood backdrop", "usd": 0.052353656, "usage": {"input_tokens": 1228, "output_text_tokens": 1208, "output_image_tokens": 1120, "cost": 0.052353656}, "secs": 14}
+{"out": "hero/roguelike/gargoyle-a1", "note": "gargoyle enemy sheet", "usd": 0.077800113, "usage": {"input_tokens": 1553, "output_text_tokens": 1787, "output_image_tokens": 1680, "cost": 0.077800113}, "secs": 25}
+{"out": "hero/roguelike/ferryman-a1", "note": "ferryman enemy sheet", "usd": 0.092259231, "usage": {"input_tokens": 1577, "output_text_tokens": 3421, "output_image_tokens": 1680, "cost": 0.092259231}, "secs": 35}
+{"out": "hero/roguelike/duelist-a1", "note": "duelist enemy sheet", "usd": 0.081754575, "usage": {"input_tokens": 1564, "output_text_tokens": 2233, "output_image_tokens": 1680, "cost": 0.081754575}, "secs": 20}
+{"out": "hero/roguelike/bg-antlers", "note": "antlers backdrop", "usd": 0.051792509, "usage": {"input_tokens": 1235, "output_text_tokens": 1143, "output_image_tokens": 1120, "cost": 0.051792509}, "secs": 14}
+{"out": "hero/roguelike/bg-ferry", "note": "ferry backdrop", "usd": 0.049763222, "usage": {"input_tokens": 1230, "output_text_tokens": 914, "output_image_tokens": 1120, "cost": 0.049763222}, "secs": 14}
+{"out": "hero/roguelike/bg-ashfield", "note": "ashfield backdrop", "usd": 0.051891332, "usage": {"input_tokens": 1226, "output_text_tokens": 1156, "output_image_tokens": 1120, "cost": 0.051891332}, "secs": 17}
+{"out": "hero/roguelike/bg-gallery", "note": "gallery backdrop", "usd": 0.052872452, "usage": {"input_tokens": 1222, "output_text_tokens": 1268, "output_image_tokens": 1120, "cost": 0.052872452}, "secs": 17}
+{"out": "hero/roguelike/headsman-a1", "note": "headsman enemy sheet", "usd": 0.095199063, "usage": {"input_tokens": 1563, "output_text_tokens": 3757, "output_image_tokens": 1680, "cost": 0.095199063}, "secs": 36}
+{"out": "hero/roguelike/queen-a1", "note": "queen enemy sheet", "usd": 0.094059114, "usage": {"input_tokens": 1592, "output_text_tokens": 3622, "output_image_tokens": 1680, "cost": 0.094059114}, "secs": 36}
+{"out": "hero/roguelike/bg-gate", "note": "gate backdrop", "usd": 0.059239124, "usage": {"input_tokens": 1230, "output_text_tokens": 1988, "output_image_tokens": 1120, "cost": 0.059239124}, "secs": 26}
+{"out": "hero/roguelike/bg-throne", "note": "throne backdrop", "usd": 0.057688037, "usage": {"input_tokens": 1236, "output_text_tokens": 1811, "output_image_tokens": 1120, "cost": 0.057688037}, "secs": 26}

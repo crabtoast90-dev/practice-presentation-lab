@@ -1,0 +1,19 @@
+{
+ "unit": "priest-wind",
+ "stand": 89,
+ "pixel": true,
+ "colours": 56,
+ "anims": {
+  "wind": {
+   "sheets": [
+    "hero/roguelike/priest-wind-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 441.44,
+   "pitch": 4.96,
+   "align": "feet"
+  }
+ }
+}
