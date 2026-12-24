@@ -2,6 +2,7 @@
 const OWN = ['bounce', 'armour', 'slash', 'stab', 'knives', 'fire', 'meteor', 'stun', 'heal', 'level', 'ready', 'guard', 'sting-knight', 'sting-rogue', 'sting-mage'];
 const ACT = ['wind-knight', 'wind-rogue', 'wind-mage', 'wind-foe', 'counter', 'crit', 'break', 'spend', 'gain', 'coin', 'chest', 'relic', 'camp', 'step'];
 const OLD = { swing: 'swing', flinch: 'flinch', block: 'guard_block', windup: 'spell_windup', cast: 'spell_cast', spell: 'spell_hit', ko: 'knockout', win: 'win', loss: 'loss', button: 'button' };
+const SONG = { fight: 'battle-C', map: 'menu-B', boss: 'battle-D' };
 const LATER = /sting|meteor|^win$|loss|ko|chest|relic|camp|coin|step/;
 export function createAudio(D, silent) {
   const buf = {}, last = {}, log = []; let ac, master, bus, music, duckG, src = null, muted = false, want = null, on = true;
@@ -19,7 +20,7 @@ export function createAudio(D, silent) {
   const names = [...OWN, ...ACT, ...Object.keys(OLD)], url = (n, i) => (OLD[n] ? `audio/sfx/${OLD[n]}-${i}.mp3` : `${ACT.includes(n) ? 'act' : 'party'}/sound/${n}-${i}.mp3`); let peaks = {};
   const fetchAll = (list, tick) => Promise.all(list.flatMap((n) => [1, 2, 3].map(async (i) => { const b = await get(url(n, i)); (buf[n] ??= [])[i - 1] = { b, off: lead(b) }; tick?.(); })));
   const load = async (tick) => { if (silent) return; peaks = await fetch('act/sound/peaks.json').then((r) => r.json()); await fetchAll(names.filter((n) => !LATER.test(n)), tick); };
-  const loadRest = async () => { if (silent) return; await fetchAll(names.filter((n) => LATER.test(n))); buf.music = [{ b: await get('audio/music/battle-C.mp3') }]; if (want) song(true); };
+  const loadRest = async () => { if (silent) return; await fetchAll(names.filter((n) => LATER.test(n))); for (const [k, f] of Object.entries(SONG)) { buf['m:' + k] = [{ b: await get(`audio/music/${f}.mp3`) }]; if (want === k) song(k); } };
   function play(name, gain = 1, { rate = 1, vary = true, pan = 0 } = {}) {
     log.push(name); if (log.length > 500) log.shift(); if (silent || ac.state !== 'running' || !buf[name]?.length) return;
     let i = Math.floor(Math.random() * buf[name].length); if (i === last[name] && buf[name].length > 1) i = (i + 1) % buf[name].length; last[name] = i; const s = buf[name][i]; if (!s) return;
@@ -46,7 +47,7 @@ export function createAudio(D, silent) {
   }
   // for the check: draw one riser off line and say when it was loudest
   async function cuePeak(who, ms, late, step) { const sr = 44100, ctx = new OfflineAudioContext(1, Math.ceil((sr * (ms + 300)) / 1000), sr); riserOn(ctx, ctx.destination, noiseOf(ctx), who, 0.01, ms / 1000, late, step, 1); const d = (await ctx.startRendering()).getChannelData(0), w = Math.round(sr * 0.012); let best = 0, at = 0; for (let i = 0; i < d.length - w; i += 64) { let e = 0; for (let j = 0; j < w; j += 2) e += d[i + j] ** 2; if (e > best) { best = e; at = i + w; } } return (at / sr) * 1000; }
-  function song(go) { want = go; if (silent) return; if (!go) { if (src) { const s = src.g; s.gain.setTargetAtTime(0, ac.currentTime, 0.4); const n = src.n; setTimeout(() => n.stop(), 2500); src = null; } return; } if (src || !buf.music) return; const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = buf.music[0].b; n.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(1, ac.currentTime, 0.8); n.connect(g); g.connect(music); n.start(); src = { n, g }; }
+function song(go) { want = go || null; if (silent) return; if (src && src.k !== want) { const o = src; o.g.gain.cancelScheduledValues(ac.currentTime); o.g.gain.setTargetAtTime(0, ac.currentTime, 0.35); setTimeout(() => o.n.stop(), 2500); src = null; } if (!want || src || !buf['m:' + want]) return; const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = buf['m:' + want][0].b; n.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(want === 'map' ? 0.8 : 1, ac.currentTime + 0.2, 0.8); n.connect(g); g.connect(music); n.start(); src = { n, g, k: want }; }
   const duck = (ms) => { if (silent) return; const t = ac.currentTime; duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(D.sound.duck / D.sound.music, t, 0.05); duckG.gain.setTargetAtTime(1, t + ms / 1000, 0.5); };
   return { load, loadRest, count: names.filter((n) => !LATER.test(n)).length * 3, play, song, duck, cue, cuePeak, log, unlock: () => (silent ? null : ac.resume()), pause: () => !silent && ac.suspend(), resume: () => !silent && ac.resume(),
     get muted() { return muted; }, setMuted(m) { muted = m; if (!silent) master.gain.setTargetAtTime(m ? 0 : D.sound.master, ac.currentTime, 0.01); },

@@ -13,6 +13,7 @@
     "space-sim": "node scripts/space-sim.mjs",
     "galaxy-sim": "node scripts/galaxy-sim.mjs",
     "system-sim": "node scripts/system-sim.mjs",
+    "act-sim": "node scripts/act-sim.mjs",
     "party-sim": "node scripts/party-sim.mjs",
     "orbit-sim": "node scripts/orbit-sim.mjs",
     "zoo-sim": "node scripts/zoo-sim.mjs",
