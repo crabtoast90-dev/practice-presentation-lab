@@ -586,4 +586,4 @@ Look and fun: Brian not yet scored.
 
 ## Code-drawn film (2026-12-24)
 Folder `film/`. Question: does a posted motion-design workflow, run word for word, give a film good enough to use? All five checks pass, first run and last. Paid: $0. One agent session, six fix rounds.
-Look: Brian not yet scored.
+Look: final 4.5, first try 4.2 (Brian).
