@@ -50,11 +50,12 @@ export function createPolishedSong(D, A, now, P, key = 'H') {
     if (P.on('grade') && v === 'perfect') { const pc = held(at)[0]; let m = 84; while (m % 12 !== pc) m++; A.note('pluck', m, { when: late, gain: X.grade.ting, dur: 0.5, tag: 'ting' }); }
     if (k < n - 1) { A.answer(G.answer.hit, late); if (k === n - 2) fill(c); return; }
     live = null;
-    if (c.big) { big = null; energy = 0; repeats = 0; through = false; stage++; high = true; over = wins; A.play('crash', { when: late, gain: 0.55 }); if (P.on('enemy')) book(A.play('h_break' + (1 + ((stage - 1) % 3)), { when: beatT(c, c.def.beats[k] + 1), gain: X.enemy.break, vary: false, tag: 'break' })); return; } // the drop is already playing: the song simply went on
+    if (c.big) { big = null; energy = G.chart ? Math.min(G.need, energy + 1) : 0; repeats = 0; through = false; stage++; high = true; over = wins; A.play('crash', { when: late, gain: 0.55 }); if (P.on('enemy')) book(A.play('h_break' + (1 + ((stage - 1) % 3)), { when: beatT(c, c.def.beats[k] + 1), gain: X.enemy.break, vary: false, tag: 'break' })); return; } // the drop is already playing: the song simply went on
     energy = Math.min(G.need, energy + 1); A.answer(G.answer.finish, late); A.play('crash', { when: late, gain: 0.3 });
   }
   function fail() {
     const was = big; live = big = null; if (was) { energy = Math.max(0, energy - 1); A.mix({ high: 20 }, 0, 0.02); } A.duck(P.on('skip') ? X.skip.dip : D.flow2.missDip, 0); const scratch = () => P.on('skip') && A.play('h_scratch' + (1 + (skips++ % 2)), { gain: X.skip.gain, vary: false, tag: 'skip' }); // by the time it sounds after a lost drop, the song has already gone back to the groove
+    if (G.chart) { if (was) stage++; else energy = Math.max(0, energy - 1); return scratch(); } // version J: the song never turns back
     if (stage >= G.stages.length) return scratch();
     // the song only turns back if it already went through on the strength of this combo: a missed last press is known just after its beat
     const p = pos(), s = G.stages[stage], line = A.nextBar(A.now()) - bar;
@@ -63,7 +64,8 @@ export function createPolishedSong(D, A, now, P, key = 'H') {
   }
   // just before a door or a drop: go on, or repeat the groove. A combo whose last press lands exactly there gets the benefit of the doubt.
   function tick() {
-    const t = A.now(), p = pos(t); if (over || stage >= G.stages.length) { if (p > G.toBar - 2) high = false; return; }
+    const t = A.now(), p = pos(t); if (G.chart) { if (high && p > (G.stages[stage - 1]?.drop ?? 0) + 7.9) high = false; return; }
+    if (over || stage >= G.stages.length) { if (p > G.toBar - 2) high = false; return; }
     const door = G.stages[stage].build; if (p >= door && !through && gate(G, stage, p).kind !== 'wrap') { if (full()) through = true; else { repeats++; go(G.stages[stage].hold, t - (p - door) * bar); return; } } // a stuck frame slept through the door
     const g = gate(G, stage, p, repeats); const left = (g.at - p) * bar; if (high && p > (G.stages[stage - 1]?.drop ?? 0) + 7.9) high = false;
     if (left > 0.1) return; const at = t + left, ends = live && Math.abs(beatT(live, live.def.beats.at(-1)) - at) < 0.05;
@@ -89,5 +91,5 @@ export function createPolishedSong(D, A, now, P, key = 'H') {
   function wind() { over = true; high = false; A.drop(extras, 0); A.windDown(X.ends.windMs / 1000); }
   const lament = () => { for (const m of [41, 53, 56, 60]) A.note('choir', m + 12, { gain: 0.32, tag: 'loss' }); A.play('g_slam', { gain: 0.45, vary: false }); }; // F minor, the song's home chord
   const finale = (win) => { over = true; A.drop(extras, 0); if (!win) { high = false; A.mix({ f_long: 0.35, high: 300 }, 0, 0.3); } };
-  return { toDrop: left, get energy() { return energy; }, steps: G.need, get stage() { return stage; }, get ready() { return full(); }, kit: G.kit, get high() { return high; }, get pos() { return pos(); }, bigNow: (id, t) => full() && pick(D.combos[id], t).big, staggered, who: 0, band: false, arrangement: 'straight', get drop() { return G.stages[stage - 1]?.drop; }, encore, quiet, reset, open, plan, start, hit, fail, finale, sting, wind, lament, tick };
+  return { barAt: (ms) => pos(A.toAudio(ms)), toDrop: left, get energy() { return energy; }, steps: G.need, get stage() { return stage; }, get ready() { return full(); }, kit: G.kit, get high() { return high; }, get pos() { return pos(); }, bigNow: (id, t) => full() && pick(D.combos[id], t).big, staggered, who: 0, band: false, arrangement: 'straight', get drop() { return G.stages[stage - 1]?.drop; }, encore, quiet, reset, open, plan, start, hit, fail, finale, sting, wind, lament, tick };
 }

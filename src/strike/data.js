@@ -76,7 +76,7 @@ export const STRIKE = {
   },
 
   // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
-  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished'], ['I', 'Drop streak']], startOn: 'I',
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished'], ['I', 'Drop streak'], ['J', 'Non-stop']], startOn: 'J',
   tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
   looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
   flow2: {
@@ -164,6 +164,25 @@ STRIKE.encore = {
   4: { name: 'Black Sun', damage: 900, bars: [5, 6], from: 6, hits: 11, gap: 1, hush: 2.5, after: 4, lastShare: 0.45, lift: 135, sky: 1, color: '#C79BFF', glow: '160,100,255', loud: 1.1 },
   5: { name: 'A Thousand Suns', damage: 1800, bars: [6, 7], from: 7, hits: 20, gap: 1, hush: 3, after: 5, lastShare: 0.5, lift: 150, sky: 1, color: '#FFD24A', glow: '255,190,60', loud: 1.2 },
 };
+// Version J = I, but the game deals the combos (Brian, 2026-12-24). Six rhythms, each with its place in the song (chart.js reads it). The song plays once, bar 3 to 103:
+// win before it ends. A finished combo adds a step of power, a miss takes one away. Finishing the combo before her turn also takes the sting out of her attack.
+STRIKE.flow2.J = { ...STRIKE.flow2.G, need: 4, startEnergy: 0, leadBeats: 2, restBeats: 2, foe: { at: 2.5, beats: 3.5 }, endBar: 102,
+  stages: [31, 43, 55, 71, 87].map((drop) => ({ drop })), // the song's first drop (bar 11) opens the fight; the five after it are the ones that count, so five in a row ends on the last
+  chart: [
+    { end: 6, id: 'three' }, { end: 8, id: 'three' }, { end: 11, id: 'pairs', foe: 1 },
+    { end: 15, id: 'five' }, { end: 17, id: 'pairs' }, { end: 19, id: 'three', foe: 1 }, { end: 23, id: 'bell' }, { end: 25, id: 'pairs' }, { end: 27, id: 'bell' }, { end: 31, id: 'five', big: 1, foe: 1 },
+    { end: 35, id: 'six' }, { end: 37, id: 'bell' }, { end: 39, id: 'pairs' }, { end: 43, id: 'six', big: 1, foe: 1 },
+    { end: 47, id: 'three' }, { end: 49, id: 'pairs' }, { end: 51, id: 'bell' }, { end: 55, id: 'rise', big: 1, foe: 1 },
+    { end: 59, id: 'five' }, { end: 61, id: 'bell' }, { end: 63, id: 'pairs', foe: 1 }, { end: 67, id: 'six' }, { end: 71, id: 'five', big: 1, foe: 1 },
+    { end: 75, id: 'five' }, { end: 77, id: 'pairs' }, { end: 79, id: 'bell', foe: 1 }, { end: 83, id: 'six' }, { end: 87, id: 'rise', big: 1, foe: 1 },
+    { end: 91, id: 'five' }, { end: 93, id: 'pairs' }, { end: 95, id: 'bell', foe: 1 }, { end: 99, id: 'five' }, { end: 101, id: 'three' },
+  ],
+  rules: { hero: { hp: 240 }, enemy: { hp: 2500, damage: [32, 38] }, guard: 0.4, power: [1, 1.1, 1.2, 1.3, 1.4], big: 1.6, chain: true, floors: [0.86, 0.7, 0.53, 0.36, 0.2, 0], /* how far down her health can go before drop 1, 2, 3, 4, 5, and after: she never falls before the song's last drop */ moves: { 2: 250, 3: 450, 4: 700, 5: 1500 },
+    combos: { ...STRIKE.combos, // same beats as before for the first two; art = whose cut-in and colours it borrows
+      pairs: { name: 'Twin Rays', beats: [4, 5, 7, 8], damage: [18, 20, 22, 55], art: 'three' },
+      bell: { name: 'Morning Bell', beats: [4, 5.5, 7, 8], damage: [18, 22, 24, 56], art: 'five' },
+      six: { name: 'Skylark Dance', beats: [3, 4, 5, 6, 7, 8], damage: [12, 14, 16, 18, 20, 60], art: 'three' },
+      rise: { name: 'Rising Dawn', beats: [4, 6, 8, 9, 10, 11, 12], damage: [14, 16, 18, 20, 22, 24, 70], art: 'five' } } } };
 STRIKE.polish = {
   tight: { makeup: 1.2413 },                                   // the limiter lifts everything a little; a hit that skips it needs the same lift
   mix: { foe: 0.5, miss: 0.6, dip: { to: 0.74, holdMs: 70, backMs: 150 } }, // her sounds and the miss, against version G; the song's lean under a press

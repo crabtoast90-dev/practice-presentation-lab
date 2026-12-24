@@ -130,7 +130,13 @@ Can we make a planet reveal that looks great, with generated video of the world'
 A choreographed move for 2, 3, 4 and 5 drops in a row, growing in power and ceremony. Page `strike.html` (version I; G and H unchanged).
 - [x] **I1. Four moves on the song's own accents,** picture and sound, laptop and phone.
 - [x] **I2. Balance** (`npm run sim`) and its own check (`--part=streak`).
-- [ ] **I3. Brian scores fun (one decimal),** against G's 4.7: does the streak make you play for it, and does five feel worth it?
+- [x] **I3. Brian scored fun 4.8,** against G's 4.7: does the streak make you play for it, and does five feel worth it?
+
+## Non-stop, Strike version J (Brian, 2026-12-24)
+The game deals the combos to a chart of the song, which plays once with no loops or skips. Page `strike.html` (version J; G, H and I unchanged).
+- [x] **J1. Chart, six combos, the coming rhythm on screen, power, a song that can run out.**
+- [x] **J2. Balance** (`npm run sim`) and its own check (`--part=nonstop`).
+- [ ] **J3. Brian scores fun (one decimal),** against I's 4.8: is losing the choice worth the variety and the pace, does it feel too much like a rhythm game, and is it still repetitive on a second fight?
 
 ## The orbit combat toy (Brian, 2026-12-24)
 Can he follow a fight between two orbiting systems, and does where he puts a planet matter? Page `orbit.html`; kickoff in KellyNToast1 `prototypes/2026-12-23-orbit-combat-toy/`.

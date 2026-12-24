@@ -25,6 +25,9 @@ Anything beyond the current scope goes here, not into the build. The user decide
 - If jobs return (2026-12-23): automatic jobs did not change how Brian played. Test jobs that change the notes in their lane or ask for a choice during the song.
 
 ## Strike
+- From Brian after version I (2026-12-24): "several different characters, each with multiple different attacks and songs to avoid repetition fatigue"; "unlocking new combos throughout a run if this were a run based game".
+- A different finisher depending on which attack set it off (Brian, 2026-12-24: "This seems costly as it balloons the number of moves we need"). A cheaper cut: same move, different last blow.
+- Version J with the combos drawn from a deck you build during a run, instead of a fixed order.
 - Longer or second groove phrases in the song itself, so a player who misses hears new music instead of a dressed-up repeat (needs new song material, out of scope for the polish).
 - The enemy's spells land on the beat with a note of the song, so her turn belongs to the music too.
 

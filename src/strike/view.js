@@ -37,11 +37,11 @@ export function createView(D, now, P = { on: () => false }) {
     layout(); for (const u of Object.values(units)) show(u, 'idle');
   }
   let barsEnd = 0; const cutArt = {}; // barsEnd: where the health bars stop, so a damage number never slides under them
-  let lookNow = null; const look = (id) => ({ ...D.combos[id], ...lookNow?.[id] }); // colours a fighter brings with her
+  let lookNow = null; const C = D.flow2.J.rules.combos, art = (id) => C[id].art || id, look = (id) => ({ ...C[id], ...lookNow?.[art(id)] }); // colours a fighter brings with her
   function setLook(l, partner) { lookNow = l; const u = units.hero; u.tint = partner ? 'sepia(.45) saturate(1.7) hue-rotate(-22deg) brightness(.9)' : ''; $('cut').classList.toggle('partner', !!partner); $('cut').classList.toggle('neon', !!l); document.body.classList.toggle('neon', !!l); units.hero.aura.style.background = `radial-gradient(closest-side,rgba(${l ? l.five.glow : '255,226,122'},.75),transparent)`; }
   let energyNow = 0, energyGlow = 0; // round 3: how far the fight has lifted the song. n = null hides it
   function mood(n, max, power, glow = n) { const el = $('energy'); el.hidden = n === null; $('power').textContent = power || ''; while (n !== null && el.querySelectorAll('b').length > max) el.querySelector('b').remove(); while (n !== null && el.querySelectorAll('b').length < max) el.querySelector('b').before(document.createElement('b')); $('note').classList.toggle('show', n !== null); const up = n > energyNow; energyNow = n || 0; [...el.querySelectorAll('b')].forEach((b, i) => { b.classList.toggle('on', i < energyNow); b.classList.toggle('new', up && i === energyNow - 1); }); $('mood').style.opacity = Math.min(1, glow === n ? energyNow / max : glow / 9.6) * 0.75; energyGlow = glow || 0; }
-  function notches(n) { const h = $('barE').querySelector('.hp'); for (const e of h.querySelectorAll('u')) e.remove(); for (let i = 1; i < n; i++) { const u = document.createElement('u'); u.style.left = `${(100 * i) / n}%`; h.append(u); } } // version G: her health in bars
+  function notches(n, at) { const h = $('barE').querySelector('.hp'); for (const e of h.querySelectorAll('u')) e.remove(); for (let i = 1; i < n; i++) { const u = document.createElement('u'); u.style.left = `${(100 * i) / n}%`; h.append(u); } for (const f of at || []) if (f) { const u = document.createElement('u'); u.style.left = `${100 * (1 - f)}%`; h.append(u); } } // version G: her health in bars; version J: marks where it holds until the next drop
   // tag team: out with a hop, in again as the other fighter, landing on the bar line at half time
   async function tagIn(ms, change, text) { const u = units.hero, gone = -(L.heroX + 330); set(u, 'charge'); await tween(ms / 2, (p) => { u.x = gone * p; u.y = -60 * L.size * Math.sin(p * 3.14); }, in2); change(); pop(Math.max(L.heroX, tall ? 210 : 0), L.groundY - 1090 * L.size, text, '#fff', tall ? 52 : 50, 1300); set(u, 'leap'); await tween(ms / 2, (p) => { u.x = gone * (1 - p); u.y = -120 * L.size * Math.sin(p * 3.14); }, out3); u.x = u.y = 0; set(u, 'idle'); const c = look('three').color; ring(L.heroX, L.groundY, 30, 320, c, 420, 12, 0.22); spark(L.heroX, L.groundY - 200 * L.size, 26, c, 620, 500, 500); }
   function make(id, m, key, smears, extra) {
@@ -103,6 +103,11 @@ export function createView(D, now, P = { on: () => false }) {
   const MOVES = {
     three: [{ wind: 'windup', via: 'idle-windup', hit: 'strike' }, { wind: 'charge', hit: 'rising' }, { wind: 'charge', hit: 'release', glow: 1, fin: 'pillar' }],
     five: [{ wind: 'windup', via: 'idle-windup', hit: 'strike' }, { wind: 'charge', hit: 'backfist' }, { wind: 'windup', hit: 'rising' }, { wind: 'charge', hit: 'release' }, { wind: 'leap', hit: 'slam', leap: 1, fin: 'slam' }],
+    // version J's four new rhythms, from the same drawings
+    pairs: [{ wind: 'windup', via: 'idle-windup', hit: 'strike' }, { wind: 'charge', hit: 'backfist' }, { wind: 'windup', hit: 'rising' }, { wind: 'charge', hit: 'release', glow: 1, fin: 'pillar' }],
+    bell: [{ wind: 'windup', via: 'idle-windup', hit: 'strike' }, { wind: 'charge', hit: 'rising' }, { wind: 'windup', hit: 'backfist' }, { wind: 'leap', hit: 'slam', leap: 1, fin: 'slam' }],
+    six: [{ wind: 'windup', via: 'idle-windup', hit: 'strike' }, { wind: 'charge', hit: 'backfist' }, { wind: 'windup', hit: 'rising' }, { wind: 'charge', hit: 'backfist' }, { wind: 'windup', hit: 'strike' }, { wind: 'charge', hit: 'release', glow: 1, fin: 'pillar' }],
+    rise: [{ wind: 'windup', via: 'idle-windup', hit: 'strike' }, { wind: 'charge', hit: 'release' }, { wind: 'windup', hit: 'rising' }, { wind: 'charge', hit: 'backfist' }, { wind: 'windup', hit: 'strike' }, { wind: 'charge', hit: 'rising' }, { wind: 'leap', hit: 'slam', leap: 1, fin: 'slam' }],
   };
   // version I: the streak move is staged in encore-view.js with these tools
   let camTo = null; const encore = createEncoreView(D, now, { L: () => L, tall: () => tall, g, units, tween, wait, addFx, ring, spark, burst, glowFlash, speedLines, slash, softPillar, pop, set, chest, reduce, kick: (v) => { cam.kick = Math.max(cam.kick, reduce ? 0 : v); }, shake: (v) => { shake = Math.max(shake, v); }, hold: (v) => { hold = Math.max(hold, reduce ? 0 : v); }, heat: (v) => { heat = v; }, cam: (c) => { camTo = c; }, clear: (ms) => { clear = { t: 0, ms }; }, title: (name, tier, ms) => { lookTitle = [name, 'e' + tier]; cutIn(tier % 2 ? 'three' : 'five', ms); lookTitle = null; } });
@@ -110,7 +115,7 @@ export function createView(D, now, P = { on: () => false }) {
   let lookTitle = null;
   let run = null;   // the combo on screen: { id, times (page ms of each perfect moment), k, from }
   const contactX = (u, name) => L.enemyX - L.heroX - (u.reach[name] * u.base + 105) * L.size;
-  function begin(id, t0, times) { run = { id, t0, times, k: 0, ended: false, lastHit: null, startX: units.hero.x }; pips(times.length); }
+  function begin(id, t0, times, beats) { run = { id, t0, times, k: 0, ended: false, lastHit: null, startX: units.hero.x }; pips(times.length, beats); }
   function windupFor(k, t) { // where the attacker is, `t` ms before press k
     const u = units.hero, m = MOVES[run.id][k], prev = k ? run.times[k - 1] : run.t0, gap = run.times[k] - prev, since = now() - prev;
     const near = contactX(u, m.hit), back = near - (k ? 60 : 150) * L.size;
@@ -190,7 +195,7 @@ export function createView(D, now, P = { on: () => false }) {
   async function fall(who) { const u = units[who]; u.down = true; u.hit = (u.hit || 0) + 1; const [x, y] = chest(u); speedLines(x, y); shake = 18; hold = reduce ? 0 : 260; cam.kick = 0.16; pop(x, y - 60, 'K.O.!', '#FFE27A', tall ? 150 : 170, 1500); set(u, 'recoil'); await wait(140); await swap(u, 'defeat', who === 'enemy' ? 'recoil-defeat' : null); u.x = 0; u.y = 0; u.rot = 0; }
 
   // ---- cut-in: in fast, drift, out fast
-  function cutIn(id, ms) { const c = $('cut'), i = c.querySelector('img'), n = c.querySelector('.cn'); if (i.src !== cutArt[id].src) i.src = cutArt[id].src; c.dataset.c = lookTitle?.[1] || id; n.textContent = lookTitle?.[0] || D.combos[id].name; n.style.fontSize = (tall ? 104 : 132) * Math.min(1, (tall ? 10 : 13) / n.textContent.length) + 'px'; c.hidden = false; $('pips').style.visibility = 'hidden'; const W = L.W + 160, tok = (cutIn.tok = (cutIn.tok || 0) + 1);
+  function cutIn(id, ms) { const c = $('cut'), i = c.querySelector('img'), n = c.querySelector('.cn'); if (i.src !== cutArt[art(id)].src) i.src = cutArt[art(id)].src; c.dataset.c = lookTitle?.[1] || art(id); n.textContent = lookTitle?.[0] || C[id].name; n.style.fontSize = (tall ? 104 : 132) * Math.min(1, (tall ? 10 : 13) / n.textContent.length) + 'px'; c.hidden = false; $('pips').style.visibility = 'hidden'; const W = L.W + 160, tok = (cutIn.tok = (cutIn.tok || 0) + 1);
     n.style.left = (tall ? W * 0.36 : W * 0.5) + 'px'; n.style.top = tall ? '54%' : '30%';
     return tween(ms, (p) => { if (tok !== cutIn.tok) return; const a = out3(cl(p / 0.22)), z = in2(cl((p - 0.8) / 0.2)); c.style.transform = `translateX(${(-1 + a) * W + z * W}px)`; i.style.transform = `translateX(${(tall ? -40 : 30) + 50 * p}px)`; n.style.transform = `translateX(${70 * (1 - a) - 40 * p}px)`; }).then(() => { if (tok === cutIn.tok) { c.hidden = true; $('pips').style.visibility = ''; } }); }
 
@@ -206,7 +211,8 @@ export function createView(D, now, P = { on: () => false }) {
     T.dataset.kind = flashing ? sqFlash.kind : ''; if (!T.hidden) put(T, x, y, S * (flashing ? 1 + 0.35 * cl((sqFlash.until - now()) / D.flashMs) : beatPos === null ? 1 : 1 + 0.16 * Math.exp(-5 * (((beatPos % 1) + 1) % 1))), 0); // the target beats with the drum
   }
   const put = (e, x, y, z, deg) => { e.style.width = e.style.height = z + 'px'; e.style.transform = `translate(${x - z / 2}px,${y - z / 2}px) rotate(${deg}deg)`; };
-  function pips(n) { $('pips').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i === n - 1 ? 'last ' : ''}${i ? '' : 'next'}"></i>`).join(''); }
+  // beats = version J: the diamonds stand as far apart as the presses do
+  function pips(n, beats) { $('pips').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i === n - 1 ? 'last ' : ''}${i ? '' : 'next'}"${beats && i ? ` style="margin-left:${Math.round((beats[i] - beats[i - 1] - 1) * 18)}px"` : ''}></i>`).join(''); }
   function pip(k, kind) { const all = $('pips').children; all[k]?.classList.remove('next'); all[k]?.classList.add(kind); if (kind === 'hit') all[k + 1]?.classList.add('next'); }
   function bars(h, e, names) { for (const [id, v, n] of [['barH', h, names?.[0]], ['barE', e, names?.[1]]]) { const b = $(id); if (n) b.querySelector('.nm').textContent = n; b.querySelector('.now').style.transform = `scaleX(${v})`; const lag = b.querySelector('.lag'), from = +(lag.dataset.v || 1); if (breaking && id === 'barE') continue; lag.dataset.v = v; wait(260).then(() => tween(300, (p) => { if (+lag.dataset.v === v) lag.style.transform = `scaleX(${lerp(from, v, p)})`; }, io)); } }
   // version H: one of her health bars is gone. The empty piece stays white, then shatters on the next beat
