@@ -124,4 +124,4 @@ Can we make a planet reveal that looks great, with generated video of the world'
 - [x] **P3. Seven probe clips,** each still agreed as the same world before it was animated.
 - [x] **P4. Star map, twelve reveals, naming, postcards, atlas, settling three.**
 - [x] **P5. Fresh reviewer on every clip,** and one more pass on its notes.
-- [ ] **P6. Brian scores:** look (one decimal) for the legendary, rare and common reveals; whether he wanted the next one; whether clips and globes match; the ruins.
+- [x] **P6. Brian scored (4.8 overall, legendary and rare 5.0, common 4.4):** look (one decimal) for the legendary, rare and common reveals; whether he wanted the next one; whether clips and globes match; the ruins.

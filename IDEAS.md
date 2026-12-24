@@ -40,3 +40,4 @@ Planet reveal, out of scope for the test:
 - Common worlds could share a small pool of clips by type, tinted to the globe, so every reveal has a second of ground footage.
 - A world could change after you settle it, and its postcard with it.
 - A second survey, years later, that finds one more trait on a world you thought you knew.
+- One clip for each common world, and its own song for each rare world (Brian wanted "a little more" from the common ones). About $10.
