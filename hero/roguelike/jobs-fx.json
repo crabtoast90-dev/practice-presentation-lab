@@ -1,0 +1,322 @@
+[
+ {
+  "out": "hero/roguelike/fx-sword-a1",
+  "note": "sword hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a gigantic glowing golden royal greatsword that drops point first out of the sky and drives into the ground: 1 a thin gold gleam high up; 2 the giant sword falling, tip down; 3 the tip hits the ground, white-gold flash; 4 the sword standing buried to a third, splinters of light and stone flying; 5 the sword standing, shining; 6 cracks of light run through the blade; 7 it breaks into shards of light; 8 a few last sparks. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-thunder-a1",
+  "note": "thunder hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a blue-white lightning strike hitting the ground: 1 a thin jagged spark from the top; 2 a thick forked bolt from the top edge to the ground; 3 the bolt at its thickest with a blinding burst where it lands; 4 branches crawling along the ground to both sides; 5 the bolt broken in pieces, a blue ring; 6 small crackling arcs; 7 smaller arcs; 8 last sparks. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-banner-a1",
+  "note": "banner hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a tall royal war banner of light, blue cloth with a golden crown emblem on a golden pole: 1 a gold spark on the ground; 2 the pole shoots up; 3 the banner unrolls; 4 the banner fully open and billowing, golden rays behind it; 5 billowing the other way, rays strongest; 6 it turns to pure gold light; 7 it dissolves into golden motes; 8 last motes. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-blades-a1",
+  "note": "blades hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a whirl of eight ghostly teal daggers round one point: 1 eight small daggers appear in a wide circle pointing inward; 2 the daggers spin, leaving curved teal trails; 3 they rush inward; 4 all daggers meet in the middle in a white star flash; 5 they burst through to the other side with long cuts; 6 crossing cut lines fade; 7 thin fragments; 8 last glints. In every frame is centred on the same middle point of its cell. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-shadow-a1",
+  "note": "shadow hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a dark indigo shadow strike: 1 a swirl of dark indigo smoke; 2 a hooded shadow figure lunging out of it from the left with a blade; 3 a second shadow crossing from the right; 4 both shadows crossed, two bright cyan cuts forming an X; 5 the X flares white; 6 the shadows tear into smoke; 7 thin wisps; 8 last wisp. In every frame is centred on the same middle point of its cell. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-coins-a1",
+  "note": "coins hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a burst of golden coins knocked loose: 1 a gold glint; 2 a tight burst of coins upward; 3 a big fountain of spinning gold coins; 4 the widest point, coins at many angles, sparkles; 5 coins falling; 6 coins bouncing on the ground; 7 a few rolling coins; 8 two glints. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-meteor-a1",
+  "note": "meteor hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a burning boulder crashing down from the upper left: 1 a small fireball high in the upper left corner; 2 a big flaming rock with a long fire tail halfway down; 3 it hits the ground, white-orange flash; 4 a huge round explosion with rock chunks; 5 rolling fire and black smoke; 6 smoke with glowing rocks; 7 thin smoke; 8 last embers. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-soulfire-a1",
+  "note": "soulfire hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is blue-violet soul fire: 1 a pale blue flame; 2 a ring of blue flames; 3 blue flames rush up into a column; 4 a tall column of blue and violet fire with a pale skull-like glow in it; 5 the column twists; 6 it breaks into soul wisps rising; 7 three wisps; 8 last sparks. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-firerain-a1",
+  "note": "firerain hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a rain of small fireballs: 1 a few orange streaks at the top; 2 many short fire streaks falling at a slant; 3 the first ones burst on the ground; 4 fire streaks everywhere and five small explosions on the ground; 5 the last streaks, a low carpet of flames; 6 the flames lower; 7 small flames; 8 last embers. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-wolf-a1",
+  "note": "wolf hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a huge ghostly ice-blue wolf's head biting toward the right: 1 a blue glow; 2 the wolf's head forms, mouth closed, facing right; 3 the jaws open very wide, long fangs; 4 the jaws snap shut with a white flash between the teeth; 5 the head bursts forward, fangs marks of light; 6 the head tears into blue fur-like flames; 7 blue wisps; 8 last sparks. In every frame is centred on the same middle point of its cell. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-arrows-a1",
+  "note": "arrows hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a dense rain of black arrows with pale blue tips: 1 a few thin dark streaks at the top; 2 many arrows falling steeply; 3 the first arrows strike the ground; 4 a thick storm of arrows falling and many already stuck in the ground; 5 a forest of arrows standing in the ground, dust; 6 the arrows fade to blue light; 7 thin blue outlines; 8 last specks. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-snare-a1",
+  "note": "snare hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a trap of glowing blue ghostly chains and iron jaws: 1 a blue rune circle on the ground; 2 toothed jaws of blue light rise on both sides; 3 four chains shoot up; 4 the jaws snap shut and the chains wrap tightly in a cross; 5 the chains pull tight, bright; 6 the chains crack; 7 links fall apart; 8 last links fade. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-howl-a1",
+  "note": "howl hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a wolf's howl under a pale moon: 1 a small pale blue moon; 2 the moon grows; 3 a large full moon with the dark silhouette of a howling wolf in front of it; 4 rings of blue sound spread from it; 5 bigger rings, moon at its brightest; 6 the moon breaks into light; 7 rings fade; 8 last sparks. In every frame is centred on the same middle point of its cell. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-blood-a1",
+  "note": "blood hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a crimson magic drain: 1 a dark red spark; 2 three curved crimson slashes of light like claws; 3 crimson ribbons of light burst out; 4 a crimson crescent moon shape with ribbons curling round it; 5 the ribbons are pulled to the left; 6 thinner ribbons flowing left; 7 red motes; 8 last motes. It is glowing red magic light, no liquid. In every frame is centred on the same middle point of its cell. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-comet-a1",
+  "note": "comet hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a golden falling star: 1 a tiny gold star high up in the middle; 2 the star larger with a long golden tail straight up; 3 a great five-pointed golden star just above the ground; 4 it strikes: a wide golden star-shaped burst; 5 rings of gold light and small stars flying out; 6 small stars scatter; 7 a few stars; 8 last twinkles. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-phoenix-a1",
+  "note": "phoenix hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a phoenix of fire rising: 1 a ring of embers on the ground; 2 flames gather; 3 a burning bird lifts its head out of the flames; 4 the phoenix with both wings spread very wide, gold and red; 5 it beats its wings upward, bright; 6 it rises and breaks into feathers of fire; 7 burning feathers drift; 8 last embers. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-bell-a1",
+  "note": "bell hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a big golden church bell ringing: 1 a gold outline of a bell; 2 the bell solid, tilted left; 3 the bell swings right, a ring of light; 4 the bell struck, bright flash, two wide golden sound rings; 5 the bell tilted left, wider rings; 6 the bell turns to light; 7 rings fade; 8 last sparkles. In every frame is centred on the same middle point of its cell. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-wings-a1",
+  "note": "wings hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is judgement of light: 1 a small golden cross of light; 2 it grows, two small wings of light; 3 a tall blade of white light with six great golden feathered wings opening; 4 the wings wide open, blinding centre, rays; 5 the wings beat down, feathers of light fly; 6 the blade fades, feathers fall; 7 a few feathers; 8 last sparkles. In every frame stands on the same ground line at the bottom of its cell, centred left to right. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-spear-a1",
+  "note": "spear hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is a lance of sunlight piercing from the left to the right: 1 a gold dot at the left; 2 a long golden spear of light flying right; 3 the spear pierces the middle, white flash; 4 the spear bursts out of the right side, a sun-shaped ring round the middle; 5 the ring widens, the spear breaks into light; 6 fragments flying right; 7 thin glints; 8 last glint. In every frame is centred on the same middle point of its cell. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/roguelike/fx-shatter-a1",
+  "note": "shatter hit effect",
+  "input": {
+   "prompt": "Use the image only as the ART STYLE reference: the same crisp chunky pixel-art game effects, same pixel size, hard square pixels, bright core, few colours, no anti-aliasing, no blur. Draw a different effect as a sprite sheet: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The effect is steel armour plates breaking: 1 a grey steel shield plate with a small white crack; 2 cracks spread over the plate; 3 a white flash in the cracks; 4 the plate bursts into big steel shards flying outward; 5 shards further out, sparks; 6 small shards falling; 7 a few splinters; 8 last sparks. In every frame is centred on the same middle point of its cell. Each frame is complete inside its own cell with clear empty space around it, the largest frame fills most of its cell. Only the effect itself: no people hit by it. Transparent background. No grid lines, no numbers, no text.",
+   "image_urls": [
+    "file:hero/roguelike/ref-fx.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ }
+]
