@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { STRIKE } from '../src/strike/data.js';
 import { createFight, resolveCombo, enemyTurn, rand, rulesFor, streakMove } from '../src/strike/sim.js';
 import { planMove, tierOf } from '../src/strike/encore.js';
+import { nextEntry, freeAfter } from '../src/strike/chart.js';
 import { gate, choose, toDrop } from '../src/strike/song-path.js';
 const PLAYERS = { perfect: [0, 0, 0], good: [0, 36, 0.02], sloppy: [20, 70, 0.08], mashing: [-200, 80, 0] };
 const TARGET = { perfect: [100, 100], good: [80, 100], sloppy: [0, 45], mashing: [0, 5] };
@@ -45,6 +46,18 @@ const straight = (D, G = D.flow2.G) => { const rows = [];
   } return rows; };
 const G = straight(rulesFor(STRIKE, 'G')), HEADG = '| Player | Uses only | Wins | Target, met | Minutes | Combos | Drops landed | Times the song repeats a phrase | Health left |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n';
 const I = straight(rulesFor(STRIKE, 'I'), STRIKE.flow2.I), HEADI = HEADG.replace('Health left |', 'Health left | Moves a fight: 2 / 3 / 4 / 5 in a row |').replace(/\n$/, ' --- |\n');
+// Version J: the chart decides what comes when, so only the presses differ
+const charted = (D) => { const G = STRIKE.flow2.J, rows = [], N = 2000;
+  for (const [who, [bias, sd, skip]] of Object.entries(PLAYERS)) { const r = { rng: 11 }, tot = { win: 0, time: 0, combos: 0, bars: 0, hp: 0, left: 0, moves: [0, 0, 0, 0], big: 0, lateWin: 0 };
+    for (let i = 0; i < N; i++) { let s = createFight(D, i + 1), bar = G.fromBar;
+      for (let e; !s.over && (e = nextEntry(G, D.combos, bar)); ) { const res = resolveCombo(D, s, e.id, D.combos[e.id].beats.map(() => (rand(r) < skip ? null : bias + sd * bell(r))), !!e.big); s = res.state; tot.combos++; tot.big += e.big && res.complete ? 1 : 0; bar = e.end; if (s.over) break;
+        const tier = e.big && res.complete ? tierOf(D, s.chain) : 0; if (tier) { const m = planMove({ ...D.encore[tier], damage: D.moves[tier] }, e.end); tot.moves[tier - 2]++; s = streakMove(s, m.total, D); bar = e.end + m.end / 4; continue; }
+        if (e.foe) s = enemyTurn(D, s, res.complete).state; bar = freeAfter(G, e, e.foe); }
+      if (s.over === 'win') { tot.win++; if (bar > 95) tot.lateWin++; } else if (!s.over) { tot.time++; tot.left += s.enemy; bar = G.endBar; } tot.bars += bar - G.fromBar; tot.hp += s.hero; }
+    const w = (100 * tot.win) / N, [lo, hi] = TARGET[who], hit = w >= lo && w <= hi; ok &&= hit; rows.push(`| ${who} | ${w.toFixed(0)}% | ${lo} to ${hi}% ${hit ? 'yes' : 'NO'} | ${((100 * tot.time) / N).toFixed(0)}% | ${((tot.bars / N) * 1.6 / 60).toFixed(1)} | ${(tot.combos / N).toFixed(1)} | ${(tot.big / N).toFixed(1)} of 5 | ${(tot.hp / N).toFixed(0)} | ${tot.moves.map((x) => (x / N).toFixed(2)).join(' / ')} |`); }
+  return rows; };
+{ const G = STRIKE.flow2.J, C = rulesFor(STRIKE, 'J').combos; let bar = G.fromBar; for (const e of G.chart) { if (nextEntry(G, C, bar) !== e) { ok = false; console.log(`version J: the attack at bar ${e.end} comes too soon after the one before it`); } bar = freeAfter(G, e, e.foe); } }
+const J = charted(rulesFor(STRIKE, 'J')), HEADJ = '| Player | Wins | Target, met | Runs out of song | Minutes | Combos | Drops landed | Health left | Moves a fight: 2 / 3 / 4 / 5 in a row |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n';
 const HEAD = '| Player | Uses only | Wins | Target, met | Turns a fight | Combos completed |\n| --- | --- | --- | --- | --- | --- |\n', AtoE = table(STRIKE), F = table(rulesFor(STRIKE, 'F'));
-writeFileSync('BALANCE.md', `# Strike test balance\n\nWritten by \`npm run sim\` (2,000 fights a row). You win by emptying the enemy's health and lose when hers empties yours, which happens after about seven of her turns.\n\n## Versions A to E\n\n${HEAD}${AtoE.join('\n')}\n\n## Version F (energy gives power, tougher enemy)\n\n${HEAD}${F.join('\n')}\n\n## Version G (the song plays straight through; six drops, the last one wins)\n\n${HEADG}${G.join('\n')}\n\n## Version I (H plus the drop streak; twice the health, a move for 2, 3, 4 and 5 drops in a row)\n\n${HEADI}${I.join('\n')}\n`);
-console.log([...AtoE, '', ...F, '', ...G, '', ...I].join('\n')); if (!ok) { console.log('a target is missed'); process.exitCode = 1; }
+writeFileSync('BALANCE.md', `# Strike test balance\n\nWritten by \`npm run sim\` (2,000 fights a row). You win by emptying the enemy's health and lose when hers empties yours, which happens after about seven of her turns.\n\n## Versions A to E\n\n${HEAD}${AtoE.join('\n')}\n\n## Version F (energy gives power, tougher enemy)\n\n${HEAD}${F.join('\n')}\n\n## Version G (the song plays straight through; six drops, the last one wins)\n\n${HEADG}${G.join('\n')}\n\n## Version I (H plus the drop streak; twice the health, a move for 2, 3, 4 and 5 drops in a row)\n\n${HEADI}${I.join('\n')}\n\n## Version J (the game deals the combos; the song plays once, win before it ends)\n\n${HEADJ}${J.join('\n')}\n`);
+console.log([...AtoE, '', ...F, '', ...G, '', ...I, '', ...J].join('\n')); if (!ok) { console.log('a target is missed'); process.exitCode = 1; }

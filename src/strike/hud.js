@@ -14,14 +14,15 @@ export function createHud(D, P, { touch, quiet }) {
   function start() { done = big = 0; card.hidden = true; }
   // every frame
   function frame(s) { // s: phase, t (ms), combo, energy, need, drop (beats to the next drop, null after the last), square [x, y, size], beat, bigNow
-    const playing = ['choose', 'combo'].includes(s.phase) && 'HI'.includes(s.version), full = s.energy >= s.need && s.drop !== null;
+    const auto = s.version === 'J', playing = ['choose', 'combo', 'deal'].includes(s.phase) && 'HIJ'.includes(s.version), full = s.energy >= s.need && s.drop !== null;
     // the road to the drop: only there once the energy is full, so its arrival is the message
-    const show = playing && P.on('meter') && full && s.drop > 0; road.hidden = !show;
+    const show = playing && P.on('meter') && full && s.drop > 0 && (!auto || s.drop <= 16); road.hidden = !show;
     if (show) { const near = s.drop <= 16; road.classList.toggle('near', near); fill.style.transform = `scaleX(${near ? Math.max(0, 1 - s.drop / 16).toFixed(3) : 0})`; text(label, near ? 'Build' : 'Build coming'); text(end, s.chain ? `Drop x${Math.min(5, s.chain + 1)}` : 'Drop'); road.style.setProperty('--b', Math.exp(-4 * (((s.beat % 1) + 1) % 1)).toFixed(2)); }
     if (!playing || !guiding()) { tip.hidden = cue.hidden = true; return; }
     // tips: one sentence at a time, about the thing you are doing right now
-    const c = s.combo, live = s.phase === 'combo' && c && !c.ended; tip.hidden = s.phase === 'choose' && !s.combo && s.t < s.t0 + 450; tip.classList.toggle('low', s.phase === 'combo');
-    text(tip.firstChild, s.phase === 'choose' ? (full ? (s.bigNow ? 'Energy is full. Pick a move and ride the build to the drop!' : 'Energy is full. The build is coming: one more move, then the big one.') : done || s.t > s.t0 + 30000 ? 'Finish a whole combo: each one fills a piece of your energy.' : `Pick a move. Then ${touch ? 'tap' : 'press Space'} each time the big square closes on the small one.`)
+    const c = s.combo, live = s.phase === 'combo' && c && !c.ended; tip.hidden = s.phase === 'choose' && !s.combo && s.t < s.t0 + 450; tip.classList.toggle('low', s.phase === 'combo' && !auto);
+    if (auto) { const bad = c?.verdicts?.some((v) => v === 'missed' || v === 'early' || v === 'late'); text(tip.firstChild, live ? (c.big ? 'Hit every square. The last one lands on the drop!' : `${touch ? 'Tap' : 'Press Space'} as the big square closes on the small one.`) : !c ? 'The game picks each move. Its rhythm shows below before it starts.' : bad ? (c.big ? 'Missed the drop: your streak starts again.' : `Missed: you lose a step of power, and ${foe} hits harder.`) : c.big ? 'That was the drop. Land the next one too for a special move!' : 'Combo finished: a step more power for every hit.'); }
+    else    text(tip.firstChild, s.phase === 'choose' ? (full ? (s.bigNow ? 'Energy is full. Pick a move and ride the build to the drop!' : 'Energy is full. The build is coming: one more move, then the big one.') : done || s.t > s.t0 + 30000 ? 'Finish a whole combo: each one fills a piece of your energy.' : `Pick a move. Then ${touch ? 'tap' : 'press Space'} each time the big square closes on the small one.`)
       : live ? (c.big ? 'Hit every square. The last one lands on the drop!' : `${touch ? 'Tap' : 'Press Space'} as the big square closes on the small one.`) : c?.verdicts?.some((v) => v === 'missed' || v === 'early' || v === 'late') ? (c.big ? 'Missed the drop: you lose a piece of energy, and the build comes round again.' : `Missed: the combo ends there and gives no energy. ${foe} attacks.`) : c?.big ? `That was the drop. One of ${foe}'s health bars is gone!` : `Combo finished: energy up. Now ${foe} attacks.`);
     // the key's name by the square, for the first two combos and the first big one. It swells as the square closes and turns gold on the beat, so you see
     // the moment coming; a word that only popped up on the beat would teach you to press late

@@ -397,7 +397,10 @@ Verdict: **the sprite route passes.** Drawn frames cleared 4.0 in every version 
 Sixteen switchable changes on top of G in seven rounds, same fight, same song; Brian, 2026-12-24: "Good work, didn't significant change my overall fun score though." No number given (G is 4.7). Every change, measurement and doubt: `POLISH-LOG.md`. Effort: one session, no minutes from Brian, $0.01.
 
 ### Strike version I: the drop streak (2026-12-24)
-Question: does an escalating move for 2, 3, 4 and 5 drops in a row raise the fun? `strike.html` opens on I. Not yet scored. Measured: a perfect fight shows all four moves and lasts 2.5 minutes; every blow is within 12 ms of its beat; the last blow lands about as loud as the drop that earned it. Simulated good players see five in a row in roughly a third to a half of fights (`BALANCE.md`). Effort: one session, $0, existing drawings and sounds.
+Question: does an escalating move for 2, 3, 4 and 5 drops in a row raise the fun? **Fun: 4.8 (Brian, 2026-12-24).** "The cinematic high moment attack choreographed to match the music really works. This is sick." Against it: choosing "pretty heavily incentivized spamming the easier of the two attacks to complete", and "It does get repetitive". Open it with `?v=I`. Measured: a perfect fight shows all four moves and lasts 2.5 minutes; every blow is within 12 ms of its beat; the last blow lands about as loud as the drop that earned it. Simulated good players see five in a row in roughly a third to a half of fights (`BALANCE.md`). Effort: one session, $0, existing drawings and sounds.
+
+### Strike version J: non-stop (2026-12-24)
+Question: is the fight more fun when the game deals the combos and the song simply plays through once? `strike.html` opens on J. Not yet scored. Measured: in every simulated and played-through fight the song never jumps, and each combo's last hit lands within 1 ms of its bar when pressed perfectly; a perfect fight is 22 combos in 2.4 minutes and ends on the fifth move. Simulated good players win about 92% of fights and see five in a row in about 16%; sloppy ones never win (`BALANCE.md`). In a real-time run at phone size in the cloud the picture held 60 frames a second. Effort: one session, $0, existing drawings and sounds.
 
 ## Animal sprite test (2026-12-23)
 
