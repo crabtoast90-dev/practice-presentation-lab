@@ -162,3 +162,14 @@ body:has(#tip:not([hidden])) #hint{visibility:hidden}
 #tally.end{animation:tally .5s}@keyframes tally{0%{transform:scale(1.5)}60%{transform:scale(.95)}}
 @media (max-width:640px){#streak{font-size:33px;margin-top:16px}#streak i{width:26px;height:26px}#streak em{font-size:31px}#tally{right:0;left:0;top:63%;text-align:center;transform-origin:50% 50%}#tally span{font-size:42px}}
 @media (max-height:480px){#tally{top:270px;right:24px}}
+
+/* version J: the rhythm strip at the bottom, and a power meter of four short pieces */
+#deal{position:fixed;z-index:4;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:16px;align-items:center;padding:9px 22px 11px;border-radius:12px;background:#0A0C24d8;border:2px solid #fff4;font-size:30px;white-space:nowrap;pointer-events:none}#deal[hidden]{display:none}
+#deal small{font-size:20px;color:#9df7ff;min-width:44px}#deal.live{border-color:#9df7ff}#deal.big{border-color:var(--gold2);background:#4a0f5ee0}#deal.big small{color:var(--gold2)}
+#deal .r{position:relative;height:22px;flex:none}#deal .r::before{content:'';position:absolute;left:8px;right:8px;top:10px;height:2px;background:#fff6}#deal .r i{position:absolute;left:0;top:3px;width:15px;height:15px;transform:rotate(45deg);background:#fff;border:2px solid var(--ink)}#deal .r i:last-of-type{background:var(--gold2)}#deal .r i.hit{background:#5CF2FF}
+#deal .r u{position:absolute;left:7px;top:-3px;width:4px;height:28px;margin-left:0;background:#fff;border-radius:2px;opacity:0;box-shadow:0 0 8px #5CF2FF}
+.vJ.p-meter #energy b{width:44px}.vJ.p-meter #energy b.last{width:44px}.vJ #hint{display:none}.vJ #tip{bottom:88px}
+@media (max-width:640px){#deal{font-size:25px;gap:11px;padding:8px 14px 10px}#deal small{font-size:17px;min-width:0}.vJ.p-meter #energy b,.vJ.p-meter #energy b.last{width:58px}}
+@media (max-height:480px){#deal{font-size:20px;padding:4px 14px 6px;bottom:8px}#deal small{font-size:15px}.vJ #tip{bottom:56px}}
+/* the full list of old versions, ten buttons, still fits across a phone */
+@media (max-width:640px){#ver:has(button:nth-of-type(6)) button{min-width:36px;padding-left:0;padding-right:0}#ver:has(button:nth-of-type(6)) button small{display:none}}

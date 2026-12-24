@@ -53,3 +53,12 @@ Written by `npm run sim` (2,000 fights a row). You win by emptying the enemy's h
 | sloppy | Sunfall Rush | 0% | 0 to 45% yes | 5.0 | 31.8 | 0.3 | 40.5 | 0 | 0.01 / 0.00 / 0.00 / 0.00 |
 | mashing | Dawnbreak | 0% | 0 to 5% yes | 4.1 | 30.4 | 0.0 | 37.5 | 0 | 0.00 / 0.00 / 0.00 / 0.00 |
 | mashing | Sunfall Rush | 0% | 0 to 5% yes | 4.9 | 30.4 | 0.0 | 44.9 | 0 | 0.00 / 0.00 / 0.00 / 0.00 |
+
+## Version J (the game deals the combos; the song plays once, win before it ends)
+
+| Player | Wins | Target, met | Runs out of song | Minutes | Combos | Drops landed | Health left | Moves a fight: 2 / 3 / 4 / 5 in a row |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| perfect | 100% | 100 to 100% yes | 0% | 2.4 | 22.0 | 5.0 of 5 | 184 | 1.00 / 1.00 / 1.00 / 1.00 |
+| good | 92% | 80 to 100% yes | 4% | 2.5 | 27.6 | 3.5 of 5 | 92 | 0.96 / 0.53 / 0.32 / 0.16 |
+| sloppy | 0% | 0 to 45% yes | 0% | 2.1 | 25.6 | 0.3 of 5 | 0 | 0.01 / 0.00 / 0.00 / 0.00 |
+| mashing | 0% | 0 to 5% yes | 0% | 1.9 | 23.5 | 0.0 of 5 | 0 | 0.00 / 0.00 / 0.00 / 0.00 |
