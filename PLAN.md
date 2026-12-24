@@ -169,7 +169,7 @@ Is choosing an attack, then landing its timed presses, fun with a party and shor
 - [x] **T1. One party fight,** three against three, guard on a switch, timing setting.
 - [x] **T2. A three-fight run** with three rewards to pick from and a boss.
 - [x] **T3. A fresh reviewer** reads it from recordings, and one more pass on the notes.
-- [ ] **T4. Brian scores** the single fight and the run, and answers his five questions.
+- [x] **T4. Brian scores** the single fight 4.3 and the run 4.4 (2026-12-24). Next steps come from the design room.
 
 ## The wandering system (Brian, 2026-12-24)
 Joined at the smallest size, are the two halves fun together: does a planet with a lasting job make him want the next one, does he care where he puts it, can he read an enemy system at a glance? Page `system.html`; kickoff in KellyNToast1 `prototypes/2026-12-23-system-4x/`.

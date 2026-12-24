@@ -3,7 +3,9 @@ Page: https://crabtoast90-dev.github.io/practice-presentation-lab/party.html (on
 
 **The question:** is choosing an attack and then landing its timed presses fun with a party and short fights, with no song setting the pace?
 
-> **Changed after this report (2026-12-24, before Brian scored):** he asked for 4x hero damage. Enemy blows are now 3x. The warning-sign numbers below are from the first version; `BALANCE-party.md` has the current ones.
+> **Scored (Brian, 2026-12-24, Los Angeles):** single fight 4.3, three-fight run 4.4. He scored the 4x damage version.
+>
+> **Changed after this report (2026-12-24, before Brian scored):** he asked for 4x hero damage. Enemy blows are now 3x. The warning-sign numbers below are from the first version; the current ones are in [the lab's balance page](https://github.com/crabtoast90-dev/practice-presentation-lab/blob/main/BALANCE-party.md).
 
 ## Heroes
 - **Aldric, steady even beats.** Twin Cut (2 presses, his next turn comes sooner); Shieldsplitter (4, breaks armour); Shield Bash (3, stuns, cancels a wind-up). Finisher: Dawnfall, 6 presses.

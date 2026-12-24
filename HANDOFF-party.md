@@ -15,3 +15,4 @@ See the bottom of this file; keep it current.
 - Next: fresh reviewer from recordings, one more pass, REPORT.md, Brian's scores, then KellyNToast1 records.
 - Reviewer pass done, report in `REPORT-party.md`. Waiting for Brian's scores, then KellyNToast1 records, LOG.md, time log.
 - Brian played the first version, gave no scores, asked for 4x damage. Done (`lethal` in data.js). He scores after playing this one.
+- Scored: fight 4.3, run 4.4. Two asks not built: attacks that show their timing (animation, sound, camera), and a target step people notice (it works by click, tap or arrows; he did not find it). Shadowstep can be repeated without limit. Next session starts from Brian's design-room notes; summary in KellyNToast1 `prototypes/2026-12-23-timed-press-party/DESIGN-SUMMARY.md`.

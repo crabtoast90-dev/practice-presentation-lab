@@ -562,3 +562,14 @@ light-2 | a black river under green light | 1 | 1 | $0.40 | not sent to the revi
 Reviewer scores are out of 10, from still frames. The second tries were judged by Claude only. Eleven stills: $0.80. All: $6.32 of $10. A finished clip came to about $0.70, down from $1.03.
 Reading a system at a glance: six fresh viewers, one picture each of a system they had never seen (three before the extra pass, three after). Each planet's job 30 of 30, which planet is hit first 6 of 6, what the system is built to do 6 of 6. Not known at a glance: that gold domes and steel spires are upgrades was right but always a guess; planet toughness is not shown outside a fight.
 Brian, 2026-12-24: fun **3.7**, look **3.9** overall, **4.6** for the reveals with clips. "This has some promise, the core concept was pretty easy to understand", but "the strategic depth is not very high". Kelly: not yet scored. Full notes in KellyNToast1 `prototypes/2026-12-23-system-4x/REPORT.md`.
+Look and fun: Brian not yet scored.
+
+## Timed-press party (2026-12-24)
+Page `party.html`. Question: is choosing an attack, then landing its timed presses, fun with a party, short fights and no song? **Yes.**
+
+part | fun (Brian) | paid
+--- | --- | ---
+Single fight | 4.3 | $0.62 for both
+Three-fight run | 4.4 |
+
+One agent session. Scored at 4x the first version's hero damage. Report: `REPORT-party.md`.
