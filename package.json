@@ -14,6 +14,7 @@
     "galaxy-sim": "node scripts/galaxy-sim.mjs",
     "system-sim": "node scripts/system-sim.mjs",
     "act-sim": "node scripts/act-sim.mjs",
+    "roguelike-sim": "node scripts/roguelike-sim.mjs",
     "grid-sim": "node scripts/grid-sim.mjs",
     "party-sim": "node scripts/party-sim.mjs",
     "orbit-sim": "node scripts/orbit-sim.mjs",

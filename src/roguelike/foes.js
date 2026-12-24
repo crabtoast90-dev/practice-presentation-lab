@@ -1,7 +1,7 @@
 // Enemies. dmg is for one blow, at = when the later blows of a string land after the first; charge = spends a turn winding up for the next move;
 // all = hits every hero; ward = armour until its next turn; hunt = goes for whoever is weakest; leech = heals itself by this share of what it does.
 // windMs = from the start of the swing to its first blow. loop2 = what it does under half health.
-const own = (o) => ({ size: 1, tag: '', own: true, ...o });
+const own = (o) => ({ size: 1, tag: '', own: true, ...o, sprite: o.sprite + '-pixel-blue' });
 export const FOES = {
   // ---- act one, the Broken Road
   quick: { name: 'Quickshot', tag: '', sprite: 'hunter-pixel-red', hp: 290, delay: 50, size: 1, windMs: 900, ranged: 'arrow', loop: ['shot', 'shot', 'pair'], moves: { shot: { name: 'Arrow', dmg: 24 }, pair: { name: 'Two arrows', dmg: 19, at: [0, 460] } } },

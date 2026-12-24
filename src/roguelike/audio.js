@@ -1,9 +1,9 @@
-// Act one, sound: hits, stings, a quiet background track, and the riser that climbs to every press. No song drives anything. Silent in ?test, where it only keeps a log.
+// The sound: hits, stings, a quiet background track, and the riser that climbs to every press. No song drives anything. Silent in ?test, where it only keeps a log.
 const OWN = ['bounce', 'armour', 'slash', 'stab', 'knives', 'fire', 'meteor', 'stun', 'heal', 'level', 'ready', 'guard', 'sting-knight', 'sting-rogue', 'sting-mage'];
 const ACT = ['wind-knight', 'wind-rogue', 'wind-mage', 'wind-foe', 'counter', 'crit', 'break', 'spend', 'gain', 'coin', 'chest', 'relic', 'camp', 'step'];
+const NEW = ['wind-hunter', 'wind-paladin', 'wind-priest', 'bow', 'arrow', 'hammer', 'light', 'ice', 'smoke', 'bolt', 'drink', 'rage', 'charge', 'sting-hunter', 'sting-paladin', 'sting-priest'];
 const OLD = { swing: 'swing', flinch: 'flinch', block: 'guard_block', windup: 'spell_windup', cast: 'spell_cast', spell: 'spell_hit', ko: 'knockout', win: 'win', loss: 'loss', button: 'button' };
-const SONG = { fight: 'battle-C', map: 'menu-B', boss: 'battle-D' };
-const LATER = /sting|meteor|^win$|loss|ko|chest|relic|camp|coin|step/;
+const LATER = /sting|meteor|^win$|loss|ko|chest|relic|camp|coin|step|rage|bolt|ice|smoke|drink|charge/;
 export function createAudio(D, silent) {
   const buf = {}, last = {}, log = []; let ac, master, bus, music, duckG, src = null, muted = false, want = null, on = true;
   if (!silent) {
@@ -17,10 +17,11 @@ export function createAudio(D, silent) {
   }
   const lead = (b) => { const d = b.getChannelData(0); for (let i = 0; i < Math.min(8192, d.length); i++) if (Math.abs(d[i]) > 2e-3) return Math.max(0, i - 8) / b.sampleRate; return 0; };
   const get = async (url) => { for (let i = 0; ; i++) { try { const r = await fetch(url); if (r.ok) return ac.decodeAudioData(await r.arrayBuffer()); throw new Error(`${url} ${r.status}`); } catch (e) { if (i > 1) throw e; await new Promise((r) => setTimeout(r, 400)); } } };
-  const names = [...OWN, ...ACT, ...Object.keys(OLD)], url = (n, i) => (OLD[n] ? `audio/sfx/${OLD[n]}-${i}.mp3` : `${ACT.includes(n) ? 'act' : 'party'}/sound/${n}-${i}.mp3`); let peaks = {};
+  const names = [...OWN, ...ACT, ...NEW, ...Object.keys(OLD)], url = (n, i) => (OLD[n] ? `audio/sfx/${OLD[n]}-${i}.mp3` : `${NEW.includes(n) ? 'roguelike' : ACT.includes(n) ? 'act' : 'party'}/sound/${n}-${i}.mp3`); let peaks = {};
   const fetchAll = (list, tick) => Promise.all(list.flatMap((n) => [1, 2, 3].map(async (i) => { const b = await get(url(n, i)); (buf[n] ??= [])[i - 1] = { b, off: lead(b) }; tick?.(); })));
-  const load = async (tick) => { if (silent) return; peaks = await fetch('act/sound/peaks.json').then((r) => r.json()); await fetchAll(names.filter((n) => !LATER.test(n)), tick); };
-  const loadRest = async () => { if (silent) return; await fetchAll(names.filter((n) => LATER.test(n))); for (const [k, f] of Object.entries(SONG)) { buf['m:' + k] = [{ b: await get(`audio/music/${f}.mp3`) }]; if (want === k) song(k); } };
+  const load = async (tick) => { if (silent) return; for (const d of ['act', 'roguelike']) Object.assign(peaks, await fetch(`${d}/sound/peaks.json`).then((r) => r.json())); await fetchAll(names.filter((n) => !LATER.test(n)), tick); };
+  const loadRest = async () => { if (silent) return; await fetchAll(names.filter((n) => LATER.test(n))); if (want) song(want); };
+  const songs = {}; const songLoad = (f) => (songs[f] ??= get(`audio/music/${f}.mp3`).then((b) => { buf['m:' + f] = [{ b }]; }));
   function play(name, gain = 1, { rate = 1, vary = true, pan = 0 } = {}) {
     log.push(name); if (log.length > 500) log.shift(); if (silent || ac.state !== 'running' || !buf[name]?.length) return;
     let i = Math.floor(Math.random() * buf[name].length); if (i === last[name] && buf[name].length > 1) i = (i + 1) % buf[name].length; last[name] = i; const s = buf[name][i]; if (!s) return;
@@ -29,7 +30,7 @@ export function createAudio(D, silent) {
   }
   // ---- the riser: starts as the body coils, climbs, and is cut off exactly on the press. late = it hangs, then snaps up. Returns a way to stop it.
   // who gives its voice; step = which press of the string, so a string climbs like a scale; ms = how far off the press is
-  const VOICE = { knight: ['sawtooth', 98, 2.6, 500, 260, 1500, 0.2, 0.5], rogue: ['triangle', 330, 2.4, 6000, 1800, 6500, 0.24, 0.42], mage: ['sine', 196, 3, 5000, 500, 3200, 0.34, 0.3], foe: ['sawtooth', 62, 3, 420, 160, 1100, 0.34, 0.5] };
+  const VOICE = { knight: ['sawtooth', 98, 2.6, 500, 260, 1500, 0.2, 0.5], rogue: ['triangle', 330, 2.4, 6000, 1800, 6500, 0.24, 0.42], mage: ['sine', 196, 3, 5000, 500, 3200, 0.34, 0.3], hunter: ['triangle', 147, 2.7, 2600, 700, 3600, 0.3, 0.4], paladin: ['square', 73, 2.8, 420, 180, 1300, 0.16, 0.52], priest: ['sine', 294, 2.6, 7000, 1500, 7000, 0.3, 0.26], foe: ['sawtooth', 62, 3, 420, 160, 1100, 0.34, 0.5] };
   function riserOn(ctx, dest, noise, who, t0, T, late, step, vol) {
     const [type, f0, climb, lp, n0, n1, og, ng] = VOICE[who], up = 2 ** ((step * 2) / 12), out = ctx.createGain(), o = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), og1 = ctx.createGain(), n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), ng1 = ctx.createGain(), d = T - t0, snap = Math.min(d * 0.5, D.press.lateSnapMs / 1000);
     o.type = type; o2.type = type; f.type = 'lowpass'; f.Q.value = 2; bp.type = 'bandpass'; bp.Q.value = 1.6; n.buffer = noise; n.loop = true; og1.gain.value = og; ng1.gain.value = ng;
@@ -47,7 +48,8 @@ export function createAudio(D, silent) {
   }
   // for the check: draw one riser off line and say when it was loudest
   async function cuePeak(who, ms, late, step) { const sr = 44100, ctx = new OfflineAudioContext(1, Math.ceil((sr * (ms + 300)) / 1000), sr); riserOn(ctx, ctx.destination, noiseOf(ctx), who, 0.01, ms / 1000, late, step, 1); const d = (await ctx.startRendering()).getChannelData(0), w = Math.round(sr * 0.012); let best = 0, at = 0; for (let i = 0; i < d.length - w; i += 64) { let e = 0; for (let j = 0; j < w; j += 2) e += d[i + j] ** 2; if (e > best) { best = e; at = i + w; } } return (at / sr) * 1000; }
-function song(go) { want = go || null; if (silent) return; if (src && src.k !== want) { const o = src; o.g.gain.cancelScheduledValues(ac.currentTime); o.g.gain.setTargetAtTime(0, ac.currentTime, 0.35); setTimeout(() => o.n.stop(), 2500); src = null; } if (!want || src || !buf['m:' + want]) return; const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = buf['m:' + want][0].b; n.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(want === 'map' ? 0.8 : 1, ac.currentTime + 0.2, 0.8); n.connect(g); g.connect(music); n.start(); src = { n, g, k: want }; }
+  // go = the file's name; it is fetched the first time it is wanted
+  function song(go) { want = go || null; if (silent) return; if (want && !buf['m:' + want]) { songLoad(want).then(() => { if (want === go) song(go); }).catch((e) => console.error(e.message)); } if (src && src.k !== want) { const o = src; o.g.gain.cancelScheduledValues(ac.currentTime); o.g.gain.setTargetAtTime(0, ac.currentTime, 0.35); setTimeout(() => o.n.stop(), 2500); src = null; } if (!want || src || !buf['m:' + want]) return; const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = buf['m:' + want][0].b; n.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(want.startsWith('menu') ? 0.8 : 1, ac.currentTime + 0.2, 0.8); n.connect(g); g.connect(music); n.start(); src = { n, g, k: want }; }
   const duck = (ms) => { if (silent) return; const t = ac.currentTime; duckG.gain.cancelScheduledValues(t); duckG.gain.setTargetAtTime(D.sound.duck / D.sound.music, t, 0.05); duckG.gain.setTargetAtTime(1, t + ms / 1000, 0.5); };
   return { load, loadRest, count: names.filter((n) => !LATER.test(n)).length * 3, play, song, duck, cue, cuePeak, log, unlock: () => (silent ? null : ac.resume()), pause: () => !silent && ac.suspend(), resume: () => !silent && ac.resume(),
     get muted() { return muted; }, setMuted(m) { muted = m; if (!silent) master.gain.setTargetAtTime(m ? 0 : D.sound.master, ac.currentTime, 0.01); },

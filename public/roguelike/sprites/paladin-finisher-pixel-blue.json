@@ -1,1 +1,1 @@
-{"w": 152, "h": 121, "cols": 10, "anchorX": 85.5, "groundY": 115.2, "stand": 87, "pixel": true, "anims": {"finisher": {"loop": false, "hit": null, "first": 0, "ms": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]}}}
+{"w": 152, "h": 121, "cols": 10, "anchorX": 85.0, "groundY": 115.2, "stand": 92, "pixel": true, "anims": {"finisher": {"loop": false, "hit": null, "first": 0, "ms": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]}}}

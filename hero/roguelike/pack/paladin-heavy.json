@@ -1,6 +1,6 @@
 {
  "unit": "paladin-heavy",
- "stand": 79,
+ "stand": 80,
  "pixel": true,
  "colours": 56,
  "anims": {
@@ -11,7 +11,7 @@
    "cols": 4,
    "rows": 2,
    "ms": 100,
-   "height": 337.33,
+   "height": 341.59999999999997,
    "pitch": 4.27,
    "align": "feet"
   }
