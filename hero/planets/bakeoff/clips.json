@@ -1,0 +1,41 @@
+[
+ {
+  "ep": "minimax/h3-max-turbo/image-to-video",
+  "out": "hero/planets/bakeoff/cheap",
+  "note": "bake-off clip, cheap",
+  "max": 0.2,
+  "input": {
+   "prompt": "Documentary footage from a small survey probe gliding slowly and steadily forward, low over the rift. The volcanoes keep erupting: lava fountains rise and fall back in slow heavy arcs, ash columns billow and churn upward, lava rivers creep down the slopes, embers drift past. Near ground slides by faster than the distant peaks. The landscape keeps its exact shape. Constant light and exposure. One continuous shot, no cuts, no people, no text.",
+   "image_url": "file:hero/planets/bakeoff/still-1080.jpg",
+   "duration": 5,
+   "resolution": "768P",
+   "generate_audio": false,
+   "prompt_expansion_mode": "disabled"
+  }
+ },
+ {
+  "ep": "meta/muse-video-2/image-to-video",
+  "out": "hero/planets/bakeoff/middle",
+  "note": "bake-off clip, middle",
+  "max": 0.4,
+  "input": {
+   "prompt": "Documentary footage from a small survey probe gliding slowly and steadily forward, low over the rift. The volcanoes keep erupting: lava fountains rise and fall back in slow heavy arcs, ash columns billow and churn upward, lava rivers creep down the slopes, embers drift past. Near ground slides by faster than the distant peaks. The landscape keeps its exact shape. Constant light and exposure. One continuous shot, no cuts, no people, no text.",
+   "image_url": "file:hero/planets/bakeoff/still-1080.jpg",
+   "duration": 5,
+   "resolution": "720p",
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "ep": "kling/v4.5-preview/image-to-video",
+  "out": "hero/planets/bakeoff/top",
+  "note": "bake-off clip, top",
+  "max": 1.23,
+  "input": {
+   "prompt": "Documentary footage from a small survey probe gliding slowly and steadily forward, low over the rift. The volcanoes keep erupting: lava fountains rise and fall back in slow heavy arcs, ash columns billow and churn upward, lava rivers creep down the slopes, embers drift past. Near ground slides by faster than the distant peaks. The landscape keeps its exact shape. Constant light and exposure. One continuous shot, no cuts, no people, no text.",
+   "start_image_url": "file:hero/planets/bakeoff/still-1080.jpg",
+   "duration": 5,
+   "resolution": "1080p"
+  }
+ }
+]

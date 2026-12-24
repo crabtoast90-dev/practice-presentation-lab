@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Volcano rift: three video models</title><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0c10;color:#e9e6df;font:16px/1.5 system-ui,sans-serif;padding:28px clamp(16px,3vw,48px) 60px}
+h1{font-size:26px;font-weight:600;margin:0 0 4px}p{margin:0 0 20px;color:#b3afa6;max-width:70ch}
+#g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:900px){#g{grid-template-columns:1fr}}
+figure{margin:0}video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;border-radius:4px;cursor:zoom-in}
+figcaption{padding:10px 2px}b{font-size:18px;font-weight:600;display:block}dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 0;color:#cfcac0}dt{color:#8f8b83}dd{margin:0}
+button{font:inherit;background:#e9e6df;color:#111;border:0;border-radius:4px;padding:10px 18px;margin:0 8px 20px 0;min-height:44px;cursor:pointer}button:focus-visible,video:focus-visible{outline:2px solid #ff9d4a;outline-offset:3px}
+</style></head><body>
+<h1>The same still, moved by three video models</h1>
+<p>Five seconds each, no sound. Click a clip to see it full screen. Tell Claude which one you pick: A, B or C.</p>
+<button id="again">Play all from the start</button><button id="slow" aria-pressed="false">Half speed</button>
+<div id="g"></div>
+<script>
+const C=[['A','H3 Max Turbo','cheap','$0.20 ($0.04 a second)','4 seconds','1344 × 768'],['B','Muse Video 2','middle','$0.40 ($0.08 a second)','30 seconds','1280 × 720'],['C','Kling 4.5 Preview','top','$1.23 ($0.246 a second)','3 minutes 10 seconds','1920 × 1080']];
+document.getElementById('g').innerHTML=C.map(c=>`<figure><video tabindex="0" src="planets/bakeoff/${c[2]}.mp4" poster="planets/bakeoff/start.jpg" muted loop autoplay playsinline></video><figcaption><b>${c[0]}. ${c[1]}</b><dl><dt>Price</dt><dd>${c[3]}</dd><dt>Time to make</dt><dd>${c[4]}</dd><dt>Size</dt><dd>${c[5]}</dd></dl></figcaption></figure>`).join('');
+const V=[...document.querySelectorAll('video')];document.getElementById('again').onclick=()=>V.forEach(v=>{v.currentTime=0;v.play()});
+const s=document.getElementById('slow');s.onclick=()=>{const on=s.getAttribute('aria-pressed')!=='true';s.setAttribute('aria-pressed',on);s.textContent=on?'Normal speed':'Half speed';V.forEach(v=>v.playbackRate=on?.5:1)};
+V.forEach(v=>v.onclick=()=>(v.requestFullscreen||v.webkitEnterFullscreen)?.call(v));
+</script></body></html>
