@@ -41,3 +41,6 @@ Planet reveal, out of scope for the test:
 - A world could change after you settle it, and its postcard with it.
 - A second survey, years later, that finds one more trait on a world you thought you knew.
 - One clip for each common world, and its own song for each rare world (Brian wanted "a little more" from the common ones). About $10.
+
+Space 4X, out of scope for the test (left out by the design sheet): fighting, a tech tree, diplomacy, buildings, more rivals, other maps, anything kept between games. The orbiting planets idea is also set aside, not dropped.
+- Its own clips for Threshold and Vigil, which borrow Aurelune's gate and Skadi's lights (about $2).

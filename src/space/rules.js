@@ -1,5 +1,5 @@
 // The rules, with no picture in them. One state object; every change goes through a function here. Side 0 is the player, side 1 the rival.
-import { GAME as G, WORLDS, byId, HOMES, SPOTS } from './data.js';
+import { GAME as G, WORLDS, TEASERS, byId, HOMES, SPOTS } from './data.js';
 
 export function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -11,6 +11,7 @@ export function newGame({ seed = 1, rival = true, taste } = {}) {
   const far = mix(spots).sort((a, b) => (near(b) > 24) - (near(a) > 24)), mid = far.filter((s) => near(s) > 36), used = new Set(), worlds = [];
   const put = (w, list) => { const s = list.find((q) => !used.has(q)) ?? far.find((q) => !used.has(q)); used.add(s); worlds.push({ id: w.id, x: s.x, y: s.y, owner: -1, seen: [false, false], when: 0 }); };
   for (const k of ['legendary', 'rare', 'common']) for (const w of mix(WORLDS.filter((v) => v.rarity === k))) put(w, k === 'legendary' ? mid : far.filter((s) => k === 'common' || near(s) > 24));
+  const lines = Object.fromEntries(Object.entries(TEASERS).map(([k, v]) => [k, mix(v)])); for (const w of worlds) w.tease = lines[byId[w.id].signal].pop();
   const side = (i) => ({ supply: G.start, score: 0, ships: Array.from({ length: G.ships }, (_, n) => ({ n, x: HOMES[i][0], y: HOMES[i][1], to: null, at: 'home' })), built: 0, home: { x: HOMES[i][0], y: HOMES[i][1] } });
   const kinds = ['heat', 'water', 'light', 'shadow'];
   return { seed, turn: 1, over: false, worlds, sides: rival ? [side(0), side(1)] : [side(0)], taste: rival ? taste ?? kinds[Math.floor(r() * 4)] : null, events: [], plan: null };
@@ -34,8 +35,8 @@ export const canSurvey = (S, i, id) => !S.over && !world(S, id).seen[i] && S.sid
 export function survey(S, i, id) { if (!canSurvey(S, i, id)) return null; const w = world(S, id), bonus = sum(S, i, 'perSurvey'); w.seen[i] = true; S.sides[i].score += bonus; S.events.push({ t: S.turn, i, k: 'survey', id }); return { bonus }; }
 export const canSettle = (S, i, id) => { const w = world(S, id); return !S.over && w.owner < 0 && w.seen[i] && S.sides[i].supply >= settleCost(S, i, id); };
 export function settle(S, i, id) {
-  if (!canSettle(S, i, id)) return null; const w = world(S, id), f = byId[id].fx, me = S.sides[i]; me.supply -= settleCost(S, i, id); w.owner = i; w.when = S.turn; me.supply += f.gs ?? 0; me.score += f.gp ?? 0;
-  for (let k = 0; k < (f.ships ?? 0); k++) addShip(S, i, w); S.events.push({ t: S.turn, i, k: 'settle', id }); return { gs: f.gs ?? 0, gp: f.gp ?? 0 };
+  if (!canSettle(S, i, id)) return null; const w = world(S, id), f = byId[id].fx, me = S.sides[i]; me.supply -= settleCost(S, i, id); w.owner = i; w.when = S.turn; me.supply += f.gs ?? 0; const gp = (f.gp ?? 0) + (f.perSurvey ?? 0) * S.worlds.filter((v) => v.seen[i]).length; me.score += gp;
+  for (let k = 0; k < (f.ships ?? 0); k++) addShip(S, i, w); S.events.push({ t: S.turn, i, k: 'settle', id }); return { gs: f.gs ?? 0, gp };
 }
 function addShip(S, i, at) { const me = S.sides[i], s = { n: me.ships.length, x: at.x, y: at.y, to: null, at: at.id ?? 'home' }; me.ships.push(s); return s; }
 export const canBuild = (S, i) => !S.over && S.sides[i].supply >= shipCost(S, i) && S.sides[i].ships.length < G.maxShips + (sum(S, i, 'ships') || 0);

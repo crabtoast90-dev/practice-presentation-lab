@@ -3,7 +3,7 @@ export const SUP = '<svg class="ic sup" viewBox="0 0 20 20" aria-hidden="true"><
 export const S_ = (n) => `<bdi class="n">${SUP}${n}<span class="sr"> Supply</span></bdi>`, P_ = (n) => `<bdi class="n">${PRO}${n}<span class="sr"> Prosperity</span></bdi>`;
 const SAY = {
   s: (n) => `${S_('+' + n)} every turn`, p: (n) => `${P_('+' + n)} every turn`, gs: (n) => `${S_('+' + n)} at once`, gp: (n) => `${P_('+' + n)} at once`,
-  each: (n) => `${S_('+' + n)} from every other world you own`, speed: () => 'Your ships fly twice as fast', perSurvey: (n) => `${P_('+' + n)} for every world you survey from now on`, gate: () => 'Your ships reach any world in one turn. Worlds cost you half',
+  each: (n) => `${S_('+' + n)} from every other world you own`, speed: () => 'Your ships fly twice as fast', perSurvey: (n) => `${P_('+' + n)} for every world you survey, and for all you have`, gate: () => 'Your ships reach any world in one turn. Worlds cost you half',
   hoard: (n) => `Every ${n} Supply you hold gives ${P_('+1')} a turn`, ships: (n) => `${n} new ships, free`, double: () => `Every other world you own gives double ${PRO}Prosperity`,
 };
 export const fxWords = (f) => Object.entries(f).map(([k, v]) => SAY[k](v)).join('<br>');

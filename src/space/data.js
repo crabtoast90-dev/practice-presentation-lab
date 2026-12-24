@@ -18,8 +18,16 @@ export const SIGNALS = {
   shadow: { name: 'Shadow', hint: 'Shadow could be anything.', wants: 'shadow' },
 };
 
+// The line under a signal. Drawn at random within its kind each game, so a second game does not give away what the first one found.
+export const TEASERS = {
+  heat: ['Heat, where the maps say there should be none.', 'A glow on the night side. It moves.', 'Hot, and getting hotter.', 'The colour is wrong. We checked twice.', 'It can be felt from two stars away.', 'Something down there is burning.', 'Warm ground. No sun to warm it.', 'Radio noise. Loud, and very close together.'],
+  water: ['Water vapour. A great deal of it.', 'The signal fades every nine minutes, then returns.', 'Clouds, and something under them.', 'The tides are far too large.', 'It ripples when we look at it.', 'Salt in the air, at this distance.'],
+  light: ['A pulse. The same pulse, over and over.', 'No sun behind it. Yet it is lit.', 'Every pulse we send comes back brighter.', 'Brighter at night than it is by day.', 'It was not here on the last survey.'],
+  shadow: ['Something large is bending the light.', 'Cold, quiet, and hit many times.', 'No surface found. We are still looking.', 'One straight edge. Nature does not make those.', 'It blocks four stars. It should block one.', 'The probe slowed down. We did not tell it to.', 'Nothing. A very exact nothing.'],
+};
+
 // fx: s, p = Supply and Prosperity every turn; gs, gp = once, on settling. The rest only rare and legendary worlds have:
-// each = Supply from every other world; speed = ships this many times faster; perSurvey = Prosperity for each later survey; gate = ships arrive next turn and worlds cost half;
+// each = Supply from every other world; speed = ships this many times faster; perSurvey = Prosperity for each world surveyed, before or after; gate = ships arrive next turn and worlds cost half;
 // hoard = 1 Prosperity a turn for this much Supply held; ships = free ships; double = every other world gives this many times as much Prosperity.
 const W = {
   thessaly: ['water', null, ['Deep Topsoil', 'Farms here feed two worlds.', { s: 2 }], ['Mild Seasons', 'People want to live here.', { p: 1 }]],
@@ -39,7 +47,7 @@ const W = {
   twogate: ['shadow', 13, ['The Old Gate', 'Someone was here first. Word spreads fast.', { gp: 12 }], ['Quiet Shore', 'Settlers here never leave.', { p: 1 }]],
   tworift: ['heat', 11, ['Open Rift', 'Dig straight to the core.', { gs: 8 }], ['Restless Crust', 'Costly to hold, but it pays.', { s: 2 }]],
   cinder: ['heat', null, ['Molten Core', 'Forges here produce double.', { s: 3 }], ['Dirty Thunder', 'Ash storms charge the sky, enough for everyone.', { each: 1, p: 2 }]],
-  boreas: ['water', null, ['Endless Gale', 'Ships launched into it never slow down.', { speed: 2, p: 3 }], ['Skyfire Poles', 'The light that calls explorers home with stories.', { perSurvey: 6 }]],
+  boreas: ['water', null, ['Endless Gale', 'Ships launched into it never slow down.', { speed: 2, p: 3 }], ['Skyfire Poles', 'The light that calls explorers home with stories.', { perSurvey: 3 }]],
   vesper: ['light', null, ['Lantern Sea', 'The ocean stores daylight and works all night.', { s: 3, p: 4 }], ['Breathing Tide', 'The sea opens to its floor, and gives.', { gp: 15 }], ['The Drowned Gate', 'Every world is now next door.', { gate: 1 }]],
 };
 const old = Object.fromEntries([...ONE, ...WORLDS_2].map((w) => [w.id, w]));
@@ -54,6 +62,6 @@ export const byId = Object.fromEntries(WORLDS.map((w) => [w.id, w]));
 export const HOMES = [[7, 28], [93, 28]];
 const turned = (a) => a.flatMap(([x, y]) => [[x, y], [100 - x, 56 - y]]);
 export const SPOTS = {
-  19: [...turned([[9, 9], [6.5, 47], [20, 37], [24, 16], [23.5, 52], [34, 28], [38, 6], [37, 44], [51, 15]]), [50, 28]],
-  22: turned([[9, 9], [6.5, 47], [20, 37], [23, 17], [23, 52], [33, 34], [36, 4], [38, 20], [37, 49], [51, 11], [50.5, 34]]),
+  19: [...turned([[9, 9], [6.5, 47], [20.5, 36.5], [22.5, 16], [23.5, 52], [36, 28], [36, 6], [37, 44], [49.5, 12.5]]), [50, 28]],
+  22: turned([[9, 9], [6.5, 47], [20.5, 36.5], [22.5, 17], [23, 52], [34, 35.5], [36.5, 4], [37.5, 20], [36.5, 51.5], [50, 4.5], [48.5, 36]]),
 };

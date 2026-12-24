@@ -6,33 +6,33 @@ Written by `npm run space-sim` from 1500 games a row. 19 worlds, 25 turns. Alone
 
 Player | middle score | weak to strong game | beats the target | worlds surveyed | worlds settled | last new world on turn | last settled on turn | Supply left over
 --- | --- | --- | --- | --- | --- | --- | --- | ---
-Settles whatever it can, goes to the nearest signal | 184 | 153 to 245 | 9% | 17.5 | 10.1 | 23.3 | 24.4 | 38
-Weighs each world, never saves up | 208 | 178 to 265 | 13% | 17.5 | 9.6 | 23.6 | 24.1 | 34
-Weighs each world and saves for good ones | 331 | 255 to 394 | 92% | 18.9 | 13.2 | 20.2 | 24.3 | 48
-Same, and builds a third ship early | 313 | 257 to 360 | 92% | 19.0 | 14.1 | 17.1 | 24.4 | 53
+Settles whatever it can, goes to the nearest signal | 200 | 156 to 270 | 19% | 17.7 | 10.1 | 23.4 | 24.3 | 39
+Weighs each world, never saves up | 225 | 185 to 280 | 33% | 17.8 | 9.5 | 23.8 | 24.1 | 33
+Weighs each world and saves for good ones | 308 | 238 to 377 | 85% | 18.8 | 11.9 | 21.4 | 24.6 | 42
+Same, and builds a third ship early | 290 | 226 to 357 | 77% | 19.0 | 11.6 | 18.7 | 24.7 | 40
 
 ## With the rival
 
 Player | wins | player's middle score | rival's middle score | gap in a close game (nearest quarter) | worlds surveyed | player settles | rival settles
 --- | --- | --- | --- | --- | --- | --- | ---
-Settles whatever it can, goes to the nearest signal | 16% | 173 | 243 | 31 | 15.3 | 9.2 | 8.7
-Weighs each world, never saves up | 26% | 189 | 233 | 23 | 14.4 | 8.6 | 8.4
-Weighs each world and saves for good ones | 74% | 262 | 195 | 41 | 15.5 | 9.5 | 7.6
-Same, and builds a third ship early | 71% | 256 | 189 | 51 | 16.3 | 9.7 | 7.4
+Settles whatever it can, goes to the nearest signal | 16% | 175 | 251 | 42 | 15.3 | 9.2 | 8.7
+Weighs each world, never saves up | 23% | 194 | 243 | 29 | 14.0 | 8.6 | 8.5
+Weighs each world and saves for good ones | 65% | 242 | 210 | 31 | 14.8 | 8.9 | 8.0
+Same, and builds a third ship early | 61% | 229 | 206 | 29 | 15.7 | 8.8 | 8.1
 
 ## What the rival wanted, and got (last row's games)
 
 Taste | games | its own kind among the worlds it settled | its kind among all worlds | player wins
 --- | --- | --- | --- | ---
-heat | 356 | 44% | 32% | 58%
-water | 379 | 51% | 21% | 87%
-light | 352 | 43% | 21% | 60%
-shadow | 413 | 54% | 26% | 78%
+heat | 359 | 39% | 32% | 42%
+water | 391 | 43% | 21% | 69%
+light | 387 | 36% | 21% | 62%
+shadow | 363 | 47% | 26% | 69%
 
 ## The great worlds (last row's player, with the rival)
 
 World | player settles it | rival settles it | nobody | middle turn it goes | player wins when they have it
 --- | --- | --- | --- | --- | ---
-Pyrrha (rare) | 75% | 25% | 0% | 11 | 79%
-Skadi (rare) | 70% | 30% | 0% | 13 | 66%
-Aurelune (legendary) | 69% | 31% | 0% | 14 | 99%
+Pyrrha (rare) | 60% | 39% | 1% | 14 | 76%
+Skadi (rare) | 60% | 40% | 0% | 14 | 69%
+Aurelune (legendary) | 58% | 41% | 1% | 17 | 87%

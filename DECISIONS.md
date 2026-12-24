@@ -213,3 +213,7 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24: Space 4X *(my call)*: when the rival surveys, only a ping and a line show, so its survey never spoils a reveal. When it settles, a small clip plays in the corner and does not stop play.
 - 2026-12-24: Space 4X *(my call)*: worlds keep their given names, so the reveal ends on "settle it or not". Common worlds use the reveal scored 4.6; rare and legendary ones keep the reveal scored 5.0 unchanged.
 - 2026-12-24: Space 4X *(my call)*: the new worlds are Morrow (legendary, a broken moon raining metal), Helion (rare, a star that fills the sky) and Thalor (rare, waterspouts in a storm sea).
+- 2026-12-24: Space 4X *(my call)*, after a fresh reviewer played both games: the rival's Supply is shown, the world it wants is circled, and it sticks to the world it named. If you take that world first, the page says so.
+- 2026-12-24: Space 4X *(my call)*: what a world gives is shown beside its price on the map. On a phone there is room for one of the two, so it shows the price once you can pay and what it gives otherwise.
+- 2026-12-24: Space 4X *(my call)*: Skadi pays for every world you ever survey, before or after settling it, so there is no reward for putting off a survey.
+- 2026-12-24: Space 4X *(my call)*: teaser lines are dealt afresh within each kind of signal every game, so a line never gives a world away the second time.
