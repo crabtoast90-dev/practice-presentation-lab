@@ -83,13 +83,13 @@ export const healOf = (D, s, u, id, k) => attackOf(D, u, id).dmg[k] * powerOf(D,
 // paying for an attack, the moment it starts. Everything saved up for it is spent here
 export function pay(D, s, uid, id, target = null) {
   const u = unit(s, uid), a = attackOf(D, u, id), n = costOf(D, id, u), blood = bloodOf(D, u, id), b = boost(D, s, u, id), back = payback(D, s, u, id); u.focus -= n; u.hp -= blood; if (id === 'finisher') u.marks = 0;
-  s.atk = { uid, id, boost: b.x, own: b.own, pay: back, on: a.heal ? [] : a.all ? alive(s, 'foe').map((f) => f.uid) : [target], dealt: {}, kills: 0, blood, embers: 0, bless: 0, lastHp: 0, healed: 0, sum: 0, over: 0, perfects: 0, blessed: s.bless.left > 0, sure: u.sure, twice: u.twice }; u.sure = u.twice = 0; s.spill = 0;
+  s.atk = { uid, id, boost: b.x, own: b.own, pay: back, on: a.heal ? [] : a.all ? alive(s, 'foe').map((f) => f.uid) : [target], dealt: {}, kills: 0, blood, embers: 0, bless: 0, lastHp: 0, healed: 0, sum: 0, over: 0, perfects: 0, blessed: s.bless.left > 0, sure: u.sure, twice: a.heal || id === 'finisher' ? 0 : u.twice }; u.sure = 0; if (!a.heal && id !== 'finisher') u.twice = 0; s.spill = 0;
   if (back) u.pay = Math.round(back * s.R.payKeep); if (u.id === 'mage' && (a.kind === 'heavy' || a.kind === 'special')) { s.atk.embers = u.embers; u.embers = Math.floor(u.embers * s.R.emberKeep); } if (s.bless.left && !--s.bless.left) s.bless.n = 0; u.bold = 0; u.oil = 0; u.fresh = 0; return n || blood;
 }
 
 // what one landed press does; changes the fight and says what happened. Entries: { uid, dmg | heal, ... }
 export function landPress(D, s, uid, id, target, k, verdict) {
-  const u = unit(s, uid), a = attackOf(D, u, id), A = s.atk, M = D.mech, out = [], perfect = verdict === 'perfect' || !!A.sure, bonus = perfect ? (a.crit || D.perfectBonus) * (1 + s.R.perfect) : 1; out.focus = 0; if (perfect) A.perfects++;
+  const u = unit(s, uid), a = attackOf(D, u, id), A = s.atk, M = D.mech, out = [], perfect = verdict === 'perfect' || !!A.sure, bonus = perfect ? (a.crit || D.perfectBonus) * (1 + s.R.perfect) : 1; out.focus = 0; out.perfect = perfect; if (perfect) A.perfects++;
   if (a.kind === 'quick') out.focus += focus(D, s, u, quickFocus(D, a, k)); if (a.refund && perfect) out.focus += focus(D, s, u, a.refund);
   if (a.healWeak) { const w = alive(s, 'hero').reduce((x, h) => (h.hp / h.max < x.hp / x.max ? h : x)); out.weak = { uid: w.uid, n: mend(s, w, a.healWeak * powerOf(D, u, id, s.R.drill)) }; }
   if (a.heal) for (const h of alive(s, 'hero')) out.push({ uid: h.uid, heal: mend(s, h, healOf(D, s, u, id, k) * (perfect ? D.perfectBonus : 1)) });
@@ -98,7 +98,7 @@ export function landPress(D, s, uid, id, target, k, verdict) {
     const e = { uid: q, dmg: d, bounce, low, crit: !!a.crit && perfect, dead: f.hp <= 0, killed: was && f.hp <= 0, over: !was, back: k === a.at.length - 1 && A.pay > 0 };
     if (f.hp > 0 && a.crack && perfect && !f.crack) { f.crack = 1; f.ward = 0; e.cracked = true; }
     if (f.hp > 0 && a.ignite && perfect) { f.burn = D.burnTurns; f.burnFor = Math.round(f.burnFor + a.ignite * powerOf(D, u, id, s.R.drill) * s.R.fire); e.lit = true; }
-    if (f.hp > 0 && u.id === 'hunter' && perfect) { f.prey = Math.min(M.markMax, f.prey + 1 + (a.mark || 0) + (a.kind === 'quick' ? s.R.markQuick : 0)); e.prey = f.prey; } out.push(e);
+    if (f.hp > 0 && u.id === 'hunter' && perfect) { f.prey = Math.min(M.markMax, f.prey + (1 + (a.mark || 0)) * (a.kind === 'quick' ? 1 + s.R.markQuick : 1)); e.prey = f.prey; } out.push(e);
   }
   if (u.id === 'rogue') u.streak = Math.min(M.streakMax, u.streak + 1 + (perfect ? s.R.streak2 : 0));
   if (u.id === 'mage' && (a.late || []).includes(k)) { u.embers = Math.min(M.emberMax + s.R.emberMax, u.embers + 1 + (a.embers || 0)); out.ember = u.embers; }
@@ -118,15 +118,13 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
     if (f && f.hp > 0 && (a.stun || (a.kind === 'heavy' && winding(f)))) { if (f.steady && !winding(f)) out.steady = true; else { out.broke = winding(f); f.stun = 1; out.stun = true; } }
     const scale = D.counterScale[s.act || 0];
     if (s.R.wedge && a.kind === 'heavy') for (const q of A.on) { const o = unit(s, q); if (o.hp > 0 && !o.crack) { o.crack = 1; o.ward = 0; (out.cracked ??= []).push(q); } }
-    if (s.R.anvilhit) for (const q of [...(out.stun ? [target] : []), ...(out.stuns || [])]) if (unit(s, q).hp > 0) extra(unit(s, q), s.R.anvilhit * scale, 'anvil');
     if (a.all && a.kind === 'heavy') for (const o of alive(s, 'foe')) if (winding(o)) { o.stun = 1; (out.stuns ??= []).push(o.uid); }
+    if (s.R.anvilhit) for (const q of [...(out.stun ? [target] : []), ...(out.stuns || [])]) if (unit(s, q).hp > 0) extra(unit(s, q), s.R.anvilhit * scale, 'anvil');
     if (a.encore) for (let i = 0; i < a.encore; i++) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1), 'encore'); }
     const main = A.sum; if (a.spread) for (const o of alive(s, 'foe')) if (o !== f) extra(o, main * a.spread * (armoured(D, o) ? 0.5 : 1), 'splinter');
     if (s.R.bolt && a.kind === 'heavy') for (const o of alive(s, 'foe')) extra(o, s.R.bolt * scale * (1 + s.R.all), 'bolt');
-    s.fulls++; if (s.R.storm5 && s.fulls % 5 === 0) for (const o of alive(s, 'foe')) extra(o, s.R.storm5 * scale * (1 + s.R.all), 'bolt');
     if (s.R.streakQuick && u.id === 'rogue' && a.kind === 'quick' && u.streak >= 10) for (let i = 0; i < s.R.streakQuick; i++) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1), 'encore'); }
     if (s.R.assist && a.kind === 'heavy') { const l = alive(s, 'hero').filter((h) => h !== u), t = someFoe(); if (l.length && t) { const h = pickOf(s, l), q = h.slots.find((x) => D.attacks[x].kind === 'quick' && !D.attacks[x].heal); if (q) { extra(t, totalOn(D, s, h, q, t), 'assist'); out.assist = h.uid; } } }
-    if (s.R.blessHeal && A.blessed) heal(u, s.R.blessHeal);
     if (u.echo && !a.heal) { u.echo = 0; for (const [q, n] of Object.entries(A.dealt)) { const t = unit(s, q).hp > 0 ? unit(s, q) : someFoe(); if (t) extra(t, n * s.R.echo, 'echo'); } }
     { const twice = A.twice + (a.kind === 'quick' && A.perfects === a.at.length ? s.R.quickEcho : 0); if (twice) for (const [q, n] of Object.entries(A.dealt)) { const t = unit(s, q).hp > 0 ? unit(s, q) : someFoe(); if (t) extra(t, n * twice, 'again'); } }
     if (a.burn) { const t = someFoe(); if (t) burnOn(t, a.burn * P); } if (!u.lit && !a.heal) { u.lit = true; const t = f || a.all ? someFoe() : null; if (t) burnOn(t, s.R.lit); }
@@ -135,6 +133,10 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
     if (a.grow) { u.grow[id] = (u.grow[id] || 0) + 1; out.grow = u.grow[id]; } if (a.embolden) { for (const h of alive(s, 'hero')) h.bold = Math.max(h.bold, a.embolden); out.bold = true; }
     if (a.gift) for (const h of alive(s, 'hero')) if (h !== u) heal(h, A.blood * a.gift); if (D.heroes[u.id].blood) heal(u, (a.kind === 'quick' ? M.oathQuick * u.max : A.blood * M.oathBack) * (1 + s.R.oathHeal));
     if (a.again) { if (wasAgain) out.spent = true; else out.again = true; }
+  }
+  if (full) {
+    s.fulls++; if (s.R.storm5 && s.fulls % 5 === 0) for (const o of alive(s, 'foe')) extra(o, s.R.storm5 * D.counterScale[s.act || 0] * (1 + s.R.all), 'bolt');
+    if (s.R.blessHeal && A.blessed) heal(u, s.R.blessHeal);
   }
   if (!full && A.pay && done < a.at.length) { u.pay = A.pay; out.kept = true; } // the stored blow rides on the last press: missed before that, it stays with him
   if (!fin) { if (a.leech) heal(u, A.sum * a.leech); if (a.bounty && A.kills) { s.gold += a.bounty; out.bounty = a.bounty; focus(D, s, u, 2); } if (a.killAgain && A.kills && !wasAgain) out.again = true; if (a.killAgain && A.kills && wasAgain) out.spent = true; }
@@ -151,7 +153,7 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
 
 // ---- supplies: used on a hero's turn, without ending it
 export function useSupply(D, s, uid, i) {
-  const id = s.supplies[i], S = D.supplies[id], u = unit(s, uid), out = { id, hits: [], heals: [], stuns: [] }; if (!S || (S.oil && u.oil) || (S.wing && u.wing) || (S.chalk && u.sure) || (S.twice && u.twice)) return null; s.supplies.splice(i, 1); s.used.push(id);
+  const id = s.supplies[i], S = D.supplies[id], u = unit(s, uid), out = { id, hits: [], heals: [], stuns: [] }; if (!S || (S.oil && u.oil) || (S.wing && u.wing) || (S.chalk && u.sure) || (S.twice && u.twice) || (S.paint && alive(s, 'hero').every((h) => h.bold >= S.paint))) return null; s.supplies.splice(i, 1); s.used.push(id);
   if (S.healAll) for (const h of alive(s, 'hero')) out.heals.push({ uid: h.uid, n: mend(s, h, h.max * S.healAll) }); if (S.focus) for (const h of alive(s, 'hero')) focus(D, s, h, S.focus);
   if (S.blast) for (const f of alive(s, 'foe')) { hurt(D, s, f, S.blast); out.hits.push({ uid: f.uid, dmg: S.blast, killed: f.hp <= 0 }); if (f.hp > 0) { f.burn = D.burnTurns; f.burnFor = Math.max(f.burnFor || 0, Math.round(S.burn * s.R.fire)); } }
   if (S.block) s.block = Math.min(D.blockMax, s.block + S.block); if (S.oil) u.oil = S.oil; if (S.wing) u.wing = 1; if (S.chalk) u.sure = 1; if (S.twice) u.twice = S.twice; if (S.paint) for (const h of alive(s, 'hero')) h.bold = Math.max(h.bold, S.paint); if (S.acid) for (const f of alive(s, 'foe')) { f.crack = 1; f.ward = 0; }
@@ -175,7 +177,7 @@ export const planNow = (D, s, f) => ((f.plan?.heal && !ailing(s)) || (f.plan?.ra
 export function foeStart(D, s, uid) {
   const f = unit(s, uid), F = D.foes[f.id], out = { uid, plan: null }; s.turns++; f.ward = 0; f.news = false;
   if (f.burn) { if (!s.R.eternal) f.burn--; out.burn = hurt(D, s, f, f.burnFor); if (!f.burn) f.burnFor = 0; if (!f.hp) { out.dead = true; return out; } }
-  if (f.stun) { f.stun = 0; f.steady = 1; out.stunned = true; if (f.plan.charge) f.step += 2; else if (f.plan.big) f.step++; plan(D, s, f); f.next += F.delay * s.pace; return out; }
+  if (f.stun) { f.stun = 0; f.steady = 1; out.stunned = true; if (f.plan.charge) f.step += 2; else if (f.plan.big) f.step++; plan(D, s, f); f.next += F.delay * s.pace * f.fast; return out; }
   f.steady = 0; let p = f.plan;
   if (p.heal) { const t = ailing(s); p = t ? { ...p, target: t.uid } : smite(D, f); }
   if (p.raise) { const t = fallen(s); p = t ? { ...p, target: t.uid } : smite(D, f); }
@@ -187,11 +189,11 @@ export function foeBlow(D, s, uid, p, k, ms = null, w = s.w) {
   const f = unit(s, uid), M = D.mech, v = judge(D, ms, w, s.R.sharp), ok = landed(v), out = { verdict: v, hits: [], focus: 0 }; let share = v === 'perfect' ? D.guard.perfect : v === 'good' ? D.guard.good : D.guard.none;
   if (s.block && share) { s.block--; share = 0; out.blocked = true; } f.kept = k ? f.kept && v === 'perfect' : v === 'perfect'; if (ok) f.spiked = (f.spiked || 0) + 1;
   for (const h of p.all ? alive(s, 'hero') : [unit(s, p.target)]) {
-    const raw = p.dmg * f.power; let d = share ? Math.max(1, Math.round(raw * share)) : 0; if (d && h.skin) { h.skin = 0; d = 0; out.blocked = true; } if (d) hurt(D, s, h, d); const e = { uid: h.uid, dmg: d, dead: !h.hp, rose: !!h.rose }; h.rose = false;
+    const raw = p.dmg * f.power; let d = share ? Math.max(1, Math.round(raw * share)) : 0; let skin = false; if (d && h.skin) { h.skin--; d = 0; skin = true; } if (d) hurt(D, s, h, d); const e = { uid: h.uid, dmg: d, skin, dead: !h.hp, rose: !!h.rose }; h.rose = false;
     if (h.hp > 0) { const g = v === 'perfect' ? D.focus.perfectGuard : v === 'good' ? s.R.guardFocus : 0; if (g) out.focus = Math.max(out.focus, focus(D, s, h, g)); if (h.id === 'knight' && ok) { h.pay = Math.min(M.payMax, h.pay + (raw - d) * M.payback * (1 + s.R.payx)); e.pay = Math.round(h.pay); } if (d && !ok) breakStreak(s, h); if (v === 'perfect' && s.R.guardParty && h.id === 'knight' && !p.all) for (const x of alive(s, 'hero')) if (x !== h) focus(D, s, x, 1); if (d && s.R.thorn && h.id === 'paladin') f.thorns += d * s.R.thorn; }
     if (p.leech && d) { f.hp = Math.min(f.max, f.hp + Math.round(d * p.leech)); out.drank = true; } if (s.finishers && v === 'perfect') h.marks = Math.min(D.meter, h.marks + 1); out.hits.push(e);
   }
-  return out;
+  if (out.hits.length && out.hits.every((h) => h.skin)) out.blocked = true; return out;
 }
 // the enemy's turn is over. perfects = how many blows were guarded perfectly: each one is a blow of the counter-attack
 export function foeEnd(D, s, uid, p, perfects = 0) {
