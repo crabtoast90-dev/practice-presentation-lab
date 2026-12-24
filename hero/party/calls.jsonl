@@ -1,0 +1,57 @@
+{"out": "hero/party/rogue-heavy-a1", "note": "rogue heavy frames", "usd": 0.078251922, "usage": {"input_tokens": 1434, "output_text_tokens": 1862, "output_image_tokens": 1680, "cost": 0.078251922}, "secs": 20}
+{"out": "hero/party/mage-finisher-a1", "note": "mage finisher frames", "usd": 0.077595402, "usage": {"input_tokens": 1582, "output_text_tokens": 1758, "output_image_tokens": 1680, "cost": 0.077595402}, "secs": 21}
+{"out": "hero/party/rogue-finisher-a1", "note": "rogue finisher frames", "usd": 0.077166633, "usage": {"input_tokens": 1534, "output_text_tokens": 1719, "output_image_tokens": 1680, "cost": 0.077166633}, "secs": 21}
+{"out": "hero/party/knight-finisher-a1", "note": "knight finisher frames", "usd": 0.076720185, "usage": {"input_tokens": 1541, "output_text_tokens": 1667, "output_image_tokens": 1680, "cost": 0.076720185}, "secs": 24}
+{"out": "hero/party/mage-heal-a1", "note": "mage heal frames", "usd": 0.091227024, "usage": {"input_tokens": 1437, "output_text_tokens": 3332, "output_image_tokens": 1680, "cost": 0.091227024}, "secs": 32}
+{"out": "hero/party/knight-heavy-a1", "note": "knight heavy frames", "usd": 0.086014386, "usage": {"input_tokens": 1453, "output_text_tokens": 2738, "output_image_tokens": 1680, "cost": 0.086014386}, "secs": 32}
+{"out": "hero/party/sound/armour_2.mp3", "usd": 0.002, "note": "armour"}
+{"out": "hero/party/sound/bounce_2.mp3", "usd": 0.0016, "note": "bounce"}
+{"out": "hero/party/sound/bounce_3.mp3", "usd": 0.0016, "note": "bounce"}
+{"out": "hero/party/sound/bounce_1.mp3", "usd": 0.0016, "note": "bounce"}
+{"out": "hero/party/sound/armour_1.mp3", "usd": 0.002, "note": "armour"}
+{"out": "hero/party/sound/armour_3.mp3", "usd": 0.002, "note": "armour"}
+{"out": "hero/party/sound/slash_1.mp3", "usd": 0.0012, "note": "slash"}
+{"out": "hero/party/sound/slash_2.mp3", "usd": 0.0012, "note": "slash"}
+{"out": "hero/party/sound/slash_3.mp3", "usd": 0.0012, "note": "slash"}
+{"out": "hero/party/sound/stab_1.mp3", "usd": 0.001, "note": "stab"}
+{"out": "hero/party/sound/stab_2.mp3", "usd": 0.001, "note": "stab"}
+{"out": "hero/party/sound/stab_3.mp3", "usd": 0.001, "note": "stab"}
+{"out": "hero/party/sound/knives_1.mp3", "usd": 0.0016, "note": "knives"}
+{"out": "hero/party/sound/knives_2.mp3", "usd": 0.0016, "note": "knives"}
+{"out": "hero/party/sound/knives_3.mp3", "usd": 0.0016, "note": "knives"}
+{"out": "hero/party/sound/fire_1.mp3", "usd": 0.0018, "note": "fire"}
+{"out": "hero/party/sound/fire_2.mp3", "usd": 0.0018, "note": "fire"}
+{"out": "hero/party/sound/fire_3.mp3", "usd": 0.0018, "note": "fire"}
+{"out": "hero/party/sound/meteor_1.mp3", "usd": 0.004, "note": "meteor"}
+{"out": "hero/party/sound/meteor_2.mp3", "usd": 0.004, "note": "meteor"}
+{"out": "hero/party/sound/meteor_3.mp3", "usd": 0.004, "note": "meteor"}
+{"out": "hero/party/sound/stun_1.mp3", "usd": 0.002, "note": "stun"}
+{"out": "hero/party/sound/stun_2.mp3", "usd": 0.002, "note": "stun"}
+{"out": "hero/party/sound/stun_3.mp3", "usd": 0.002, "note": "stun"}
+{"out": "hero/party/sound/heal_1.mp3", "usd": 0.0028, "note": "heal"}
+{"out": "hero/party/sound/heal_2.mp3", "usd": 0.0028, "note": "heal"}
+{"out": "hero/party/sound/heal_3.mp3", "usd": 0.0028, "note": "heal"}
+{"out": "hero/party/sound/level_1.mp3", "usd": 0.0028, "note": "level"}
+{"out": "hero/party/sound/level_2.mp3", "usd": 0.0028, "note": "level"}
+{"out": "hero/party/sound/level_3.mp3", "usd": 0.0028, "note": "level"}
+{"out": "hero/party/sound/ready_1.mp3", "usd": 0.0024, "note": "ready"}
+{"out": "hero/party/sound/ready_2.mp3", "usd": 0.0024, "note": "ready"}
+{"out": "hero/party/sound/ready_3.mp3", "usd": 0.0024, "note": "ready"}
+{"out": "hero/party/sound/guard_1.mp3", "usd": 0.0012, "note": "guard"}
+{"out": "hero/party/sound/guard_2.mp3", "usd": 0.0012, "note": "guard"}
+{"out": "hero/party/sound/guard_3.mp3", "usd": 0.0012, "note": "guard"}
+{"out": "hero/party/sound/sting-knight_1.mp3", "usd": 0.006, "note": "sting-knight"}
+{"out": "hero/party/sound/sting-knight_2.mp3", "usd": 0.006, "note": "sting-knight"}
+{"out": "hero/party/sound/sting-knight_3.mp3", "usd": 0.006, "note": "sting-knight"}
+{"out": "hero/party/sound/sting-rogue_1.mp3", "usd": 0.006, "note": "sting-rogue"}
+{"out": "hero/party/sound/sting-rogue_2.mp3", "usd": 0.006, "note": "sting-rogue"}
+{"out": "hero/party/sound/sting-rogue_3.mp3", "usd": 0.006, "note": "sting-rogue"}
+{"out": "hero/party/sound/sting-mage_1.mp3", "usd": 0.006, "note": "sting-mage"}
+{"out": "hero/party/sound/sting-mage_2.mp3", "usd": 0.006, "note": "sting-mage"}
+{"out": "hero/party/sound/sting-mage_3.mp3", "usd": 0.006, "note": "sting-mage"}
+{"out": "hero/party/sound/bounce_2.mp3", "usd": 0.0016, "note": "bounce"}
+{"out": "hero/party/sound/stab_1.mp3", "usd": 0.001, "note": "stab"}
+{"out": "hero/party/sound/bounce_1.mp3", "usd": 0.0016, "note": "bounce"}
+{"out": "hero/party/sound/stab_2.mp3", "usd": 0.001, "note": "stab"}
+{"out": "hero/party/sound/bounce_3.mp3", "usd": 0.0016, "note": "bounce"}
+{"out": "hero/party/sound/stab_3.mp3", "usd": 0.001, "note": "stab"}

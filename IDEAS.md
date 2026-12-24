@@ -60,3 +60,11 @@ Orbit, out of scope for the combat toy:
 - Planet identity you can read at a glance (Brian): colour themes by build (red planets tend to be fire), and effects on a planet that show what its buildings changed, the way an enemy board in The Bazaar can be sized up quickly.
 - One shared health bar for each system instead of planets going dark (Brian's first lean, softened after version C). Worth a side by side if fights turn out to snowball.
 - Fights that end in a partial victory, on the map, without leaving it (Brian).
+
+Party (`party.html`), out of scope for the test:
+- A map of fights to choose between, elites and shops.
+- Positioning: a front and a back row, so an attack or a guard depends on where people stand.
+- A guard that answers back: a perfect guard starts a short counter string.
+- Two heroes sharing one string, each pressing for their own blows.
+- Enemies that bend the string you know: a frost that slows it, a parry that asks for one more press.
+- The more dangerous the string, the faster or stranger its rhythm, as a cursed reward.

@@ -535,5 +535,62 @@ date | service | what | credits | running credits
 2026-12-24 | fal | Wandering system, call 20: clip light-2 try 1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $5.20 · fal ~$57.62
 2026-12-24 | fal | Wandering system, call 21: clip thalor-1 try 2, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $5.60 · fal ~$58.02
 2026-12-24 | fal | Wandering system, call 22: clip morrow-3 try 2, 9 s (meta/muse-video-2/image-to-video) | $0.720 | this test $6.32 · fal ~$58.74
+2026-12-24 | fal | Timed-press party, call 1: rogue heavy frames (Nano Banana 3) | $0.078 | this test $0.08 · fal ~$52.50
+2026-12-24 | fal | Timed-press party, call 2: mage finisher frames (Nano Banana 3) | $0.078 | this test $0.16 · fal ~$52.58
+2026-12-24 | fal | Timed-press party, call 3: rogue finisher frames (Nano Banana 3) | $0.077 | this test $0.23 · fal ~$52.65
+2026-12-24 | fal | Timed-press party, call 4: knight finisher frames (Nano Banana 3) | $0.077 | this test $0.31 · fal ~$52.73
+2026-12-24 | fal | Timed-press party, call 5: mage heal frames (Nano Banana 3) | $0.091 | this test $0.40 · fal ~$52.82
+2026-12-24 | fal | Timed-press party, call 6: knight heavy frames (Nano Banana 3) | $0.086 | this test $0.49 · fal ~$52.91
+2026-12-24 | fal | Timed-press party, call 7: sound armour take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.49 · fal ~$52.91
+2026-12-24 | fal | Timed-press party, call 8: sound bounce take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.49 · fal ~$52.91
+2026-12-24 | fal | Timed-press party, call 9: sound bounce take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.49 · fal ~$52.91
+2026-12-24 | fal | Timed-press party, call 10: sound bounce take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.49 · fal ~$52.91
+2026-12-24 | fal | Timed-press party, call 11: sound armour take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.50 · fal ~$52.92
+2026-12-24 | fal | Timed-press party, call 12: sound armour take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.50 · fal ~$52.92
+2026-12-24 | fal | Timed-press party, call 13: sound slash take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.50 · fal ~$52.92
+2026-12-24 | fal | Timed-press party, call 14: sound slash take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.50 · fal ~$52.92
+2026-12-24 | fal | Timed-press party, call 15: sound slash take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.50 · fal ~$52.92
+2026-12-24 | fal | Timed-press party, call 16: sound stab take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.50 · fal ~$52.92
+2026-12-24 | fal | Timed-press party, call 17: sound stab take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.50 · fal ~$52.92
+2026-12-24 | fal | Timed-press party, call 18: sound stab take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.50 · fal ~$52.92
+2026-12-24 | fal | Timed-press party, call 19: sound knives take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.51 · fal ~$52.93
+2026-12-24 | fal | Timed-press party, call 20: sound knives take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.51 · fal ~$52.93
+2026-12-24 | fal | Timed-press party, call 21: sound knives take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.51 · fal ~$52.93
+2026-12-24 | fal | Timed-press party, call 22: sound fire take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.51 · fal ~$52.93
+2026-12-24 | fal | Timed-press party, call 23: sound fire take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.51 · fal ~$52.93
+2026-12-24 | fal | Timed-press party, call 24: sound fire take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0018 | this test $0.51 · fal ~$52.93
+2026-12-24 | fal | Timed-press party, call 25: sound meteor take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0040 | this test $0.52 · fal ~$52.94
+2026-12-24 | fal | Timed-press party, call 26: sound meteor take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0040 | this test $0.52 · fal ~$52.94
+2026-12-24 | fal | Timed-press party, call 27: sound meteor take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0040 | this test $0.53 · fal ~$52.95
+2026-12-24 | fal | Timed-press party, call 28: sound stun take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.53 · fal ~$52.95
+2026-12-24 | fal | Timed-press party, call 29: sound stun take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.53 · fal ~$52.95
+2026-12-24 | fal | Timed-press party, call 30: sound stun take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0020 | this test $0.53 · fal ~$52.95
+2026-12-24 | fal | Timed-press party, call 31: sound heal take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.54 · fal ~$52.96
+2026-12-24 | fal | Timed-press party, call 32: sound heal take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.54 · fal ~$52.96
+2026-12-24 | fal | Timed-press party, call 33: sound heal take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.54 · fal ~$52.96
+2026-12-24 | fal | Timed-press party, call 34: sound level take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.54 · fal ~$52.96
+2026-12-24 | fal | Timed-press party, call 35: sound level take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.55 · fal ~$52.97
+2026-12-24 | fal | Timed-press party, call 36: sound level take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0028 | this test $0.55 · fal ~$52.97
+2026-12-24 | fal | Timed-press party, call 37: sound ready take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.55 · fal ~$52.97
+2026-12-24 | fal | Timed-press party, call 38: sound ready take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.55 · fal ~$52.97
+2026-12-24 | fal | Timed-press party, call 39: sound ready take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0024 | this test $0.56 · fal ~$52.98
+2026-12-24 | fal | Timed-press party, call 40: sound guard take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.56 · fal ~$52.98
+2026-12-24 | fal | Timed-press party, call 41: sound guard take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.56 · fal ~$52.98
+2026-12-24 | fal | Timed-press party, call 42: sound guard take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0012 | this test $0.56 · fal ~$52.98
+2026-12-24 | fal | Timed-press party, call 43: sound sting-knight take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.57 · fal ~$52.99
+2026-12-24 | fal | Timed-press party, call 44: sound sting-knight take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.57 · fal ~$52.99
+2026-12-24 | fal | Timed-press party, call 45: sound sting-knight take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.58 · fal ~$53.00
+2026-12-24 | fal | Timed-press party, call 46: sound sting-rogue take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.58 · fal ~$53.00
+2026-12-24 | fal | Timed-press party, call 47: sound sting-rogue take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.59 · fal ~$53.01
+2026-12-24 | fal | Timed-press party, call 48: sound sting-rogue take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.60 · fal ~$53.02
+2026-12-24 | fal | Timed-press party, call 49: sound sting-mage take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.60 · fal ~$53.02
+2026-12-24 | fal | Timed-press party, call 50: sound sting-mage take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.61 · fal ~$53.03
+2026-12-24 | fal | Timed-press party, call 51: sound sting-mage take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0060 | this test $0.61 · fal ~$53.03
+2026-12-24 | fal | Timed-press party, call 52: sound bounce take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.62 · fal ~$53.04
+2026-12-24 | fal | Timed-press party, call 53: sound stab take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.62 · fal ~$53.04
+2026-12-24 | fal | Timed-press party, call 54: sound bounce take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.62 · fal ~$53.04
+2026-12-24 | fal | Timed-press party, call 55: sound stab take 2 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.62 · fal ~$53.04
+2026-12-24 | fal | Timed-press party, call 56: sound bounce take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0016 | this test $0.62 · fal ~$53.04
+2026-12-24 | fal | Timed-press party, call 57: sound stab take 3 (fal-ai/elevenlabs/sound-effects/v3) | $0.0010 | this test $0.62 · fal ~$53.04
 
-**Totals:** fal ~$58.74 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$75.80 plus the unpriced Atlas calls. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.
+**Totals:** fal ~$59.36 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$76.42 plus the unpriced Atlas calls. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.

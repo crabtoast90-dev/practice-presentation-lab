@@ -1,0 +1,98 @@
+[
+ {
+  "out": "hero/party/knight-heavy-a1",
+  "note": "knight heavy frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The frames are: 1 sword drawn far back low behind the body, knees bent; 2 a horizontal slash to the right, sword arm fully out, a white arc trailing the blade; 3 body turned the other way, sword wound up across the chest; 4 a rising backhand slash, sword finishing high to the upper right, white arc; 5 sword raised straight overhead in both hands, shield slung aside, standing tall; 6 leaping up, sword still overhead; 7 IMPACT: a huge two-handed chop driven down into the ground in front to the right, deep lunge, wide white crescent; 8 the chop held, cape settling. It is the very same character in every frame: a small knight in a steel great helm and plate armour, blue tabard and blue cape, a broad steel sword in one hand and a blue round shield on the other arm; same colours, same proportions and the same size in every cell. Facing RIGHT in every frame unless the frame says otherwise. Every grounded frame stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-knight.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/party/knight-finisher-a1",
+  "note": "knight finisher frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 16 frames on an even grid of 4 columns and 4 rows, read left to right, top to bottom. The frames are: row 1: 1 shield planted, head bowed; 2 sword lifted upright before the face in salute, blade starting to glow gold; 3 sword thrust straight up to the sky, blade blazing gold; 4 low charging stance, glowing sword pulled back. Row 2: 5 running charge to the right, shield in front; 6 a wide glowing gold slash to the right; 7 a second glowing slash the opposite way; 8 shield smashed forward to the right with a gold flash. Row 3: 9 crouched very low about to jump; 10 high leap, sword overhead in both hands, cape streaming; 11 at the top of the leap, blade huge and gold; 12 diving down, sword point first. Row 4: 13 IMPACT: sword driven into the ground in front, gold burst around the blade; 14 kneeling, both hands on the planted sword, cape blown up; 15 rising, sword pulled free; 16 sword on the shoulder, calm, back to the enemy. It is the very same character in every frame: a small knight in a steel great helm and plate armour, blue tabard and blue cape, a broad steel sword in one hand and a blue round shield on the other arm; same colours, same proportions and the same size in every cell. Facing RIGHT in every frame unless the frame says otherwise. Every grounded frame stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-knight.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 2048
+   }
+  }
+ },
+ {
+  "out": "hero/party/rogue-heavy-a1",
+  "note": "rogue heavy frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The frames are: 1 crouched very low, both daggers back, cape trailing; 2 a fast dash stab to the right with the right dagger, arm fully out; 3 a left-hand slash across, white streak; 4 spinning on one foot seen from behind, both daggers out, white ring streak; 5 a rising double slash, both arms flung up to the right; 6 a high kick to the right; 7 leaping, both daggers crossed overhead; 8 IMPACT: both daggers driven forward and down to the right in a deep lunge, crossed white streaks. It is the very same character in every frame: a small hooded woman rogue, blue hood, blue face mask and blue cape, black leather, brown braid, a steel dagger in each hand; same colours, same proportions and the same size in every cell. Facing RIGHT in every frame unless the frame says otherwise. Every grounded frame stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-rogue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/party/rogue-finisher-a1",
+  "note": "rogue finisher frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 16 frames on an even grid of 4 columns and 4 rows, read left to right, top to bottom. The frames are: row 1: 1 standing still, hood lowered over the eyes; 2 crossing both daggers before the face, a cold blue glint; 3 crouching like a runner at the start; 4 a blurred dash to the right, body almost flat, cape streaming. Row 2: 5 slash to the right, right arm fully out; 6 slash with the left arm the other way; 7 spinning slash seen from behind; 8 upward slash, one knee up. Row 3: 9 upside-down flip in the air, daggers out; 10 throwing both daggers downward from the air; 11 falling with one dagger held in both hands above the head; 12 IMPACT: landing in a very deep lunge, dagger driven forward, crossed blue-white streaks. Row 4: 13 skidding low on one knee facing right, one arm swept back; 14 standing up slowly; 15 spinning one dagger on a finger; 16 both daggers sheathed, arms crossed, calm. It is the very same character in every frame: a small hooded woman rogue, blue hood, blue face mask and blue cape, black leather, brown braid, a steel dagger in each hand; same colours, same proportions and the same size in every cell. Facing RIGHT in every frame unless the frame says otherwise. Every grounded frame stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-rogue.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 2048
+   }
+  }
+ },
+ {
+  "out": "hero/party/mage-heal-a1",
+  "note": "mage heal frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 8 frames on an even grid of 4 columns and 2 rows, read left to right, top to bottom. The frames are: 1 staff planted upright, eyes closed, free hand on the chest; 2 kneeling on one knee, both hands on the staff, a small warm orange glow at the crystal; 3 rising, free hand opened to the sky, small golden sparks around it; 4 both arms opened wide, staff in one hand, warm golden light around both hands, gentle smile; 5 the same open pose held, hat and robe lifted by the light; 6 spinning gently, robe flaring; 7 lowering the arms, light fading; 8 the reference stance. It is the very same character in every frame: a small woman mage with a wide blue wizard hat with a gold star, round glasses, long dark hair, a blue robe with gold trim, a wooden staff with a glowing orange crystal; same colours, same proportions and the same size in every cell. Facing RIGHT in every frame unless the frame says otherwise. Every grounded frame stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-mage.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 1024
+   }
+  }
+ },
+ {
+  "out": "hero/party/mage-finisher-a1",
+  "note": "mage finisher frames",
+  "input": {
+   "prompt": "Make a sprite sheet of the character in the reference image: exactly 16 frames on an even grid of 4 columns and 4 rows, read left to right, top to bottom. The frames are: row 1: 1 staff hugged close, head bowed under the hat; 2 staff struck on the ground, a ring of orange sparks at the feet; 3 rising off the ground, feet hanging, robe and hair lifted; 4 floating higher, staff held out to the side, eyes glowing orange. Row 2: 5 floating, a flick of the staff to the right with a burst of fire at the crystal; 6 floating, a flick with the free hand to the right, a small flame at the palm; 7 floating, spinning with the staff out, a ribbon of flame around; 8 floating, staff pointed straight up. Row 3: 9 both arms raised, a small fireball above the staff; 10 the same, a fireball as large as her head; 11 the same, a fireball as large as her body; 12 leaning far back, staff drawn behind with all her strength. Row 4: 13 RELEASE: staff swung hard forward and down to the right, body stretched out, orange burst at the crystal; 14 the same pose held, robe and hat blown back; 15 landing softly on her toes; 16 pushing her glasses up with one finger, calm. It is the very same character in every frame: a small woman mage with a wide blue wizard hat with a gold star, round glasses, long dark hair, a blue robe with gold trim, a wooden staff with a glowing orange crystal; same colours, same proportions and the same size in every cell. Facing RIGHT in every frame unless the frame says otherwise. Every grounded frame stands on the same ground line, each figure complete inside its own cell with clear empty space around it, nothing overlapping or cut off. Keep the reference's exact pixel-art style, proportions and palette: hard square pixels on one grid, crisp clusters, dark coloured outline, no anti-aliasing, no blur. Transparent background. No grid lines, no numbers, no text, no ground, no shadows.",
+   "image_urls": [
+    "file:hero/party/ref-mage.png"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "image_size": {
+    "width": 2048,
+    "height": 2048
+   }
+  }
+ }
+]

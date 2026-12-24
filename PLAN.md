@@ -163,3 +163,10 @@ Can he follow a fight between two orbiting systems, and does where he puts a pla
 - [x] **O3. Fresh viewers on every version,** and one more pass on the weakest version's notes. Before the pass, out of 24: A 11, B 6, C 7, D 17. After: A 18, B 18, C 20, D 17.
 - [x] **O4. Brian scored (Dec 23, 2026, Los Angeles):** how well he could follow it: A 3.4, B 3.7, C 4.3, D 4.5. Look 3.7. He picks C, "at faster planet orbit speed".
 - [x] **O5. 2x and 4x speed buttons,** asked for by Brian. C's slow moments keep their full length at every speed.
+
+## The timed-press party (Brian, 2026-12-24)
+Is choosing an attack, then landing its timed presses, fun with a party and short fights, and no song setting the pace? Page `party.html`; handoff `HANDOFF-party.md`.
+- [x] **T1. One party fight,** three against three, guard on a switch, timing setting.
+- [x] **T2. A three-fight run** with three rewards to pick from and a boss.
+- [ ] **T3. A fresh reviewer** reads it from recordings, and one more pass on the notes.
+- [ ] **T4. Brian scores** the single fight and the run, and answers his five questions.

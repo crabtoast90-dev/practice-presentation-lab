@@ -1,0 +1,18 @@
+{
+ "unit": "mage-heal",
+ "stand": 85,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "heal": {
+   "sheets": [
+    "hero/party/mage-heal-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 435.2,
+   "pitch": 5.12
+  }
+ }
+}

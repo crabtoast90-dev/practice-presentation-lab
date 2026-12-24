@@ -1,0 +1,18 @@
+{
+ "unit": "rogue-heavy",
+ "stand": 95,
+ "pixel": true,
+ "colours": 48,
+ "anims": {
+  "heavy": {
+   "sheets": [
+    "hero/party/rogue-heavy-a1.webp"
+   ],
+   "cols": 4,
+   "rows": 2,
+   "ms": 100,
+   "height": 380,
+   "pitch": 4
+  }
+ }
+}
