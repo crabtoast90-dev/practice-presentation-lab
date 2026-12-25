@@ -119,7 +119,7 @@ export const GAME = {
   ],
   bounceBy: 0.6, jumpBy: 0.36, // how hard a bounce and a jump of lightning hit, next to the press they came from
   trialBonus: { presses: 5, gold: 30 }, wellGold: 15, notAgain: 4, // a long attack at a one-try event pays extra; gold instead of healing nobody needs; stops before something you passed up is offered again
-  gold: { byAct: [1, 1.35, 1.7], start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35 },
+  gold: { byAct: [1, 1.35, 1.7], start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35, lesson: 60, lessonUp: 1.6 },
   blockMax: 6,          // blows that can be blocked ahead
   boonFights: 3,        // how many fights an event's gift lasts
   supplyChance: 0.4,    // how often a won fight finds one

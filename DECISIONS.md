@@ -350,3 +350,4 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - Probes show, read and reveal; only the system takes, fetches and fights. Small signs on the map say which of the two a place needs. *(my call)*
 - You choose your first planet out of three instead of a moon. *(my call)*
 - Five legendary worlds and the Heart are in every galaxy: three have rumours, two do not. *(my call)*
+- 2026-12-24: Three acts, late gold *(my call)*: two fresh players ended with hundreds of gold and nothing to want. Every shop now sells lessons: any attack you choose gains a rank, as often as you can pay, dearer each time.
