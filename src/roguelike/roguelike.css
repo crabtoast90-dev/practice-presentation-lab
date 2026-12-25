@@ -201,3 +201,4 @@ body.strike #party{opacity:.45;transition:opacity .2s}
 b.gold{color:var(--gold)}
 @media (max-aspect-ratio:11/10){.it .fxp{grid-column:1!important;grid-row:1/9;left:-4px;top:62px}}
 @media (max-height:480px) and (min-aspect-ratio:11/10){.nd.boss{width:78px;min-height:56px;border-width:3px}}
+@media (max-aspect-ratio:11/10){body:not(.busy) #hint{position:absolute;top:auto;bottom:calc(100% + 2px);font-size:19px;line-height:1.15}}
