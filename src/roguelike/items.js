@@ -41,6 +41,10 @@ export const RELICS = {
   bandage: { name: 'Bloody Bandage', what: 'A hero under half health hits 40% harder', wounded: 0.4 },
   weight: { name: 'Falling Anvil', what: 'An attack that stuns an enemy also hurts it for 110, more in later acts', anvilhit: 110 },
   medal: { name: 'Master\u2019s Medal', what: 'Mastered attacks hit 25% harder', masterx: 0.25 },
+  links: { name: 'Unbroken Chain', what: 'Every attack in a row your party lands in full adds 5% damage, up to 50%. A broken attack starts it over', links: 0.05 },
+  fuse: { name: 'Long Fuse', what: 'When a burning enemy dies, its fire jumps to every other enemy', fuse: 1 },
+  riposte: { name: 'Fencer\u2019s Pin', what: 'After a perfect guard, that hero\u2019s next attack hits 40% harder', riposte: 0.4 },
+  third: { name: 'Third Bell', what: 'Every third quick attack a hero lands in full hits three times as hard', third: 2 },
   // for one hero
   crest: { name: 'Dented Crest', hero: 'knight', what: 'Aldric\u2019s shield stores twice the Payback', payx: 1 },
   oath: { name: 'Sworn Gauntlet', hero: 'knight', what: 'Specials let Payback out too', payAll: 1 },
@@ -88,7 +92,7 @@ export const MULTIPLY = ['counter', 'gold', 'window', 'sharp', 'fire', 'healing'
 export const SUPPLIES = {
   draught: { name: 'Red Draught', what: 'Heals everyone by 30% of their health', healAll: 0.3 },
   salts: { name: 'Bright Salts', what: 'Everyone gains 2 Focus', focus: 2 },
-  pot: { name: 'Fire Pot', what: 'Hurts every enemy and sets them on fire', blast: 95, burn: 24 },
+  pot: { name: 'Fire Pot', what: 'Hurts every enemy and sets them on fire, more in later acts', blast: 95, burn: 24 },
   smoke: { name: 'Smoke Pellet', what: 'The next two blows on the party are blocked', block: 2 },
   oil: { name: 'Blade Oil', what: 'This hero\u2019s next attack hits 70% harder', oil: 0.7 },
   gong: { name: 'Hand Gong', what: 'Every enemy that is winding up loses its turn. If none is, the next one to act does', gong: true },
@@ -97,6 +101,9 @@ export const SUPPLIES = {
   echob: { name: 'Echo Bell', what: 'This hero\u2019s next attack, landed in full, happens again at half strength', twice: 0.5 },
   acid: { name: 'Acid Flask', what: 'Breaks every enemy\u2019s armour. They all take 25% more damage for the rest of the fight', acid: true },
   paint: { name: 'War Paint', what: 'Everyone\u2019s next attack hits 40% harder', paint: 0.4 },
+  storm: { name: 'Storm Jar', what: 'Lightning strikes every enemy hard, more in later acts', blast: 170, bolt: true },
+  rally: { name: 'Rally Flag', what: 'Your friends take their turns right after this hero', rally: true },
+  manual: { name: 'Old Manual', what: 'This hero\u2019s next attack, landed in full, counts as three toward its rank', lesson: 2 },
   ash: { name: 'Phoenix Ash', what: 'A fallen hero stands up with half health. If none has fallen, heals the weakest', ash: 0.5 },
 };
 
