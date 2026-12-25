@@ -17,6 +17,8 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - Thin: `public/` is close to the 1 GB the site may hold.
 - Thin: about 1,400 Energy is left over at the end of computer-played games; the Bastion is hardly built; Light wins least (9% of its games) although it fights as well as the others.
 - 2026-12-25, after Brian's playtest notes: Pathfinders take no orders and are three (`PROBES.path.count`, `flyAlone()`); `wish` in `game.js` stops the years when the world the system waits at can be paid for; Break Away and `EASE` are gone.
+- **The card at the end of a reveal** (`plate` in `reveal.js`, `#plate` in `style.css`, its lower part `after` and `fitPlate` in `main.js`): parts of it may only fade in, a part that moves counts as text that does not fit.
+- **Raiders on the way** (`beats`, `danger`, `through` in `game.js`): side 0 flies through raiders a trial fight beats; camps not met yet are judged by a stand-in of the same kind, kept for a year.
 - **Reveals** (`reveal.js`): one timing for every rarity, `plan(w)`: first landing 9.6 s, each further one 7.2 s later, the answer 2.4 s after the last. How many clips: `SHOWN` and `ONCE` in `worlds.js`. Nothing may show the rarity before `told`; the check looks (`--part=reveals`).
 - **Music:** `tools/galaxy4/music.py` writes all of `public/planets/sound/g4/` (parts a to d, endings e1 to e4 by number of landings). The picture follows the music's clock.
 - A test that sets a rumour's `clue` by hand must use 3: 1 and 2 need the ring's place too.

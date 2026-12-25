@@ -42,7 +42,7 @@ export const keyed = (t) => { for (const [re, k] of WORDS) { const m = re.exec(t
 const SHOW = { heat: 'burn', cold: 'armour', water: 'mending', light: 'charge', shadow: 'echo' };
 // What one element adds to a strike, in two words: "4 Burn". v: the number, worked out from its trait or from how it stands now.
 const REACH = { light: 'Charges neighbours', shadow: 'Echoes inward' }; // on a card it says whom it is for; in a fight only the word
-export const effect = (k, v, card = false) => `<span class="fx ${k}">${icon(k)}${k === 'light' || k === 'shadow' ? '' : fmt(v) + ' '}${key(SHOW[k], card ? REACH[k] : undefined)}${k === 'light' || k === 'shadow' ? (v ? ' ' + v : '') : ''}</span>`;
+export const effect = (k, v, card = false) => `<span class="fx ${k}">${icon(k, card ? KINDS[k].color : undefined)}${k === 'light' || k === 'shadow' ? '' : fmt(v) + ' '}${key(SHOW[k], card ? REACH[k] : undefined)}${k === 'light' || k === 'shadow' ? (v ? ' ' + v : '') : ''}</span>`;
 const a = (k) => `${/^[aeiou]/i.test(nameOf(k)) ? 'an' : 'a'} ${nameOf(k)} planet`;
 const RULES = {
   trophy: `All your planets strike ${pc(ONES.trophy)} harder for every fight you have won, before or after you found it`, crown: `Your outermost planet adds ${pc(ONES.crown)} of the Strike of all your other planets to its own`, thorn: `${pc(ONES.thorn)} of the damage your outermost planet takes goes back to whoever dealt it`, phoenix: `In every fight, the first planet you lose comes back at once with ${pc(ONES.phoenix)} of its Health`, bloom: `Every person born anywhere in your system brings ${ONES.bloom} Prestige and ${ONES.bloom} Science`, double: 'Every element and every resource you have counts as one more planet of its kind towards its bonuses',
@@ -73,6 +73,8 @@ export function power(t) {
 export const emblem = (t) => (t.type === 'one' ? '<svg viewBox="0 0 100 100"><path d="M50 4 61 36 95 37 68 57 78 90 50 70 22 90 32 57 5 37 39 36Z" fill="currentColor"/></svg>' : (t.type === 'eco' ? Object.keys(t.earn).map((k) => icon(k, COLORS[k])) : t.el.map((k) => icon(k, KINDS[k].color))).slice(0, 5).join(''));
 export const traitTag = (t) => (t.type === 'one' ? '<b class="tt one">Unique</b>' : t.type === 'eco' ? `<b class="tt eco">Earns${t.rare ? ', rare' : ''}</b>` : `<b class="tt war">Fights${t.rare ? ', rare' : ''}</b>`);
 export const traitWords = (w, i) => traitLine(w.traits[i][2]);
+// What a trait does besides its plain numbers: the part that makes a rare one rare.
+export const traitMore = (t) => (t.type === 'eco' ? traitLine(t).replace(/^.*? a year\.\s*/, '') : (/<span class="fxm">(.*)<\/span>$/.exec(traitLine(t))?.[1] ?? '') && /<span class="fxm">(.*)<\/span>$/.exec(traitLine(t))[1] + '.');
 export const traitRows = (w) => `<dl class="tr">${w.traits.map(([n, , t]) => `<dt>${traitTag(t)} ${n}</dt><dd>${traitLine(t)}</dd>`).join('')}</dl>`;
 // The six rings as six small bars, inside to outside, with the ones of a climate lit.
 export const homeRings = (c) => (c ? `<span class="hr" aria-hidden="true">${RINGS.map((q) => `<i class="${q.zone === c ? 'on' : ''}" style="--z:${ZONES[q.zone].color}"></i>`).join('')}</span>` : '');

@@ -11,12 +11,12 @@ export const HTML = `<section id="reveal" hidden>
   <div id="film"><div id="under"></div><div id="vids"></div><div id="shade"></div></div>
   <div id="flash"></div>
   <div id="signal"><span></span></div>
-  <div id="title"><p id="type"></p><div id="traits"></div></div>
+  <div id="title"><p id="type"></p></div>
   <div id="stamp" aria-live="polite"><i class="rib"></i><b></b><span></span><div class="pow"></div><em></em></div>
   <p id="hint">Drag to spin the world</p>
   <p id="onward">Click to go on</p>
   <button id="skip">Skip</button>
-  <div id="after" hidden></div>
+  <article id="plate" hidden><header></header><div class="mid"></div><div id="after" hidden></div></article>
 </section>`;
 // Only one world in five hums under its reveal, always the same ones. The others leave the room to the music and the hits.
 export const hums = (id) => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 9973; return h % 5 === 0; };
@@ -26,6 +26,8 @@ export const BAR = 2.4;
 export function plan(w) { const n = w.clips.length, hits = w.clips.map((_, i) => BAR * (4 + 3 * i)), cuts = hits.map((h) => h - 2 * BAR), drop = hits[n - 1]; return { a: 2.1, l: cuts[0], light: 2.7, breath: .5, hits, cuts, drop, told: drop + BAR, end: drop + BAR + 3 }; }
 // One piece for each element, one for each pair, one for the world that has them all.
 export const tuneOf = (w) => (w.kinds.length > 2 ? 'heart' : Object.keys(KINDS).filter((k) => w.kinds.includes(k)).join('-'));
+// The colour a world has from space, from its small picture: the bright part of it, made deep enough to read white words on.
+const hues = {}; const hue = (id) => (hues[id] ??= new Promise((done) => { const im = new Image(); im.onerror = () => done('#3a3d4d'); im.onload = () => { const c = document.createElement('canvas'), n = c.width = c.height = 24, x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data; let a = 0, b = 0, g = 0, s = 0; for (let i = 0; i < d.length; i += 4) { const hi = Math.max(d[i], d[i + 1], d[i + 2]), lo = Math.min(d[i], d[i + 1], d[i + 2]), q = d[i + 3] / 255 * hi * (.15 + (hi - lo) / (hi + 1)); a += d[i] * q; g += d[i + 1] * q; b += d[i + 2] * q; s += q; } if (!s) return done('#3a3d4d'); const m = 150 / Math.max(a, g, b); done(`rgb(${[a, g, b].map((v) => Math.round(v * m))})`); }; im.src = `./space/discs/${id}.webp`; }));
 export const partsOf = (w) => [...'abcd'.slice(0, w.clips.length), `e${w.clips.length}`].map((p) => `g4/${tuneOf(w)}-${p}`);
 
 // onEnd(w): the reveal is over and #after should be filled. Everything else is driven by tick(dt).
@@ -39,7 +41,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
   function play(w, x, y) {
     drag = { yaw: 0, lat: 0, vy: 0, vl: 0, on: false }; const P = plan(w), clips = clipLoad(w), planet = stage.setPlanet(w);
     R = { w, P, clips, planet, t: -1.5, x: x / innerWidth - .5, y: .5 - y / innerHeight, did: {}, snd: {}, wait: 0, hum: hums(w.id), parts: partsOf(w), heard: 0 };
-    document.body.dataset.rarity = 'unknown'; $('#reveal').hidden = false; $('#after').hidden = true; $('#skip').hidden = false; $('#traits').innerHTML = ''; $('#title').className = ''; $('#stamp').className = ''; $('#type').textContent = w.type; $('#onward').className = ''; $('#onward').textContent = ''; $('#skip').textContent = 'Skip'; $('#hint').className = ''; $('#film').className = ''; $('#vids').replaceChildren(...clips.map((c) => c.v)); $('#signal').className = 'on'; $('#signal').style.cssText = `left:${x}px;top:${y}px`; $('#skip').focus({ preventScroll: true });
+    document.body.dataset.rarity = 'unknown'; $('#reveal').hidden = false; $('#after').hidden = true; $('#plate').hidden = true; $('#skip').hidden = false; $('#title').className = ''; $('#stamp').className = ''; $('#type').textContent = w.type; $('#onward').className = ''; $('#onward').textContent = ''; $('#skip').textContent = 'Skip'; $('#hint').className = ''; $('#film').className = ''; $('#vids').replaceChildren(...clips.map((c) => c.v)); $('#signal').className = 'on'; $('#signal').style.cssText = `left:${x}px;top:${y}px`; $('#skip').focus({ preventScroll: true });
     sound.any('survey', { gain: .5 }); [`amb-${w.amb}`, ...clips.map((c) => c.c.snd ?? c.c.src).filter((k) => OWN.has(k)).map((k) => `clip-${k}`)].forEach((n) => sound.ctx && sound.load(n)); if (sound.ctx) { const me = R; Promise.all(R.parts.map((n) => sound.load(n))).then(() => { me.heard = 1; }); } else R.heard = 1;
   }
   // The whole piece is laid out at once: the opening, one part for each further landing, and the ending that fits how many there were.
@@ -47,9 +49,12 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
   const quiet = (d) => { R.hushed = true; R.snd.music?.forEach((h) => h.stop(d)); };
   const flash = (c) => { if (still) return; const f = $('#flash'); f.className = ''; void f.offsetWidth; f.className = c; };
   const once = (k, f) => { if (!R.did[k]) { R.did[k] = 1; f(); } };
-  const traitRow = (i, big) => { const [n, d] = R.w.traits[i], e = document.createElement('div'); e.className = 'trait' + (big ? ' last' : ''); e.innerHTML = `<b>${n}</b> ${traitTag(R.w.traits[i][2])}<span>${d}</span><em>${traitWords(R.w, i)}</em>`; $('#traits').append(e); requestAnimationFrame(() => e.classList.add('in')); };
-  // Every reveal ends by saying what was found: how rare it is, large, and what kind of world under it.
-  const kind = (w) => { $('#type').innerHTML = `<i>${RARITY[w.rarity]} world</i>${w.name}<small>${res(w)} ${kinds(w)}</small>${w.climate ? `<small class="hm">${homeLine(w.climate)}</small>` : ''}`; };
+  // Every reveal ends on the world's card (Brian's drawing, 2026-12-25): how rare it is, its name and what it is good for on top, its home, a box for each trait, and what to do about it (#after, filled by main.js). The top takes the colour of the world itself.
+  const plate = (w) => {
+    const p = $('#plate'); p.className = w.rarity + ` n${w.traits.length}`; p.style.setProperty('--w', '#3a3d4d'); hue(w.id).then((c) => { if (R?.w === w) p.style.setProperty('--w', c); });
+    $('header', p).innerHTML = `<i>${RARITY[w.rarity]} world</i><h2>${w.name}</h2><p>${res(w)} ${kinds(w)}</p>`;
+    $('.mid', p).innerHTML = `${w.climate ? `<p class="hm">${homeLine(w.climate)}</p>` : ''}${w.traits.map(([n, d, t], k) => `<section class="${t.type}${t.rare ? ' rare' : ''}" style="--i:${k}"><h3>${n}</h3>${traitTag(t)}<p class="lore">${d}</p><div class="what">${traitWords(w, k)}</div></section>`).join('')}`; p.hidden = false;
+  };
   // A trait lands, without a large sign over the picture (Brian): a ribbon saying how rare it is, its name, its number counting up, how that measures against a common trait, and what it does.
   const stamp = (i, big) => {
     const [n, d, tr] = R.w.traits[i], s = $('#stamp'), p = power(tr), one = tr.type === 'one', rare = one ? 'legendary' : tr.rare ? 'rare' : 'common', me = R; s.className = ''; s.dataset.r = rare; s.style.setProperty('--k', p.color);
@@ -68,10 +73,10 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     if (before < 0 && t >= 0 && !R.finished && (!planet.ready || (R.wait < 20 && !(R.heard && clips.every((c) => c.ok))))) { R.wait += dt; t = Math.min(-0.001, before + dt * .001); } // the light holds until its world is drawn and its film and music are here; after that nothing waits
     // The last trait stays, over the last picture of its clip, until somebody presses.
     const stay = P.told + .02; if (!R.finished && !R.go && t >= stay) { t = stay; once('stay', () => { $('#onward').className = 'on'; $('#skip').textContent = 'Go on ▶'; }); }
-    R.t = t; const over = R.finished || R.did.orbit, leg = over && w.rarity === 'legendary', sizeEnd = stage.portrait ? (leg ? .52 : over && !w.globe.ring ? .76 : .6) : w.globe.ring ? .47 : .78;
+    R.t = t; const over = R.finished || R.did.orbit, leg = over && w.rarity === 'legendary', band = over && stage.portrait ? $('#plate').offsetTop / innerHeight : 0, sizeEnd = band ? Math.min(w.globe.ring ? .5 : .76, band * innerHeight * (w.globe.ring ? .62 : .86) / innerWidth) : stage.portrait ? (leg ? .52 : over && !w.globe.ring ? .76 : .6) : w.globe.ring ? .47 : .78;
     once('sig', () => sound.any('signal', { gain: .5 }));
     if (t >= 0) once('arr', () => { $('#signal').className = ''; $('#sky').hidden = true; sound.any('arrive', { gain: .4, offset: 2.4 }); if (!R.finished) score(); });
-    if (t >= P.a) once('light', () => { $('#title').classList.add('type'); $('#hint').classList.add('on'); amb(.4, 2.5); });
+    if (t >= P.a && !R.finished) once('light', () => { $('#title').classList.add('type'); $('#hint').classList.add('on'); amb(.4, 2.5); });
     if (!R.finished) {
       for (let i = 0; i < n; i++) { const s = P.cuts[i], hit = P.hits[i], F = $('#film'); if (t >= s - LEAD && clips.every((c) => c.ok)) once('roll' + i, () => roll(i)); if (t >= s) once('clip' + i, () => { F.className = 'on cut'; $('#title').classList.remove('type'); $('#hint').className = ''; $('#stamp').className = ''; showClip(i); requestAnimationFrame(() => F.classList.remove('cut')); if (i) flash('more'); R.snd.clip?.stop?.(.4); const own = OWN.has(clips[i].c.snd ?? clips[i].c.src) && (R.hum || clips[i].c.src === (clips[i].c.snd ?? clips[i].c.src)); if (own) R.snd.amb?.level?.(.12, .6); if (own) sound.play(`clip-${clips[i].c.snd ?? clips[i].c.src}`, { gain: .4, fade: .25 }).then((h) => { if (R === me && !me.finished) R.snd.clip = h; else h?.stop(.1); }); });
         if (t >= hit - P.breath) once('breath' + i, () => { F.classList.add('held'); clips[i].v.pause(); R.snd.clip?.stop?.(.25); R.snd.amb?.level?.(0, .3); });
@@ -79,7 +84,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
         if (t >= hit) once('drop' + i, () => { if (R.zero != null) { R.dropErr = Math.max(R.dropErr ?? 0, Math.abs(sound.ctx.currentTime - R.zero - hit)); R.dropDt = dt; } F.classList.remove('held'); F.classList.add('lit'); stamp(clips[i].c.trait, i > 0); if (R.zero == null) sound.any('stamp', { gain: .6 }); flash('go'); if (navigator.vibrate && i) navigator.vibrate(30 * i); });
         if (t >= hit + BAR * .45) once('ask' + i, () => F.classList.add('ask')); } // the held breath: does another one follow?
       if (t >= P.told) once('told', () => { document.body.dataset.rarity = w.rarity; $('#film').classList.remove('ask'); $('#film').classList.add('told'); $('#onward').innerHTML = `<b>${RARITY[w.rarity]} world</b><span>Click to go on</span>`; $('#onward').className = R.did.stay ? 'on' : 'told'; });
-      if (t > stay) once('orbit', () => { $('#onward').className = ''; R.snd.clip?.stop?.(.8); $('#film').className = ''; $('#stamp').className = ''; $('#title').classList.add('type', 'final'); kind(w); R.snd.amb?.level?.(.35, 1.5); w.traits.forEach((_, i) => traitRow(i, w.rarity !== 'common' && i === clips[n - 1].c.trait)); planet.pulse = 1; });
+      if (t > stay) once('orbit', () => { $('#onward').className = ''; R.snd.clip?.stop?.(.8); $('#film').className = ''; $('#stamp').className = ''; R.snd.amb?.level?.(.35, 1.5); planet.pulse = 1; finish(); });
     }
     if (t >= P.end && !R.finished) finish();
     // Camera and star
@@ -90,7 +95,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     if (!drag.on) { drag.yaw += drag.vy * dt; drag.lat += drag.vl * dt; const f = Math.exp(-dt * 2.4); drag.vy *= f; drag.vl *= f; }
     drag.lat = clamp(drag.lat, -75 - lat, 75 - lat); planet.pulse *= Math.exp(-dt * .8); const A = (az + drag.yaw) * RAD, B = (lat + drag.lat) * RAD, c = stage.camera; c.position.set(Math.sin(A) * Math.cos(B) * dist, Math.sin(B) * dist, Math.cos(A) * Math.cos(B) * dist); c.lookAt(0, 0, 0);
     const sa = ((done ? az - (R.spinT ?? 0) * .6 : az) + sunA) * RAD, el = mix(4, 13, sweep) * RAD; stage.sun.set(Math.sin(sa) * Math.cos(el), Math.sin(el), Math.cos(sa) * Math.cos(el));
-    const m = 1 - Math.pow(1 - clamp((t + 1.1) / (P.a * .7 + 1.1)), 3), side = ss(P.a, P.l, tt) * (done || t < P.l ? 1 : 0), sx = stage.portrait ? 0 : (w.globe.ring ? .19 : .14) * side, sy = stage.portrait ? (leg ? .26 : .2) * side : 0; stage.offset.set(mix(R.x, sx, m), mix(R.y, sy, m));
+    const m = 1 - Math.pow(1 - clamp((t + 1.1) / (P.a * .7 + 1.1)), 3), side = ss(P.a, P.l, tt) * (done || t < P.l ? 1 : 0), sx = stage.portrait ? 0 : (w.globe.ring ? .19 : .14) * side, sy = band ? .5 - band / 2 : stage.portrait ? (leg ? .26 : .2) * side : 0; stage.offset.set(mix(R.x, sx, m), mix(R.y, sy, m));
     const pt = stage.point, vis = 1 - ss(.0, .5, e * 1.25); pt.visible = vis > .001; if (pt.visible) { pt.position.set(0, 0, 0); const flick = 1 + .12 * Math.sin(t * 9) * (t < 0 ? 1 : .3); pt.scale.setScalar(dist * mix(.012, .06, ss(-1.5, .2, t)) * flick * (t < -1.4 ? .6 : 1)); pt.material.opacity = vis; pt.material.color.setScalar(mix(1.2, 3, ss(-1.5, 0, t))); }
     planet.root.visible = t >= 0 && planet.ready; if (!stage.portrait) { c.updateMatrixWorld(); const top = innerHeight < 520 ? 2 : .4; for (const q of planet.moons) { q.getWorldPosition(V).project(c); const X = V.x + stage.offset.x * 2, hide = tt > P.a && V.z < 1 ? (1 - ss(-.28, -.12, X)) * (1 - ss(top, top + .15, V.y)) : 0; q.scale.setScalar(Math.max(.0001, q.userData.r * (1 - hide))); } } // no moon hangs behind the words
     // Every world gets the rising star of the second map (scored 4.6), whatever it is worth: a different light would tell.
@@ -100,7 +105,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
   const onward = () => { if (!R || R.finished || !R.did.stay) return false; R.go = true; return true; };
   function finish(skipped = false) {
     if (!R || R.finished) return; const { w, P, clips } = R; R.finished = true; R.skipped = skipped; if (skipped) { R.t = Math.max(R.t, P.end); R.snd.clip?.stop?.(.3); quiet(1); }
-    document.body.dataset.rarity = w.rarity; $('#sky').hidden = true; $('#signal').className = ''; $('#film').className = ''; $('#stamp').className = ''; $('#hint').className = 'on'; kind(w); $('#title').className = 'type final'; if ($('#traits').children.length < w.traits.length) { $('#traits').innerHTML = ''; w.traits.forEach((_, i) => traitRow(i, w.rarity !== 'common' && i === (w.clips?.at(-1)?.trait ?? w.traits.length - 1))); }
+    document.body.dataset.rarity = w.rarity; $('#sky').hidden = true; $('#signal').className = ''; $('#film').className = ''; $('#stamp').className = ''; $('#hint').className = 'on'; $('#title').className = ''; plate(w);
     if (!R.snd.amb && R.hum) once('light', () => amb(.4, 1.5)); else R.snd.amb?.level?.(.4, 1);
     $('#skip').hidden = true; $('#onward').className = ''; clips.forEach((c) => c.v.pause()); $('#after').hidden = false; onEnd(w);
   }
@@ -122,6 +127,6 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
   $('#skip').onclick = () => onward() || finish(true);
   document.addEventListener('visibilitychange', () => { R?.clips.forEach((c) => { if (document.hidden) { c.was = !c.v.paused; c.v.pause(); } else if (c.was) c.v.play().catch(() => {}); }); });
   // For looking at the lettering alone, over the still of its clip, without waiting for any footage (?test only).
-  const peek = (w, i) => { R = { w, clips: [], snd: {} }; $('#reveal').hidden = false; $('#after').hidden = true; $('#signal').className = ''; $('#film').className = 'on'; const src = w.clips?.find((c) => c.trait === i)?.src; $('#vids').style.background = `url(./planets/clips/${src}.jpg) center/cover`; stamp(i, i === w.traits.length - 1 && w.rarity !== 'common'); };
+  const peek = (w, i) => { R = { w, clips: [], snd: {} }; $('#reveal').hidden = false; $('#after').hidden = true; $('#plate').hidden = true; $('#signal').className = ''; $('#film').className = 'on'; const src = w.clips?.find((c) => c.trait === i)?.src; $('#vids').style.background = `url(./planets/clips/${src}.jpg) center/cover`; stamp(i, i === w.traits.length - 1 && w.rarity !== 'common'); };
   return { onward, play, peek, tick, finish, portrait, close, get now() { return R; } };
 }
