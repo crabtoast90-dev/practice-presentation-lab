@@ -29,5 +29,8 @@ src/roguelike: numbers data.js, attacks.js, items.js, events.js, foes.js; rules 
 Look at any moment: roguelike.html?test&seed=8&hero=paladin&act=3&layer=4&friends=priest,mage&relics=fifth&supplies=pot&learn=star
 One event: roguelike.html?test&event=wagon. Everything in the game as one readable list: `node tools/roguelike/content.mjs` writes CONTENT-roguelike.md (run it after any content change). Drawing money is as good as spent: $8.83 of $10, the tool stops at $9.
 
+## The slower progression (roguelike-slow.html)
+Same code; `src/roguelike/slow.js` holds every number that differs and lays them over data.js when the page sets `window.SLOW`. The scored page never loads them (its automatic runs gave the same results before and after). The rule: only a hero with an empty place is offered an attack, so nothing is replaced. Places: 4, 5, 6 by act, the new one opens when a boss falls. Attacks come from elites, bosses, one marked layer of fights an act ("Teaches" on the map), one a shop, some events. Its run is saved apart from the scored version's. `npm run roguelike-sim -- --slow --no-rewards` writes BALANCE-roguelike-slow.md; `npm run check -- --only=roguelike-slow` (same parts).
+
 ## Still to do
-Brian plays and scores it (R10 in PLAN.md). Not checked by anyone: timing in the hands, the sound, a real phone.
+Brian scored the three acts (4.6, then 3.8). Next: he tries the slower version (R11), then co-op for two (R12), which needs his calls first.

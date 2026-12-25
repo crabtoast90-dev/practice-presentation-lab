@@ -5,6 +5,8 @@ import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { GAME as D } from '../src/roguelike/data.js';
 import { SKILL, playRun, rank, sensible } from '../src/roguelike/players.js';
 import { costOf } from '../src/roguelike/sim.js';
+import { slowDown } from '../src/roguelike/slow.js';
+const SLOW = process.argv.includes('--slow'); if (SLOW) slowDown(D); // the slower progression -> BALANCE-roguelike-slow.md
 const kindOf = (id) => (id === 'finisher' ? 'finisher' : D.attacks[id].kind);
 const HABIT = { spend: (k) => k !== 'quick', heavy: (k) => k === 'heavy', special: (k) => k === 'special', quick: (k) => k === 'quick' };
 if (!isMainThread) parentPort.on('message', ({ i, hero, sk, from, n, o = {}, habit, look }) => {
@@ -16,14 +18,14 @@ if (!isMainThread) parentPort.on('message', ({ i, hero, sk, from, n, o = {}, hab
   parentPort.postMessage({ i, runs, c });
 });
 else {
-  const Q = process.argv.includes('--quick'), W = Array.from({ length: Math.max(1, cpus().length - 1) }, () => new Worker(new URL(import.meta.url))), wait = new Map(), queue = []; let id = 0;
+  const Q = process.argv.includes('--quick'), W = Array.from({ length: Math.max(1, cpus().length - 1) }, () => new Worker(new URL(import.meta.url), { argv: process.argv.slice(2) })), wait = new Map(), queue = []; let id = 0;
   const feed = (w) => { const j = queue.shift(); if (j) { w.busy = true; w.postMessage(j); } else w.busy = false; }; for (const w of W) { w.on('message', (m) => { wait.get(m.i)(m); wait.delete(m.i); feed(w); }); w.on('error', (e) => { console.error(e); process.exit(1); }); }
   const job = (j) => new Promise((ok) => { const i = ++id; wait.set(i, ok); queue.push({ ...j, i }); for (const w of W) if (!w.busy) feed(w); });
   const many = async (sk, n, x = {}, hs = D.order) => (await Promise.all(hs.flatMap((hero) => Array.from({ length: Math.ceil(n / 25) }, (_, b) => job({ hero, sk, from: b * 25 + 1, n: Math.min(25, n - b * 25), ...x }).then((m) => m.runs.map((r) => ({ ...r, hero }))))))).flat();
   const N = Q ? 25 : 150, out = [], say = (l = '') => out.push(l), avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0), pc = (x) => `${Math.round(100 * x)}%`, H = (h) => D.heroes[h].name, nm = (x) => (D.relics[x] || D.attacks[x]).name, act = (R, n) => pc(avg(R.map((r) => +(r.acts >= n)))), prog = (R) => avg(R.map((r) => r.acts)) / 3, minutes = (t) => (t.act + t.guard + t.watch + t.think) / 60000;
   const who = { flawless: 'Never misses, every press perfect', perfect: 'Never misses, half the presses perfect', good: 'Lands 88%', twothirds: 'Lands two thirds', half: 'Lands half' }, R = {};
   await Promise.all(Object.keys(who).map(async (k) => { R[k] = await many(k, k === 'half' ? 25 : N); }));
-  say('# The three acts: what the automatic players found'); say(); say(`Written by \`npm run roguelike-sim\` (${N} runs per starting hero and player). These numbers show where the game may be hollow or unfair. They do not show that it is fun, and no script can feel the timing.`);
+  say(SLOW ? '# The three acts, slower progression: what the automatic players found' : '# The three acts: what the automatic players found'); say(); say(`Written by \`npm run roguelike-sim\` (${N} runs per starting hero and player). These numbers show where the game may be hollow or unfair. They do not show that it is fun, and no script can feel the timing.`);
   say(); say('## Danger'); say(); say('| Player | Act one beaten | Act two beaten | Whole run won | ' + D.order.map((h) => `Starting as ${H(h)}`).join(' | ') + ' |'); say('|---|---|---|---|' + D.order.map(() => '---|').join(''));
   for (const k in who) say(`| ${who[k]} | ${act(R[k], 1)} | ${act(R[k], 2)} | ${act(R[k], 3)} | ${D.order.map((h) => { const r = R[k].filter((x) => x.hero === h); return `${act(r, 1)} then ${act(r, 3)}`; }).join(' | ')} |`);
   say(); say('The hero columns read: act one beaten, then the whole run won.');
@@ -42,5 +44,5 @@ else {
     rows.sort((a, b) => b[1] - a[1]); for (const [t, l] of [['Relics', rows.filter(([x]) => x.startsWith('relic'))], ['Attacks', rows.filter(([x]) => x.startsWith('attack'))]]) { say(`**${t}:** ` + l.map(([x, v]) => `${x.startsWith('attack') ? `${D.attacks[x.slice(7)].name} (${H(D.attacks[x.slice(7)].hero)})` : D.relics[x.slice(6)].name} ${v >= 0 ? '+' : ''}${Math.round(100 * v)}`).join(', ') + '.'); say(); }
     say('| Always prefers | Whole run won |'); say('|---|---|'); for (const [t, o] of [['A new attack over practising', { prefer: 'attack' }], ['Practising over a new attack', { prefer: 'rank' }], ['Anything, at random', { luck: true }]]) say(`| ${t} | ${act(await many('good', Q ? 15 : 60, { o }), 3)} |`); }
   say(); say('## Length'); say(); for (const k of ['perfect', 'good']) { const r = R[k].filter((x) => x.won), f = avg(r.map((x) => x.fights.reduce((a, q) => a + minutes(q.t), 0))); if (r.length) say(`- ${who[k]}: a won run is ${avg(r.map((x) => x.fights.length)).toFixed(0)} fights and about ${f.toFixed(0)} minutes of fighting, near ${(f + avg(r.map((x) => x.stops + x.fights.length)) / 3).toFixed(0)} minutes with about 20 seconds at each stop and reward.`); }
-  writeFileSync(Q ? '/tmp/x/BALANCE-quick.md' : 'BALANCE-roguelike.md', out.join('\n') + '\n'); console.log(out.join('\n')); for (const w of W) w.terminate();
+  writeFileSync(Q ? '/tmp/x/BALANCE-quick.md' : SLOW ? 'BALANCE-roguelike-slow.md' : 'BALANCE-roguelike.md', out.join('\n') + '\n'); console.log(out.join('\n')); for (const w of W) w.terminate();
 }
