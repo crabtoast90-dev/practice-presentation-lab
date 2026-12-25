@@ -22,8 +22,8 @@ export const KINDS = {
 export const BURN = { leave: .55, tick: .17, fade: .11 };   // share of a hit that stays as Burn; share of the Burn that hurts each second; share that fades each second
 export const ARMOUR = { put: 1.25, hit: .05 };              // Armour for each point of strike; share of all your Armour an Ice strike adds
 export const MEND = { put: 1.7, over: .7 };                // mending for each point of strike; share of unneeded mending that goes into the next strike
-export const CHARGE = 2, ECHO = .75;
-export const TWO = { eco: .4, el: .75, light: .4, shadow: .3, four: 1.5, fold: .16 };  // what the second planet of a trait adds: resources, Fire/Ice/Water, Light, Shadow; then the fourth of Prestige and what each person adds with four Food
+export const CHARGE = 2, ECHO = .6;
+export const TWO = { eco: .4, el: .75, light: .6, shadow: .3, four: 1.5, fold: .16 };  // what the second planet of a trait adds: resources, Fire/Ice/Water, Light, Shadow; then the fourth of Prestige and what each person adds with four Food
 export const SIX = { spread: .5, plate: .5, drown: .35, cost: [.85, .65], fold: .2, fame: 1 };  // what the sixth planet of a trait adds
 const p = (x) => `${Math.round(x * 100)}%`;
 // Two, four and six planets of the same trait. Elements first, then resources.
@@ -34,15 +34,15 @@ export const SETS = {
 };
 // One building to a planet. It can be made Great once, for much more Energy.
 export const BUILD = {
-  foundry: { name: 'Foundry', side: 'eco', short: 'This planet earns 35% more, on top of everything', great: 'It earns 65% more on top of everything, and the planets beside it 30% more' },
+  foundry: { name: 'Foundry', side: 'eco', short: 'This planet earns 35% more, on top of everything', great: 'It earns 55% more on top of everything, and the planets beside it 30% more' },
   gardens: { name: 'Gardens', side: 'eco', short: '+5 Food a year', great: '+14 Food a year' },
   observatory: { name: 'Observatory', side: 'eco', short: '+6 Science a year', great: '+16 Science a year' },
-  arsenal: { name: 'Arsenal', side: 'war', short: 'This planet strikes 60% harder', great: 'It strikes 100% harder, and hits every enemy planet' },
+  arsenal: { name: 'Arsenal', side: 'war', short: 'This planet strikes 70% harder', great: 'It strikes 125% harder, and hits every enemy planet' },
   bastion: { name: 'Bastion', side: 'war', short: 'It has two and a half times as much Health', great: 'It has four times as much Health, and the planets beside it 40% more' },
-  relay: { name: 'Relay', side: 'war', short: 'When it strikes, the next planet out strikes too, at 35% strength', great: 'Every planet further out strikes too, each at 20% strength' },
+  relay: { name: 'Relay', side: 'war', short: 'The planets beside it lend it 30% of their Strength', great: 'All your other planets lend it 18% of their Strength' },
 };
-export const ADDS = { gardens: ['food', 5, 14], observatory: ['science', 6, 16] }, FOUNDRY = [1.35, 1.65];  // what the building adds in a year, and when Great; the Foundry multiplies what the trait earns
-export const RELAY = [.35, .2];     // how hard a planet strikes when a Relay sets it off, and when a Great one does
+export const ADDS = { gardens: ['food', 5, 14], observatory: ['science', 6, 16] }, FOUNDRY = [1.35, 1.55];  // what the building adds in a year, and when Great; the Foundry multiplies what the trait earns
+export const RELAY = [.3, .18];     // the share of their Strength that the planets beside a Relay lend it, and that all the others lend a Great one. Nobody loses what it lends
 // The calling of your capital: chosen once, in year `from`, then raised four times for Energy. Everything it does grows with the people living in the capital. per: how much for each person, level by level.
 export const CALL = { from: 22, cost: [0, 130, 300, 600, 1100] };
 export const CALLINGS = {

@@ -91,6 +91,7 @@ export const planets = (s) => live(s).length;
 export const free = (s) => planets(s) < 6;
 export const owned = (s) => live(s).reduce((a, x) => a + 1 + (x.p.b ? 1 : 0) + (x.p.great ? 1 : 0), 0);
 const thrift = (s) => { const n = read(s).sets.energy; return n > 2 ? SIX.cost[1] : n > 1 ? SIX.cost[0] : 1; };
+export const costOf = (s, base) => cost(s, base);
 const cost = (s, base) => Math.round(base * (s.ease ?? 1) * Math.pow(PRICE.more, Math.max(0, owned(s) - 1)) * thrift(s));
 export const priceOf = (id, s) => cost(s, PRICE[byId[id].rarity]);
 export const buildPrice = (s, great = false) => cost(s, (great ? PRICE.great : PRICE.build) * (1 - (read(s).T.cheap ?? 0)));

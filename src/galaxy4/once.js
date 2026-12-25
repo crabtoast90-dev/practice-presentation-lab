@@ -1,0 +1,3 @@
+// A picture or a sound that is asked for twice at the same time (once ahead, once by whoever needs it) travels once. Loaded first, before anything asks for a file.
+const plain = window.fetch.bind(window), flying = new Map();
+window.fetch = (u, o) => { if (o || typeof u !== 'string' || !/\.(webp|mp3)$/.test(u)) return plain(u, o); let p = flying.get(u); if (!p) { p = plain(u).then((r) => { if (!r.ok) throw r; return r; }); flying.set(u, p); const off = () => setTimeout(() => flying.delete(u), 20000); p.then(off, () => flying.delete(u)); } return p.then((r) => r.clone(), (r) => { if (r instanceof Response) return r; throw r; }); };
