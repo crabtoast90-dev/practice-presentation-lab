@@ -581,7 +581,7 @@ Page `act.html`. Question: is a run fun, does a second run feel different, does 
 Page `roguelike.html`. Question: does the act hold up as a whole game, with six heroes who each play their own way? Fun: Brian not yet scored. Paid: $8.52. One agent session. Report: `REPORT-roguelike.md`.
 
 ## 3D grid fight, Tidewatch (2026-12-24)
-Not scored yet: fun, how close it feels, figures, place. One agent session, $0.14. Report: `REPORT-grid.md`.
+Fun 4.1, feels like the real thing 4.7, figures 3.4, place 3.6 (Brian, 2026-12-24, Los Angeles). One agent session, $0.14. Report: `REPORT-grid.md`.
 
 ## The open galaxy (2026-12-24)
 Page `galaxy.html`. Question: three times the size, two rivals, real time with pause and planets that combine: does he still want the next planet at the end? Paid: $0. One agent session, two whole games by fresh players.
