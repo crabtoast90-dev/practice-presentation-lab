@@ -26,8 +26,8 @@ Three maps, eighteen fights in a won run, two possible bosses in each act, a sec
 
 ## What the automatic players found (`BALANCE-roguelike.md`)
 - **Danger:** a player who lands 88% wins about half of whole runs. One who never misses nearly always wins, one who lands two thirds almost never. That is Normal. Calm and Harsh are there too, chosen with the first hero.
-- **Heroes:** starting as Odile is the hardest for them, Aldric, Bram and Isolde the easiest.
-- **Rewards:** taking new attacks and practising old ones win about equally often.
+- **Heroes:** close together, 45% to 60% of runs won. Odile and Wren are the hardest, Aldric the easiest.
+- **Rewards:** practising old attacks wins a little more often than always taking new ones (51% and 43%). The balance file shows Aldric's extra attacks as harmful; 700 separate runs did not bear that out (his sample there was a lucky one).
 - **Length:** 25 to 28 minutes for a won run, for a script. A person will take longer.
 
 ## Fresh players
