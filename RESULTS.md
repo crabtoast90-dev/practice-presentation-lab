@@ -594,3 +594,7 @@ Look: final 4.5, first try 4.2 (Brian).
 ## Two Hollow Wardens, hit reactions (2026-12-24)
 Folder `warden-hits/`. Question: does the code-film way of working (write blind, measure, fix in rounds) make good 3D character animation? Numbers: `checks-first-run.txt` and `checks-final-run.txt`; the rounds and the fresh reviewers' lists: `HITS-LOG.md`. Paid: $0. One agent session, six fix rounds.
 Look: high camera 4.6, close 3.9; first try 1.9 high, 2.7 close (Brian). Worst hit the slam: his wrists spin round the handle as the sword flips over.
+
+## Hollow Warden, three new attacks (2026-12-25)
+Folder `warden-attacks/`. Question: does the way of working that made the hit reactions also make new attacks, in one session? Yardstick: the first attack's 4.1. Thrust, sweep and shoulder ram, each its own loop. Numbers: `checks-first-run.txt` and `checks-final-run.txt`; the rounds and the fresh reviewers' lists: `ATTACKS-LOG.md`. Paid: $0. One agent session, six fix rounds.
+Look: not yet scored.
