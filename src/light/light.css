@@ -76,3 +76,6 @@ body.close .fl.cost{opacity:0!important}.fl.good:not(.big){font-size:38px;color:
 body.tipped #hint{opacity:0!important}
 
 #log p{animation:logout 1s 7s both}@keyframes logout{to{opacity:0}}#log{background:none}
+/* in a close shot a move's name stands in the corner like a chapter title, off the figures */
+@media(min-width:901px) and (min-height:481px){body.close #banner{left:4vw;top:auto!important;bottom:calc(6vh + 14px);transform:none;background:none;border:0;padding:0;font:500 64px 'Grenze Gotisch',Marcellus,serif;letter-spacing:0;text-shadow:0 0 5px #000,0 3px 6px #000,0 0 34px var(--bn,#ffb84a)}body.close #banner b{text-shadow:none}}
+@media(max-width:900px),(max-height:480px){.hb{width:38px;height:6px}}
