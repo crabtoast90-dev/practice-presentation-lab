@@ -3,6 +3,7 @@ import { Vector3 } from 'three';
 import { RARITY } from '../planets/worlds.js';
 import { KINDS } from './data.js';
 import { homeLine, kinds, power, res, traitTag, traitWords } from './words.js';
+import { CLIPS } from '../planets/clip-home.js';
 
 // Only these clips have a sound of their own. During the others the world's ambience carries on.
 const OWN = new Set(['vesper-1', 'vesper-2', 'vesper-3', 'boreas-1', 'boreas-2', 'cinder-1', 'cinder-2']);
@@ -20,7 +21,7 @@ export const HTML = `<section id="reveal" hidden>
 </section>`;
 // Only one world in five hums under its reveal, always the same ones. The others leave the room to the music and the hits.
 export const hums = (id) => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 9973; return h % 5 === 0; };
-export const clipFiles = (w) => (w.clips ?? []).map((c) => `./planets/clips/${c.src}.mp4`);
+export const clipFiles = (w) => (w.clips ?? []).map((c) => `${CLIPS}${c.src}.mp4`);
 // Every reveal has the same opening, the same pace and the same kind of music, whatever the world is worth, so that each landing leaves the question whether another one follows. All of it lies on the bars of the music (tools/galaxy4/music.py): the first clip after two bars, a landing after four, one held bar, and then either the next clip or the ending that says how rare the world is.
 export const BAR = 2.4;
 export function plan(w) { const n = w.clips.length, hits = w.clips.map((_, i) => BAR * (4 + 3 * i)), cuts = hits.map((h) => h - 2 * BAR), drop = hits[n - 1]; return { a: 2.1, l: cuts[0], light: 2.7, breath: .5, hits, cuts, drop, told: drop + BAR, end: drop + BAR + 3 }; }
@@ -36,7 +37,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
   // Runs a clip for a moment out of sight, then winds it back, so the browser has it moving before anyone sees it.
   const prime = (v) => Promise.race([v.play().then(() => new Promise((r) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(r) : setTimeout(r, 120)))).then(() => { v.pause(); return new Promise((r) => { v.addEventListener('seeked', r, { once: true }); v.currentTime = 0; }); }), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
   const roll = (i) => { const c = R.clips[i]; if (c.failed || c.rolled) return; c.rolled = true; const need = LEAD + 3 * BAR - R.P.breath; if (c.v.currentTime > .05) c.v.currentTime = 0; c.v.playbackRate = clamp((c.v.duration - .05) / need, .8, 1) || 1; c.v.play().catch(() => {}); };
-  const clipLoad = (w) => (w.clips ?? []).map((c) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; const pic = new Image(); pic.src = `./planets/clips/${c.src}.jpg`; const o = { v, ok: false, c }; fetch(`./planets/clips/${c.src}.mp4`).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { if (o.gone) return; o.url = URL.createObjectURL(b); v.src = o.url; v.load(); v.addEventListener('loadeddata', () => prime(v).then(() => { o.ok = true; }), { once: true }); }).catch(() => { v.poster = pic.src; o.ok = o.failed = true; }); return o; });
+  const clipLoad = (w) => (w.clips ?? []).map((c) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; const pic = new Image(); pic.src = `${CLIPS}${c.src}.jpg`; const o = { v, ok: false, c }; fetch(`${CLIPS}${c.src}.mp4`).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { if (o.gone) return; o.url = URL.createObjectURL(b); v.src = o.url; v.load(); v.addEventListener('loadeddata', () => prime(v).then(() => { o.ok = true; }), { once: true }); }).catch(() => { v.poster = pic.src; o.ok = o.failed = true; }); return o; });
 
   function play(w, x, y) {
     drag = { yaw: 0, lat: 0, vy: 0, vl: 0, on: false }; const P = plan(w), clips = clipLoad(w), planet = stage.setPlanet(w);
@@ -63,7 +64,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     void s.offsetWidth; s.className = 'in' + (big ? ' big' : '') + (rare !== 'common' ? ' star' : ''); const U = [...s.querySelectorAll('u')].filter((u) => u.dataset.to), t0 = performance.now(), show = (k) => U.forEach((u) => { const v = +u.dataset.to; u.textContent = v >= 10 || Number.isInteger(v) ? Math.round(v * k) : (v * k).toFixed(1); });
     if (still || test) show(1); else (function step() { if (R !== me) return; const k = clamp((performance.now() - t0 - 180) / 620); show(1 - (1 - k) ** 3); if (k < 1) requestAnimationFrame(step); })();
   };
-  const showClip = (i) => { const me = R; R.clips.forEach((c, k) => { c.v.classList.toggle('on', k === i); if (k < i) setTimeout(() => me === R && c.v.pause(), 420); }); const c = R.clips[i]; if (!c) return; roll(i); $('#under').style.backgroundImage = `url(./planets/clips/${c.c.src}.jpg)`; };
+  const showClip = (i) => { const me = R; R.clips.forEach((c, k) => { c.v.classList.toggle('on', k === i); if (k < i) setTimeout(() => me === R && c.v.pause(), 420); }); const c = R.clips[i]; if (!c) return; roll(i); $('#under').style.backgroundImage = `url(${CLIPS}${c.c.src}.jpg)`; };
   const amb = (v, d) => R.hum && sound.play(`amb-${R.w.amb}`, { gain: .0001, loop: true, bus: 'amb' }).then(((me) => (h) => { if (!h?.level) return; if (R === me) { R.snd.amb = h; h.level(v, d); } else h.stop(.1); })(R));
 
   // Returns true while a clip fills the screen, when there is nothing to draw behind it.
@@ -127,6 +128,6 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
   $('#skip').onclick = () => onward() || finish(true);
   document.addEventListener('visibilitychange', () => { R?.clips.forEach((c) => { if (document.hidden) { c.was = !c.v.paused; c.v.pause(); } else if (c.was) c.v.play().catch(() => {}); }); });
   // For looking at the lettering alone, over the still of its clip, without waiting for any footage (?test only).
-  const peek = (w, i) => { R = { w, clips: [], snd: {} }; $('#reveal').hidden = false; $('#after').hidden = true; $('#plate').hidden = true; $('#signal').className = ''; $('#film').className = 'on'; const src = w.clips?.find((c) => c.trait === i)?.src; $('#vids').style.background = `url(./planets/clips/${src}.jpg) center/cover`; stamp(i, i === w.traits.length - 1 && w.rarity !== 'common'); };
+  const peek = (w, i) => { R = { w, clips: [], snd: {} }; $('#reveal').hidden = false; $('#after').hidden = true; $('#plate').hidden = true; $('#signal').className = ''; $('#film').className = 'on'; const src = w.clips?.find((c) => c.trait === i)?.src; $('#vids').style.background = `url(${CLIPS}${src}.jpg) center/cover`; stamp(i, i === w.traits.length - 1 && w.rarity !== 'common'); };
   return { onward, play, peek, tick, finish, portrait, close, get now() { return R; } };
 }

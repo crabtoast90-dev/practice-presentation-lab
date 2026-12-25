@@ -2,6 +2,7 @@
 import { Vector3 } from 'three';
 import { RARITY, REVEAL } from '../planets/worlds.js';
 import { kinds, traitWords } from './words.js';
+import { CLIPS } from '../planets/clip-home.js';
 
 const $ = (s, r = document) => r.querySelector(s), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, RAD = Math.PI / 180, V = new Vector3(), LEAD = .3;
 export const HTML = `<section id="reveal" hidden>
@@ -14,7 +15,7 @@ export const HTML = `<section id="reveal" hidden>
   <button id="skip">Skip</button>
   <div id="after" hidden></div>
 </section>`;
-export const clipFiles = (w) => (w.clips ?? []).map((c) => `./planets/clips/${c.src}.mp4`);
+export const clipFiles = (w) => (w.clips ?? []).map((c) => `${CLIPS}${c.src}.mp4`);
 export function plan(w) { const n = w.clips?.length ?? 0, T = REVEAL[!n ? 'common' : w.rarity === 'common' ? 'single' : w.rarity], a = T.arrive, l = a + T.light; if (!n) return { a, l, T, end: l + T.trait * w.traits.length }; const last = l + T.clip * n; if (T.quick) return { a, l, T, last, drop: last, end: last + T.land }; const drop = last + T.breath; return { a, l, T, last, drop, end: drop + T.land }; }
 
 // onEnd(w): the reveal is over and #after should be filled. Everything else is driven by tick(dt).
@@ -23,7 +24,7 @@ export function makeReveal({ stage, sound, test, onEnd }) {
   // Runs a clip for a moment out of sight, then winds it back, so the browser has it moving before anyone sees it.
   const prime = (v) => Promise.race([v.play().then(() => new Promise((r) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(r) : setTimeout(r, 120)))).then(() => { v.pause(); return new Promise((r) => { v.addEventListener('seeked', r, { once: true }); v.currentTime = 0; }); }), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
   const roll = (i) => { const c = R.clips[i], T = R.P.T, end = i === R.clips.length - 1; if (c.failed || c.rolled) return; c.rolled = true; const need = LEAD + T.clip + (T.quick ? .6 : end ? T.land * .47 + .4 : .15); if (c.v.currentTime > .05) c.v.currentTime = 0; c.v.playbackRate = Math.min(1, (c.v.duration - .05) / need) || 1; c.v.play().catch(() => {}); };
-  const clipLoad = (w) => (w.clips ?? []).map((c) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; const pic = new Image(); pic.src = `./planets/clips/${c.src}.jpg`; const o = { v, ok: false, c }; fetch(`./planets/clips/${c.src}.mp4`).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { if (o.gone) return; o.url = URL.createObjectURL(b); v.src = o.url; v.load(); v.addEventListener('loadeddata', () => prime(v).then(() => { o.ok = true; }), { once: true }); }).catch(() => { v.poster = pic.src; o.ok = o.failed = true; }); return o; });
+  const clipLoad = (w) => (w.clips ?? []).map((c) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; const pic = new Image(); pic.src = `${CLIPS}${c.src}.jpg`; const o = { v, ok: false, c }; fetch(`${CLIPS}${c.src}.mp4`).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { if (o.gone) return; o.url = URL.createObjectURL(b); v.src = o.url; v.load(); v.addEventListener('loadeddata', () => prime(v).then(() => { o.ok = true; }), { once: true }); }).catch(() => { v.poster = pic.src; o.ok = o.failed = true; }); return o; });
 
   function play(world, x, y, brief = false) {
     const w = brief ? { ...world, clips: brief === 'new' ? world.clips.slice(-1) : [] } : world;
@@ -37,7 +38,7 @@ export function makeReveal({ stage, sound, test, onEnd }) {
   // Every reveal ends by saying what was found: how rare it is, large, and what kind of world under it.
   const kind = (w) => { $('#type').innerHTML = `<i>${RARITY[w.rarity]} world</i>${w.name}<small>${kinds(w)} ${w.type}</small>`; };
   const stamp = (i, big) => { const [n, d] = R.w.traits[i], s = $('#stamp'); s.className = ''; $('b', s).textContent = n; $('span', s).textContent = d; $('em', s).innerHTML = traitWords(R.w, i); void s.offsetWidth; s.className = 'in' + (big ? ' big' : ''); };
-  const showClip = (i) => { const me = R; R.clips.forEach((c, k) => { c.v.classList.toggle('on', k === i); if (k < i) setTimeout(() => me === R && c.v.pause(), 420); }); const c = R.clips[i]; if (!c) return; roll(i); $('#under').style.backgroundImage = `url(./planets/clips/${c.c.src}.jpg)`; };
+  const showClip = (i) => { const me = R; R.clips.forEach((c, k) => { c.v.classList.toggle('on', k === i); if (k < i) setTimeout(() => me === R && c.v.pause(), 420); }); const c = R.clips[i]; if (!c) return; roll(i); $('#under').style.backgroundImage = `url(${CLIPS}${c.c.src}.jpg)`; };
   const amb = (v, d) => sound.play(`amb-${R.w.amb}`, { gain: .0001, loop: true, bus: 'amb' }).then(((me) => (h) => { if (!h?.level) return; if (R === me) { R.snd.amb = h; h.level(v, d); } else h.stop(.1); })(R));
 
   // Returns true while a clip fills the screen, when there is nothing to draw behind it.

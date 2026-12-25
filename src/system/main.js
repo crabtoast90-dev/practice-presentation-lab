@@ -13,6 +13,7 @@ import { makeReveal, HTML, clipFiles } from './reveal.js';
 import { Playback } from './play.js';
 import { View } from './view.js';
 import { S_, P_, SUP, PRO, adds, badge, does, extra, gain, icon, plural, says, times, traitList } from './words.js';
+import { CLIPS } from '../planets/clip-home.js';
 
 const q = new URLSearchParams(location.search), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], test = q.has('test'), ui = $('#ui'), RIV = RIVAL.name, mix = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * (3 - 2 * k);
 ui.innerHTML = `
@@ -179,7 +180,7 @@ function settled(rep) {
 $('#end').onclick = endTurn;
 // The rival captures something: a short cut in the corner. It never stops play.
 function cut(id) { cuts.push(id); if (!cutOn) nextCut(); }
-function nextCut() { const id = cuts.shift(), c = $('#cut'); if (!id || mode !== 'map') { cutOn = false; c.hidden = true; c.innerHTML = ''; return; } cutOn = true; const d = byId[id], clip = d.clips?.at(-1); c.className = d.rarity; c.innerHTML = `${clip ? `<video muted playsinline autoplay poster="./planets/clips/${clip.src}.jpg" src="./planets/clips/${clip.src}.mp4"></video>` : `<div class="globe"><img src="${disc(id)}" alt=""></div>`}<p><b>${RIV} captured ${d.name}</b>${badge(id)} <span>${d.rarity === 'common' ? '' : RARITY[d.rarity] + '. '}${d.type}</span></p>`; c.hidden = false; sound.any(d.rarity === 'common' ? 'stamp' : 'sting', { gain: .35 }); later(d.rarity === 'common' ? 3000 : 4600, nextCut); }
+function nextCut() { const id = cuts.shift(), c = $('#cut'); if (!id || mode !== 'map') { cutOn = false; c.hidden = true; c.innerHTML = ''; return; } cutOn = true; const d = byId[id], clip = d.clips?.at(-1); c.className = d.rarity; c.innerHTML = `${clip ? `<video muted playsinline autoplay poster="${CLIPS}${clip.src}.jpg" src="${CLIPS}${clip.src}.mp4"></video>` : `<div class="globe"><img src="${disc(id)}" alt=""></div>`}<p><b>${RIV} captured ${d.name}</b>${badge(id)} <span>${d.rarity === 'common' ? '' : RARITY[d.rarity] + '. '}${d.type}</span></p>`; c.hidden = false; sound.any(d.rarity === 'common' ? 'stamp' : 'sting', { gain: .35 }); later(d.rarity === 'common' ? 3000 : 4600, nextCut); }
 const got = new Set(); function fetchAhead() { if (test) return; for (const s of [me(), ...me().probes]) { const id = typeof s.to === 'string' && s.to !== 'foe' && R.turnsTo(s, R.world(S, s.to), R.speed(S, 0)) <= 2 ? s.to : s.at; if (!id || got.has(id) || R.world(S, id)?.seen[0]) continue; got.add(id); const d = byId[id], g = d.globe; [...(brief(id) === true ? [] : brief(id) ? clipFiles(d).slice(-1) : clipFiles(d)), ...['c', 'n', ...(g.cloudOn === 0 ? [] : ['k'])].flatMap((k) => [`${id}-${k}`, ...(g.gas || k === 'k' ? [] : [`${id}-${k}-s`])]).map((n) => `./planets/maps/${n}.webp`)].forEach((u) => fetch(u).then((r) => r.blob()).catch(() => got.delete(id))); } }
 
 // ---- A fight, where the systems stand. The same map, drawn closer.

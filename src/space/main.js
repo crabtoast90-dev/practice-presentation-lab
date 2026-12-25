@@ -9,6 +9,7 @@ import * as R from './rules.js';
 import { think, worth } from './rival.js';
 import { makeReveal, HTML, clipFiles } from './reveal.js';
 import { S_, P_, SUP, PRO, fxWords, gain } from './words.js';
+import { CLIPS } from '../planets/clip-home.js';
 
 const q = new URLSearchParams(location.search), $ = (s, r = document) => r.querySelector(s), test = q.has('test'), ui = $('#ui'), RIV = G.rival.name, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const stage = new Stage($('#cv')), sound = new Sound(SOUND), foe = think({ taste: 'state' });
@@ -121,7 +122,7 @@ function ping(id) { const [x, y] = spot(R.world(S, id)), e = document.createElem
 $('#end').onclick = endTurn;
 // The rival settles something: a short cut in the corner. It never stops play.
 let cuts = [], cutOn = false; function cut(id) { cuts.push(id); if (!cutOn) nextCut(); }
-function nextCut() { const id = cuts.shift(), c = $('#cut'); if (!id || mode !== 'map') { cutOn = false; c.hidden = true; c.innerHTML = ''; return; } cutOn = true; const d = byId[id], g = R.gives(S, 1, R.world(S, id)), clip = d.clips?.[d.clips.length - 1]; c.className = d.rarity; c.innerHTML = `${clip ? `<video muted playsinline autoplay poster="./planets/clips/${clip.src}.jpg" src="./planets/clips/${clip.src}.mp4"></video>` : `<div class="globe"><img src="${disc(id)}" alt=""></div>`}<p><b>${RIV} settled ${d.name}</b><span>${d.rarity === 'common' ? '' : RARITY[d.rarity] + '. '}${d.type} ${gain(g.s, g.p)}</span></p>`; c.hidden = false; sound.any(d.rarity === 'common' ? 'stamp' : 'sting', { gain: .35 }); later(d.rarity === 'common' ? 3200 : 5000, nextCut); }
+function nextCut() { const id = cuts.shift(), c = $('#cut'); if (!id || mode !== 'map') { cutOn = false; c.hidden = true; c.innerHTML = ''; return; } cutOn = true; const d = byId[id], g = R.gives(S, 1, R.world(S, id)), clip = d.clips?.[d.clips.length - 1]; c.className = d.rarity; c.innerHTML = `${clip ? `<video muted playsinline autoplay poster="${CLIPS}${clip.src}.jpg" src="${CLIPS}${clip.src}.mp4"></video>` : `<div class="globe"><img src="${disc(id)}" alt=""></div>`}<p><b>${RIV} settled ${d.name}</b><span>${d.rarity === 'common' ? '' : RARITY[d.rarity] + '. '}${d.type} ${gain(g.s, g.p)}</span></p>`; c.hidden = false; sound.any(d.rarity === 'common' ? 'stamp' : 'sting', { gain: .35 }); later(d.rarity === 'common' ? 3200 : 5000, nextCut); }
 // Pictures and footage of a world a ship is about to reach are fetched on the way, so its reveal starts at once.
 const got = new Set(); function fetchAhead() { if (test) return; for (const s of mine().ships) { const id = s.to && R.turnsTo(S, 0, s, R.world(S, s.to)) <= 1 ? s.to : s.at; if (!id || id === 'home' || got.has(id) || R.world(S, id).seen[0]) continue; got.add(id); const d = byId[id], g = d.globe; [...clipFiles(d), ...['c', 'n', ...(g.cloudOn === 0 ? [] : ['k'])].flatMap((k) => [`${id}-${k}`, ...(g.gas || k === 'k' ? [] : [`${id}-${k}-s`])]).map((n) => `./planets/maps/${n}.webp`)].forEach((u) => fetch(u).then((r) => r.blob()).catch(() => got.delete(id))); } }
 
