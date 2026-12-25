@@ -304,8 +304,8 @@ async function run() {
   { const bg = Object.values(actOf(D, R).fights)[0].bg; await V.backdrop(bg).catch(() => {}); if (mine !== session) return; s = null; V.setup({ units: [] }, bg); }
   for (;;) {
     if (!R.stop || R.stop.done) {
-      save(); const nn = nextNodes(R), P0 = { sel: nn.length === 1 ? nn[0].id : null };
-      const id = await page('map', P0, { cls: 'mapbox', html: (P) => Y.map(R, innerHeight > innerWidth * 1.1, P, news), press: (v, P) => { if (v === 'load') return ask('loadout', X.loadout(R, 'Back to the map'), 'wide').then(() => null); if (v !== 'go') { P.sel = v.slice(2); return null; } return P.sel; }, done: (P, w, v) => { P.got[w] = v; return P.got[0] === P.got[1] ? v : undefined; }, bot: (P) => (P.got[0] !== null ? (P.got[1] === P.got[0] ? null : P.got[0]) : null) });
+      save(); const P0 = {};
+      const id = await page('map', P0, { cls: 'mapbox', html: (P) => Y.map(R, innerHeight > innerWidth * 1.1, P, news), press: (v, P) => { if (v === 'load') return ask('loadout', X.loadout(R, 'Back to the map'), 'wide').then(() => null); return v.slice(2); }, done: (P, w, v) => { P.got[w] = v; return P.got[0] === P.got[1] ? v : undefined; }, bot: (P) => (P.got[0] !== null ? (P.got[1] === P.got[0] ? null : P.got[0]) : null) });
       news = ''; A.play('step', 0.8); duoArrive(D, R, id); log.stops.push(['at', node(R, id).kind, id]); save();
     }
     const kind = R.stop.kind, r = await STOPS[kind](R.stop); if (mine !== session) return; if (r !== 'act') R.stop.done = true;
@@ -409,5 +409,8 @@ if (Q.has('debug')) { const d = document.createElement('div'); d.id = 'dbg'; doc
 window.__game = {
   async advance(ms, dt = 1000 / 60) { let left = ms; while (left > 1e-6) { const d = Math.min(dt, left); virtual += d; left -= d; step(d, left <= 1e-6); for (let i = 0; i < 24; i++) await null; } },
   state: () => ({ loaded: !!loadedMs, loadedMs, me, there, code, act: R?.act, phase, screen, now: now(), pick, who, target, beat, frames, slow, over: s?.over, hash: s && hash(s), runHash: R && hash({ ...R, ms: 0 }), desync: log.desync, actor: s && !s.over ? actor(s)?.uid : null, units: s?.units.map((u) => ({ ...u })), shown: s ? Object.fromEntries(Object.values(V.units).map((u) => [u.uid, u.hp])) : null, look, waiting: Object.keys(wants), cur: cur && { kind: cur.kind, id: cur.id, far: !!cur.far, own: cur.own, times: cur.times, k: cur.k, g: cur.g, done: cur.done, help: cur.help }, yard: yard && { id: yard.id, n: yard.n }, run: R && { party: R.party, gold: R.gold, relics: R.relics, at: R.at, act: R.act, stop: R.stop, supplies: R.supplies, fights: R.fights } }),
+  /* every place a fight can happen, for looking at them one by one: the most enemies it ever holds */
+  places() { const M = {}; for (const a of D.acts) for (const f of Object.values(a.fights)) for (const x of [f, f.elite]) { if (!x) continue; for (const foes of x.sets || (x.foes ? [x.foes] : [])) { const l = Array.isArray(foes) ? foes : foes.foes; if (!l) continue; const bg = x.bg || f.bg, k = bg; if (!M[k] || M[k].foes.length < l.length) M[k] = { bg, foes: l, n: l.length }; } } return (this.pl = Object.values(M)); },
+  async place(i) { const x = this.pl[i], r = newDuo(D, ['priest', 'knight'], 4); $('card').classList.remove('on'); document.body.classList.remove('carded'); await rest; await V.backdrop(x.bg); s = createFight(D, { foes: x.foes, hp: 1, dmg: 1 }, { party: r.party.map((p) => ({ ...p })), seed: 4 }); s.demo = true; V.setup(s, x.bg); V.layout(); V.wide(); },
   log, spot: (id) => V.spot(id), data: D, stat: () => stat, drop: () => net?.close(),
 };

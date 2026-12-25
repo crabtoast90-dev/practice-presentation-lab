@@ -3,7 +3,9 @@
 **The question:** is the timed-press roguelike better with one hero each, on two devices? Brian asked for it on Dec 25, 2026: "a new modified prototype for co-op multiplayer, in this case for 2 players where each controls one character", on "Own devices, online".
 
 ## State
-Built, checked and live. **Online play is on** since Dec 25, 2026 (Brian: "Switch on online play"). To switch it off: `online: false` in `src/coop/data.js`. Not yet scored.
+Built, checked and live. **Online play is on** since Dec 25, 2026 (Brian: "Switch on online play"). To switch it off: `online: false` in `src/coop/data.js`. Kelly, Dec 25, 2026: looks 3.7, fun 4.3. Brian's score is open.
+
+**Backdrops:** the red shrine is the standard (Brian and Kelly). `GROUND` in `src/coop/data.js` says where open ground starts in each painting; `__game.places()` and `__game.place(i)` show every place with its real enemies, so look at all of them after moving anyone. Weakest now: the two meadows, the marsh and the ashfield.
 
 ## What two players change
 - **The last beat belongs to both.** When the partner attacks, press on the last blow too: 15% of what the attack did again for a good press, 25% for a perfect one, and your hero leaps in. When the partner guards alone, landing their last blow with them makes both strike back.
@@ -23,7 +25,7 @@ Trystero 0.27.0 (free, MIT licence, no account). Public Nostr relays carry a sho
 
 ## Checked
 `npm run check -- --only=coop --no-build --device=laptop|phone --part=pair|uneven|late|drop|bot|online|live`. Two linked pages play whole runs with uneven clocks; a partner leaves in a fight and comes back; the computer partner; the real online link between two separate browsers, introduced by a small server on the same machine.
-`npm run coop-sim` writes `BALANCE-coop.md`: two players who land 88% win 48% of runs (the slower solo version: 45%).
+`npm run coop-sim` writes `BALANCE-coop.md`: two players who land 88% win 56% of runs (the slower solo version: 45%).
 
 The public servers were tried from the cloud: two separate browsers linked in 1.3 seconds although three of the five servers picked were down or refused, so twelve are now asked at once and a single failure is ignored. The check itself uses `link=local` and never touches them.
 

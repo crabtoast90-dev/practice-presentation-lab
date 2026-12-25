@@ -395,6 +395,10 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - Your own presses are judged on your own device, so a slow line never costs you a press. *(my call)*
 - Online play stays switched off until Brian has approved the public service that introduces the two devices. *(my call)*
 - Brian approved it: "Switch on online play".
+- After playing with Kelly (Dec 25, 2026). Kelly: looks 3.7, fun 4.3; "he already liked it more than Across the Obelisk after 1 fight". Brian: "Get rid of the 2nd click needed on the map"; the red shrine backdrop "should be the quality standard"; "Be more cognizant of where characters are standing in the backgrounds"; "Basic attacks are doing a bit too much damage, and it's a little too hard to get Focus."
+- One press on the map is your answer, and every open road is described under the map. *(my call)*
+- Everyone stands lower and the open ground starts higher in every backdrop, only in the co-op. The unused second shrine and second moonlit hall replace the two emptiest meadows. *(my call)*
+- Quick attacks do 22% less. Fights start with 2 Focus, not 1, and guarding the last blow of an enemy attack gives 1 even when it is not perfect. *(my call)*
 
 - 2026-12-25: Brian, during the Lightfast build: "lets you lean into strong visual contrast to really have effects standout", "a dark background for example would really let something like Glowing or neon VFX pop", "I used the word "Striking" I want to be left with the impression that this not only looks good but is also cool."
 - 2026-12-25: Lightfast turned from dawn to night after that *(my call)*: near-black floor that lights only where something stands, moves or strikes, one jewel colour per saint, one black silhouette frame on each heavy blow.

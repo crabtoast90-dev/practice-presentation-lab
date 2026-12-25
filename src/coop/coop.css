@@ -14,3 +14,6 @@
 .mhead .big,.mapbox .big{white-space:nowrap}.mapbox .st2{margin:0;min-height:0;flex:0 1 auto}
 .stick{position:sticky;bottom:-16px;background:linear-gradient(rgba(18,22,60,0),#12163c 22%);padding:16px 0 12px;margin:0 0 -14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.stick .btns,.stick .st2{margin:0}
 @media (min-aspect-ratio:11/10) and (max-height:820px){.scn{max-height:170px}}
+.ways{flex:1;min-width:0}.ways p{margin:0 0 4px}.ways ul{margin:0;padding:0;list-style:none;font-size:16px;line-height:1.3}.ways li b{font-size:20px;color:var(--gold);margin-right:5px}
+@media (max-aspect-ratio:11/10){.ways ul{font-size:14px;line-height:1.2}.ways li b{font-size:17px}}
+@media (max-height:480px) and (min-aspect-ratio:11/10){.ways ul{font-size:13px;line-height:1.15}.ways li b{font-size:15px}.ways p{font-size:13px}}
