@@ -119,8 +119,30 @@ export function createView(D, now, P = { on: () => false }) {
   let lookTitle = null;
   let run = null;   // the combo on screen: { id, times (page ms of each perfect moment), k, from }
   const contactX = (u, name) => L.enemyX - L.heroX - (u.reach[name] * u.base + 105) * L.size;
-  function begin(id, t0, times, beats) { run = { id, t0, times, k: 0, ended: false, lastHit: null, startX: units.hero.x }; pips(times.length, beats); }
-  function windupFor(k, t) { // where the attacker is, `t` ms before press k
+  function begin(id, t0, times, beats, read) { /* read = version L's cues, see data.js */ run = { read: read || null, id, t0, times, k: 0, ended: false, lastHit: null, startX: units.hero.x }; pips(times.length, beats); }
+  // version L: in every gap she holds the last blow a moment, coils, then lunges, and the lunge and the blade's trail arrive exactly on the press.
+  // All of it is worked out from the same list of press times that judges the press, and all of it shrinks with the gap.
+  function readFor(k, left) {
+    const X = run.read, u = units.hero, q = L.size / 0.42, m = MOVES[run.id][k], prev = k ? run.lastHit ?? run.times[k - 1] : run.t0, gap = run.times[k] - prev, since = now() - prev, near = contactX(u, m.hit), last = k === run.times.length - 1, back = near - X.pull * (last ? 1.25 : 1) * q, go = Math.min(X.lunge, gap * X.lungePart); let from;
+    if (k) { const still = Math.min(X.holdMs, gap * X.holdPart); if (since < still) return; from = prev + still; }
+    else { // the stance, then run in, then coil like every other blow
+      from = run.times[0] - Math.min(X.first, gap * 0.6); if (since < 60) return; if (!u.dash && u.pose !== 'windup') swap(u, 'windup', 'idle-windup'); const p = cl((now() - (from - Math.min(X.dashMs, gap * 0.25))) / Math.min(X.dashMs, gap * 0.25));
+      if (p < 1) { u.dash = p > 0; u.x = lerp(run.startX - 22 * out3(cl(since / 400)), near, io(p)); if (p > 0.2) show(u, p < 0.6 ? 'smear-windup-strike-1' : 'smear-windup-strike-2'); u.fromX = near; return; }
+    }
+    if (left > go) {
+      const c = cl((now() - from) / Math.max(40, run.times[k] - go - from)), e = out3(c); if (u.shown !== m.wind) set(u, m.wind); u.fromX ??= u.x; u.dash = false; u.x = lerp(u.fromX, back, e); u.rot = -X.lean * e; u.sy = 1 - X.squash * e; u.sx = 1 + X.squash * 0.6 * e; u.y = m.leap ? -190 * L.size * e : 0; u.glow = (m.glow ? 1 : 0.55) * c; run.creep = reduce ? 0 : X.creep * c * c;
+      if (Math.random() < (m.glow ? 0.6 : 0.3)) { const [hx, hy] = [at(u)[0], at(u)[1] - 640 * L.size], a = Math.random() * 6.28, r = 150 * q; parts.push({ x: hx + Math.cos(a) * r, y: hy + Math.sin(a) * r, vx: -Math.cos(a) * r * 3.2, vy: -Math.sin(a) * r * 3.2, l: 0, m: 0.3, s: 3 * q, c: look(run.id).color, g: 0 }); }
+      return;
+    }
+    const p = cl(1 - left / go), cut = cl((p - X.cutAt) / (1 - X.cutAt)); if (cut > 0.55) { if (u.shown !== m.hit) set(u, m.hit); } else if (u.shown !== m.wind) set(u, m.wind);
+    u.x = lerp(back, near, in2(p)); u.rot = lerp(-X.lean, 0, in2(p)); u.sy = 1 - X.squash * (1 - p); u.sx = 1 + X.squash * 0.6 * (1 - p); u.y = m.leap ? -190 * L.size * (1 - in2(p)) : 0; if (cut > 0) run.swing = { k, q: cut, past: cl(-left / 90), hit: m.hit };
+  }
+  const swinging = () => run?.swing && !run.ended && run.swing.k === run.k && run.swing.past < 1;
+  function drawSwing() { // the blade's path: its tip meets her exactly on the press, then fades
+    const w = run.swing, [x0, y0] = chest(units.hero), [x1, y1] = target(), q = L.size / 0.42, R = Math.max(80 * q, Math.hypot(x1 - x0, y1 - y0)) * lerp(0.6, 1, w.q), up = { rising: 1, backfist: 1 }[w.hit] || -1, end = Math.atan2(y1 - y0, x1 - x0), a0 = end + up * 1.35, a1 = lerp(a0, end, w.q), N = 14, A = (i) => lerp(lerp(a0, a1, 0.25 * w.q), a1, i / N);
+    g.save(); g.globalCompositeOperation = 'source-over'; g.translate(x0, y0); for (const [c, wide, al] of [[look(run.id).color, 56 * q, 0.6], ['#fff', 26 * q, 0.95]]) { g.globalAlpha = al * (1 - w.past); g.fillStyle = c; g.beginPath(); for (let i = 0; i <= N; i++) g.lineTo(Math.cos(A(i)) * R, Math.sin(A(i)) * R); for (let i = N; i >= 0; i--) { const r = R - wide * (i / N) ** 1.4; g.lineTo(Math.cos(A(i)) * r, Math.sin(A(i)) * r); } g.fill(); } g.restore(); g.globalAlpha = 1;
+  }
+  function windupFor(k, t) { if (run.read) { readFor(k, t); return; } // where the attacker is, `t` ms before press k
     const u = units.hero, m = MOVES[run.id][k], prev = k ? run.times[k - 1] : run.t0, gap = run.times[k] - prev, since = now() - prev;
     const near = contactX(u, m.hit), back = near - (k ? 60 : 150) * L.size;
     if (k === 0) { // hold the stance, then dash in so the strike drawing arrives on the press
@@ -136,7 +158,7 @@ export function createView(D, now, P = { on: () => false }) {
   }
   function land(k, verdict, dmg, big) {
     const u = units.hero, e = units.enemy, c = look(run.id), m = MOVES[run.id][k], n = c.damage.length, last = k === n - 1, lift = (k + 1) / n, q = L.size / 0.42;
-    set(u, m.hit); u.dash = false; u.fromX = null; u.x = contactX(u, m.hit); u.y = 0; u.glow = 0;
+    set(u, m.hit); u.dash = false; u.fromX = null; u.x = contactX(u, m.hit); u.y = 0; u.glow = 0; if (run.read) { u.rot = 0; u.sx = u.sy = 1; run.creep = 0; run.swing = null; }
     const [hx, hy] = [L.enemyX + e.x - 30 * L.size, L.groundY - (m.hit === 'slam' ? 560 : m.hit === 'rising' ? 760 : 640) * L.size];
     const A = { strike: [-2.2, 1], rising: [1.6, -1.2], backfist: [2.8, 6.0], release: [-1.4, 1.4], slam: [-2.6, 1.2] }[m.hit];
     slash(hx - 20 * q, hy, (130 + 60 * lift) * q, A[0], A[1], c.color); burst(hx, hy, '#fff', 8 + k * 2, (90 + 70 * lift) * q, q);
@@ -178,7 +200,7 @@ export function createView(D, now, P = { on: () => false }) {
   let missPop = null; const word = (t) => { if (missPop) missPop.textContent = t; };
   function miss(k, word) {
     unride();
-    const u = units.hero, [x, y] = target(); pip(k, 'miss'); squareFlash('miss'); run.ended = true; heat = 0; u.dash = false; u.fromX = null;
+    const u = units.hero, [x, y] = target(); pip(k, 'miss'); squareFlash('miss'); run.ended = true; heat = 0; u.dash = false; u.fromX = null; if (run.read) { u.sx = u.sy = 1; u.y = Math.min(0, u.y); }
     if (P.on('grade')) { missPop = grade('miss', word); } else missPop = pop(x, y - 120, word, '#FF8A8A', tall ? 76 : 70, 900); set(u, 'recoil'); const x0 = u.x, y0 = u.y;
     tween(260, (p) => { u.x = x0 - 60 * L.size * p; u.y = y0 * (1 - p); u.rot = -4 * Math.sin(p * 3.14); u.glow = 0; }, out3);
   }
@@ -206,12 +228,14 @@ export function createView(D, now, P = { on: () => false }) {
   // ---- square, pips, bars
   let sqFlash = null;
   const squareFlash = (kind) => { sqFlash = { kind, until: now() + D.flashMs }; };
-  const hideSquare = () => { sqFlash = null; $('sqT').hidden = $('sqO').hidden = true; };
+  const hideSquare = () => { sqFlash = null; $('sqT').hidden = $('sqO').hidden = $('sqO2').hidden = $('sqO3').hidden = true; };
   function square(frameMs, beatPos) { // drawn for the moment it will be seen: one screen refresh ahead
     const T = $('sqT'), O = $('sqO'), t = now() + frameMs, [x, y] = target(), S = L.square; const flashing = sqFlash && now() < sqFlash.until;
+    if (run?.read || !$('sqO2').hidden) for (const [n, e] of [[1, $('sqO2')], [2, $('sqO3')]]) { // version L: the presses after the next one are already closing, thinner and fainter, each on its own time
+      const k = run ? run.k + n : 0, l = run?.read && !run.ended && n < run.read.ahead && k < run.times.length ? run.times[k] - t : 1e9, f = l / D.press.squareLeadMs; e.hidden = !(l <= run?.read?.leadMs); /* they close at the same speed as the next one, so they open wider: three quick blows are all on screen at once */ if (!e.hidden) put(e, x, y, S * (1 + (D.squareStartScale - 1) * Math.max(0, f)), run.read.turnDeg * f); }
     if (!run || run.ended || run.k >= run.times.length) { O.hidden = true; T.hidden = !flashing; } else {
       const left = run.times[run.k] - t, lead = D.press.squareLeadMs, first = run.k === 0; T.hidden = first && left > lead + 120 && !flashing; O.hidden = left > lead;
-      if (!O.hidden) { const f = Math.max(0, left / lead), z = S * (1 + (D.squareStartScale - 1) * f); put(O, x, y, z, D.squareTurnDeg * f); O.style.borderColor = Math.abs(left) <= D.press.halfWindowMs ? '#fff' : look(run.id).color; } }
+      if (!O.hidden) { const f = Math.max(0, left / lead), z = S * (1 + (D.squareStartScale - 1) * f); put(O, x, y, z, (run.read ? run.read.turnDeg : D.squareTurnDeg) * f); O.style.borderColor = Math.abs(left) <= D.press.halfWindowMs * (run.read ? run.read.wide[run.k] : 1) ? '#fff' : look(run.id).color; } }
     T.dataset.kind = flashing ? sqFlash.kind : ''; if (!T.hidden) put(T, x, y, S * (flashing ? 1 + 0.35 * cl((sqFlash.until - now()) / D.flashMs) : beatPos === null ? 1 : 1 + 0.16 * Math.exp(-5 * (((beatPos % 1) + 1) % 1))), 0); // the target beats with the drum
   }
   const put = (e, x, y, z, deg) => { e.style.width = e.style.height = z + 'px'; e.style.transform = `translate(${x - z / 2}px,${y - z / 2}px) rotate(${deg}deg)`; };
@@ -271,19 +295,19 @@ export function createView(D, now, P = { on: () => false }) {
       const f = u.flash > 0.01 ? `brightness(${(1 + u.flash * 2).toFixed(2)}) saturate(${(1 - u.flash * 0.8).toFixed(2)}) ${u.tint || ''}` : u.tint || 'none'; if (f !== u.f) { u.el.style.filter = f; u.f = f; }
     }
     // camera: leans in while a combo runs, kicks on hits, always settles
-    const live = run && !run.ended; cam.tz = live ? 1.07 + 0.05 * heat + 0.13 * rp * rp : 1; cam.tx = live ? L.enemyX - 110 : L.W / 2; cam.ty = L.groundY - 330 * (L.size / 0.42); if (camTo) { cam.tz = camTo.z; cam.tx = camTo.x; }
+    const live = run && !run.ended; cam.tz = live ? 1.07 + 0.05 * heat + 0.13 * rp * rp + (run.creep || 0) : 1; cam.tx = live ? L.enemyX - 110 : L.W / 2; cam.ty = L.groundY - 330 * (L.size / 0.42); if (camTo) { cam.tz = camTo.z; cam.tx = camTo.x; }
     const s = 1 - Math.exp(-dt / 170); cam.z += (cam.tz - cam.z) * s; cam.x = cam.x ? cam.x + (cam.tx - cam.x) * s : cam.tx; cam.y = cam.ty; if (hold <= 0) cam.kick *= Math.exp(-dt / 120);
     shake *= Math.exp(-d / 140); if (shake < 0.3) shake = 0; const z = cam.z + (reduce ? 0 : cam.kick) + beatPush, j = reduce ? 0 : shake;
     const cxx = Math.min(0, Math.max(L.W * (1 - z), (1 - z) * cam.x)), cyy = (1 - z) * cam.y;
     $('cam').style.transform = `translate(${(cxx + (Math.random() - 0.5) * 2 * j).toFixed(1)}px,${(cyy + (Math.random() - 0.5) * 2 * j).toFixed(1)}px) scale(${z.toFixed(4)})`;
     heatNow += (heat - heatNow) * (1 - Math.exp(-dt / 120)); const pulse = high && beatPos !== null ? (reduce ? 0.25 : (0.65 + 0.08 * Math.min(4, energyGlow)) * Math.exp(-3 * (((beatPos % 1) + 1) % 1))) : 0; $('heat').style.opacity = Math.max(heatNow * 0.5 + beatGlow, pulse).toFixed(2); if (pulse) $('heat').style.setProperty('--heat', look(Math.floor(beatPos) % 2 ? 'five' : 'three').color); else if (run) $('heat').style.setProperty('--heat', look(run.id).color);
-    steady(dt, fxs.length > 0 || parts.length > 0);
-    if (fxs.length || parts.length || dirty) {
+    const blade = swinging(); steady(dt, fxs.length > 0 || parts.length > 0);
+    if (fxs.length || parts.length || dirty || blade) {
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, FX.width, FX.height); g.setTransform(fxr, 0, 0, fxr, 0, 0);
       for (let i = fxs.length - 1; i >= 0; i--) { const f = fxs[i]; f.t += hold > 0 ? dt * 0.25 : d; const p = Math.min(1, f.t / f.ms); g.globalCompositeOperation = f.over ? 'source-over' : 'lighter'; g.save(); f.draw(p); g.restore(); if (p >= 1) fxs.splice(i, 1); }
       g.globalCompositeOperation = 'lighter'; const ds = d / 1000;
       for (let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; q.l += ds; if (q.l >= q.m) { parts.splice(i, 1); continue; } q.vy += q.g * ds; q.vx *= 1 - 1.6 * ds; q.vy *= 1 - 1.6 * ds; q.x += q.vx * ds; q.y += q.vy * ds; const a = 1 - q.l / q.m; g.globalAlpha = a; g.fillStyle = g.strokeStyle = q.c; g.beginPath(); if (q.dot) { g.arc(q.x, q.y, q.s * (0.4 + a * 0.6), 0, 6.283); g.fill(); } else { g.lineWidth = q.s * a + 0.6; g.lineCap = 'round'; g.moveTo(q.x, q.y); g.lineTo(q.x - q.vx * 0.035, q.y - q.vy * 0.035); g.stroke(); } }
-      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; dirty = fxs.length || parts.length;
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; dirty = fxs.length || parts.length || blade; if (blade) drawSwing();
       if (clear) { // version H: at the big moment the light is held back from the hero, so the pose that lands the blow is what you see
         clear.t += dt; const h = units.hero, q = L.size / 0.42, x = L.heroX + h.x - 6 * q, y = L.groundY + h.y - 215 * q, a = D.polish.drop.clear * cl((clear.ms - clear.t) / 250);
         g.save(); g.globalCompositeOperation = 'destination-out'; g.translate(x, y); g.scale(1, 1.55); const r = 165 * q, gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, `rgba(0,0,0,${a})`); gr.addColorStop(0.62, `rgba(0,0,0,${a * 0.9})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore();

@@ -147,6 +147,13 @@ Brian's five changes to J: energy sets off the finishers, the drop has to be ear
 - [x] **K4b. The lane moved to just above the fighters** (Brian), old place at `?lane=low`.
 - [x] **K5. Brian scored fun 4.7** and closed the direction for now (2026-12-24). The bar does not stay in this form. Close-out: KellyNToast1 `prototypes/2026-12-22-timed-press-music/CLOSEOUT.md`.
 
+## Readable quick attacks, Strike version L (Brian, 2026-12-25)
+Question: with the attack itself showing when to press, are quick combos readable the first time without a bar? Page `strike.html` (version L; A to K unchanged). SHARED: `scripts/check.mjs`.
+- [x] **L1. Every blow winds up into its press:** hold, coil, lunge, blade trail, and a tone that peaks on the press.
+- [x] **L2. The run can be read ahead:** three boxes at once, wider windows on quick presses, a still line of marks for each combo.
+- [x] **L3. Checked:** new check part `readable`; a fresh viewer read the moment with the boxes hidden.
+- [ ] **L4. Brian plays it.** Fun score against K's 4.7, and: could you read a combo the first time you met it?
+
 ## The simple space 4X (Brian, 2026-12-24)
 Is the simplest game around the planet reveal fun: you explore a star map, one rival does the same, and finding a planet plays the reveal? Page `space.html`; design in KellyNToast1 `prototypes/2026-12-23-space-4x/DESIGN.md`. Scored for fun.
 - [x] **S1. Alone:** map, two ships, surveying, settling, building a ship, a target score, results.

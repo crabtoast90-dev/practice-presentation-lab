@@ -175,7 +175,7 @@ body:has(#tip:not([hidden])) #hint{visibility:hidden}
 @media (max-width:640px){#ver:has(button:nth-of-type(6)) button{min-width:33px;padding-left:0;padding-right:0}#ver:has(button:nth-of-type(6)) button small{display:none}}
 
 /* version K: the lane of presses on their way, and energy in place of her health */
-.vK #barH .hp{display:none}.vK #pips,.vK #deal{display:none!important}.vK #streak.lv i:nth-of-type(5){display:none}
+.vK #barH .hp{display:none}.vK #pips,.vK:not(.vL) #deal{display:none!important}.vK #streak.lv i:nth-of-type(5){display:none}
 .vK.p-meter #energy{margin-top:6px;gap:6px;flex-wrap:wrap}.vK.p-meter #energy b,.vK.p-meter #energy b.last{width:40px;height:26px;margin:0}.vK.p-meter #energy #power:not(:empty){animation:none;font-size:30px;color:#FFE27A;flex-basis:100%;margin:2px 0 0}.vK.p-meter #energy #power:not(:empty)::before{content:'Next: ';color:#fff}
 #lane{position:fixed;z-index:4;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(940px,94vw);height:92px;border-radius:14px;overflow:hidden;background:#0A0C24d8;border:2px solid #fff4;pointer-events:none;contain:strict}#lane[hidden]{display:none}
 .ln-ticks{position:absolute;left:0;top:44px;bottom:12px;width:calc(100% + 760px);background:linear-gradient(90deg,#ffffff2e 0 2px,transparent 2px);will-change:transform}.ln-in{position:absolute;left:0;top:0;height:100%;width:0;will-change:transform}
@@ -195,3 +195,13 @@ body:has(#tip:not([hidden])) #hint{visibility:hidden}
 @media (min-width:641px) and (min-height:481px){.laneUp #extra{position:fixed;top:10px;right:128px}}
 @media (max-width:640px){.laneUp #lane{width:94vw;top:calc(var(--head) - 100px)}.laneUp #tip{bottom:40px}.laneUp #road{top:calc(50% + 27vw + 80px)}}
 @media (max-height:480px){.laneUp #lane{width:calc(100vw - 430px);top:calc(var(--head) - 72px)}.laneUp #tip{bottom:8px}.laneUp #road{top:52px}}
+
+/* version L: the two boxes after the next one, thin and faint, and the still line of marks where version K had its lane */
+#sqO2,#sqO3{border:5px solid #fff!important;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink)!important}#sqO2{opacity:.62}#sqO3{opacity:.4}
+.vL #deal{bottom:auto;top:calc(var(--head) - 62px);padding:5px 18px 6px;font-size:26px;transition:opacity .2s}.vL #deal small{font-size:18px;min-width:0}.vL #deal.live{opacity:.8}.vL #deal.fin{border-color:#fff;background:#5a1840e6}.vL #deal.fin b{font-style:italic}.vL #deal.fin small{color:#fff}.vL #deal i{transition:background .1s,box-shadow .1s}.vL #deal .r i.call{background:#5CF2FF;box-shadow:0 0 0 3px #fff,0 0 14px 5px #5CF2FF}
+@media (max-width:640px){.vL #deal{font-size:24px;gap:11px;top:calc(var(--head) - 58px)}}
+@media (max-height:480px){.vL #deal{top:calc(var(--head) - 44px);font-size:19px;padding:2px 12px 3px}.vL #deal small{font-size:14px}}
+.bare .sq{opacity:0!important}
+/* all twelve versions at once (?old): letters only, and narrower on a phone */
+#ver:has(button:nth-of-type(12)) button small{display:none}
+@media (max-width:640px){#ver:has(button:nth-of-type(12)) button{min-width:28px}}
