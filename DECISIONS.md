@@ -384,6 +384,40 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - A fresh reader (another Claude session with screenshots only) said what it could not follow; fixed: the stakes during a fight ("Win +616, Lose −388"), headings on a fight's result, "front" for the outermost planet, crowded numbers on both boards. *(my call)*
 - Tried and taken back: more Energy from the capital and cheaper people make the four resources more even, but then whoever leads at year 45 wins 35% of games instead of 21%. A lead that can be caught matters more. *(my call)*
 
+## The open galaxy, fourth version (Brian and Kelly, 2026-12-25)
+Kelly's notes, as Brian wrote them down:
+- "Too many planets have static background noise when revealed now, make this like 20% of the time."
+- "Add an auto explore setting for probes so the player can choose not to have to micromanage them so frequently." Also: click a probe and tell it where to move, a glow when it waits, centre the screen on it, Shift for a queue, keys 1 and 2, a spot in the dark it gets "as close to where you clicked as possible".
+- "The game could use a log you can open or hide, he got an energy pile but wasn't sure how much it gave."
+- "In general there should be more indication of a planet's rarity on the default UI at the bottom of your screen".
+- "At the start of the game, choose one of 3 ways that your probes function, similar to how in Stellaris you picked one of 3 ways to travel." Brian: "I like this idea, because it allows us to offer auto-explore as an option without it being strictly worse".
+- "There should be some way to specialize and upgrade your capital at some point down the line in the game, not at the start." Brian: "agreed."
+
+Brian, from watching:
+- "Remove the need to confirm an action for your system if you selected it from a menu"; buttons for the system like those of the probes.
+- "Comets seem weak, double their output." "The Relay building is really overpowered for lategame combat". "Too many moons from fighting raider camps".
+- "you should never be prevented from intentionally engaging Raider's". "Still a lot of bugs with chase".
+- "We should have some (10%?) combat planet traits that ramp over the course of combat, so that there is more potential for comebacks".
+- "Lets change "Walls" to "Health"." "Planets with dual combat types should only show one type signature on the map".
+- "lets have it stop on the trait reveal screen with the end picture of the clip until the player clicks".
+- "We had a game with 2 Cairn's, the same planet with the same traits, this should never happen." "Lets add 6 bonuses for the trait/set bonuses". "The end of game screen could use a lot of visual polish."
+- The Heart: "they shouldn't ALWAYS go for it, but it should be highly valued".
+- Afterwards: "add more content to cover variance (no repeat worlds, can start in different location than south). You can use another $20 to generate clips as well."
+
+Built this way:
+- A new page, so the version Kelly scored stays playable. *(my call)*
+- Probe kinds: Pathfinders explore by themselves; Leapers fly straight, off the lanes, 15% faster and see further; Prospectors bring Energy for every world they reveal and 40% more from comets. Only Pathfinders explore by themselves, and that can be switched off for each probe, so exploring by hand has something to win. *(my call)*
+- The capital takes a calling in year 22, and is raised four times for Energy after that: Exchange, Granary, Academy, Court, War Council or Citadel. Each pays by the people in the capital. *(my call)*
+- Relay: the next planet strikes at 35% strength (was 50%); a Great one sets off every planet further out at 20% each (was 50%). *(my call)*
+- Raider camps give one of six things: Prestige, a map, Energy, Science, people or a moon, and the camp shows which before you go. *(my call)*
+- After you lose to raiders they leave you alone for four years; you can attack them at any time. *(my call)*
+- Six of a kind: Burn spreads to all, Armour goes on every planet, Mending drowns, a Charge lasts two strikes, Echoes reach every planet, everything costs a third less, and so on. *(my call)*
+- 30 new worlds: 14 common, 10 rare, 6 legendary with a rule of their own each (a planet that comes back, an outermost one that gathers strength, births that pay, and so on). Their surfaces are blends of our own globes, their 52 clips are new. *(my call)*
+- A game holds 71 of the 111 worlds. The page remembers which worlds this browser has seen and puts them last, so games in a row differ. The world at the Heart stays the same one. *(my call)*
+- The whole map turns by a chance angle and the five sides are dealt round it. *(my call)*
+- Combined bonuses (Steam) are in `IDEAS.md` only, as he asked.
+- Prestige and Fire a little stronger, Shadow a little weaker than in version three, after computer-played games. *(my call)*
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

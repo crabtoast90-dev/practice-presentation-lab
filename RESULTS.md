@@ -603,7 +603,11 @@ Page `galaxy-2.html`. Question: does he know what his planets put out, does the 
 Brian, 2026-12-25 (a whole game, 12,333 to 4,443 and 2,947): fun **4.8**, look **4.6**. What his planets put out: "For the most part yes, and I ended up going Legendary Planets with a Shadow bend". Pausing "generally worked very well". Decided by year 45 to 50.
 
 ## The open galaxy, third version (2026-12-25)
-Page `galaxy-3.html`. Question: with four rivals, twice the map and Prestige at stake, are years 60 to 90 worth playing? Paid: $28.37 of $30 (66 clips and their first pictures). One agent session, two hours. Not yet scored.
+Page `galaxy-3.html`. Question: with four rivals, twice the map and Prestige at stake, are years 60 to 90 worth playing? Paid: $28.37 of $30 (66 clips and their first pictures). One agent session, two hours.
+Kelly, 2026-12-25 (relayed by Brian): fun **4.7**, look **4.7**. "game board needs a lot of work, clips are fucking sick". "He loves it and thinks it's already 80% of the way there. It's already good and is by far the best prototype we have. He played through the first game all the way to the end despite losing and wanted to see it through, and wanted to play again." Against it: probes need too much steering, chases and raider fights that did not start, once a system that could not move. Brian: not yet scored.
+
+## The open galaxy, fourth version (2026-12-25)
+Page `galaxy-4.html`. Question: does a second and third game still hold something new, and is the steering out of the way? Paid: $19.12 of $20 (52 clips, three of them drawn twice, and their first pictures). One agent session. Not yet scored.
 
 ## The grid fight's new look, Lightfast (2026-12-25)
 Page `lightfast.html`. Question: can a 3D game like this look good, with the same fight? Paid: $0.16, sounds only. One agent session, about four hours. Fresh critics (other Claude sessions, screenshots only) went from cool 4.0 to 4.2; characters 4.2, place 3.9, effects 4.3, interface 3.8 in the last round, before its five points were fixed. Not yet scored by Brian.

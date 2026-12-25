@@ -239,7 +239,17 @@ Two hours of polish on his notes, up to $30 of clips, four rivals and twice the 
 - [x] **H4. Reveals:** the rarest trait last, with its emblem, its rarity, its numbers and how they compare; 66 new clips.
 - [x] **H5. Fights** as a light show, a chase that keeps up, a truce only between the two who fought.
 - [x] **H6. Check and simulator** of its own. SHARED: `vite.config.js`, `package.json`, `scripts/check.mjs`.
-- [ ] **H7. Brian scores it:** fun and look, one decimal each.
+- [x] **H7. Scored by Kelly:** fun 4.7, look 4.7 (2026-12-25, relayed by Brian). Brian watched and has not scored it.
+
+## The open galaxy, fourth version (Brian and Kelly, 2026-12-25)
+All of Kelly's notes on the third version and Brian's from watching, plus more worlds, a start that moves, and up to $20 of clips. Page `galaxy-4.html`; the third version stays at `galaxy-3.html`. The question: does a second and third game still hold something new?
+- [x] **I1. Steering:** probes that explore by themselves, wait with a glow, are taken by click or keys 1 and 2, queue stops with Shift and head for the dark; the system has the same button and leaves at once.
+- [x] **I2. Fights that always start:** raiders can always be attacked, roaming ones too; chases keep up; nobody gets stuck after a fight.
+- [x] **I3. New choices:** three kinds of probe, six callings for the capital, bonuses for six of a kind, fighting traits that speed up during a fight.
+- [x] **I4. Fewer repeats:** 111 worlds instead of 81, no world twice in a game, worlds of the last games come last, a map that turns and other neighbours each time.
+- [x] **I5. Reading it:** rarity on every plate, a log, messages that take you there, home ring in the reveal, reveals that wait and can be watched again, a new end screen.
+- [x] **I6. Check and simulator** of its own, with a part for every way of steering. SHARED: `vite.config.js`, `package.json`, `scripts/check.mjs`.
+- [ ] **I7. Brian and Kelly score it:** fun and look, one decimal each.
 
 ## The grid fight's new look, Lightfast (Brian, 2026-12-25)
 Can a 3D game like this look good, with the same fight? Page `lightfast.html`; Tidewatch stays at `grid.html`.

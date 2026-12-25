@@ -14,3 +14,8 @@ hero/atlas/**/*.glb
 hero/galaxy3/clips/
 hero/galaxy3/stills/
 hero/galaxy3/globes/
+
+# The same for the fourth
+hero/galaxy4/clips/
+hero/galaxy4/stills/
+hero/galaxy4/globes/

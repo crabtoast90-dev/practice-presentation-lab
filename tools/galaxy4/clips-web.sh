@@ -1,0 +1,3 @@
+# Web copies of every finished clip of the fourth open galaxy: 720p H.264, no sound, first frame first, plus a poster. hero/galaxy4/clips/calder-0.mp4 becomes public/planets/clips/calder-1.mp4.   sh tools/galaxy4/clips-web.sh
+cd "$(dirname "$0")/../.."; O=public/planets/clips
+ls hero/galaxy4/clips/*.mp4 | xargs -P 4 -I{} sh -c 'f={}; b=$(basename $f .mp4); n=${b%-*}-$((${b##*-}+1)); O=public/planets/clips; [ $O/$n.mp4 -nt $f ] || { ffmpeg -v error -y -i $f -an -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -c:v libx264 -preset medium -crf 23 -profile:v high -pix_fmt yuv420p -g 24 -movflags +faststart $O/$n.mp4; ffmpeg -v error -y -ss 2.5 -i $f -frames:v 1 -vf scale=640:-1 -q:v 4 $O/$n.jpg; }'
