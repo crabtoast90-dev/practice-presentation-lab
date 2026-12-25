@@ -1,0 +1,4 @@
+// where the defender's hands are, seen from his own chest: node dev/where.mjs from to
+import * as T from 'three';import '../src/clock.js';import {build} from '../src/armor.js';import {record} from '../src/tracks.js';
+const mk=()=>new T.MeshStandardMaterial(),M=Object.fromEntries('steel gold blade mail leather horn void glow rune'.split(' ').map(k=>[k,mk()]));const D=record('D',build(M),new T.Scene(),null,false);
+for(let n=+process.argv[2];n<=+process.argv[3];n++){const t=n/60,c=D.at('chest',t).clone().invert(),p=(k,v)=>new T.Vector3(...v).applyMatrix4(D.at(k,t)),l=(k,v)=>p(k,v).applyMatrix4(c).toArray().map(x=>x.toFixed(2)).join(' ');console.log(n,'grip',l('sword',[0,0,0]),'| tip',l('sword',[0,1.37,0]),'| elL',l('farmL',[0,0,0]),'| elR',l('farmR',[0,0,0]),'| hips',p('hips',[0,0,0]).toArray().map(x=>x.toFixed(2)).join(' '),'| grip world',p('sword',[0,0,0]).toArray().map(x=>x.toFixed(2)).join(' '))}
