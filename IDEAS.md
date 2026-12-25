@@ -133,3 +133,6 @@ Out of scope for the first study (`grid.html`), kept for later.
 - Saving a game: at four rivals and 90 years it is about an hour.
 - Rivals that act together against the leader and say so on the map, not only in a message.
 - Lightfast *(from its build)*: a saint's own finisher each (only Sunniva has one now); a bigger enemy made of a whole organ; the rose window losing panes as saints fall.
+
+### To improve in the open galaxy, fourth version
+- **Capital specialization depth.** Brian, 2026-12-25: "Right now the system is simple and the correct choice is usually to take the resource you have the least generation of, which is the opposite of what we want from a specialization system".
