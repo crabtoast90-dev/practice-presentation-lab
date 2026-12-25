@@ -902,5 +902,139 @@ date | service | what | credits | running credits
 2026-12-25 | fal | Lightfast (grid fight, new look), call 52: sound warn take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0036 | this test $0.12 · fal ~$68.14
 2026-12-25 | fal | Lightfast (grid fight, new look), call 53: sound lose take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0080 | this test $0.12 · fal ~$68.14
 2026-12-25 | fal | Lightfast (grid fight, new look), call 54: sound sea take 1 (fal-ai/elevenlabs/sound-effects/v3) | $0.0400 | this test $0.16 · fal ~$68.18
+2026-12-25 | fal | Open galaxy 3, call 1: still isolde-1 (google/nano-banana-3/edit) | $0.070 | this test $0.07 · fal ~$68.09
+2026-12-25 | fal | Open galaxy 3, call 2: still isolde-0 (google/nano-banana-3/edit) | $0.069 | this test $0.14 · fal ~$68.16
+2026-12-25 | fal | Open galaxy 3, call 3: still kharon-2 (google/nano-banana-3/edit) | $0.078 | this test $0.22 · fal ~$68.24
+2026-12-25 | fal | Open galaxy 3, call 4: still ondine-1 (google/nano-banana-3/edit) | $0.075 | this test $0.29 · fal ~$68.31
+2026-12-25 | fal | Open galaxy 3, call 5: still kharon-1 (google/nano-banana-3/edit) | $0.082 | this test $0.37 · fal ~$68.39
+2026-12-25 | fal | Open galaxy 3, call 6: still ondine-2 (google/nano-banana-3/edit) | $0.081 | this test $0.45 · fal ~$68.47
+2026-12-25 | fal | Open galaxy 3, call 7: still kharon-0 (google/nano-banana-3/edit) | $0.090 | this test $0.54 · fal ~$68.56
+2026-12-25 | fal | Open galaxy 3, call 8: still ondine-0 (google/nano-banana-3/edit) | $0.085 | this test $0.63 · fal ~$68.65
+2026-12-25 | fal | Open galaxy 3, call 9: still cairn-0 (google/nano-banana-3/edit) | $0.068 | this test $0.70 · fal ~$68.72
+2026-12-25 | fal | Open galaxy 3, call 10: still nereid-1 (google/nano-banana-3/edit) | $0.076 | this test $0.77 · fal ~$68.79
+2026-12-25 | fal | Open galaxy 3, call 11: still isolde-2 (google/nano-banana-3/edit) | $0.084 | this test $0.86 · fal ~$68.88
+2026-12-25 | fal | Open galaxy 3, call 12: still nereid-0 (google/nano-banana-3/edit) | $0.089 | this test $0.95 · fal ~$68.97
+2026-12-25 | fal | Open galaxy 3, call 13: still cairn-1 (google/nano-banana-3/edit) | $0.073 | this test $1.02 · fal ~$69.04
+2026-12-25 | fal | Open galaxy 3, call 14: still solenne-0 (google/nano-banana-3/edit) | $0.069 | this test $1.09 · fal ~$69.11
+2026-12-25 | fal | Open galaxy 3, call 15: still solenne-1 (google/nano-banana-3/edit) | $0.069 | this test $1.16 · fal ~$69.18
+2026-12-25 | fal | Open galaxy 3, call 16: still nereid-2 (google/nano-banana-3/edit) | $0.081 | this test $1.24 · fal ~$69.26
+2026-12-25 | fal | Open galaxy 3, call 17: still skerry-0 (google/nano-banana-3/edit) | $0.075 | this test $1.31 · fal ~$69.33
+2026-12-25 | fal | Open galaxy 3, call 18: still pellucid-1 (google/nano-banana-3/edit) | $0.069 | this test $1.38 · fal ~$69.40
+2026-12-25 | fal | Open galaxy 3, call 19: still skerry-1 (google/nano-banana-3/edit) | $0.068 | this test $1.45 · fal ~$69.47
+2026-12-25 | fal | Open galaxy 3, call 20: still tenebra-0 (google/nano-banana-3/edit) | $0.068 | this test $1.52 · fal ~$69.54
+2026-12-25 | fal | Open galaxy 3, call 21: still pellucid-0 (google/nano-banana-3/edit) | $0.077 | this test $1.59 · fal ~$69.61
+2026-12-25 | fal | Open galaxy 3, call 22: still solfa-0 (google/nano-banana-3/edit) | $0.076 | this test $1.67 · fal ~$69.69
+2026-12-25 | fal | Open galaxy 3, call 23: still ashlar-0 (google/nano-banana-3/edit) | $0.077 | this test $1.75 · fal ~$69.77
+2026-12-25 | fal | Open galaxy 3, call 24: still tenebra-1 (google/nano-banana-3/edit) | $0.085 | this test $1.83 · fal ~$69.85
+2026-12-25 | fal | Open galaxy 3, call 25: still hestia-2 (google/nano-banana-3/edit) | $0.068 | this test $1.90 · fal ~$69.92
+2026-12-25 | fal | Open galaxy 3, call 26: still argent-0 (google/nano-banana-3/edit) | $0.068 | this test $1.97 · fal ~$69.99
+2026-12-25 | fal | Open galaxy 3, call 27: still hestia-0 (google/nano-banana-3/edit) | $0.068 | this test $2.04 · fal ~$70.06
+2026-12-25 | fal | Open galaxy 3, call 28: still corvane-0 (google/nano-banana-3/edit) | $0.068 | this test $2.10 · fal ~$70.12
+2026-12-25 | fal | Open galaxy 3, call 29: still argent-2 (google/nano-banana-3/edit) | $0.077 | this test $2.18 · fal ~$70.20
+2026-12-25 | fal | Open galaxy 3, call 30: still corvane-1 (google/nano-banana-3/edit) | $0.083 | this test $2.26 · fal ~$70.28
+2026-12-25 | fal | Open galaxy 3, call 31: still argent-1 (google/nano-banana-3/edit) | $0.083 | this test $2.35 · fal ~$70.37
+2026-12-25 | fal | Open galaxy 3, call 32: still hestia-1 (google/nano-banana-3/edit) | $0.082 | this test $2.43 · fal ~$70.45
+2026-12-25 | fal | Open galaxy 3, call 33: still nocturne-1 (google/nano-banana-3/edit) | $0.068 | this test $2.50 · fal ~$70.52
+2026-12-25 | fal | Open galaxy 3, call 34: still frostmere-0 (google/nano-banana-3/edit) | $0.068 | this test $2.57 · fal ~$70.59
+2026-12-25 | fal | Open galaxy 3, call 35: still hibernia-0 (google/nano-banana-3/edit) | $0.068 | this test $2.63 · fal ~$70.65
+2026-12-25 | fal | Open galaxy 3, call 36: still kelda-0 (google/nano-banana-3/edit) | $0.073 | this test $2.71 · fal ~$70.73
+2026-12-25 | fal | Open galaxy 3, call 37: still lucerne-1 (google/nano-banana-3/edit) | $0.086 | this test $2.79 · fal ~$70.81
+2026-12-25 | fal | Open galaxy 3, call 38: still lucerne-0 (google/nano-banana-3/edit) | $0.085 | this test $2.88 · fal ~$70.90
+2026-12-25 | fal | Open galaxy 3, call 39: still nocturne-0 (google/nano-banana-3/edit) | $0.086 | this test $2.96 · fal ~$70.98
+2026-12-25 | fal | Open galaxy 3, call 40: still citrine-0 (google/nano-banana-3/edit) | $0.068 | this test $3.03 · fal ~$71.05
+2026-12-25 | fal | Open galaxy 3, call 41: still aubade-0 (google/nano-banana-3/edit) | $0.078 | this test $3.11 · fal ~$71.13
+2026-12-25 | fal | Open galaxy 3, call 42: still marisol-0 (google/nano-banana-3/edit) | $0.068 | this test $3.18 · fal ~$71.20
+2026-12-25 | fal | Open galaxy 3, call 43: still corrin-0 (google/nano-banana-3/edit) | $0.073 | this test $3.25 · fal ~$71.27
+2026-12-25 | fal | Open galaxy 3, call 44: still pallas-0 (google/nano-banana-3/edit) | $0.083 | this test $3.33 · fal ~$71.35
+2026-12-25 | fal | Open galaxy 3, call 45: still opaline-0 (google/nano-banana-3/edit) | $0.069 | this test $3.40 · fal ~$71.42
+2026-12-25 | fal | Open galaxy 3, call 46: still elysia-0 (google/nano-banana-3/edit) | $0.082 | this test $3.48 · fal ~$71.50
+2026-12-25 | fal | Open galaxy 3, call 47: still lorelei-0 (google/nano-banana-3/edit) | $0.081 | this test $3.57 · fal ~$71.59
+2026-12-25 | fal | Open galaxy 3, call 48: still tephra-0 (google/nano-banana-3/edit) | $0.075 | this test $3.64 · fal ~$71.66
+2026-12-25 | fal | Open galaxy 3, call 49: still obsid-0 (google/nano-banana-3/edit) | $0.068 | this test $3.71 · fal ~$71.73
+2026-12-25 | fal | Open galaxy 3, call 50: still sirocco-0 (google/nano-banana-3/edit) | $0.074 | this test $3.78 · fal ~$71.80
+2026-12-25 | fal | Open galaxy 3, call 51: still hollowell-0 (google/nano-banana-3/edit) | $0.087 | this test $3.87 · fal ~$71.89
+2026-12-25 | fal | Open galaxy 3, call 52: clip marisol-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $4.07 · fal ~$72.09
+2026-12-25 | fal | Open galaxy 3, call 53: clip solfa-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $4.27 · fal ~$72.29
+2026-12-25 | fal | Open galaxy 3, call 54: clip isolde-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $4.67 · fal ~$72.69
+2026-12-25 | fal | Open galaxy 3, call 55: clip ondine-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $5.07 · fal ~$73.09
+2026-12-25 | fal | Open galaxy 3, call 56: clip kharon-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $5.47 · fal ~$73.49
+2026-12-25 | fal | Open galaxy 3, call 57: clip ondine-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $5.87 · fal ~$73.89
+2026-12-25 | fal | Open galaxy 3, call 58: clip kharon-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $6.27 · fal ~$74.29
+2026-12-25 | fal | Open galaxy 3, call 59: clip ondine-2, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $6.91 · fal ~$74.93
+2026-12-25 | fal | Open galaxy 3, call 60: clip kharon-2, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $7.55 · fal ~$75.57
+2026-12-25 | fal | Open galaxy 3, call 61: clip isolde-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $7.95 · fal ~$75.97
+2026-12-25 | fal | Open galaxy 3, call 62: clip nereid-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $8.35 · fal ~$76.37
+2026-12-25 | fal | Open galaxy 3, call 63: clip nereid-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $8.75 · fal ~$76.77
+2026-12-25 | fal | Open galaxy 3, call 64: clip cairn-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $9.15 · fal ~$77.17
+2026-12-25 | fal | Open galaxy 3, call 65: clip nereid-2, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $9.79 · fal ~$77.81
+2026-12-25 | fal | Open galaxy 3, call 66: clip cairn-1, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $10.43 · fal ~$78.45
+2026-12-25 | fal | Open galaxy 3, call 67: clip isolde-2, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $11.07 · fal ~$79.09
+2026-12-25 | fal | Open galaxy 3, call 68: clip solenne-0, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $11.71 · fal ~$79.73
+2026-12-25 | fal | Open galaxy 3, call 69: clip solenne-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $12.11 · fal ~$80.13
+2026-12-25 | fal | Open galaxy 3, call 70: clip skerry-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $12.51 · fal ~$80.53
+2026-12-25 | fal | Open galaxy 3, call 71: clip pellucid-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $12.91 · fal ~$80.93
+2026-12-25 | fal | Open galaxy 3, call 72: clip skerry-0, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $13.55 · fal ~$81.57
+2026-12-25 | fal | Open galaxy 3, call 73: clip tenebra-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $13.95 · fal ~$81.97
+2026-12-25 | fal | Open galaxy 3, call 74: clip pellucid-0, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $14.59 · fal ~$82.61
+2026-12-25 | fal | Open galaxy 3, call 75: clip tenebra-0, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $15.23 · fal ~$83.25
+2026-12-25 | fal | Open galaxy 3, call 76: clip argent-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $15.63 · fal ~$83.65
+2026-12-25 | fal | Open galaxy 3, call 77: clip argent-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $16.03 · fal ~$84.05
+2026-12-25 | fal | Open galaxy 3, call 78: clip hestia-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $16.43 · fal ~$84.45
+2026-12-25 | fal | Open galaxy 3, call 79: clip argent-2, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $17.07 · fal ~$85.09
+2026-12-25 | fal | Open galaxy 3, call 80: clip hestia-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $17.47 · fal ~$85.49
+2026-12-25 | fal | Open galaxy 3, call 81: clip lucerne-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $17.87 · fal ~$85.89
+2026-12-25 | fal | Open galaxy 3, call 82: clip corvane-1, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $18.27 · fal ~$86.29
+2026-12-25 | fal | Open galaxy 3, call 83: clip hestia-2, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $18.91 · fal ~$86.93
+2026-12-25 | fal | Open galaxy 3, call 84: clip corvane-0, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $19.55 · fal ~$87.57
+2026-12-25 | fal | Open galaxy 3, call 85: clip lucerne-1, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $20.19 · fal ~$88.21
+2026-12-25 | fal | Open galaxy 3, call 86: clip nocturne-0, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $20.59 · fal ~$88.61
+2026-12-25 | fal | Open galaxy 3, call 87: clip nocturne-1, 8 s (meta/muse-video-2/image-to-video) | $0.640 | this test $21.23 · fal ~$89.25
+2026-12-25 | fal | Open galaxy 3, call 88: still pelagia-0 (google/nano-banana-3/edit) | $0.068 | this test $21.30 · fal ~$89.32
+2026-12-25 | fal | Open galaxy 3, call 89: still calder-0 (google/nano-banana-3/edit) | $0.074 | this test $21.37 · fal ~$89.39
+2026-12-25 | fal | Open galaxy 3, call 90: still embry-0 (google/nano-banana-3/edit) | $0.069 | this test $21.44 · fal ~$89.46
+2026-12-25 | fal | Open galaxy 3, call 91: still merrow-0 (google/nano-banana-3/edit) | $0.079 | this test $21.52 · fal ~$89.54
+2026-12-25 | fal | Open galaxy 3, call 92: still pyrrha-0 (google/nano-banana-3/edit) | $0.079 | this test $21.60 · fal ~$89.62
+2026-12-25 | fal | Open galaxy 3, call 93: still tarn-0 (google/nano-banana-3/edit) | $0.083 | this test $21.68 · fal ~$89.70
+2026-12-25 | fal | Open galaxy 3, call 94: still isfell-0 (google/nano-banana-3/edit) | $0.083 | this test $21.77 · fal ~$89.79
+2026-12-25 | fal | Open galaxy 3, call 95: still hoar-0 (google/nano-banana-3/edit) | $0.090 | this test $21.86 · fal ~$89.88
+2026-12-25 | fal | Open galaxy 3, call 96: still candela-0 (google/nano-banana-3/edit) | $0.069 | this test $21.93 · fal ~$89.95
+2026-12-25 | fal | Open galaxy 3, call 97: still rill-0 (google/nano-banana-3/edit) | $0.081 | this test $22.01 · fal ~$90.03
+2026-12-25 | fal | Open galaxy 3, call 98: still heliodor-0 (google/nano-banana-3/edit) | $0.076 | this test $22.08 · fal ~$90.10
+2026-12-25 | fal | Open galaxy 3, call 99: still umber-0 (google/nano-banana-3/edit) | $0.068 | this test $22.15 · fal ~$90.17
+2026-12-25 | fal | Open galaxy 3, call 100: still dusken-0 (google/nano-banana-3/edit) | $0.068 | this test $22.22 · fal ~$90.24
+2026-12-25 | fal | Open galaxy 3, call 101: still gloam-0 (google/nano-banana-3/edit) | $0.069 | this test $22.29 · fal ~$90.31
+2026-12-25 | fal | Open galaxy 3, call 102: still auric-0 (google/nano-banana-3/edit) | $0.083 | this test $22.37 · fal ~$90.39
+2026-12-25 | fal | Open galaxy 3, call 103: clip hibernia-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $22.57 · fal ~$90.59
+2026-12-25 | fal | Open galaxy 3, call 104: clip kelda-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $22.77 · fal ~$90.79
+2026-12-25 | fal | Open galaxy 3, call 105: clip elysia-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $22.97 · fal ~$90.99
+2026-12-25 | fal | Open galaxy 3, call 106: clip ashlar-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.17 · fal ~$91.19
+2026-12-25 | fal | Open galaxy 3, call 107: clip pallas-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.37 · fal ~$91.39
+2026-12-25 | fal | Open galaxy 3, call 108: clip citrine-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.57 · fal ~$91.59
+2026-12-25 | fal | Open galaxy 3, call 109: clip frostmere-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.77 · fal ~$91.79
+2026-12-25 | fal | Open galaxy 3, call 110: clip opaline-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.97 · fal ~$91.99
+2026-12-25 | fal | Open galaxy 3, call 111: clip aubade-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.17 · fal ~$92.19
+2026-12-25 | fal | Open galaxy 3, call 112: clip corrin-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.37 · fal ~$92.39
+2026-12-25 | fal | Open galaxy 3, call 113: clip lorelei-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.57 · fal ~$92.59
+2026-12-25 | fal | Open galaxy 3, call 114: clip tephra-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.77 · fal ~$92.79
+2026-12-25 | fal | Open galaxy 3, call 115: clip sirocco-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.97 · fal ~$92.99
+2026-12-25 | fal | Open galaxy 3, call 116: clip hollowell-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.17 · fal ~$93.19
+2026-12-25 | fal | Open galaxy 3, call 117: clip obsid-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.37 · fal ~$93.39
+2026-12-25 | fal | Open galaxy 3, call 118: clip calder-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.57 · fal ~$93.59
+2026-12-25 | fal | Open galaxy 3, call 119: clip pyrrha-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.77 · fal ~$93.79
+2026-12-25 | fal | Open galaxy 3, call 120: clip embry-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.97 · fal ~$93.99
+2026-12-25 | fal | Open galaxy 3, call 121: clip hoar-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.17 · fal ~$94.19
+2026-12-25 | fal | Open galaxy 3, call 122: clip tarn-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.37 · fal ~$94.39
+2026-12-25 | fal | Open galaxy 3, call 123: clip isfell-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.57 · fal ~$94.59
+2026-12-25 | fal | Open galaxy 3, call 124: clip merrow-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.77 · fal ~$94.79
+2026-12-25 | fal | Open galaxy 3, call 125: clip pelagia-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.97 · fal ~$94.99
+2026-12-25 | fal | Open galaxy 3, call 126: clip rill-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $27.17 · fal ~$95.19
+2026-12-25 | fal | Open galaxy 3, call 127: clip heliodor-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $27.37 · fal ~$95.39
+2026-12-25 | fal | Open galaxy 3, call 128: clip candela-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $27.57 · fal ~$95.59
+2026-12-25 | fal | Open galaxy 3, call 129: clip auric-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $27.77 · fal ~$95.79
+2026-12-25 | fal | Open galaxy 3, call 130: clip umber-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $27.97 · fal ~$95.99
+2026-12-25 | fal | Open galaxy 3, call 131: clip gloam-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $28.17 · fal ~$96.19
+2026-12-25 | fal | Open galaxy 3, call 132: clip dusken-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $28.37 · fal ~$96.39
+
+**The open galaxy, third version (2026-12-25):** fal $28.37 of its own $30 cap, no call over $2; it is not part of the older totals below, only of the running figure beside each call.
 
 **Totals:** fal ~$68.02 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$85.08 plus the unpriced Atlas calls. The 3D grid fight (2026-12-24) has its own $5 cap, no call over $1, and used $0.14 of it in 54 calls, all sound effects. The timed-press act and its three-act version (2026-12-24) share a $10 cap, no call over $1: $0.31 for the act and $8.52 for the three acts, 200 calls in all. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.

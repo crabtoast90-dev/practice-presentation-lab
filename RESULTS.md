@@ -578,7 +578,7 @@ One agent session. Scored at 4x the first version's hero damage. Report: `REPORT
 Page `act.html`. Question: is a run fun, does a second run feel different, does the fight stay dangerous for a good player? **Fun 4.4** (Brian). A second run with another hero felt different: yes. Danger: "reasonably so, tuning was solid. A little too easy but no changes needed right now." Paid: $0.31. One agent session. Report: `REPORT-act.md`.
 
 ## Timed-press roguelike, three acts (2026-12-24)
-Page `roguelike.html`. Question: does the act hold up as a whole game, with six heroes who each play their own way? Fun: Brian not yet scored. Paid: $8.52. One agent session. Report: `REPORT-roguelike.md`.
+Page `roguelike.html`. Question: does the act hold up as a whole game, with six heroes who each play their own way? **Fun 4.6 through act one, 3.8 after** (Brian, 2026-12-24): new attacks and ranks came too fast. Annoyed by: "No". Paid: $8.52. One agent session. Report: `REPORT-roguelike.md`.
 
 ## 3D grid fight, Tidewatch (2026-12-24)
 Fun 4.1, feels like the real thing 4.7, figures 3.4, place 3.6 (Brian, 2026-12-24, Los Angeles). One agent session, $0.14. Report: `REPORT-grid.md`.
@@ -594,3 +594,13 @@ Look: final 4.5, first try 4.2 (Brian).
 ## Two Hollow Wardens, hit reactions (2026-12-24)
 Folder `warden-hits/`. Question: does the code-film way of working (write blind, measure, fix in rounds) make good 3D character animation? Numbers: `checks-first-run.txt` and `checks-final-run.txt`; the rounds and the fresh reviewers' lists: `HITS-LOG.md`. Paid: $0. One agent session, six fix rounds.
 Look: high camera 4.6, close 3.9; first try 1.9 high, 2.7 close (Brian). Worst hit the slam: his wrists spin round the handle as the sword flips over.
+
+## Hollow Warden, three new attacks (2026-12-25)
+Folder `warden-attacks/`. Question: does the way of working that made the hit reactions also make new attacks, in one session? Yardstick: the first attack's 4.1. Thrust, sweep and shoulder ram, each its own loop. Numbers: `checks-first-run.txt` and `checks-final-run.txt`; the rounds and the fresh reviewers' lists: `ATTACKS-LOG.md`. Paid: $0. One agent session, six fix rounds.
+Look: not yet scored.
+## The open galaxy, second version (2026-12-25)
+Page `galaxy-2.html`. Question: does he know what his planets put out, does the clock stop when he wants it to? Paid: $0. One agent session.
+Brian, 2026-12-25 (a whole game, 12,333 to 4,443 and 2,947): fun **4.8**, look **4.6**. What his planets put out: "For the most part yes, and I ended up going Legendary Planets with a Shadow bend". Pausing "generally worked very well". Decided by year 45 to 50.
+
+## The open galaxy, third version (2026-12-25)
+Page `galaxy-3.html`. Question: with four rivals, twice the map and Prestige at stake, are years 60 to 90 worth playing? Paid: $28.37 of $30 (66 clips and their first pictures). One agent session, two hours. Not yet scored.

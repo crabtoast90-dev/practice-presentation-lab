@@ -1,0 +1,106 @@
+
+THRUST
+PASS  1. attacker freeze: 0.00 s, from frame 0
+PASS  1. target   freeze: 0.00 s, from frame 0
+PASS  2. attacker jumps: fastest 18.8 cm in one frame, right elbow, frame 65; most sudden right elbow, frame 130, 2.4 cm, 1.8 times the step beside it (limit 3)
+FAIL  2. target   jumps: fastest 11.3 cm in one frame, left knee, frame 74; most sudden right hip, frame 67, 9.7 cm, 5.3 times the step beside it (limit 3)
+PASS  3. attacker feet: slide 0.3 cm (right, frames (0, 60)); 0 mm under the floor ( 0); a planted foot turns 0 deg (right, frames (157, 179))
+PASS  3. target   feet: slide 0.1 cm (right, frames (165, 179)); 0 mm under the floor ( 0); a planted foot turns 0 deg (right, frames (165, 179))
+PASS  4. attacker arms and hands: limb off its length 0.2 mm; hand off the grip 0.0 cm (left, frame 38); most bent elbow at the hit 129 deg
+FAIL  4. target   arms and hands: limb off its length 22.9 mm; hand off the grip 0.0 cm (left, frame 176); most bent elbow at the hit 82 deg
+FAIL  5. attacker wrists: wrist against forearm 16 deg in one frame (right, 78), 111 deg in a fifth of a second (left, frames 58 to 70); round the handle 0.0 deg in one frame (right, 153); in total left 617, right 482, round the handle 0
+FAIL  5. target   wrists: wrist against forearm 24 deg in one frame (left, 159), 252 deg in a fifth of a second (left, frames 154 to 166); round the handle 0.1 deg in one frame (right, 153); in total left 589, right 514, round the handle 1
+FAIL  6. both     contact: MISSES by 0.1 cm (chest at 1.210 s); deepest: sword 5.6 cm in farmL frame 96, body 0.0 cm in  frame 0 (limit 5 cm)
+FAIL  7. attacker own armour: deepest farmL in chest 5.9 cm
+              farmL in chest 5.9 cm at 57, frames 35 to 112 (41)
+              uarmL in head 4.8 cm at 85, frames 77 to 94 (18)
+              sword in farmR 4.5 cm at 63, frames 62 to 115 (9)
+              farmL in paulR 3.2 cm at 84, frames 82 to 91 (10)
+              farmR in chest 2.8 cm at 28, frames 19 to 125 (19)
+              sword in uarmR 2.1 cm at 64, frames 63 to 65 (3)
+              sword in farmL 1.6 cm at 92, frames 86 to 97 (11)
+PASS  7. target   own armour: deepest sword in farmL 0.7 cm
+PASS  7. both     swords: nearest to each other 12.2 cm, frame 86; the target's sword in the attacker 0.0 cm  frame 0
+PASS  8. attacker seam: last frame to first 0.1 cm, head
+PASS  8. target   seam: last frame to first 0.1 cm, head
+
+SWEEP
+PASS  1. attacker freeze: 0.00 s, from frame 0
+FAIL  1. target   freeze: 0.42 s, from frame 77
+PASS  2. attacker jumps: fastest 19.5 cm in one frame, right wrist, frame 95; most sudden right elbow, frame 113, 6.5 cm, 1.6 times the step beside it (limit 3)
+PASS  2. target   jumps: fastest 12.0 cm in one frame, left wrist, frame 104; most sudden right elbow, frame 113, 7.8 cm, 1.7 times the step beside it (limit 3)
+PASS  3. attacker feet: slide 0.5 cm (right, frames (74, 76)); 0 mm under the floor ( 0); a planted foot turns 0 deg (right, frames (107, 114))
+PASS  3. target   feet: slide 0.2 cm (right, frames (193, 203)); 0 mm under the floor ( 0); a planted foot turns 0 deg (right, frames (193, 203))
+FAIL  4. attacker arms and hands: limb off its length 7.9 mm; hand off the grip 0.0 cm (left, frame 178); most bent elbow at the hit 107 deg
+FAIL  4. target   arms and hands: limb off its length 9.0 mm; hand off the grip 0.0 cm (right, frame 15); most bent elbow at the hit 85 deg
+FAIL  5. attacker wrists: wrist against forearm 15 deg in one frame (right, 110), 131 deg in a fifth of a second (left, frames 178 to 190); round the handle 0.0 deg in one frame (right, 177); in total left 754, right 685, round the handle 0
+FAIL  5. target   wrists: wrist against forearm 18 deg in one frame (left, 114), 140 deg in a fifth of a second (left, frames 112 to 124); round the handle 0.1 deg in one frame (right, 178); in total left 548, right 552, round the handle 1
+FAIL  6. both     contact: MISSES by 12.4 cm (thighL at 1.725 s); deepest: sword 0.0 cm in  frame 0, body 0.0 cm in  frame 0 (limit 5 cm)
+FAIL  7. attacker own armour: deepest thighR in thighL 9.1 cm
+              thighR in thighL 9.1 cm at 83, frames 67 to 87 (21)
+              thighL in thighR 8.7 cm at 83, frames 67 to 86 (20)
+              thighR in shinL 7.3 cm at 76, frames 67 to 85 (19)
+              shinR in shinL 7.1 cm at 72, frames 67 to 85 (19)
+              farmL in chest 7.0 cm at 92, frames 30 to 130 (77)
+              shinL in shinR 7.0 cm at 77, frames 67 to 84 (18)
+              sword in farmR 6.1 cm at 122, frames 113 to 146 (34)
+              sword in farmL 5.8 cm at 107, frames 38 to 157 (59)
+              thighL in shinR 5.0 cm at 75, frames 67 to 77 (11)
+              sword in uarmR 4.0 cm at 124, frames 113 to 129 (17)
+              shinR in footL 2.7 cm at 82, frames 81 to 83 (3)
+              farmR in chest 2.5 cm at 144, frames 140 to 150 (11)
+FAIL  7. target   own armour: deepest farmR in paulL 6.3 cm
+              farmR in paulL 6.3 cm at 117, frames 114 to 123 (10)
+              uarmR in head 5.5 cm at 120, frames 105 to 137 (32)
+              farmR in chest 4.7 cm at 118, frames 114 to 123 (10)
+              sword in paulL 4.1 cm at 122, frames 120 to 124 (5)
+              farmR in head 3.4 cm at 124, frames 121 to 126 (6)
+              sword in farmR 2.6 cm at 132, frames 130 to 135 (6)
+PASS  7. both     swords: nearest to each other 26.5 cm, frame 160; the target's sword in the attacker 0.0 cm  frame 0
+PASS  8. attacker seam: last frame to first 0.1 cm, head
+PASS  8. target   seam: last frame to first 0.1 cm, head
+
+RAM
+PASS  1. attacker freeze: 0.00 s, from frame 0
+PASS  1. target   freeze: 0.20 s, from frame 77
+PASS  2. attacker jumps: fastest 13.5 cm in one frame, left ankle, frame 80; most sudden right knee, frame 165, 7.6 cm, 1.4 times the step beside it (limit 3)
+FAIL  2. target   jumps: fastest 18.1 cm in one frame, right knee, frame 99; most sudden left wrist, frame 89, 4.0 cm, 11.2 times the step beside it (limit 3)
+PASS  3. attacker feet: slide 0.0 cm (left, frames (169, 203)); 0 mm under the floor ( 0); a planted foot turns 0 deg (left, frames (169, 203))
+FAIL  3. target   feet: slide 2.4 cm (left, frames (0, 104)); 0 mm under the floor ( 0); a planted foot turns 0 deg (right, frames (194, 203))
+FAIL  4. attacker arms and hands: limb off its length 7.0 mm; hand off the grip 0.0 cm (left, frame 108); most bent elbow at the hit 71 deg
+FAIL  4. target   arms and hands: limb off its length 47.9 mm; hand off the grip 0.0 cm (left, frame 146); most bent elbow at the hit 89 deg
+PASS  5. attacker wrists: wrist against forearm 7 deg in one frame (right, 93), 36 deg in a fifth of a second (left, frames 31 to 43); round the handle 0.0 deg in one frame (right, 189); in total left 310, right 292, round the handle 0
+FAIL  5. target   wrists: wrist against forearm 35 deg in one frame (left, 184), 369 deg in a fifth of a second (left, frames 179 to 191); round the handle 0.0 deg in one frame (right, 178); in total left 903, right 847, round the handle 0
+PASS  6. both     contact: touches farmL at 1.482 s (table says 1.490), reacts +0.5 frames later; deepest: sword 0.0 cm in  frame 0, body 0.6 cm in farmL frame 89 (limit 5 cm)
+FAIL  7. attacker own armour: deepest sword in head 7.8 cm
+              sword in head 7.8 cm at 106, frames 43 to 121 (65)
+              sword in paulR 2.3 cm at 106, frames 99 to 111 (13)
+              farmL in chest 1.7 cm at 131, frames 124 to 138 (15)
+FAIL  7. target   own armour: deepest uarmR in head 1.5 cm
+              uarmR in head 1.5 cm at 174, frames 121 to 175 (4)
+PASS  7. both     swords: nearest to each other 52.6 cm, frame 91; the target's sword in the attacker 0.0 cm  frame 0
+PASS  8. attacker seam: last frame to first 0.1 cm, head
+PASS  8. target   seam: last frame to first 0.1 cm, head
+
+27 of 48 measurements pass
+
+real	0m14.863s
+user	0m47.873s
+sys	0m0.776s
+
+Pictures of the first try:
+FAIL  9. thrust, close: light, biggest one-frame flash 0.07% of the picture (frame 70), 4.7% in one patch (frame 68; limit 4.0)
+PASS  8. thrust, close: seam in the picture 0.08% (biggest normal step 2.25%)
+PASS  9. thrust, high: light, biggest one-frame flash 0.08% of the picture (frame 68), 3.9% in one patch (frame 68; limit 4.0)
+PASS  8. thrust, high: seam in the picture 0.03% (biggest normal step 1.83%)
+FAIL  9. sweep, close: light, biggest one-frame flash 0.08% of the picture (frame 30), 4.7% in one patch (frame 104; limit 4.0)
+PASS  8. sweep, close: seam in the picture 0.07% (biggest normal step 3.51%)
+PASS  9. sweep, high: light, biggest one-frame flash 0.12% of the picture (frame 103), 3.4% in one patch (frame 95; limit 4.0)
+PASS  8. sweep, high: seam in the picture 0.04% (biggest normal step 3.91%)
+FAIL  9. ram, close: light, biggest one-frame flash 0.10% of the picture (frame 93), 5.6% in one patch (frame 55; limit 4.0)
+PASS  8. ram, close: seam in the picture 0.11% (biggest normal step 3.29%)
+PASS  9. ram, high: light, biggest one-frame flash 0.05% of the picture (frame 92), 2.3% in one patch (frame 118; limit 4.0)
+PASS  8. ram, high: seam in the picture 0.05% (biggest normal step 3.54%)
+PASS  8. thrust: seek, 0 pixels differ
+PASS  8. sweep: seek, 0 pixels differ
+PASS  8. ram: seek, 0 pixels differ
