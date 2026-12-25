@@ -29,7 +29,7 @@ Built, checked on laptop and phone, live. Waiting for Brian's scores (fun, figur
 **What does what**
 - Glass and iron: `figure/paint.js` (backlit panes, black leading, hits light edges and cracks only). Figures get coarser on phones: `fine.k` in `plate.js`.
 - Effects: `fx.js`. Falling Light brings down a giant glass sword that breaks; the black silhouette frame is `inkT` in `view.js`.
-- Close shots: `duel()` part of `view.js` picks the angle that keeps pillars and others out of the lens; long pistol shots hold both figures.
+- Close shots: `strike()` in `view.js` picks the angle that keeps pillars and others out of the lens; long pistol shots hold both figures.
 - Floor: dark until warmed (`V.warm`); each saint colours the tiles round them.
 - `V.warmUp()` draws every effect once while loading. A new effect must be drawn in `ready()` too, or its first use stutters.
 - Slow computer: the loop in `main.js` lowers sharpness step by step to 0.7, then drops the floor's reflections.
