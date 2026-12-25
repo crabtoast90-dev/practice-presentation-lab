@@ -9,4 +9,5 @@ Written because the working session's memory was compressed.
 - **Stills:** `python3 dev/look.py out.png close 0,0,1920,1080 4 90,212,330`.
 - **What happened:** `HITS-LOG.md`. Numbers: `checks-first-run.txt`, `checks-final-run.txt`.
 - **Rule:** never edit `src/moves.js`, `src/weight.js` or the attacker. Changes in `src/rig.js` act on the defender only.
-- **State:** six rounds used, which is the limit in the brief. Waiting for Brian's scores, which go into the studio repository (`prototypes/2026-12-24-warden-hit-reactions/` and `recipes/characters-3d-in-code.md`).
+- **State:** finished and scored (Brian, Dec 24, 2026): high camera 4.6, close 3.9, first try 1.9 high and 2.7 close.
+- **If anyone picks it up:** fix the wrists in the slam first, frames 339 to 350 (`node dev/hands.mjs 326 360` shows the turning). Next test: KellyNToast1 `prototypes/2026-12-24-warden-new-attacks/`.
