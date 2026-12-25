@@ -21,7 +21,7 @@ const F = (sets, hp, dmg, pace, gold, bg, more) => ({ sets, hp, dmg, pace, gold,
 export const GAME = {
   mastery: MASTERY, mastered: Object.fromEntries(Object.entries(MASTERY).map(([id, [, more]]) => [id, { ...ATTACKS[id], ...more }])),
   press: { halfWindowMs: 75, perfectMs: 35, boxLeadMs: 800, bounceMs: 90, graceKeyMs: 25, graceTapMs: 60, lateLeadMs: 1150, lateHang: 0.34, lateFallMs: 480, lateSnapMs: 230,
-    fastMs: 380, fastWide: 1.18, holdWide: 1.25, holdMinMs: 160, ahead: 3 }, // a press that comes sooner than fastMs after the last one has a wider window; so has letting go of a bow. ahead = how many boxes show at once
+    fastMs: 380, fastWide: 1.18, holdWide: 1.25, holdMinMs: 160, slackMs: 350, ahead: 3 }, // a press that comes sooner than fastMs after the last one has a wider window; so has letting go of a bow. ahead = how many boxes show at once
   // the cues: how the body, the sound and the camera say when. Every wind-up ends exactly on its press.
   cue: { lunge: 170, lungeLate: 200, lungeFoe: 200, cutAt: 0.35, flyMs: { fire: 200, knife: 130, arrow: 110, light: 180, ice: 200 }, deepAt: 0.3, pull: 58, lean: 9, squash: 0.09, creep: 0.2, reach: { wide: 330, tall: 270 }, volume: 0.5, whoosh: 0.55 },
   // wind-ups by letter: [starting, fully coiled]

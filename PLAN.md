@@ -195,7 +195,7 @@ Is a run fun, does a second run feel different, does the fight stay dangerous fo
 - [x] **R8. Three acts,** a third hero, 25 kinds of enemy, two bosses to meet in acts one and two, two elites in each act.
 - [x] **R9. Content:** 78 attacks that each gain a second effect, 81 Relics, 15 supplies, 44 events with pictures, gifts that last three fights.
 - [x] **R10. Brian scored** it: fun 4.6 through act one, 3.8 after, "as progression stopped being interesting". Finished for now.
-- [ ] **R11. The slowdown** (`roguelike-slow.html`; the scored page stays): far fewer new attacks and ranks, no offers that only replace, less Focus, Fenn can draw as soon as the attack is chosen. Done when: counted in the balance file, checks pass, Brian says whether progression holds through act two.
+- [ ] **R11. The slowdown** (`roguelike-slow.html`; the scored page stays): built and live. About 8 new attacks a run instead of 15, never one that replaces another, four ranks instead of eight, Focus on 25% of turns instead of 42%, Fenn draws with the press that picks the target. Open: Brian says whether progression holds through act two.
 - [ ] **R12. Co-op for two players, one hero each.** Its own page, on top of R11. Needs Brian's calls first.
 
 ## The 3D grid fight (Brian, 2026-12-24)
