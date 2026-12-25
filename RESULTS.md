@@ -604,3 +604,6 @@ Brian, 2026-12-25 (a whole game, 12,333 to 4,443 and 2,947): fun **4.8**, look *
 
 ## The open galaxy, third version (2026-12-25)
 Page `galaxy-3.html`. Question: with four rivals, twice the map and Prestige at stake, are years 60 to 90 worth playing? Paid: $28.37 of $30 (66 clips and their first pictures). One agent session, two hours. Not yet scored.
+
+## The grid fight's new look, Lightfast (2026-12-25)
+Page `lightfast.html`. Question: can a 3D game like this look good, with the same fight? Paid: $0.16, sounds only. One agent session, about four hours. Fresh critics (other Claude sessions, screenshots only) went from cool 4.0 to 4.2; characters 4.2, place 3.9, effects 4.3, interface 3.8 in the last round, before its five points were fixed. Not yet scored by Brian.

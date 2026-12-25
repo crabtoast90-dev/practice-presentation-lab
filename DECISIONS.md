@@ -404,3 +404,8 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - The wider window goes to presses one beat after the last. The recipe draws the line at 380 ms; the quickest presses here are 400 ms, so that line would have changed nothing. *(my call)*
 - The rising tone lands on the note the song is holding at that press. *(my call)*
 - The picker shows J, K and L; I and older by link. *(my call)*
+
+- 2026-12-25: Brian, during the Lightfast build: "lets you lean into strong visual contrast to really have effects standout", "a dark background for example would really let something like Glowing or neon VFX pop", "I used the word "Striking" I want to be left with the impression that this not only looks good but is also cool."
+- 2026-12-25: Lightfast turned from dawn to night after that *(my call)*: near-black floor that lights only where something stands, moves or strikes, one jewel colour per saint, one black silhouette frame on each heavy blow.
+- 2026-12-25: Lightfast's saints wear glass masks, not faces *(my call)*: faces and skin have not passed for us in 3D.
+- 2026-12-25: On a slow computer Lightfast lowers its own sharpness, then drops the floor's reflections *(my call)*.

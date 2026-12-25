@@ -110,3 +110,4 @@ Out of scope for the first study (`grid.html`), kept for later.
 - Answers to a lead that were not built: score won in stages (a prize in years 30, 60 and 90), an earlier end once somebody cannot be caught, a hidden goal for each player, help for those who trail beyond cheaper prices, a last age with rules of its own. The Final Trial was turned down by Brian.
 - Saving a game: at four rivals and 90 years it is about an hour.
 - Rivals that act together against the leader and say so on the map, not only in a message.
+- Lightfast *(from its build)*: a saint's own finisher each (only Sunniva has one now); a bigger enemy made of a whole organ; the rose window losing panes as saints fall.

@@ -20,3 +20,22 @@ Nothing paid except fal sound effects inside the grid study's $5 cap ($0.14 used
 Rules, players and numbers are `src/grid/` unchanged; everything else is in `src/light/`.
 
 Brian, mid-build: "lean into strong visual contrast to really have effects standout... I think a dark background for example would really let something like Glowing or neon VFX pop. This is not direction... I used the word 'Striking' I want to be left with the impression that this not only looks good but is also cool." So: night, not dawn. The floor is a black glass mirror whose panes stay dark until stepped on or struck; shock rings light the whole rose as they pass; one colossal lit rose window behind the board; candles, shards, lightning in the clouds below.
+
+## State, 2026-12-25 about 05:05 UTC
+Built, checked on laptop and phone, live. Waiting for Brian's scores (fun, figures, place, effects) and "Anything annoy you this session?". Then the `LOG.md` row and `npm run log-time` as the last step, and the scores into `RESULTS.md`, `PLAN.md` L4 and KellyNToast1's study page.
+
+**Not checked, no graphics card here:** the real frame rate, the sound by ear, and whether the black half screen he saw in Tidewatch is gone (a guard against broken pixels is in both pages; never reproduced).
+
+**What does what**
+- Glass and iron: `figure/paint.js` (backlit panes, black leading, hits light edges and cracks only). Figures get coarser on phones: `fine.k` in `plate.js`.
+- Effects: `fx.js`. Falling Light brings down a giant glass sword that breaks; the black silhouette frame is `inkT` in `view.js`.
+- Close shots: `strike()` in `view.js` picks the angle that keeps pillars and others out of the lens; long pistol shots hold both figures.
+- Floor: dark until warmed (`V.warm`); each saint colours the tiles round them.
+- `V.warmUp()` draws every effect once while loading. A new effect must be drawn in `ready()` too, or its first use stutters.
+- Slow computer: the loop in `main.js` lowers sharpness step by step to 0.7, then drops the floor's reflections.
+- Load is near the 5 s limit in the cloud (3.3 to 5.0 s): do not add to it without measuring.
+
+**Critics said do not touch:** the silhouettes and one colour each; the black silhouette frames; the rose window with its reflections; the blackletter title.
+
+**Tools:** `scripts/light-play.mjs` (one still at a time in the fight), `light-catch.mjs` (one moment, frame by frame), `light-end.mjs` (win and lose), `light-lens.mjs` (things in the lens), `light-faces.mjs` (portraits), `tools/light-sheet.py` (join frames).
+
