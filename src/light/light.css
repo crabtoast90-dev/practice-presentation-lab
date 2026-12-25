@@ -55,3 +55,4 @@ b.hero,b.foe{color:var(--c)}.hb.hero i{background:var(--c)}.hb{height:8px;border
 #banner{padding:5px 70px 7px;background:linear-gradient(90deg,transparent,rgba(5,3,14,.90) 22%,rgba(5,3,14,.90) 78%,transparent);border-image:linear-gradient(90deg,transparent,var(--bn,#ffb84a) 30%,var(--bn,#ffb84a) 70%,transparent) 1;border-width:1px 0;border-style:solid;font-size:36px;transform:translateX(calc(-50% - 26px));transition:opacity .16s,transform .28s cubic-bezier(.1,.8,.2,1)}
 #banner.on{transform:translateX(-50%)}#banner.foe,#banner.tide{--bn:#ff4a1c}#banner.big{font-size:46px;letter-spacing:.03em}
 @media(max-width:900px),(max-height:480px){#banner{font-size:22px;padding:4px 20px 6px;width:100vw;top:auto;bottom:228px}#banner.big{font-size:28px}}
+body.tipped .fl{opacity:0!important}
