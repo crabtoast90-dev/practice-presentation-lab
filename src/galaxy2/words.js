@@ -1,0 +1,39 @@
+// Small pictures and wording shared by the page of the second open galaxy. Every number is shown with its name or its sign, and every sign means one thing.
+import { ARMOUR, BURN, CHARGE, ECHO, KINDS, MEND, RES } from './data.js';
+export const ICONS = {
+  heat: { fill: 'M12.500 1.500c1 4 5.800 6 5.800 12a6.300 6.300 0 0 1-12.600 0c0-3 1.600-4.700 2.700-6.700.7 1.500 1.300 2.200 2.200 2.700C10.300 6.500 11 3.800 12.500 1.500z' }, cold: { stroke: 'M12 2v20 M3.300 7l17.400 10 M20.700 7L3.300 17' }, water: { fill: 'M12 1.500C15 6.500 19 10.500 19 15a7 7 0 0 1-14 0c0-4.500 4-8.500 7-13.500z' },
+  light: { fill: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z', stroke: 'M12 1v2.500 M12 20.500V23 M1 12h2.500 M20.500 12H23 M4.200 4.200l1.800 1.800 M18 18l1.800 1.800 M4.200 19.800L6 18 M18 6l1.800-1.800' }, shadow: { fill: 'M15.500 2a10 10 0 1 0 6 13.500A8.500 8.500 0 0 1 15.500 2z' },
+  energy: { fill: 'M14 1L4 14h6.500L9 23l11-14h-7z' }, food: { stroke: 'M12 23V8', fill: 'M12 9C12 4 9 2 9 2s-1 6 3 7z M12 9c0-5 3-7 3-7s1 6-3 7z M12 15c-1-5-6-5-7-5 0 5 4 6 7 5z M12 15c1-5 6-5 7-5 0 5-4 6-7 5z M12 21c-1-5-6-5-7-5 0 5 4 6 7 5z M12 21c1-5 6-5 7-5 0 5-4 6-7 5z' }, science: { fill: 'M8.500 1.500h7v2.500H14.500v5.500l6 10c1 1.700 0 3-1.800 3H5.300c-1.800 0-2.800-1.300-1.800-3l6-10V4H8.500z' }, prestige: { fill: 'M12 1.500l3.100 7 7.400.7-5.600 5 1.700 7.500L12 17.800l-6.600 3.900 1.700-7.500-5.600-5 7.400-.7z' },
+  people: { fill: 'M12 2a5 5 0 1 0 0 10a5 5 0 1 0 0-10z M2.500 22.500c0-6 4-9 9.500-9s9.500 3 9.500 9z' }, strike: { stroke: 'M4 20 L20 4 M13 4h7v7 M4 13l7 7' }, might: { fill: 'M12 1.5l2.6 5.300 5.900-1.300-1.300 5.900L23 12.500l-5.300 2.600 1.300 5.900-5.900-1.300L12 23l-2.600-4.800-5.900 1.300 1.300-5.900L1 12.500l5.300-2.600-1.300-5.900 5.900 1.300z' }, wall: { fill: 'M12 2 L21 6 V12 C21 17 17 21 12 22.500 C7 21 3 17 3 12 V6 Z' },
+  foundry: { stroke: 'M5 13l7-7 7 7 M5 20l7-7 7 7' }, gardens: { stroke: 'M12 22V9 M12 14c-6 0-8-4-8-8 5 0 8 3 8 8z M12 11c0-5 3-8 8-8 0 5-3 8-8 8z' }, observatory: { stroke: 'M3 14L17 5l3 5L6 18z M11 16l-3 6 M12 15l5 7' }, arsenal: { stroke: 'M12 1v6 M12 17v6 M1 12h6 M17 12h6 M12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14z' }, relay: { stroke: 'M3 12h16 M13 5l7 7-7 7' }, bastion: { fill: 'M3 21V5h4v4h3V5h4v4h3V5h4v16z' },
+};
+const paths = {};
+export function drawIcon(g, k, x, y, size, color) { const p = paths[k] ??= { fill: ICONS[k].fill && new Path2D(ICONS[k].fill), stroke: ICONS[k].stroke && new Path2D(ICONS[k].stroke) }; g.save(); g.translate(x - size / 2, y - size / 2); g.scale(size / 24, size / 24); if (p.fill) { g.fillStyle = color; g.fill(p.fill); } if (p.stroke) { g.strokeStyle = color; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(p.stroke); } g.restore(); }
+export const icon = (k, color = 'currentColor', cls = '') => `<svg class="ji ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k].fill ? `<path d="${ICONS[k].fill}" fill="${color}"/>` : ''}${ICONS[k].stroke ? `<path d="${ICONS[k].stroke}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}</svg>`;
+export const fmt = (n) => { const a = Math.abs(n); return a >= 9950 ? Math.round(n / 1000) + 'k' : a >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : a >= 9.95 || a < .05 ? String(Math.round(n)) : n.toFixed(1).replace('.0', ''); };
+export const signed = (n) => (n >= 0 ? '+' : '−') + fmt(Math.abs(n)), pc = (v) => Math.round(v * 100) + '%';
+const NAMES = { might: 'Strength', strike: 'Strike', wall: 'Walls', people: 'People' }, nameOf = (k) => (RES[k] ?? KINDS[k])?.name ?? NAMES[k];
+// A number with its sign; said: with its name as well.
+export const num = (k, n, said = false) => `<bdi class="n ${k}" title="${nameOf(k)}">${icon(k)}${n}${said ? ` ${nameOf(k)}` : `<span class="sr"> ${nameOf(k)}</span>`}</bdi>`;
+export const chip = (k) => `<span class="chip ${k}">${icon(k)}${nameOf(k)}</span>`;
+export const kinds = (w) => (w.kinds.length === 5 ? '<span class="chip prism">Every element at once</span>' : w.kinds.map(chip).join(' '));
+export const res = (w) => (w.res.length === 4 ? '<span class="chip prism">Every resource at once</span>' : w.res.map(chip).join(' '));
+export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+export const yrs = (n) => (n < .95 ? 'under a year' : n < 9.95 ? `${n.toFixed(1).replace('.0', '')} ${n.toFixed(1) === '1.0' ? 'year' : 'years'}` : `${Math.round(n)} years`);
+export const list = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1));
+const a = (k) => `${/^[aeiou]/i.test(nameOf(k)) ? 'an' : 'a'} ${nameOf(k)} planet`;
+const RULES = {
+  gate: 'All your planets count as being beside each other', deep: 'Your echoes reach one planet further and strike at full strength', steam: 'The damage your Burn does mends your planets', nofade: 'Your Burn never fades', homely: 'Each of your planets that is at home also earns 2.5 Prestige a year', crowd: 'Every planet and the capital earn 1% more for each person in your whole system', storm: 'Your system travels 50% faster', prism: 'All your planets are at home on every ring, and each pair or four of a kind counts for more',
+};
+export const ruleOf = (r) => RULES[r];
+// A trait in one or two sentences.
+export function traitLine(t) {
+  if (t.type === 'one') return `<span class="rule">${RULES[t.rule]}.</span>`; const o = [];
+  if (t.type === 'eco') { o.push(`${Object.entries(t.earn).map(([k, v]) => num(k, '+' + v, true)).join(' ')} a year.`); const m = 'more';
+    if (t.near) o.push(`${pc(t.near[1])} ${m} beside ${a(t.near[0])}.`); if (t.city) o.push(`${pc(t.city[1])} ${m} from ${t.city[0]} people.`); if (t.inner) o.push(`${pc(t.inner)} ${m} as your innermost planet.`); if (t.outer) o.push(`${pc(t.outer)} ${m} as your outermost planet.`); if (t.age) o.push(`${pc(t.age)} ${m} for each year with you, up to 100%.`); if (t.many) o.push(`${pc(t.many[1])} ${m} for each other ${nameOf(t.many[0])} planet you have.`); if (t.lend) o.push(`The planets beside it earn ${pc(t.lend)} more.`); if (t.win) o.push(`${Object.entries(t.win).map(([k, v]) => num(k, '+' + v, true)).join(' ')} each time you win a fight.`); return o.join(' '); }
+  o.push(t.el.length === 5 ? 'It burns, armours, mends, charges and echoes, all in one strike.' : t.el.map((k) => KINDS[k].line).join(' ')); if (t.burn) o.push(`${pc(t.burn)} more Burn.`); if (t.armour) o.push(`${pc(t.armour)} more Armour.`); if (t.mend) o.push(`${pc(t.mend)} more mending.`); if (t.near) o.push(`Strikes ${pc(t.near[1])} harder beside ${a(t.near[0])}.`); if (t.front) o.push(`Strikes ${pc(t.front)} harder while it is outermost.`); if (t.quick) o.push(`Strikes ${pc(t.quick)} more often.`); if (t.all) o.push('Hits every enemy planet at once.'); if (t.hull) o.push(`Its walls are ${pc(t.hull)} thicker.`); if (t.lend) o.push(`The planets beside it strike ${pc(t.lend)} harder.`); if (t.rage) o.push(`Strikes up to ${pc(t.rage)} harder the more it is hurt.`); return o.join(' ');
+}
+export const traitTag = (t) => (t.type === 'one' ? '<b class="tt one">Unique</b>' : t.type === 'eco' ? `<b class="tt eco">Earns${t.rare ? ', rare' : ''}</b>` : `<b class="tt war">Fights${t.rare ? ', rare' : ''}</b>`);
+export const traitWords = (w, i) => traitLine(w.traits[i][2]);
+export const traitRows = (w) => `<dl class="tr">${w.traits.slice().sort((p, q) => ['eco', 'war', 'one'].indexOf(p[2].type) - ['eco', 'war', 'one'].indexOf(q[2].type)).map(([n, , t]) => `<dt>${traitTag(t)} ${n}</dt><dd>${traitLine(t)}</dd>`).join('')}</dl>`;
+export { ARMOUR, BURN, CHARGE, ECHO, MEND };

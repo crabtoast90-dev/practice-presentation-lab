@@ -325,3 +325,27 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24: Three acts, after a third fresh player *(my call)*: that run stopped being dangerous in act two, so mastered Splinter Dance spreads three quarters of its damage, not all, and the Warden's Crown gives 3 Focus and 1 for each kill, not a full bar. Shops cost more in later acts. Practising is a choice of two. A reward passed up stays away for four stops. Healing nobody needs turns into a little gold, so a risk is never the only way on.
 - 2026-12-24: Three acts, six more attacks *(my call)*, one per hero, because "New attacks with cool effects" is what excited Brian most: Falling Swords, Ricochet, Chain Lightning, Hunting Flock, Red Tide, The Choir. Each reads in one line and works at any time. Their effects are recoloured from drawings we own, so they cost nothing.
 - 2026-12-24: Three acts, after a fourth fresh player *(my call)*: Practise names its two attacks before you choose; an Ambush pays double gold and a supply, a Proving ground lets you learn and practise, because nobody would have taken them for what they paid. The fourth won its run with 92% of presses landed for it and said enemies die before they get to act; left as it is, because Brian said "no changes needed right now" about the tuning.
+
+## The open galaxy, second version (Brian, 2026-12-25)
+- His scores for the first: fun 4.4, look 4.3. "This prototype was immediately cool and had several moments for me where I said \"that's so cool\"". The quick tips "came in at the perfect moments and the right magnitude"; the lines between planets "were great"; the hint about a legendary planet "created a clear narrative and drove action/conflict", "As long as there are still plenty of Rare/Legendary planets to find without these hints, I like the system."
+- Real time with pause stays: "I'm very bullish on the real time direction".
+- Pausing: "I want the game to pause when my system reaches it's destination"; also wanted it to stay paused after a decision, and to pause "as soon as something was done".
+- Fights stop the galaxy: "we should instead just pause time when combats occur and have them play out for a certain amount of \"combat time\", then resolve."
+- Buildings: "I think we probably want the buildings to cost more and the decisions around them to be less frequent". Not sure they are needed, keep them for now.
+- Probe and system: "more clearly scope out the role of the Probe and how you control it", and "more confirmation on actions for my system".
+- Four resources: Prestige (the score), Energy (buys planets and buildings), Food (grows population, a percent multiplier on that place's output), Science (stockpiles; at rising marks a choice of 1 of 3 technologies that lean towards your build).
+- A capital hub makes a balanced mix of all four each year.
+- Every planet has one economic trait and one combat trait, and puts out only what those say. Rare: one of the two is a rare trait. Legendary: one rare trait and a third, unique one.
+- One building to a planet, which can be made Great once, instead of three small ones. A game has about ten building decisions. *(my call)*
+- The capital earns and grows people, but cannot be attacked and does not fight. *(my call)*
+- Each person after the first adds 10% to everything a planet or the capital does. Food is shared evenly; one place can be given three shares. *(my call)*
+- Technologies against legendary traits: a technology makes something you already do stronger; a legendary trait changes a rule. *(my call)*
+- Technologies are offered with a lean towards the traits you own, and one may be left waiting. *(my call)*
+- Two planets with the same trait make it stronger, four much stronger. It counts elements and resources alike, so both halves of a planet can fit a build. *(my call)*
+- All percentages on a planet are added up, never multiplied, except the Foundry, so the reasons in the list sum to the number. *(my call)*
+- The elements are now called Fire, Ice, Water, Light and Shadow. *(my call)*
+- The years never start by themselves after an order: only Go on starts them. Three of the pauses can be switched off in Help. *(my call)*
+- Fights last at most 40 seconds, usually 10 to 20; both sides' walls are thickened alike so late fights stay readable. *(my call)*
+- Probes show, read and reveal; only the system takes, fetches and fights. Small signs on the map say which of the two a place needs. *(my call)*
+- You choose your first planet out of three instead of a moon. *(my call)*
+- Five legendary worlds and the Heart are in every galaxy: three have rumours, two do not. *(my call)*

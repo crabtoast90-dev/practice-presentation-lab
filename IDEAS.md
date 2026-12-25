@@ -99,3 +99,9 @@ Out of scope for the first study (`grid.html`), kept for later.
 - Rivals that talk: a word when they pass you, and a price for peace.
 - More than one player star class to start from.
 - Legendary worlds that answer each other when both are in one system.
+
+### From the open galaxy, second version
+- Do buildings earn their place? A version with only planets, people and technologies, side by side, would answer it.
+- A capital that can be put under siege in the last years.
+- Probes with a second job (a decoy, a watch post), once their first one is clear.
+- Stages for a planet's people: a new trait line at five and ten people, as he described for some planets.

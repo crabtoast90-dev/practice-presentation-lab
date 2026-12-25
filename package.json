@@ -12,6 +12,7 @@
     "rhythm-sim": "node scripts/rhythm-sim.mjs",
     "space-sim": "node scripts/space-sim.mjs",
     "galaxy-sim": "node scripts/galaxy-sim.mjs",
+    "galaxy2-sim": "node scripts/galaxy2-sim.mjs",
     "system-sim": "node scripts/system-sim.mjs",
     "act-sim": "node scripts/act-sim.mjs",
     "roguelike-sim": "node scripts/roguelike-sim.mjs",
