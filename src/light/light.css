@@ -44,3 +44,9 @@ b.hero,b.foe{color:var(--c)}.hb.hero i{background:var(--c)}.hb{height:8px;border
 .fl.big{font:600 84px 'Grenze Gotisch',Marcellus,serif;color:#fff6e2;text-shadow:0 0 6px #000,0 3px 4px #000,0 0 26px var(--c,#ff8a2a),0 0 60px var(--c,#ff8a2a)}.fl.bad.big{color:#ffd2c4;--c:#ff3214}#banner b{text-shadow:0 0 4px #000,0 0 12px #000}#banner{text-shadow:0 2px 4px #000,0 0 16px #000,0 0 30px #000}
 
 #info,#panel,#tip{transition:opacity .2s}body.close #info,body.close #panel,body.close #tip,body.cine #line,body.cine #tools,body.cine #log,body.cine #info,body.cine .hb,body.cine .fl{opacity:0!important;pointer-events:none}body.close #banner{top:auto!important;bottom:9vh}#left{text-shadow:0 0 3px #000,0 0 8px #000,0 0 14px #000}
+
+/* the timeline, set in from the edge on its own dark strip */
+.ch.foe img,.ch.wind img{object-fit:cover;object-position:50% 50%}.fl{z-index:2}
+@media(min-width:901px) and (min-height:481px){#line{height:134px;background:linear-gradient(rgba(5,4,12,.95),rgba(5,4,12,.86) 80%,transparent)}#rail,#chips{height:134px}#rail:before{top:63px}#rail .half{top:20px;bottom:24px}#rail b{top:111px;color:#d8d0e6}.ch.l0{top:11px}.ch.l1{top:71px}#log{top:138px}#info{top:140px}#banner{top:138px}#tools{top:14px}#left{color:#d8d0e6}}
+@media(max-width:900px),(max-height:480px){#line{height:98px;background:linear-gradient(rgba(5,4,12,.95),rgba(5,4,12,.86) 80%,transparent)}#rail,#chips{height:98px}#rail:before{top:48px}#rail .half{top:8px}#rail b{top:82px;color:#d8d0e6}.ch.l0{top:9px}.ch.l1{top:53px}#tools{top:102px}#log{top:102px}#left{background:rgba(5,4,12,.78);padding:2px 8px;border-radius:4px;color:#efe8f6}}
+#banner,#banner.big{font-family:Marcellus,serif;font-weight:400;letter-spacing:.02em}#banner.big{font-size:44px}@media(max-width:900px){#banner.big{font-size:28px}}
