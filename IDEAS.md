@@ -120,6 +120,7 @@ Out of scope for the first study (`grid.html`), kept for later.
 - The site is near its 1 GB limit: make older clips smaller before the next batch.
 - **Stranger worlds** (Brian, 2026-12-25: most worlds show something from Earth, "a few for some novelty could be interesting"; costs clips, so it waits for his picks and a budget). *(my concepts)* Few, only Rares and Legendaries: one familiar thing doing something impossible.
   - The bar is Phaedra. Brian: "the wings of fire concept was visually awesome to see the clip/art for, and the legendary output of reviving a planet was a "holy shit that's OP" moment". So the power does exactly what the picture shows.
+  - The bar for a Rare is Mirage. Brian on Mirage and Phaedra: "both are great examples of how to make something cool for their rarity level. A Thousand Suns was visually awesome".
   - *The Standing Sea:* an ocean that has risen into walls with a dry road between them. Its power: your outermost planet cannot be hit for the first seconds of a fight.
   - *The Hollow World:* a planet cracked open, a second small sun and a city of light inside. Its power: it can hold a second building.
   - *The Folding World:* the land creases and folds over itself like paper. Its power: your innermost and outermost planets count as neighbours.
