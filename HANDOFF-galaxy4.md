@@ -24,4 +24,4 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Music:** `tools/galaxy4/music.py` writes all of `public/planets/sound/g4/` (parts a to d, endings e1 to e4 by number of landings). The picture follows the music's clock.
 - A test that sets a rumour's `clue` by hand must use 3: 1 and 2 need the ring's place too.
 - Thin: without the discount for whoever trails, the leader at year 60 wins 43% of games, and going for Prestige wins only 6%. Raise it with Brian before changing anything.
-- Next: clips from Cloudflare (`PLAN.md` I9, `cdn/README.md`).
+- Clips live in the repository `planet-clips` (own site; address in `src/planets/clip-home.js`, copy new ones into its `clips/` and push that first). Common worlds: `plan(w).quick` in `reveal.js`.

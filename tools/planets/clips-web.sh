@@ -1,3 +1,3 @@
 # Web copies of the finished clips: 720p H.264, no sound track, first frame first; plus a poster and a small picture for postcards.   sh tools/planets/clips-web.sh cinder-1[=cinder-1-try2] ...
-cd "$(dirname "$0")/../.."; O=public/planets/clips; mkdir -p $O
+cd "$(dirname "$0")/../.."; O=${CLIPS_DIR:-../planet-clips/clips}; mkdir -p $O
 for a in "$@"; do n=${a%%=*}; s=${a#*=}; ( ffmpeg -v error -y -i hero/planets/clips/$s.mp4 -an -c:v libx264 -preset slow -crf 21 -profile:v high -pix_fmt yuv420p -g 24 -movflags +faststart $O/$n.mp4; ffmpeg -v error -y -ss 2.5 -i hero/planets/clips/$s.mp4 -frames:v 1 -vf scale=640:-1 -q:v 4 $O/$n.jpg ) & done; wait; ls -la $O

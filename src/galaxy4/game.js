@@ -35,7 +35,8 @@ export const probeSpeed = (s) => TRAVEL.probe * PROBES[s.probe].speed;
 const casts = new WeakMap(), odds = new WeakMap(), yearOf = (G) => Math.floor(G.t);
 function guardOf(G, n) { const real = G.raiders.find((r) => r.guard === n.id); if (real) return real; const K = n.guardK ?? RAID.camp, big = K > 1 ? 1 : 0, key = `${n.id === 0 ? 'heart' : (n.id * 7 + G.seed) % 5}|${K}`; let c = casts.get(G.map); if (!c || c.y !== yearOf(G)) casts.set(G.map, c = { y: yearOf(G), of: {} }); return (c.of[key] ??= raider({ ...G, raiders: [], rnd: () => .5 }, n.id, K, n.id, big, G.sys[0])); }
 export function beats(G, s, id) { if (out(s)) return false; const I = read(s), g = guardOf(G, G.nodes[id]); let o = odds.get(I); const y = yearOf(G) + Math.round(leftOf(s) * 10) / 100; if (!o || o.y !== y) odds.set(I, o = { y, of: new Map() }); /* also asked again when it is hurt or healed */ if (!o.of.has(g)) o.of.set(g, trial(s, g).margin > 0); return o.of.get(g); }
-const held = (G, i, id) => { const n = G.nodes[id]; return !n.done && ((n.type === 'camp' || (i === 0 && n.guardK && !n.heart)) && n.seen[i] || n.heart); };
+// The guards of a legendary world nobody has shown you are not told of: flying there can be an ambush (Brian, 2026-12-25).
+const held = (G, i, id) => { const n = G.nodes[id]; return !n.done && ((n.type === 'camp' || (i === 0 && n.guardK && !n.heart && n.known[0])) && n.seen[i] || n.heart); };
 const danger = (G, i) => (id) => i >= 0 && held(G, i, id) && !(i === 0 && (!G.nodes[id].heart || G.nodes[id].guardK) && beats(G, G.sys[0], id));
 export const through = (G, u, to) => { const r = route(G, u, to); return r ? r.path.filter((id) => id !== to && id !== u.at && held(G, 0, id) && (!G.nodes[id].heart || G.nodes[id].guardK)) : []; }; // raiders it would fight on its way
 export function route(G, u, to, i = u.side) { // where it would go and how far: from where it stands, or from either end of the lane it is on
