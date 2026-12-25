@@ -381,3 +381,14 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - A trait called rare or unique has a name no other world uses. *(my call)*
 - "Send half of all Food here" replaces three shares, and says when the next person comes and how much slower everybody else grows. *(my call)*
 - The page is a new one, so his scored version stays playable. *(my call)*
+
+## Two heroes, the co-op version (2026-12-25)
+- Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
+- The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
+- Each player guards only their own hero. *(my call)*
+- Own attacks for each player; road, Relics and events need both to pick the same. *(my call)*
+- Each hero starts with two attacks, so that there is something to learn in every act without replacing anything. *(my call)*
+- Two different heroes, never the same one twice. *(my call)*
+- A computer partner, so it can be tried alone. *(my call)*
+- Your own presses are judged on your own device, so a slow line never costs you a press. *(my call)*
+- Online play stays switched off until Brian has approved the public service that introduces the two devices. *(my call)*

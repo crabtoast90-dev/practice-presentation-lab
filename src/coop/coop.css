@@ -1,0 +1,16 @@
+/* what the two-player page adds to roguelike.css */
+.you{font:700 12px Barlow,sans-serif;font-style:normal;color:#1a1430;background:var(--gold);border-radius:4px;padding:1px 5px;vertical-align:2px}
+.matebox{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:132px}.matebox img{width:64px;height:64px;image-rendering:pixelated;border-radius:8px;background:#1b2150;flex:none}.matebox b{font-size:24px;line-height:1.1}.matebox p{margin:4px 0 0;font-size:15.5px;line-height:1.35;font-weight:500;color:#DDE2FA}.matebox .tip2{color:var(--soft);font-weight:600}
+.pickd{display:flex;align-items:center;gap:7px;margin-top:6px;background:#4a3c17;border-radius:7px;padding:4px 9px 4px 5px;align-self:flex-start;color:var(--gold);font-size:15px}.pickd img{width:28px;height:28px;image-rendering:pixelated;border-radius:5px;background:#1b2150}
+.box .st2{font-weight:600;color:var(--gold);min-height:24px;margin:12px 0 0}
+.mate2{display:flex;gap:12px;align-items:center;margin-top:14px;border-top:2px solid var(--line);padding-top:12px}.mate2 img{width:48px;height:48px;image-rendering:pixelated;border-radius:7px;background:#1b2150}.mate2 p{margin:0}
+.nd .flag{position:absolute;top:-16px;width:30px!important;height:30px!important;border:2px solid var(--gold);border-radius:50%;background:#1b2150;image-rendering:pixelated;z-index:2}.nd .flag.f0{left:-12px}.nd .flag.f1{right:-12px}.nd{overflow:visible}
+.inv{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}.inv input,#code{font:600 17px Barlow,sans-serif;color:var(--text);background:#0d1030;border:2px solid var(--line);border-radius:8px;padding:0 12px;min-height:58px;flex:1 1 280px;min-width:0;user-select:text;-webkit-user-select:text}#code{min-height:44px;flex:none;width:130px;text-transform:uppercase;letter-spacing:.12em}.codeb{font-size:30px;letter-spacing:.14em;color:var(--gold)}.join{display:block;margin:14px 0 4px}
+#over,#lost{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,6,26,.82);padding:16px;overflow:auto;z-index:5}#over[hidden],#lost[hidden]{display:none}#lost{z-index:6}
+#slow{position:fixed;left:50%;transform:translateX(-50%);top:120px;background:var(--panel);border:2px solid var(--gold);border-radius:10px;padding:8px 16px;font-weight:600;z-index:4}
+.only{font-size:13.5px;color:var(--soft);font-weight:600}
+@media (max-aspect-ratio:11/10){.matebox{min-height:180px}.nd .flag{width:26px!important;height:26px!important;top:-12px}}
+@media (max-height:480px) and (min-aspect-ratio:11/10){.matebox{min-height:72px;padding:6px 10px}.matebox img{width:40px;height:40px}.matebox p{font-size:13px;margin-top:1px}.matebox b{font-size:19px}}
+.mhead .big,.mapbox .big{white-space:nowrap}.mapbox .st2{margin:0;min-height:0;flex:0 1 auto}
+.stick{position:sticky;bottom:-16px;background:linear-gradient(rgba(18,22,60,0),#12163c 22%);padding:16px 0 12px;margin:0 0 -14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.stick .btns,.stick .st2{margin:0}
+@media (min-aspect-ratio:11/10) and (max-height:820px){.scn{max-height:170px}}

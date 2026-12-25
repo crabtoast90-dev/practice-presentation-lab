@@ -16,6 +16,7 @@
     "galaxy3-sim": "node scripts/galaxy3-sim.mjs",
     "system-sim": "node scripts/system-sim.mjs",
     "act-sim": "node scripts/act-sim.mjs",
+    "coop-sim": "node scripts/coop-sim.mjs",
     "roguelike-sim": "node scripts/roguelike-sim.mjs",
     "grid-sim": "node scripts/grid-sim.mjs",
     "party-sim": "node scripts/party-sim.mjs",
@@ -26,7 +27,8 @@
   "dependencies": {
     "@pixiv/three-vrm": "3.5.5",
     "@sparkjsdev/spark": "2.4.0",
-    "three": "0.186.1"
+    "three": "0.186.1",
+    "trystero": "0.27.0"
   },
   "devDependencies": {
     "playwright-core": "1.64.0",
