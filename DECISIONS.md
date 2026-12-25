@@ -357,3 +357,25 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24 (Los Angeles): Brian on the three acts: fun "4.6 through end of act 1, 3.8 afterwards as progression stopped being interesting." "I was often getting offered new attacks to replace my existing ones which felt kind of lose/lose". "slow down progression of new attacks and attacks ranks." Focus: "I had too much still." Fenn: "would be better if I could start holding as soon as I select the attack", and he "works better in the co-op version where you only play one character". Finished for now; next the slowdown, then co-op for two, one hero each.
 - 2026-12-24: The slowdown is its own page *(my call)*; `roguelike.html` stays as scored.
 - 2026-12-25, three new Warden attacks *(my call)*: each attack is its own loop, so each can be scored alone. The hands are locked to the handle, each a little round its own side of it, always by the same amount. The target is pushed only when the point, the blade or the shoulder really touches him. The sweep turns once, all the way round, the long way to the target.
+
+## The open galaxy, third version (Brian, 2026-12-25)
+- His scores for the second: fun 4.8, look 4.6. "This legit felt like a complete and shipped game at times. I had lots of fun until I got so far ahead the game was effectively over." "I think this is easily the best prototype we have made of any game".
+- What to do: "2 hours polishing this, including a $30 budget for more clips, and expanding to 4 computer enemies and doubling the map size."
+- More to explore: "the game was pretty much decided and the universe explored by Year 45-50, we needed a higher ratio of stuff to explore to player, my Probes had nothing to do in the second half of the game."
+- The question for this version: "is year 60 to 90 still worth playing? This is a big question to answer for the next version".
+- For the lead: tougher rivals with builds and a choice of difficulty, and later "Lets do #3 as well" (Prestige can be taken). Not the Final Trial: "don't build 7, I don't think it works".
+- Fewer finds: "about 20% less frequent planet discovery and making Rares and legendaries a little lower percentage of the planets".
+- Fighting traits short, "something like \"5 burn\", with keywords and hover tooltips"; the earning ones stay as they are.
+- In a reveal the rarest trait comes last: "we need to save the star of the show for last".
+- A truce only "between the two stars that fought". A chase needs no second press: "just do it".
+- Fights can lean into the light show: "it doesn't have to be that realistic, it can just look visually spectacular".
+- Stay as they are: two and four of a trait ("I kind of love this, good idea"), cold planets outside and hot ones inside ("It's perfect"), the opening of the Heart ("Keep this for now"), buildings ("No need to adjust this right now").
+- The map is 2.3 times as large, not exactly twice, so that each of five players has more to find than each of three had. *(my call)*
+- Dust covers part of the map until year 30, 46 and 62, and comets pass all game long, so probes have work to the end. *(my call)*
+- Three strengths of rival, Calm, Tough and Fierce, Tough being the usual one. They earn more than a player would, more so later, and their card says how much. *(my call)*
+- Losing a fight costs a fifth of your Prestige, up to a third the further ahead you are; the stakes stand on every card before a fight. *(my call)*
+- From year 58 the rivals turn on whoever leads, and say so. *(my call)*
+- Whoever trails still pays less, on top of that. *(my call)*
+- A trait called rare or unique has a name no other world uses. *(my call)*
+- "Send half of all Food here" replaces three shares, and says when the next person comes and how much slower everybody else grows. *(my call)*
+- The page is a new one, so his scored version stays playable. *(my call)*

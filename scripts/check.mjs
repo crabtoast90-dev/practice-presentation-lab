@@ -4,7 +4,11 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
+<<<<<<< HEAD
 //   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,zoo,strike,rhythm,planets,space,orbit,system,galaxy,galaxy2,party,act,grid,lightfast   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight, polish or real)
+=======
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,zoo,strike,rhythm,planets,space,orbit,system,galaxy,galaxy2,galaxy3,party,act,grid   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight, polish or real)
+>>>>>>> 7f24124 (Open galaxy, third version: four rivals, twice the map, Prestige at stake, keywords, trait reveals, 66 clips)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -19,6 +23,7 @@ import { spaceCheck } from './space-check.mjs';
 import { systemCheck } from './system-check.mjs';
 import { galaxyCheck } from './galaxy-check.mjs';
 import { galaxy2Check } from './galaxy2-check.mjs';
+import { galaxy3Check } from './galaxy3-check.mjs';
 import { orbitCheck } from './orbit-check.mjs';
 import { partyCheck } from './party-check.mjs';
 import { actCheck } from './act-check.mjs';
@@ -928,6 +933,7 @@ if (want('planets')) await Promise.all(Object.entries(DEVICES).filter(([name]) =
 if (want('system')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => systemCheck({ browser, base, name: `${name}-system`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
 if (want('galaxy')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => galaxyCheck({ browser, base, name: `${name}-galaxy`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
 if (want('galaxy2')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => galaxy2Check({ browser, base, name: `${name}-galaxy2`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
+if (want('galaxy3')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => galaxy3Check({ browser, base, name: `${name}-galaxy3`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
 if (want('space')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => spaceCheck({ browser, base, name: `${name}-space`, opts, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
 if (want('orbit')) for (const [name, [opts]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await orbitCheck({ browser, base, name: `${name}-orbit`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('party')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await partyCheck({ browser, base, name: `${name}-party`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });

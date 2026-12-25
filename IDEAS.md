@@ -105,3 +105,8 @@ Out of scope for the first study (`grid.html`), kept for later.
 - A capital that can be put under siege in the last years.
 - Probes with a second job (a decoy, a watch post), once their first one is clear.
 - Stages for a planet's people: a new trait line at five and ten people, as he described for some planets.
+
+### From the open galaxy, third version
+- Answers to a lead that were not built: score won in stages (a prize in years 30, 60 and 90), an earlier end once somebody cannot be caught, a hidden goal for each player, help for those who trail beyond cheaper prices, a last age with rules of its own. The Final Trial was turned down by Brian.
+- Saving a game: at four rivals and 90 years it is about an hour.
+- Rivals that act together against the leader and say so on the map, not only in a message.

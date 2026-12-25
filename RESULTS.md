@@ -598,3 +598,9 @@ Look: high camera 4.6, close 3.9; first try 1.9 high, 2.7 close (Brian). Worst h
 ## Hollow Warden, three new attacks (2026-12-25)
 Folder `warden-attacks/`. Question: does the way of working that made the hit reactions also make new attacks, in one session? Yardstick: the first attack's 4.1. Thrust, sweep and shoulder ram, each its own loop. Numbers: `checks-first-run.txt` and `checks-final-run.txt`; the rounds and the fresh reviewers' lists: `ATTACKS-LOG.md`. Paid: $0. One agent session, six fix rounds.
 Look: not yet scored.
+## The open galaxy, second version (2026-12-25)
+Page `galaxy-2.html`. Question: does he know what his planets put out, does the clock stop when he wants it to? Paid: $0. One agent session.
+Brian, 2026-12-25 (a whole game, 12,333 to 4,443 and 2,947): fun **4.8**, look **4.6**. What his planets put out: "For the most part yes, and I ended up going Legendary Planets with a Shadow bend". Pausing "generally worked very well". Decided by year 45 to 50.
+
+## The open galaxy, third version (2026-12-25)
+Page `galaxy-3.html`. Question: with four rivals, twice the map and Prestige at stake, are years 60 to 90 worth playing? Paid: $28.37 of $30 (66 clips and their first pictures). One agent session, two hours. Not yet scored.

@@ -9,3 +9,8 @@ hero/atlas/**/*.exr
 hero/atlas/**/*confidence*
 hero/atlas/**/*.spz
 hero/atlas/**/*.glb
+
+# Clip masters and stills of the third open galaxy: over 800 MB. The web copies are in public/planets/clips
+hero/galaxy3/clips/
+hero/galaxy3/stills/
+hero/galaxy3/globes/

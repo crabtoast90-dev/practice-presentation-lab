@@ -221,4 +221,14 @@ Does he now know what his planets put out, what each element does, and why a rin
 - [x] **G3. Fights stop the years** and are watched close up. Every fight costs no time, so stalling builds are no longer punished.
 - [x] **G4. Probe and system told apart,** and a second press before the system moves.
 - [x] **G5. Reasons in words** for every number: planet cards, choosing a ring, dragging. SHARED: `vite.config.js`, `package.json`, `scripts/check.mjs`.
-- [ ] **G6. Brian scores it:** fun and look, one decimal each.
+- [x] **G6. Brian scores it:** fun 4.8, look 4.6 (2026-12-25).
+
+## The open galaxy, third version (Brian, 2026-12-25)
+Two hours of polish on his notes, up to $30 of clips, four rivals and twice the map. Page `galaxy-3.html`; the second version stays at `galaxy-2.html`. The questions: is there something to find in every part of the game, does a fight for the lead matter, and are years 60 to 90 worth playing?
+- [x] **H1. Twice the map:** 211 places, four rivals, 81 worlds of which a game holds 71, dust that clears in years 30, 46 and 62, comets.
+- [x] **H2. The lead:** tougher rivals in three strengths, and Prestige that can be taken in a fight. The Final Trial is not built (his call).
+- [x] **H3. Words:** numbers and keywords with explanations in place of sentences, probes 1 and 2 with years beside every target, walls beside strike.
+- [x] **H4. Reveals:** the rarest trait last, with its emblem, its rarity, its numbers and how they compare; 66 new clips.
+- [x] **H5. Fights** as a light show, a chase that keeps up, a truce only between the two who fought.
+- [x] **H6. Check and simulator** of its own. SHARED: `vite.config.js`, `package.json`, `scripts/check.mjs`.
+- [ ] **H7. Brian scores it:** fun and look, one decimal each.
