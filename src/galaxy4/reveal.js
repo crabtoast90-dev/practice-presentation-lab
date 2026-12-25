@@ -33,7 +33,7 @@ const hues = {}; const hue = (id) => (hues[id] ??= new Promise((done) => { const
 export const partsOf = (w) => [...'abcd'.slice(0, w.clips.length), `e${w.clips.length}`].map((p) => `g4/${tuneOf(w)}-${p}`);
 
 // onEnd(w): the reveal is over and #after should be filled. Everything else is driven by tick(dt).
-export function makeReveal({ stage, sound, test, onEnd, helps }) {
+export function makeReveal({ stage, sound, test, onEnd, onLeave, helps }) {
   let R = null, drag; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Runs a clip for a moment out of sight, then winds it back, so the browser has it moving before anyone sees it.
   const prime = (v) => Promise.race([v.play().then(() => new Promise((r) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(r) : setTimeout(r, 120)))).then(() => { v.pause(); return new Promise((r) => { v.addEventListener('seeked', r, { once: true }); v.currentTime = 0; }); }), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
@@ -66,14 +66,15 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     void s.offsetWidth; s.className = 'in' + (big ? ' big' : '') + (rare !== 'common' ? ' star' : ''); const U = [...s.querySelectorAll('u')].filter((u) => u.dataset.to), t0 = performance.now(), show = (k) => U.forEach((u) => { const v = +u.dataset.to; u.textContent = v >= 10 || Number.isInteger(v) ? Math.round(v * k) : (v * k).toFixed(1); });
     if (still || test) show(1); else (function step() { if (R !== me) return; const k = clamp((performance.now() - t0 - 180) / 620); show(1 - (1 - k) ** 3); if (k < 1) requestAnimationFrame(step); })();
   };
-  const showClip = (i) => { const me = R; R.clips.forEach((c, k) => { c.v.classList.toggle('on', k === i); if (k < i) setTimeout(() => me === R && c.v.pause(), 420); }); const c = R.clips[i]; if (!c) return; roll(i); $('#under').style.backgroundImage = `url(${CLIPS}${c.c.src}.jpg)`; };
+  const showClip = (i) => { const me = R; R.clips.forEach((c, k) => { if (k === i) c.v.classList.add('on'); else if (k > i) c.v.classList.remove('on'); else setTimeout(() => { if (me === R) { c.v.classList.remove('on'); c.v.pause(); } }, 650); }); /* the next one comes in over the last, without a dip or a flash */ const c = R.clips[i]; if (!c) return; roll(i); $('#under').style.backgroundImage = `url(${CLIPS}${c.c.src}.jpg)`; };
   const amb = (v, d) => R.hum && sound.play(`amb-${R.w.amb}`, { gain: .0001, loop: true, bus: 'amb' }).then(((me) => (h) => { if (!h?.level) return; if (R === me) { R.snd.amb = h; h.level(v, d); } else h.stop(.1); })(R));
 
   // Returns true while a clip fills the screen, when there is nothing to draw behind it.
   function tick(dt) {
     const { w, P, clips, planet } = R, n = clips.length, me = R, before = R.t; let t = R.t + dt;
     if (R.zero != null && !R.did.told && !R.finished && !test) { const e = sound.ctx.currentTime - R.zero - t; t += Math.abs(e) < .015 ? 0 : clamp(e, -dt * .5, dt * .5); } // the picture follows the music, so every landing is on its beat
-    if (before < 0 && t >= 0 && !R.finished && (!planet.ready || (R.wait < 20 && !(R.heard && clips.every((c) => c.ok))))) { R.wait += dt; t = Math.min(-0.001, before + dt * .001); } // the light holds until its world is drawn and its film and music are here; after that nothing waits
+    if (before < -1.2 && t >= -1.2 && !R.finished && (!planet.ready || (R.wait < 20 && !(R.heard && clips.every((c) => c.ok))))) { R.wait += dt; t = Math.min(-1.201, before + dt * .001); } // the map stays, with a ring round the light, until the world is drawn and its film and music are here; after that nothing waits, and nobody looks at a black screen
+    if (t >= -1.2) once('leave', () => onLeave?.());
     // The last trait stays, over the last picture of its clip, until somebody presses.
     const stay = P.told + .02; if (!R.finished && !R.go && !P.quick && t >= stay) { t = stay; once('stay', () => { $('#onward').className = 'on'; $('#skip').textContent = 'Go on ▶'; }); }
     R.t = t; const over = R.finished || R.did.orbit, leg = over && w.rarity === 'legendary', band = over && stage.portrait ? $('#plate').offsetTop / innerHeight : 0, sizeEnd = band ? Math.min(w.globe.ring ? .5 : .76, band * innerHeight * (w.globe.ring ? .62 : .86) / innerWidth) : stage.portrait ? (leg ? .52 : over && !w.globe.ring ? .76 : .6) : w.globe.ring ? .47 : .78;
@@ -81,7 +82,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     if (t >= 0) once('arr', () => { $('#signal').className = ''; $('#sky').hidden = true; sound.any('arrive', { gain: .4, offset: 2.4 }); if (!R.finished) score(); });
     if (t >= P.a && !R.finished) once('light', () => { $('#title').classList.add('type'); $('#hint').classList.add('on'); amb(.4, 2.5); });
     if (!R.finished) {
-      for (let i = 0; i < n; i++) { const s = P.cuts[i], hit = P.quick ? 1e9 : P.hits[i], last = i === n - 1 /* only the last trait gets the dark, held breath and the flash (Brian, 2026-12-25) */, F = $('#film'); if (t >= s - LEAD && clips.every((c) => c.ok)) once('roll' + i, () => roll(i)); if (t >= s) once('clip' + i, () => { F.className = 'on cut'; $('#title').classList.remove('type'); $('#hint').className = ''; $('#stamp').className = ''; showClip(i); requestAnimationFrame(() => F.classList.remove('cut')); if (i && last) flash('more'); R.snd.clip?.stop?.(.4); const own = OWN.has(clips[i].c.snd ?? clips[i].c.src) && (R.hum || clips[i].c.src === (clips[i].c.snd ?? clips[i].c.src)); if (own) R.snd.amb?.level?.(.12, .6); if (own) sound.play(`clip-${clips[i].c.snd ?? clips[i].c.src}`, { gain: .4, fade: .25 }).then((h) => { if (R === me && !me.finished) R.snd.clip = h; else h?.stop(.1); }); });
+      for (let i = 0; i < n; i++) { const s = P.cuts[i], hit = P.quick ? 1e9 : P.hits[i], last = i === n - 1 /* only the last trait gets the dark, held breath and the flash (Brian, 2026-12-25) */, F = $('#film'); if (t >= s - LEAD && clips.every((c) => c.ok)) once('roll' + i, () => roll(i)); if (t >= s) once('clip' + i, () => { F.className = 'on'; $('#title').classList.remove('type'); $('#hint').className = ''; $('#stamp').className = ''; showClip(i); R.snd.clip?.stop?.(.4); const own = OWN.has(clips[i].c.snd ?? clips[i].c.src) && (R.hum || clips[i].c.src === (clips[i].c.snd ?? clips[i].c.src)); if (own) R.snd.amb?.level?.(.12, .6); if (own) sound.play(`clip-${clips[i].c.snd ?? clips[i].c.src}`, { gain: .4, fade: .25 }).then((h) => { if (R === me && !me.finished) R.snd.clip = h; else h?.stop(.1); }); });
         if (last && t >= hit - P.breath) once('breath' + i, () => { F.classList.add('held'); clips[i].v.pause(); R.snd.clip?.stop?.(.25); R.snd.amb?.level?.(0, .3); });
         if (t >= hit - .15) once('reroll' + i, () => { if (!clips[i].failed && !clips[i].v.ended) clips[i].v.play().catch(() => {}); });
         if (t >= hit) once('drop' + i, () => { if (R.zero != null) { R.dropErr = Math.max(R.dropErr ?? 0, Math.abs(sound.ctx.currentTime - R.zero - hit)); R.dropDt = dt; } F.classList.remove('held'); if (last) F.classList.add('lit'); else F.classList.remove('lit'); stamp(clips[i].c.trait, i > 0); if (R.zero == null) sound.any('stamp', { gain: .6 }); if (last) flash('go'); if (navigator.vibrate && i) navigator.vibrate(30 * i); });
@@ -91,8 +92,9 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     }
     if (t >= P.end && !R.finished) finish();
     // Camera and star
-    const done = R.finished || R.did.orbit, tt = Math.max(0, t), far = 420, near = stage.distance(sizeEnd), arr = clamp(tt / (P.a + P.light * .25)), e = 1 - Math.pow(1 - arr, 2.6);
-    let dist = Math.exp(mix(Math.log(far), Math.log(near), e)), az = -24 + tt * 1.1, lat = mix(3, w.globe.ring ? 17 : 9, ss(0, P.l, tt)), sunA; const sweep = ss(P.a - .5, P.l + .2, tt); sunA = mix(172, w.globe.view ?? 52, sweep);
+    const done = R.finished || R.did.orbit, tt = Math.max(0, t), far = 90, near = stage.distance(sizeEnd), arr = clamp((t + .7) / (P.a + .7 + P.light * .25)), e = 1 - Math.pow(1 - arr, 2.6);
+    let dist = Math.exp(mix(Math.log(far), Math.log(near), e)), az = -24 + tt * 1.1, lat = mix(3, w.globe.ring ? 17 : 9, ss(0, P.l, tt)), sunA; const sweep = ss(P.a - .5, P.l + .2, tt); sunA = mix(26, 0, sweep) + (w.globe.view ?? 52); // it comes lit: no dark world and no sunrise (Brian, 2026-12-25: dark only before the last trait)
+   
     if (done) { const z = t - P.told; dist = near * (R.did.orbit && !R.skipped ? mix(1.22, 1, ss(0, 3, z)) : 1); { sunA = leg ? 98 : w.id === 'cinder' ? 92 : w.lightAt ?? 74; az = -24 + (leg ? 26 : 6) + (R.spinT = (R.spinT ?? 0) + dt) * .6; lat = w.globe.ring ? 19 : 11; } }
     if (R.did.clip0 && !done) dist = near;
     if (!drag.on) { drag.yaw += drag.vy * dt; drag.lat += drag.vl * dt; const f = Math.exp(-dt * 2.4); drag.vy *= f; drag.vl *= f; }
@@ -100,9 +102,9 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     const sa = ((done ? az - (R.spinT ?? 0) * .6 : az) + sunA) * RAD, el = mix(4, 13, sweep) * RAD; stage.sun.set(Math.sin(sa) * Math.cos(el), Math.sin(el), Math.cos(sa) * Math.cos(el));
     const m = 1 - Math.pow(1 - clamp((t + 1.1) / (P.a * .7 + 1.1)), 3), side = ss(P.a, P.l, tt) * (done || t < P.l ? 1 : 0), sx = stage.portrait ? 0 : (w.globe.ring ? .19 : .14) * side, sy = band ? .5 - band / 2 : stage.portrait ? (leg ? .26 : .2) * side : 0; stage.offset.set(mix(R.x, sx, m), mix(R.y, sy, m));
     const pt = stage.point, vis = 1 - ss(.0, .5, e * 1.25); pt.visible = vis > .001; if (pt.visible) { pt.position.set(0, 0, 0); const flick = 1 + .12 * Math.sin(t * 9) * (t < 0 ? 1 : .3); pt.scale.setScalar(dist * mix(.012, .06, ss(-1.5, .2, t)) * flick * (t < -1.4 ? .6 : 1)); pt.material.opacity = vis; pt.material.color.setScalar(mix(1.2, 3, ss(-1.5, 0, t))); }
-    planet.root.visible = t >= 0 && planet.ready; if (!stage.portrait) { c.updateMatrixWorld(); const top = innerHeight < 520 ? 2 : .4; for (const q of planet.moons) { q.getWorldPosition(V).project(c); const X = V.x + stage.offset.x * 2, hide = tt > P.a && V.z < 1 ? (1 - ss(-.28, -.12, X)) * (1 - ss(top, top + .15, V.y)) : 0; q.scale.setScalar(Math.max(.0001, q.userData.r * (1 - hide))); } } // no moon hangs behind the words
-    // Every world gets the rising star of the second map (scored 4.6), whatever it is worth: a different light would tell.
-    stage.sunSize = ss(P.a * .55, P.a, tt); stage.exposure = mix(.9, 1, sweep) + planet.pulse * .35; stage.sky.dim(mix(.5, 1, ss(0, 1, tt)) * (done ? .8 : 1));
+    planet.root.visible = t >= -.7 && planet.ready; if (!stage.portrait) { c.updateMatrixWorld(); const top = innerHeight < 520 ? 2 : .4; for (const q of planet.moons) { q.getWorldPosition(V).project(c); const X = V.x + stage.offset.x * 2, hide = tt > P.a && V.z < 1 ? (1 - ss(-.28, -.12, X)) * (1 - ss(top, top + .15, V.y)) : 0; q.scale.setScalar(Math.max(.0001, q.userData.r * (1 - hide))); } } // no moon hangs behind the words
+    // The same light for every world, whatever it is worth: a different one would tell.
+    stage.sunSize = ss(P.a * .55, P.a, tt); stage.exposure = 1 + planet.pulse * .35; stage.sky.dim(done ? .8 : 1);
     return R.did.clip0 && !done && t > P.l + .7;
   }
   const onward = () => { if (!R || R.finished || !R.did.stay) return false; R.go = true; return true; };

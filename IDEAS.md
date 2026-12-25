@@ -137,3 +137,4 @@ Out of scope for the first study (`grid.html`), kept for later.
 
 ### To improve in the open galaxy, fourth version
 - **Capital specialization depth.** Brian, 2026-12-25: "Right now the system is simple and the correct choice is usually to take the resource you have the least generation of, which is the opposite of what we want from a specialization system".
+- **Smarter rivals instead of bonuses.** Brian, 2026-12-25: "The difficulty bonuses given to computers on the hardest level slingshot them so far ahead on economy/prestige that the only way to win is as a player is to get a stronger combat build and run around fighting them. I don't want to act right now because I think it is winnable as a player so I don't want to make it easier, but longterm we need to invest in making the enemy AI smarter so we don't have to give artificial bonuses". Today on Fierce: 35% more Energy, Science and Prestige at the start, 110% more from year 60, and prices 25% lower.

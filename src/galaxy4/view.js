@@ -55,7 +55,7 @@ export class View {
 
   // ---- everything. m: { G, me, k (0 map .. 1 fight), foe, area, pick, ways, ring }
   draw(m, dt) {
-    const { g, k, w, h } = this; this.time += dt; this.m = m; this.area = m.area; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, this.c.width, this.c.height); g.setTransform(k, 0, 0, k, 0, 0); if (m.hidden) return;
+    if (m.hidden && ['waiting', 'leaving'].includes(this.c.className)) return; /* the last picture of the map stays while a reveal is on its way */ const { g, k, w, h } = this; this.time += dt; this.m = m; this.area = m.area; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, this.c.width, this.c.height); g.setTransform(k, 0, 0, k, 0, 0); if (m.hidden) return;
     const e = this.e = m.k * m.k * (3 - 2 * m.k); if (m.k < 1) { this.map(m); } if (m.k > 0) { g.fillStyle = `rgba(4,5,14,${.9 * e})`; g.fillRect(0, 0, w, h); this.arena(m, dt); } this.sparks(dt); this.speak(dt); if (this.moment && m.k >= 1) this.title(dt);
   }
   // The galaxy itself: a spiral of dust and small suns, drawn once for each game and laid under the map, so it moves with it.

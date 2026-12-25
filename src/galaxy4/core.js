@@ -39,6 +39,18 @@ export function read(sys) {
 }
 const name = (k) => (KINDS[k] ?? RES[k]).name;
 export const wall = (x) => x.wall;
+// Where a year's income of one resource comes from (Brian, 2026-12-25): one row for each place that makes some, and within it every reason with its own amount. The rows add up to tot[k], and the parts to their row; the check holds this against read().
+export function sources(sys, k) {
+  const I = read(sys), { T, sets, rule, each } = I, rows = [], know = (sys.tech ?? []).map((id) => techBy[id]).filter((t) => t.fx.earn?.[0] === k), learned = (b) => know.map((t) => [t.name, b * t.fx.earn[1]]), of = (n) => `${['two', 'four', 'six'][n - 1]} ${name(k)} planets`;
+  if (I.hub) { const b = HUB[k], c = I.call, parts = [['the capital itself', b], ...I.hub.why.map(([t, v]) => [t === 'people' ? `${sys.hub.pop} people` : t, b * v]), ...learned(b)]; if (c?.res === k) { parts.push([`${c.name}, level ${c.lv}`, c.v], ...learned(c.v)); if (T.all) parts.push(['Arcologies', c.v * T.all]); } const bank = k === 'prestige' && T.bank ? I.hub.earn.energy * T.bank : 0; if (bank) parts.push(['its Energy, by technology', bank]); rows.push({ id: 'hub', name: 'The capital', v: I.hub.earn[k], parts }); }
+  for (const x of I.on) {
+    if (!x.earn[k]) continue; const { p, w } = x, b = x.base[k] ?? 0, big = p.great, parts = []; if (b) { parts.push(['its trait', b], ...x.E.map(([t, v]) => [t, b * v]), ...learned(b)); if (sets[k]) parts.push([of(1), b * TWO.eco]); if (k === 'prestige' && sets[k] > 1) parts.push([of(2), b * TWO.four]); if (k === 'prestige' && sets[k] > 2) parts.push([of(3), b * SIX.fame]); if (p.b === 'foundry') parts.push([big ? 'Great Foundry' : 'Foundry', parts.reduce((a, q) => a + q[1], 0) * (FOUNDRY[+big] - 1)]); }
+    const add = ADDS[p.b]; if (add?.[0] === k) parts.push([(big ? 'Great ' : '') + p.b[0].toUpperCase() + p.b.slice(1), add[1 + big]]); if (k === 'prestige') { if (rule.homely && x.home) parts.push([`at home, by ${byId[rule.homely].name}`, 2.5 * (1 + (p.pop - 1) * each)]); if (T.monument && big) parts.push(['a Great building, by technology', T.monument]); if (T.bank && x.earn.energy) parts.push(['its Energy, by technology', x.earn.energy * T.bank]); }
+    rows.push({ id: p.id, r: x.r, name: w.name, v: x.earn[k], parts });
+  }
+  for (const q of rows) { const m = new Map(); for (const [t, v] of q.parts) m.set(t, (m.get(t) ?? 0) + v); q.parts = [...m]; }
+  return { rows: rows.sort((a, b) => b.v - a.v), total: I.tot[k], dark: I.L.filter((x) => x.p.dark && (x.base[k] || ADDS[x.p.b]?.[0] === k)).map((x) => x.w.name) };
+}
 
 // How much Food a place gets in a year: an even share, or, when one is favoured, half of it all there and the rest shared by the others.
 export const foodFor = (I, places, fav) => { const n = places.length, F = I.tot.food; return (q) => (!fav || !places.includes(fav) || n < 2 ? F / n : q === fav ? F * Math.max(POP.fav, 1 / n) : F * (1 - Math.max(POP.fav, 1 / n)) / (n - 1)); };
