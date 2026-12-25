@@ -39,3 +39,9 @@ Built, checked on laptop and phone, live. Waiting for Brian's scores (fun, figur
 
 **Tools:** `scripts/light-play.mjs` (one still at a time in the fight), `light-catch.mjs` (one moment, frame by frame), `light-end.mjs` (win and lose), `light-lens.mjs` (things in the lens), `light-faces.mjs` (portraits), `tools/light-sheet.py` (join frames).
 
+## After Kelly's notes, 2026-12-25
+- The ghost on the timeline shows only with an ability chosen (or a phone move waiting for its second tap): `drawLine()` in `main.js`.
+- `about()` and `hint()` in `main.js` write the box over an ability: cost, effect, damage to each enemy, reach, what is missing. `peek` lights its tiles.
+- The cape lies on the skirt: `Cape.skirt()` in `figure/rig.js`. Measure clipping and film it from behind with `scripts/light-cape.mjs` (Sunniva: 1080 bad frames in a fight before, about 12 after, none walking or striking).
+- Kelly loves the walls that fade as the camera pans: do not touch.
+- On a phone, Covering Shot never showed its Confirm button (`refresh()` kept an empty plan); found and fixed the same day.

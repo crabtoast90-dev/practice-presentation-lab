@@ -410,3 +410,6 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - The wider window goes to presses one beat after the last. The recipe draws the line at 380 ms; the quickest presses here are 400 ms, so that line would have changed nothing. *(my call)*
 - The rising tone lands on the note the song is holding at that press. *(my call)*
 - The picker shows J, K and L; I and older by link. *(my call)*
+- 2026-12-25: Kelly on Lightfast (relayed by Brian): show the turn order preview only when an action is selected; ability tooltips must say everything even with no enemy in range; the capes clip on Sunniva. All three done the same day.
+- 2026-12-25: Pointing at an ability in Lightfast also lights up the tiles it reaches from where she stands *(my call)*, so a turn can be planned before anybody is in range.
+- 2026-12-25: These changes are in Lightfast only; Tidewatch stays as scored *(my call)*.

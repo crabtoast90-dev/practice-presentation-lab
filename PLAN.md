@@ -245,4 +245,5 @@ Can a 3D game like this look good, with the same fight? Page `lightfast.html`; T
 - [x] **L1. A new theme:** stained-glass saints against black iron, on a rose window at night.
 - [x] **L2. Figures, place, effects, interface and sound,** all new; rules untouched. SHARED: `vite.config.js`, `scripts/check.mjs`.
 - [x] **L3. Rounds of polish** after fresh critics' looks; check on laptop and phone, live check.
-- [ ] **L4. Brian scores it:** fun, figures, place, effects, one decimal each.
+- [x] **L4. Kelly scores it:** look 4.5, feels like Othercide 4.5 (2026-12-25), and her notes done.
+- [ ] **L5. Brian scores it:** fun, figures, place, effects, one decimal each.
