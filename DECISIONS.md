@@ -392,3 +392,5 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - A computer partner, so it can be tried alone. *(my call)*
 - Your own presses are judged on your own device, so a slow line never costs you a press. *(my call)*
 - Online play stays switched off until Brian has approved the public service that introduces the two devices. *(my call)*
+- A fresh reader (another Claude session with screenshots only) said what it could not follow; fixed: the stakes during a fight ("Win +616, Lose −388"), headings on a fight's result, "front" for the outermost planet, crowded numbers on both boards. *(my call)*
+- Tried and taken back: more Energy from the capital and cheaper people make the four resources more even, but then whoever leads at year 45 wins 35% of games instead of 21%. A lead that can be caught matters more. *(my call)*
