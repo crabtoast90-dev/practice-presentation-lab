@@ -14,3 +14,6 @@ Brian scored the second version fun 4.8, look 4.6 and asked for two hours of pol
 - The software-drawn globe makes a reveal take minutes on the cloud machine; `__galaxy.peek` shows the lettering over a still in a second.
 - Tooltips ignore words that slide under a resting mouse.
 - Thin: `public/` is 686 MB of about 1 GB that the site may hold; the next batch of clips needs older ones made smaller first.
+- Tuning tried and rejected (72 games): `HUB.energy` 5.5 with `POP.cost` third number 1.45. Energy falls from 32% to 28% of wins, but the leader at year 45 wins 35% instead of 21%, and more Energy is left over.
+- A fresh reader's points still open: Strength and Strike are easily mixed up, the coloured set badges and the map signs are explained only by hovering or in Help.
+- Thin: nothing to spend Energy on late (about 800 left over), the Bastion is hardly built, Shadow wins most.
