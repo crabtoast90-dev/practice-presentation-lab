@@ -73,3 +73,4 @@ body.close .fl.cost{opacity:0!important}.fl.good:not(.big){font-size:38px;color:
 #log>*:not(:nth-last-child(-n+2)){display:none}
 @media(max-width:900px),(max-height:480px){.sk button,.go button{width:70px!important;height:98px}.sk svg,.go svg{width:64px;height:80px}.sk button b,.go button b{font-size:13px!important}.sk button em{bottom:18px;font-size:12.5px!important}.sk button kbd,.go button kbd,.sk button span,.go button span{display:none!important}.sk{flex:0 1 auto!important;gap:4px}.go{gap:4px;flex:0 1 auto!important;width:auto!important}#panel{justify-content:space-between}}
 @media(max-height:480px){.sk button,.go button{width:58px!important;height:80px}.sk svg,.go svg{width:52px;height:65px}}
+body.tipped #hint{opacity:0!important}
