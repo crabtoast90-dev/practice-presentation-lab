@@ -42,3 +42,5 @@ b.hero,b.foe{color:var(--c)}.hb.hero i{background:var(--c)}.hb{height:8px;border
 
 #line,#tools,#log{transition:opacity .25s}body.close #line,body.close #tools,body.close #log{opacity:0}body.close:after,body.close:before{content:'';position:fixed;left:0;right:0;height:6vh;background:#000;pointer-events:none;animation:lb .3s both}body.close:before{top:0}body.close:after{bottom:0;animation-name:lb2}@keyframes lb{from{transform:translateY(-100%)}}@keyframes lb2{from{transform:translateY(100%)}}
 .fl.big{font:600 84px 'Grenze Gotisch',Marcellus,serif;color:#fff6e2;text-shadow:0 0 6px #000,0 3px 4px #000,0 0 26px var(--c,#ff8a2a),0 0 60px var(--c,#ff8a2a)}.fl.bad.big{color:#ffd2c4;--c:#ff3214}#banner b{text-shadow:0 0 4px #000,0 0 12px #000}#banner{text-shadow:0 2px 4px #000,0 0 16px #000,0 0 30px #000}
+
+#info,#panel,#tip{transition:opacity .2s}body.close #info,body.close #panel,body.close #tip,body.cine #line,body.cine #tools,body.cine #log,body.cine #info,body.cine .hb,body.cine .fl{opacity:0!important;pointer-events:none}body.close #banner{top:auto!important;bottom:9vh}#left{text-shadow:0 0 3px #000,0 0 8px #000,0 0 14px #000}
