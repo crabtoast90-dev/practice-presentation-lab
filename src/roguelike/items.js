@@ -75,7 +75,7 @@ export const RELICS = {
   kings: { name: 'Round Table', tier: 'boss', what: 'When a hero lands a heavy attack in full, a friend joins in with a quick attack', assist: 1 },
   light: { name: 'Hollow Crown', tier: 'boss', what: 'Heavy attacks cost 1 less Focus. Bram\u2019s cost a third less health', cheap: 1 },
   fifth: { name: 'The Fifth Ring', tier: 'boss', what: 'Every hero carries one more attack into a fight', slot: 1 },
-  crown: { name: 'Warden\u2019s Crown', tier: 'boss', what: 'Everyone starts each fight with full Focus', startFocus: 9 },
+  crown: { name: 'Warden\u2019s Crown', tier: 'boss', what: 'Everyone starts each fight with 3 more Focus, and every kill gives everyone 1', startFocus: 3, killFocus: 1 },
   giant: { name: 'Giant\u2019s Heart', tier: 'boss', what: 'Everyone has 30% more health and hits 12% harder', hp: 0.3, all: 0.12 },
   bottle: { name: 'Storm Bottle', tier: 'boss', what: 'Every heavy attack landed in full calls lightning on every enemy', bolt: 130 },
   clock: { name: 'Broken Clock', tier: 'boss', what: 'Attacks landed in full bring that hero\u2019s next turn a quarter sooner', tick: 0.25 },

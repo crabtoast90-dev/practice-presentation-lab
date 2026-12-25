@@ -205,3 +205,5 @@ b.gold{color:var(--gold)}
 @media (max-height:480px) and (min-aspect-ratio:11/10){#cmd .row .a:not(.t2):not(.fin){min-height:100px;padding:5px 7px}#cmd .row .a:not(.t2):not(.fin) .w{-webkit-line-clamp:3;font-size:11.5px;line-height:1.13;flex:none}#cmd .row .a:not(.t2) .m{white-space:nowrap;font-size:11.5px;letter-spacing:-.01em}#cmd .row .a:not(.t2) .m .lv{display:none}#cmd .row .a:not(.t2) .t{font-size:15px;line-height:1}}
 @media (max-height:480px) and (min-aspect-ratio:11/10){#cmd .row .a .w .mst{display:inline}#cmd .row.n5{grid-template-columns:repeat(5,minmax(0,1fr))!important}#cmd .row.n6{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row;gap:5px}#cmd .row.n6 .a:not(.t2) .m{white-space:normal;line-height:1.1}#cmd .row.n6 .a .t{font-size:14px!important}}
 #cmd .a .w .mst{margin-left:4px}
+.nd.tw{border-color:#B98CFF;background:#33235f}.nd.tw small{color:#DCC6FF;white-space:nowrap}.nd.tw.was{background:#1b2154}.nd.tw.can{border-color:#fff}.nd.tw.sel{border-color:var(--gold);background:#4a3a10}
+.it.aside{opacity:.8;border-style:dashed}

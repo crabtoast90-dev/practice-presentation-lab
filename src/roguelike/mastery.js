@@ -14,7 +14,7 @@ export const MASTERY = {
   flurry: ['Her next turn comes twice as soon', { haste: 0.5 }],
   knives: ['Double damage to enemies under half health', { execute: 2 }],
   needle: ['A perfect press does triple damage', { crit: 3 }, 'A perfect press is a critical hit: triple damage'],
-  dance: ['All of the damage hits every other enemy', { spread: 1 }, 'Land it all: all of the damage also hits every other enemy'],
+  dance: ['Three quarters of the damage hits every other enemy', { spread: 0.75 }, 'Land it all: three quarters of the damage also hits every other enemy'],
   cut: ['If it kills, she acts again at once (once a turn)', { killAgain: true }],
   step: ['The last cut strikes again', { encore: 1 }],
   vanish: ['The next blow on the party is blocked', { block: 1 }],

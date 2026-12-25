@@ -73,6 +73,14 @@ export const GAME = {
   wins: { queen: 'The Queen is ash', hollow: 'The King lies empty' },
   names: { fight: 'Fight', elite: 'Elite', boss: 'Boss', shop: 'Shop', camp: 'Campfire', event: 'Event', chest: 'Chest', join: 'A friend waits' },
   what: { fight: 'Pays gold, and now and then a supply', elite: 'Hard. Pays an attack, a Relic and gold', boss: 'The end of the act', shop: 'Attacks, Relics, supplies, healing', camp: 'Rest, or train an attack', event: 'Something on the road', chest: 'Take one of three', join: 'Another hero joins you' },
+  // some ordinary fights are harder in one plain way and pay better for it. At most one in a row of the map, so there is always a plain road beside it
+  twistChance: 0.7, twistFrom: [5, 1, 1],
+  twists: {
+    bounty: { name: 'Bounty', what: 'Enemies hit 25% harder. Pays three times the gold', dmg: 1.25, gold: 3 },
+    ambush: { name: 'Ambush', what: 'Two enemies act before you do. Holds a supply for certain', first: 2, supply: true },
+    drill: { name: 'Proving ground', short: 'Proving', what: 'Enemies act sooner. Every attack landed in full counts twice toward its rank', pace: 0.84, lands: 1 },
+    hoard: { name: 'Guarded hoard', short: 'Hoard', what: 'Enemies hit 15% harder and act sooner. Pays a Relic as well', dmg: 1.15, pace: 0.88, relic: 2 },
+  },
   // layers: the stops each can hold; a list inside means "one of these". Six fights on every road through an act.
   // fights by layer: which enemies; hp and dmg multiply the enemy's own numbers; pace multiplies the time between its turns (lower = sooner). Never raise danger with health
   // how hard the road is, chosen at the start of a run. dmg multiplies what enemies do, pace the time between their turns, window how wide the presses are
@@ -109,7 +117,8 @@ export const GAME = {
         12: F([['duelist', 'queen', 'seer'], ['hound', 'hollow', 'seer']], 3.8, 2.6, 0.56, 0, 'roguelike/bg/throne.webp'),
       } },
   ],
-  gold: { start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35 },
+  trialBonus: { presses: 5, gold: 30 }, wellGold: 15, notAgain: 4, // a long attack at a one-try event pays extra; gold instead of healing nobody needs; stops before something you passed up is offered again
+  gold: { byAct: [1, 1.35, 1.7], start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35 },
   blockMax: 6,          // blows that can be blocked ahead
   boonFights: 3,        // how many fights an event's gift lasts
   supplyChance: 0.4,    // how often a won fight finds one
