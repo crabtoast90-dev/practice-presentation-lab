@@ -21,7 +21,7 @@ Rules, players and numbers are `src/grid/` unchanged; everything else is in `src
 
 Brian, mid-build: "lean into strong visual contrast to really have effects standout... I think a dark background for example would really let something like Glowing or neon VFX pop. This is not direction... I used the word 'Striking' I want to be left with the impression that this not only looks good but is also cool." So: night, not dawn. The floor is a black glass mirror whose panes stay dark until stepped on or struck; shock rings light the whole rose as they pass; one colossal lit rose window behind the board; candles, shards, lightning in the clouds below.
 
-## State, 2026-12-25 about 05:05 UTC
+## State, 2026-12-25 about 05:15 UTC
 Built, checked on laptop and phone, live. Waiting for Brian's scores (fun, figures, place, effects) and "Anything annoy you this session?". Then the `LOG.md` row and `npm run log-time` as the last step, and the scores into `RESULTS.md`, `PLAN.md` L4 and KellyNToast1's study page.
 
 **Not checked, no graphics card here:** the real frame rate, the sound by ear, and whether the black half screen he saw in Tidewatch is gone (a guard against broken pixels is in both pages; never reproduced).
