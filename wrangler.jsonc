@@ -1,0 +1,8 @@
+// Cloudflare publishes the folder cdn (the planet clips) from here after each push to main. The site itself stays on GitHub Pages. See cdn/README.md.
+{
+  "name": "lab-clips",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./cdn" }
+}
