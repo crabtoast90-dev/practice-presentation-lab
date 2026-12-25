@@ -323,3 +323,15 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - 2026-12-24: Three acts, late items *(my call)*: Relics that reward a habit rather than a set-up (an unbroken row of full attacks, a perfect guard, every third quick attack, fire that jumps on). Burnt Halo and Giant's Heart were flat numbers and now do more.
 - 2026-12-24: Three acts, twists *(my call)*: some fights on the map are harder in one plain way and pay better (Bounty, Ambush, Proving ground, Guarded hoard). Never more than one in a row, so there is always a plain road beside it.
 - 2026-12-24: Three acts, after a third fresh player *(my call)*: that run stopped being dangerous in act two, so mastered Splinter Dance spreads three quarters of its damage, not all, and the Warden's Crown gives 3 Focus and 1 for each kill, not a full bar. Shops cost more in later acts. Practising is a choice of two. A reward passed up stays away for four stops. Healing nobody needs turns into a little gold, so a risk is never the only way on.
+
+## The open galaxy, second version (Brian, 2026-12-25)
+- His scores for the first: fun 4.4, look 4.3. "This prototype was immediately cool and had several moments for me where I said \"that's so cool\"". The quick tips "came in at the perfect moments and the right magnitude"; the lines between planets "were great"; the hint about a legendary planet "created a clear narrative and drove action/conflict", "As long as there are still plenty of Rare/Legendary planets to find without these hints, I like the system."
+- Real time with pause stays: "I'm very bullish on the real time direction".
+- Pausing: "I want the game to pause when my system reaches it's destination"; also wanted it to stay paused after a decision, and to pause "as soon as something was done".
+- Fights stop the galaxy: "we should instead just pause time when combats occur and have them play out for a certain amount of \"combat time\", then resolve."
+- Buildings: "I think we probably want the buildings to cost more and the decisions around them to be less frequent". Not sure they are needed, keep them for now.
+- Probe and system: "more clearly scope out the role of the Probe and how you control it", and "more confirmation on actions for my system".
+- Four resources: Prestige (the score), Energy (buys planets and buildings), Food (grows population, a percent multiplier on that place's output), Science (stockpiles; at rising marks a choice of 1 of 3 technologies that lean towards your build).
+- A capital hub makes a balanced mix of all four each year.
+- Every planet has one economic trait and one combat trait, and puts out only what those say. Rare: one of the two is a rare trait. Legendary: one rare trait and a third, unique one.
+
