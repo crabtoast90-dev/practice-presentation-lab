@@ -47,7 +47,7 @@ export class Suit {
   get busy() { return this.mode !== 'idle' || this.yaw1 != null; }
 }
 // ---- the Skim ----
-const BIG = 1.24, seg = (b, A, B, z, k = 1) => { const y = B.clone().sub(A), l = y.length() || 1; y.divideScalar(l); const x = y.clone().cross(z).normalize(), q = x.clone().cross(y); b.matrix.makeBasis(x.multiplyScalar(k), y.clone().multiplyScalar(l), q.multiplyScalar(k)).setPosition(A); b.matrixWorldNeedsUpdate = true; };
+const BIG = 1.36, seg = (b, A, B, z, k = 1) => { const y = B.clone().sub(A), l = y.length() || 1; y.divideScalar(l); const x = y.clone().cross(z).normalize(), q = x.clone().cross(y); b.matrix.makeBasis(x.multiplyScalar(k), y.clone().multiplyScalar(l), q.multiplyScalar(k)).setPosition(A); b.matrixWorldNeedsUpdate = true; };
 export class Runner {
   constructor(fig) { this.fig = fig; fig.group.scale.setScalar(BIG); this.kind = 'skim'; this.root = [0, 0, 0]; this.t = Math.random() * 9; this.mode = 'idle'; this.tm = 0; this.feet = null; this.body = v(0, 0.55, 0); this.fall = 0; this.flinch = 0; this.lean = 0; this.sw = [0, 0]; }
   home(i, r) { const s = i % 2 ? -1 : 1, k = i >> 1, x = s * [0.52, 0.62, 0.50][k], z = [0.44, -0.02, -0.46][k], c = Math.cos(r[2]), n = Math.sin(r[2]); return v(r[0] + x * c + z * n, 0, r[1] - x * n + z * c); }
