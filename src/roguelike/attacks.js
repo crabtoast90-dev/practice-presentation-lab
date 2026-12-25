@@ -9,6 +9,8 @@
 //   perMark (extra strength per mark) | embolden (everyone's next attack) | leech (share healed) | mercy (share healed to all) | gift (heals the others)
 //   hale (stronger the healthier he is) | crackAll | streaky (adds to the streak) | replay (each perfect press again, share) | onBurn (stronger against burning)
 //   stag (health for all per mark) | dive (again on the weakest other enemy) | rend (share of full health per press) | raise (a fallen hero stands up) | stars (last blow, per perfect)
+//   bounce (each press also hits that many other enemies, D.bounceBy of it) | jump (the last blow again, that many times, on enemies in turn, D.jumpBy of it) | flock (the last blow again per mark, share)
+//   choir (every friend strikes with their first quick attack, that many times; alone she strikes again)
 //   healWeak (heals the weakest, each press) | blessx (blessing x) | low (x while he is under half health)
 // fx = the effect on the last blow, fxe = on every blow. pose = [wind-up, hit drawing] per press
 export const FINISHERS = {
@@ -39,6 +41,7 @@ export const ATTACKS = {
   king: { hero: 'knight', name: 'Kingfall', kind: 'heavy', found: true, what: 'Every time you land it all, it hits 30% harder for the rest of the fight', bites: true, grow: 0.3, delay: 96, fx: 'sword', at: [1000, 1620, 2240, 3480], dmg: [114, 134, 162, 272], pose: [K.C, K.L, K.C, K.O] },
   giant: { hero: 'knight', name: 'The Old King', kind: 'heavy', found: true, what: 'Up to 70% stronger, the healthier he is', hale: 0.7, bites: true, delay: 102, fx: 'giant', at: [1000, 1620, 3480], dmg: [96, 118, 238], pose: [K.C, K.A, K.O] },
   decree: { hero: 'knight', name: 'Royal Decree', kind: 'special', found: true, what: 'Hits every enemy. Land it all: breaks the armour of all of them', all: true, crackAll: true, delay: 84, fx: 'crown', at: [1000, 1620, 2240], dmg: [72, 86, 134], pose: [K.S, K.L, K.O] },
+  swords: { hero: 'knight', name: 'Falling Swords', kind: 'heavy', found: true, what: 'A sword from the sky for every enemy', all: true, bites: true, delay: 112, fx: 'bluesword', at: [1000, 1620, 2240, 3480], dmg: [78, 92, 110, 196], pose: [K.S, K.L, K.O, K.O] },
 
   // ---- Wren: rapid, almost a roll
   fangs: { hero: 'rogue', name: 'Twin Fangs', kind: 'quick', what: 'Two fast stabs', delay: 50, fx: 'fangs', at: [1000, 1310], dmg: [58, 70], pose: [R.a, R.l] },
@@ -53,6 +56,7 @@ export const ATTACKS = {
   storm: { hero: 'rogue', name: 'Blade Storm', kind: 'heavy', found: true, what: 'Land it all: the last cut strikes three more times', encore: 3, bites: true, delay: 96, fx: 'stormcuts', at: [1000, 1300, 1600, 1900, 2350, 2650, 2950], dmg: [67, 71, 78, 83, 90, 98, 138], pose: [R.r, R.l, R.u, R.s, R.r, R.l, R.b] },
   moth: { hero: 'rogue', name: 'Butterfly', kind: 'quick', found: true, what: 'Land it all: 4 more on her streak', streaky: 4, delay: 54, fx: 'butterfly', at: [1000, 1290, 1580], dmg: [42, 48, 66], pose: [R.a, R.l, R.s] },
   petals: { hero: 'rogue', name: 'Thousand Petals', kind: 'special', found: true, what: 'Land it all: every perfect press strikes once more', replay: 1, bites: true, delay: 76, fx: 'petals', at: [1000, 1300, 1840, 2140], dmg: [56, 62, 68, 96], pose: [R.r, R.u, R.l, R.b] },
+  ricochet: { hero: 'rogue', name: 'Ricochet', kind: 'special', found: true, what: 'Every press bounces on to another enemy', bounce: 1, bites: true, ranged: 'knife', delay: 78, fx: 'moonblade', at: [1000, 1290, 1580, 2060], dmg: [66, 72, 80, 116], pose: [R.a, R.l, R.a, R.b] },
 
   // ---- Odile: pauses, then a late hit
   ember: { hero: 'mage', name: 'Ember', kind: 'quick', what: 'A spark, then a late one', ranged: 'fire', delay: 62, fx: 'fireflower', at: [1000, 2000], late: [1], dmg: [62, 102], pose: [M.s, M.h] },
@@ -67,6 +71,7 @@ export const ATTACKS = {
   suns: { hero: 'mage', name: 'Twin Suns', kind: 'heavy', found: true, what: 'Embers count double for it', emberx: 2, bites: true, ranged: 'fire', big: 'meteor', delay: 106, fx: 'phoenix', at: [1300, 3000], late: [0, 1], dmg: [244, 376], pose: [M.h, M.O] },
   dragon: { hero: 'mage', name: 'Dragon Breath', kind: 'heavy', found: true, what: 'Hits every enemy, 60% harder if they are on fire', onBurn: 0.6, all: true, ranged: 'fire', big: 'meteor', delay: 108, fx: 'dragon', at: [1000, 1500, 3100], late: [2], dmg: [94, 106, 238], pose: [M.s, M.h, M.O] },
   nova: { hero: 'mage', name: 'Black Sun', kind: 'special', found: true, what: 'One blow, very late. A perfect press does double damage', crit: 2, bites: true, ranged: 'fire', big: 'meteor', delay: 82, fx: 'nova', at: [2600], late: [0], dmg: [315], pose: [M.O] },
+  chain: { hero: 'mage', name: 'Chain Lightning', kind: 'special', found: true, what: 'Land it all: lightning jumps four times between enemies', jump: 4, bites: true, ranged: 'ice', delay: 80, fx: 'violetbolt', at: [1000, 1500, 2700], late: [2], dmg: [66, 74, 150], pose: [M.h, M.s, M.o] },
 
   // ---- Fenn: hold, then let go
   loose: { hero: 'hunter', name: 'Loose', kind: 'quick', what: 'Draw, then let go. Twice', ranged: 'arrow', delay: 60, fx: 'arrowhit', at: [1250, 2150], hold: [0, 1], dmg: [72, 92], pose: [H.d, H.b] },
@@ -81,6 +86,7 @@ export const ATTACKS = {
   chase: { hero: 'hunter', name: 'Running Shot', kind: 'quick', found: true, what: 'If it kills, he acts again at once (once a turn)', killAgain: true, ranged: 'arrow', delay: 58, fx: 'redarrow', at: [1250, 1800], hold: [0], dmg: [92, 110], pose: [H.j, H.b] },
   stag: { hero: 'hunter', name: 'Spirit Stag', kind: 'special', found: true, what: 'Land it all: everyone gets back 5 health for each mark on them', stag: 5, bites: true, ranged: 'arrow', delay: 72, fx: 'stag', at: [1250, 2150], hold: [0, 1], dmg: [130, 170], pose: [H.u, H.h] },
   falcon: { hero: 'hunter', name: 'Falcon Dive', kind: 'quick', found: true, what: 'Land it all: the falcon strikes the weakest other enemy just as hard', dive: 1, ranged: 'arrow', delay: 62, fx: 'falcon', at: [1250, 1850], hold: [0], dmg: [80, 98], pose: [H.d, H.j] },
+  flock: { hero: 'hunter', name: 'Hunting Flock', kind: 'heavy', found: true, what: 'Land it all: one more arrow for each mark on them', flock: 0.4, bites: true, ranged: 'arrow', delay: 104, fx: 'violetfalcon', at: [1250, 2050, 3350], hold: [0, 1, 2], dmg: [104, 124, 214], pose: [H.d, H.k, H.g] },
 
   // ---- Bram: da-DUM, like a heartbeat
   knock: { hero: 'paladin', name: 'Hammer Beat', kind: 'quick', what: 'Two blows, close together', delay: 62, fx: 'hammer', at: [1000, 1340], dmg: [60, 105], pose: [P.l, P.o] },
@@ -95,6 +101,7 @@ export const ATTACKS = {
   star: { hero: 'paladin', name: 'Falling Star', kind: 'heavy', found: true, what: 'Three heartbeats, each stronger than the last', bites: true, delay: 114, fx: 'comet', at: [1000, 1340, 2240, 2580, 3480, 3820], dmg: [69, 110, 101, 168, 149, 314], pose: [P.l, P.o, P.s, P.l, P.s, P.f] },
   fist: { hero: 'paladin', name: 'Giant\u2019s Fist', kind: 'heavy', found: true, what: 'Each press also takes 2% of their full health', rend: 0.02, bites: true, delay: 108, fx: 'fist', at: [1000, 1340, 2300, 2640], dmg: [84, 136, 98, 208], pose: [P.l, P.o, P.s, P.f] },
   lion: { hero: 'paladin', name: 'Lion\u2019s Roar', kind: 'quick', found: true, what: 'Land it all: everyone\u2019s next attack hits 20% harder', embolden: 0.2, delay: 66, fx: 'lion', fxSelf: true, at: [1000, 1340], dmg: [52, 86], pose: [P.j, P.r] },
+  tide: { hero: 'paladin', name: 'Red Tide', kind: 'heavy', found: true, what: 'Hits every enemy, and heals him for a twentieth of the damage', all: true, leech: 0.05, bites: true, delay: 112, fx: 'redcomet', at: [1000, 1340, 2300, 2640], dmg: [66, 106, 78, 158], pose: [P.l, P.o, P.s, P.f] },
 
   // ---- Isolde: a slow waltz, one two three
   chime: { hero: 'priest', name: 'Chime', kind: 'quick', what: 'Each press also heals the weakest hero', healWeak: 4, ranged: 'light', delay: 62, fx: 'chimes', at: [1000, 1450, 1900], dmg: [45, 48, 58], pose: [I.t, I.h, I.t] },
@@ -109,4 +116,5 @@ export const ATTACKS = {
   mercy: { hero: 'priest', name: 'Mercy', kind: 'heavy', found: true, what: 'Heals everyone for a tenth of the damage it does', mercy: 0.1, bites: true, ranged: 'light', delay: 98, fx: 'holy', at: [1000, 1450, 1900, 2800], dmg: [92, 100, 115, 205], pose: [I.h, I.t, I.h, I.a] },
   angel: { hero: 'priest', name: 'The Tall Angel', kind: 'special', found: true, what: 'Heals the whole party. Land it all: a fallen hero stands up with a quarter of their health', heal: true, raise: 0.25, delay: 80, fx: 'angel', fxSelf: true, at: [1000, 1450, 1900, 2800], dmg: [7, 8, 9, 15], pose: [I.g, I.a, I.g, I.a] },
   stars: { hero: 'priest', name: 'Constellation', kind: 'heavy', found: true, what: 'Every perfect press makes the last blow 35% harder', stars: 0.35, bites: true, ranged: 'light', delay: 104, fx: 'stars', at: [1000, 1450, 1900, 2350, 3250], dmg: [70, 74, 80, 88, 178], pose: [I.t, I.h, I.t, I.h, I.u] },
+  choir: { hero: 'priest', name: 'The Choir', kind: 'heavy', found: true, what: 'Land it all: every friend joins in with a quick attack', choir: 1, bites: true, ranged: 'light', delay: 108, fx: 'bluewings', at: [1000, 1450, 1900, 2800], dmg: [74, 82, 92, 158], pose: [I.t, I.h, I.t, I.u] },
 };

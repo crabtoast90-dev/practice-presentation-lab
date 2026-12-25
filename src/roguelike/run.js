@@ -55,11 +55,11 @@ export const heroOf = (R, id) => R.party.find((p) => p.id === id);
 const grown = (D, R, fn) => { const was = R.party.map((p) => maxOf(D, R, p.id)); fn(); R.party.forEach((p, i) => { const m = maxOf(D, R, p.id); p.hp = Math.min(m, p.hp + Math.max(0, m - was[i])); }); }; // more full health also heals by that much
 // something new is yours. An attack goes into an empty slot when there is one
 // a found attack comes ranked: rank 2 in act one, 3 in act two, 4 (mastered) in act three, so a late find is not a weak one
-export const asNew = (D, R, p, id) => (!p || p.own.includes(id) ? p : { ...p, trained: { ...p.trained, [id]: R.act + 1 } });
+export const asNew = (D, R, p, id) => (!p || p.own.includes(id) ? p : { ...p, trained: { ...p.trained, [id]: D.rank.joins[R.act] } });
 export function gain(D, R, x) {
   R.log.push(x.kind + ':' + x.id); if (x.kind === 'relic') { grown(D, R, () => R.relics.push(x.id)); fillSlots(D, R); return { placed: true }; }
   if (x.kind === 'supply') { if (R.supplies.length >= pouchOf(D, R)) return { placed: false, full: true }; R.supplies.push(x.id); return { placed: true }; }
-  const p = heroOf(R, x.hero || D.attacks[x.id].hero); p.own.push(x.id); p.trained[x.id] = R.act + 1; const i = p.slots.indexOf(null); if (i >= 0) { p.slots[i] = x.id; return { placed: true }; } return { placed: false };
+  const p = heroOf(R, x.hero || D.attacks[x.id].hero); p.own.push(x.id); p.trained[x.id] = D.rank.joins[R.act]; const i = p.slots.indexOf(null); if (i >= 0) { p.slots[i] = x.id; return { placed: true }; } return { placed: false };
 }
 // put an attack in a slot; if it sat in another one, the two change places. One quick attack always stays: it is what the others are paid with
 export function equip(D, R, hero, id, i) { const p = heroOf(R, hero); if (!p.own.includes(id) || i >= p.slots.length || p.slots[i] === id) return false; const next = [...p.slots], from = next.indexOf(id); if (from >= 0) next[from] = next[i]; next[i] = id; if (!next.some((a) => a && D.attacks[a].kind === 'quick')) return false; p.slots = next; return true; }
@@ -68,7 +68,7 @@ export const rankIn = (D, R, p, id) => rankOf(D, p, id, sumOf(D, R).drill);
 // ---- arriving at a stop: everything it will offer is decided here
 export function arrive(D, R, id) {
   const n = node(R, id), S = sumOf(D, R); R.at = id; R.path.push(id); const st = (R.stop = { kind: n.kind, id, done: false }), more = S.choice, price = (k) => Math.round(D.gold[k] * S.price * D.gold.byAct[R.act]);
-  if (n.kind === 'shop') st.goods = [...offerAttacks(D, R, 2), ...offerRelics(D, R, 2), ...offerSupplies(D, R, 2)].map((x) => ({ ...x, price: price(x.kind), sold: false })).concat({ kind: 'heal', price: price('heal'), sold: false });
+  if (n.kind === 'shop') st.goods = [...offerAttacks(D, R, 2), ...offerRelics(D, R, 2), ...offerSupplies(D, R, 2)].map((x) => ({ ...x, price: price(x.kind), sold: false })).concat({ kind: 'heal', price: price('heal'), sold: false }, { kind: 'lesson', price: price('lesson'), sold: false });
   if (n.kind === 'chest') st.offer = offerRelics(D, R, 3 + more);
   if (n.kind === 'event') { let e = n.event; const E = D.events[e]; if ((E.need === 'relic' && !R.relics.length) || (E.need === 'supply' && !R.supplies.length)) e = shuffle(R, Object.keys(D.events).filter((x) => !D.events[x].need && !R.met.includes(x) && !R.map.flat().some((m) => m.event === x) && (!D.events[x].acts || D.events[x].acts.includes(R.act))))[0] || 'spring'; st.event = e; R.met.push(e); }
   if (n.kind === 'join') { st.heroes = shuffle(R, D.order.filter((h) => !heroOf(R, h))).slice(0, 3); st.extra = Object.fromEntries(st.heroes.map((h) => [h, shuffle(R, Object.keys(D.attacks).filter((a) => D.attacks[a].hero === h && D.attacks[a].found)).slice(0, 1 + R.act)])); }
@@ -78,7 +78,7 @@ export function arrive(D, R, id) {
 export function specOf(D, R) { const p = specBase(D, R), k = roadOf(D, R); return { ...p, dmg: p.dmg * k.dmg, pace: p.pace * k.pace }; }
 function specBase(D, R) {
   const n = node(R, R.at), A = actOf(D, R), st = R.stop; if (st.fight) { const y = Object.keys(A.fights).map(Number).filter((k) => k <= n.y).at(-1) ?? Number(Object.keys(A.fights)[0]), F = A.fights[y]; return { foes: st.fight.mirror ? R.party.map((p) => 'm-' + p.id) : st.fight.foes, hp: F.hp, dmg: F.dmg, pace: F.pace, gold: Math.round(F.gold * 0.5), bg: F.bg, finishers: false, kind: 'event', act: R.act }; }
-  const F = A.fights[n.y], e = n.kind === 'elite' ? F.elite : F, T = D.twists[n.twist] || {}; return { twist: n.twist, first: T.first, lands: T.lands, supply: T.supply, relic: T.relic, foes: n.foes, hp: e.hp, dmg: e.dmg * (T.dmg || 1), pace: e.pace * (T.pace || 1), gold: e.gold * (T.gold || 1), bg: n.foes.map((f) => D.foes[f].bg).find(Boolean) || e.bg, finishers: n.kind === 'boss', kind: n.kind, act: R.act };
+  const F = A.fights[n.y], e = n.kind === 'elite' ? F.elite : F, T = D.twists[n.twist] || {}; return { twist: n.twist, first: T.first, lands: T.lands, both: T.both, supply: T.supply, relic: T.relic, foes: n.foes, hp: e.hp, dmg: e.dmg * (T.dmg || 1), pace: e.pace * (T.pace || 1), gold: e.gold * (T.gold || 1), bg: n.foes.map((f) => D.foes[f].bg).find(Boolean) || e.bg, finishers: n.kind === 'boss', kind: n.kind, act: R.act };
 }
 export function startFight(D, R) { const s = createFight(D, specOf(D, R), { party: R.party.map((p) => ({ ...p, max: maxOf(D, R, p.id) })), seed: R.seed * 31 + R.act * 101 + node(R, R.at).y * 7 + node(R, R.at).x, relics: holds(R), gold: R.gold, feather: R.feather, supplies: R.supplies }); s.act = R.act; s.w *= roadOf(D, R).window; return s; }
 // after a won fight: health and ranks carry over, gold is paid, the elite and the boss offer something
@@ -87,7 +87,7 @@ export function wonFight(D, R, s) {
   for (const u of s.units) if (u.side === 'hero') { const p = heroOf(R, u.id); p.hp = u.hp > 0 ? Math.min(u.max, Math.round(u.hp + u.max * S.after)) : Math.round(u.max * D.reviveAt); p.lands = { ...u.lands }; }
   const gold = Math.round(sp.gold * S.gold) + s.gold; R.gold += gold; R.boons = (R.boons || []).map((b) => ({ ...b, left: b.left - 1 })).filter((b) => b.left > 0); st.won = true; st.gold = gold;
   if ((rand(R) < D.supplyChance || S.pouch || sp.supply) && (S.pouch || sp.kind !== 'boss') && R.supplies.length < pouchOf(D, R)) { const x = offerSupplies(D, R, 1)[0]; gain(D, R, x); st.found = x.id; }
-  if (sp.relic) st.relicOffer = offerRelics(D, R, sp.relic + S.choice);
+  if (sp.both) st.both = true; if (sp.relic) st.relicOffer = offerRelics(D, R, sp.relic + S.choice);
   if (sp.kind === 'fight') st.offer = offerAttacks(D, R, 2 + S.choice); // or practise() instead
   if (sp.kind === 'elite') { st.offer = offerAttacks(D, R, 3 + S.choice); st.relicOffer = offerRelics(D, R, 2 + S.choice); } if (sp.kind === 'boss') { st.offer = offerAttacks(D, R, 3 + S.choice); if (R.act < D.acts.length - 1) st.relicOffer = offerRelics(D, R, 3, 'boss'); } return st;
 }
@@ -115,4 +115,5 @@ export const choose = (D, R, c) => apply(D, R, wellAlready(D, R, c) ? { gold: D.
 export function practiseTwo(D, R) { const by = R.party.map((p) => p.slots.filter((a) => a && rankIn(D, R, p, a) < D.rank.max).map((a) => [p.id, a])).filter((l) => l.length), l = shuffle(R, by).map((x) => shuffle(R, x)); return l.length > 1 ? [l[0][0], l[1][0]] : l.length ? l[0].slice(0, 2) : []; }
 export function practise(D, R) { const all = R.party.flatMap((p) => p.slots.filter((a) => a && rankIn(D, R, p, a) < D.rank.max).map((a) => [p, a])); if (!all.length) return null; const [p, a] = pick(R, all); trainUp(R, p.id, a); return a; }
 export function trainUp(R, hero, id, n = 1) { const p = heroOf(R, hero); p.trained[id] = (p.trained[id] || 0) + n; R.log.push('train:' + id); }
-export function buy(D, R, i) { const g = R.stop.goods[i]; if (g.sold || R.gold < g.price || (g.kind === 'supply' && R.supplies.length >= pouchOf(D, R))) return null; R.gold -= g.price; g.sold = true; if (g.kind === 'heal') { healAll(D, R, D.gold.healBy); return { placed: true }; } const was = sumOf(D, R).price, r = gain(D, R, g), k = sumOf(D, R).price / was; if (k !== 1) for (const x of R.stop.goods) if (!x.sold) x.price = Math.round(x.price * k); return r; }
+export function buy(D, R, i) { const g = R.stop.goods[i]; if (g.sold || R.gold < g.price || (g.kind === 'supply' && R.supplies.length >= pouchOf(D, R))) return null; R.gold -= g.price; if (g.kind === 'lesson') { g.price = Math.round(g.price * D.gold.lessonUp); return { placed: true }; } g.sold = true; // the lesson can be bought again, dearer each time
+  if (g.kind === 'heal') { healAll(D, R, D.gold.healBy); return { placed: true }; } const was = sumOf(D, R).price, r = gain(D, R, g), k = sumOf(D, R).price / was; if (k !== 1) for (const x of R.stop.goods) if (!x.sold) x.price = Math.round(x.price * k); return r; }

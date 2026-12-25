@@ -29,7 +29,7 @@ export const GAME = {
   counterPose: { knight: ['heavy:3', 'heavy:6'], rogue: ['heavy:2', 'heavy:7'], mage: ['a:3', 'c:4'], hunter: ['heavy:5', 'heavy:6'], paladin: ['heavy:4', 'heavy:2'], priest: ['heavy:2', 'heavy:3'] },
   perfectBonus: 1.15,
   // an attack's rank: landed in full this many times, and +1 each time it is trained at a campfire. Each rank adds this much damage
-  rank: { at: [2, 5, 9, 15], step: 0.15, max: 8, master: 4 },   // at rank 'master' an attack gains its second effect (mastery.js)
+  rank: { joins: [1, 2, 3], at: [2, 5, 9, 15], step: 0.15, max: 8, master: 4 },   // at rank 'master' an attack gains its second effect (mastery.js)
   // Focus. A quick attack builds 2, however many presses it has; a perfect guard 1; ordinary guards nothing
   focus: { max: 6, start: 2, eager: 3, quick: 2, perfectGuard: 1, cost: { heavy: 4, special: 3 } },
   // each hero's own way
@@ -77,8 +77,8 @@ export const GAME = {
   twistChance: 0.7, twistFrom: [5, 1, 1],
   twists: {
     bounty: { name: 'Bounty', what: 'Enemies hit 25% harder. Pays three times the gold', dmg: 1.25, gold: 3 },
-    ambush: { name: 'Ambush', what: 'Two enemies act before you do. Holds a supply for certain', first: 2, supply: true },
-    drill: { name: 'Proving ground', short: 'Proving', what: 'Enemies act sooner. Every attack landed in full counts twice toward its rank', pace: 0.84, lands: 1 },
+    ambush: { name: 'Ambush', what: 'Two enemies act before you do. Pays twice the gold and a supply', first: 2, supply: true, gold: 2 },
+    drill: { name: 'Proving ground', short: 'Proving', what: 'Enemies act sooner. Afterwards you learn an attack and practise one too', pace: 0.84, both: true },
     hoard: { name: 'Guarded hoard', short: 'Hoard', what: 'Enemies hit 15% harder and act sooner. Pays a Relic as well', dmg: 1.15, pace: 0.88, relic: 2 },
   },
   // layers: the stops each can hold; a list inside means "one of these". Six fights on every road through an act.
@@ -117,8 +117,9 @@ export const GAME = {
         12: F([['duelist', 'queen', 'seer'], ['hound', 'hollow', 'seer']], 3.8, 2.6, 0.56, 0, 'roguelike/bg/throne.webp'),
       } },
   ],
+  bounceBy: 0.6, jumpBy: 0.36, // how hard a bounce and a jump of lightning hit, next to the press they came from
   trialBonus: { presses: 5, gold: 30 }, wellGold: 15, notAgain: 4, // a long attack at a one-try event pays extra; gold instead of healing nobody needs; stops before something you passed up is offered again
-  gold: { byAct: [1, 1.35, 1.7], start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35 },
+  gold: { byAct: [1, 1.35, 1.7], start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35, lesson: 60, lessonUp: 1.6 },
   blockMax: 6,          // blows that can be blocked ahead
   boonFights: 3,        // how many fights an event's gift lasts
   supplyChance: 0.4,    // how often a won fight finds one

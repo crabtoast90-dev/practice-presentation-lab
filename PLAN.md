@@ -193,7 +193,7 @@ Is a run fun, does a second run feel different, does the fight stay dangerous fo
 - [x] **R6. His changes:** the combo always finishes, scarcer Focus, slots of any kind, coming presses shown early, risky Relics rare.
 - [x] **R7. Six heroes,** each with a way of their own; hold and release for the archer.
 - [x] **R8. Three acts,** a third hero, 25 kinds of enemy, two bosses to meet in acts one and two, two elites in each act.
-- [x] **R9. Content:** 72 attacks that each gain a second effect, 81 Relics, 15 supplies, 44 events with pictures, gifts that last three fights.
+- [x] **R9. Content:** 78 attacks that each gain a second effect, 81 Relics, 15 supplies, 44 events with pictures, gifts that last three fights.
 - [ ] **R10. Brian scores it.**
 
 ## The 3D grid fight (Brian, 2026-12-24)

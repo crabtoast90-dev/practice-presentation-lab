@@ -1,0 +1,15 @@
+PASS  1. longest freeze: 0.000 s, from frame 0 (limit 0.4 s; attacker 0.000 s)
+PASS  2. biggest jump: 15.2 cm in one frame, head, frame 213 (attacker 19.1 cm, right wrist); most sudden: right wrist, frame 91, 8.5 cm, 2.9 times the step beside it (limit 3; attacker 2.6)
+PASS  3. feet: slide 0.4 cm, right foot, frames (236, 341) (limit 1 cm; attacker 2.0 cm); lowest point of a foot 0 mm under the floor,  frame 0 (limit 3; attacker 32); lowest of all parts 0 mm,  frame 0
+PASS  4. arms and hands: limb off its length by 0.0 mm; hand off the grip by 0.0 cm, left hand, frame 215 (limit 0.5 cm; attacker 3.7 cm)
+PASS  5. contact: hit 1: touches paulL at 1.482 s, deepest 0.4 cm in paulL, reacts +0.0 frames later; hit 2: touches paulR at 3.482 s, deepest 4.7 cm in paulR, reacts +0.0 frames later; hit 3: touches uarmL at 5.424 s, deepest 4.3 cm in paulL, reacts +0.3 frames later; deepest in any frame 3.4 cm, paulL frame 89 (limit 5 cm)
+PASS  6. armour: his uarmL is 0.3 cm into his head, frame 334 (limit 1 cm; attacker 6.1 cm, sword in farmL)
+         attacker, for comparison: sword in head 5.4 cm, frames 299 to 313 (15); sword in uarmR 2.5 cm, frames 92 to 92 (1); sword in farmL 6.1 cm, frames 212 to 250 (17); sword in farmR 3.2 cm, frames 92 to 131 (21); uarmL in head 1.4 cm, frames 51 to 63 (13); farmR in head 2.5 cm, frames 188 to 195 (8); uarmR in head 4.8 cm, frames 173 to 196 (24); paulR in head 4.7 cm, frames 47 to 314 (67)
+PASS  7. seam: last frame to first moves 0.2 cm at most, head (biggest normal step 15.2 cm)
+(measured in 84 s)
+(936 pictures by 839 s)
+sheets: sheet-loop-close.png sheet-hits-close.png sheet-loop-high.png sheet-hits-high.png
+PASS  7. seam in the picture, close camera: 0.12% (biggest normal step 5.04%, frame 326)
+PASS  7. seam in the picture, high camera: 0.07% (biggest normal step 5.75%, frame 326)
+PASS  8. seek: 0 pixels differ at frame 300, drawn first against drawn in order
+8 of 8 pass, 1062 s

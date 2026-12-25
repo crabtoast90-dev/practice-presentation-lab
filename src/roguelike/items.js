@@ -101,7 +101,7 @@ export const SUPPLIES = {
   echob: { name: 'Echo Bell', what: 'This hero\u2019s next attack, landed in full, happens again at half strength', twice: 0.5 },
   acid: { name: 'Acid Flask', what: 'Breaks every enemy\u2019s armour. They all take 25% more damage for the rest of the fight', acid: true },
   paint: { name: 'War Paint', what: 'Everyone\u2019s next attack hits 40% harder', paint: 0.4 },
-  storm: { name: 'Storm Jar', what: 'Lightning strikes every enemy hard, more in later acts', blast: 170, bolt: true },
+  storm: { name: 'Storm Jar', what: 'Lightning strikes every enemy for 170, more in later acts', blast: 170, bolt: true },
   rally: { name: 'Rally Flag', what: 'Your friends take their turns right after this hero. Alone, this hero acts again instead', rally: true },
   manual: { name: 'Old Manual', what: 'This hero\u2019s next attack, landed in full, counts as three toward its rank', lesson: 2 },
   ash: { name: 'Phoenix Ash', what: 'A fallen hero stands up with half health. If none has fallen, heals the weakest', ash: 0.5 },
