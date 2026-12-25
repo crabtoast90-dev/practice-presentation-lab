@@ -194,7 +194,9 @@ Is a run fun, does a second run feel different, does the fight stay dangerous fo
 - [x] **R7. Six heroes,** each with a way of their own; hold and release for the archer.
 - [x] **R8. Three acts,** a third hero, 25 kinds of enemy, two bosses to meet in acts one and two, two elites in each act.
 - [x] **R9. Content:** 78 attacks that each gain a second effect, 81 Relics, 15 supplies, 44 events with pictures, gifts that last three fights.
-- [ ] **R10. Brian scores it.**
+- [x] **R10. Brian scored** it: fun 4.6 through act one, 3.8 after, "as progression stopped being interesting". Finished for now.
+- [ ] **R11. The slowdown** (`roguelike-slow.html`; the scored page stays): far fewer new attacks and ranks, no offers that only replace, less Focus, Fenn can draw as soon as the attack is chosen. Done when: counted in the balance file, checks pass, Brian says whether progression holds through act two.
+- [ ] **R12. Co-op for two players, one hero each.** Its own page, on top of R11. Needs Brian's calls first.
 
 ## The 3D grid fight (Brian, 2026-12-24)
 Study base for Royal Squad: one hunt on a timeline of 0 to 100, three fighters, two kinds of enemy. Kickoff: KellyNToast1 `prototypes/2026-12-24-grid-3d-study/KICKOFF.md`.
