@@ -1,0 +1,4 @@
+// Redraws the timeline portraits from the figures themselves into public/light/face-*.png. Run after changing a figure: node scripts/light-faces.mjs
+import { createServer } from 'vite'; import { chromium } from 'playwright-core'; import { writeFileSync } from 'node:fs';
+const s = await createServer({ server: { port: 4396 }, logLevel: 'error' }); await s.listen(); const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); await p.goto('http://localhost:4396/light-lab.html?bare'); await p.waitForFunction(() => window.ready, null, { timeout: 120000 });
+for (const k of ['breaker', 'bulwark', 'lamp', 'skim', 'diver']) writeFileSync(`public/light/face-${k}.png`, Buffer.from((await p.evaluate((k) => window.V.portrait(k), k)).split(',')[1], 'base64')); await b.close(); await s.close(); process.exit(0);

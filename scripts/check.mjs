@@ -4,7 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,zoo,strike,rhythm,planets,space,orbit,system,galaxy,galaxy2,party,act,grid   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight, polish or real)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,zoo,strike,rhythm,planets,space,orbit,system,galaxy,galaxy2,party,act,grid,lightfast   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight, polish or real)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -24,6 +24,7 @@ import { partyCheck } from './party-check.mjs';
 import { actCheck } from './act-check.mjs';
 import { roguelikeCheck } from './roguelike-check.mjs';
 import { gridCheck } from './grid-check.mjs';
+import { lightCheck } from './light-check.mjs';
 
 const RUNS = 'check-output';
 const KEEP = 10;
@@ -933,6 +934,7 @@ if (want('party')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)
 if (want('act')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await actCheck({ browser, base, name: `${name}-act`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('roguelike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await roguelikeCheck({ browser, base, name: `${name}-roguelike`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('grid')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await gridCheck({ browser, base, name: `${name}-grid`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
+if (want('lightfast')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await lightCheck({ browser, base, name: `${name}-lightfast`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('rhythm')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await rhythmCheck({ browser, base, name: `${name}-rhythm`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
