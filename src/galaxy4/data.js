@@ -1,5 +1,5 @@
 // Every number of the fourth open galaxy (galaxy-4.html). Worlds are in worlds.js, technologies in tech.js, what a planet earns and how it fights in core.js, the map in map.js, the game in game.js, rivals in brain.js.
-export const TIME = { years: 90, second: .125, tick: .02, heart: 58 };   // length of a game; years that pass in one second at normal speed; one step of the rules, in years; when the Heart opens
+export const TIME = { years: 90, second: .125, tick: .02, heart: 58, gate: 5 };   // length of a game; years that pass in one second at normal speed; one step of the rules, in years; when the Heart opens; how long a system has to stay there to open its gate
 export const RES = {
   energy: { name: 'Energy', color: '#ffc53d', short: 'Buys planets and buildings', line: 'Energy buys planets and buildings.' },
   food: { name: 'Food', color: '#9fdc62', short: 'Grows your population', line: 'Food grows the population of your planets and your capital. Each person adds 10% to everything that place does.' },

@@ -97,7 +97,7 @@ export function survey(G, i, id) { const n = G.nodes[id], s = G.sys[i]; if (n.kn
 function reveal(G, i, n) { const s = G.sys[i], pay = PROBES[s.probe].pay, got = {}; n.known[i] = true; if (read(s).T.survey) { got.science = Math.round(6 + G.t * .5); s.science += got.science; } if (pay && s.at !== n.id) { got.energy = Math.round(pay[0] + pay[1] * G.t); s.energy += got.energy; } return got; }
 export const canSurvey = (G, i, id) => { const n = G.nodes[id]; return !!n.world && n.taken < 0 && !n.known[i] && (!n.heart || G.heart) && (G.sys[i].at === id || G.sys[i].probes.some((p) => p.at === id) || !!n.found?.[i]); };
 export const guarded = (G, id) => { const n = G.nodes[id]; return (!!n.guardK && !n.done) || G.raiders.some((r) => r.guard === id); };
-export const takeable = (G, i, id) => { const n = G.nodes[id]; return !!n?.world && n.taken < 0 && n.known[i] && !guarded(G, id) && (!n.heart || G.heart) && !(n.hold?.[i] > G.t); };
+export const takeable = (G, i, id) => { const n = G.nodes[id]; return !!n?.world && n.taken < 0 && n.known[i] && !guarded(G, id) && (!n.heart || G.heart) && !(n.hold?.[i] > G.t) && (n.world !== HEART || (n.gate?.side === i && n.gate.open)); };
 // The planet as it would arrive: with the people it has, and with whatever the one it replaces leaves it.
 export function arrival(G, s, id, gone = null) { const n = G.nodes.find((x) => x.world === id && x.taken < 0), p = planet(id, { took: G.t, pop: (n?.left ?? (n?.heart ? 6 : wildPop(G))) + (read(s).T.settle ?? 0) }); if (gone) { p.b = gone.b; p.great = gone.great; p.moon = gone.moon; p.pop = Math.max(p.pop, gone.pop); p.food = gone.food; } return p; }
 export const shift = (rings, ring) => { const o = [0, 1, 2, 3, 4, 5].filter((r) => !rings[r]).sort((a, b) => Math.abs(a - ring) - Math.abs(b - ring))[0]; rings[o] = rings[ring]; rings[ring] = null; };
@@ -146,6 +146,13 @@ function raids(G) {
 // Guards are made when somebody comes near, as strong as the year asks for.
 function guards(G, s) { if (s.at == null && !s.leg) return; const ids = s.at != null ? near(G, s.at, 1).keys() : [s.leg.b]; for (const id of ids) { const n = G.nodes[id]; if (n.guardK && !n.done && !G.raiders.some((r) => r.guard === id)) raider(G, id, n.guardK, id, n.guardK > 1 ? 1 : 0, s); } }
 
+// The gate of the Heart (Brian, 2026-12-25: "so other players have some time to react and try and contest you taking it"). Once the guards are beaten, one system at a time can open it, by staying there for TIME.gate years; everyone is told. Leaving, or losing a fight there, throws the count away, and who lost has to leave before trying again.
+export const gateLeft = (G) => { const g = G.nodes[0].gate; return g ? Math.max(0, TIME.gate - g.t) : null; };
+function gate(G, dt) { const n = G.nodes[0]; for (const s of G.sys) if (s.barred && s.at !== 0) s.barred = false; if (!G.heart || n.world !== HEART || n.taken >= 0 || guarded(G, 0)) return; const stays = (s) => s.at === 0 && !s.path.length && !s.barred && !out(s);
+  if (n.gate && !stays(G.sys[n.gate.side])) shutGate(G); if (!n.gate) { const s = G.sys.filter(stays).sort((a, b) => might(b) - might(a))[0]; if (!s) return; n.gate = { side: s.side, t: 0, open: false }; tell(G, 'gate', { side: s.side }); }
+  n.gate.t += dt; if (!n.gate.open && n.gate.t >= TIME.gate) { n.gate.open = true; tell(G, 'gateOpen', { side: n.gate.side }); } }
+function shutGate(G) { const g = G.nodes[0].gate; if (!g) return; G.nodes[0].gate = null; tell(G, 'gateLost', { side: g.side }); }
+
 // What a camp holds, for whoever beats it.
 export const lootOf = (G, n) => { const [a, b] = LOOT[n.loot] ?? [0, 0]; return Math.round(a + b * G.t); };
 function loot(G, s, n, kind, pays) { const k = n.loot, v = lootOf(G, n), i = s.side; pays.loot = k; if (k === 'moon') { s.moons.push(kind); pays.moon = kind; } else if (k === 'people') { s.hub.pop += v; s.dirty = true; pays.people = v; } else if (k === 'maps') { const L = G.nodes.filter((q) => q.world && q.taken < 0 && !q.known[i] && !q.found?.[i] && !q.heart).sort((a, b) => between(a, s) - between(b, s)).slice(0, v); pays.maps = L.map((q) => q.id); for (const q of L) { q.seen[i] = true; (q.found ??= each(false))[i] = true; } } else { give(s, k, v); pays[k] = (pays[k] ?? 0) + v; } }
@@ -161,7 +168,7 @@ function endFight(G, f, win, how = null) {
   W.won = (W.won ?? 0) + 1; L.lost = (L.lost ?? 0) + 1;
   if (!W.raider) { if (L.raider) { { const v = Math.round(RAID.prize[0] + RAID.prize[1] * G.t + (L.guard != null ? 10 : 0)); pays.energy = v; W.energy += v; } G.raiders.splice(G.raiders.indexOf(L), 1); if (L.guard != null) { const n = G.nodes[L.guard]; n.done = true; if (n.type === 'camp') loot(G, W, n, L.kind, pays); } else if (L.loose) { const v = Math.round(LOOSE[0] + LOOSE[1] * G.t); give(W, L.loose, v); pays[L.loose] = (pays[L.loose] ?? 0) + v; } } else { pays.energy = FIGHT.spoils + FIGHT.each * W.took; W.energy += pays.energy; pays.prestige = Math.round(L.score * stake(G, L)); L.score -= pays.prestige; W.score += pays.prestige; } if (W.paid) { pays.energy += W.paid; W.energy += W.paid; } if (read(W).T.herald) { pays.herald = Math.round(10 + G.t); W.score += pays.herald; } for (const x of read(W).on) for (const [k, v] of Object.entries(x.w.eco?.win ?? {})) { const q = Math.round(v * (1 + (x.p.pop - 1) * read(W).each)); give(W, k, q); pays[k] = (pays[k] ?? 0) + q; } W.hunt = null; W.dare = null; if (!L.raider) W.calm[L.side] = L.calm[W.side] = FIGHT.truce; }
   else { pays.energy = Math.round(L.energy * RAID.theft); L.energy -= pays.energy; if (W.guard == null) W.roam = G.t + 8; fresh(W); }
-  if (!L.raider) { if (W.raider) { L.truce = Math.max(L.truce, FIGHT.truce * .7); L.shun = L.at; } L.hunt = null; L.dare = null; L.path = []; L.queue = []; L.goal = null; }
+  if (!L.raider) { if (L.at === 0) { L.barred = true; if (G.nodes[0].gate?.side === L.side) shutGate(G); } if (W.raider) { L.truce = Math.max(L.truce, FIGHT.truce * .7); L.shun = L.at; } L.hunt = null; L.dare = null; L.path = []; L.queue = []; L.goal = null; }
   G.stats.fights.push({ t: G.t, a: A.side, b: B.side, win: W.side, len: f.t }); tell(G, 'fightEnd', { f, win, how, pays });
 }
 function arrive(G, s, id) { const i = s.side, n = G.nodes[id]; if (i === 0 && s.hunt == null && s.path.length && s.path.slice(0, -1).some(danger(G, 0))) steer(G, s, s.path.at(-1)); /* weaker than when it left: it looks for another way */ if (s.shun !== id) s.shun = null; see(G, i, id, TRAVEL.see); touch(G, i, id, s); if (!s.path.length && s.hunt == null) { const held = guarded(G, id); if (held || !onward(G, i, s)) tell(G, 'arrived', { side: i, node: id }); } if (n.type === 'camp' || n.guardK) guards(G, s); }
@@ -204,6 +211,7 @@ export function tick(G, dt = TIME.tick) {
     if (r.at != null && !r.path.length && G.t > r.roam) { const prey = G.sys.filter((s) => s.truce <= 0 && (r.eager || between(s, r) < RAID.eyes)).sort((a, b) => between(a, r) - between(b, r))[0], N = G.nodes[r.at], to = prey ? N.to.slice().sort((a, b) => dist(G, a, prey) - dist(G, b, prey))[0] : N.to[Math.floor(G.rnd() * N.to.length)]; if (prey && prey.at === r.at) { /* already here */ } else if (to && !G.nodes[to].heart) r.path = [to]; }
     if (r.path.length || r.leg) move(G, r, RAID.speed * dt); for (const x of read(r).L) x.p.lap = (x.p.lap + .9 * dt) % 1;
   }
+  gate(G, dt);
   // Who meets whom
   for (const s of G.sys) { if (out(s) || G.fight) continue; const f = s.hunt == null ? null : prey(G, s.hunt);
     if (f && !noHunt(G, s.side, s.hunt) && between(s, f) < FIGHT.near) { startFight(G, s, f); continue; } // whoever is after somebody gets the fight as soon as they are near, wherever that is

@@ -243,3 +243,5 @@ body[data-rarity='rare'] #onward b { color: var(--rare); } body[data-rarity='leg
 #pop .more { font-size: 16px; font-weight: 600; color: var(--ink); } #pop .more.rare { margin: 8px 0; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--rare); background: color-mix(in srgb, var(--rare) 13%, transparent); } #pop .tt.rr { background: var(--rare); color: #10202a; } #pop h4 .tt { margin-left: 6px; font: 700 12px/1 Figtree, system-ui, sans-serif; padding: 4px 7px; border-radius: 5px; white-space: nowrap; }
 /* What a rival makes a year, over the words about its build */
 .about .makes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 1.1em; font-weight: 700; } .about .makes .n + .n { margin-left: 0; } .about .makes small { font-weight: 400; color: var(--soft); font-size: .82em; }
+/* The count of the gate of the Heart */
+.mtr.gate { position: static; display: block; height: 6px; margin: 8px 0 4px; border-radius: 3px; background: #ffffff22; overflow: hidden; } .mtr.gate u { display: block; height: 100%; background: var(--legend); }
