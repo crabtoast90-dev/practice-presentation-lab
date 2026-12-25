@@ -210,4 +210,13 @@ At three times the size, in real time, does he still want the next planet at the
 - [x] **O3. Two rivals, raiders, fights on the map, the Heart.**
 - [x] **O4. Teaching:** every number before you let go, lines between planets that help each other, first-time tips.
 - [x] **O5. Hybrid worlds and the legendary hunt,** from footage we had.
-- [ ] **O6. Brian scores it:** fun and look, one decimal each.
+- [x] **O6. Brian scores it:** fun 4.4, look 4.3 (2026-12-25).
+
+## The open galaxy, second version (Brian, 2026-12-25)
+Does he now know what his planets put out, what each element does, and why a ring is better? Does the clock stop when he wants it to? Page `galaxy-2.html`; the first version stays at `galaxy.html`.
+- [x] **G1. Four resources, a capital, one earning and one fighting trait per planet,** people, technologies, fewer and dearer buildings. Measured before the page.
+- [x] **G2. A clock that waits:** starts paused, stops on arrival and on anything that needs him, never starts by itself.
+- [x] **G3. Fights stop the years** and are watched close up. Every fight costs no time, so stalling builds are no longer punished.
+- [x] **G4. Probe and system told apart,** and a second press before the system moves.
+- [x] **G5. Reasons in words** for every number: planet cards, choosing a ring, dragging. SHARED: `vite.config.js`, `package.json`, `scripts/check.mjs`.
+- [ ] **G6. Brian scores it:** fun and look, one decimal each.

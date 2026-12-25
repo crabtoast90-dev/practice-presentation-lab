@@ -334,4 +334,16 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - Four resources: Prestige (the score), Energy (buys planets and buildings), Food (grows population, a percent multiplier on that place's output), Science (stockpiles; at rising marks a choice of 1 of 3 technologies that lean towards your build).
 - A capital hub makes a balanced mix of all four each year.
 - Every planet has one economic trait and one combat trait, and puts out only what those say. Rare: one of the two is a rare trait. Legendary: one rare trait and a third, unique one.
-
+- One building to a planet, which can be made Great once, instead of three small ones. A game has about ten building decisions. *(my call)*
+- The capital earns and grows people, but cannot be attacked and does not fight. *(my call)*
+- Each person after the first adds 10% to everything a planet or the capital does. Food is shared evenly; one place can be given three shares. *(my call)*
+- Technologies against legendary traits: a technology makes something you already do stronger; a legendary trait changes a rule. *(my call)*
+- Technologies are offered with a lean towards the traits you own, and one may be left waiting. *(my call)*
+- Two planets with the same trait make it stronger, four much stronger. It counts elements and resources alike, so both halves of a planet can fit a build. *(my call)*
+- All percentages on a planet are added up, never multiplied, except the Foundry, so the reasons in the list sum to the number. *(my call)*
+- The elements are now called Fire, Ice, Water, Light and Shadow. *(my call)*
+- The years never start by themselves after an order: only Go on starts them. Three of the pauses can be switched off in Help. *(my call)*
+- Fights last at most 40 seconds, usually 10 to 20; both sides' walls are thickened alike so late fights stay readable. *(my call)*
+- Probes show, read and reveal; only the system takes, fetches and fights. Small signs on the map say which of the two a place needs. *(my call)*
+- You choose your first planet out of three instead of a moon. *(my call)*
+- Five legendary worlds and the Heart are in every galaxy: three have rumours, two do not. *(my call)*
