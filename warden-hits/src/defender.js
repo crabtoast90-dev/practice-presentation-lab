@@ -15,7 +15,7 @@ const KEYS=[guard(0,0),
  K(C.brace,V(0,.885,.08),V(.07,-.50),V(.12,-.36,-.02),V(.05,.80),V(-.19,1.59,.42),V(-.24,.86,-.38)),
  // first cut: glances off the left shoulder
  K(T1,V(0,.875,.11),V(.08,-.52),V(.14,-.38,-.02),V(.05,.84),V(-.20,1.60,.42),V(-.25,.85,-.40),{hit:1}),
- K(T1+C.recoil1,V(-.05,.865,-.05),V(-.02,-.30,-.04),V(-.16,.06,-.22),V(-.02,.24),V(-.26,1.50,.40),V(-.42,.74,-.42)),
+ K(T1+C.recoil1,V(-.055,.86,-.07),V(-.035,-.28,-.045),V(-.19,.09,-.245),V(-.02,.24),V(-.26,1.50,.40),V(-.42,.74,-.42)),
  K(T1+C.settle1,V(-.06,.845,-.09),V(.06,-.30,-.02),V(.16,-.10,-.10),V(.10,.36),V(-.26,1.40,.44),V(-.30,.85,-.32)),
  K(T1+C.regain1,V(-.04,.90,-.08),V(.04,-.30),V(.08,-.14,-.03),V(.06,.42),V(-.24,1.46,.42),V(-.16,.95,-.10)),
  K(C.giveMid,V(-.04,.93,-.28),V(.02,.05),V(.04,.04),V(.04,-.08),V(-.02,1.52,.44),V(0,.97,-.10)),
@@ -73,7 +73,7 @@ export function defPose(t,bt,only=3){ // only: how many of the three blows are f
   o.L=footTrack(FEET.L,t);o.R=footTrack(FEET.R,t);o.R.pit+=.95*sm(C.heelUp[0],C.heelUp[0]+.3,t)*(1-sm(C.heelUp[1]-.3,C.heelUp[1],t));
   // the struck part itself gives at once: shoulder and shoulder plate
   const k1=kick(t,T1),k2=kick(t,T2),k3=kick(t,T3);
-  o.sho={L:[-.012*k1,-.022*k1-.075*k3,-.030*k1-.020*k3],R:[.010*k2,-.020*k2,-.050*k2]};o.pk={L:[-.35*k1-.2*k3,.2*k1,-.30*k1+.35*k3],R:[-.45*k2,-.2*k2,.30*k2]};
+  o.sho={L:[-.012*k1,-.022*k1-.095*k3,-.030*k1-.020*k3],R:[.010*k2,-.020*k2,-.050*k2]};o.pk={L:[-.35*k1-.2*k3,.2*k1,-.30*k1+.35*k3],R:[-.45*k2,-.2*k2,.30*k2]};
   // heavy feet and the knee send a small shudder up
   for(const[T,a]of[[T2+C.stagger[1],1],[KNEE,1.6]]){const u=t-T;if(u>0&&u<.7){const q=a*Math.exp(-u*8)*Math.sin(u*34);o.h[1]-=q*.010;o.c[0]+=q*.03}}
   o.hd=[hw[0]-hr[0]-c[0],hw[1]-hr[1]-c[1]];return breathe(o,bt,.8)}

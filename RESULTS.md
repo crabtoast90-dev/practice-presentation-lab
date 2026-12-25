@@ -590,3 +590,7 @@ Brian, 2026-12-25 (31 years, on his phone): fun **4.4**, look **4.3**. Wanted th
 ## Code-drawn film (2026-12-24)
 Folder `film/`. Question: does a posted motion-design workflow, run word for word, give a film good enough to use? All five checks pass, first run and last. Paid: $0. One agent session, six fix rounds.
 Look: final 4.5, first try 4.2 (Brian).
+
+## Two Hollow Wardens, hit reactions (2026-12-24)
+Folder `warden-hits/`. Question: does the code-film way of working (write blind, measure, fix in rounds) make good 3D character animation? Numbers: `checks-first-run.txt` and `checks-final-run.txt`; the rounds and the fresh reviewers' lists: `HITS-LOG.md`. Paid: $0. One agent session, six fix rounds.
+Look: Brian not yet scored.

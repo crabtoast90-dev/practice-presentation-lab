@@ -20,7 +20,7 @@ globalThis.CLOCK = {
   drag: [4.060, 4.420],                                     // the front foot drawn back under him
   lift: 4.750, raise: 5.100,
   // the slam
-  crush: 0.060, fall: 0.130,                                // after the touch
+  crush: 0.045, fall: 0.115,                                // after the touch
   heelUp: [5.380, 6.980], knee: 5.600, kneeDip: 0.080, kneel: 6.050,
   plant: [5.700, 5.860, 6.980, 7.120],                      // sword point in the ground: from, firmly by, until, free by
   gather: 6.300, drive: 6.620, up: 6.950, stepUp: [6.900, 7.300], reguard: 7.420,

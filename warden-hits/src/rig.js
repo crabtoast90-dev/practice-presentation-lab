@@ -97,7 +97,7 @@ export class Rig{
     // hanging hip plates: pushed by the thighs, swung by the body's acceleration
     const hp=v().setFromMatrixPosition(m.hips);if(dt&&this.hp){const nv=hp.clone().sub(this.hp).divideScalar(dt);this.ha.lerp(nv.clone().sub(this.hv).divideScalar(dt),.12);this.hv.copy(nv)}this.hp=hp;const ac=this.ha.clone().transformDirection(m.hips.clone().invert()).multiplyScalar(Math.min(12,this.ha.length()));
     for(const S of['L','R']){const s=S=='L'?1:-1,td=J['td'+S],fwd=Math.atan2(td.z,-td.y),lat=Math.atan2(td.x*s,-td.y);
-      const go=(n,pos,yaw,push,acc)=>{const sp=this.tas[n],tg=[Math.max(-.05,push)+Math.max(-.25,Math.min(.35,-acc*.022))];if(!dt)sp.x[0]=tg[0];else sp.step(tg,dt);if(sp.x[0]<push-.05){sp.x[0]=push-.05;sp.v[0]=Math.max(0,sp.v[0])}set(n,m.hips.clone().multiply(new T.Matrix4().compose(pos,E([-sp.x[0]-.10,yaw,0]),v(1,1,1))))};
+      const go=(n,pos,yaw,push,acc)=>{const sp=this.tas[n],tg=[Math.max(-.05,push)+Math.max(-.25,Math.min(.35,-acc*.022))];if(!dt)sp.x[0]=tg[0];else sp.step(tg,dt);if(o.sole&&sp.x[0]>Math.max(-.05,push)+.16){sp.x[0]=Math.max(-.05,push)+.16;sp.v[0]=Math.min(0,sp.v[0])}if(sp.x[0]<push-.05){sp.x[0]=push-.05;sp.v[0]=Math.max(0,sp.v[0])}set(n,m.hips.clone().multiply(new T.Matrix4().compose(pos,E([-sp.x[0]-.10,yaw,0]),v(1,1,1))))};
       go('tas'+S,v(s*.105,-.125,.128),s*.42,fwd*.92,ac.z);go('tasB'+S,v(s*.190,-.120,-.02),s*1.55,lat*.9+Math.abs(fwd)*.12,ac.x*s)}
     J.chest=m.chest;J.hips=m.hips;return J}
 }
