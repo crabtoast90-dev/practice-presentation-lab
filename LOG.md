@@ -2,7 +2,7 @@
 
 The user never edits this file. Claude writes one row per session (a look score only when the session was a scored test, otherwise `-`; and the answer to "Anything annoy you this session?" in the notes); `npm run log-time` fills the three time columns and the totals line.
 
-<!-- time-totals: written by npm run log-time -->All sessions: **1957 min** in total (Claude 1778 min, you 249 min). Time when several sessions ran at once is counted once.
+<!-- time-totals: written by npm run log-time -->All sessions: **1964 min** in total (Claude 1785 min, you 252 min). Time when several sessions ran at once is counted once.
 
 date | session | start time | end time | Claude min | you min | total min | shipped/killed | usage cap hit | fun 1-5 | look 1-5 | notes
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -43,5 +43,5 @@ date | session | start time | end time | Claude min | you min | total min | ship
 2026-12-25 | 34 Three new Warden attacks | - | - | not logged | not logged | not logged | shipped: warden-attacks/, thrust, sweep and shoulder ram as three 3D loops on the Hollow Warden, a second Warden takes them, all in code; first try and final, nine checks, six fix rounds, three fresh reviewers; $0 | no | - | - | Not yet scored. Annoyed by: asked, not answered yet.
 2026-12-24 | 35 Timed-press roguelike | - | - | 267 | 0 | 267 | shipped: act.html, one act of a run ($0.31, fun 4.4); then roguelike.html, six heroes with a way each, three acts, 78 attacks, 81 Relics, 44 events; after his score roguelike-slow.html, the same game with half the new attacks, nothing replaced, less Focus; $8.52 fal | no | 4.6 | - | Fun 4.6 "through end of act 1, 3.8 afterwards as progression stopped being interesting". "The game proved it was fun to me though." Annoyed by: "No".
 2026-12-25 | 36 Open galaxy, third version | - | - | 76 | 0 | 76 | shipped: galaxy-3.html, four rivals in three strengths, 211 places, dust and comets, Prestige taken in fights, short fighting traits with keywords, reveals that end on the rarest trait, fights as light shows, 66 new clips; a fresh reader, a pass on it; $28.37 fal | no | - | - | Not yet scored. Annoyed by: asked, not answered yet.
-2026-12-25 | 37 Two heroes, co-op | - | - | - | - | - | shipped: coop.html, the timed-press roguelike for two players with one hero each, the last beat shared; playable with a computer partner, the online link built and tested between two browsers but switched off until Brian approves the introduction service; $0 | not asked yet
+2026-12-25 | 37 Two heroes, co-op | - | - | - | - | - | shipped: coop.html, the timed-press roguelike for two players with one hero each, the last beat shared; playable with a computer partner, online play between two devices on after Brian approved the introduction service, tried on the live page; $0 | not asked yet
 2026-12-25 | 38 Strike version L | - | - | - | - | - | shipped: strike.html version L, quick attacks you can read as they come (wind-up into every press, three boxes at once, rising tone, wider window on quick presses, no bar); $0 | not asked yet
