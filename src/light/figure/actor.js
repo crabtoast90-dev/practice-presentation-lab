@@ -37,7 +37,7 @@ export class Suit {
     if (!o.L.W) o = toWorld(o, foot);
     if (this.bl < 1 && this.from) { this.bl = Math.min(1, this.bl + dt / this.bd); const a = this.from, k = sm(0, 1, this.bl), la = o.la, sf = o.sf, kw = o.kw, fl = o.floor; if (k < 1) { o = mix(a, o, k); o.la = la; o.sf = a.sf && sf ? sf.map((x, i) => a.sf[i] + (x - a.sf[i]) * k) : sf; o.kw = kw; o.floor = fl; if (!this.heavy) o.lg = 0; } }
     this.last = o;
-    if (this.flinch > 0) { this.flinch += dt; const q = this.flinch, a = (Math.exp(-q * 6.5) * Math.min(1, q * 22)) * this.fk, [x, z] = this.fdir; o = { ...o, c: [o.c[0] + z * 0.55 * a, o.c[1] - x * 0.35 * a, o.c[2] - x * 0.45 * a], h: [o.h[0] + x * 0.10 * a, o.h[1] - 0.05 * a, o.h[2] + z * 0.12 * a], hd: [o.hd[0] - z * 0.5 * a, o.hd[1]] }; if (q > 0.9) this.flinch = 0; }
+    if (this.flinch > 0) { this.flinch += dt; const q = this.flinch, a = (Math.exp(-Math.max(0, q - 0.10) * 5.0) * Math.min(1, q * 18)) * this.fk, [x, z] = this.fdir; o = { ...o, c: [o.c[0] + z * 0.95 * a, o.c[1] - x * 0.55 * a, o.c[2] - x * 0.80 * a], h: [o.h[0] + x * 0.10 * a, o.h[1] - 0.05 * a, o.h[2] + z * 0.12 * a], hd: [o.hd[0] - z * 0.5 * a, o.hd[1]] }; if (q > 1.2) this.flinch = 0; }
     if (this.fall > 0) { this.fall += dt; const k = sm(0, 0.75, this.fall); o = { ...o, kw: 0, h: [o.h[0], o.h[1] - 0.52 * k, o.h[2] - 0.08 * k], hr: [o.hr[0] + 0.25 * k, o.hr[1], o.hr[2]], c: [o.c[0] + 0.75 * k, o.c[1], o.c[2] + 0.16 * k], hd: [o.hd[0] + 0.7 * k, o.hd[1]], sc: [o.sc[0], o.sc[1] - 0.3 * k, o.sc[2]] }; }
     this.J = this.rig.apply(o, r, dt); if (this.cape && dt) this.cape.step(this.J.chest, this.J, dt); if (this.kind === 'lamp') this.wings(dt); return this.J;
   }
