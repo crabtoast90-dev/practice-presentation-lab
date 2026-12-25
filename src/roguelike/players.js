@@ -73,7 +73,7 @@ function road(D, R, o) {
   const v = (n) => ({ fight: 5, elite: h > 0.6 ? 8 : 1, shop: R.gold >= 70 ? 7 : R.gold > 50 ? 5 : 2, chest: 7.5, event: 5, camp: h < 0.7 ? 8 : 5, join: 5, boss: 5 })[n.kind] + 2 * rand(R); return all.map((n) => [v(n), n]).sort((a, b) => b[0] - a[0])[0][1];
 }
 export function playRun(D, hero, seed, skill, o = {}) {
-  o = { skill, ...o }; const R = newRun(D, hero, seed, o.road); R.rng = (R.rng ^ (seed * 977)) | 0; const out = { won: false, acts: 0, fights: [], R, stops: 0, nodes: [] }; if (o.give) { gain(D, R, { kind: D.relics[o.give] ? 'relic' : 'attack', id: o.give, hero }); }
+  o = { skill, ...o }; const R = newRun(D, hero, seed, o.road); R.rng = (R.rng ^ (seed * 977)) | 0; const out = { won: false, acts: 0, fights: [], R, stops: 0, nodes: [] }; if (o.give) { { const [t, x] = o.give.includes(':') ? o.give.split(':') : [D.relics[o.give] ? 'relic' : 'attack', o.give]; gain(D, R, { kind: t, id: x, hero }); } }
   const battle = (n) => { const s = startFight(D, R), t = tallyNew(), before = health(D, R), sp = specOf(D, R); play(D, s, skill, o.pick || sensible, t); out.fights.push({ act: R.act, y: n.y, kind: sp.kind, foes: sp.foes, over: s.over, t, before, after: s.units.filter((u) => u.side === 'hero').reduce((a, u) => a + u.hp / u.max, 0) / R.party.length }); return s; };
   const after = (r) => { if (r.offer) get(D, R, best(D, R, r.offer, o)); };
   for (;;) {

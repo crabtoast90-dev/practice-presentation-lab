@@ -29,7 +29,7 @@ export const GAME = {
   counterPose: { knight: ['heavy:3', 'heavy:6'], rogue: ['heavy:2', 'heavy:7'], mage: ['a:3', 'c:4'], hunter: ['heavy:5', 'heavy:6'], paladin: ['heavy:4', 'heavy:2'], priest: ['heavy:2', 'heavy:3'] },
   perfectBonus: 1.15,
   // an attack's rank: landed in full this many times, and +1 each time it is trained at a campfire. Each rank adds this much damage
-  rank: { at: [2, 5, 9, 15], step: 0.15, max: 8, master: 4 },   // at rank 'master' an attack gains its second effect (mastery.js)
+  rank: { joins: [1, 2, 3], at: [2, 5, 9, 15], step: 0.15, max: 8, master: 4 },   // at rank 'master' an attack gains its second effect (mastery.js)
   // Focus. A quick attack builds 2, however many presses it has; a perfect guard 1; ordinary guards nothing
   focus: { max: 6, start: 2, eager: 3, quick: 2, perfectGuard: 1, cost: { heavy: 4, special: 3 } },
   // each hero's own way

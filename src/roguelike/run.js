@@ -55,11 +55,11 @@ export const heroOf = (R, id) => R.party.find((p) => p.id === id);
 const grown = (D, R, fn) => { const was = R.party.map((p) => maxOf(D, R, p.id)); fn(); R.party.forEach((p, i) => { const m = maxOf(D, R, p.id); p.hp = Math.min(m, p.hp + Math.max(0, m - was[i])); }); }; // more full health also heals by that much
 // something new is yours. An attack goes into an empty slot when there is one
 // a found attack comes ranked: rank 2 in act one, 3 in act two, 4 (mastered) in act three, so a late find is not a weak one
-export const asNew = (D, R, p, id) => (!p || p.own.includes(id) ? p : { ...p, trained: { ...p.trained, [id]: R.act + 1 } });
+export const asNew = (D, R, p, id) => (!p || p.own.includes(id) ? p : { ...p, trained: { ...p.trained, [id]: D.rank.joins[R.act] } });
 export function gain(D, R, x) {
   R.log.push(x.kind + ':' + x.id); if (x.kind === 'relic') { grown(D, R, () => R.relics.push(x.id)); fillSlots(D, R); return { placed: true }; }
   if (x.kind === 'supply') { if (R.supplies.length >= pouchOf(D, R)) return { placed: false, full: true }; R.supplies.push(x.id); return { placed: true }; }
-  const p = heroOf(R, x.hero || D.attacks[x.id].hero); p.own.push(x.id); p.trained[x.id] = R.act + 1; const i = p.slots.indexOf(null); if (i >= 0) { p.slots[i] = x.id; return { placed: true }; } return { placed: false };
+  const p = heroOf(R, x.hero || D.attacks[x.id].hero); p.own.push(x.id); p.trained[x.id] = D.rank.joins[R.act]; const i = p.slots.indexOf(null); if (i >= 0) { p.slots[i] = x.id; return { placed: true }; } return { placed: false };
 }
 // put an attack in a slot; if it sat in another one, the two change places. One quick attack always stays: it is what the others are paid with
 export function equip(D, R, hero, id, i) { const p = heroOf(R, hero); if (!p.own.includes(id) || i >= p.slots.length || p.slots[i] === id) return false; const next = [...p.slots], from = next.indexOf(id); if (from >= 0) next[from] = next[i]; next[i] = id; if (!next.some((a) => a && D.attacks[a].kind === 'quick')) return false; p.slots = next; return true; }
