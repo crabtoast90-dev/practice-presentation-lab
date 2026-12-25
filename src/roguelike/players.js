@@ -92,7 +92,8 @@ export function playRun(D, hero, seed, skill, o = {}) {
       const pickd = o.luck ? c[Math.floor(rand(R) * c.length)] : c.map((x) => [w(x), x]).sort((a, b) => b[0] - a[0])[0][1], r = choose(D, R, pickd); after(r);
       if (r.trial) after(apply(D, R, rand(R) < skill.land ** 4 ? r.trial.win : r.trial.lose)); if (r.fight) { st.fight = r.fight; const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); st.fight = null; after(apply(D, R, r.fight.win)); }
     }
-    if (n.kind === 'shop') for (let i = 0; i < 6; i++) { const can = st.goods.map((g, k) => [g, k]).filter(([g]) => !g.sold && g.price <= R.gold); if (!can.length) break; const heal = can.find(([g]) => g.kind === 'heal'); let g = heal && health(D, R) < 0.55 ? heal : null; if (!g) { const b = best(D, R, can.map(([x]) => x).filter((x) => x.kind !== 'heal' && (x.kind !== 'supply' || R.supplies.length < pouchOf(D, R))), o); g = can.find(([x]) => x === b); } if (!g) break; const [x, k] = g; const r = buy(D, R, k); if (r && !r.placed && x.kind === 'attack') settleIn(D, R, x); if (!r) break; }
+    if (n.kind === 'shop') for (let i = 0; i < 6; i++) { const can = st.goods.map((g, k) => [g, k]).filter(([g]) => !g.sold && g.price <= R.gold); if (!can.length) break; const heal = can.find(([g]) => g.kind === 'heal'); let g = heal && health(D, R) < 0.55 ? heal : null; if (!g) { const b = best(D, R, can.map(([x]) => x).filter((x) => x.kind !== 'heal' && x.kind !== 'lesson' && (x.kind !== 'supply' || R.supplies.length < pouchOf(D, R))), o); g = can.find(([x]) => x === b); } if (!g) break; const [x, k] = g; const r = buy(D, R, k); if (r && !r.placed && x.kind === 'attack') settleIn(D, R, x); if (!r) break; }
+    if (n.kind === 'shop') { const k = st.goods.findIndex((g) => g.kind === 'lesson'); while (R.gold >= st.goods[k].price && buy(D, R, k)) practise(D, R); }
   }
 }
 export { node, specOf };
