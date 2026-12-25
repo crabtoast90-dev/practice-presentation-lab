@@ -75,7 +75,7 @@ body.close .fl.cost{opacity:0!important}.fl.good:not(.big){font-size:38px;color:
 @media(max-height:480px){.sk button,.go button{width:58px!important;height:80px}.sk svg,.go svg{width:52px;height:65px}}
 body.tipped #hint{opacity:0!important}
 
-#log p{animation:logout 1s 7s both}@keyframes logout{to{opacity:0}}#log{background:none}
+#log p{animation:logout 1s 7s forwards}@keyframes logout{to{opacity:0}}#log{background:none}
 /* in a close shot a move's name stands in the corner like a chapter title, off the figures */
 @media(min-width:901px) and (min-height:481px){body.close #banner{left:4vw;top:auto!important;bottom:calc(6vh + 14px);transform:none;background:none;border:0;padding:0;font:500 64px 'Grenze Gotisch',Marcellus,serif;letter-spacing:0;text-shadow:0 0 5px #000,0 3px 6px #000,0 0 34px var(--bn,#ffb84a)}body.close #banner b{text-shadow:none}}
 @media(max-width:900px),(max-height:480px){.hb{width:38px;height:6px}}
@@ -85,3 +85,4 @@ body.arr #log,body.arr .fl,body.arr #left{opacity:0!important}
 #rail:before{height:12px!important;margin-top:-4px;border-radius:2px;background:linear-gradient(rgba(255,255,255,.28),transparent 45%,rgba(0,0,0,.45)),repeating-linear-gradient(106deg,transparent 0 41px,#07040f 41px 44px,transparent 44px 97px,#07040f 97px 100px,transparent 100px 131px,#07040f 131px 134px),repeating-linear-gradient(90deg,rgba(140,190,255,.0) 0 44px,rgba(140,190,255,.30) 44px 100px,rgba(190,120,255,.22) 100px 134px),linear-gradient(90deg,#fff0c8,#3f63d8 3%,#2c49b4 50%,#c9791c 50%,#8a3f14)!important;box-shadow:0 0 0 1.5px #07040f,0 0 0 3px #a87a36,0 0 16px rgba(80,120,255,.35)}
 @media(min-width:901px) and (min-height:481px){#line{height:148px}#rail,#chips{height:148px}#rail:before{top:65px}.ch{width:46px;margin-left:-23px}.ch img{width:46px;height:44px}.ch.l0{top:9px}.ch.l1{top:80px}.ch.l0 q{top:46px;height:11px}.ch.l1 q{top:-9px;height:9px}.ch s{font-size:14px;line-height:15px}.ch.tide em{width:46px;height:40px;line-height:38px;font-size:20px}.ch.mark img{width:32px;height:32px}#rail b{top:128px}#rail .half{top:12px;bottom:26px}#log{top:154px}#info{top:154px}#banner{top:154px}}
 #tools button{border:1px solid #a87a36;box-shadow:0 0 0 3px #0a0714,0 0 0 4px #6b4d23;background:linear-gradient(#1d1534,#0b0716);border-radius:14px 14px 3px 3px;font-family:Marcellus,serif;letter-spacing:.02em}#tools button:hover{background:linear-gradient(#3a2a63,#140d28)}
+@media(max-width:900px),(max-height:480px){#log p{background:rgba(5,4,12,.72);padding:2px 6px;border-radius:3px}}
