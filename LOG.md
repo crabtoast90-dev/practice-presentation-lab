@@ -2,7 +2,7 @@
 
 The user never edits this file. Claude writes one row per session (a look score only when the session was a scored test, otherwise `-`; and the answer to "Anything annoy you this session?" in the notes); `npm run log-time` fills the three time columns and the totals line.
 
-<!-- time-totals: written by npm run log-time -->All sessions: **1964 min** in total (Claude 1785 min, you 252 min). Time when several sessions ran at once is counted once.
+<!-- time-totals: written by npm run log-time -->All sessions: **2071 min** in total (Claude 1892 min, you 252 min). Time when several sessions ran at once is counted once.
 
 date | session | start time | end time | Claude min | you min | total min | shipped/killed | usage cap hit | fun 1-5 | look 1-5 | notes
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
