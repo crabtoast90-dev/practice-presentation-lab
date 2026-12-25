@@ -3,6 +3,8 @@ import { Vector3 } from 'three';
 import { RARITY, REVEAL } from '../planets/worlds.js';
 import { emblem, kinds, power, res, traitTag, traitWords } from './words.js';
 
+// Only these clips have a sound of their own. During the others the world's ambience carries on.
+const OWN = new Set(['vesper-1', 'vesper-2', 'vesper-3', 'boreas-1', 'boreas-2', 'cinder-1', 'cinder-2']);
 const $ = (s, r = document) => r.querySelector(s), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, RAD = Math.PI / 180, V = new Vector3(), LEAD = .3;
 export const HTML = `<section id="reveal" hidden>
   <div id="film"><div id="under"></div><div id="vids"></div><div id="shade"></div></div>
@@ -30,7 +32,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     drag = { yaw: 0, lat: 0, vy: 0, vl: 0, on: false }; const P = plan(w), clips = clipLoad(w), planet = stage.setPlanet(w);
     R = { w, P, clips, planet, t: -1.5, x: x / innerWidth - .5, y: .5 - y / innerHeight, did: {}, snd: {}, wait: 0 };
     document.body.dataset.rarity = 'unknown'; $('#reveal').hidden = false; $('#after').hidden = true; $('#skip').hidden = false; $('#traits').innerHTML = ''; $('#title').className = ''; $('#stamp').className = ''; $('#type').textContent = w.type; $('#hint').className = ''; $('#film').className = ''; $('#vids').replaceChildren(...clips.map((c) => c.v)); $('#signal').className = 'on'; $('#signal').style.cssText = `left:${x}px;top:${y}px`; $('#skip').focus({ preventScroll: true });
-    sound.any('survey', { gain: .5 }); [`amb-${w.amb}`, ...(P.T.music ? [P.T.music] : []), ...clips.map((c) => `clip-${c.c.snd ?? c.c.src}`)].forEach((n) => sound.ctx && sound.load(n));
+    sound.any('survey', { gain: .5 }); [`amb-${w.amb}`, ...(P.T.music ? [P.T.music] : []), ...clips.map((c) => c.c.snd ?? c.c.src).filter((k) => OWN.has(k)).map((k) => `clip-${k}`)].forEach((n) => sound.ctx && sound.load(n));
   }
   const once = (k, f) => { if (!R.did[k]) { R.did[k] = 1; f(); } };
   const traitRow = (i, big) => { const [n, d] = R.w.traits[i], e = document.createElement('div'); e.className = 'trait' + (big ? ' last' : ''); e.innerHTML = `<b>${n}</b> ${traitTag(R.w.traits[i][2])}<span>${d}</span><em>${traitWords(R.w, i)}</em>`; $('#traits').append(e); requestAnimationFrame(() => e.classList.add('in')); };
@@ -61,7 +63,7 @@ export function makeReveal({ stage, sound, test, onEnd, helps }) {
     if (R.musicPending && (R.wait >= 20 || clips.every((c) => c.ok))) { R.musicPending = false; if (!R.finished) sound.music(T.music, P.drop - t, leg ? .8 : .72).then((h) => { if (R === me && !me.finished) R.snd.music = h; else h?.stop(.1); }); }
     if (!n) w.traits.forEach((_, i) => { if (!R.finished && t >= P.l + i * T.trait) once('tr' + i, () => { traitRow(i); sound.any('tick', { gain: .55 }); planet.pulse = 1; }); });
     else if (!R.finished) {
-      for (let i = 0; i < n; i++) { const s = P.l + i * T.clip; if (t >= s - LEAD && clips.every((c) => c.ok)) once('roll' + i, () => roll(i)); if (t >= s) once('clip' + i, () => { $('#film').className = 'on cut'; $('#title').classList.remove('type'); $('#hint').className = ''; $('#stamp').className = ''; showClip(i); requestAnimationFrame(() => $('#film').classList.remove('cut')); R.snd.clip?.stop?.(.4); R.snd.amb?.level?.(.12, .6); sound.play(`clip-${clips[i].c.snd ?? clips[i].c.src}`, { gain: .6, fade: .25 }).then((h) => { if (R === me && !me.finished) R.snd.clip = h; else h?.stop(.1); }); });
+      for (let i = 0; i < n; i++) { const s = P.l + i * T.clip; if (t >= s - LEAD && clips.every((c) => c.ok)) once('roll' + i, () => roll(i)); if (t >= s) once('clip' + i, () => { $('#film').className = 'on cut'; $('#title').classList.remove('type'); $('#hint').className = ''; $('#stamp').className = ''; showClip(i); requestAnimationFrame(() => $('#film').classList.remove('cut')); R.snd.clip?.stop?.(.4); const own = OWN.has(clips[i].c.snd ?? clips[i].c.src); if (own) R.snd.amb?.level?.(.12, .6); if (own) sound.play(`clip-${clips[i].c.snd ?? clips[i].c.src}`, { gain: .6, fade: .25 }).then((h) => { if (R === me && !me.finished) R.snd.clip = h; else h?.stop(.1); }); });
         if ((i < n - 1 || T.quick) && t >= s + T.stampAt) once('st' + i, () => { stamp(clips[i].c.trait); sound.any('stamp', { gain: .75 }); }); }
       if (!T.quick && t >= P.last) once('breath', () => { $('#film').classList.add('held'); clips[n - 1].v.pause(); R.snd.clip?.stop?.(.25); R.snd.amb?.level?.(0, .3); sound.any('breath', { gain: .5 }); });
       if (!T.quick && t >= P.drop - .2) once('reroll', () => { if (!clips[n - 1].failed) clips[n - 1].v.play().catch(() => {}); });
