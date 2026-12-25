@@ -20,3 +20,5 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Reveals** (`reveal.js`): one timing for every rarity, `plan(w)`: first landing 9.6 s, each further one 7.2 s later, the answer 2.4 s after the last. How many clips: `SHOWN` and `ONCE` in `worlds.js`. Nothing may show the rarity before `told`; the check looks (`--part=reveals`).
 - **Music:** `tools/galaxy4/music.py` writes all of `public/planets/sound/g4/` (parts a to d, endings e1 to e4 by number of landings). The picture follows the music's clock.
 - A test that sets a rumour's `clue` by hand must use 3: 1 and 2 need the ring's place too.
+- Thin: without the discount for whoever trails, the leader at year 60 wins 43% of games, and going for Prestige wins only 6%. Raise it with Brian before changing anything.
+- Next: clips from Cloudflare (`PLAN.md` I9, `cdn/README.md`).
