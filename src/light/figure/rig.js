@@ -61,7 +61,7 @@ export class Rig{
   constructor(P,scene){this.P=P;this.names=['hips','spine','chest','head','sword'];for(const n in P){P[n].matrixAutoUpdate=false;scene.add(P[n])}
     this.tas={tasL:new Spring(3.2,.32),tasR:new Spring(3.2,.32),tasBL:new Spring(2.8,.3),tasBR:new Spring(2.8,.3)};this.pa={L:new Spring(5,.4,3),R:new Spring(5,.4,3)};this.hv=v();this.hp=null;this.ha=v();this.drop=0;this.J={};this.wt=new Weight()}
   apply(o,root,dt){const P=this.P,J=this.J,base=new T.Matrix4().makeRotationY(root[2]).setPosition(root[0],0,root[1]);
-    const kw=o.kw||0;if(kw>0||this.wt.q.lengthSq()>1e-8)o=this.wt.body(o,kw,dt);
+    if(this.hy)o={...o,h:[o.h[0],o.h[1]+this.hy,o.h[2]],lp:[o.lp[0],o.lp[1]+this.hy,o.lp[2]]};const TH=this.TH||.44,SH=this.SH||.445;const kw=o.kw||0;if(kw>0||this.wt.q.lengthSq()>1e-8)o=this.wt.body(o,kw,dt);
     // feet first, then let the hips drop only as far as the legs need
     const feet={};for(const S of['L','R']){const f=o[S],yaw=new T.Quaternion().setFromAxisAngle(v(0,1,0),f.W[2]),pit=new T.Quaternion().setFromAxisAngle(v(1,0,0),f.pit),pv=f.pit>0?v(0,-.088,.115):v(0,-.088,-.055);
       const a=v(0,0,0).sub(pv).applyQuaternion(pit).add(pv);a.y+=.088+f.lift;a.applyQuaternion(yaw).add(v(f.W[0],0,f.W[1]));const q=yaw.clone().multiply(pit);feet[S]={a,q,yaw,pit:f.pit}}
@@ -120,4 +120,19 @@ export class Cape{
         {const lx=e[0]*p[k]+e[4]*p[k+1]+e[8]*p[k+2]+e[12],ly=e[1]*p[k]+e[5]*p[k+1]+e[9]*p[k+2]+e[13],lz=e[2]*p[k]+e[6]*p[k+1]+e[10]*p[k+2]+e[14];const row=Math.floor(k/3/nx)/(this.ny-1);let dy=0,dz=0;const top=this.top-row*.30;if(ly>top)dy=(top-ly)*.6;const zf=-.10+.55*Math.max(0,-ly-.05);if(lz>zf)dz=(zf-lz)*.5;if(dy||dz){p[k]+=ce[4]*dy+ce[8]*dz;p[k+1]+=ce[5]*dy+ce[9]*dz;p[k+2]+=ce[6]*dy+ce[10]*dz;q[k]+=(p[k]-q[k])*.25;q[k+1]+=(p[k+1]-q[k+1])*.25;q[k+2]+=(p[k+2]-q[k+2])*.25}}
         if(p[k+1]<.014){p[k+1]=.014;q[k]+=(p[k]-q[k])*.4;q[k+2]+=(p[k+2]-q[k+2])*.4}}}}
   draw(){this.g.attributes.position.array.set(this.p);this.g.attributes.position.needsUpdate=true;this.g.computeVertexNormals()}
+}
+
+// a gown: cloth hung round the hips, open at the front from -a to a; it parts for the legs and trails behind them
+export class Gown extends Cape{
+  constructor(mat,o){super(mat,{nx:o.nx??21,ny:o.ny??12,len:o.len,w0:o.w0,w1:o.w1});this.a=o.a;this.rx=o.rx??.196;this.rz=o.rz??.158;this.y=o.y??-.055;this.dip=o.dip??0;const u=this.g.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,u.getX(i)*1);this.fl=o.flare??.35;this.hoop=o.hoop??0}
+  pin(M,i){const a=this.a+(2*Math.PI-2*this.a)*i/(this.nx-1),s=Math.sin(a),c=Math.cos(a);return v(this.rx*s,this.y-this.dip*c,this.rz*c).applyMatrix4(M)}
+  reset(M){for(let j=0;j<this.ny;j++)for(let i=0;i<this.nx;i++){const a=this.pin(M,i),k=(j*this.nx+i)*3,h=v().setFromMatrixPosition(M),dx=a.x-h.x,dz=a.z-h.z,l=Math.hypot(dx,dz)||1,q=j/(this.ny-1);this.p[k]=this.q[k]=a.x+dx/l*q*this.fl;this.p[k+2]=this.q[k+2]=a.z+dz/l*q*this.fl;this.p[k+1]=this.q[k+1]=Math.max(.02,a.y-q*this.len*.95)}}
+  step(M,J,dt){this.t+=dt;const p=this.p,q=this.q,nx=this.nx,n=p.length,ny=this.ny,cx=M.elements[12],cz=M.elements[14],t=this.t;
+    for(let k=nx*3;k<n;k+=3){const vx=(p[k]-q[k])*.975,vy=(p[k+1]-q[k+1])*.975,vz=(p[k+2]-q[k+2])*.975;q[k]=p[k];q[k+1]=p[k+1];q[k+2]=p[k+2];const dx=p[k]-cx,dz=p[k+2]-cz,l=Math.hypot(dx,dz)||1,w=5.0*this.fl*(1+.25*Math.sin(t*2.1+k));p[k]+=vx+dx/l*w*dt*dt;p[k+1]+=vy-10*dt*dt;p[k+2]+=vz+dz/l*w*dt*dt}
+    for(let i=0;i<nx;i++){const a=this.pin(M,i),k=i*3;p[k]=q[k]=a.x;p[k+1]=q[k+1]=a.y;p[k+2]=q[k+2]=a.z}
+    const caps=[];for(const S of['L','R'])caps.push([J['hip'+S],J['kn'+S],.125,.105],[J['kn'+S],J['an'+S],.105,.075]);
+    for(let it=0;it<6;it++){for(const[a,b,l,s]of this.c){const dx=p[b]-p[a],dy=p[b+1]-p[a+1],dz=p[b+2]-p[a+2],d=Math.hypot(dx,dy,dz)||1e-6,f=(d-l)/d*.5*s,A=a<nx*3,B=b<nx*3;if(A&&B)continue;const fa=A?0:B?2*f:f,fb=B?0:A?2*f:f;p[a]+=dx*fa;p[a+1]+=dy*fa;p[a+2]+=dz*fa;p[b]-=dx*fb;p[b+1]-=dy*fb;p[b+2]-=dz*fb}
+      if(it%2)for(let k=nx*3;k<n;k+=3){for(const[a,b,r0,r1]of caps){const ex=b.x-a.x,ey=b.y-a.y,ez=b.z-a.z,L=ex*ex+ey*ey+ez*ez||1e-9;let u=((p[k]-a.x)*ex+(p[k+1]-a.y)*ey+(p[k+2]-a.z)*ez)/L;u=u<0?0:u>1?1:u;const r=r0+(r1-r0)*u,x=p[k]-a.x-ex*u,y=p[k+1]-a.y-ey*u,z=p[k+2]-a.z-ez*u,d=x*x+y*y+z*z;if(d<r*r){const s=(r-Math.sqrt(d))/(Math.sqrt(d)||1e-6);p[k]+=x*s;p[k+1]+=y*s;p[k+2]+=z*s;q[k]+=(p[k]-q[k])*.12;q[k+2]+=(p[k+2]-q[k+2])*.12}}
+        if(this.hoop){const i=k/3%nx,j=(k/3/nx)|0,h=(this.rx+.06)*(1-0)+this.fl*this.hoop*j/(ny-1),pi=i*3,ax=p[pi]-cx,az=p[pi+2]-cz,al=Math.hypot(ax,az)||1,dx=p[k]-cx,dz=p[k+2]-cz,g=(dx*ax+dz*az)/al;if(g<h){const s=(h-g)*.5;p[k]+=ax/al*s;p[k+2]+=az/al*s;q[k]+=ax/al*s*.8;q[k+2]+=az/al*s*.8}}
+        if(p[k+1]<.016){p[k+1]=.016;q[k]+=(p[k]-q[k])*.4;q[k+2]+=(p[k+2]-q[k+2])*.4}}}}
 }
