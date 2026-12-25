@@ -72,6 +72,12 @@ export const MASTERY = {
   lion: ['Everyone\u2019s next attack hits 35% harder instead', { embolden: 0.35 }, 'Land it all: everyone\u2019s next attack hits 35% harder'],
   angel: ['They stand up with half their health instead', { raise: 0.5 }, 'Heals the whole party. Land it all: a fallen hero stands up with half their health'],
   stars: ['Every perfect press makes it 60% harder', { stars: 0.6 }, 'Every perfect press makes the last blow 60% harder'],
+  swords: ['A perfect press breaks armour', { crack: true }],
+  ricochet: ['It bounces on to two enemies', { bounce: 2 }, 'Every press bounces on to two other enemies'],
+  chain: ['It jumps three more times', { jump: 7 }, 'Land it all: lightning jumps seven times between enemies'],
+  flock: ['Those arrows hit half again as hard', { flock: 0.6 }],
+  tide: ['Heals him for a tenth instead', { leech: 0.1 }, 'Hits every enemy, and heals him for a tenth of the damage'],
+  choir: ['Every friend strikes twice', { choir: 2 }, 'Land it all: every friend joins in with two quick attacks'],
 };
 // what an attack does, in words, for the cards
 export const ruleOf = (a, id, isMastered) => { const m = MASTERY[id]; return !isMastered || !m ? a.what : m[2] ? `<i class="mst">\u2605 ${m[2]}</i>` : `${a.what}<i class="mst">\u2605 ${m[0]}</i>`; };

@@ -12,7 +12,7 @@ Started Dec 24, 2026, 13:34 Los Angeles (21:34 UTC). Work on it for at least fou
 ## What is built
 - Six heroes, each with a way of getting stronger and twelve attacks: Aldric (Payback), Wren (Streak), Odile (Embers), Fenn (hold and release, Marked prey), Bram (pays in health, Blood oath), Isolde (Blessing).
 - Three acts with their own places, enemies, elite and boss; the second hero joins in act one, the third at the start of act two.
-- 72 attacks (12 each; at rank 4 each gains a second effect, `mastery.js`), 81 Relics, 15 supplies, 44 events with pictures, 7 gifts that last three fights, 35 enemies with their elites, two bosses to meet in each act.
+- 78 attacks (13 each; at rank 4 each gains a second effect, `mastery.js`), 81 Relics, 15 supplies, 44 events with pictures, 7 gifts that last three fights, 35 enemies with their elites, two bosses to meet in each act.
 - The last bosses stop at half health, whatever hits them, and change: the hall changes colour and the next turn is theirs. The Hollow King answers with the rhythm of the last attack used on him.
 - Missing the very first press of a paid attack gives its Focus or health back.
 - Three roads: Calm, Normal, Harsh. All tuning is done on Normal.
@@ -20,6 +20,9 @@ Started Dec 24, 2026, 13:34 Los Angeles (21:34 UTC). Work on it for at least fou
 - Focus: everyone starts a fight with 2; in acts two and three one hero (never Bram) starts with 3. Quick attacks build 2 in all, only perfect guards give 1; heavy 4, special 3.
 - Slots of any type: 4 in act one, 5 after; one quick attack must stay.
 - The two Relics with a price come only from one event.
+
+- Twists: about two fights an act are harder in one plain way and pay better (Bounty, Ambush, Proving ground, Guarded hoard; `twists` in data.js, shown purple on the map).
+- Six attacks with their own rules: bounce, jump, flock, choir (rules in the list at the top of attacks.js); their effects are recoloured drawings (`fx-pack.py`, free).
 
 ## Where things are
 src/roguelike: numbers data.js, attacks.js, items.js, events.js, foes.js; rules sim.js (fight) and run.js (map, stops); automatic players players.js; page main.js, picture view.js, sound audio.js, pages between fights stops.js. Art and sound tools in tools/roguelike, raw drawings in hero/roguelike. Robot scripts/roguelike-check.mjs (parts knight knight2 knight3 rogue mage hunter hunter2 hunter3 paladin priest live, on laptop and phone). Quick tuning look: node scripts/roguelike-tune.mjs 30 GAME.path:value.

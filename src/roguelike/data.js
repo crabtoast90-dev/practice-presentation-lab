@@ -117,6 +117,7 @@ export const GAME = {
         12: F([['duelist', 'queen', 'seer'], ['hound', 'hollow', 'seer']], 3.8, 2.6, 0.56, 0, 'roguelike/bg/throne.webp'),
       } },
   ],
+  bounceBy: 0.6, jumpBy: 0.36, // how hard a bounce and a jump of lightning hit, next to the press they came from
   trialBonus: { presses: 5, gold: 30 }, wellGold: 15, notAgain: 4, // a long attack at a one-try event pays extra; gold instead of healing nobody needs; stops before something you passed up is offered again
   gold: { byAct: [1, 1.35, 1.7], start: 30, attack: 55, relic: 70, supply: 28, heal: 30, healBy: 0.35 },
   blockMax: 6,          // blows that can be blocked ahead

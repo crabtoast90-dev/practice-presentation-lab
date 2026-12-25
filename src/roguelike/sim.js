@@ -106,6 +106,7 @@ export function landPress(D, s, uid, id, target, k, verdict) {
     if (f.hp > 0 && a.ignite && perfect) { f.burn = D.burnTurns; f.burnFor = Math.round(f.burnFor + a.ignite * powerOf(D, u, id, s.R.drill) * s.R.fire); e.lit = true; }
     if (f.hp > 0 && u.id === 'hunter' && perfect) { f.prey = Math.min(M.markMax, f.prey + (1 + (a.mark || 0)) * (a.kind === 'quick' ? 1 + s.R.markQuick : 1)); e.prey = f.prey; } out.push(e);
   }
+  if (a.bounce) { const l = alive(s, 'foe').filter((o) => o.uid !== target), base = out[0]?.dmg || 0; for (let i = 0; i < a.bounce && l.length; i++) { const o = l.splice(l.indexOf(pickOf(s, l)), 1)[0], d = Math.max(1, Math.round(base * D.bounceBy)); hurt(D, s, o, d); A.sum += d; (out.side ??= []).push({ uid: o.uid, dmg: d, killed: o.hp <= 0 }); } }
   if (u.id === 'rogue') u.streak = Math.min(M.streakMax, u.streak + 1 + (perfect ? s.R.streak2 : 0));
   if (u.id === 'mage' && (a.late || []).includes(k)) { u.embers = Math.min(M.emberMax + s.R.emberMax, u.embers + 1 + (a.embers || 0)); out.ember = u.embers; }
   if (u.id === 'priest' && perfect) { A.bless += M.bless * (1 + s.R.blessing) * (a.blessx || 1); out.bless = A.bless; }
@@ -127,6 +128,9 @@ export function endAttack(D, s, uid, id, target, full, done = 0) {
     if (a.all && a.kind === 'heavy') for (const o of alive(s, 'foe')) if (winding(o)) { o.stun = 1; (out.stuns ??= []).push(o.uid); }
     if (s.R.anvilhit) for (const q of [...(out.stun ? [target] : []), ...(out.stuns || [])]) if (unit(s, q).hp > 0) extra(unit(s, q), s.R.anvilhit * scale, 'anvil');
     if (a.encore) for (let i = 0; i < a.encore; i++) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1), 'encore'); }
+    if (a.jump) { let at = f; for (let i = 0; i < a.jump; i++) { const l = alive(s, 'foe'), o = l.length > 1 ? pickOf(s, l.filter((x) => x !== at)) : l[0]; if (!o) break; extra(o, pressDamage(D, s, u, id, o, a.at.length - 1) * D.jumpBy, 'jump'); at = o; } }
+    if (a.flock) for (let i = 0; i < Math.max(A.prey || 0, f?.prey || 0); i++) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1) * a.flock, 'flock'); }
+    if (a.choir) { const l = alive(s, 'hero').filter((h) => h !== u); for (let i = 0; i < a.choir; i++) { for (const h of l) { const t = someFoe(), q = h.slots.find((x) => D.attacks[x]?.kind === 'quick' && !D.attacks[x].heal); if (t && q) extra(t, totalOn(D, s, h, q, t), 'choir'); } if (!l.length) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1), 'encore'); } } if (l.length) out.choir = l.map((h) => h.uid); }
     const main = A.sum; if (a.spread) for (const o of alive(s, 'foe')) if (o !== f) extra(o, main * a.spread * (armoured(D, o) ? 0.5 : 1), 'splinter');
     if (s.R.bolt && a.kind === 'heavy') for (const o of alive(s, 'foe')) extra(o, s.R.bolt * scale * (1 + s.R.all), 'bolt');
     if (s.R.streakQuick && u.id === 'rogue' && a.kind === 'quick' && u.streak >= 10) for (let i = 0; i < s.R.streakQuick; i++) { const t = someFoe(); if (t) extra(t, pressDamage(D, s, u, id, t, a.at.length - 1), 'encore'); }

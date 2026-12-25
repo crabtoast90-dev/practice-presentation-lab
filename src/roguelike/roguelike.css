@@ -207,3 +207,4 @@ b.gold{color:var(--gold)}
 #cmd .a .w .mst{margin-left:4px}
 .nd.tw{border-color:#B98CFF;background:#33235f}.nd.tw small{color:#DCC6FF;white-space:nowrap}.nd.tw.was{background:#1b2154}.nd.tw.can{border-color:#fff}.nd.tw.sel{border-color:var(--gold);background:#4a3a10}
 .it.aside{opacity:.8;border-style:dashed}
+@media (max-height:480px) and (min-aspect-ratio:11/10){#cmd .row .a .m .dm,#cmd .row .a .m .arm{display:none}}
