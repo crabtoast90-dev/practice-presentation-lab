@@ -18,7 +18,7 @@ export function plate(sec,{a0=-Math.PI,a1=Math.PI,nu=40,sub=5,th=.007,ridge=0,sc
   if(!full)for(let j=0;j<M-1;j++){const a=j*W;q(a,a+W,B+a,B+a+W,up);const b=j*W+nu;q(b,b+W,B+b,B+b+W,!up)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
   if(full){const n=g.attributes.normal;for(const o of[0,B])for(let j=0;j<M;j++){const a=o+j*W,b=a+nu,v=new T.Vector3().fromBufferAttribute(n,a).add(new T.Vector3().fromBufferAttribute(n,b)).normalize();n.setXYZ(a,v.x,v.y,v.z);n.setXYZ(b,v.x,v.y,v.z)}}
-  const line=(pts,closed)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts,closed),pts.length,tr,5,closed),out=[];
+  const line=(pts,closed)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts,closed),pts.length>13?Math.ceil(pts.length*.62):pts.length,tr,4,closed),out=[];
   const edge=j=>{const a=[];for(let i=0;i<=nu-(full?1:0);i++)a.push(new T.Vector3(...P(rows[j],i/nu,th*.3,j/(M-1))));return a};
   if(trim.includes('t'))out.push(line(edge(0),full));if(trim.includes('b'))out.push(line(edge(M-1),full));
   if(trim.includes('s')&&!full)for(const u of[0,1])out.push(line(rows.map((r,j)=>new T.Vector3(...P(r,u,th*.3,j/(M-1)))),false));
