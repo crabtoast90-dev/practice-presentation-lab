@@ -1,7 +1,7 @@
 // The planet reveal of the open galaxy: a copy of src/system/reveal.js (left untouched). New here: what kinds a world is, and clips always play unless the player asks otherwise.
 import { Vector3 } from 'three';
 import { RARITY, REVEAL } from '../planets/worlds.js';
-import { kinds, traitWords } from './words.js';
+import { kinds, res, traitTag, traitWords } from './words.js';
 
 const $ = (s, r = document) => r.querySelector(s), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, RAD = Math.PI / 180, V = new Vector3(), LEAD = .3;
 export const HTML = `<section id="reveal" hidden>
@@ -33,9 +33,9 @@ export function makeReveal({ stage, sound, test, onEnd }) {
     sound.any('survey', { gain: .5 }); [`amb-${w.amb}`, ...(P.T.music ? [P.T.music] : []), ...clips.map((c) => `clip-${c.c.snd ?? c.c.src}`)].forEach((n) => sound.ctx && sound.load(n));
   }
   const once = (k, f) => { if (!R.did[k]) { R.did[k] = 1; f(); } };
-  const traitRow = (i, big) => { const [n, d] = R.w.traits[i], e = document.createElement('div'); e.className = 'trait' + (big ? ' last' : ''); e.innerHTML = `<b>${n}</b><span>${d}</span><em>${traitWords(R.w, i)}</em>`; $('#traits').append(e); requestAnimationFrame(() => e.classList.add('in')); };
+  const traitRow = (i, big) => { const [n, d] = R.w.traits[i], e = document.createElement('div'); e.className = 'trait' + (big ? ' last' : ''); e.innerHTML = `<b>${n}</b> ${traitTag(R.w.traits[i][2])}<span>${d}</span><em>${traitWords(R.w, i)}</em>`; $('#traits').append(e); requestAnimationFrame(() => e.classList.add('in')); };
   // Every reveal ends by saying what was found: how rare it is, large, and what kind of world under it.
-  const kind = (w) => { $('#type').innerHTML = `<i>${RARITY[w.rarity]} world</i>${w.name}<small>${kinds(w)} ${w.type}</small>`; };
+  const kind = (w) => { $('#type').innerHTML = `<i>${RARITY[w.rarity]} world</i>${w.name}<small>${res(w)} ${kinds(w)}</small>`; };
   const stamp = (i, big) => { const [n, d] = R.w.traits[i], s = $('#stamp'); s.className = ''; $('b', s).textContent = n; $('span', s).textContent = d; $('em', s).innerHTML = traitWords(R.w, i); void s.offsetWidth; s.className = 'in' + (big ? ' big' : ''); };
   const showClip = (i) => { const me = R; R.clips.forEach((c, k) => { c.v.classList.toggle('on', k === i); if (k < i) setTimeout(() => me === R && c.v.pause(), 420); }); const c = R.clips[i]; if (!c) return; roll(i); $('#under').style.backgroundImage = `url(./planets/clips/${c.c.src}.jpg)`; };
   const amb = (v, d) => sound.play(`amb-${R.w.amb}`, { gain: .0001, loop: true, bus: 'amb' }).then(((me) => (h) => { if (!h?.level) return; if (R === me) { R.snd.amb = h; h.level(v, d); } else h.stop(.1); })(R));

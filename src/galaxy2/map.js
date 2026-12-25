@@ -3,7 +3,7 @@ import { MAP, KINDS } from './data.js';
 import { WORLDS, HEART } from './worlds.js';
 export const seeded = (s) => { s = (s * 48271 + 11) % 2147483647 || 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 const spin = ([x, y], k) => { const a = k * Math.PI * 2 / 3, c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c]; }, far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-export function makeMap(seed) {
+export function makeMap(seed, homes = []) {
   const rnd = seeded(seed), shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   for (let go = 0; ; go++) {
     const orb = [[0, MAP.home]], all = [[0, 0], ...[0, 1, 2].map((k) => spin(orb[0], k))]; let gap = MAP.gap, miss = 0;
@@ -13,17 +13,21 @@ export function makeMap(seed) {
     const jumps = (from) => { const d = Array(N).fill(99), q = [from]; d[from] = 0; for (const a of q) for (const b of nodes[a].to) if (d[b] > d[a] + 1) { d[b] = d[a] + 1; q.push(b); } return d; }, home = jumps(1); if (home.some((x) => x === 99) || nodes[1].to.length < 2 || nodes[0].to.length < 3) { if (go < 60) continue; }
     // What lies where: the same for each third, so that nobody starts better.
     const of = (o) => 1 + o * 3, near = orb.map((_, o) => o).slice(1).sort((a, b) => Math.min(...[0, 1, 2].map((k) => home[of(a) + k])) - Math.min(...[0, 1, 2].map((k) => home[of(b) + k])) || rnd() - .5), what = {}, r = (o) => Math.hypot(...orb[o]), left = () => near.filter((o) => !what[o]);
-    what[near[0]] = 'common'; what[near[1]] = 'common'; what[near[2]] = 'moon'; const pickL = shuffle(left().filter((o) => r(o) > 30 && r(o) < 92 && Math.min(...[0, 1, 2].map((k) => home[of(o) + k])) >= 4)); what[pickL[0] ?? left().at(-1)] = 'legendary';
+    what[near[0]] = 'common'; what[near[1]] = 'common'; what[near[2]] = 'moon'; const pickL = shuffle(left().filter((o) => r(o) > 30 && r(o) < 92 && Math.min(...[0, 1, 2].map((k) => home[of(o) + k])) >= 4)); what[pickL[0] ?? left().at(-1)] = 'legendary'; const second = left().filter((o) => Math.min(...[0, 1, 2].map((k) => home[of(o) + k])) >= 3); what[shuffle(second)[0] ?? left().at(-1)] = 'hidden';
     const put = (type, n, ok = () => true) => { for (const o of shuffle(left().filter(ok)).slice(0, n)) what[o] = type; }; const deep = (o) => Math.min(...[0, 1, 2].map((k) => home[of(o) + k]));
     put('rare', MAP.planets.rare, (o) => deep(o) >= 2); put('camp', MAP.camps, (o) => deep(o) >= 2); put('beacon', MAP.beacons, (o) => deep(o) >= 2); put('wreck', MAP.wrecks); put('moon', MAP.moons - 1); put('common', MAP.planets.common - 2);
-    const deck = Object.fromEntries(['common', 'rare', 'legendary'].map((k) => [k, shuffle(WORLDS.filter((w) => w.rarity === k && w.id !== HEART))])), kinds = Object.keys(KINDS); nodes[0].type = 'planet'; nodes[0].world = HEART; nodes[0].heart = true;
+    const deck = Object.fromEntries(['common', 'rare', 'legendary'].map((k) => [k, shuffle(WORLDS.filter((w) => w.rarity === k && w.id !== HEART && !homes.includes(w.id)))])), kinds = Object.keys(KINDS); nodes[0].type = 'planet'; nodes[0].world = HEART; nodes[0].heart = true;
     // The two worlds next to a home are of different kinds.
     for (let k = 0; k < 3; k++) { nodes[1 + k].type = 'home'; nodes[1 + k].home = k; }
-    const legends = []; for (const o of near) for (let k = 0; k < 3; k++) { const n = nodes[of(o) + k], t = what[o] ?? 'empty'; if (deck[t]) { n.type = 'planet'; let i = 0; if (o === near[1]) { const other = WORLDS.find((w) => w.id === nodes[of(near[0]) + k].world); i = Math.max(0, deck.common.findIndex((w) => !w.kinds.some((q) => other.kinds.includes(q)))); } n.world = deck[t].splice(i, 1)[0].id; if (t === 'legendary') legends.push(n.id); } else { n.type = t; if (t === 'moon') n.moon = kinds[Math.floor(rnd() * 5)]; if (t === 'wreck') n.gift = Math.round(MAP.wreck[0] + rnd() * (MAP.wreck[1] - MAP.wreck[0])); } }
-    let b = 0; for (const n of nodes) if (n.type === 'beacon') n.legend = legends[b++ % legends.length];
+    const legends = [], rumoured = [], skip = Math.floor(rnd() * 3); /* three legendary worlds with rumours, two that nobody speaks of */ for (const o of near.slice().sort((a, b) => (what[b] === 'legendary') - (what[a] === 'legendary'))) for (let k = 0; k < 3; k++) { const n = nodes[of(o) + k], hid = what[o] === 'hidden', t = hid ? (k === skip ? 'common' : 'legendary') : what[o] ?? 'empty'; if (deck[t]) { n.type = 'planet'; let i = 0; if (o === near[1]) { const other = WORLDS.find((w) => w.id === nodes[of(near[0]) + k].world); i = Math.max(0, deck.common.findIndex((w) => !w.kinds.some((q) => other.kinds.includes(q)) && w.res[0] !== other.res[0])); } n.world = deck[t].splice(i, 1)[0].id; if (t === 'legendary') { legends.push(n.id); if (!hid) rumoured.push(n.id); } } else { n.type = t; if (t === 'moon') n.moon = kinds[Math.floor(rnd() * 5)]; if (t === 'wreck') n.gift = Math.round(MAP.wreck[0] + rnd() * (MAP.wreck[1] - MAP.wreck[0])); } }
+    let b = 0; for (const n of nodes) if (n.type === 'beacon') n.legend = rumoured[b++ % 3];
     const lane = (a, c) => far([nodes[a].x, nodes[a].y], [nodes[c].x, nodes[c].y]);
-    return { nodes, legends, lane, rnd };
+    return { nodes, legends, rumoured, lane, rnd };
   }
 }
-// Shortest ways over the lanes. avoid(id): true for places to go round if there is any other way.
-export function ways(map, from, avoid = () => false) { const N = map.nodes.length, d = Array(N).fill(1e9), back = Array(N).fill(-1), done = Array(N).fill(false); d[from] = 0; for (;;) { let a = -1; for (let i = 0; i < N; i++) if (!done[i] && d[i] < 1e9 && (a < 0 || d[i] < d[a])) a = i; if (a < 0) break; done[a] = true; const pass = a !== from && avoid(a) ? 300 : 0; for (const b of map.nodes[a].to) { const v = d[a] + pass + map.lane(a, b); if (v < d[b]) { d[b] = v; back[b] = a; } } } return { d, path: (to) => { if (d[to] >= 1e9) return null; const p = [to]; while (p[0] !== from) p.unshift(back[p[0]]); return p; } }; }
+// Shortest ways over the lanes, remembered. avoid(id): true for places to go round if there is any other way.
+export function ways(map, from, avoid = null) {
+  const N = map.nodes.length, M = (map.kept ??= { ways: new Map(), lanes: map.nodes.map((n) => n.to.map((b) => map.lane(n.id, b))) }); let key = String(from); const shy = Array(N).fill(0); if (avoid) for (let a = 0; a < N; a++) if (a !== from && avoid(a)) { shy[a] = 300; key += '.' + a; } const got = M.ways.get(key); if (got) return got; if (M.ways.size > 3000) M.ways.clear();
+  const d = Array(N).fill(1e9), back = Array(N).fill(-1), done = Array(N).fill(false); d[from] = 0; for (;;) { let a = -1; for (let i = 0; i < N; i++) if (!done[i] && d[i] < 1e9 && (a < 0 || d[i] < d[a])) a = i; if (a < 0) break; done[a] = true; const to = map.nodes[a].to; for (let q = 0; q < to.length; q++) { const b = to[q], v = d[a] + shy[a] + M.lanes[a][q]; if (v < d[b]) { d[b] = v; back[b] = a; } } }
+  const o = { d, path: (to) => { if (d[to] >= 1e9) return null; const p = [to]; while (p[0] !== from) p.unshift(back[p[0]]); return p; } }; M.ways.set(key, o); return o;
+}

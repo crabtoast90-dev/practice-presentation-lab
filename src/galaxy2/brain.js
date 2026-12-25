@@ -1,0 +1,46 @@
+// Plays a side: the two rivals, and the automatic players of the balance runs. One plan at a time, thought over a few times a year.
+import { BUILD, TIME } from './data.js';
+import { byId } from './worlds.js';
+import { live, might, planet, read, trial } from './core.js';
+import * as R from './game.js';
+
+const NAMES = Object.keys(BUILD);
+// style: war: how much strength counts; mix: true takes whatever is best; kin: how much it prefers its own two traits; still: a stubborn way to order the rings.
+export function makeBrain(side, style) { return { side, next: .3 + side * .13, st: { war: 1, mix: false, kin: 1.5, dare: .12, still: null, ...style } }; }
+export const WANT = { energy: [1.5, -1.35], food: [1.55, -1.6], science: [1.25, -1.15], prestige: [.7, 1.5], might: [.5, 1.1] };
+export const want = (G, st) => { const k = G.t / TIME.years, w = {}; for (const [q, [a, b]] of Object.entries(WANT)) w[q] = Math.max(.06, a + b * k); w.might *= st.war; return w; };
+export function value(sys, w) { const T = read(sys).tot; return T.energy * w.energy + T.food * w.food + T.science * w.science + T.prestige * w.prestige + 4 * Math.pow(might(sys), .62) * w.might; }
+const as = (s, rings, more = {}) => ({ side: s.side, dirty: true, rings, hub: s.hub, tech: s.tech, year: s.year, ...more });
+const liking = (st, b, id) => { if (st.mix || !b) return 1; const w = byId[id]; return (w.kinds.includes(b.el) ? st.kin : 1 / Math.sqrt(st.kin)) * (w.res.includes(b.res) ? st.kin : 1 / Math.sqrt(st.kin)); };
+export function sort(s, w) { let rings = s.rings.slice(), v = value(as(s, rings), w); for (let go = true, n = 0; go && n < 5; n++) { go = false; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 6; j++) { if (!rings[i] && !rings[j]) continue; const t = rings.slice(); [t[i], t[j]] = [t[j], t[i]]; const q = value(as(s, t), w); if (q > v * 1.001) { v = q; rings = t; go = true; } } } return { rings, v }; }
+export function bestBuild(s, w) { const base = value(s, w), c1 = R.buildPrice(s), c2 = R.buildPrice(s, true); let best = null; for (const { p, r } of live(s)) { if (p.dark) continue; if (!p.b) for (const b of NAMES) { const m = s.rings.slice(); m[r] = { ...p, b }; const v = value(as(s, m), w) - base, q = v / Math.pow(c1, .8); if (!best || q > best.q) best = { r, b, c: c1, v, q }; } else if (!p.great) { const m = s.rings.slice(); m[r] = { ...p, great: true }; const v = value(as(s, m), w) - base, q = v / Math.pow(c2, .8); if (!best || q > best.q) best = { r, great: true, c: c2, v, q }; } } return best; }
+export function gainOf(G, s, id, w, st) { // what taking a world would add, and on which ring
+  const base = value(s, w); let best = null; const full = !R.free(s);
+  for (let r = 0; r < 6; r++) { const there = s.rings[r]; if (full ? there.dark : there) continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const v = value(as(s, m), w) - base; if (!best || v > best.v) best = { v, at: r, swap: full }; } if (!best) return { v: 0 }; best.v *= liking(st, s.build, id); return best;
+}
+export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
+export function think(G, B) {
+  if (G.over || G.fight || G.t < B.next) return; B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
+  if (s.offer) R.learn(G, i, bestTech(s, w));
+  for (const p of s.probes) if (p.at != null && !p.path.length) { let best = null; for (const n of G.nodes) if (n.world && n.taken < 0 && n.seen[i] && !n.known[i] && !n.found?.[i] && (!n.heart || G.heart) && !s.probes.some((q) => q.to === n.id)) { const y = R.probeYears(G, p, n.id), v = y / (own && byId[n.world].kinds.includes(own.el) ? 1.6 : 1); if (!best || v < best.v) best = { v, n }; } if (best) R.sendProbe(G, i, p.n, best.n.id); }
+  for (const n of G.nodes) if (n.found?.[i] && !n.known[i]) R.survey(G, i, n.id);
+  for (const m of s.moons.slice()) { let best = null; const base = value(s, w); for (const { p, r } of live(s)) { if (p.moon || byId[p.id].kinds.includes(m)) continue; const q = s.rings.slice(); q[r] = { ...p, moon: m }; const v = value(as(s, q), w) - base; if (!best || v > best.v) best = { v, r }; } if (best) R.setMoon(G, i, best.r, m); else break; }
+  if (G.t > (B.sorted ?? 0)) { B.sorted = G.t + 4; if (st.still) st.still(s, w); else R.order(G, i, sort(s, w).rings); }
+  const n = s.at != null ? G.nodes[s.at] : null; let saving = 0;
+  if (n && R.takeable(G, i, n.id)) { const g = gainOf(G, s, n.world, w, st), c = R.priceOf(n.world, s); if (g.v > (g.swap ? value(s, w) * .04 : 0)) { if (s.energy >= c) { if (R.capture(G, i, g.at)) { B.sorted = 0; B.goal = null; } } else if ((c - s.energy) / Math.max(1, inc()) < 6) { saving = c; B.goal = { id: n.id, wait: true }; } else B.goal = null; } else if (B.goal?.id === n.id) B.goal = null; }
+  const goal = B.goal && !B.goal.wait && G.nodes[B.goal.id]; if (goal?.world && goal.known[i] && goal.taken < 0 && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, R.priceOf(goal.world, s));
+  const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w) : null; if (b && s.energy - b.c >= (B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal.id) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
+  if (B.goal?.wait && n?.id === B.goal.id) return;
+  if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (G.nodes[B.goal.id].taken >= 0 || G.nodes[B.goal.id].done)) B.goal = null; else if (s.hunt == null && G.rnd() > .15) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
+  // Where next?
+  const L = read(s).L, hurt = L.reduce((a, x) => a + x.p.hp, 0) / Math.max(1, L.reduce((a, x) => a + x.wall, 0)), base = value(s, w), opts = []; if (hurt < .6 && G.t < TIME.years - 3) return void (s.path.length || R.send(G, i, null));
+  for (const x of G.nodes) if (x.seen[i] && x.id !== s.at) { let v = 0, y = null; if (x.world && x.taken < 0 && (!x.heart || G.heart)) { y = R.years(G, s, x.id); if (y == null) continue; if (x.known[i]) { const g = gainOf(G, s, x.world, w, st); if (g.v <= base * (g.swap ? .05 : .01)) continue; const wait = Math.max(0, (R.priceOf(x.world, s) - s.energy) / Math.max(1, inc())); v = g.v * Math.min(1, (TIME.years - G.t - y) / 12) * 9 / (4 + Math.max(y, wait)); } else v = base * .2 * (R.free(s) ? 2 : 1) / (1.5 + y); if (x.guardK && !x.done && !beats(G, s, x)) continue; }
+    else if ((x.type === 'moon' || x.type === 'wreck') && !x.done) { y = R.years(G, s, x.id); if (y == null || y > 9) continue; v = (x.type === 'moon' ? base * .08 * (live(s).some((q) => !q.p.moon) ? 1 : 0) : x.gift * .3) * 3 / (1.5 + y); } else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * Math.min(1.5, st.war) / (2 + y); } else if (x.type === 'empty' || x.type === 'beacon' || x.done) { y = R.years(G, s, x.id); if (y == null || x.to.every((q) => G.nodes[q].seen[i])) continue; v = .5 / (1 + y); } if (v > 0) opts.push({ x, v: v * (.9 + G.rnd() * .2), y }); }
+  // Or a fight
+  if (G.t > 12 && hurt > .85 && s.truce <= 0) for (const o of G.sys) if (o !== s && o.truce <= 0) { const d = R.between(s, o); if (d > 75) continue; const m = trial(s, o, { dt: .16 }).margin, lead = Math.max(...G.sys.map((q) => q.score)); if (m > (o.score === lead ? st.dare - .06 : st.dare)) { const y = d / 9; opts.push({ hunt: o.side, v: (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 : 1) / (1 + y * .5), y }); } }
+  if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
+}
+const sure = new WeakMap(); // how a fight for a place would go is worked out once every three years
+function beats(G, s, x) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 3) return q.v; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v; }
+function beats1(G, s, x) { let r = G.raiders.find((q) => q.guard === x.id), made = false; if (!r) { r = R.raider(G, x.id, x.guardK ?? .85, x.id, (x.guardK ?? 0) > 1 ? 1 : 0, s); made = true; } const m = trial(s, r, { dt: .16 }).margin; if (made) G.raiders.splice(G.raiders.indexOf(r), 1); return m > .1; }
+export { planet };
