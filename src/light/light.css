@@ -90,3 +90,5 @@ body.arr #log,body.arr .fl,body.arr #left{opacity:0!important}
 #rail:before{height:7px!important;margin-top:-1px}
 @media(min-width:901px) and (min-height:481px){.ch.act{z-index:6}.ch.act.l0 img{transform:scale(1.22);transform-origin:50% 0}}
 @media(max-height:480px){#panel{padding:5px 10px;bottom:5px}.sk button{padding-top:3px;padding-bottom:3px}}
+#rail b{background:rgba(5,4,12,.82);padding:1px 6px;border-radius:4px;color:#efe8f8;z-index:1}
+@media(min-width:901px) and (min-height:481px){#rail b{font-size:14px}}

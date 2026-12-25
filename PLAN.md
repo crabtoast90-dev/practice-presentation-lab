@@ -232,3 +232,10 @@ Two hours of polish on his notes, up to $30 of clips, four rivals and twice the 
 - [x] **H5. Fights** as a light show, a chase that keeps up, a truce only between the two who fought.
 - [x] **H6. Check and simulator** of its own. SHARED: `vite.config.js`, `package.json`, `scripts/check.mjs`.
 - [ ] **H7. Brian scores it:** fun and look, one decimal each.
+
+## The grid fight's new look, Lightfast (Brian, 2026-12-25)
+Can a 3D game like this look good, with the same fight? Page `lightfast.html`; Tidewatch stays at `grid.html`.
+- [x] **L1. A new theme:** stained-glass saints against black iron, on a rose window at night.
+- [x] **L2. Figures, place, effects, interface and sound,** all new; rules untouched. SHARED: `vite.config.js`, `scripts/check.mjs`.
+- [x] **L3. Rounds of polish** after fresh critics' looks; check on laptop and phone, live check.
+- [ ] **L4. Brian scores it:** fun, figures, place, effects, one decimal each.
