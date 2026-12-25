@@ -578,7 +578,7 @@ One agent session. Scored at 4x the first version's hero damage. Report: `REPORT
 Page `act.html`. Question: is a run fun, does a second run feel different, does the fight stay dangerous for a good player? **Fun 4.4** (Brian). A second run with another hero felt different: yes. Danger: "reasonably so, tuning was solid. A little too easy but no changes needed right now." Paid: $0.31. One agent session. Report: `REPORT-act.md`.
 
 ## Timed-press roguelike, three acts (2026-12-24)
-Page `roguelike.html`. Question: does the act hold up as a whole game, with six heroes who each play their own way? Fun: Brian not yet scored. Paid: $7.09. One agent session. Report: `REPORT-roguelike.md`.
+Page `roguelike.html`. Question: does the act hold up as a whole game, with six heroes who each play their own way? Fun: Brian not yet scored. Paid: $8.52. One agent session. Report: `REPORT-roguelike.md`.
 
 ## 3D grid fight, Tidewatch (2026-12-24)
 Not scored yet: fun, how close it feels, figures, place. One agent session, $0.14. Report: `REPORT-grid.md`.
