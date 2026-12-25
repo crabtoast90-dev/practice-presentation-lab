@@ -18,3 +18,5 @@ Nothing paid except fal sound effects inside the grid study's $5 cap ($0.14 used
 - Value plan: floor mid-dark and cool, heroes bright jewels, enemies black with ember light. Deaths shatter.
 - Keep the spawn burst he liked: same rise and fountain, now splinters of glass and soot.
 Rules, players and numbers are `src/grid/` unchanged; everything else is in `src/light/`.
+
+Brian, mid-build: "lean into strong visual contrast to really have effects standout... I think a dark background for example would really let something like Glowing or neon VFX pop. This is not direction... I used the word 'Striking' I want to be left with the impression that this not only looks good but is also cool." So: night, not dawn. The floor is a black glass mirror whose panes stay dark until stepped on or struck; shock rings light the whole rose as they pass; one colossal lit rose window behind the board; candles, shards, lightning in the clouds below.
