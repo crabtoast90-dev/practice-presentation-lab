@@ -22,7 +22,7 @@ Page: https://crabtoast90-dev.github.io/practice-presentation-lab/roguelike.html
 | Isolde (new) | Slow threes | Blessing: her perfect presses strengthen the next attack, whoever makes it |
 
 ## The acts
-Three maps, eighteen fights in a won run, two possible bosses in each act, a second friend in act two. Some fights on the map carry a twist: harder in one plain way, and they pay better. The last boss stops at half health and changes. One of the two answers with the rhythm of your own last attack.
+Three maps, shops that also sell lessons (any attack gains a rank, dearer each time), eighteen fights in a won run, two possible bosses in each act, a second friend in act two. Some fights on the map carry a twist: harder in one plain way, and they pay better. The last boss stops at half health and changes. One of the two answers with the rhythm of your own last attack.
 
 ## What the automatic players found (`BALANCE-roguelike.md`)
 - **Danger:** a player who lands 88% wins about half of whole runs. One who never misses nearly always wins, one who lands two thirds almost never. That is Normal. Calm and Harsh are there too, chosen with the first hero.
