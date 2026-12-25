@@ -13,7 +13,8 @@ export const DUO = {
   teach: [[0, 5], [3], [3]],             // which ordinary fights teach, by act
   bothGold: 30,                          // a one-try event landed by both pays this on top
   stops: [[0, 4, ['shop', 'event']], [1, 0, ['event', 'chest']]], // where a friend used to join
-  online: false,                         // the link between two devices anywhere. Off until Brian has approved the public introduction service
+  online: true,                          // the link between two devices anywhere, through public introduction servers (Brian's yes, Dec 25, 2026)
+  relays: 12,                            // how many introduction servers are asked at once; some are always down
   room: 5,                               // letters in an invitation
 };
 D.duo = DUO; D.slow = { ...D.slow, teach: DUO.teach };

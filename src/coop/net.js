@@ -17,9 +17,10 @@ function bot() { const { on, fire } = hooks(); setTimeout(() => fire('join'), 0)
 const HERE = /^ws:\/\/localhost:\d+$/.exec(new URLSearchParams(location.search).get('relay') || '')?.[0]; // the check's own introduction server, on this machine only
 function online(code, host) {
   const { on, fire } = hooks(); let room = null, act = null, mate = null, dead = false;
-  import('trystero').then(({ joinRoom }) => {
-    if (dead) return; room = joinRoom({ appId: 'crabtoast90-dev.github.io/practice-presentation-lab/coop', password: 'two-heroes-' + code, ...(HERE ? { relayConfig: { urls: [HERE] }, rtcConfig: { iceServers: [] } } : {}) }, code); act = room.makeAction('m');
-    room.onError?.((e) => { if (!mate) fire('error', e?.code || ''); });
+  import('trystero').then(({ joinRoom, getRelaySockets }) => {
+    if (dead) return; room = joinRoom({ appId: 'two-heroes-coop-1', password: 'two-heroes-' + code, ...(HERE ? { relayConfig: { urls: [HERE] }, rtcConfig: { iceServers: [] } } : { relayConfig: { redundancy: D.duo.relays } }) }, code); act = room.makeAction('m');
+    room.onError((e) => { if (!mate && ['room-full', 'peer-connect-failed'].includes(e.code)) fire('error', e.code); }); // one introduction server failing is normal; the others carry on
+    setTimeout(() => { if (!dead && !mate && !Object.values(getRelaySockets()).some((w) => w?.readyState === 1)) fire('error', 'relays'); }, 15000);
     act.onMessage((d, { peerId }) => { if (d?.t === 'role') { if (d.host === host) return; if (mate && mate !== peerId) { if (host) act.send({ t: 'full' }, { target: peerId }); return; } if (!mate) { mate = peerId; act.send({ t: 'role', host }, { target: peerId }); fire('join'); } return; } if (d?.t === 'full') { fire('error', 'full'); return; } if (peerId === mate) fire('data', d); });
     room.onPeerJoin(({ peerId }) => { act.send({ t: 'role', host }, { target: peerId }); }); room.onPeerLeave(({ peerId }) => { if (peerId === mate) { mate = null; fire('lost'); } });
   }).catch((e) => fire('error', String(e?.message || e)));

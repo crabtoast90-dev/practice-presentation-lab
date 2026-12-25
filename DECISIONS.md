@@ -394,6 +394,7 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - A computer partner, so it can be tried alone. *(my call)*
 - Your own presses are judged on your own device, so a slow line never costs you a press. *(my call)*
 - Online play stays switched off until Brian has approved the public service that introduces the two devices. *(my call)*
+- Brian approved it: "Switch on online play".
 
 - 2026-12-25: Brian, during the Lightfast build: "lets you lean into strong visual contrast to really have effects standout", "a dark background for example would really let something like Glowing or neon VFX pop", "I used the word "Striking" I want to be left with the impression that this not only looks good but is also cool."
 - 2026-12-25: Lightfast turned from dawn to night after that *(my call)*: near-black floor that lights only where something stands, moves or strikes, one jewel colour per saint, one black silhouette frame on each heavy blow.
