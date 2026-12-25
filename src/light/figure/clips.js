@@ -20,6 +20,12 @@ const aimR = (t, k = 0) => K(t, V(0.01, 0.935, -0.03 - k * 0.03), V(0, -0.30 - k
 export const VOLLEY = clip({ len: 1.75, up: UP, keys: [K(0, ...gG), aimR(0.24), aimR(0.30), aimR(0.345, 1), aimL(0.56), aimL(0.60), aimL(0.645, 1), both(0.90), both(0.96), both(1.005, 1.3), both(1.20), K(1.75, ...gG)], L: { s: GLF, m: [] }, R: { s: GRF, m: [] }, hits: [[0.305, 'shotR'], [0.605, 'shotL'], [0.965, 'shotB']] });
 export const SNAP = clip({ len: 1.35, up: UP, keys: [K(0, ...gG), both(0.16), both(0.22), both(0.265, 1), both(0.42), both(0.46), both(0.505, 1.3), both(0.70), K(1.35, ...gG)], L: { s: GLF, m: [] }, R: { s: GRF, m: [] }, hits: [[0.225, 'shotB'], [0.465, 'shotB']] });
 export const COVER = K(0, V(0, 0.90, -0.02), V(0, -0.22, 0), V(0.02, -0.12, 0), V(0, 0.36), V(-0.15, 1.45, 0.62), V(0, 1, 0), V(0.12, 1.38, 0.52));
+// ---- how each of them stands to be looked at (the title and the victory) ----
+export const SHOW = {
+  breaker: { k: K(0, V(0.03, 0.965, -0.02), V(0, 0.10, 0.05), V(-0.05, -0.05, -0.06), V(0.05, -0.10), V(0.0, 1.30, 0.34), V(0.02, -1, 0.10), V(0, 1.2, 0.3), V(1, 0, 0)), L: [0.17, 0.20, 0.26], R: [-0.15, -0.02, -0.40] },
+  bulwark: { k: K(0, V(-0.02, 0.955, -0.02), V(0, 0.16, -0.04), V(-0.04, -0.06, 0.05), V(0.04, -0.16), V(-0.42, 1.20, 0.20), V(-0.05, 1, 0.05), V(0.36, 1.10, 0.34)), L: [0.18, 0.18, 0.30], R: [-0.17, -0.06, -0.35] },
+  lamp: { k: K(0, V(-0.055, 0.962, 0), V(0, -0.22, -0.09), V(-0.05, 0.12, 0.10), V(0.02, 0.16), V(-0.30, 1.47, 0.20), V(0, 0.22, -1), V(0.36, 0.98, 0.10)), L: [0.17, 0.16, 0.42], R: [-0.08, -0.04, -0.12] },
+};
 // ---- the kit's great-sword cuts, one at a time ----
 const part = (a, b, o) => ({ ...CUTS, from: a, to: b, ...o });
 export const CLEAVE = part(0.30, 2.02, { rate: 1.45, back: 0, hits: [[1.418, 'step'], [1.490, 'hit']] }), DROP = part(4.36, 6.10, { rate: 1.35, back: 1.36, hits: [[5.399, 'step'], [5.470, 'slam']] });

@@ -1,7 +1,7 @@
 // One figure on the board: what it is doing, blended from what it did before. Suits use the kit's body and joints; the Skim has its own legs.
 import * as T from 'three';
 import { Rig, Cape, comboPose, guardPose, walkPose, mix, toWorld, bake, sm } from './rig.js';
-import { S_GUARD, G_GUARD, COVER, SL, SR, GLF, GRF } from './clips.js';
+import { S_GUARD, G_GUARD, COVER, SL, SR, GLF, GRF, SHOW } from './clips.js';
 import { GL, GR } from './moves.js';
 const v = (...a) => new T.Vector3(...a), W = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const STANCE = { breaker: null, diver: null, bulwark: { g: bake(S_GUARD), L: SL, R: SR }, lamp: { g: bake(G_GUARD), c: bake(COVER), L: GLF, R: GRF, la: [0, 1, 0.1] } };
@@ -19,7 +19,7 @@ export class Suit {
     this.kind = kind; this.fig = fig; this.scale = kind === 'diver' ? 1.34 : 1.13; fig.group.scale.setScalar(this.scale); this.rig = new Rig(fig.bones, fig.group); this.root = [0, 0, 0]; this.t = Math.random() * 6; this.mode = 'idle'; this.bl = 1; this.last = null; this.from = null; this.q = []; this.tm = 0; this.flinch = 0; this.fdir = [0, 0]; this.fall = 0; this.covering = false; this.J = null; this.heavy = kind === 'breaker' || kind === 'diver'; this.guardMix = 0;
     if (kind === 'breaker') this.cape = new Cape(capeMat, { len: 1.30, w0: 0.42, w1: 0.62 }); if (kind === 'bulwark') this.cape = new Cape(capeMat, { len: 1.12, w0: 0.46, w1: 0.44 }); if (kind === 'diver') this.cape = new Cape(capeMat, { len: 1.18, w0: 0.56, w1: 0.44, pin: (u) => [u * 0.29, 0.40 - 0.06 * u * u, -0.215 + 0.05 * u * u] }); this.spread = 0; if (this.cape) { fig.group.add(this.cape.mesh); }
   }
-  stance() { const t = this.t; if (this.heavy) { const o = guardPose(t); if (this.kind === 'diver') { o.c = [o.c[0] + 0.16, o.c[1], o.c[2]]; o.hd = [o.hd[0] - 0.1, o.hd[1]]; } return o; } const S = STANCE[this.kind], g = this.covering && S.c ? S.c : S.g, o = {}; for (const c of CH) o[c] = g[c].slice(); o.w = 0; o.lg = 0; o.la = S.la; o.L = { p: S.L, lift: 0, pit: 0 }; o.R = { p: S.R, lift: 0, pit: 0 }; if (this.kind === 'bulwark') o.sf = [0.20, 0.02, 1]; return breathe(o, t); }
+  stance() { const t = this.t; if (this.show && SHOW[this.kind]) { const S = SHOW[this.kind], g = (S.g ??= bake(S.k)), o = {}; for (const c of CH) o[c] = g[c].slice(); o.w = 0; o.lg = this.heavy ? 1 : 0; o.la = STANCE[this.kind]?.la; o.L = { p: S.L, lift: 0, pit: 0 }; o.R = { p: S.R, lift: 0, pit: 0 }; if (this.kind === 'bulwark') o.sf = [0.30, 0.02, 1]; return breathe(o, t); } if (this.heavy) { const o = guardPose(t); if (this.kind === 'diver') { o.c = [o.c[0] + 0.16, o.c[1], o.c[2]]; o.hd = [o.hd[0] - 0.1, o.hd[1]]; } return o; } const S = STANCE[this.kind], g = this.covering && S.c ? S.c : S.g, o = {}; for (const c of CH) o[c] = g[c].slice(); o.w = 0; o.lg = 0; o.la = S.la; o.L = { p: S.L, lift: 0, pit: 0 }; o.R = { p: S.R, lift: 0, pit: 0 }; if (this.kind === 'bulwark') o.sf = [0.20, 0.02, 1]; return breathe(o, t); }
   place(x, z, yaw) { this.root = [x, z, yaw]; this.last = null; this.bl = 1; this.step(0); if (this.cape) { this.cape.reset(this.J.chest, this.J); for (let i = 0; i < 90; i++) this.cape.step(this.J.chest, this.J, 1 / 120); this.cape.draw(); } }
   blend(d = 0.3) { if (this.last) { this.from = this.last; this.bl = 0; this.bd = d; } }
   go(tr, speed) { this.blend(0.28); this.mode = 'walk'; this.tr = tr; this.tm = 0; this.speed = speed; this.dur = tr.len / speed + 0.45; return this.dur; }
@@ -43,7 +43,7 @@ export class Suit {
   }
   wings(dt) { const B = this.fig.bones, C = this.J.chest, t = this.t, act = this.mode === 'clip' ? 1 : this.mode === 'walk' ? 0.55 : 0; this.spread += (act - this.spread) * (1 - Math.exp(-dt * 9)); const s = this.spread, fl = Math.sin(t * (2.0 + 0 * s)) * 0.10 + Math.sin(t * 21) * 0.10 * s * (1 - 0.6 * s) - this.fall * 0.5; for (const [Z, k] of [['L', 1], ['R', -1]]) { const put = (n, y, a, r) => { const q = new T.Quaternion().setFromEuler(new T.Euler(0.10, k * a, k * r, 'YXZ')); B[n + Z].matrix.multiplyMatrices(C, new T.Matrix4().compose(v(k * 0.05, y, -0.155), q, v(1, 1, 1))); B[n + Z].matrixWorldNeedsUpdate = true; }; const nr = (this.near ?? 0) * k > 0 ? Math.abs(this.near) : 0; put('wing', 0.27, 0.62 - 0.42 * s + fl + nr * (0.55 + 0.42 * s), -0.10 + 0.16 * s); put('wlow', 0.20, 0.78 - 0.46 * s + nr * (0.45 + 0.46 * s) + fl * 0.8 + 0.04 * Math.sin(t * 2 - 0.7), -0.06); } }
   draw() { this.cape?.draw(); }
-  point(n, out = v()) { const J = this.J; if (n === 'tip') out.copy(J.tip); else if (n === 'mid') out.copy(J.mid); else if (n === 'gunR' || n === 'gunL') out.set(0, 0.092, 0.64).applyMatrix4(this.fig.bones[n].matrix); else out.set(0, n === 'head' ? 0.30 : 0.16, n === 'chest' ? 0.1 : 0).applyMatrix4(this.fig.bones[n === 'head' ? 'head' : 'chest'].matrix); return out.multiplyScalar(this.scale); }
+  point(n, out = v()) { const J = this.J; if (n === 'tip') out.copy(J.tip); else if (n === 'mid') out.copy(J.mid); else if (n === 'gunR' || n === 'gunL') out.set(0, 0.092, 0.64).applyMatrix4(this.fig.bones[n].matrix); else out.set(0, n === 'head' ? 0.30 : 0.16, n === 'chest' ? 0.1 : 0).applyMatrix4(this.fig.bones[n === 'head' ? 'head' : 'chest'].matrix); out.multiplyScalar(this.scale); const g = this.fig.group.position; out.x += g.x; out.z += g.z; return out; }
   get busy() { return this.mode !== 'idle' || this.yaw1 != null; }
 }
 // ---- the Skim ----
@@ -68,6 +68,6 @@ export class Runner {
     ['L', 'R'].forEach((Z, n) => { const sd = n ? -1 : 1, w = this.sw[n], A = v(sd * 0.13, 0.03, 0.30).applyMatrix4(M), up = Math.max(0, w), dn = Math.max(0, -w), E = v(sd * (0.30 + 0.12 * up - 0.10 * dn), 0.20 + 0.34 * up - 0.10 * dn, 0.42 - 0.12 * up + 0.24 * dn).applyMatrix4(M); seg(B['c' + Z], A, E, fwd); const dir = v(-sd * (0.10 + 0.5 * dn), 0.55 + 0.6 * up - 1.0 * dn, 0.75 - 0.5 * up + 0.35 * dn).normalize().transformDirection(M), z = v(0, 1, 0.2).transformDirection(M), x = dir.clone().cross(z).normalize(), y2 = x.clone().cross(dir); B['d' + Z].matrix.makeBasis(x, dir, y2).setPosition(E); B['d' + Z].matrixWorldNeedsUpdate = true; if (n === 0) this.tipP = E.clone().addScaledVector(dir, 0.6); });
   }
   draw() {}
-  point(n, out = v()) { if (n === 'tip') return out.copy(this.tipP); return out.set(0, n === 'head' ? 0.32 : 0.05, 0.12).applyMatrix4(this.M); }
+  point(n, out = v()) { const g = this.fig?.group.position ?? { x: 0, z: 0 }; if (n === 'tip') out.copy(this.tipP); else out.set(0, n === 'head' ? 0.32 : 0.05, 0.12).applyMatrix4(this.M); out.x += g.x; out.z += g.z; return out; }
   get busy() { return this.mode !== 'idle' || this.yaw1 != null; }
 }

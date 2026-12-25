@@ -56,7 +56,7 @@ function paint() {
   const u = cur(), who = hot ?? (hover?.uid && unit(S, hover.uid)?.side === 'foe' ? hover.uid : null), foe = who && unit(S, who)?.hp > 0 ? unit(S, who) : null;
   V.paint((p) => {
     for (const m of shown?.marks ?? []) if (m.kind === 'tide') for (const [, x, y] of m.foes) p(x, y, 2, 3); else for (const [x, y] of m.tiles) p(x, y, 2, m.kind === 'fall' ? 1 : 2);
-    if (allReach && phase === 'choose') { for (const f of alive(S, 'foe')) for (const k of threat(D, S, f).hit) p(k % 64, k >> 6, 1, 2); } else if (phase === 'choose' && foe?.side === 'foe' && (!sel || !plan)) { const t = threat(D, S, foe); for (const n of t.go) p(n.x, n.y, 1, 1); for (const k of t.hit) p(k % 64, k >> 6, 1, 2); }
+    if (allReach && phase === 'choose') { const n = new Map(); for (const f of alive(S, 'foe')) for (const k of threat(D, S, f).hit) n.set(k, (n.get(k) ?? 0) + 1); for (const [k, c] of n) p(k % 64, k >> 6, 1, c > 2 ? 2 : 3); } else if (phase === 'choose' && foe?.side === 'foe' && (!sel || !plan)) { const t = threat(D, S, foe); for (const n of t.go) p(n.x, n.y, 1, 1); for (const k of t.hit) p(k % 64, k >> 6, 1, 2); }
     if (!u) return;
     if (!sel) for (const n of reachNow().values()) p(n.x, n.y, 0, S.ap - n.c >= D.line.half || S.ap < D.line.half ? (S.ap < D.line.half ? 2 : 1) : 2);
     else if (sel === 'fall') { for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const [x, y] of ahead({ x: u.x, y: u.y, fx: d[0], fy: d[1] }, 2)) if (walk(D, x, y)) p(x, y, 0, 1); }
