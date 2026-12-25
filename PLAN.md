@@ -153,6 +153,7 @@ Question: with the attack itself showing when to press, are quick combos readabl
 - [x] **L2. The run can be read ahead:** three boxes at once, wider windows on quick presses, a still line of marks for each combo.
 - [x] **L3. Checked:** new check part `readable`; a fresh viewer read the moment with the boxes hidden.
 - [ ] **L4. Brian plays it.** Fun score against K's 4.7, and: could you read a combo the first time you met it?
+- [x] **L5. Kelly played it (2026-12-25):** look 3.8, music 4.0, fun 3. Notes in KellyNToast1 `prototypes/2026-12-23-strike-polish/README.md`.
 
 ## The simple space 4X (Brian, 2026-12-24)
 Is the simplest game around the planet reveal fun: you explore a star map, one rival does the same, and finding a planet plays the reveal? Page `space.html`; design in KellyNToast1 `prototypes/2026-12-23-space-4x/DESIGN.md`. Scored for fun.
