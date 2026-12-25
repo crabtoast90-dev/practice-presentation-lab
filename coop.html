@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two heroes: the timed-press roguelike for two</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/src/roguelike/roguelike.css">
+<link rel="stylesheet" href="/src/coop/coop.css">
+</head>
+<body>
+<canvas id="field"></canvas>
+<div id="top"><div id="order" aria-label="Turn order"></div><div id="pouch"></div><div id="tools"><button id="menuB">Menu</button></div></div>
+<div id="bottom"><div id="hint" class="cond"></div><div id="party"></div><div id="cmd"></div></div>
+<div id="card"></div>
+<div id="slow" hidden>Waiting for your partner</div>
+<div id="over" hidden></div>
+<div id="lost" hidden></div>
+<script type="module" src="/src/coop/main.js"></script>
+</body>
+</html>

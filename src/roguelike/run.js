@@ -14,7 +14,7 @@ export const leader = (D, foes) => { const id = foes.find((f) => D.foes[f].big),
 export const bossOf = (D, R) => leader(D, R.map.at(-1)[0].foes);
 export const pouchOf = (D, R) => D.pouch + sumOf(D, R).pouch;
 
-const newHero = (D, R, id) => ({ id, hp: maxOf(D, R, id), lands: {}, trained: {}, own: [...D.heroes[id].start], slots: [...D.heroes[id].start] });
+export const newHero = (D, R, id) => ({ id, hp: maxOf(D, R, id), lands: {}, trained: {}, own: [...D.heroes[id].start], slots: [...D.heroes[id].start] });
 export const roadOf = (D, R) => D.roads[R?.road] || D.roads.normal;
 export function newRun(D, hero, seed, road = 'normal') {
   const R = { v: 1, seed, road, rng: (seed * 48271 + 11) | 0, act: 0, party: [], gold: D.gold.start, relics: [], supplies: [], boons: [], more: 0, feather: true, map: null, at: null, path: [], stop: null, met: [], fights: 0, ms: 0, log: [] };
@@ -47,7 +47,7 @@ const useful = (D, R, id, r) => !r.off && !(r.startFocus && R.party.every((p) =>
 export const relicsLeft = (D, R, tier = null) => Object.keys(D.relics).filter((id) => { const r = D.relics[id]; return !R.relics.includes(id) && (r.tier || null) === tier && (!r.hero || heroOf(R, r.hero)) && useful(D, R, id, r); }).map((id) => ({ kind: 'relic', id }));
 // n attacks to choose from, a different hero for each while there are enough
 // what was just offered stays away for a few stops, while there is enough else
-const stepOf = (R) => R.act * 100 + R.path.length, fresh = (D, R, l, n) => { const ok = l.filter((x) => !(stepOf(R) - (R.seen?.[x.id] ?? -99) < D.notAgain)); return ok.length >= n ? ok : l; }, mark = (R, l) => { R.seen ??= {}; for (const x of l) R.seen[x.id] = stepOf(R); return l; };
+export const stepOf = (R) => R.act * 100 + R.path.length, fresh = (D, R, l, n) => { const ok = l.filter((x) => !(stepOf(R) - (R.seen?.[x.id] ?? -99) < D.notAgain)); return ok.length >= n ? ok : l; }, mark = (R, l) => { R.seen ??= {}; for (const x of l) R.seen[x.id] = stepOf(R); return l; };
 export function offerAttacks(D, R, n, not = []) { const all = fresh(D, R, shuffle(R, learnable(D, R).filter((x) => !not.includes(x.id))), n + 2), out = []; const turn = shuffle(R, R.party.map((p) => p.id)); for (let i = 0; out.length < n && all.length; i++) { const h = turn[i % turn.length], k = all.findIndex((x) => x.hero === h); if (k >= 0) out.push(...all.splice(k, 1)); else if (i > 12) out.push(all.pop()); } return mark(R, out); }
 // a Relic for one of your heroes turns up a little more often than one for everybody
 export function offerRelics(D, R, n, tier = null) { const l = fresh(D, R, shuffle(R, relicsLeft(D, R, tier)), n).map((x) => [rand(R) + (D.relics[x.id].hero ? 0.05 : 0), x]).sort((a, b) => b[0] - a[0]).map((x) => x[1]); return mark(R, l.slice(0, n)); }

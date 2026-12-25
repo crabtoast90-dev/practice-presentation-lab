@@ -24,6 +24,7 @@ import { orbitCheck } from './orbit-check.mjs';
 import { partyCheck } from './party-check.mjs';
 import { actCheck } from './act-check.mjs';
 import { roguelikeCheck } from './roguelike-check.mjs';
+import { coopCheck } from './coop-check.mjs';
 import { gridCheck } from './grid-check.mjs';
 import { lightCheck } from './light-check.mjs';
 
@@ -935,6 +936,7 @@ if (want('orbit')) for (const [name, [opts]] of Object.entries(DEVICES)) if (!DE
 if (want('party')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await partyCheck({ browser, base, name: `${name}-party`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('act')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await actCheck({ browser, base, name: `${name}-act`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('roguelike')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await roguelikeCheck({ browser, base, name: `${name}-roguelike`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
+if (want('coop')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await coopCheck({ browser, base, name: `${name}-coop`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('roguelike-slow')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await roguelikeCheck({ browser, base, name: `${name}-roguelike-slow`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs, slow: true });
 if (want('grid')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await gridCheck({ browser, base, name: `${name}-grid`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('lightfast')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await lightCheck({ browser, base, name: `${name}-lightfast`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });

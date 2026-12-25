@@ -5,7 +5,7 @@ import { apply, arrive, buy, canPay, choose, equip, gain, healAll, heroOf, hollo
 export const SKILL = { flawless: { land: 1, guard: 1, sharp: 1 }, perfect: { land: 1, guard: 1 }, good: { land: 0.88, guard: 0.82 }, twothirds: { land: 0.67, guard: 0.62 }, half: { land: 0.5, guard: 0.45 } };
 // a tighter window costs a player who is not certain: misses grow as the window shrinks
 const chance = (p, w) => (p >= 1 ? 1 : 1 - (1 - p) / w ** 1.6);
-const pressMs = (s, p, w, sharp = 0.5) => (rand(s) < chance(p, w) ? (rand(s) < sharp ? 10 : 60 * w) * (rand(s) < 0.5 ? -1 : 1) : null);
+export const pressMs = (s, p, w, sharp = 0.5) => (rand(s) < chance(p, w) ? (rand(s) < sharp ? 10 : 60 * w) * (rand(s) < 0.5 ? -1 : 1) : null);
 
 export function doHero(D, s, uid, id, target, skill, t) {
   const u = unit(s, uid), a = attackOf(D, u, id), fin = id === 'finisher'; let full = true, done = 0; pay(D, s, uid, id, target);
@@ -65,7 +65,7 @@ export const tallyNew = () => ({ act: 0, guard: 0, watch: 0, think: 0, heroTurns
 const VALUE = { march: 7, bulwark: 5, ring: 6, banner: 4, clap: 6, answer: 5, king: 8, needle: 6, dance: 7, cut: 6, step: 7, vanish: 5, bounty: 5, storm: 8, spark: 6, flare: 7, rain: 6, kindle: 6, frost: 6, wick: 5, suns: 8, pin: 6, wolf: 8, black: 8, snare: 5, howl: 6, last: 6, chase: 6, leech: 7, brand: 6, gift: 5, stand: 8, temper: 6, shatter: 6, star: 8, bells: 6, verdict: 8, grace: 5, aegis: 5, dawn: 6, psalm: 7, mercy: 7, giant: 8, decree: 6, moth: 5, petals: 7, dragon: 8, nova: 7, stag: 5, falcon: 7, fist: 8, lion: 6, angel: 6, stars: 8, purse: 3, key: 4, feather: 7, glass: 3, razor: 3, dice: 3, ringm: 3, satchel: 4, thimble: 4, gum: 5, lantern: 6, apple: 6 };
 const val = (id) => VALUE[id] || 5.5;
 const health = (D, R) => R.party.reduce((a, p) => a + p.hp / maxOf(D, R, p.id), 0) / R.party.length;
-function best(D, R, offer, o) { if (o.want) { const w = offer.find((x) => x.id === o.want); if (w) return w; } offer = offer.filter((x) => x.id !== o.never); if (!offer.length) return null; if (o.luck) return offer[Math.floor(rand(R) * offer.length)]; const v = (x) => val(x.id) + (o.prefer === x.kind ? 6 : 0) + 2.5 * rand(R) - (x.kind === 'supply' ? 3 : 0); return offer.map((x) => [v(x), x]).sort((a, b) => b[0] - a[0])[0][1]; }
+export function best(D, R, offer, o) { if (o.want) { const w = offer.find((x) => x.id === o.want); if (w) return w; } offer = offer.filter((x) => x.id !== o.never); if (!offer.length) return null; if (o.luck) return offer[Math.floor(rand(R) * offer.length)]; const v = (x) => val(x.id) + (o.prefer === x.kind ? 6 : 0) + 2.5 * rand(R) - (x.kind === 'supply' ? 3 : 0); return offer.map((x) => [v(x), x]).sort((a, b) => b[0] - a[0])[0][1]; }
 function settleIn(D, R, x) { const p = heroOf(R, x.hero || D.attacks[x.id].hero), V = (id) => (D.heroes[p.id].start.includes(id) ? 4 : val(id)) + rankIn(D, R, p, id) * 0.8 + (D.attacks[id].kind === 'quick' && p.slots.filter((y) => y && D.attacks[y].kind === 'quick').length < 2 ? 5 : 0), i = p.slots.map((id, k) => [V(id), k]).sort((a, b) => a[0] - b[0])[0]; if (V(x.id) > i[0]) equip(D, R, p.id, x.id, i[1]); }
 function get(D, R, x) { if (!x) return; const r = gain(D, R, x); if (!r.placed && x.kind === 'attack') settleIn(D, R, x); }
 function road(D, R, o) {

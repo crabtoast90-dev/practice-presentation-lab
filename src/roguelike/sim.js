@@ -53,13 +53,13 @@ export const canUse = (D, u, id) => costOf(D, id, u) <= u.focus && bloodOf(D, u,
 export const armoured = (D, f) => !f.crack && !!((D.foes[f.id].armoured && !(D.foes[f.id].opens && (f.stun || f.plan?.charge || f.plan?.big))) || f.ward);
 export const winding = (f) => !!(f.plan?.charge || f.plan?.big);
 export const quickFocus = (D, a, k) => (a.kind !== 'quick' ? 0 : a.at.length === 1 ? D.focus.quick : k >= a.at.length - D.focus.quick ? 1 : 0); // a quick attack builds the same Focus however many presses it has: the last ones carry it
-const mend = (s, h, n) => { if (h.hp <= 0) return 0; const g = Math.min(h.max - h.hp, Math.round(n * s.R.healing)); h.hp += g; if (s.R.spill && s.atk) s.spill += Math.max(0, Math.round(n * s.R.healing) - g); return g; };
+export const mend = (s, h, n) => { if (h.hp <= 0) return 0; const g = Math.min(h.max - h.hp, Math.round(n * s.R.healing)); h.hp += g; if (s.R.spill && s.atk) s.spill += Math.max(0, Math.round(n * s.R.healing) - g); return g; };
 // Focus; for the one who has none, health
 const focus = (D, s, u, n) => { if (D.heroes[u.id].blood) { if (n > 0) mend(s, u, n * D.mech.oathFocus); return 0; } const was = u.focus; u.focus = Math.max(0, Math.min(D.focus.max, u.focus + n)); return u.focus - was; };
 
 // a last boss cannot be taken past half health in one go: he stops there, the fight changes, and the next turn is his
 function turnOver(D, s, f) { f.held = 0; f.stun = f.steady = 0; if (!f.rage) plan(D, s, f); f.next = Math.min(...s.units.filter((x) => x.hp > 0 && x !== f).map((x) => x.next)) - 0.7; }
-function hurt(D, s, u, n) {
+export function hurt(D, s, u, n) {
   const was = u.hp, half = Math.ceil(u.max / 2) - 1; u.hp = Math.max(0, u.hp - n); if (u.side === 'foe' && D.foes[u.id].gate && was > 0 && (u.held || (!u.turned && u.hp <= half))) { u.hp = half; u.turned = 1; u.held = 1; if (!s.atk) turnOver(D, s, u); }
   if (was && !u.hp) { if (u.side === 'hero' && s.feather) { s.feather = false; u.hp = Math.round(u.max * s.R.revive); u.rose = true; } else { if (s.R.fuse && u.side === 'foe' && u.burn) for (const t of alive(s, 'foe')) { t.burn = D.burnTurns; t.burnFor = Math.max(t.burnFor || 0, u.burnFor); (s.fused ??= []).push(t.uid); } u.stun = u.ward = u.burn = 0; if (u.side === 'foe') { s.kills++; if (s.atk) s.atk.kills++; for (const h of alive(s, 'hero')) { if (s.R.killHeal) mend(s, h, s.R.killHeal); if (s.R.killFocus) focus(D, s, h, s.R.killFocus); }
     if (u.prey) { if (s.R.markHeal) for (const h of alive(s, 'hero')) mend(s, h, s.R.markHeal * u.prey); const t = alive(s, 'foe').sort((a, b) => a.hp - b.hp)[0]; if (t) { t.prey = Math.min(D.mech.markMax, t.prey + Math.ceil(u.prey * (s.R.pass ? 1 : 0.5))); s.passed = t.uid; } u.prey = 0; } } } }

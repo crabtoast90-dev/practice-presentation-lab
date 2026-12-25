@@ -383,3 +383,14 @@ One dated line per decision. Lines marked *(my call)* are technical or naming ca
 - The page is a new one, so his scored version stays playable. *(my call)*
 - A fresh reader (another Claude session with screenshots only) said what it could not follow; fixed: the stakes during a fight ("Win +616, Lose −388"), headings on a fight's result, "front" for the outermost planet, crowded numbers on both boards. *(my call)*
 - Tried and taken back: more Energy from the capital and cheaper people make the four resources more even, but then whoever leads at year 45 wins 35% of games instead of 21%. A lead that can be caught matters more. *(my call)*
+
+## Two heroes, the co-op version (2026-12-25)
+- Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
+- The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
+- Each player guards only their own hero. *(my call)*
+- Own attacks for each player; road, Relics and events need both to pick the same. *(my call)*
+- Each hero starts with two attacks, so that there is something to learn in every act without replacing anything. *(my call)*
+- Two different heroes, never the same one twice. *(my call)*
+- A computer partner, so it can be tried alone. *(my call)*
+- Your own presses are judged on your own device, so a slow line never costs you a press. *(my call)*
+- Online play stays switched off until Brian has approved the public service that introduces the two devices. *(my call)*
