@@ -1,5 +1,6 @@
 // Draws Lightfast: figures, lit panes, effects, the two cameras. It knows nothing of the rules; main.js tells it what happened.
 import * as T from 'three';
+import { fine } from './figure/plate.js';
 import { buildScene, TILE, WDIR } from './scene.js';
 import { Post } from './post.js';
 import { Sparks, Shards, Ribbon, Shapes } from './fx.js';
@@ -15,7 +16,7 @@ export const HUE = { breaker: [[1.0, 0.50, 0.10], [1.0, 0.20, 0.03]], bulwark: [
 const RED = [1.0, 0.10, 0.03];
 export class View {
   constructor(canvas, D, { low = false, test = false } = {}) {
-    this.D = D; this.low = low; const R = (this.R = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: test })); canvas.addEventListener('webglcontextlost', (e) => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => location.reload()); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.NoToneMapping; R.info.autoReset = false; R.setClearColor(0x000000, 1);
+    this.D = D; this.low = low; fine.k = low ? 0.55 : 1; const R = (this.R = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: test })); canvas.addEventListener('webglcontextlost', (e) => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => location.reload()); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.NoToneMapping; R.info.autoReset = false; R.setClearColor(0x000000, 1);
     const W = (this.W = buildScene(R, D, { low })); this.S = W.S; this.cam = new T.PerspectiveCamera(36, 1, 0.1, 700); this.cam.layers.enable(1); this.S.traverse((o) => { if (o.isLight) o.layers.enable(1); }); this.make = paints(W); this.kits = {}; this.units = new Map(); this.t = 0;
     this.gowns = { breaker: () => glassCloth(W, '#a80812', '#ff8a1c', '#d99a40', 0.95, { hem: 0.80, sx: 1.5, sy: 0.52 }), bulwark: () => glassCloth(W, '#04604a', '#3ae07a', '#d99a40', 0.85, { hem: 0.62, sx: 1.7, sy: 0.42 }), lamp: () => glassCloth(W, '#3a14d8', '#ff48cc', '#d99a40', 1.0, { hem: 0.55, sx: 0.8, sy: 0.7 }) };
     this.cloth = { breaker: () => glassCloth(W, '#e01a08', '#ffb02e', '#d99a40', 1.0, { hem: 0.70 }), bulwark: () => glassCloth(W, '#035a4a', '#19c474', '#d99a40', 0.75, { hem: 0.80 }), diver: () => glassCloth(W, '#4a0406', '#ff3a08', '#1a1214', 1.15, { hem: 0.45, sx: 0.9, sy: 0.8 }) };

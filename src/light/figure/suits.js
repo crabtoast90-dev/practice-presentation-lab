@@ -1,6 +1,6 @@
 // The figures of Lightfast, built in code. Heroes are saints out of the windows, glass in gold leading; the others are what held the glass: black iron with embers in it.
 import * as T from 'three';
-import { plate, xf } from './plate.js';
+import { plate, xf, cutTo } from './plate.js';
 const pi = Math.PI, V = (x, y, z) => new T.Vector3(x, y, z), lin = (h) => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
 export class Kit {
   constructor() { this.list = []; this.names = []; this.candles = []; }
@@ -16,14 +16,14 @@ export class Kit {
   spawn(material) { const mesh = new T.SkinnedMesh(this.geo, material), bones = {}, list = this.names.map((n) => { const b = new T.Bone(); b.name = n; b.matrixAutoUpdate = false; bones[n] = b; return b; }); mesh.bind(new T.Skeleton(list, list.map(() => new T.Matrix4())), new T.Matrix4()); mesh.frustumCulled = false; mesh.castShadow = true; mesh.receiveShadow = false; const group = new T.Group(); group.add(mesh, ...list); return { group, mesh, bones, candles: this.candles, names: this.names }; }
 }
 const solid = (hex, m, r) => ({ c: lin(hex), m, r, k: 0 }), glass = (a, b, e = 1) => ({ c: lin(a), c2: lin(b), m: 0, r: 0.1, e, k: 1 }), iron = (hex, ember, e = 1, r = 0.5) => ({ c: lin(hex), c2: lin(ember), m: 0.75, r, e, k: 2 }), rose = (a, b, tint, e) => ({ c: lin(a), c2: lin(b), m: 0, r: tint, e, k: 3 }), light = (hex, e) => ({ c: lin(hex), m: 0, r: 1, e, k: 4 });
-const tube = (pts, r, n = 20, s = 7, closed = false) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map((p) => V(...p)), closed), n, r, s, closed);
+const tube = (pts, r, n = 20, s = 7, closed = false, raw = false) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map((p) => V(...p)), closed), raw ? n : cutTo(n, 4), r, raw ? s : cutTo(s, 3), closed);
 // a tube that thins to a point
-function horn(pts, r0, r1, n = 14, s = 7) { const g = tube(pts, 1, n, s), c = new T.CatmullRomCurve3(pts.map((p) => V(...p))), p = g.attributes.position; for (let i = 0; i <= n; i++) { const o = c.getPointAt(i / n), r = r0 + (r1 - r0) * (i / n); for (let j = 0; j <= s; j++) { const k = i * (s + 1) + j; p.setXYZ(k, o.x + (p.getX(k) - o.x) * r, o.y + (p.getY(k) - o.y) * r, o.z + (p.getZ(k) - o.z) * r); } } return g; }
+function horn(pts, r0, r1, n = 14, s = 7) { n = cutTo(n, 4); s = cutTo(s, 3); const g = tube(pts, 1, n, s, false, true), c = new T.CatmullRomCurve3(pts.map((p) => V(...p))), p = g.attributes.position; for (let i = 0; i <= n; i++) { const o = c.getPointAt(i / n), r = r0 + (r1 - r0) * (i / n); for (let j = 0; j <= s; j++) { const k = i * (s + 1) + j; p.setXYZ(k, o.x + (p.getX(k) - o.x) * r, o.y + (p.getY(k) - o.y) * r, o.z + (p.getZ(k) - o.z) * r); } } return g; }
 const at = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => new T.Matrix4().compose(V(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), V(sx, sy, sz));
-const ball = (r, a = 14, b = 10) => new T.SphereGeometry(r, a, b), box = (x, y, z) => new T.BoxGeometry(x, y, z), cyl = (a, b, h, n = 14) => new T.CylinderGeometry(a, b, h, n, 1), torus = (r, t, s = 7, n = 26, arc = 6.2832) => new T.TorusGeometry(r, t, s, n, arc), lathe = (p, n = 28) => new T.LatheGeometry(p.map((q) => new T.Vector2(...q)), n);
+const ball = (r, a = 14, b = 10) => new T.SphereGeometry(r, cutTo(a, 7), cutTo(b, 5)), box = (x, y, z) => new T.BoxGeometry(x, y, z), cyl = (a, b, h, n = 14) => new T.CylinderGeometry(a, b, h, cutTo(n, 6), 1), torus = (r, t, s = 7, n = 26, arc = 6.2832) => new T.TorusGeometry(r, t, cutTo(s, 3), n <= 6 ? n : cutTo(n, 8), arc), lathe = (p, n = 28) => new T.LatheGeometry(p.map((q) => new T.Vector2(...q)), n);
 function blade(len, w, h, o = () => 0, n = 24, y0 = 0) { const p = [], idx = [], R = [[0, 1], [1, 0.25], [1, -0.25], [0, -1], [-1, -0.25], [-1, 0.25]], r = R.length; for (let j = 0; j <= n; j++) { const t = j / n; for (const [a, b] of R) p.push(a * h(t), y0 + t * len, b * w(t) + o(t)); } for (let j = 0; j < n; j++) for (let i = 0; i < r; i++) { const a = j * r + i, b = j * r + ((i + 1) % r); idx.push(a, a + r, b, b, a + r, b + r); } let g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(idx); g = g.toNonIndexed(); g.computeVertexNormals(); const q = g.attributes.position, uv = new Float32Array(q.count * 2); for (let i = 0; i < q.count; i++) { uv[i * 2] = q.getZ(i) * 2.2; uv[i * 2 + 1] = q.getY(i) * 2.2; } g.setAttribute('uv', new T.BufferAttribute(uv, 2)); return g; }
 const flat = (shape, n = 10, k = 2.2) => { const g = new T.ShapeGeometry(shape, n), p = g.attributes.position, uv = []; for (let i = 0; i < p.count; i++) uv.push(p.getX(i) * k, p.getY(i) * k); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); return g; };
-const outline = (shape, r, n = 60, z = 0) => new T.TubeGeometry(new T.CatmullRomCurve3(shape.getSpacedPoints(n).slice(0, -1).map((q) => V(q.x, q.y, z)), true), n, r, 6, true);
+const outline = (shape, r, n = 60, z = 0) => new T.TubeGeometry(new T.CatmullRomCurve3(shape.getSpacedPoints(n).slice(0, -1).map((q) => V(q.x, q.y, z)), true), cutTo(n, 16), r, cutTo(6, 3), true);
 
 // ---- the body the walkers share. L: g1 main glass, g2 second glass, trim metal, mail underneath ----
 function body(K, L) {
