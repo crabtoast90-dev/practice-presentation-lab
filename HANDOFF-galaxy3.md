@@ -17,3 +17,4 @@ Brian scored the second version fun 4.8, look 4.6 and asked for two hours of pol
 - Tuning tried and rejected (72 games): `HUB.energy` 5.5 with `POP.cost` third number 1.45. Energy falls from 32% to 28% of wins, but the leader at year 45 wins 35% instead of 21%, and more Energy is left over.
 - A fresh reader's points still open: Strength and Strike are easily mixed up, the coloured set badges and the map signs are explained only by hovering or in Help.
 - Thin: nothing to spend Energy on late (about 800 left over), the Bastion is hardly built, Shadow wins most.
+- Only Vesper, Boreas and Cinder have clip sounds of their own (`OWN` in `reveal.js`); other clips keep the ambience of the world. The check now fails on a missing file locally too.
