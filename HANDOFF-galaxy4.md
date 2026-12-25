@@ -1,6 +1,6 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
-Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and Brian's, adds 30 worlds and lets the start move. Their words and every call: `DECISIONS.md`, "The open galaxy, fourth version". `galaxy-3.html` and `src/galaxy3/` are scored and stay as they are. Spent $19.12 of $20; no more paid calls.
+Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and Brian's, adds 30 worlds and lets the start move. Their words and every call: `DECISIONS.md`, "The open galaxy, fourth version". `galaxy-3.html` and `src/galaxy3/` are scored and stay as they are. Spent $19.12 of $20, then $6.17 for 22 clips he asked for; no more paid calls.
 
 ## Where things are
 - As in version three (`HANDOFF-galaxy3.md`), in `src/galaxy4/`. New in `data.js`: `PROBES`, `CALLINGS`, `SIX`, `ONES`, `LOOT`. New worlds `hybrids-4.js` with traits in `worlds.js`.
@@ -16,3 +16,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - Tools that open the page must not run while files are edited (the page reloads); use a second port.
 - Thin: `public/` is close to the 1 GB the site may hold.
 - Thin: about 1,400 Energy is left over at the end of computer-played games; the Bastion is hardly built; Light wins least (9% of its games) although it fights as well as the others.
+- 2026-12-25, after Brian's playtest notes: Pathfinders take no orders and are three (`PROBES.path.count`, `flyAlone()`); `wish` in `game.js` stops the years when the world the system waits at can be paid for; Break Away and `EASE` are gone.
+- **Reveals** (`reveal.js`): one timing for every rarity, `plan(w)`: first landing 9.6 s, each further one 7.2 s later, the answer 2.4 s after the last. How many clips: `SHOWN` and `ONCE` in `worlds.js`. Nothing may show the rarity before `told`; the check looks (`--part=reveals`).
+- **Music:** `tools/galaxy4/music.py` writes all of `public/planets/sound/g4/` (parts a to d, endings e1 to e4 by number of landings). The picture follows the music's clock.
+- A test that sets a rumour's `clue` by hand must use 3: 1 and 2 need the ring's place too.

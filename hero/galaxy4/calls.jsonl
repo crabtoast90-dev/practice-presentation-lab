@@ -106,3 +106,48 @@
 {"out": "hero/galaxy4/clips/hush-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip hush-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.7190001010894775}
 {"out": "hero/galaxy4/clips/magnolia-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip magnolia-1, 8 s", "usd": 0.32, "units": "12.8", "secs": 12, "server": 9.727999925613403}
 {"out": "hero/galaxy4/clips/snowmere-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip snowmere-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 12, "server": 8.072999954223633}
+{"out": "hero/galaxy4/stills/eyeball-0", "ep": "google/nano-banana-3/edit", "note": "still eyeball-0", "usd": 0.068538963, "units": "0.068538963", "secs": 16, "server": 14.480999946594238}
+{"out": "hero/galaxy4/stills/io-1", "ep": "google/nano-banana-3/edit", "note": "still io-1", "usd": 0.068369571, "units": "0.068369571", "secs": 16, "server": 13.560999870300293}
+{"out": "hero/galaxy4/stills/thessaly-0", "ep": "google/nano-banana-3/edit", "note": "still thessaly-0", "usd": 0.068701311, "units": "0.068701311", "secs": 16, "server": 13.594000101089478}
+{"out": "hero/galaxy4/stills/rime-1", "ep": "google/nano-banana-3/edit", "note": "still rime-1", "usd": 0.06809076, "units": "0.068090760", "secs": 16, "server": 13.565000057220459}
+{"out": "hero/galaxy4/stills/sahel-1", "ep": "google/nano-banana-3/edit", "note": "still sahel-1", "usd": 0.068187816, "units": "0.068187816", "secs": 16, "server": 13.625999927520752}
+{"out": "hero/galaxy4/stills/amberley-1", "ep": "google/nano-banana-3/edit", "note": "still amberley-1", "usd": 0.068087235, "units": "0.068087235", "secs": 16, "server": 13.580999851226807}
+{"out": "hero/galaxy4/stills/vitrine-0", "ep": "google/nano-banana-3/edit", "note": "still vitrine-0", "usd": 0.083185149, "units": "0.083185149", "secs": 20, "server": 17.396999835968018}
+{"out": "hero/galaxy4/stills/cyan-1", "ep": "google/nano-banana-3/edit", "note": "still cyan-1", "usd": 0.092369886, "units": "0.092369886", "secs": 24, "server": 22.572999954223633}
+{"out": "hero/galaxy4/stills/hollin-0", "ep": "google/nano-banana-3/edit", "note": "still hollin-0", "usd": 0.068378385, "units": "0.068378385", "secs": 12, "server": 10.217999935150146}
+{"out": "hero/galaxy4/stills/tansy-0", "ep": "google/nano-banana-3/edit", "note": "still tansy-0", "usd": 0.076117929, "units": "0.076117929", "secs": 16, "server": 14.752000093460083}
+{"out": "hero/galaxy4/stills/nacre-0", "ep": "google/nano-banana-3/edit", "note": "still nacre-0", "usd": 0.083666886, "units": "0.083666886", "secs": 20, "server": 16.59599995613098}
+{"out": "hero/galaxy4/stills/selene-0", "ep": "google/nano-banana-3/edit", "note": "still selene-0", "usd": 0.079934754, "units": "0.079934754", "secs": 20, "server": 16.141000032424927}
+{"out": "hero/galaxy4/stills/bracken-1", "ep": "google/nano-banana-3/edit", "note": "still bracken-1", "usd": 0.08271753, "units": "0.082717530", "secs": 28, "server": 24.539999961853027}
+{"out": "hero/galaxy4/stills/saffron-0", "ep": "google/nano-banana-3/edit", "note": "still saffron-0", "usd": 0.084536832, "units": "0.084536832", "secs": 28, "server": 24.473000049591064}
+{"out": "hero/galaxy4/stills/maw-0", "ep": "google/nano-banana-3/edit", "note": "still maw-0", "usd": 0.091462887, "units": "0.091462887", "secs": 28, "server": 27.5939998626709}
+{"out": "hero/galaxy4/stills/dewlight-1", "ep": "google/nano-banana-3/edit", "note": "still dewlight-1", "usd": 0.084429195, "units": "0.084429195", "secs": 32, "server": 29.85199999809265}
+{"out": "hero/galaxy4/stills/lodestar-0", "ep": "google/nano-banana-3/edit", "note": "still lodestar-0", "usd": 0.073017522, "units": "0.073017522", "secs": 24, "server": 21.460999965667725}
+{"out": "hero/galaxy4/stills/jove-0", "ep": "google/nano-banana-3/edit", "note": "still jove-0", "usd": 0.068030763, "units": "0.068030763", "secs": 16, "server": 14.08299994468689}
+{"out": "hero/galaxy4/stills/mare-0", "ep": "google/nano-banana-3/edit", "note": "still mare-0", "usd": 0.077771355, "units": "0.077771355", "secs": 20, "server": 19.676000118255615}
+{"out": "hero/galaxy4/stills/titan-0", "ep": "google/nano-banana-3/edit", "note": "still titan-0", "usd": 0.068182524, "units": "0.068182524", "secs": 16, "server": 14.045000076293945}
+{"out": "hero/galaxy4/stills/verdane-0", "ep": "google/nano-banana-3/edit", "note": "still verdane-0", "usd": 0.08453154, "units": "0.084531540", "secs": 28, "server": 25.774999856948853}
+{"out": "hero/galaxy4/clips/io-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip io-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.874000072479248}
+{"out": "hero/galaxy4/clips/bracken-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip bracken-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 7.455000162124634}
+{"out": "hero/galaxy4/clips/eyeball-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip eyeball-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.712000131607056}
+{"out": "hero/galaxy4/clips/rime-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip rime-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.919000148773193}
+{"out": "hero/galaxy4/clips/amberley-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip amberley-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.04200005531311}
+{"out": "hero/galaxy4/clips/sahel-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip sahel-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.914999961853027}
+{"out": "hero/galaxy4/clips/vitrine-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip vitrine-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.947999954223633}
+{"out": "hero/galaxy4/clips/thessaly-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip thessaly-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.766999959945679}
+{"out": "hero/galaxy4/clips/hollin-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip hollin-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 7.741999864578247}
+{"out": "hero/galaxy4/clips/selene-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip selene-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.78600001335144}
+{"out": "hero/galaxy4/clips/nacre-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip nacre-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.204999923706055}
+{"out": "hero/galaxy4/clips/saffron-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip saffron-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.013000011444092}
+{"out": "hero/galaxy4/clips/tansy-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip tansy-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.70799994468689}
+{"out": "hero/galaxy4/clips/dewlight-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip dewlight-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.223999977111816}
+{"out": "hero/galaxy4/clips/maw-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip maw-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 4.275000095367432}
+{"out": "hero/galaxy4/clips/lodestar-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip lodestar-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 4.210999965667725}
+{"out": "hero/galaxy4/clips/verdane-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip verdane-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 7.162999868392944}
+{"out": "hero/galaxy4/clips/jove-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip jove-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.2209999561309814}
+{"out": "hero/galaxy4/clips/mare-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip mare-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 7.355999946594238}
+{"out": "hero/galaxy4/clips/titan-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip titan-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.868000030517578}
+{"out": "hero/galaxy4/stills/cyan-0", "ep": "google/nano-banana-3/edit", "note": "still cyan-0", "usd": 0.09601377, "units": "0.096013770", "secs": 33, "server": 31.639999866485596}
+{"out": "hero/galaxy4/clips/cyan-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cyan-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 12, "server": 8.327000141143799}
+{"out": "hero/galaxy4/stills/corvane-2", "ep": "google/nano-banana-3/edit", "note": "still corvane-2", "usd": 0.06862188, "units": "0.068621880", "secs": 17, "server": 13.483000040054321}
+{"out": "hero/galaxy4/clips/corvane-2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip corvane-2, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 4.766999959945679}

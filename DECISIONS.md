@@ -418,6 +418,23 @@ Built this way:
 - Combined bonuses (Steam) are in `IDEAS.md` only, as he asked.
 - Prestige and Fire a little stronger, Shadow a little weaker than in version three, after computer-played games. *(my call)*
 
+### Brian's playtest notes on the fourth version (2026-12-25)
+- Pathfinders: "We need some sort of bonus for Pathfinder probes, the point of having auto here is that it's not a disadvantage, also just make it so they are always auto and you can't control them for this mode, you can leverage that downside to give them some bonus." They take no orders any more. The bonus is a third Pathfinder *(my call)*; it was measured.
+- "If you are at the location of a planet but can't afford the Energy to buy it, have a button option on the planets menu to alert the player when you have enough Energy (will pause the game when you do)". Built, with a Capture button in the message *(my call)*.
+- "Add at the end of the text here 'You will have (X Energy) on arrival'". Worked out from Energy, yearly income and the years of the flight.
+- Reveals: "Common planets show a clip of one of their traits, Rares show 2 with the rare tier one shown second, legendaries show everything with the rarest last. This should mean every reveal of a trait you are anticipating 'is there going to be another one?!?'". So every reveal opens the same way whatever its rarity, each trait lands on the music, a bar is held after it, and only then comes the next clip or the answer *(my call on the timing)*. The world's rarity is said after the last landing, and every reveal waits for a press.
+- "There is different reveal music for each planet combat type ... if a planet has dual types, there is different music for the dual combination types as well that feels rarer and more special". Sixteen pieces: five elements, ten pairs, the Heart; pairs have two leading voices and a larger ending. Composed in our own code, at no cost *(my call)*.
+- "Only play the special map pre-reveal sequence animation for planets you had rumors/hints/clues about ... that way you can still be surprised by random legendaries on the map." Done. The skull beside an unknown world was a second giveaway, because only legendary worlds are guarded: it now shows only once there was news of that world, while the card of the world still warns before you fly there *(my call)*.
+- "you can make a few more clips for the missing common worlds": 21 clips, so no world is without one.
+- "Hmmm lets just remove Break Away as a mechanic for now". Gone; a fight runs to its end.
+- "remove the mechanic that reduces energy cost when you are losing". Gone for everybody. The difficulty still decides how dearly the rivals pay.
+- "You can get rid of the type symbols (light and shadow here) on these reveal screens, they get in the way of the awesome art." Gone. The rays now flash at the landing and leave *(my call)*; on a phone the answer stands under the text, not over the picture *(my call)*.
+- "this Eclipse art should be the legendary trait, give it another Rare trait". Corvane is a legendary world: The Black Sun is its unique trait, every planet an Echo sets off strikes charged *(my call on the rule)*; its new rare trait is The Racing Dark, with a clip of its own. In version three Corvane stays rare.
+- Chasing is the fastest way to travel: "No change right now as I can just not abuse this, but lets log this as something to solve long term." In `IDEAS.md`.
+- "Food is the only one that shows the per turn on top, the others all have it at the bottom, flip this for food to say total people on top and per turn below". Done.
+- The site's size: "Ok lets do the cloudflare solve then". The clips stay in this repository (`cdn/`) and Cloudflare publishes that folder; he sets up the account, the steps are in `cdn/README.md`.
+- Fixed identities or planets made anew each game: "Log this as an open question for the project". In `IDEAS.md`, with the ways discussed; nothing decided.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

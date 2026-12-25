@@ -2,7 +2,7 @@
 # A job: {"ep": "...", "input": {...}, "out": "hero/galaxy4/x", "note": "what it is", "max": 0.2}   "file:<path>" in the input is sent inline. "max" is the most the call can cost.
 import base64, json, mimetypes, os, sys, threading, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
-LEDGER, STOP, BEFORE = 'hero/galaxy4/calls.jsonl', 20.0, 96.39
+LEDGER, STOP, BEFORE = 'hero/galaxy4/calls.jsonl', 26.12, 96.39   # $19.12 of the first $20, then at most $7 for the common worlds without a clip (Brian, 2026-12-25)
 lock = threading.Lock(); held = [0.0]
 PER_SEC = {'minimax/h3-max-turbo/image-to-video': {'480P': .025, '768P': .04, '1080P': .08}, 'minimax/h3-max/image-to-video': {'768P': .08, '1080P': .16}, 'meta/muse-video-2/image-to-video': {'720p': .08}, 'kling/v4.5-preview/image-to-video': {'480p': .066, '1080p': .246}}
 FLAT = {'google/lyria-3.5': .10}
@@ -65,4 +65,4 @@ def run(j):
 
 with ThreadPoolExecutor(8) as ex:
     for r in ex.map(run, json.load(open(sys.argv[1]))): print(r, flush=True)
-print(f'spent ${spent():.2f} of $20')
+print(f'spent ${spent():.2f} of ${STOP}')

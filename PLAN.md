@@ -249,7 +249,9 @@ All of Kelly's notes on the third version and Brian's from watching, plus more w
 - [x] **I4. Fewer repeats:** 111 worlds instead of 81, no world twice in a game, worlds of the last games come last, a map that turns and other neighbours each time.
 - [x] **I5. Reading it:** rarity on every plate, a log, messages that take you there, home ring in the reveal, reveals that wait and can be watched again, a new end screen.
 - [x] **I6. Check and simulator** of its own, with a part for every way of steering. SHARED: `vite.config.js`, `package.json`, `scripts/check.mjs`.
-- [ ] **I7. Brian and Kelly score it:** fun and look, one decimal each.
+- [x] **I7. Brian's first playtest notes (2026-12-25):** Pathfinders always explore alone and are three; being told when a world can be paid for; what you will have on arrival; reveals that keep the rarity open until the last landing, with music per element; a clip for every world; Break Away and the discount for whoever trails removed; Corvane is legendary; no large signs over the art.
+- [ ] **I9. Clips from Cloudflare:** waits for the `.pages.dev` address from Brian (steps: `cdn/README.md`); then test playing and skipping inside a clip from there, point every page's `./planets/clips/` at it, and take the copies out of `public/`.
+- [ ] **I8. Brian and Kelly score it:** fun and look, one decimal each.
 
 ## The grid fight's new look, Lightfast (Brian, 2026-12-25)
 Can a 3D game like this look good, with the same fight? Page `lightfast.html`; Tidewatch stays at `grid.html`.

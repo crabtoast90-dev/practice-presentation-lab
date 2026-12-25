@@ -2,7 +2,7 @@
 
 The user never edits this file. Claude writes one row per session (a look score only when the session was a scored test, otherwise `-`; and the answer to "Anything annoy you this session?" in the notes); `npm run log-time` fills the three time columns and the totals line.
 
-<!-- time-totals: written by npm run log-time -->All sessions: **2161 min** in total (Claude 1982 min, you 252 min). Time when several sessions ran at once is counted once.
+<!-- time-totals: written by npm run log-time -->All sessions: **2218 min** in total (Claude 2039 min, you 252 min). Time when several sessions ran at once is counted once.
 
 date | session | start time | end time | Claude min | you min | total min | shipped/killed | usage cap hit | fun 1-5 | look 1-5 | notes
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -46,3 +46,4 @@ date | session | start time | end time | Claude min | you min | total min | ship
 2026-12-25 | 37 Two heroes, co-op | - | - | - | - | - | shipped: coop.html, the timed-press roguelike for two players with one hero each, the last beat shared; playable with a computer partner, online play between two devices on after Brian approved the introduction service, tried on the live page; then Kelly's and Brian's first notes: one press on the map, everyone on open ground, two better backdrops, weaker quick attacks, more Focus (Kelly: looks 3.7, fun 4.3); $0 | not asked yet
 2026-12-25 | 38 Strike version L | - | - | - | - | - | shipped: strike.html version L, quick attacks you can read as they come (wind-up into every press, three boxes at once, rising tone, wider window on quick presses, no bar); $0 | not asked yet. Kelly (relayed by Brian): look 3.8, music 4.0, fun 3.
 2026-12-25 | 39 Open galaxy, fourth version | - | - | 90 | 0 | 90 | shipped: galaxy-4.html, all of Kelly's and Brian's notes on version three, 30 new worlds with 52 clips, a map and neighbours that change every game, three kinds of probe, callings for the capital; $19.12 fal | no | - | - | Not yet scored. Annoyed by: asked, not answered yet.
+2026-12-25 | 40 Open galaxy 4, Brian's notes | - | - | 57 | 0 | 57 | shipped: galaxy-4.html after his playtest: three Pathfinders that explore alone, a pause when a world can be paid for, reveals that hide the rarity to the end with music per element, footage for every world, Corvane legendary, no Break Away, no discount for whoever trails; clips ready for Cloudflare; $6.17 fal | no | - | - | Not yet scored. Annoyed by: asked, not answered yet.

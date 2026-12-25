@@ -1142,8 +1142,53 @@ date | service | what | credits | running credits
 2026-12-25 | fal | Open galaxy 4, call 106: clip hush-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $18.60 · fal ~$114.99
 2026-12-25 | fal | Open galaxy 4, call 107: clip magnolia-1, 8 s (minimax/h3-max-turbo/image-to-video) | $0.320 | this test $18.92 · fal ~$115.31
 2026-12-25 | fal | Open galaxy 4, call 108: clip snowmere-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $19.12 · fal ~$115.51
+2026-12-25 | fal | Open galaxy 4, call 109: still eyeball-0 (google/nano-banana-3/edit) | $0.069 | this test $19.19 · fal ~$115.58
+2026-12-25 | fal | Open galaxy 4, call 110: still io-1 (google/nano-banana-3/edit) | $0.068 | this test $19.26 · fal ~$115.65
+2026-12-25 | fal | Open galaxy 4, call 111: still thessaly-0 (google/nano-banana-3/edit) | $0.069 | this test $19.33 · fal ~$115.72
+2026-12-25 | fal | Open galaxy 4, call 112: still rime-1 (google/nano-banana-3/edit) | $0.068 | this test $19.39 · fal ~$115.78
+2026-12-25 | fal | Open galaxy 4, call 113: still sahel-1 (google/nano-banana-3/edit) | $0.068 | this test $19.46 · fal ~$115.85
+2026-12-25 | fal | Open galaxy 4, call 114: still amberley-1 (google/nano-banana-3/edit) | $0.068 | this test $19.53 · fal ~$115.92
+2026-12-25 | fal | Open galaxy 4, call 115: still vitrine-0 (google/nano-banana-3/edit) | $0.083 | this test $19.61 · fal ~$116.00
+2026-12-25 | fal | Open galaxy 4, call 116: still cyan-1 (google/nano-banana-3/edit) | $0.092 | this test $19.71 · fal ~$116.10
+2026-12-25 | fal | Open galaxy 4, call 117: still hollin-0 (google/nano-banana-3/edit) | $0.068 | this test $19.78 · fal ~$116.17
+2026-12-25 | fal | Open galaxy 4, call 118: still tansy-0 (google/nano-banana-3/edit) | $0.076 | this test $19.85 · fal ~$116.24
+2026-12-25 | fal | Open galaxy 4, call 119: still nacre-0 (google/nano-banana-3/edit) | $0.084 | this test $19.93 · fal ~$116.32
+2026-12-25 | fal | Open galaxy 4, call 120: still selene-0 (google/nano-banana-3/edit) | $0.080 | this test $20.01 · fal ~$116.40
+2026-12-25 | fal | Open galaxy 4, call 121: still bracken-1 (google/nano-banana-3/edit) | $0.083 | this test $20.10 · fal ~$116.49
+2026-12-25 | fal | Open galaxy 4, call 122: still saffron-0 (google/nano-banana-3/edit) | $0.085 | this test $20.18 · fal ~$116.57
+2026-12-25 | fal | Open galaxy 4, call 123: still maw-0 (google/nano-banana-3/edit) | $0.091 | this test $20.27 · fal ~$116.66
+2026-12-25 | fal | Open galaxy 4, call 124: still dewlight-1 (google/nano-banana-3/edit) | $0.084 | this test $20.36 · fal ~$116.75
+2026-12-25 | fal | Open galaxy 4, call 125: still lodestar-0 (google/nano-banana-3/edit) | $0.073 | this test $20.43 · fal ~$116.82
+2026-12-25 | fal | Open galaxy 4, call 126: still jove-0 (google/nano-banana-3/edit) | $0.068 | this test $20.50 · fal ~$116.89
+2026-12-25 | fal | Open galaxy 4, call 127: still mare-0 (google/nano-banana-3/edit) | $0.078 | this test $20.58 · fal ~$116.97
+2026-12-25 | fal | Open galaxy 4, call 128: still titan-0 (google/nano-banana-3/edit) | $0.068 | this test $20.64 · fal ~$117.03
+2026-12-25 | fal | Open galaxy 4, call 129: still verdane-0 (google/nano-banana-3/edit) | $0.085 | this test $20.73 · fal ~$117.12
+2026-12-25 | fal | Open galaxy 4, call 130: clip io-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $20.93 · fal ~$117.32
+2026-12-25 | fal | Open galaxy 4, call 131: clip bracken-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $21.13 · fal ~$117.52
+2026-12-25 | fal | Open galaxy 4, call 132: clip eyeball-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $21.33 · fal ~$117.72
+2026-12-25 | fal | Open galaxy 4, call 133: clip rime-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $21.53 · fal ~$117.92
+2026-12-25 | fal | Open galaxy 4, call 134: clip amberley-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $21.73 · fal ~$118.12
+2026-12-25 | fal | Open galaxy 4, call 135: clip sahel-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $21.93 · fal ~$118.32
+2026-12-25 | fal | Open galaxy 4, call 136: clip vitrine-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $22.13 · fal ~$118.52
+2026-12-25 | fal | Open galaxy 4, call 137: clip thessaly-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $22.33 · fal ~$118.72
+2026-12-25 | fal | Open galaxy 4, call 138: clip hollin-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $22.53 · fal ~$118.92
+2026-12-25 | fal | Open galaxy 4, call 139: clip selene-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $22.73 · fal ~$119.12
+2026-12-25 | fal | Open galaxy 4, call 140: clip nacre-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $22.93 · fal ~$119.32
+2026-12-25 | fal | Open galaxy 4, call 141: clip saffron-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.13 · fal ~$119.52
+2026-12-25 | fal | Open galaxy 4, call 142: clip tansy-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.33 · fal ~$119.72
+2026-12-25 | fal | Open galaxy 4, call 143: clip dewlight-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.53 · fal ~$119.92
+2026-12-25 | fal | Open galaxy 4, call 144: clip maw-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.73 · fal ~$120.12
+2026-12-25 | fal | Open galaxy 4, call 145: clip lodestar-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $23.93 · fal ~$120.32
+2026-12-25 | fal | Open galaxy 4, call 146: clip verdane-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.13 · fal ~$120.52
+2026-12-25 | fal | Open galaxy 4, call 147: clip jove-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.33 · fal ~$120.72
+2026-12-25 | fal | Open galaxy 4, call 148: clip mare-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.53 · fal ~$120.92
+2026-12-25 | fal | Open galaxy 4, call 149: clip titan-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $24.73 · fal ~$121.12
+2026-12-25 | fal | Open galaxy 4, call 150: still cyan-0 (google/nano-banana-3/edit) | $0.096 | this test $24.83 · fal ~$121.22
+2026-12-25 | fal | Open galaxy 4, call 151: clip cyan-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.03 · fal ~$121.42
+2026-12-25 | fal | Open galaxy 4, call 152: still corvane-2 (google/nano-banana-3/edit) | $0.069 | this test $25.09 · fal ~$121.48
+2026-12-25 | fal | Open galaxy 4, call 153: clip corvane-2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.29 · fal ~$121.68
 
-**The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, no call over $2; like the third version it is only in the running figure beside each call.
+**The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
 **The open galaxy, third version (2026-12-25):** fal $28.37 of its own $30 cap, no call over $2; it is not part of the older totals below, only of the running figure beside each call.
 
