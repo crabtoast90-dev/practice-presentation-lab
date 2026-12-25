@@ -7,7 +7,7 @@ export function rand(state) {
 }
 export const createFight = (D, seed = D.seed) => ({ rng: seed, hero: D.hero.hp, enemy: D.enemy.hp, turn: 0, over: null, ...(D.levels ? { energy: 0, part: 0 } : D.floors ? { energy: 0, part: 0 } : D.power ? { energy: 0 } : D.parts ? { energy: D.startEnergy, part: 0 } : {}), ...(D.chain ? { chain: 0, mark: D.enemy.hp } : {}) });
 // Version F fights by its own rules: a tougher enemy, and energy that makes every hit stronger.
-export const rulesFor = (D, version) => ('FGHIJK'.includes(version) ? { ...D, ...D.flow2[version].rules, hero: { ...D.hero, ...D.flow2[version].rules.hero }, enemy: { ...D.enemy, ...D.flow2[version].rules.enemy } } : D);
+export const rulesFor = (D, version) => ('FGHIJKL'.includes(version) ? { ...D, ...D.flow2[version].rules, hero: { ...D.hero, ...D.flow2[version].rules.hero }, enemy: { ...D.enemy, ...D.flow2[version].rules.enemy } } : D);
 // Version G: her health is six bars. An ordinary combo chips the one in play; the big combo's last blow takes the rest of it.
 function partDamage(D, state, id, big) {
   const size = D.enemy.hp / D.parts, line = D.chain ? Math.max(0, state.mark - size) : size * (D.parts - 1 - state.part), /* what the next drop leaves */ floor = line + (big ? 1 : size * D.chipFloor); let left = state.enemy;
@@ -16,10 +16,12 @@ function partDamage(D, state, id, big) {
 export const damageOf = (D, state, id, big = false) => D.parts ? partDamage(D, state, id, big) : D.combos[id].damage.map((d) => (D.levels ? Math.round(d * D.levels[state.part].power * (big ? D.big : 1)) : D.power ? Math.round(d * D.power[state.energy] * (big ? D.big : 1)) : d));
 
 // One press: how far it was from the perfect moment, in ms (negative = early, null = no press).
-export function judge(D, ms) {
+// wide = how much wider than usual this press's window is (version L: a press hard on the heels of the last)
+export const windowOf = (D, id, k) => { const b = D.combos[id].beats; return D.press.fastMs && k && (b[k] - b[k - 1]) * D.beatMs < D.press.fastMs ? D.press.fastWide : 1; };
+export function judge(D, ms, wide = 1) {
   if (ms === null || ms === undefined) return 'missed';
-  if (Math.abs(ms) <= D.press.perfectMs) return 'perfect';
-  if (Math.abs(ms) <= D.press.halfWindowMs) return 'good';
+  if (Math.abs(ms) <= D.press.perfectMs * wide) return 'perfect';
+  if (Math.abs(ms) <= D.press.halfWindowMs * wide) return 'good';
   return ms < 0 ? 'early' : 'late';
 }
 export const landed = (v) => v === 'perfect' || v === 'good';
@@ -32,7 +34,7 @@ export function resolveCombo(D, state, id, presses, big = false) {
   const verdicts = [];
   let total = 0, left = state.enemy;
   for (let k = 0; k < dmg.length; k++) {
-    const v = judge(D, presses[k]);
+    const v = judge(D, presses[k], windowOf(D, id, k));
     verdicts.push(v);
     if (!landed(v)) break;
     total += dmg[k]; left = Math.max(floorOf(D, state, big && k === dmg.length - 1 ? 1 : 0), left - dmg[k]);

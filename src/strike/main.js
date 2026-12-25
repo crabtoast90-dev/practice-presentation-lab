@@ -1,7 +1,7 @@
 // Strike test: the fight's flow. Reads presses, asks the rules (sim.js) for every verdict, tells the picture (view.js) and
 // the sound (audio.js). Version A plays the band and the effects side by side. Version B ties them together with four ideas.
 import { STRIKE as D } from './data.js';
-import { createFight, judge, landed, resolveCombo, enemyTurn, rulesFor, damageOf, streakMove, floorOf } from './sim.js';
+import { createFight, judge, windowOf, landed, resolveCombo, enemyTurn, rulesFor, damageOf, streakMove, floorOf } from './sim.js';
 import { createAudio } from './audio.js';
 import { createView } from './view.js';
 import { createFlow } from './flow.js';
@@ -18,15 +18,15 @@ import { createLane } from './lane.js';
 const Q = new URLSearchParams(location.search), TEST = Q.has('test'), $ = (id) => document.getElementById(id);
 let virtual = 0, pausedAt = null, pausedFor = 0, frameMs = 1000 / 60;
 const now = () => (TEST ? virtual : (pausedAt ?? performance.now()) - pausedFor);      // ms; stops while the page is hidden
-const isH = () => 'HIJK'.includes(version), fins = () => version === 'K', auto = () => version === 'J' || fins(), chart = () => D.flow2[version]; /* fins = version K: energy sets off the finishers */ // I = H plus the drop streak; J = I, but the game deals the combos (chart.js)
+const isH = () => 'HIJKL'.includes(version), fins = () => 'KL'.includes(version), reads = () => version === 'L', auto = () => version === 'J' || fins(), chart = () => D.flow2[version]; /* fins = version K: energy sets off the finishers; reads = version L: K, but the attack itself shows when to press, and there is no lane */ // I = H plus the drop streak; J = I, but the game deals the combos (chart.js)
 const P = createPolish(Q, isH);                                          // version H's switches; all off in every other version
 const A = createAudio(D, { silent: TEST, clock: now, P });
-const V = createView(D, now, P), flow = createFlow(D, A, now), long = createLongSong(D, A, now), straight = createStraightSong(D, A, now), polished = createPolishedSong(D, A, now, P), streaky = createPolishedSong(D, A, now, P, 'I'), nonstop = createPolishedSong(D, A, now, P, 'J'), twofold = createPolishedSong(D, A, now, P, 'K'); let W = flow; // W = the music rules in force: flow for versions C to E, long for F, straight for G
+const V = createView(D, now, P), flow = createFlow(D, A, now), long = createLongSong(D, A, now), straight = createStraightSong(D, A, now), polished = createPolishedSong(D, A, now, P), streaky = createPolishedSong(D, A, now, P, 'I'), nonstop = createPolishedSong(D, A, now, P, 'J'), twofold = createPolishedSong(D, A, now, P, 'K'), clearer = createPolishedSong(D, A, now, P, 'L'); let W = flow; // W = the music rules in force: flow for versions C to E, long for F, straight for G
 const on = Object.fromEntries(D.ideas.map((i) => [i.id, true]));
 const asked = Q.get('ideas'); if (asked !== null) for (const i of D.ideas) on[i.id] = asked.split(',').includes(i.id);
 let version = D.versions.some(([v]) => v === Q.get('v')) ? Q.get('v') : asked !== null ? 'B' : D.startOn;
 let tag = Q.has('tag'); // version D: a partner takes every other turn
-const flows = () => 'CDEFGHIJK'.includes(version), own = () => 'DEFGHIJK'.includes(version), through = () => 'GHIJK'.includes(version); // own = her electronic song
+const flows = () => 'CDEFGHIJKL'.includes(version), own = () => 'DEFGHIJKL'.includes(version), through = () => 'GHIJKL'.includes(version); // own = her electronic song
 let active = null; // a combo keeps the ideas it started with; a button pressed meanwhile counts from the next one
 const idea = (id) => version === 'B' && (active || on)[id];
 const onTheBeat = () => flows() || idea('beat');
@@ -56,11 +56,11 @@ async function start(id, entry = null) { // entry = version J: this attack's pla
   else if (c.synced) { // wait for the next beat when the music jumps to a fresh bar anyway (ideas 2 and 4), else for the next bar
     const barAt = A.nextBar(A.toAudio(now()) + D.flow.startLeadMs / 1000, idea('build') || idea('motif') ? 1 : D.beatsPerBar); c.t0 = A.toHeard(barAt); c.barAt = barAt;
   } else c.t0 = now() + D.flow.plainLeadMs;
-  c.damage = damageOf(G, fight, id, c.big); if (fins()) { c.drop = !!entry.big; c.fires = fires(entry); c.big = c.drop || c.fires; seen[id] = (seen[id] || 0) + 1; } // big = it rides a build: the song's own, or a finisher's
-  c.times = c.synced ? def.beats.map((b) => c.t0 + b * D.beatMs) : def.plainMs.map((m) => c.t0 + m);
+  c.damage = damageOf(G, fight, id, c.big); if (fins()) { c.drop = !!entry.big; c.fires = fires(entry); c.big = c.drop || c.fires; c.tier = moveNow(); seen[id] = (seen[id] || 0) + 1; } // big = it rides a build: the song's own, or a finisher's
+  c.times = c.synced ? def.beats.map((b) => c.t0 + b * D.beatMs) : def.plainMs.map((m) => c.t0 + m); c.wide = c.times.map((_, k) => windowOf(G, id, k));
   log.combos.push({ id, big: fins() ? c.drop : c.big, fires: c.fires, first: fight.turn === 0, version, by: W.who, ideas: { ...on }, synced: c.synced, t0: c.t0, times: c.times, song: A.songAt(A.toAudio(c.t0)), presses: c.presses, verdicts: c.verdicts });
   A.play('swing', { gain: 0.35 });
-  const cutAt = c.times[0] - 640 - 1800, cut = () => V.cutIn(id, flows() ? Math.max(560, Math.min(1800, c.times[0] - now() - 640)) : Math.min(1150, c.times[0] - now() - 420)); if (fins()) { if (c.big && c.times[0] - now() > 1500) V.cutIn(id, Math.min(1500, c.times[0] - now() - 640), c.fires ? moveNow() : 0); } else if (entry && !entry.big && met.has(id)) { /* version J: a move's cut-in shows the first time you meet it, and for every drop */ } else if (cutAt > now() + 200) until(cutAt).then(() => mine === session && !c.ended && cut()); else cut(); /* round 2: the cut-in lasts until the first square */ met.add(id); V.begin(id, flows() ? now() : c.t0, c.times, entry && def.beats);
+  const cutAt = c.times[0] - 640 - 1800, cut = () => V.cutIn(id, flows() ? Math.max(560, Math.min(1800, c.times[0] - now() - 640)) : Math.min(1150, c.times[0] - now() - 420)); if (fins()) { if (c.big && c.times[0] - now() > 1500) V.cutIn(id, Math.min(1500, c.times[0] - now() - 640), c.fires ? moveNow() : 0); } else if (entry && !entry.big && met.has(id)) { /* version J: a move's cut-in shows the first time you meet it, and for every drop */ } else if (cutAt > now() + 200) until(cutAt).then(() => mine === session && !c.ended && cut()); else cut(); /* round 2: the cut-in lasts until the first square */ met.add(id); V.begin(id, flows() ? now() : c.t0, c.times, entry && def.beats, reads() && { ...chart().cue, wide: c.wide, big: c.big }); windup(c);
   if (c.big) V.ride(now(), c.times.at(-1), c.fires ? moveNow() : 0);
   if (flows()) W.start(c, c.damage.reduce((a, b) => a + b) >= fight.enemy);
   else if (idea('build')) {
@@ -97,12 +97,17 @@ function press(t) {
   const c = combo; if (phase !== 'combo' || !c || pausedAt !== null) return;
   if (c.ended) { if (c.verdicts[c.k] === 'missed' && !c.told && t - c.times[c.k] < 260) { c.told = true; V.word('Late'); } return; } // tell a near miss from no press
   const k = c.k, ms = Math.round((t - c.times[k]) * 10) / 10;
-  if (t < c.times[0] - D.press.squareLeadMs || (!flows() && t - c.t0 < D.press.ignoreBeforeMs) || t - c.last < D.press.bounceMs) return;
-  const v = judge(D, ms); c.presses[k] = ms; c.verdicts[k] = v; log.presses.push({ k, ms, v, t, combo: log.combos.length - 1 });
+  if (t < c.times[0] - D.press.squareLeadMs || (!flows() && t - c.t0 < D.press.ignoreBeforeMs) || t - c.last < G.press.bounceMs) return;
+  const v = judge(G, ms, c.wide[k]); c.presses[k] = ms; c.verdicts[k] = v; log.presses.push({ k, ms, v, t, combo: log.combos.length - 1 });
   if (landed(v)) hit(c, k, v, t); else fail(c, k, v);
 }
+// version L: the tone that climbs through the wind-up and peaks on the press. It starts when her body starts to coil (windupFor in view.js)
+function windup(c) {
+  c.hush?.(); c.hush = null; if (!reads() || c.ended || c.k >= c.times.length) return; const X = chart().cue, k = c.k, at = c.times[k], prev = k ? Math.max(c.last, c.times[k - 1]) : now(), gap = at - prev, from = k ? prev + Math.min(X.holdMs, gap * X.holdPart) : at - Math.min(X.first, gap * 0.6), low = X.rise.from + X.rise.step * k, held = W.noteAt(at); let m = low; while (!held.some((x) => (x - m) % 12 === 0)) m++;
+  c.hush = A.windup(from, at, m, X.rise.gain);
+}
 function hit(c, k, v, t) {
-  const n = c.def.beats.length, fin = k === n - 1; c.last = t; c.k = k + 1;
+  const n = c.def.beats.length, fin = k === n - 1; c.last = t; c.k = k + 1; windup(c);
   // 1. sound first, straight away: the blow itself never waits for anything
   const tone = W.kit ? W.kit.body : idea('notes') ? 0.8 : flows() ? D.flow2.blow : 1;
   A.play('impact' + (1 + (k % 3)), { gain: (0.55 + 0.1 * k) * tone, pan: 0.15, own: true }); A.play('palm', { gain: 0.55 * tone, pan: 0.15, own: true });
@@ -127,7 +132,7 @@ function hit(c, k, v, t) {
   if (fin) { c.ended = true; c.done(); }
 }
 function fail(c, k, v) {
-  c.ended = true; A.cancel(); const hush = P.on('mix') ? D.polish.mix.miss : 1; A.play('swing', { gain: 0.8 * hush }); A.play('flinch', { gain: 0.7 * hush });
+  c.ended = true; c.hush?.(); A.cancel(); const hush = P.on('mix') ? D.polish.mix.miss : 1; A.play('swing', { gain: 0.8 * hush }); A.play('flinch', { gain: 0.7 * hush });
   if (fins()) lane.flash('miss'); if (flows()) { W.fail(shown <= 0); mood(); }
   if (idea('build')) { A.play('stop', { gain: 0.55 }); A.mix(S.afterMiss, 0, 0.03); }
   V.miss(k, v === 'early' ? 'Early' : v === 'late' ? 'Late' : 'Missed'); c.done();
@@ -233,8 +238,8 @@ const looks = () => V.setLook(own() && !W.who ? D.looks.neon : null, version ===
 async function restart() {
   if (!A.ownReady(version)) { phase = 'loading'; controls(); $('hint').textContent = own() ? 'Loading her track' : 'Loading the song'; $('hint').classList.add('on'); const mine = ++session, tell = through() && setInterval(() => { $('hint').textContent = `Loading her song ${Math.round(100 * A.songIn)}%`; }, 100); const ok = await A.loadOwn(version).then(() => true, (e) => { console.warn(e.message); return false; }); clearInterval(tell); if (mine !== session) return; hint('');
     if (!ok) { A.stopSong(); phase = 'over'; controls(); $('hint').textContent = 'The song did not load. Press the button to try again.'; $('hint').classList.add('on'); return; } }
-  polished.quiet(); streaky.quiet(); nonstop.quiet(); twofold.quiet(); session++; dealt = heard = null; met.clear(); seen = {}; lane.clear(); for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
-  G = rulesFor(D, version); W = version === 'F' ? long : version === 'G' ? straight : version === 'H' ? polished : version === 'I' ? streaky : version === 'J' ? nonstop : version === 'K' ? twofold : flow; P.apply(); fight = createFight(G); if (G.chain) fight.chain = Math.min(4, Math.max(0, +Q.get('streak') || 0)); /* ?streak=4: start as if four drops were landed, to see a move sooner */ shown = G.enemy.hp; V.unride(); V.reset(); V.notches(G.parts || 0, G.floors); V.streak(G.chain ? fight.chain : G.levels ? 0 : null, false, !!G.levels); bars(); hint('');
+  polished.quiet(); streaky.quiet(); nonstop.quiet(); twofold.quiet(); clearer.quiet(); combo?.hush?.(); session++; dealt = heard = null; met.clear(); seen = {}; lane.clear(); for (const w of waits) w.res(); waits = []; A.cancel(); combo?.done?.(); combo = null; choruses = 0; active = null;
+  G = rulesFor(D, version); W = version === 'F' ? long : version === 'G' ? straight : version === 'H' ? polished : version === 'I' ? streaky : version === 'J' ? nonstop : version === 'K' ? twofold : version === 'L' ? clearer : flow; P.apply(); fight = createFight(G); if (G.chain) fight.chain = Math.min(4, Math.max(0, +Q.get('streak') || 0)); /* ?streak=4: start as if four drops were landed, to see a move sooner */ shown = G.enemy.hp; V.unride(); V.reset(); V.notches(G.parts || 0, G.floors); V.streak(G.chain ? fight.chain : G.levels ? 0 : null, false, !!G.levels); bars(); hint('');
   W.reset(flows() ? version : null); looks(); mood(); bars();
   const lead = flows() ? W.open() : 0; if (lead) { phase = 'count'; controls(); const mine = session; V.count?.(lead); await sleep(lead); if (mine !== session) return; } else if (!flows()) A.playFrom(0, A.now() + 0.05), A.mix(idea('build') ? { ...S.between, melody: 0 } : S.full, 0, 0.02);
   phase = auto() ? 'deal' : 'choose'; if (auto()) upcoming(chart().fromBar); foughtAt = now(); hud.start(); controls();
@@ -243,12 +248,12 @@ async function restart() {
 // ---- controls
 const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
 const hud = createHud(D, P, { touch, quiet: Q.has('noguide') }); let foughtAt = 0;
-const howTo = () => { $('how').textContent = fins() ? `Diamonds travel to the mark. ${touch ? 'Tap anywhere' : 'Press the Space bar'} as each one arrives. Finished combos fill your energy, and full energy sets off a finisher. Land all four before the song ends.` : auto() ? `The game picks each move. ${touch ? 'Tap anywhere' : 'Press the Space bar'} each time the two squares meet. The song plays once: win before it ends.` : `Pick a combo, then ${touch ? 'tap anywhere' : 'press the Space bar'} each time the two squares meet. A missed press ends the combo.`; }; howTo();
+const howTo = () => { $('how').textContent = reads() ? `The game picks each attack. ${touch ? 'Tap anywhere' : 'Press the Space bar'} as each box closes. Several boxes on screen means quick blows are coming. Finished combos fill your energy, and full energy sets off a finisher. Land all four before the song ends.` : fins() ? `Diamonds travel to the mark. ${touch ? 'Tap anywhere' : 'Press the Space bar'} as each one arrives. Finished combos fill your energy, and full energy sets off a finisher. Land all four before the song ends.` : auto() ? `The game picks each move. ${touch ? 'Tap anywhere' : 'Press the Space bar'} each time the two squares meet. The song plays once: win before it ends.` : `Pick a combo, then ${touch ? 'tap anywhere' : 'press the Space bar'} each time the two squares meet. A missed press ends the combo.`; }; howTo(); if (Q.has('bare')) document.body.classList.add('bare'); /* no boxes: can the moment be read off her body alone? */
 function hint(kind) { const h = $('hint'), on = kind === 'press' || kind === 'big'; h.classList.toggle('on', on); h.textContent = kind === 'big' ? 'Ride the build' : kind === 'press' ? (touch ? 'Tap when the squares meet' : 'Space when the squares meet') : h.textContent; if (kind === 'press' && log.combos.length > 3) h.classList.remove('on'); }
 function controls() {
   P.apply();
   for (const b of $('ver').children) b.setAttribute('aria-pressed', b.dataset.v === version);
-  $('ideas').hidden = version !== 'B' && version !== 'A'; $('ideas').classList.toggle('off', version === 'A'); $('extra').hidden = !flows(); if (phase !== 'over') $('card').hidden = true; document.body.classList.toggle('vJ', auto()); document.body.classList.toggle('vK', fins()); { const up = fins() && Q.get('lane') !== 'low'; if (document.body.classList.contains('laneUp') !== up) { document.body.classList.toggle('laneUp', up); V.layout(); } } /* the lane over their heads (Brian), or ?lane=low where it was */ howTo(); $('energy').querySelector('span').textContent = version === 'J' ? 'Power' : 'Energy'; $('note').textContent = through() ? 'Fill your energy, then ride the build to the drop.' : version === 'F' ? 'Energy makes you hit harder. A miss costs a level.' : version === 'E' ? 'Every finished combo lifts the song. A miss costs a step.' : version === 'C' ? 'The song never stops. Each hit plays along with it.' : tag ? 'Same song. Your partner brings their own band into it.' : 'The combo is the build-up. The finisher is the drop.'; $('tag').hidden = version !== 'D'; $('tag').setAttribute('aria-pressed', tag); for (const b of $('ideas').children) b.setAttribute('aria-pressed', on[b.dataset.i]);
+  $('ideas').hidden = version !== 'B' && version !== 'A'; $('ideas').classList.toggle('off', version === 'A'); $('extra').hidden = !flows(); if (phase !== 'over') $('card').hidden = true; document.body.classList.toggle('vJ', auto()); document.body.classList.toggle('vK', fins()); document.body.classList.toggle('vL', reads()); { const up = fins() && Q.get('lane') !== 'low'; if (document.body.classList.contains('laneUp') !== up) { document.body.classList.toggle('laneUp', up); V.layout(); } } /* the lane over their heads (Brian), or ?lane=low where it was */ howTo(); $('energy').querySelector('span').textContent = version === 'J' ? 'Power' : 'Energy'; $('note').textContent = through() ? 'Fill your energy, then ride the build to the drop.' : version === 'F' ? 'Energy makes you hit harder. A miss costs a level.' : version === 'E' ? 'Every finished combo lifts the song. A miss costs a step.' : version === 'C' ? 'The song never stops. Each hit plays along with it.' : tag ? 'Same song. Your partner brings their own band into it.' : 'The combo is the build-up. The finisher is the drop.'; $('tag').hidden = version !== 'D'; $('tag').setAttribute('aria-pressed', tag); for (const b of $('ideas').children) b.setAttribute('aria-pressed', on[b.dataset.i]);
   $('mute').textContent = A.muted ? 'Sound off' : 'Sound on';
   const p = $('pick'), mode = phase === 'over' ? 'over' : 'choose';
   if (p.dataset.mode !== mode) { p.dataset.mode = mode; p.innerHTML = mode === 'over' ? '<button class="cond again" data-again>Fight again</button>' : Object.entries(D.combos).map(([id, c], i) => { const n = c.beats, w = n.at(-1); return `<button class="cond ${id}" data-c="${id}"><kbd>${i + 1}</kbd>${c.name}<div class="r">${n.map((b) => `<i style="left:${8 + (84 * (b - n[0])) / (w - n[0])}%"></i>`).join('')}</div></button>`; }).join(''); }
@@ -261,7 +266,7 @@ $('ver').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.da
 $('ideas').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.i; on[id] = !on[id]; if (id === 'build' && phase === 'choose' && version === 'B') A.mix(on.build ? S.between : S.full, 0, 0.05); controls(); };
 // A to F are finished rounds of the test: off the picker (Brian, 2026-12-23), still there by link (?v=D, or ?old for all of them)
 const OLD = Q.has('old') || !through();
-$('ver').innerHTML = D.versions.filter(([v]) => OLD || 'IJK'.includes(v) || v === version).map(([v, n]) => `<button data-v="${v}" class="cond">${v}<small>${n}</small></button>`).join('');
+$('ver').innerHTML = D.versions.filter(([v]) => OLD || 'JKL'.includes(v) || v === version).map(([v, n]) => `<button data-v="${v}" class="cond">${v}<small>${n}</small></button>`).join('');
 $('tag').onclick = () => { tag = !tag; controls(); bars(); }; // counts from the end of this turn
 // version H's switches: a small panel, one line each
 P.changed(() => { $('polishB').hidden = !isH(); $('polishB').textContent = `Polish ${P.count()}/${P.list.length}`; if (!isH()) $('polish').hidden = true; for (const b of $('polish').querySelectorAll('[data-p]')) b.setAttribute('aria-pressed', P.get(b.dataset.p)); });
@@ -288,9 +293,9 @@ let calmAt = 0, lastStep = 0;
 function step(dt) {
   A.sync(); const t = now(); if (flows() && phase !== 'gate') W.tick(); if (!TEST && t - lastStep > 40) calmAt = t + 2 * D.press.graceTapMs; lastStep = t;
   // a miss is only declared once a press made in time must have arrived: a short grace, and never right after a stuck frame
-  const c = combo; if (phase === 'combo' && c && !c.ended && t >= calmAt && t > c.times[c.k] + D.press.halfWindowMs + (TEST ? 0 : touch ? D.press.graceTapMs : D.press.graceKeyMs)) { c.presses[c.k] = null; c.verdicts[c.k] = 'missed'; log.presses.push({ k: c.k, ms: null, v: 'missed', t, combo: log.combos.length - 1 }); fail(c, c.k, 'missed'); }
+  const c = combo; if (phase === 'combo' && c && !c.ended && t >= calmAt && t > c.times[c.k] + D.press.halfWindowMs * c.wide[c.k] + (TEST ? 0 : touch ? D.press.graceTapMs : D.press.graceKeyMs)) { c.presses[c.k] = null; c.verdicts[c.k] = 'missed'; log.presses.push({ k: c.k, ms: null, v: 'missed', t, combo: log.combos.length - 1 }); fail(c, c.k, 'missed'); }
   for (const w of [...waits]) { w.each?.(); if (t >= w.t) { waits.splice(waits.indexOf(w), 1); w.res(); } }
-  if (phase === 'deal') deal(t); strip(t); $('lane').hidden = !fins() || !['deal', 'combo'].includes(phase); if (!$('lane').hidden) { const b = W.barAt(t + (TEST ? 0 : frameMs * D.press.lookAheadFrames)); const it = laneItems(b); lane.draw(it, b, V.tall || innerHeight < 480, !V.tall && document.body.classList.contains('laneUp')); $('lane').classList.toggle('away', V.encore.on && !it.some((x) => x.bar > b && x.bar - b < 2)); }
+  if (phase === 'deal') deal(t); strip(t); $('lane').hidden = !fins() || reads() || !['deal', 'combo'].includes(phase); if (!$('lane').hidden) { const b = W.barAt(t + (TEST ? 0 : frameMs * D.press.lookAheadFrames)); const it = laneItems(b); lane.draw(it, b, V.tall || innerHeight < 480, !V.tall && document.body.classList.contains('laneUp')); $('lane').classList.toggle('away', V.encore.on && !it.some((x) => x.bar > b && x.bar - b < 2)); }
   if (through()) { for (const b of $('pick').querySelectorAll('[data-c]')) b.classList.toggle('ride', phase === 'choose' && W.bigNow(b.dataset.c, t)); }
   hud.frame({ version, phase, t, t0: foughtAt, combo, energy: W.energy, need: auto() ? 0 : W.steps, drop: fins() ? rideLeft(t) : W.toDrop?.(t) ?? null, fin: fins() && (combo?.entry && !combo.ended ? combo.fires : dealt && fires(dealt)) ? D.encore[moveNow()]?.name : '', wears: W.wears, heard: !!heard && phase === 'deal' && !!dealt && W.barAt(t) >= heard.from - 0.1, level: fight.part, chain: fight.chain, beat: isH() ? A.songAt(A.toAudio(t)) : 0, square: V.square, tall: V.tall, bigNow: through() && phase === 'choose' && ['three', 'five'].some((id) => W.bigNow(id, t)) });
   V.frame(dt, TEST ? 0 : frameMs * D.press.lookAheadFrames, onTheBeat() && !['gate', 'opening', 'loading'].includes(phase) ? A.songAt(A.toAudio(t)) : null, own() && W.high);
@@ -298,10 +303,17 @@ function step(dt) {
 // version J: the rhythm of the attack now running, or of the one coming next, drawn to scale: the wider the gap, the longer the wait
 const rideLeft = (t) => { const e = combo?.entry && !combo.ended ? combo.entry : dealt; return e && (e.big || (combo?.entry === e ? combo.fires : fires(e))) ? (e.end - W.barAt(t)) * 4 : null; }; // version K: beats to the drop or finisher she is about to ride
 let stripId = null; function strip(t) {
-  const el = $('deal'), live = combo?.entry && !combo.ended ? combo : null, e = version === 'J' && ['deal', 'combo'].includes(phase) && !V.encore.on ? live?.entry || dealt : null; el.hidden = !e; if (!e) { stripId = null; return; }
+  const el = $('deal'), live = combo?.entry && !combo.ended ? combo : null, e = (version === 'J' || reads()) && ['deal', 'combo'].includes(phase) && !V.encore.on ? live?.entry || dealt : null; el.hidden = !e; if (!e) { stripId = null; return; }
+  if (reads()) { rhythm(el, e, live, t); return; }
   const def = G.combos[e.id], b0 = def.beats[0], X = V.tall ? 17 : 24, key = `${e.end}${live ? 'now' : 'next'}`;
   if (key !== stripId) { stripId = key; el.className = `cond${live ? ' live' : ''}${e.big ? ' big' : ''}`; el.innerHTML = `<small>${live ? (e.big ? 'Drop' : 'Now') : 'Next'}</small><b>${def.name}</b><div class="r" style="width:${(def.beats.at(-1) - b0) * X + 20}px">${def.beats.map((b) => `<i style="left:${(b - b0) * X}px"></i>`).join('')}<u></u></div>`; }
   if (live) { const at = (t - live.t0) / D.beatMs - b0, u = el.querySelector('u'); u.style.opacity = at < -1 ? 0 : 1; u.style.transform = `translateX(${(Math.max(0, at) * X).toFixed(1)}px)`; el.querySelectorAll('i').forEach((i, k) => i.classList.toggle('hit', k < live.k)); }
+}
+// version L: a small still line of marks, spaced like the presses. Nothing travels along it, so there is nothing to play from; while the song plays a new rhythm to her, each mark lights as it sounds
+function rhythm(el, e, live, t) {
+  const def = G.combos[e.id], n = def.beats.length, f = live ? live.fires : fires(e), at = W.barAt(t), hear = !live && heard && at >= heard.from - 0.1, X = innerHeight < 480 ? 20 : V.tall ? 16 : 28, key = `${e.end}${f}${!!live}${!!hear}`;
+  if (key !== stripId) { stripId = key; el.className = `cond${live ? ' live' : ''}${f ? ' fin' : e.big ? ' big' : ''}`; el.innerHTML = `<small>${hear ? 'Listen' : live ? 'Now' : 'Next'}</small><b>${f ? D.encore[live ? live.tier : moveNow()].name : e.big ? 'Drop' : def.name}</b><div class="r" style="width:${(def.beats[n - 1] - def.beats[0]) * X + 20}px">${def.beats.map((b) => `<i style="left:${(b - def.beats[0]) * X}px"></i>`).join('')}</div>`; }
+  el.querySelectorAll('i').forEach((m, k) => { m.classList.toggle('hit', !!live && k < live.k); m.classList.toggle('call', !!hear && at >= heard.from + heard.beats[k] / 4 && at < heard.from + heard.beats[k] / 4 + 0.09); });
 }
 let lastT = 0;
 // version H: a phone can take the sound away in the middle of a fight (a call, another app). The fight then waits, and your next tap brings both back

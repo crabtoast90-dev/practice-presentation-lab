@@ -76,7 +76,7 @@ export const STRIKE = {
   },
 
   // ---- round 2 (versions C and D): attacks that stay inside the music. Rules in flow.js.
-  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished'], ['I', 'Drop streak'], ['J', 'Non-stop'], ['K', 'Finishers']], startOn: 'K',
+  versions: [['A', 'Plain'], ['B', 'Round 1'], ['C', 'Accents'], ['D', 'Her own track'], ['E', 'It builds'], ['F', 'One long song'], ['G', 'Straight through'], ['H', 'Polished'], ['I', 'Drop streak'], ['J', 'Non-stop'], ['K', 'Finishers'], ['L', 'Readable']], startOn: 'L',
   tag: { name: 'Ysolde & partner', enter: ['Ysolde steps in', 'Partner steps in'], swapMs: 620 }, // the stand-in who alternates turns with Ysolde in version D's tag team
   looks: { neon: { three: { color: '#5CF2FF', glow: '92,242,255' }, five: { color: '#FF6BE6', glow: '255,90,225' } } },
   flow2: {
@@ -224,3 +224,13 @@ STRIKE.polish = {
   ends: { countBeats: 4, count: 0.5, windMs: 1500, sting: [[0, 0], [0.5, 1], [1, 2], [1.5, 3], [2, 4]], stingGain: 0.5 }, // [beat, step up the song's own notes]
   grade: { ting: 0.5 },                                      // the bright note only a perfect press adds
 };
+
+// Version L: version K, but a fast attack can be read as it comes, without the lane (the studio recipe "Making fast timed presses readable").
+// The press rules differ in one way: a press that comes sooner than fastMs after the one before has a wider window.
+// The recipe says 380; this song's quickest presses are one beat apart, 400 ms, so the line sits just above them.
+{ const K = STRIKE.flow2.K; STRIKE.flow2.L = { ...K, rules: { ...K.rules, press: { ...STRIKE.press, bounceMs: 90, fastMs: 410, fastWide: 1.18 } },
+  cue: { ahead: 3, leadMs: 1240, turnDeg: 29,                     // boxes on screen at once, how early the later ones open, how far a box is turned 800 ms out
+    holdMs: 230, holdPart: 0.36, first: 460, dashMs: 280,         // hold the last blow, then coil; before the first press: run in, then coil for this long
+    lunge: 170, lungePart: 0.36, cutAt: 0.35,                     // the lunge ends on the press; the blade's trail starts this far into it
+    pull: 58, lean: 9, squash: 0.09, creep: 0.09,                 // the coil: back, leaning, pressed down; the camera moves in
+    rise: { gain: 0.36, from: 60, step: 2 } } }; }                // the tone that climbs to the note the song holds at the press
