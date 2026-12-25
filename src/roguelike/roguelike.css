@@ -209,3 +209,4 @@ b.gold{color:var(--gold)}
 .it.aside{opacity:.8;border-style:dashed}
 @media (max-height:480px) and (min-aspect-ratio:11/10){#cmd .row .a .m .dm,#cmd .row .a .m .arm{display:none}}
 @media (max-aspect-ratio:11/10){.nd.fight.tw,.nd.elite{flex-direction:column;gap:0}.nd.fight.tw small,.nd.elite small{display:block;font-size:12px;line-height:1}}
+@media (max-aspect-ratio:11/10){#cmd .m:has(.arm) .dm{display:none}}

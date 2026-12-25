@@ -31,7 +31,7 @@ Three maps, eighteen fights in a won run, two possible bosses in each act, a sec
 - **Length:** 25 to 28 minutes for a won run, for a script. A person will take longer.
 
 ## Fresh players
-Each played whole runs from the screen, with the presses made for them. The third said the Hollow King answering your own rhythm was the "best idea in the game", and found that one mastered attack plus one boss Relic flattened act two. Both were brought down. They are models, not people.
+Each played whole runs from the screen, with the presses made for them. The third said the Hollow King answering your own rhythm was the "best idea in the game", and found that one mastered attack plus one boss Relic flattened act two. Both were brought down. The fourth won all eighteen fights with 92% of presses landed for it, loved the last boss, and said ordinary enemies in act three die before they show what they do. That is left as it is until Brian has played. They are models, not people.
 
 ## Not checked
 Whether the timing feels right in the hands (above all Fenn's hold and let go), how it sounds, whether it is fun, and speed on a real phone.

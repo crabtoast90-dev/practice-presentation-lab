@@ -80,7 +80,7 @@ export function playRun(D, hero, seed, skill, o = {}) {
     if (o.until && R.act * 100 + nextNodes(R)[0].y >= o.until) { if (R.stop) R.stop.done = true; return out; }
     const n = road(D, R, o), st = arrive(D, R, n.id); out.nodes.push(n.kind);
     if (['fight', 'elite', 'boss'].includes(n.kind)) {
-      const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); if (st.relicOffer) get(D, R, best(D, R, st.relicOffer, o)); if (n.kind === 'fight') { const b = best(D, R, st.offer, o), few = b && heroOf(R, b.hero).own.length < slotsOf(D, R) + 1; if (b && (o.luck ? rand(R) < 0.5 : o.prefer === 'rank' ? false : o.prefer === 'attack' || few)) get(D, R, b); else practise(D, R); } else if (st.offer) get(D, R, best(D, R, st.offer, o));
+      const s = battle(n); if (s.over !== 'win') return out; wonFight(D, R, s); if (st.relicOffer) get(D, R, best(D, R, st.relicOffer, o)); if (n.kind === 'fight') { const b = best(D, R, st.offer, o), few = b && heroOf(R, b.hero).own.length < slotsOf(D, R) + 1; if (b && (o.luck ? rand(R) < 0.5 : o.prefer === 'rank' ? false : o.prefer === 'attack' || few)) get(D, R, b); else practise(D, R); if (b && st.both) practise(D, R); } else if (st.offer) get(D, R, best(D, R, st.offer, o));
       if (n.kind === 'boss') { out.acts++; if (R.act === D.acts.length - 1 || o.acts === out.acts) { out.won = true; return out; } nextAct(D, R); } continue;
     }
     out.stops++;

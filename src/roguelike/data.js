@@ -77,8 +77,8 @@ export const GAME = {
   twistChance: 0.7, twistFrom: [5, 1, 1],
   twists: {
     bounty: { name: 'Bounty', what: 'Enemies hit 25% harder. Pays three times the gold', dmg: 1.25, gold: 3 },
-    ambush: { name: 'Ambush', what: 'Two enemies act before you do. Holds a supply for certain', first: 2, supply: true },
-    drill: { name: 'Proving ground', short: 'Proving', what: 'Enemies act sooner. Every attack landed in full counts twice toward its rank', pace: 0.84, lands: 1 },
+    ambush: { name: 'Ambush', what: 'Two enemies act before you do. Pays twice the gold and a supply', first: 2, supply: true, gold: 2 },
+    drill: { name: 'Proving ground', short: 'Proving', what: 'Enemies act sooner. Afterwards you learn an attack and practise one too', pace: 0.84, both: true },
     hoard: { name: 'Guarded hoard', short: 'Hoard', what: 'Enemies hit 15% harder and act sooner. Pays a Relic as well', dmg: 1.15, pace: 0.88, relic: 2 },
   },
   // layers: the stops each can hold; a list inside means "one of these". Six fights on every road through an act.

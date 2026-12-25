@@ -78,7 +78,7 @@ export function arrive(D, R, id) {
 export function specOf(D, R) { const p = specBase(D, R), k = roadOf(D, R); return { ...p, dmg: p.dmg * k.dmg, pace: p.pace * k.pace }; }
 function specBase(D, R) {
   const n = node(R, R.at), A = actOf(D, R), st = R.stop; if (st.fight) { const y = Object.keys(A.fights).map(Number).filter((k) => k <= n.y).at(-1) ?? Number(Object.keys(A.fights)[0]), F = A.fights[y]; return { foes: st.fight.mirror ? R.party.map((p) => 'm-' + p.id) : st.fight.foes, hp: F.hp, dmg: F.dmg, pace: F.pace, gold: Math.round(F.gold * 0.5), bg: F.bg, finishers: false, kind: 'event', act: R.act }; }
-  const F = A.fights[n.y], e = n.kind === 'elite' ? F.elite : F, T = D.twists[n.twist] || {}; return { twist: n.twist, first: T.first, lands: T.lands, supply: T.supply, relic: T.relic, foes: n.foes, hp: e.hp, dmg: e.dmg * (T.dmg || 1), pace: e.pace * (T.pace || 1), gold: e.gold * (T.gold || 1), bg: n.foes.map((f) => D.foes[f].bg).find(Boolean) || e.bg, finishers: n.kind === 'boss', kind: n.kind, act: R.act };
+  const F = A.fights[n.y], e = n.kind === 'elite' ? F.elite : F, T = D.twists[n.twist] || {}; return { twist: n.twist, first: T.first, lands: T.lands, both: T.both, supply: T.supply, relic: T.relic, foes: n.foes, hp: e.hp, dmg: e.dmg * (T.dmg || 1), pace: e.pace * (T.pace || 1), gold: e.gold * (T.gold || 1), bg: n.foes.map((f) => D.foes[f].bg).find(Boolean) || e.bg, finishers: n.kind === 'boss', kind: n.kind, act: R.act };
 }
 export function startFight(D, R) { const s = createFight(D, specOf(D, R), { party: R.party.map((p) => ({ ...p, max: maxOf(D, R, p.id) })), seed: R.seed * 31 + R.act * 101 + node(R, R.at).y * 7 + node(R, R.at).x, relics: holds(R), gold: R.gold, feather: R.feather, supplies: R.supplies }); s.act = R.act; s.w *= roadOf(D, R).window; return s; }
 // after a won fight: health and ranks carry over, gold is paid, the elite and the boss offer something
@@ -87,7 +87,7 @@ export function wonFight(D, R, s) {
   for (const u of s.units) if (u.side === 'hero') { const p = heroOf(R, u.id); p.hp = u.hp > 0 ? Math.min(u.max, Math.round(u.hp + u.max * S.after)) : Math.round(u.max * D.reviveAt); p.lands = { ...u.lands }; }
   const gold = Math.round(sp.gold * S.gold) + s.gold; R.gold += gold; R.boons = (R.boons || []).map((b) => ({ ...b, left: b.left - 1 })).filter((b) => b.left > 0); st.won = true; st.gold = gold;
   if ((rand(R) < D.supplyChance || S.pouch || sp.supply) && (S.pouch || sp.kind !== 'boss') && R.supplies.length < pouchOf(D, R)) { const x = offerSupplies(D, R, 1)[0]; gain(D, R, x); st.found = x.id; }
-  if (sp.relic) st.relicOffer = offerRelics(D, R, sp.relic + S.choice);
+  if (sp.both) st.both = true; if (sp.relic) st.relicOffer = offerRelics(D, R, sp.relic + S.choice);
   if (sp.kind === 'fight') st.offer = offerAttacks(D, R, 2 + S.choice); // or practise() instead
   if (sp.kind === 'elite') { st.offer = offerAttacks(D, R, 3 + S.choice); st.relicOffer = offerRelics(D, R, 2 + S.choice); } if (sp.kind === 'boss') { st.offer = offerAttacks(D, R, 3 + S.choice); if (R.act < D.acts.length - 1) st.relicOffer = offerRelics(D, R, 3, 'boss'); } return st;
 }
