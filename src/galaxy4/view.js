@@ -1,5 +1,5 @@
 // Draws the open galaxy on one flat canvas: the map you can pan and zoom, every system small on it, your own fight large, and single planets for the board. Planets are finished pictures (public/orbit/worlds).
-import { CALLINGS, FIGHT, KINDS, MAP, RES, RINGS, TIME, ZONES } from './data.js';
+import { CALLINGS, FIGHT, KINDS, RES, RINGS, TIME, ZONES } from './data.js';
 import { byId } from './worlds.js';
 import { live, read, worldOf } from './core.js';
 const wall = (x) => x.wall;
@@ -70,12 +70,12 @@ export class View {
   }
   // What nobody of yours has seen lies in the dark.
   fog(G) {
-    const n = G.nodes.reduce((a, q) => a + (q.seen[0] ? 1 : 0), 0); if (this.fogOf === `${G.seed}:${n}`) return this.fogPic; this.fogOf = `${G.seed}:${n}`; const S = 420, k = S / (MAP.size * 2.6); this.hole ??= make(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#000'); r.addColorStop(.45, 'rgba(0,0,0,.9)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+    const n = G.nodes.reduce((a, q) => a + (q.seen[0] ? 1 : 0), 0); const key = `${G.seed}:${G.size}:${n}`; if (this.fogOf === key) return this.fogPic; this.fogOf = key; const S = 420, k = S / (R.sizeOf(G).map.size * 2.6); this.hole ??= make(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#000'); r.addColorStop(.45, 'rgba(0,0,0,.9)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
     this.fogPic = make(S, S, (g) => { g.fillStyle = 'rgba(3,4,11,.8)'; g.fillRect(0, 0, S, S); g.globalCompositeOperation = 'destination-out'; for (const q of G.nodes) if (q.seen[0]) { const d = 27 * k; g.drawImage(this.hole, S / 2 + q.x * k - d, S / 2 + q.y * k - d, d * 2, d * 2); } }); return this.fogPic;
   }
   map(m) {
     const { g, w, h } = this, { G } = m, z = this.cam.z, [hx, hy] = this.spot({ x: 0, y: 0 }), see = (n) => n.seen[0], T = this.time, pulse = this.calm ? .5 : .5 + .5 * Math.sin(T * 2.4);
-    { const d = MAP.size * 1.22 * z; g.globalAlpha = .95; g.drawImage(this.galaxy(G), hx - d, hy - d, d * 2, d * 2); g.globalAlpha = 1; const f = MAP.size * 1.3 * z; g.drawImage(this.fog(G), hx - f, hy - f, f * 2, f * 2); g.fillStyle = 'rgba(3,4,11,.8)'; if (hx - f > 0) g.fillRect(0, 0, hx - f, h); if (hx + f < w) g.fillRect(hx + f, 0, w - hx - f, h); if (hy - f > 0) g.fillRect(Math.max(0, hx - f), 0, Math.min(w, f * 2), hy - f); if (hy + f < h) g.fillRect(Math.max(0, hx - f), hy + f, Math.min(w, f * 2), h - hy - f); }
+    { const size = R.sizeOf(G).map.size, d = size * 1.22 * z; g.globalAlpha = .95; g.drawImage(this.galaxy(G), hx - d, hy - d, d * 2, d * 2); g.globalAlpha = 1; const f = size * 1.3 * z; g.drawImage(this.fog(G), hx - f, hy - f, f * 2, f * 2); g.fillStyle = 'rgba(3,4,11,.8)'; if (hx - f > 0) g.fillRect(0, 0, hx - f, h); if (hx + f < w) g.fillRect(hx + f, 0, w - hx - f, h); if (hy - f > 0) g.fillRect(Math.max(0, hx - f), 0, Math.min(w, f * 2), hy - f); if (hy + f < h) g.fillRect(Math.max(0, hx - f), hy + f, Math.min(w, f * 2), h - hy - f); }
     // Lanes
     g.lineWidth = clamp(z / 5, 1, 1.8); for (const a of G.nodes) for (const id of a.to) { if (id < a.id) continue; const b = G.nodes[id]; if (!see(a) && !see(b)) continue; const [x1, y1] = this.spot(a), [x2, y2] = this.spot(b); if (Math.max(x1, x2) < 0 || Math.min(x1, x2) > w || Math.max(y1, y2) < 0 || Math.min(y1, y2) > h) continue; const both = see(a) && see(b); if (both) { g.strokeStyle = m.glowAt === a.id || m.glowAt === b.id ? '#f2c572' : 'rgba(186,200,240,.34)'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); } else { const [p, q, r, s] = see(a) ? [x1, y1, x2, y2] : [x2, y2, x1, y1], l = g.createLinearGradient(p, q, mix(p, r, .55), mix(q, s, .55)); l.addColorStop(0, 'rgba(170,184,226,.24)'); l.addColorStop(1, 'rgba(170,184,226,0)'); g.strokeStyle = l; g.beginPath(); g.moveTo(p, q); g.lineTo(mix(p, r, .55), mix(q, s, .55)); g.stroke(); } }
     // Where a legendary world is said to be

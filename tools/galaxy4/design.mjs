@@ -3,11 +3,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import * as D from '../../src/galaxy4/data.js';
 import { TECHS } from '../../src/galaxy4/tech.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
-const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS } = D;
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
-const bal = readFileSync('BALANCE-galaxy4.md', 'utf8').split('\n').slice(2).join('\n').trim();
+const bal = readFileSync('BALANCE-galaxy4.md', 'utf8').split('\n').slice(2).join('\n').replace('\n## The Large map', '\n### The Large map').trim();
+// The two sizes of the map side by side, counted from their numbers.
+const sides = (Z) => { const M = Z.map, L = M.slots ?? [M.hidden], of = (k) => L.flat().filter((x) => x === k).length, per = M.sector - 1 - M.planets.common - M.planets.rare - 1 - L.length - M.camps - M.moons - M.wrecks - M.beacons; return { places: 1 + 5 * M.sector, common: 5 * M.planets.common + of('common'), rare: 5 * M.planets.rare + of('rare'), legendary: 5 + of('legendary'), camps: 5 * M.camps, moons: 5 * M.moons, wrecks: 5 * M.wrecks, beacons: 5 * M.beacons, empty: 5 * per, dust: Z.dust.map((d) => 5 * ((d.common ?? 0) + (d.rare ?? 0) + (d.hidden ?? 0) * L.length)).join(', '), comet: +(Z.comet ?? COMET.every).toFixed(2), comets: Z.comets ?? COMET.most, raid: +(Z.raid ?? RAID.every).toFixed(2), bands: Z.bands ?? 10, speed: +(TRAVEL.speed * (Z.speed ?? 1)).toFixed(1), across: M.size * 2 }; }, A = sides(SIZES.standard), Q = sides(SIZES.large), two = (t, k) => row(t, A[k], Q[k]);
+const sizes = [head('On the whole map', 'Standard', 'Large'), two('Places, with the Heart', 'places'), two('Common worlds', 'common'), two('Rare worlds', 'rare'), two('Legendary worlds, besides the Heart', 'legendary'), two('Raider camps', 'camps'), two('Loose moons', 'moons'), two('Wrecks', 'wrecks'), two('Beacons', 'beacons'), two('Empty places', 'empty'), two(`Worlds that come out of the dust in years ${DUST.map((d) => d.year).join(', ')}`, 'dust'), two('Years between two comets', 'comet'), two('Comets at once, at most', 'comets'), two('Years between two raids', 'raid'), two('Bands of raiders on the move, at most', 'bands'), two('Units across', 'across'), two('How far a system flies in a year', 'speed')].join('\n');
 const people = [2, 5, 10, 15, 20].map((n) => row(n, Math.round(POP.cost[0] + POP.cost[1] * (n - 1) ** POP.cost[2]), `+${Math.round((n - 1) * POP.each * 100)}%`)).join('\n');
 const tech = (k) => TECHS.filter((t) => t.tag === k).map((t) => row(`**${t.name}**`, t.tag ? (KINDS[t.tag] ?? RES[t.tag]).name : 'any system', t.tier === 2 ? 'strong' : 'early', t.line)).join('\n');
 const md = `# Open Galaxy: the full design
@@ -240,7 +243,13 @@ ${[...Object.keys(KINDS), ...Object.keys(RES), null].map(tech).join('\n')}
 
 ## 15. The map and everything on it
 
-A round map of **${1 + 5 * per} places** joined by lanes that never cross: the Heart in the middle and five equal sectors of ${per}, one for each system, so nobody starts better.
+**Two sizes, chosen on the start page beside the difficulty.** Standard is the game Brian scored and what you get without asking. Large (2026-12-26) is made of the same worlds, laid out by the same rules; everything not named in this table is the same in both.
+
+${sizes}
+
+What makes the map fair holds on both: five equal sectors, two different common worlds beside each home, rare worlds at least two jumps from a home, the legendary worlds of a sector at least four. On Large that also goes for the second legendary world of a sector, which on Standard may lie three jumps away. On Large five or six of the ten legendary worlds are spoken of, on Standard three or four of the six.
+
+**Standard in detail.** A round map of **${1 + 5 * per} places** joined by lanes that never cross: the Heart in the middle and five equal sectors of ${per}, one for each system, so nobody starts better.
 
 ${head('In each sector', 'How many', 'What it is')}
 ${row('Home', 1, 'Where that system starts')}
@@ -399,7 +408,8 @@ There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} film
 
 ## 26. Replays: what differs from game to game
 
-- **${71} worlds lie on the map,** and five more are where the systems start, out of ${WORLDS.length}. The browser remembers what you saw in earlier games and puts those worlds last.
+- **${A.common + A.rare + A.legendary + 1} worlds lie on the Standard map** and ${Q.common + Q.rare + Q.legendary + 1} on the Large one, and five more are where the systems start, out of ${WORLDS.length}. The browser remembers what you saw in earlier games and puts those worlds last.
+@@REPEAT@@
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
 - On Calm the rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
 - **The Heart is always the same world.**
@@ -472,7 +482,7 @@ ${row('The gate', `The ${TIME.gate} years somebody has to hold the Heart before 
 - A web page; nothing to install. It saves in the browser. No accounts, no server, no other players.
 - The films live in a public repository of their own, \`planet-clips\`, with its own site.
 - Films and planet pictures were made with paid image and video models, about $25 for this version. Music and most sounds are composed in our own code.
-- The rules hold no picture, so whole games can be simulated: \`npm run galaxy4-sim\` writes \`BALANCE-galaxy4.md\`. An automatic check plays parts of games on laptop and phone before anything goes live.
+- The rules hold no picture, so whole games can be simulated: \`npm run galaxy4-sim\` writes \`BALANCE-galaxy4.md\` (with \`-- --size=large\` its part for the Large map), and \`scripts/galaxy4-maps.mjs\` puts sizes of map side by side. An automatic check plays parts of games on laptop and phone before anything goes live.
 - For whoever builds on it: \`HANDOFF-galaxy4.md\`.
 `;
 writeFileSync('DESIGN-galaxy4.md', md); console.log(md.length, 'letters');
