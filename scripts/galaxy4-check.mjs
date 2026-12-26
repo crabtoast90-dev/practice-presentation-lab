@@ -1,7 +1,8 @@
 // The fourth open galaxy's check. It also holds the page to its promises: orders are followed at once, whatever was just fought can be fought or left, no world comes twice, arrivals and prompts stop the years, and a fight costs no time. A simple player uses real clicks (taps on the phone) to play: probes, reveals, travel, capture, moons, building, dragging, raiders, rivals, to the last year. The clock is moved by the test. Then a short piece on the real clock.
-//   npm run check -- --only=galaxy4 [--device=laptop|phone] [--part=early|late|end|words|fight|orders|reveals|live]
+//   npm run check -- --only=galaxy4 [--device=laptop|phone] [--part=early|late|end|words|minds|fight|orders|reveals|live]
 import { join } from 'node:path';
 import { byId } from '../src/galaxy4/worlds.js';
+import { FOES } from '../src/galaxy4/data.js';
 import { traitMore } from '../src/galaxy4/words.js';
 
 export async function galaxy4Check({ browser, base, name, opts, failures, summaries, log, OUT, loadMs, part }) {
@@ -53,6 +54,14 @@ export async function galaxy4Check({ browser, base, name, opts, failures, summar
   }
   async function live() { // nothing helped along: the page on its own clock
     const T = await open('live', 'galaxy-4.html?go&notips&seed=11&year=40&q=low'), { page, st, hit } = T; await page.waitForTimeout(1500); const a = await st(); if (!a.paused) fail('live: the game does not open paused'); await page.waitForTimeout(500); if ((await st()).t !== a.t) fail('live: the years run while paused'); if (!a.asking) await hit('#goon'); await page.waitForTimeout(5000); const b = await st(); if (!b.asking && !b.bout && !b.paused && b.t - a.t < .25) fail(`live: 5 seconds moved the clock only ${(b.t - a.t).toFixed(2)} years`); summaries.push(`${name} live: year ${b.t.toFixed(2)} from ${a.t.toFixed(2)}, ${b.fps.toFixed(0)} FPS (no graphics card here)`); await T.shot('live'); await T.context.close();
+  }
+  async function minds() { // which rivals are playing: those of Tough and Fierce by Brian's rules, the old ones behind ?rivals=old, Calm untouched; and what they earn stands on their card
+    for (const [foes, old, extra] of [['fierce', false, FOES.fierce.boost[1]], ['fierce', true, FOES.fierce.was.boost[1]], ['even', false, FOES.even.boost[1]], ['calm', false, FOES.calm.boost[1]]]) {
+      const T = await open(`minds-${foes}${old ? '-old' : ''}`, `galaxy-4.html?test&go&notips&q=low&seed=5&year=62&foes=${foes}${old ? '&rivals=old' : ''}`), { page, hit, adv } = T, g = await page.evaluate(() => { const { G, R } = window.__galaxy; return { foes: G.foes, old: !!G.old, hearts: G.hearts ? Object.values(G.hearts).filter(Boolean).length : null, boost: R.boost(G, G.sys[1]) }; }), rules = !old && foes !== 'calm';
+      if (g.foes !== foes || g.old !== old) fail(`minds: asked for ${foes}${old ? ', old' : ''}, got ${JSON.stringify(g)}`); if (rules ? !(g.hearts > 0) : g.hearts != null) fail(`minds: ${foes}${old ? ' old' : ''}: ${g.hearts} rivals chose the Heart`); if (Math.abs(g.boost - extra) > .001) fail(`minds: ${foes} earns ${g.boost} more, not ${extra}`);
+      for (let k = 0; k < 8 && await page.locator('#ask').isVisible(); k++) { await page.locator('#ask button').first().evaluate((b) => b.click()); await adv(300); } await hit('#rivals button >> nth=0'); await adv(400); const say = await page.locator('#foe').innerText(); if (!say.includes(`earn ${Math.round(extra * 100)}% more`)) fail(`minds: the card does not say that they earn ${Math.round(extra * 100)}% more: ${say.slice(0, 300)}`); await T.shot(`minds-${foes}${old ? '-old' : ''}`); await T.context.close();
+    }
+    summaries.push(`${name} minds: Tough and Fierce by the rules, Calm and ?rivals=old without them`);
   }
   async function words() { // the promises of the third version that have nothing to do with a run: keywords, difficulty, distances, order of traits, no two worlds of one name
     const T = await open('words', 'galaxy-4.html?test&seed=5'), { page, hit, adv, st } = T; for (const k of ['burn', 'echo']) { await hit(`#sheet .kws [data-kw=${k}]`); await page.waitForTimeout(120); if (!(await page.locator('#kw').isVisible())) fail(`words: ${k} shows no explanation`); } await T.shot('keyword');
@@ -129,5 +138,5 @@ export async function galaxy4Check({ browser, base, name, opts, failures, summar
     // The real clock, with sound: how far the picture is from the beat
     const L = await open('beat', 'galaxy-4.html?go&notips&seed=11&q=low'); await L.page.waitForTimeout(600); await L.hit('#sound'); await L.hit('#sound'); await L.page.evaluate(() => window.__galaxy.reveal('bellona')); await L.page.waitForFunction(() => document.querySelector('#onward').classList.contains('on'), null, { timeout: 90000, polling: 200 }); const b = (await L.st()).reveal; if (b.playing !== 3) fail(`beat: ${b.playing} parts of the music play, not 3 (${b.parts})`); if (!(b.dropErr < .35)) fail(`beat: a landing was ${b.dropErr?.toFixed(2)} s off the music`); summaries.push(`${name} reveals: Pathfinders, being told, surprise and answer hold; landings at most ${(b.dropErr * 1000).toFixed(0)} ms from the beat`); await L.context.close();
   }
-  const jobs = []; if (!part || part === 'reveals') jobs.push(reveals()); if (!part || part === 'orders') jobs.push(orders()); if (!part || part === 'words') jobs.push(words()); if (!part || part === 'fight') jobs.push(big()); if (!part || part === 'early') jobs.push(game('early', 'seed=5&probe=leap', 16)); if (!part || part === 'late') jobs.push(game('late', 'go&notips&seed=9&year=30', 52)); if (!part || part === 'end') jobs.push(game('end', 'go&notips&seed=4&year=68', 90)); if (!part || part === 'live') jobs.push(live()); await Promise.all(jobs);
+  const jobs = []; if (!part || part === 'reveals') jobs.push(reveals()); if (!part || part === 'orders') jobs.push(orders()); if (!part || part === 'words') jobs.push(words()); if (!part || part === 'minds') jobs.push(minds()); if (!part || part === 'fight') jobs.push(big()); if (!part || part === 'early') jobs.push(game('early', 'seed=5&probe=leap', 16)); if (!part || part === 'late') jobs.push(game('late', 'go&notips&seed=9&year=30', 52)); if (!part || part === 'end') jobs.push(game('end', 'go&notips&seed=4&year=68', 90)); if (!part || part === 'live') jobs.push(live()); await Promise.all(jobs);
 }
