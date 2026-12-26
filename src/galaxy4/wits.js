@@ -2,7 +2,7 @@
 import { CALL, CALLINGS, TIME, WITS } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, might, read, trial } from './core.js';
-import { as, beats, bestBuild, bestCall, bestTech, sort, SUITS, value, want } from './brain.js';
+import { as, beats, bestBuild, bestCall, bestTech, sort, SUITS, trials, value, want } from './brain.js';
 import * as R from './game.js';
 
 const LATE = 58, rarity = (id) => byId[id].rarity, commons = (s) => live(s).filter((x) => rarity(x.p.id) === 'common').length;
@@ -46,7 +46,7 @@ function dream(G, B, s, w, st, ahead, inc) {
   return (B.dream = { ...best, till: G.t + 1.5 });
 }
 
-export function ponder(G, B) {
+export function* ponder(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, L = st.rules, own = s.build, inc = () => read(s).tot.energy * (1 + R.boost(G, s)), young = L.early && G.t < WITS.early, ahead = young ? WITS.ahead : 0;
   if (L.heart && !(G.suitors ??= []).includes(i)) G.suitors.push(i);
   const w = want(G, st); if (young) w.prestige *= WITS.prestige; const lead = Math.max(...G.sys.map((q) => q.score)), left = TIME.years - G.t;
@@ -75,10 +75,12 @@ export function ponder(G, B) {
   if (B.goal?.wait && n?.id === B.goal.id) return;
   if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (G.nodes[B.goal.id].taken >= 0 || (B.goal.id && G.nodes[B.goal.id].done) || (!B.goal.id && gate && gate.side !== i))) B.goal = null; else if (s.hunt == null && (mine && B.goal?.id === 0 || G.rnd() > .15)) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
 
+  yield; // the thought goes on in the next step of the clock (think in brain.js)
   // Where next?
   const I = read(s).L, base = value(s, w), hurt = I.reduce((a, x) => a + x.p.hp, 0) / Math.max(1, I.reduce((a, x) => a + x.wall, 0)), opts = []; if (hurt < .6 && left > 3) return void (s.path.length || R.send(G, i, null));
   let keen = L.heart ? !!mine : B.heart > 2, pull = L.heart ? (keen ? 6 : 0) : B.heart;
   for (const x of G.nodes) if (x.seen[i] && x.id !== s.at) {
+    if (trials.n > 0) yield;
     let v = 0, y = null, gn = null;
     if (x.world && x.taken < 0 && (!x.heart || G.heart)) {
       y = R.years(G, s, x.id); if (y == null) continue; if (x.world === HEART && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue;
@@ -92,10 +94,10 @@ export function ponder(G, B) {
   }
   // Or a fight
   if (G.t > 12 && hurt > .85) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) {
-    const d = R.between(s, o), opens = gate?.side === o.side && keen; if (d > (opens ? 160 : 75)) continue; /* whoever opens the gate is worth stopping */
+    const d = R.between(s, o), opens = gate?.side === o.side && keen; if (d > (opens ? 160 : 75)) continue; /* whoever opens the gate is worth stopping */ if (trials.n++ > 0) { yield; trials.n = 1; }
     const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o, { dt: .16 }).margin + late * .1; if (!(m > (o.score === lead ? st.dare - .06 : st.dare) - (opens ? .12 : 0))) continue; const y = d / 9;
     let v = (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) / (1 + y * .5);
     if (G.heart && G.nodes[0].taken < 0 && keen && (o.at === 0 || o.path.at(-1) === 0)) v *= opens ? 5 : 1.8; opts.push({ hunt: o.side, v, y });
   }
-  if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { if (o.g?.sure === false && B.passed !== o.x.world) { if (better(s, o.g)) B.passed = o.x.world; else { (B.no ??= {})[o.x.world] = G.t + 6; B.next = G.t + .1; return; } } B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
+  if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { if (o.g?.sure === false && B.passed !== o.x.world) { yield; if (better(s, o.g)) B.passed = o.x.world; else { (B.no ??= {})[o.x.world] = G.t + 6; B.next = G.t + .1; return; } } B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
 }

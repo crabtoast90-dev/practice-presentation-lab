@@ -25,7 +25,12 @@ export function gainOf(G, s, id, w, st) { // what taking a world would add, and 
   for (let r = 0; r < 6; r++) { const there = s.rings[r]; if (!full && there) continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const v = value(as(s, m), w) - base; if (!best || v > best.v) best = { v, at: r, swap: full }; } if (!best) return { v: 0 }; best.v *= liking(st, s.build, id); return best;
 }
 export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
-export function think(G, B) { if (G.over || G.fight || G.t < B.next) return; R.thinking(true); try { (B.st.rules ? ponder : mull)(G, B); } finally { R.thinking(false); } }
+// By Brian's rules a thought is spread over a few steps of the clock, one trial fight or so in each, so that the picture never waits for it (st.whole: in one go).
+const open = new WeakMap(); export const trials = { n: 0 };
+export function think(G, B) {
+  if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true);
+  try { if (!B.st.rules) return mull(G, B); run ??= { t: G.t, go: ponder(G, B) }; let r; do { trials.n = 0; r = run.go.next(); } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run); } finally { R.thinking(false); }
+}
 function mull(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
   if (s.offer) R.learn(G, i, bestTech(s, w));
@@ -51,6 +56,6 @@ function mull(G, B) {
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
 }
 const sure = new WeakMap(); // how a fight for a place would go is worked out once every three years
-export function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
+export function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; trials.n++; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
 const beats1 = (G, s, x) => trial(s, R.guardOf(G, x), { dt: .16 }).margin; // against the guards that stand there, or a stand-in of the same kind, made once a year for everybody
 export { planet };

@@ -92,7 +92,7 @@ I'd probably do similar to the computer here, except I'd try and find some way t
 
 With 47% as the line and 3.5 points of chance, the early game, the swap rule and the Heart are likely gains, not proven ones. The first rule and all of them together are beyond doubt.
 
-**All that were kept, together:** @@TOGETHER@@
+**All that were kept, together:** **61.0%** in 200 games no rule had been tried on (61.5% before the thinking was spread over several steps so that the page never stutters). In those games the new rivals ended with 9,500 Prestige against 7,000, about six times the Strength by the end, 1.29 legendary worlds in year 60 against 0.51, and each of them had the Heart in 40% of games, each of the old ones in 7%.
 
 ### Rule by rule
 
@@ -100,7 +100,7 @@ With 47% as the line and 3.5 points of chance, the early game, the swap rule and
 - **The early game.** They judge a world in the first twenty years by what it will be worth ten years later, never open on a Prestige planet, and the capital supplies what the planets lack.
 - **The swap rule.** A world that raises Strength most, confirmed by a trial fight between the new self and the old.
 - **The Heart.** The first version drew once, and whoever drew "stay away" was out for the whole game. In the second they are asked again every four years while nobody has it.
-- **Late.** Alone it stays within chance, so it is out by the rule he set. @@LATE@@
+- **Late.** Alone it stays within chance, so it is out by the rule he set. On top of the other rules it looked much better, 71.5% against 61.5% in the same 200 games, and the leader of year 60 then won only 23.5% instead of 32%. It is the first one to try again, after the changes to fighting power.
 - **Playing for first.** Taking chances when far behind mostly loses Prestige faster. In this game a system that trails late rarely has the Strength to turn it.
 - **The favourite build.** Favouring what a system already holds most of was no better than a favourite chosen at the start. The favourite stays, but only as a tie-breaker for common worlds.
 - **Raiders on the way.** The camps cost Health and years, and the world is often gone by then. The other half of the rule, building while travelling, the rivals already did.
