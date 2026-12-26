@@ -94,7 +94,7 @@ With 47% as the line and 3.5 points of chance, the early game, the swap rule and
 
 **All that were kept, together:** **61.0%** in 200 games no rule had been tried on (61.5% before the thinking was spread over several steps so that the page never stutters). In those games the new rivals ended with 9,500 Prestige against 7,000, about six times the Strength by the end, 1.29 legendary worlds in year 60 against 0.51, and each of them had the Heart in 40% of games, each of the old ones in 7%.
 
-### Rule by rule
+### Rule by rule *(Claude's read)*
 
 - **Legendary first, no sitting on commons.** The strongest of all. Everything a system owns makes the next thing dearer, so a rival that buys buildings first can never pay for the legendary. Saving for it is what made the rule work. A legendary is no longer marked down for lying outside the favourite build: that part of the favourite-build rule won its place here.
 - **The early game.** They judge a world in the first twenty years by what it will be worth ten years later, never open on a Prestige planet, and the capital supplies what the planets lack.
@@ -105,4 +105,47 @@ With 47% as the line and 3.5 points of chance, the early game, the swap rule and
 - **The favourite build.** Favouring what a system already holds most of was no better than a favourite chosen at the start. The favourite stays, but only as a tie-breaker for common worlds.
 - **Raiders on the way.** The camps cost Health and years, and the world is often gone by then. The other half of the rule, building while travelling, the rivals already did.
 
-@@AFTER@@
+### The bonuses, before and after
+
+A strong first player (it earns a constant amount more than its planets make, at three strengths) against the four rivals of the game itself. The bonuses were set where it wins as often as it did against the old rivals.
+
+| | They earn more than you would, start to year 60 | They pay | The strong player wins |
+|---|---|---|---|
+| Tough, before | 15 to 60% | 90% | 40% of 450 games |
+| **Tough, now** | **8 to 33%** | **95%** | 43% of 300 games |
+| Fierce, before | 35 to 110% | 75% | 55% of 450 games |
+| **Fierce, now** | **17 to 55%** | **87%** | 55% of 240 games (54% before, on the same maps) |
+
+Chance alone moves these by about 3 to 4 points. Both bonuses are about half of what they were. Calm is unchanged.
+
+### The targets
+
+| Target | Result | |
+|---|---|---|
+| New against old wins 52 to 65% | 61% of 200 games | Hit |
+| Energy left at the end under 2,000 | About 6,300 on Tough (was 5,900) and about 10,100 on Fierce (was 11,500). Without any bonus 3,750 against 2,080 for the old ones | **Missed** |
+| Two commons or fewer in year 60 | 3.5 on Tough and Fierce (was 4.1 to 4.2) | **Missed, and out of reach** |
+| The Heart taken in 85 to 100% of games | 99 to 100% | Hit |
+| In a close game somebody goes for it, 8 of 10 | Every close game | Hit |
+| No new pause over 30 ms | None over 11 ms in two whole Fierce games; the old rivals made one to four over 30 ms a game | Hit |
+| Reported only: the leader of year 60 wins | 40% of 80 games among equals; 32 to 36% in the tests of new against old | |
+
+**Why two commons cannot be reached.** In year 60 a game holds about 13 rare and legendary worlds besides the Heart (16 games counted), and the five systems have about 30 planets between them. If every one of those worlds were taken, 17 commons would be left, 3.4 for each system. The new rivals already hold 12 of the 13. Fewer commons need more good worlds on the map or a way to raise a planet's rarity.
+
+**Why the Energy stays.** They now earn more than the old rivals did, and from about year 75 every planet has its building, the good worlds are gone and prices have grown with everything they own. Energy in hand among equals: 860 in year 60, 1,800 in year 75, 3,800 in year 89. This is the game missing something to buy late, not the rivals missing a use for it.
+
+### The three sets of chances for the Heart
+
+| Set | Clearly strongest | Close | Clearly weaker | New against old | Taken | Leader of year 60 wins |
+|---|---|---|---|---|---|---|
+| A, picky | 90% | 40% | 10% | 63% of 100 games | 100% | 36% |
+| **B, in use** | 95% | 55% | 20% | 61% of 200 games | 99.5% | 35.5% |
+| C, eager | 100% | 75% | 35% | 65% of 100 games | 100% | 35% |
+
+They play alike to within chance, because whoever stays away is asked again every four years until somebody has the Heart. So it is a matter of taste: A leaves more of them on the good worlds in year 58, C makes the Heart crowded.
+
+### What would need a change to the game
+
+- Something worth buying after year 75 (above).
+- More rare and legendary worlds, or raising a planet's rarity, to get to two commons.
+- Coming back from far behind: chances taken late mostly lose, because fighting power grows so steeply that a weaker system does not win a lucky fight.

@@ -335,7 +335,7 @@ The world in the middle, **Cynosure**, is the greatest there is: all four resour
 
 **${RIVALS.map((r) => r.name).join(', ')}.** They play by the same rules as you, see only what they have explored, and are readable: their card shows their planets, yearly output, technologies, calling, the element and resource most of their planets carry, where they are flying and how a fight would go.
 
-**There are two ways of thinking.** On **Calm** each rival sets out with a favourite element and a favourite resource and judges worlds by them, which gives clear builds to learn from. On **Tough** and **Fierce** they play by Brian's own rules, taken from how he plays (\`RIVALS-answers.md\`), and they play for first.
+**There are two ways of thinking.** On **Calm** each rival sets out with a favourite element and a favourite resource and judges worlds by them, which gives clear builds to learn from. On **Tough** and **Fierce** they play by Brian's own rules, taken from how he plays (\`RIVALS-answers.md\`).
 
 What both do, about three times a year:
 
@@ -416,10 +416,10 @@ ${bal}
 
 - The capital's calling rewards filling a hole (section 12).
 - Tough and Fierce still need bonuses, though smaller ones than before (section 22).
-- Rivals end the game with thousands of Energy they found no use for (@@LEFT@@). In the last thirty years there is too little left to buy.
-- Water systems win least often among the elements (9% of their games), although they hold their own in fights.
+- Rivals end the game with thousands of Energy they found no use for (about 6,300 on Tough and 10,100 on Fierce). In the last thirty years there is too little left to buy.
+- Fire systems win least often among the elements now (13% of their games, where a fifth is even), and they lose most fights. Before the rivals changed it was Water.
 - The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
-- A build for Prestige wins least often.
+- Brian: a build for Prestige is not a way to win against a person. Among the automatic players it now wins as often as the others.
 - Chasing is the fastest way to travel (section 17).
 
 **Open questions**

@@ -400,23 +400,34 @@ The world in the middle, **Cynosure**, is the greatest there is: all four resour
 
 ## 22. Rivals and difficulty
 
-**The Vanth, The Orrery, The Cael, The Ninefold.** Each sets out with a favourite element and a favourite resource and judges worlds by them. They play by the same rules, see only what they have explored, and are readable: their card shows their planets, yearly output, technologies, calling, what they are building towards, where they are flying and how a fight would go.
+**The Vanth, The Orrery, The Cael, The Ninefold.** They play by the same rules as you, see only what they have explored, and are readable: their card shows their planets, yearly output, technologies, calling, the element and resource most of their planets carry, where they are flying and how a fight would go.
 
-How they think, about three times a year:
+**There are two ways of thinking.** On **Calm** each rival sets out with a favourite element and a favourite resource and judges worlds by them, which gives clear builds to learn from. On **Tough** and **Fierce** they play by Brian's own rules, taken from how he plays (`RIVALS-answers.md`).
+
+What both do, about three times a year:
 
 - What a resource is worth to them shifts over the game: Energy, Food and Science early, Prestige and strength late.
 - They try out every planet, ring, building, technology and calling in their head and take the best for its price.
 - They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight and the Prestige they would win.
 - From year 58 on they would rather bring the leader down than fight each other. If that is you, the game says so.
-- Seven in ten want the Heart badly; the others only if it is handy. Whoever opens its gate is worth a long trip to them.
+
+What only Tough and Fierce do:
+
+- **No sitting on commons, legendary worlds first.** From year 20 on, once every ring is full, a rare or legendary world only ever replaces a common one, as long as they hold more than one. A legendary that fits what they hold comes before one that starts something new, and no rare or legendary world is marked down for lying outside the favourite build. They save for such a world before they build.
+- **The swap rule.** From year 20 on they look at every world they know for the one that raises their Strength most in place of one of theirs. A trial fight against their own old self has to confirm it.
+- **The early game.** They never open on a Prestige planet, judge worlds up to year 20 by what they will be worth 10 years later, and give the capital the resource their planets make least of.
+- **The Heart, a weighted chance.** In year 48 each of them draws whether to go: 95% if clearly the strongest, 55% in a close field, 20% if clearly weaker. Who goes is standing there when it opens. Who stays away is asked again every 4 years, and if nobody would go, the strongest does.
+- **No waiting for nothing.** They leave a world that somebody else has taken. The older thinking sometimes waited there for the rest of the game.
+
+Four more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting first from year 66, fighting raiders on the way to a purchase, and taking chances when far behind (`RIVALS-answers.md`, part 5).
 
 | Difficulty | They pay | They earn more than you would, from the start to year 60 |
 |---|---|---|
 | **Calm**, "Room to look around" | 110% of your prices | 0% to 10% |
-| **Tough**, "They keep up with you" | 90% of your prices | 15% to 60% |
-| **Fierce**, "They mean to win" | 75% of your prices | 35% to 110% |
+| **Tough**, "They keep up with you" | 95% of your prices | 8% to 33% |
+| **Fierce**, "They mean to win" | 87% of your prices | 17% to 55% |
 
-**Known problem.** Brian on the hardest level: the bonuses "slingshot them so far ahead on economy/prestige that the only way to win is as a player is to get a stronger combat build and run around fighting them". It stays because it can be won, and because the rivals need to play better before the bonuses can shrink.
+Before the rivals learned Brian's rules, Tough earned 15% to 60% more and paid 90%, Fierce 35% to 110% and 75%. That game is still there: add `?rivals=old` to the address.
 
 ## 23. The reveal
 
@@ -460,100 +471,101 @@ There are 161 films; only the Heart has none of its own and borrows four. Rare a
 
 - **71 worlds lie on the map,** and five more are where the systems start, out of 111. The browser remembers what you saw in earlier games and puts those worlds last.
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
-- Rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
+- On Calm the rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
 - **The Heart is always the same world.**
 
 ## 27. Balance today
 
 Whole games between five automatic players. Nobody among them plays as well as a person, so this shows the shape, not the fun.
 
-Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, each preferring one element and one resource, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, all thinking like the rivals of Tough and Fierce and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Fire | 24% | 8540 |
-| Ice | 21% | 8351 |
-| Water | 9% | 6876 |
-| Light | 30% | 9277 |
-| Shadow | 16% | 6985 |
+| Fire | 13% | 5961 |
+| Ice | 24% | 7592 |
+| Water | 18% | 6573 |
+| Light | 25% | 7563 |
+| Shadow | 21% | 6685 |
 
 | Resource | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Energy | 28% | 7913 |
-| Food | 25% | 9232 |
-| Science | 17% | 7328 |
-| Prestige | 9% | 7564 |
+| Energy | 21% | 7314 |
+| Food | 21% | 6970 |
+| Science | 18% | 6628 |
+| Prestige | 20% | 6514 |
 
 | Fights between systems: row beats column | Fire | Ice | Water | Light | Shadow |
 |---|---|---|---|---|---|
-| Fire | - | 56% | 46% | 43% | 51% |
-| Ice | 44% | - | 43% | 36% | 45% |
-| Water | 54% | 57% | - | 44% | 55% |
-| Light | 57% | 64% | 56% | - | 55% |
-| Shadow | 49% | 55% | 45% | 45% | - |
+| Fire | - | 24% | 38% | 37% | 43% |
+| Ice | 76% | - | 50% | 56% | 58% |
+| Water | 62% | 50% | - | 45% | 53% |
+| Light | 63% | 44% | 55% | - | 57% |
+| Shadow | 57% | 42% | 47% | 43% | - |
 
 | Way of playing (first player) | Wins |
 |---|---|
-| Prefers its own two traits | 31% |
-| Takes the best of everything | 23% |
-| Every planet on its own climate, nothing else matters | 18% |
-| Never moves a planet | 20% |
-| Hardly cares for strength | 20% |
-| Lives for fights | 33% |
-| Its own two traits, with Leapers | 20% |
-| Its own two traits, with Prospectors | 30% |
+| Brian's rules, like the four rivals | 24% |
+| The thinking before them (still that of Calm): prefers its own two traits | 10% |
+| The thinking before them, taking the best of everything | 15% |
+| The rules, with every planet on its own climate whatever else it costs | 20% |
+| The rules, but never moves a planet | 20% |
+| The rules, hardly caring for strength | 13% |
+| The rules, living for fights | 43% |
+| The rules, with Leapers | 28% |
+| The rules, with Prospectors | 35% |
 
 | Measure | Now |
 |---|---|
-| First fight of the first player, middle game | year 12 |
+| First fight of the first player, middle game | year 14 |
 | First fight between two systems, middle game | year 24 |
-| Fights of the first player in a game | 16.4 |
-| Of those, lost to raiders | 2% |
-| Fights between systems in a game | 17.1 |
-| Seconds a fight lasts, before year 30, to 60, after | 15, 13, 11 |
+| Fights of the first player in a game | 16.8 |
+| Of those, lost to raiders | 3% |
+| Fights between systems in a game | 15.8 |
+| Seconds a fight lasts, before year 30, to 60, after | 15, 13, 10 |
 | Map unseen at the end | 1% |
 | Worlds the first player knows at the end | 56 |
-| Leader at year 60 wins | 34% |
-| First beats second by (middle game) | 1.6 times |
-| Loser of the first big fight wins (a fifth is even) | 21% |
+| Leader at year 60 wins | 40% |
+| First beats second by (middle game) | 1.7 times |
+| Loser of the first big fight wins (a fifth is even) | 16% |
 | Orbit full (six planets) | year 32 |
-| Worlds taken, and after year 60 | 8.5, 2.1 |
-| Leader at year 45 wins (a fifth is even) | 26% |
-| Places seen by the first player at years 30, 45, 60, 75 | 73%, 82%, 89%, 93% |
-| Worlds the first player knows at years 30, 45, 60, 75 | 26%, 44%, 59%, 74% |
-| Worlds its probes and system find after year 45 | 24.5 |
-| Comets the first player catches | 11.3 |
-| Its fights after year 60 | 6.4 |
-| Share of all Prestige earned after year 60 | 64% |
-| The Heart is taken | in 95% of games, year 72 in the middle game |
-| Callings of the capitals | Exchange 138, War Council 100, Granary 71, Academy 47, Court 44 |
-| Times a capital is raised, all five together | 12.7 |
-| What raider camps gave, in a game | science 0.9, moon 0.9, energy 0.7, people 0.8, maps 0.9, prestige 0.8 |
-| Buildings standing | Foundry 33%, Observatory 29%, Gardens 28%, Relay 7%, Arsenal 2%, Bastion 0% |
-| Technologies most chosen | Flashover 3.8, Applied Theory 3.5, Heralds 3.3, Arcologies 3.2, Bulk Orders 3.0, Shining Capital 3.0 |
-| Least chosen | Hardened Crust 0.1, Ambush 0.3, Siege Craft 0.6, Slingshot 0.6, Glacier Plates 1.2, Kindling 1.3 |
-| Energy left over | 4105 |
+| Worlds taken, and after year 60 | 10.8, 3.6 |
+| Leader at year 45 wins (a fifth is even) | 25% |
+| Places seen by the first player at years 30, 45, 60, 75 | 73%, 83%, 89%, 94% |
+| Worlds the first player knows at years 30, 45, 60, 75 | 25%, 43%, 58%, 73% |
+| Worlds its probes and system find after year 45 | 24.9 |
+| Comets the first player catches | 11.5 |
+| Its fights after year 60 | 6.0 |
+| Share of all Prestige earned after year 60 | 69% |
+| The Heart is taken | in 100% of games, year 64 in the middle game |
+| Callings of the capitals | Exchange 177, Academy 156, Granary 67 |
+| Times a capital is raised, all five together | 15.1 |
+| What raider camps gave, in a game | energy 0.9, science 0.9, people 0.8, prestige 1.0, maps 0.9, moon 0.8 |
+| Buildings standing | Gardens 30%, Observatory 29%, Foundry 27%, Relay 9%, Arsenal 4%, Bastion 0% |
+| Technologies most chosen | Flashover 4.0, Applied Theory 4.0, Bulk Orders 3.5, Metropolis 3.5, Settlers 3.4, Shining Capital 3.3 |
+| Least chosen | Hardened Crust 0.2, Ambush 0.4, Siege Craft 0.5, Slingshot 0.9, Glacier Plates 1.1, Kindling 1.4 |
+| Energy left over, a system | 2988 |
 
 | Year | Energy | Food | Science | Prestige | Strength | Planets | Buildings | Technologies | People in a place | Energy in hand |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10 | 16 | 15 | 13 | 10 | 33 | 3.1 | 1 | 2 | 3 | 44 |
-| 20 | 28 | 33 | 29 | 22 | 85 | 4.4 | 2 | 6 | 5 | 75 |
-| 30 | 53 | 58 | 47 | 39 | 175 | 5.2 | 4 | 8 | 7 | 131 |
-| 45 | 82 | 102 | 77 | 76 | 654 | 5.8 | 7 | 11 | 10 | 249 |
-| 60 | 121 | 151 | 99 | 121 | 1548 | 6.0 | 8 | 13 | 12 | 803 |
-| 75 | 152 | 200 | 133 | 188 | 6916 | 6.0 | 9 | 14 | 15 | 2180 |
-| 89 | 184 | 243 | 147 | 236 | 16135 | 6.0 | 10 | 15 | 17 | 4002 |
+| 10 | 17 | 16 | 16 | 6 | 31 | 2.9 | 1 | 3 | 3 | 47 |
+| 20 | 34 | 32 | 30 | 12 | 80 | 4.3 | 2 | 6 | 5 | 161 |
+| 30 | 53 | 52 | 56 | 27 | 246 | 5.2 | 4 | 9 | 7 | 269 |
+| 45 | 92 | 92 | 92 | 53 | 735 | 5.8 | 7 | 12 | 10 | 393 |
+| 60 | 134 | 135 | 136 | 97 | 1451 | 5.9 | 9 | 14 | 13 | 864 |
+| 75 | 193 | 183 | 182 | 170 | 12263 | 6.0 | 11 | 16 | 16 | 1792 |
+| 89 | 231 | 226 | 223 | 221 | 19311 | 6.0 | 11 | 17 | 18 | 3817 |
 
 ## 28. Weak spots and open questions
 
 **Known weak spots**
 
 - The capital's calling rewards filling a hole (section 12).
-- The hardest level lives from bonuses, not from cleverness (section 22).
-- Rivals end with about 4,000 Energy they found no use for. Ten other sets of priorities for them were tried against today's and none was better, so better rivals need new abilities, not new weights.
-- Water systems win least often among the elements (9% of their games), although they hold their own in fights.
+- Tough and Fierce still need bonuses, though smaller ones than before (section 22).
+- Rivals end the game with thousands of Energy they found no use for (about 6,300 on Tough and 10,100 on Fierce). In the last thirty years there is too little left to buy.
+- Fire systems win least often among the elements now (13% of their games, where a fifth is even), and they lose most fights. Before the rivals changed it was Water.
 - The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
-- A build for Prestige wins least often.
+- Brian: a build for Prestige is not a way to win against a person. Among the automatic players it now wins as often as the others.
 - Chasing is the fastest way to travel (section 17).
 
 **Open questions**
@@ -566,7 +578,7 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, ea
 
 - **Elite raider camps:** "Elite raider camps with large resource rewards. Tougher fights to leverage your combat power on".
 - **Raising a planet's rarity:** "Have a rare way to increase a planets rarity, no new clips required, but set effects for upgrading a planet to match now being Rare or Legendary (can't upgrade a legendary)". One rank up would be enough.
-- **Teaching the rivals from Brian's own thinking:** show him a situation, ask what he would do and why, turn each answer into a rule and keep it only if it wins.
+- **More rules from Brian's own thinking.** The first round is in the game (section 22). Dropped rules could be tried again after the changes to fighting power.
 - **Combined sets:** "like having 2 water and 2 fire means you also get 2 Steam, etc.."
 - **Stranger worlds:** a few rare and legendary ones that show nothing from Earth; the power does what the picture shows.
 - Another world at the Heart each game; legendary worlds that answer each other; a capital that can be besieged late; rivals that talk and offer peace; a second job for probes.

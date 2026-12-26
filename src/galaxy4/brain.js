@@ -25,11 +25,11 @@ export function gainOf(G, s, id, w, st) { // what taking a world would add, and 
   for (let r = 0; r < 6; r++) { const there = s.rings[r]; if (!full && there) continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const v = value(as(s, m), w) - base; if (!best || v > best.v) best = { v, at: r, swap: full }; } if (!best) return { v: 0 }; best.v *= liking(st, s.build, id); return best;
 }
 export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
-// By Brian's rules a thought is spread over a few steps of the clock, one trial fight or so in each, so that the picture never waits for it (st.whole: in one go).
+// By Brian's rules a thought is spread over a few steps of the clock, one trial fight or so in each, so that the picture never waits for it (st.whole: in one go). A fight in between ends it: nothing it was weighing up is true any more.
 const open = new WeakMap(); export const trials = { n: 0 };
 export function think(G, B) {
-  if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true);
-  try { if (!B.st.rules) return mull(G, B); run ??= { t: G.t, go: ponder(G, B) }; let r; do { trials.n = 0; r = run.go.next(); } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run); } finally { R.thinking(false); }
+  if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5 || G.stats.fights.length !== run.fights)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true);
+  try { if (!B.st.rules) return mull(G, B); run ??= { t: G.t, fights: G.stats.fights.length, go: ponder(G, B) }; let r; do { trials.n = 0; r = run.go.next(); } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run); } finally { R.thinking(false); }
 }
 function mull(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, w = want(G, st), own = s.build, inc = () => read(s).tot.energy;

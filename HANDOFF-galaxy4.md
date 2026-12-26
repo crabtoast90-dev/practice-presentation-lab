@@ -36,3 +36,6 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - The Heart: `drawHeart`, `G.hearts` (who goes), three sets of chances `WITS.heart`, in use `WITS.hearts`.
   - Tests: `scripts/galaxy4-rivals.mjs --a=all --b=old --n=200` (40% means no difference), `scripts/galaxy4-foes.mjs --hand=1.4,2.5 --foes=fierce --rivals=old|new --boost=.2,.6`. Mend on one stretch of seeds, judge on another (`--from=`): first drafts looked up to 10 points better on the games they were made on. A batch of 40 games moves by 15 points.
   - Dropped rules and why: `RIVALS-answers.md`, part 5.
+  - Bonuses now: Tough 8 to 33%, pays 95%; Fierce 17 to 55%, pays 87%. On the same 240 maps a strong player wins 55% against the new Fierce rivals, 54% against the old.
+  - Open: Brian picks one of the three sets of chances for the Heart; one game on Fierce for a fun score. Known and small: a rival on its way to the Heart starts out even with its planets dark; the old thinking (Calm) can wait for ever at a world somebody took.
+  - Run the check in parts, two at a time (`--no-build --device= --part=`): all at once overloads a small machine and reports slow loads and cards off the screen that are not there.
