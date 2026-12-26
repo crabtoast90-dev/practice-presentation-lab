@@ -508,6 +508,22 @@ Brian's notes "from watching Kelly playing the current build", as he wrote them.
 - Water music: three candidates, "The deep", "The tide" and "Storm at sea", on `water-music.html`. Today's piece stays in the game until Kelly picks.
 - **Picked (Brian, 2026-12-26):** "Let's go with C for water music", The tide. It plays for worlds of Water alone; the pieces for two elements, such as Water and Light, keep their sound, and the page for choosing is taken out *(my call)*.
 
+### Brian's first game on Large against the new Fierce (2026-12-26, in the design room)
+His notes as he wrote them, with eight screenshots from his phone. The numbers beside them are read off those screenshots *(Claude's reading)*. His score for this game is in "The Large map" above.
+1. "I'm still way better than the Fierce opponents at optimizing for combat power, in both screenshots showing enemy power that was the strongest enemy player, and I'm several magnitudes stronger than them. No changes requested here for now, just noting. Also an idea: Should we add a button at the end of the game to upload a log of the entire game so you can see and study all of my decisions and their context?"
+2. "Large map felt good"
+3. "I initially liked the colored rings showing dust reveal locations, but they over cluttered and drowned out other information when I zoomed out (this was played on mobile)"
+
+What the screenshots show:
+- Shown Strength, his against the strongest rival: year 48, 9.6k against The Vanth's 746 (about 13 times); year 78, 241k against The Orrery's 3.2k (about 75 times); 263k at the end. On Standard against the old Fierce it was about 109 times in year 78. The game told him Fierce earned 19% and then 22% more than he would.
+- He won 15,148 to 10,445. 16 fights of 16 won; "In fights with rivals you won 11k Prestige and lost 0", so about three quarters of his score was taken in fights. In year 48 he was fourth of five in Prestige (870 against The Orrery's 2.5k); The Orrery led in year 60 and he took the lead in year 67.
+- He ended with five legendary worlds (Phaedra, Corvane, Morrow, Orpheon and Cynosure, the Heart) and one rare (Tenebra); capital War Council, level 3; 19 technologies; 62 of 76 worlds seen.
+- The Vanth held Orpheon in year 48 and Brian held it in year 78. How it changed hands is not in the screenshots.
+
+On the rings *(Claude, from the code)*: a ring leaves when the pointer rests on its place for a third of a second, or the place is pressed. A phone has no resting pointer, so there every ring stays until its place is pressed. A ring never gets smaller than 17 points across its radius however far out the map is, and its pink is almost The Vanth's pink. Dust clears three times a game in every sector, so on Large many stand at once. Not changed yet.
+
+On the log *(Claude's answer, his call to make)*: yes. The game already keeps itself as a small file of plain facts and remakes the map from its number, so a log is that file at every decision he makes, with what he chose. No server and no account: a button on the end page that saves or shares one file. Not built yet.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
