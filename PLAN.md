@@ -280,7 +280,7 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 
 ## Generated swordswoman (Brian, 2026-12-26)
 - [x] W1 One generated character, a slash from words and one from a video clip, two cuts, taking a hit, both cameras, clip beside her: `swordswoman.html`, `HANDOFF-swordswoman.md`
-- [ ] W2 Brian's scores (model, slashes A and B, two cuts, first try, from both cameras), then tell him which slash was which and update KellyNToast1
+- [x] W2 Brian's scores (2026-12-26), slash A told to be from the clip and B from words, KellyNToast1 updated
 
 ## The movie studio, one movie (`movie.html`, Brian 2026-12-26)
 - [x] M1 Style, a test shot per combination, then 24 clips, three stars, four pieces of music
