@@ -491,6 +491,19 @@ Brian's notes "from watching Kelly playing the current build", as he wrote them.
 13. "He was able to capture Cyonsure without staying 5 years for the gate by using the "remind me when I can afford this" feature on it, it seems this does not respect the gate. Actually it seemed like it was going to let him buy it, but then didn't." *(Found: the purchase is refused without an open gate, as it should be, but the card offers to wait for the Energy anyway.)*
 14. "He was sitting at the Heart for a while but not getting progress on the Gate opening. He was there before turn 58, though his system was disabled when it became turn 58 as he had lost a fight beforehand." *(Found: nothing counts while the guards stand, and a system that lost a fight at the Heart has to leave and come back before it may try again. Both are the rules as designed; the game says neither.)*
 
+**What was made of them (2026-12-26, session 45; all of it *(my call)* unless it says otherwise):**
+- The Heart: one sentence for the button of your system and one for its card, from the same place in the code, for each reason nothing happens there. They also stand in the prompt of year 58 when you are there.
+- "Go on, and pause when I have enough" and "You can afford" only come when Energy is the one thing missing, for every world.
+- Kelly's case is the rule, not a fault: a fight lost at the Heart before year 58 already shuts the gate to that system until it leaves; when the Heart opens the guards stand as well, and dark planets do not count. The rule was left as it is; the check plays the case.
+- The camp's maps get a prompt of their own after the fight, with the number, and "Show me" fits all of the worlds into the picture. Marks are pink rings with a small arrow, a colour nothing else on the map has. A mark goes when you open the place, or rest the mouse on it. The same marks serve new lights after dust.
+- Seven names for what changes a fight: **Barrage** (hits all enemy planets), **Haste** (faster), **Frenzy** (faster every second), **Growth** (harder with each strike), **Revenge** (harder for each dark planet of yours), **Rally** (all your planets faster for each dark one), **Rage** (harder the more it is hurt). Rage was not on Brian's list and is the same kind of thing. More Health also moved up beside the Strike. On the board each stands as a small sign under the elements.
+- Cindral (the design room's proposal, Brian's brief): Strike 7 and 25% Haste, exactly like Oriel and Sirocco. Its line now reads "One storm never waits for the last one to end."
+- The Great Arsenal still gives any planet Barrage and still says so in its own words: buildings get their own pass (Brian).
+- The Technologies button stands bottom right over the board on a laptop and beside the probes on a phone. The newest technology is on top.
+- While a planet is dragged the whole list of what changes is shown, because nobody can point at "and 2 more" with a planet in hand.
+- The film behind a common world's card melts from its end into its beginning. It also plays when the reveal was skipped or is watched again. The planet itself is not seen behind that card any more; the map and the planet's panel show it.
+- Water music: three candidates, "The deep", "The tide" and "Storm at sea", on `water-music.html`. Today's piece stays in the game until Kelly picks.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

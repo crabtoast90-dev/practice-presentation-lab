@@ -16,6 +16,12 @@ ONE = {
  'light': dict(root=57, scale='ion', intro=[0, 0, 3, 4], hits=[3, 4, 0], end=[0, 4, 5, 3, 0, 4, 3, 0], tune=[[(0, 0, 1.5), (4, 1.5, 1.5), (7, 3, 3), (8, 6, 3), (9, 9, 3)], [(11, 0, 6), (9, 6, 3), (8, 9, 3)]], amb='crystal'),
  'shadow': dict(root=48, scale='harm', intro=[0, 0, 5, 4], hits=[5, 3, 0], end=[0, 5, 3, 4, 0, 5, 4, 0], tune=[[(0, 0, 6), (-1, 6, 3), (0, 9, 3)], [(3, 0, 6), (2, 6, 6)]], amb='haze'),
 }
+# Three other pieces for Water, for Kelly to choose from (2026-12-26: likes Shadow's music, not Water's). They are written beside the game's own, into g4-water/, and heard on water-music.html:  python3 tools/galaxy4/music.py deep tide storm
+TRY = {
+ 'deep': dict(root=50, scale='dor', intro=[0, 0, 5, 3], hits=[5, 3, 0], end=[0, 5, 3, 4, 0, 2, 3, 0], tune=[[(0, 0, 6), (2, 6, 3), (1, 9, 3)], [(4, 0, 6), (3, 6, 6)]], amb='temperate', voice=('oh', -12, -4)),   # far down: a low choir, slow swells, single drops
+ 'tide': dict(root=45, scale='lyd', intro=[0, 1, 5, 4], hits=[5, 1, 0], end=[0, 1, 5, 4, 0, 5, 1, 0], tune=[[(4, 0, 4), (6, 4, 2), (8, 6, 6)], [(7, 0, 4), (4, 4, 2), (5, 6, 6)]], amb='temperate', voice=('strings', 12, -6)),   # broad strings that rise and break like waves, three to a bar
+ 'storm': dict(root=47, scale='harm', intro=[0, 0, 5, 4], hits=[5, 3, 0], end=[0, 5, 3, 4, 0, 5, 4, 0], tune=[[(0, 0, 3), (4, 3, 3), (3, 6, 1.5), (2, 7.5, 1.5), (1, 9, 3)], [(2, 0, 3), (3, 3, 3), (4, 6, 6)]], amb='temperate', voice=('brass', 0, -7)),   # open sea in bad weather: running low strings, drums, brass
+}
 PAIR = {'heat-cold': (50, 'aeol'), 'heat-water': (53, 'dor'), 'heat-light': (52, 'mix'), 'heat-shadow': (49, 'phryd'), 'cold-water': (54, 'lyd'), 'cold-light': (56, 'lyd'), 'cold-shadow': (47, 'harm'), 'water-light': (51, 'ion'), 'water-shadow': (48, 'dor'), 'light-shadow': (53, 'hmaj')}
 rng = None
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -99,16 +105,17 @@ STING = None
 
 def compose(name):
     global rng, STING
-    rng = np.random.default_rng(zlib.crc32(name.encode())); TABLE.clear(); els = KEYS if name == 'heart' else name.split('-'); dual = len(els) > 1; heart = name == 'heart'
-    P = dict(ONE[els[0]]); lift = [0, 3, 5, 8] if dual else [0, 2, 4, 5]
+    rng = np.random.default_rng(zlib.crc32(name.encode())); TABLE.clear(); style = name if name in TRY else None; els = KEYS if name == 'heart' else ['water'] if style else name.split('-'); dual = len(els) > 1; heart = name == 'heart'
+    P = dict(TRY[style] if style else ONE[els[0]]); lift = [0, 3, 5, 8] if dual else [0, 2, 4, 5]
     if heart: P.update(root=50, scale='lyd', intro=[0, 0, 5, 4], hits=[5, 1, 4, 0], end=[0, 1, 5, 4, 0, 1, 4, 0], amb='legend')
     elif dual: P.update(root=PAIR[name][0], scale=PAIR[name][1]); P['intro'], P['hits'], P['end'] = {'phryd': ([0, 0, 0, 1], [1, 3, 0], [0, 1, 6, 0, 3, 1, 1, 0]), 'lyd': ([0, 0, 5, 1], [5, 1, 0], [0, 1, 5, 4, 0, 1, 4, 0]), 'mix': ([0, 6, 3, 4], [3, 6, 0], [0, 6, 3, 0, 0, 6, 3, 0])}.get(P['scale'], ([0, 0, 5, 4], [5, 3, 0], [0, 5, 3, 4, 0, 5, 4, 0]))
     sc, last = SCALE[P['scale']], len(P['hits'])
     deg = lambda d: sc[d % 7] + 12 * (d // 7)
     has = lambda k: k in els
     def chord(c, key, lo, n=4, ninth=False): L = sorted(P['root'] + key + deg(c + i) + 12 * o for i in ((0, 2, 4, 8) if ninth else (0, 2, 4)) for o in range(-4, 5)); return [m for m in L if m >= lo][:n]
-    def tune(i, who): T = ONE[who]['tune']; return T[i % 2]
+    def tune(i, who): T = (P if style else ONE[who])['tune']; return T[i % 2]
     VOICE = {'heat': ('brass', 0, -7), 'cold': ('glass', 12, -8), 'water': ('high', 12, -8), 'light': ('ah', 0, -8), 'shadow': ('oh', -12, -5)}
+    if style: VOICE['water'] = P['voice']
     def sing(p, t, bar, c, key, g=0, up=0, only=None):   # one bar of the tune, each element's half on its own instrument, long notes pulled onto the chord
         who = only or els[bar % len(els)] if dual else els[0]; tn = tune(bar if not dual else bar // len(els) + (bar % 2 if len(els) == 2 else 0), who); k, o, v = VOICE[who]; tones = [(c + i) % 7 for i in (0, 2, 4)]
         for d, s, l in tn:
@@ -116,9 +123,28 @@ def compose(name):
             m = P['root'] + key + deg(d) + 12 + o + up
             p.put(t + s * U, pad(m, l * U, k, .05 if k in ('brass', 'glass') else .12, .35), g + v, 0, .5); p.put(t + s * U, pad(m + (12 if k != 'glass' else -12), l * U, 'high', .08, .3), g + v - 7, .2, .5)
             if who in ('cold', 'light'): p.put(t + s * U, bell(m + 12), g - 11, .3, .6)
-            if who == 'water': p.put(t + s * U, harp(m + 12, 2), g - 8, -.3, .5)
+            if who == 'water' and style != 'storm': p.put(t + s * U, harp(m + 12, 2), g - 8, -.3, .5)
     def drive(p, t, c, key, x, g=0):   # the moving part under a bar; x: how far along the build is, 0 to 1
         C = chord(c, key, 60, 6)
+        if style == 'deep':   # a slow heart, and drops that fall into a large dark room
+            for i in (0, 7): p.put(t + i * U, drum(41, 1.4, .12), g - 11 + 6 * x, 0, .35)
+            for i, q in ((1, 3), (5, 5), (8, 2), (10, 4)) if x > .4 else ((2, 3), (8, 5)): p.put(t + i * U, harp(C[q], 2.6, .2), g - 16 + 5 * x, .7 * np.sin(i * 2.3), .95)
+            L = P['root'] + key + deg(c) - 12
+            for i in range(0, 12, 3): p.put(t + i * U, pad(L, 2.6 * U, 'warm', .12, .25), g - 13 + 6 * x, 0, .25)
+            return
+        if style == 'tide':   # one wave a bar: it gathers, crests on the third beat and runs back
+            A = [C[0], C[1], C[2], C[3], C[4], C[5], C[4], C[3], C[2]]
+            for m in chord(c, key, 52, 4): p.put(t, pad(m, 8 * U, 'strings', .5, .8, 1.6), g - 12 + 6 * x, 0, .5)
+            p.put(t, riser(8 * U, 300)[:, :], g - 21 + 5 * x, 0, .5); p.put(t + 8 * U, crash(1.8), g - 25 + 6 * x, .3, .6)
+            for i, m in enumerate(A): p.put(t + (3 + i * .75) * U, harp(m, 1.8, .35), g - 18 + 5 * x, i / 5 - .8, .6)
+            for i in (0, 8): p.put(t + i * U, drum(50, 1.3, .3), g - (12 if i else 15) + 6 * x, 0, .3)
+            return
+        if style == 'storm':   # low strings that never stop, and drums under them
+            L = P['root'] + key + deg(c); L -= 12 * (L > 52); S = [0, 0, 7, 0, 12, 0, 7, 0, 0, 0, 7, 12]
+            for i in range(12): p.put(t + i * U, pad(L + S[i], .12, 'strings', .008, .09), g - (8 if i % 3 == 0 else 12) + 5 * x, .25 * (-1) ** i, .25)
+            for i in ((0, 3, 6, 9, 10, 11) if x > .5 else (0, 6, 9)): p.put(t + i * U, drum(50 if i % 6 == 0 else 74, 1, .5), g - 12 + 6 * x - 2 * (i % 6 != 0), .3 * np.sin(i), .35)
+            p.put(t + 6 * U, shape(crash(1.2), 1200, 7000), g - 21 + 5 * x, -.3, .5)
+            return
         if has('heat'):
             for i, a in enumerate([1, 0, .45, .3, .8, 0, .5, .35, 1, 0, .45, .3, .7, .5, .8, .6]):
                 if a and (a > .75 - x or x > .55): p.put(t + i * BAR / 16, drum(58 if a == 1 else 92 + 14 * (i % 3), .8, .5 + .3 * a), g - 13 + 7 * x + 5 * (a - 1), .35 * np.sin(i * 1.7), .3)
@@ -137,7 +163,7 @@ def compose(name):
         d = bars * BAR; low = P['root'] + key + deg(c); low -= 12 * (low > 48)
         p.put(t, pad(low - 12, d, 'warm', a, .4), g - 6 + 2 * x, 0, .1); p.put(t, pad(low, d, 'strings', a, .4), g - 13 + 4 * x, 0, .25)
         for i, m in enumerate(chord(c, key, 53, 4, dual or has('cold') or has('water'))): p.put(t, pad(m, d, 'strings', a, .5), g - 17 + 6 * x, 0, .45)
-        if has('shadow') or dual:
+        if has('shadow') or dual or style == 'deep':
             for m in chord(c, key, 48, 3): p.put(t, pad(m, d, 'oh', a, .5), g - 17 + 5 * x, 0, .6)
         if has('light') or (dual and x > .4):
             for m in chord(c, key, 62, 3): p.put(t, pad(m, d, 'ah', a, .5), g - 20 + 6 * x, 0, .6)
@@ -148,7 +174,7 @@ def compose(name):
         for q, f in enumerate((40, 55, 70)[:1 + min(k, 2)]): p.put(t + .012 * q, drum(f, 2.2, .7), g - 1 - 2 * q, (-.3, .3, 0)[q], .4)
         p.put(t, crash(3 + k), g - 13 - (3 if has('shadow') and not dual else 0), 0, .3); p.put(t, pad(low, BAR, 'brass', .02, .9), g - 5, 0, .3); p.put(t, pad(low - 12 if low > 40 else low, BAR, 'warm', .02, .9), g - 1, 0, .1)
         for m in chord(c, key, 50, 4 + k): p.put(t, pad(m, BAR, 'brass' if has('heat') or k > 2 else 'strings', .03, .9), g - 13, 0, .45); p.put(t, pad(m, BAR, 'strings', .05, 1), g - 14, 0, .45)
-        if dual or has('light') or has('shadow') or k > 2:
+        if dual or has('light') or has('shadow') or k > 2 or style == 'deep':
             for m in chord(c, key, 58, 4): p.put(t, pad(m, BAR, 'ah', .06, 1.2), g - 14, 0, .6)
         if has('cold') or has('light') or dual:
             for i, m in enumerate(chord(c, key, 72, 4 + k)): p.put(t + i * .055, bell(m + 12 * (i > 3), 4), g - 16, .7 * np.sin(i * 2), .8)
@@ -187,7 +213,7 @@ def compose(name):
         parts[f'e{k}'] = p
     A = {n: p.mix() for n, p in parts.items()}; ref = np.concatenate([A[n] for n in A if n[0] != 'e']); g = db(-15.5 - lufs(ref)['I']); os.makedirs(OUT, exist_ok=True); size = {}
     for n, x in A.items():
-        x = shape(x, 28, None); x = (x + .6 * shape(x, 2600, None, 1)) * g; x = np.tanh(x * 1.05) * .94; m = min(len(x), int(1.4 * SR)); x[-m:] *= (np.linspace(1, 0, m) ** 1.5)[:, None]; save(f'{OUT}{name}-{n}.mp3', x, args=('-b:a', '112k')); size[n] = round(len(x) / SR, 1)
+        x = shape(x, 28, None); x = (x + .6 * shape(x, 2600, None, 1)) * g; x = np.tanh(x * 1.05) * .94; out = OUT.replace('g4/', 'g4-water/') if style else OUT; os.makedirs(out, exist_ok=True); m = min(len(x), int(1.4 * SR)); x[-m:] *= (np.linspace(1, 0, m) ** 1.5)[:, None]; save(f'{out}{name}-{n}.mp3', x, args=('-b:a', '112k')); size[n] = round(len(x) / SR, 1)
     return name, size
 
 

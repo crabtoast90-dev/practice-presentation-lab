@@ -58,3 +58,4 @@ Every tool, model and asset, with source and license.
 - 2026-12-25, two heroes (`coop.html`): no new art or sound; all from the timed-press roguelike above. The link between two devices is **Trystero** 0.27.0 (MIT licence), in the page but not switched on yet.
 - 2026-12-25, Lightfast (`lightfast.html`): figures, place, glass, light and every effect made in our own code; joints and body adapted from the kit's Hollow Warden (our own code). Sounds by **ElevenLabs Sound Effects v3** through fal.
 - 2026-12-25, two heroes: Trystero switched on; two devices are introduced by public Nostr servers, and Google's and Cloudflare's public address helpers.
+- 2026-12-26, open galaxy, fourth version: three more pieces for the Water reveal (`water-music.html`), composed and played by our own code (`tools/galaxy4/music.py`) with the drums and ambience already credited. Nothing bought.
