@@ -608,7 +608,8 @@ Kelly, 2026-12-25 (relayed by Brian): fun **4.7**, look **4.7**. "game board nee
 
 ## The open galaxy, fourth version (2026-12-25)
 Page `galaxy-4.html`. Question: does a second and third game still hold something new, and is the steering out of the way? Paid: $19.12 of $20 (52 clips, three of them drawn twice, and their first pictures). One agent session. Not yet scored.
-After Brian's playtest notes, the same day: Pathfinders, being told, reveals with music per element and one clip or more for every world, Corvane legendary. Paid: $6.17 more (22 clips and their first pictures). Not yet scored.
+After Brian's playtest notes, the same day: Pathfinders, being told, reveals with music per element and one clip or more for every world, Corvane legendary. Paid: $6.17 more (22 clips and their first pictures). Fun **4.8** (Brian, 2026-12-25, after about six games).
+With rivals that play by his rules (sessions 42 and 43, $0; Fierce with a fifth of its old bonuses, Tough with none): fun **4.8** (Brian, 2026-12-26). Did they feel smarter: "Yes a bit". Nothing annoyed him.
 
 ## The grid fight's new look, Lightfast (2026-12-25)
 Page `lightfast.html`. Question: can a 3D game like this look good, with the same fight? Paid: $0.16, sounds only. One agent session, about four hours. Fresh critics (other Claude sessions, screenshots only) went from cool 4.0 to 4.2; characters 4.2, place 3.9, effects 4.3, interface 3.8 in the last round, before its five points were fixed. Not yet scored by Brian.
