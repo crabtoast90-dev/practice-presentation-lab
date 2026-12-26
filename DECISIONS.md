@@ -627,3 +627,8 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 
 ### Rivals, continued (2026-12-26)
 - 2026-12-26: Brian: "let's test a harder Fierce on large, and don't be afraid to bump their bonuses back up a bit, maybe 30% of original values?" Fierce on Large earns 10 to 33% more and pays 92%; Standard stays as it was. Measured in `RIVALS-answers.md`, part 7: it wins more often, but it does not get stronger in fights, whatever it earns.
+- 2026-12-26, spy splash art: GPT Image 2.6 chosen over Seedream 5.5, Nano Banana 3 and Krea 3: richest costume, light and cloth; the others looked like a visual novel *(my call)*.
+- Three takes: Kohaku Amano (gold, bladed parasol), Tsumugi Aoi (blue, razor thread), Rin Hibana (magenta, giant throwing star). Names and lines are placeholders until Brian says *(my call)*.
+- Rin walking from the explosion was dropped after the first cold look: last in its ranking, boots from two outfits, muddy pink on pink *(my call)*.
+- Seated Kohaku's skirt was closed over the lap, to stay safe for the top of a store page *(my call)*.
+- Tsumugi has a moderate resemblance to Yelan and Raiden Shogun (Genshin Impact) according to both reviewers. Kept, and told to Brian; she is not close to any of his four references *(my call)*.

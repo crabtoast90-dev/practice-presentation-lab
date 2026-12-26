@@ -1384,6 +1384,72 @@ date | service | what | credits | running credits
 2026-12-26 | fal | Movie studio, call 164: clip pc5+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $20.84 · fal ~$148.97
 2026-12-26 | fal | Movie studio, call 165: clip pc4+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $21.24 · fal ~$149.37
 2026-12-26 | fal | Movie studio, call 166: clip pc6+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $21.64 · fal ~$149.77
+2026-12-26 | fal | Spy splash art, call 1: model test, krea3, t2 (krea/v3/text-to-image) | $0.060 | this test $0.06 · fal ~$149.83
+2026-12-26 | fal | Spy splash art, call 2: model test, krea3, k1 (krea/v3/text-to-image) | $0.060 | this test $0.12 · fal ~$149.89
+2026-12-26 | fal | Spy splash art, call 3: model test, seedream55, t2 (bytedance/seedream/v5.5/text-to-image) | $0.060 | this test $0.18 · fal ~$149.95
+2026-12-26 | fal | Spy splash art, call 4: model test, seedream55, k1 (bytedance/seedream/v5.5/text-to-image) | $0.060 | this test $0.24 · fal ~$150.01
+2026-12-26 | fal | Spy splash art, call 5: model test, nano3, t2 (google/nano-banana-3) | $0.082 | this test $0.32 · fal ~$150.09
+2026-12-26 | fal | Spy splash art, call 6: model test, gpt26, k1 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.045 | this test $0.37 · fal ~$150.14
+2026-12-26 | fal | Spy splash art, call 7: model test, nano3, k1 (google/nano-banana-3) | $0.096 | this test $0.46 · fal ~$150.23
+2026-12-26 | fal | Spy splash art, call 8: model test, gpt26, t2 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.045 | this test $0.51 · fal ~$150.28
+2026-12-26 | fal | Spy splash art, call 9: wide sheet, t3 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $0.61 · fal ~$150.38
+2026-12-26 | fal | Spy splash art, call 10: wide sheet, r2 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $0.71 · fal ~$150.48
+2026-12-26 | fal | Spy splash art, call 11: wide sheet, r1 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $0.81 · fal ~$150.58
+2026-12-26 | fal | Spy splash art, call 12: wide sheet, t4 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $0.91 · fal ~$150.68
+2026-12-26 | fal | Spy splash art, call 13: wide sheet, t1 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $1.01 · fal ~$150.78
+2026-12-26 | fal | Spy splash art, call 14: wide sheet, r4 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $1.11 · fal ~$150.88
+2026-12-26 | fal | Spy splash art, call 15: wide sheet, k4 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $1.22 · fal ~$150.99
+2026-12-26 | fal | Spy splash art, call 16: wide sheet, k2 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $1.32 · fal ~$151.09
+2026-12-26 | fal | Spy splash art, call 17: wide sheet, t2 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $1.42 · fal ~$151.19
+2026-12-26 | fal | Spy splash art, call 18: wide sheet, k3 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $1.52 · fal ~$151.29
+2026-12-26 | fal | Spy splash art, call 19: wide sheet, k1 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $1.62 · fal ~$151.39
+2026-12-26 | fal | Spy splash art, call 20: wide sheet, r3 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $1.72 · fal ~$151.49
+2026-12-26 | fal | Spy splash art, call 21: refine, e1-r4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.83 · fal ~$151.60
+2026-12-26 | fal | Spy splash art, call 22: refine, e1-r4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.94 · fal ~$151.71
+2026-12-26 | fal | Spy splash art, call 23: refine, e1-t3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.05 · fal ~$151.82
+2026-12-26 | fal | Spy splash art, call 24: refine, e1-k4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.17 · fal ~$151.94
+2026-12-26 | fal | Spy splash art, call 25: refine, e1-r1-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.28 · fal ~$152.05
+2026-12-26 | fal | Spy splash art, call 26: refine, e1-k3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.39 · fal ~$152.16
+2026-12-26 | fal | Spy splash art, call 27: refine, e1-t3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.50 · fal ~$152.27
+2026-12-26 | fal | Spy splash art, call 28: refine, e1-k4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.61 · fal ~$152.38
+2026-12-26 | fal | Spy splash art, call 29: refine, e1-r1-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.72 · fal ~$152.49
+2026-12-26 | fal | Spy splash art, call 30: refine, e1-k3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.83 · fal ~$152.60
+2026-12-26 | fal | Spy splash art, call 31: refine, e2-k3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.94 · fal ~$152.71
+2026-12-26 | fal | Spy splash art, call 32: refine, e2-r4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.06 · fal ~$152.83
+2026-12-26 | fal | Spy splash art, call 33: refine, e2-k4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.17 · fal ~$152.94
+2026-12-26 | fal | Spy splash art, call 34: refine, e2-k3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.28 · fal ~$153.05
+2026-12-26 | fal | Spy splash art, call 35: refine, e2-t3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.39 · fal ~$153.16
+2026-12-26 | fal | Spy splash art, call 36: refine, e2-k4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.50 · fal ~$153.27
+2026-12-26 | fal | Spy splash art, call 37: refine, e2-r1-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.61 · fal ~$153.38
+2026-12-26 | fal | Spy splash art, call 38: refine, e2-t3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.72 · fal ~$153.49
+2026-12-26 | fal | Spy splash art, call 39: refine, e2-r1-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.83 · fal ~$153.60
+2026-12-26 | fal | Spy splash art, call 40: refine, e2-r4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $3.94 · fal ~$153.71
+2026-12-26 | fal | Spy splash art, call 41: refine, e3-t3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.06 · fal ~$153.83
+2026-12-26 | fal | Spy splash art, call 42: refine, e3-k3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.17 · fal ~$153.94
+2026-12-26 | fal | Spy splash art, call 43: refine, e3-k3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.28 · fal ~$154.05
+2026-12-26 | fal | Spy splash art, call 44: refine, e3-r1-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.39 · fal ~$154.16
+2026-12-26 | fal | Spy splash art, call 45: refine, e3-k4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.50 · fal ~$154.27
+2026-12-26 | fal | Spy splash art, call 46: refine, e3-r1-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.61 · fal ~$154.38
+2026-12-26 | fal | Spy splash art, call 47: refine, e3-t3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.72 · fal ~$154.49
+2026-12-26 | fal | Spy splash art, call 48: refine, e3-k4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.83 · fal ~$154.60
+2026-12-26 | fal | Spy splash art, call 49: refine, e4-k3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $4.94 · fal ~$154.71
+2026-12-26 | fal | Spy splash art, call 50: refine, e4-t3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.06 · fal ~$154.83
+2026-12-26 | fal | Spy splash art, call 51: refine, e4-t3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.17 · fal ~$154.94
+2026-12-26 | fal | Spy splash art, call 52: refine, e4-k3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.28 · fal ~$155.05
+2026-12-26 | fal | Spy splash art, call 53: refine, e5-k4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.39 · fal ~$155.16
+2026-12-26 | fal | Spy splash art, call 54: refine, e5-r4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.50 · fal ~$155.27
+2026-12-26 | fal | Spy splash art, call 55: refine, e5-r4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.61 · fal ~$155.38
+2026-12-26 | fal | Spy splash art, call 56: refine, e5-k4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.72 · fal ~$155.49
+2026-12-26 | fal | Spy splash art, call 57: refine, e5-t3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.83 · fal ~$155.60
+2026-12-26 | fal | Spy splash art, call 58: refine, e5-k3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $5.95 · fal ~$155.72
+2026-12-26 | fal | Spy splash art, call 59: refine, e5-k3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.06 · fal ~$155.83
+2026-12-26 | fal | Spy splash art, call 60: refine, e5-t3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.17 · fal ~$155.94
+2026-12-26 | fal | Spy splash art, call 61: refine, e6-t3-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.28 · fal ~$156.05
+2026-12-26 | fal | Spy splash art, call 62: refine, e6-t3-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.39 · fal ~$156.16
+2026-12-26 | fal | Spy splash art, call 63: refine, e7-k4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.50 · fal ~$156.27
+2026-12-26 | fal | Spy splash art, call 64: refine, e7-r4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.61 · fal ~$156.38
+2026-12-26 | fal | Spy splash art, call 65: refine, e7-r4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.72 · fal ~$156.49
+2026-12-26 | fal | Spy splash art, call 66: refine, e7-k4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.83 · fal ~$156.60
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
@@ -1392,3 +1458,5 @@ date | service | what | credits | running credits
 **Totals:** fal ~$68.18 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$85.24 plus the unpriced Atlas calls. The 3D grid fight (2026-12-24) has its own $5 cap, no call over $1, and used $0.30 of it, all sound effects: $0.14 for Tidewatch (54 calls) and $0.16 for its new look, Lightfast (2026-12-25, 54 calls). The timed-press act and its three-act version (2026-12-24) share a $10 cap, no call over $1: $0.31 for the act and $8.52 for the three acts, 200 calls in all. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.
 
 **The movie studio, one movie (2026-12-26):** $21.64 of its own $35 cap, 166 calls, none over $0.40. Clips $15.60 (24 used; 11 pirate shots made twice, 4 other tries), stills and star pictures $4.44, music $0.90, listening checks $0.36, sounds $0.34.
+
+**The spy splash art (2026-12-26):** $6.83 of its own $10 cap, 66 calls, none over $0.12: $0.51 comparing four picture models, $1.21 for the sheet of twelve, $5.11 for fixes.

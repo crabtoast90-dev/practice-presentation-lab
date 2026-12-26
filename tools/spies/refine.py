@@ -1,0 +1,4 @@
+# One change to one picture with the editing model -> jobs json.   python3 tools/spies/refine.py edits.json   where edits.json = [["from file", "to file", "the one change"], ...]
+import json, sys
+KEEP = (" Change ONLY that. Keep the very same woman, face, expression, hair, pose, costume, colours, lighting and the same finished anime game splash art style: confident line art, crisp cel shading with painterly rendering, bright rim light. Clean correct anatomy, two hands with five fingers each. No text, no signature, no border.")
+print(json.dumps([dict(ep='openai/gpt-image-2.6/sunburst/edit', input=dict(prompt=c + KEEP, image_urls=['file:' + a], image_size={'width': 2560, 'height': 1440}, quality='xhigh', reasoning_effort='high', output_format='png'), out=b, note=f"refine, {b.split('/')[-1]}", max=.4) for a, b, c in json.load(open(sys.argv[1]))]))

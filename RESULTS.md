@@ -634,3 +634,6 @@ Verdict: the generated body passes and beats the knight's 4.0; the animation fai
 
 ## The movie studio, one movie (2026-12-26)
 Page `movie.html`. Question: after making one movie, does it feel like mine? Paid: $21.64. One agent session. **Brian, 2026-12-26, first version (he cut the trailer): fun 3.2, look 3.4, "it felt like my movie" 4.3.** **Second version, the game cuts it (Brian, 2026-12-26): fun 3.6, look 3.9, "it felt like my movie" 4.4.** Shelved. A fresh reviewer (another Claude session, pictures only, no sound) gave the first version "it felt like my movie" 3.6 and look 3.7, before its points were fixed. A second one, on the fixed version: 3.7 and 4.0.
+
+## Spy splash art, one character (2026-12-26)
+Page `spies.html`. Question: can we make a splash art good enough that it alone sells the game? Paid: $6.83. One agent session. Brian's scores: not yet given. Two reviewers who had not seen the work (other Claude sessions) would each stop on a store page for a different one: Tsumugi first, then Rin first; neither mistook any of them for an existing character or found any too young or too explicit.

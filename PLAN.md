@@ -289,3 +289,8 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] M4 Fresh reviewer's movie, and the fixes it led to (the captain fits any star, cards on the player's own footage, premise kept whole, budgets that add up, hit or flop)
 - [x] M5 Brian scored it: fun 3.2, look 3.4, "it felt like my movie" 4.3
 - [x] M6 The game cuts the trailer. Brian, 2026-12-26: fun 3.6, look 3.9, "it felt like my movie" 4.4. Shelved for now
+
+## Super Anime Spies, first splash art (`spies.html`, Brian 2026-12-26)
+- [x] S1 Three takes in words, four picture models compared, a sheet of twelve
+- [x] S2 Four finalists fixed and checked at full size, two reviewers who had not seen the work, `hero/spies/STYLE-NOTE.md`
+- [ ] S3 Brian scores each finalist and names the character; KellyNToast1 updated

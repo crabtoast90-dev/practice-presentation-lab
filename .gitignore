@@ -27,3 +27,7 @@ hero/movie/stars/
 hero/movie/music/
 hero/movie/sfx/
 hero/movie/**/*.result.json
+
+# Spy splash art: masters and tries at 5 MB each. The four finalists and the twelve first pictures are at full size in public/spies
+hero/spies/*.png
+hero/spies/*.result.json

@@ -1,0 +1,66 @@
+{"out": "hero/spies/x-krea3-t2", "ep": "krea/v3/text-to-image", "note": "model test, krea3, t2", "usd": 0.06, "units": "2.4", "secs": 12, "server": 8.95900011062622}
+{"out": "hero/spies/x-krea3-k1", "ep": "krea/v3/text-to-image", "note": "model test, krea3, k1", "usd": 0.06, "units": "2.4", "secs": 12, "server": 9.33299994468689}
+{"out": "hero/spies/x-seedream55-t2", "ep": "bytedance/seedream/v5.5/text-to-image", "note": "model test, seedream55, t2", "usd": 0.06, "units": "1.75", "secs": 20, "server": 16.462000131607056}
+{"out": "hero/spies/x-seedream55-k1", "ep": "bytedance/seedream/v5.5/text-to-image", "note": "model test, seedream55, k1", "usd": 0.06, "units": "1.75", "secs": 20, "server": 18.877000093460083}
+{"out": "hero/spies/x-nano3-t2", "ep": "google/nano-banana-3", "note": "model test, nano3, t2", "usd": 0.082487538, "units": "0.082487538", "secs": 28, "server": 25.09000015258789}
+{"out": "hero/spies/x-gpt26-k1", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "model test, gpt26, k1", "usd": 0.045, "units": "0.045", "secs": 41, "server": 38.723000049591064}
+{"out": "hero/spies/x-nano3-k1", "ep": "google/nano-banana-3", "note": "model test, nano3, k1", "usd": 0.096396099, "units": "0.096396099", "secs": 41, "server": 39.688000202178955}
+{"out": "hero/spies/x-gpt26-t2", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "model test, gpt26, t2", "usd": 0.0448, "units": "0.0448", "secs": 45, "server": 41.26300001144409}
+{"out": "hero/spies/w-t3", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, t3", "usd": 0.101, "units": "0.101", "secs": 53, "server": 50.65300011634827}
+{"out": "hero/spies/w-r2", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, r2", "usd": 0.101, "units": "0.101", "secs": 53, "server": 49.21900010108948}
+{"out": "hero/spies/w-r1", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, r1", "usd": 0.101, "units": "0.101", "secs": 53, "server": 52.21199989318848}
+{"out": "hero/spies/w-t4", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, t4", "usd": 0.101, "units": "0.101", "secs": 53, "server": 48.473000049591064}
+{"out": "hero/spies/w-t1", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, t1", "usd": 0.1011, "units": "0.1011", "secs": 53, "server": 51.94099998474121}
+{"out": "hero/spies/w-r4", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, r4", "usd": 0.101, "units": "0.101", "secs": 53, "server": 48.52300000190735}
+{"out": "hero/spies/w-k4", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, k4", "usd": 0.1011, "units": "0.1011", "secs": 53, "server": 48.526999950408936}
+{"out": "hero/spies/w-k2", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, k2", "usd": 0.1011, "units": "0.1011", "secs": 53, "server": 48.70299983024597}
+{"out": "hero/spies/w-t2", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, t2", "usd": 0.101, "units": "0.101", "secs": 53, "server": 48.34100008010864}
+{"out": "hero/spies/w-k3", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, k3", "usd": 0.1011, "units": "0.1011", "secs": 53, "server": 48.34599995613098}
+{"out": "hero/spies/w-k1", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, k1", "usd": 0.1012, "units": "0.1012", "secs": 53, "server": 51.092000007629395}
+{"out": "hero/spies/w-r3", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "wide sheet, r3", "usd": 0.101, "units": "0.101", "secs": 53, "server": 50.878000020980835}
+{"out": "hero/spies/e1-r4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-r4-1", "usd": 0.1112, "units": "0.1112", "secs": 49, "server": 47.6489999294281}
+{"out": "hero/spies/e1-r4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-r4-2", "usd": 0.1112, "units": "0.1112", "secs": 53, "server": 48.76900005340576}
+{"out": "hero/spies/e1-t3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-t3-1", "usd": 0.1112, "units": "0.1112", "secs": 57, "server": 53.134000062942505}
+{"out": "hero/spies/e1-k4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-k4-1", "usd": 0.1111, "units": "0.1111", "secs": 57, "server": 49.18899989128113}
+{"out": "hero/spies/e1-r1-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-r1-2", "usd": 0.1111, "units": "0.1111", "secs": 61, "server": 57.117000102996826}
+{"out": "hero/spies/e1-k3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-k3-1", "usd": 0.1112, "units": "0.1112", "secs": 61, "server": 53.79100012779236}
+{"out": "hero/spies/e1-t3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-t3-2", "usd": 0.1112, "units": "0.1112", "secs": 61, "server": 53.371999979019165}
+{"out": "hero/spies/e1-k4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-k4-2", "usd": 0.1111, "units": "0.1111", "secs": 61, "server": 53.46199989318848}
+{"out": "hero/spies/e1-r1-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-r1-1", "usd": 0.1111, "units": "0.1111", "secs": 62, "server": 53.4449999332428}
+{"out": "hero/spies/e1-k3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e1-k3-2", "usd": 0.1112, "units": "0.1112", "secs": 62, "server": 56.265000104904175}
+{"out": "hero/spies/e2-k3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-k3-1", "usd": 0.111, "units": "0.111", "secs": 45, "server": 41.07100009918213}
+{"out": "hero/spies/e2-r4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-r4-1", "usd": 0.1113, "units": "0.1113", "secs": 49, "server": 46.53699994087219}
+{"out": "hero/spies/e2-k4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-k4-2", "usd": 0.1112, "units": "0.1112", "secs": 49, "server": 46.251999855041504}
+{"out": "hero/spies/e2-k3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-k3-2", "usd": 0.111, "units": "0.111", "secs": 49, "server": 46.4210000038147}
+{"out": "hero/spies/e2-t3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-t3-1", "usd": 0.1112, "units": "0.1112", "secs": 49, "server": 45.52800011634827}
+{"out": "hero/spies/e2-k4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-k4-1", "usd": 0.1112, "units": "0.1112", "secs": 53, "server": 48.992000102996826}
+{"out": "hero/spies/e2-r1-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-r1-1", "usd": 0.1112, "units": "0.1112", "secs": 57, "server": 53.795000076293945}
+{"out": "hero/spies/e2-t3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-t3-2", "usd": 0.1112, "units": "0.1112", "secs": 57, "server": 53.730000019073486}
+{"out": "hero/spies/e2-r1-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-r1-2", "usd": 0.1112, "units": "0.1112", "secs": 57, "server": 53.88300013542175}
+{"out": "hero/spies/e2-r4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e2-r4-2", "usd": 0.1113, "units": "0.1113", "secs": 57, "server": 53.67400002479553}
+{"out": "hero/spies/e3-t3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e3-t3-1", "usd": 0.1112, "units": "0.1112", "secs": 45, "server": 43.812000036239624}
+{"out": "hero/spies/e3-k3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e3-k3-1", "usd": 0.1111, "units": "0.1111", "secs": 49, "server": 46.25}
+{"out": "hero/spies/e3-k3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e3-k3-2", "usd": 0.1111, "units": "0.1111", "secs": 49, "server": 44.96199989318848}
+{"out": "hero/spies/e3-r1-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e3-r1-2", "usd": 0.1111, "units": "0.1111", "secs": 49, "server": 48.1780002117157}
+{"out": "hero/spies/e3-k4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e3-k4-1", "usd": 0.1111, "units": "0.1111", "secs": 53, "server": 51.795000076293945}
+{"out": "hero/spies/e3-r1-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e3-r1-1", "usd": 0.1111, "units": "0.1111", "secs": 53, "server": 48.47499990463257}
+{"out": "hero/spies/e3-t3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e3-t3-2", "usd": 0.1112, "units": "0.1112", "secs": 53, "server": 48.651999950408936}
+{"out": "hero/spies/e3-k4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e3-k4-2", "usd": 0.1111, "units": "0.1111", "secs": 53, "server": 48.22699999809265}
+{"out": "hero/spies/e4-k3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e4-k3-2", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 43.78600001335144}
+{"out": "hero/spies/e4-t3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e4-t3-2", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 43.770999908447266}
+{"out": "hero/spies/e4-t3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e4-t3-1", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 44.01800012588501}
+{"out": "hero/spies/e4-k3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e4-k3-1", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 43.748000144958496}
+{"out": "hero/spies/e5-k4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e5-k4-1", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 42.109999895095825}
+{"out": "hero/spies/e5-r4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e5-r4-1", "usd": 0.1112, "units": "0.1112", "secs": 45, "server": 42.02900004386902}
+{"out": "hero/spies/e5-r4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e5-r4-2", "usd": 0.1112, "units": "0.1112", "secs": 45, "server": 42.32200002670288}
+{"out": "hero/spies/e5-k4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e5-k4-2", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 44.026000022888184}
+{"out": "hero/spies/e5-t3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e5-t3-1", "usd": 0.1114, "units": "0.1114", "secs": 49, "server": 45.97699999809265}
+{"out": "hero/spies/e5-k3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e5-k3-2", "usd": 0.1112, "units": "0.1112", "secs": 53, "server": 51.81699991226196}
+{"out": "hero/spies/e5-k3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e5-k3-1", "usd": 0.1112, "units": "0.1112", "secs": 53, "server": 50.6800000667572}
+{"out": "hero/spies/e5-t3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e5-t3-2", "usd": 0.1114, "units": "0.1114", "secs": 53, "server": 50.70899987220764}
+{"out": "hero/spies/e6-t3-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e6-t3-1", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 42.84600019454956}
+{"out": "hero/spies/e6-t3-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e6-t3-2", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 41.77999997138977}
+{"out": "hero/spies/e7-k4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e7-k4-1", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 43.20599985122681}
+{"out": "hero/spies/e7-r4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e7-r4-2", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 42.75800013542175}
+{"out": "hero/spies/e7-r4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e7-r4-1", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 42.00099992752075}
+{"out": "hero/spies/e7-k4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e7-k4-2", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 43.4520001411438}
