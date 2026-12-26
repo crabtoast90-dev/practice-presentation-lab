@@ -505,6 +505,7 @@ Brian's notes "from watching Kelly playing the current build", as he wrote them.
 - The film behind a common world's card melts from its end into its beginning. It also plays when the reveal was skipped or is watched again. The planet itself is not seen behind that card any more; the map and the planet's panel show it.
 - The games simulated again (80 for each map, 40 for each other way of playing, as before): Fire wins 18% of its games on Standard (13% before) and 16% on Large (23% before). One up, one down, and chance alone moves either by 4 to 5 points, so the change to Cindral cannot be seen in who wins.
 - Water music: three candidates, "The deep", "The tide" and "Storm at sea", on `water-music.html`. Today's piece stays in the game until Kelly picks.
+- **Picked (Brian, 2026-12-26):** "Let's go with C for water music", The tide. It plays for worlds of Water alone; the pieces for two elements, such as Water and Light, keep their sound, and the page for choosing is taken out *(my call)*.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".

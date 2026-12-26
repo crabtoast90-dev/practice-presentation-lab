@@ -53,7 +53,6 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Fighting keywords: `POWERS` and `powersOf` in `words.js`, their explanations in `KEYS`, their icons beside the others. A new one needs all three and its colour class in `style.css`; `power()` puts them on the reveal. The numbers in the explanations were worked out from `strike` and `fight1` in `core.js`.
   - The film behind a common card: `loopOn` and `loopStep` in `reveal.js`, class `loop` on `#film`.
   - Check: `--part=notes` (Standard), `notes-large`, `loop`. A test at the Heart has to clear `G.raiders` as well: guards that were made stay there although the place is marked done.
-  - Water music: `TRY` in `tools/galaxy4/music.py`, parts in `public/planets/sound/g4-water/`. When Kelly has picked, copy that piece's parts over `g4/water-*.mp3` (same names and lengths) and take the page and the others out.
+  - Water music: "The tide" was picked and plays for every world of Water alone. `PICK` in `tools/galaxy4/music.py` says which piece `water` makes. The pieces for two elements with Water in them are as they were. The page for choosing and the other candidates are out; the tool can make them again (`deep`, `storm`).
   - A world becomes ready without a prompt in two more ways: with the stop "A probe finds a world" switched off there is only a short line at the edge and in the log; and prompts still waiting when the page is closed do not come back with the kept game (its light still says "Press to reveal").
-  - Open: Kelly picks the Water music.
   - The card after a reveal uses `heartSay()` too, and never offers to fly to where you already are. The Heart's card is wider on a laptop while you are there (`#pop.heart`), or its guards slide under the text.

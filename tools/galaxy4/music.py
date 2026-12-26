@@ -16,7 +16,8 @@ ONE = {
  'light': dict(root=57, scale='ion', intro=[0, 0, 3, 4], hits=[3, 4, 0], end=[0, 4, 5, 3, 0, 4, 3, 0], tune=[[(0, 0, 1.5), (4, 1.5, 1.5), (7, 3, 3), (8, 6, 3), (9, 9, 3)], [(11, 0, 6), (9, 6, 3), (8, 9, 3)]], amb='crystal'),
  'shadow': dict(root=48, scale='harm', intro=[0, 0, 5, 4], hits=[5, 3, 0], end=[0, 5, 3, 4, 0, 5, 4, 0], tune=[[(0, 0, 6), (-1, 6, 3), (0, 9, 3)], [(3, 0, 6), (2, 6, 6)]], amb='haze'),
 }
-# Three other pieces for Water, for Kelly to choose from (2026-12-26: likes Shadow's music, not Water's). They are written beside the game's own, into g4-water/, and heard on water-music.html:  python3 tools/galaxy4/music.py deep tide storm
+# Three other pieces for Water, made to choose from (2026-12-26). The tide was picked and is what 'water' makes now; ONE['water'] above still gives Water's voice in the pieces for two elements. The others go beside the game's own, into g4-water/, only if asked for:  python3 tools/galaxy4/music.py deep storm
+PICK = {'water': 'tide'}
 TRY = {
  'deep': dict(root=50, scale='dor', intro=[0, 0, 5, 3], hits=[5, 3, 0], end=[0, 5, 3, 4, 0, 2, 3, 0], tune=[[(0, 0, 6), (2, 6, 3), (1, 9, 3)], [(4, 0, 6), (3, 6, 6)]], amb='temperate', voice=('oh', -12, -4)),   # far down: a low choir, slow swells, single drops
  'tide': dict(root=45, scale='lyd', intro=[0, 1, 5, 4], hits=[5, 1, 0], end=[0, 1, 5, 4, 0, 5, 1, 0], tune=[[(4, 0, 4), (6, 4, 2), (8, 6, 6)], [(7, 0, 4), (4, 4, 2), (5, 6, 6)]], amb='temperate', voice=('strings', 12, -6)),   # broad strings that rise and break like waves, three to a bar
@@ -105,7 +106,7 @@ STING = None
 
 def compose(name):
     global rng, STING
-    rng = np.random.default_rng(zlib.crc32(name.encode())); TABLE.clear(); style = name if name in TRY else None; els = KEYS if name == 'heart' else ['water'] if style else name.split('-'); dual = len(els) > 1; heart = name == 'heart'
+    file = name; name = PICK.get(name, name); rng = np.random.default_rng(zlib.crc32(name.encode())); TABLE.clear(); style = name if name in TRY else None; els = KEYS if name == 'heart' else ['water'] if style else name.split('-'); dual = len(els) > 1; heart = name == 'heart'
     P = dict(TRY[style] if style else ONE[els[0]]); lift = [0, 3, 5, 8] if dual else [0, 2, 4, 5]
     if heart: P.update(root=50, scale='lyd', intro=[0, 0, 5, 4], hits=[5, 1, 4, 0], end=[0, 1, 5, 4, 0, 1, 4, 0], amb='legend')
     elif dual: P.update(root=PAIR[name][0], scale=PAIR[name][1]); P['intro'], P['hits'], P['end'] = {'phryd': ([0, 0, 0, 1], [1, 3, 0], [0, 1, 6, 0, 3, 1, 1, 0]), 'lyd': ([0, 0, 5, 1], [5, 1, 0], [0, 1, 5, 4, 0, 1, 4, 0]), 'mix': ([0, 6, 3, 4], [3, 6, 0], [0, 6, 3, 0, 0, 6, 3, 0])}.get(P['scale'], ([0, 0, 5, 4], [5, 3, 0], [0, 5, 3, 4, 0, 5, 4, 0]))
@@ -213,8 +214,8 @@ def compose(name):
         parts[f'e{k}'] = p
     A = {n: p.mix() for n, p in parts.items()}; ref = np.concatenate([A[n] for n in A if n[0] != 'e']); g = db(-15.5 - lufs(ref)['I']); os.makedirs(OUT, exist_ok=True); size = {}
     for n, x in A.items():
-        x = shape(x, 28, None); x = (x + .6 * shape(x, 2600, None, 1)) * g; x = np.tanh(x * 1.05) * .94; out = OUT.replace('g4/', 'g4-water/') if style else OUT; os.makedirs(out, exist_ok=True); m = min(len(x), int(1.4 * SR)); x[-m:] *= (np.linspace(1, 0, m) ** 1.5)[:, None]; save(f'{out}{name}-{n}.mp3', x, args=('-b:a', '112k')); size[n] = round(len(x) / SR, 1)
-    return name, size
+        x = shape(x, 28, None); x = (x + .6 * shape(x, 2600, None, 1)) * g; x = np.tanh(x * 1.05) * .94; out = OUT.replace('g4/', 'g4-water/') if style and file == name else OUT; os.makedirs(out, exist_ok=True); m = min(len(x), int(1.4 * SR)); x[-m:] *= (np.linspace(1, 0, m) ** 1.5)[:, None]; save(f'{out}{file}-{n}.mp3', x, args=('-b:a', '112k')); size[n] = round(len(x) / SR, 1)
+    return file, size
 
 
 def setup():
