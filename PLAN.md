@@ -265,13 +265,13 @@ Can a 3D game like this look good, with the same fight? Page `lightfast.html`; T
 ## Polish while Brian is out (2026-12-25, all eight approved: "Ok those are approved, quick note on 3: do a pass on buildings, including a redesign or replacement for Relays, which are currently by far the best late game building due to their muktiplicative nature")
 Order *(my call)*: 3 first, since the rivals must learn the buildings as they will be.
 - [x] P3 Balance of the builds, a pass on buildings, the Relay redesigned or replaced
-- [ ] P1 Smarter rivals at the same difficulty, bonuses cut only as far as better play makes up for it
+- [x] P1 (tried, no gain, bonuses stay: `DECISIONS.md`) Smarter rivals at the same difficulty, bonuses cut only as far as better play makes up for it
 - [x] P2 Watch every reveal (111 worlds)
 - [x] P4 A whole game at phone size
 - [x] P5 Explain Strength and Health like the resources
 - [x] P6 An ending that shows how the game was decided
-- [ ] P7 (clips done: 20 s to 11 s on a slow line, fetched ahead) Speed: loading, late map
+- [x] P7 (clips done: 20 s to 11 s on a slow line, fetched ahead) Speed: loading, late map
 - [x] P8 Three written designs for capital specialization (`DESIGN-capital-callings.md`, nothing built)
-- [ ] P9 After all of it: an exhaustive design document of the game, every detail except the list of single planets' traits, as the reference for a new master design chat (Brian, 2026-12-25)
+- [x] P9 After all of it: an exhaustive design document of the game, every detail except the list of single planets' traits, as the reference for a new master design chat (Brian, 2026-12-25)
 - [x] P10 A separate document with every single planet and its traits, generated from the data (Brian, 2026-12-25)
 - P7 also: clips load too slowly on a phone (Brian, 2026-12-25: "Only issue is the reveal clips are taking a long time to load ... We should be cognizant of phone loading for clips though")

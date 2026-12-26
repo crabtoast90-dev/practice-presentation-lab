@@ -107,7 +107,7 @@ The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, G
 
 - One year lasts ${1 / TIME.second} seconds at normal speed. There are two faster speeds, twice and four times.
 - **Time runs only after you press Go on.** Orders can be given while it stands still.
-- It stops by itself when: your system arrives; a probe finds a world; you can afford a building; there is news of a legendary world; a technology is ready; dust clears; the Heart opens; a rival starts opening its gate; somebody hunts you or raiders are a jump away; a world you were waiting to afford can be paid for. The first four can be switched off in Help.
+- It stops by itself when: your system arrives; a probe finds a world; you can afford a building; there is news of a legendary world; a technology is ready; dust clears; the Heart opens; a rival starts opening its gate; somebody hunts you; raiders are a jump away, unless you would beat them easily; a world you were waiting to afford can be paid for. The first four can be switched off in Help.
 - **Fights happen outside the years.** The galaxy stands still, the fight plays out in its own seconds, then the years go on. Fights between rivals are settled at once and only reported.
 - While something is asked, nothing runs. A fight is never interrupted by a question.
 - The game saves itself about once a year in the browser and continues where you left it, paused.
@@ -405,7 +405,8 @@ ${bal}
 
 - The capital's calling rewards filling a hole (section 12).
 - The hardest level lives from bonuses, not from cleverness (section 22).
-- Rivals end with a pile of Energy they found no use for. A person often does too, once everything is built.
+- Rivals end with about 4,000 Energy they found no use for. Ten other sets of priorities for them were tried against today's and none was better, so better rivals need new abilities, not new weights.
+- Water systems win least often among the elements (9% of their games), although they hold their own in fights.
 - The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
 - A build for Prestige wins least often.
 - Chasing is the fastest way to travel (section 17).
@@ -420,6 +421,7 @@ ${bal}
 
 - **Elite raider camps:** "Elite raider camps with large resource rewards. Tougher fights to leverage your combat power on".
 - **Raising a planet's rarity:** "Have a rare way to increase a planets rarity, no new clips required, but set effects for upgrading a planet to match now being Rare or Legendary (can't upgrade a legendary)". One rank up would be enough.
+- **Teaching the rivals from Brian's own thinking:** show him a situation, ask what he would do and why, turn each answer into a rule and keep it only if it wins.
 - **Combined sets:** "like having 2 water and 2 fire means you also get 2 Steam, etc.."
 - **Stranger worlds:** a few rare and legendary ones that show nothing from Earth; the power does what the picture shows.
 - Another world at the Heart each game; legendary worlds that answer each other; a capital that can be besieged late; rivals that talk and offer peace; a second job for probes.

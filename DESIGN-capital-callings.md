@@ -53,7 +53,7 @@ Each level makes it burn better: 15% more for the same amount.
 
 **The hard moment.** Golden Age is a real gamble: you give up score now for growth. In year 25 it pays back many times. In year 75 it never does, and a rival who sees you behind may come for you.
 
-- **For:** it is the only one of the three that gives late Energy a purpose. In simulated games rivals end with around 2,300 Energy they never spent. War Foundry feeds one planet, so it makes a carry you can point at.
+- **For:** it is the only one of the three that gives late Energy a purpose. In simulated games rivals end with around 4,000 Energy they never spent. War Foundry feeds one planet, so it makes a carry you can point at.
 - **Against:** the most to balance. "For good" can run away if two callings feed each other, so there is only ever one, and none of its numbers multiply each other.
 - **Work:** about 5 hours: one slider in the capital's card, rules, rivals, balance.
 

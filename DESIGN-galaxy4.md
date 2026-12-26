@@ -95,7 +95,7 @@ The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, G
 
 - One year lasts 8 seconds at normal speed. There are two faster speeds, twice and four times.
 - **Time runs only after you press Go on.** Orders can be given while it stands still.
-- It stops by itself when: your system arrives; a probe finds a world; you can afford a building; there is news of a legendary world; a technology is ready; dust clears; the Heart opens; a rival starts opening its gate; somebody hunts you or raiders are a jump away; a world you were waiting to afford can be paid for. The first four can be switched off in Help.
+- It stops by itself when: your system arrives; a probe finds a world; you can afford a building; there is news of a legendary world; a technology is ready; dust clears; the Heart opens; a rival starts opening its gate; somebody hunts you; raiders are a jump away, unless you would beat them easily; a world you were waiting to afford can be paid for. The first four can be switched off in Help.
 - **Fights happen outside the years.** The galaxy stands still, the fight plays out in its own seconds, then the years go on. Fights between rivals are settled at once and only reported.
 - While something is asked, nothing runs. A fight is never interrupted by a question.
 - The game saves itself about once a year in the browser and continues where you left it, paused.
@@ -471,78 +471,78 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, ea
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Fire | 14% | 5045 |
-| Ice | 16% | 5401 |
-| Water | 26% | 5924 |
-| Light | 19% | 5149 |
-| Shadow | 25% | 5191 |
+| Fire | 24% | 8540 |
+| Ice | 21% | 8351 |
+| Water | 9% | 6876 |
+| Light | 30% | 9277 |
+| Shadow | 16% | 6985 |
 
 | Resource | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Energy | 27% | 5766 |
-| Food | 20% | 5313 |
-| Science | 23% | 5367 |
-| Prestige | 9% | 4851 |
+| Energy | 28% | 7913 |
+| Food | 25% | 9232 |
+| Science | 17% | 7328 |
+| Prestige | 9% | 7564 |
 
 | Fights between systems: row beats column | Fire | Ice | Water | Light | Shadow |
 |---|---|---|---|---|---|
-| Fire | - | 58% | 42% | 45% | 41% |
-| Ice | 42% | - | 33% | 45% | 42% |
-| Water | 58% | 67% | - | 48% | 59% |
-| Light | 55% | 55% | 52% | - | 43% |
-| Shadow | 59% | 58% | 41% | 57% | - |
+| Fire | - | 56% | 46% | 43% | 51% |
+| Ice | 44% | - | 43% | 36% | 45% |
+| Water | 54% | 57% | - | 44% | 55% |
+| Light | 57% | 64% | 56% | - | 55% |
+| Shadow | 49% | 55% | 45% | 45% | - |
 
 | Way of playing (first player) | Wins |
 |---|---|
-| Prefers its own two traits | 24% |
-| Takes the best of everything | 13% |
-| Every planet on its own climate, nothing else matters | 10% |
+| Prefers its own two traits | 31% |
+| Takes the best of everything | 23% |
+| Every planet on its own climate, nothing else matters | 18% |
 | Never moves a planet | 20% |
-| Hardly cares for strength | 13% |
-| Lives for fights | 25% |
-| Its own two traits, with Leapers | 25% |
-| Its own two traits, with Prospectors | 38% |
+| Hardly cares for strength | 20% |
+| Lives for fights | 33% |
+| Its own two traits, with Leapers | 20% |
+| Its own two traits, with Prospectors | 30% |
 
 | Measure | Now |
 |---|---|
 | First fight of the first player, middle game | year 12 |
-| First fight between two systems, middle game | year 23 |
-| Fights of the first player in a game | 17.2 |
+| First fight between two systems, middle game | year 24 |
+| Fights of the first player in a game | 16.4 |
 | Of those, lost to raiders | 2% |
-| Fights between systems in a game | 17.7 |
-| Seconds a fight lasts, before year 30, to 60, after | 16, 13, 11 |
+| Fights between systems in a game | 17.1 |
+| Seconds a fight lasts, before year 30, to 60, after | 15, 13, 11 |
 | Map unseen at the end | 1% |
 | Worlds the first player knows at the end | 56 |
-| Leader at year 60 wins | 45% |
+| Leader at year 60 wins | 34% |
 | First beats second by (middle game) | 1.6 times |
-| Loser of the first big fight wins (a fifth is even) | 5% |
-| Orbit full (six planets) | year 35 |
-| Worlds taken, and after year 60 | 8.1, 1.9 |
-| Leader at year 45 wins (a fifth is even) | 35% |
-| Places seen by the first player at years 30, 45, 60, 75 | 73%, 83%, 90%, 93% |
-| Worlds the first player knows at years 30, 45, 60, 75 | 25%, 43%, 59%, 74% |
-| Worlds its probes and system find after year 45 | 24.7 |
-| Comets the first player catches | 11.6 |
-| Its fights after year 60 | 6.3 |
-| Share of all Prestige earned after year 60 | 58% |
-| The Heart is taken | in 91% of games, year 73 in the middle game |
-| Callings of the capitals | Exchange 154, War Council 95, Granary 67, Court 42, Academy 42 |
-| Times a capital is raised, all five together | 10.9 |
-| What raider camps gave, in a game | moon 1.1, energy 1.2, prestige 1.1, maps 1.0, science 0.8, people 0.9 |
-| Buildings standing | Foundry 44%, Gardens 28%, Observatory 15%, Arsenal 6%, Relay 5%, Bastion 1% |
-| Technologies most chosen | Flashover 3.8, Applied Theory 3.4, Heralds 3.2, Bulk Orders 3.0, Settlers 2.9, Survey Corps 2.9 |
-| Least chosen | Hardened Crust 0.1, Siege Craft 0.1, Ambush 0.4, Slingshot 0.8, Glacier Plates 1.1, Tempered Ice 1.3 |
-| Energy left over | 1716 |
+| Loser of the first big fight wins (a fifth is even) | 21% |
+| Orbit full (six planets) | year 32 |
+| Worlds taken, and after year 60 | 8.5, 2.1 |
+| Leader at year 45 wins (a fifth is even) | 26% |
+| Places seen by the first player at years 30, 45, 60, 75 | 73%, 82%, 89%, 93% |
+| Worlds the first player knows at years 30, 45, 60, 75 | 26%, 44%, 59%, 74% |
+| Worlds its probes and system find after year 45 | 24.5 |
+| Comets the first player catches | 11.3 |
+| Its fights after year 60 | 6.4 |
+| Share of all Prestige earned after year 60 | 64% |
+| The Heart is taken | in 95% of games, year 72 in the middle game |
+| Callings of the capitals | Exchange 138, War Council 100, Granary 71, Academy 47, Court 44 |
+| Times a capital is raised, all five together | 12.7 |
+| What raider camps gave, in a game | science 0.9, moon 0.9, energy 0.7, people 0.8, maps 0.9, prestige 0.8 |
+| Buildings standing | Foundry 33%, Observatory 29%, Gardens 28%, Relay 7%, Arsenal 2%, Bastion 0% |
+| Technologies most chosen | Flashover 3.8, Applied Theory 3.5, Heralds 3.3, Arcologies 3.2, Bulk Orders 3.0, Shining Capital 3.0 |
+| Least chosen | Hardened Crust 0.1, Ambush 0.3, Siege Craft 0.6, Slingshot 0.6, Glacier Plates 1.2, Kindling 1.3 |
+| Energy left over | 4105 |
 
 | Year | Energy | Food | Science | Prestige | Strength | Planets | Buildings | Technologies | People in a place | Energy in hand |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10 | 15 | 14 | 11 | 9 | 31 | 2.9 | 1 | 2 | 3 | 50 |
-| 20 | 23 | 30 | 18 | 18 | 77 | 4.3 | 2 | 5 | 5 | 74 |
-| 30 | 38 | 42 | 28 | 33 | 230 | 5.0 | 4 | 7 | 7 | 124 |
-| 45 | 59 | 62 | 41 | 57 | 601 | 5.7 | 6 | 10 | 9 | 205 |
-| 60 | 71 | 73 | 50 | 73 | 1069 | 5.9 | 8 | 12 | 11 | 355 |
-| 75 | 87 | 94 | 59 | 105 | 2831 | 6.0 | 9 | 13 | 13 | 903 |
-| 89 | 99 | 101 | 63 | 140 | 5463 | 6.0 | 10 | 14 | 14 | 1613 |
+| 10 | 16 | 15 | 13 | 10 | 33 | 3.1 | 1 | 2 | 3 | 44 |
+| 20 | 28 | 33 | 29 | 22 | 85 | 4.4 | 2 | 6 | 5 | 75 |
+| 30 | 53 | 58 | 47 | 39 | 175 | 5.2 | 4 | 8 | 7 | 131 |
+| 45 | 82 | 102 | 77 | 76 | 654 | 5.8 | 7 | 11 | 10 | 249 |
+| 60 | 121 | 151 | 99 | 121 | 1548 | 6.0 | 8 | 13 | 12 | 803 |
+| 75 | 152 | 200 | 133 | 188 | 6916 | 6.0 | 9 | 14 | 15 | 2180 |
+| 89 | 184 | 243 | 147 | 236 | 16135 | 6.0 | 10 | 15 | 17 | 4002 |
 
 ## 28. Weak spots and open questions
 
@@ -550,7 +550,8 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, ea
 
 - The capital's calling rewards filling a hole (section 12).
 - The hardest level lives from bonuses, not from cleverness (section 22).
-- Rivals end with a pile of Energy they found no use for. A person often does too, once everything is built.
+- Rivals end with about 4,000 Energy they found no use for. Ten other sets of priorities for them were tried against today's and none was better, so better rivals need new abilities, not new weights.
+- Water systems win least often among the elements (9% of their games), although they hold their own in fights.
 - The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
 - A build for Prestige wins least often.
 - Chasing is the fastest way to travel (section 17).
@@ -564,6 +565,8 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, ea
 **Ideas waiting**
 
 - **Elite raider camps:** "Elite raider camps with large resource rewards. Tougher fights to leverage your combat power on".
+- **Raising a planet's rarity:** "Have a rare way to increase a planets rarity, no new clips required, but set effects for upgrading a planet to match now being Rare or Legendary (can't upgrade a legendary)". One rank up would be enough.
+- **Teaching the rivals from Brian's own thinking:** show him a situation, ask what he would do and why, turn each answer into a rule and keep it only if it wins.
 - **Combined sets:** "like having 2 water and 2 fire means you also get 2 Steam, etc.."
 - **Stranger worlds:** a few rare and legendary ones that show nothing from Earth; the power does what the picture shows.
 - Another world at the Heart each game; legendary worlds that answer each other; a capital that can be besieged late; rivals that talk and offer peace; a second job for probes.
