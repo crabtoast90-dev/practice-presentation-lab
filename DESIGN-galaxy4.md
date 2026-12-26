@@ -500,6 +500,7 @@ There are 161 films; only the Heart has none of its own and borrows four. Rare a
 
 - **71 worlds lie on the Standard map** and 76 on the Large one, and five more are where the systems start, out of 111. The browser remembers what you saw in earlier games and puts those worlds last.
 - On Standard about 4 of the 18 rare and legendary worlds were also in the game before; on Large 24 of 30 (19 of its 20 rare and 5 of its 10 legendary ones), because the library holds only 21 and 15. Large pays for its supply with variety until there are more worlds.
+- A strong computer player wins more often on Large: 52% of 960 games against Tough and Fierce, 44% on Standard. The bonuses are the same on both.
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
 - On Calm the rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
 - **The Heart is always the same world.**

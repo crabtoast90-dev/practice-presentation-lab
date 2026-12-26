@@ -2,7 +2,7 @@
 
 The user never edits this file. Claude writes one row per session (a look score only when the session was a scored test, otherwise `-`; and the answer to "Anything annoy you this session?" in the notes); `npm run log-time` fills the three time columns and the totals line.
 
-<!-- time-totals: written by npm run log-time -->All sessions: **2499 min** in total (Claude 2311 min, you 261 min). Time when several sessions ran at once is counted once.
+<!-- time-totals: written by npm run log-time -->All sessions: **2531 min** in total (Claude 2349 min, you 261 min). Time when several sessions ran at once is counted once.
 
 date | session | start time | end time | Claude min | you min | total min | shipped/killed | usage cap hit | fun 1-5 | look 1-5 | notes
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -50,3 +50,4 @@ date | session | start time | end time | Claude min | you min | total min | ship
 2026-12-25 | 41 Planet library | - | - | not logged | not logged | not logged | shipped: planet-library.html, every world of the fourth open galaxy as a card to read, search and filter, read from the game's own data so it follows the game; its own check; $0 | no | - | - | Made from the design room. No score asked: a reference page. Annoyed by: not asked yet.
 2026-12-26 | 42 Open galaxy 4, rivals by Brian's rules | - | - | 172 | 0 | 172 | shipped: galaxy-4.html, rivals of Tough and Fierce play by four of Brian's rules and beat the old ones (61% of 200 games, 40% means no difference), their bonuses about halved, old rivals behind ?rivals=old, thinking spread out so the page hesitates less; four rules dropped; $0 | no | - | - | Not yet scored: asked for one game on Fierce, a fun score and whether the rivals felt smarter. Annoyed by: asked, not answered yet.
 2026-12-26 | 43 Open galaxy 4, Fierce on fewer bonuses | - | - | 22 | 9 | 31 | shipped: Fierce fights first from year 66 and gets a fifth of the old bonuses; how far they can fall measured in about 4,000 computer-played games; $0 | no | - | - | Not yet scored. Annoyed by: asked in session 42, not answered yet.
+2026-12-26 | 44 Open galaxy 4, the Large map | - | - | 38 | 0 | 31 | shipped: galaxy-4.html, a second map size of 256 places from the worlds that exist, chosen on the start page; 2.7 common worlds a system in year 60 (3.5 on Standard), 12.6 fights a game (15.7); Standard proven unchanged; no new worlds, $0 | no | - | - | Not yet scored: one game on Large, common worlds at the end, whether travelling felt long. Annoyed by: asked, not answered yet.

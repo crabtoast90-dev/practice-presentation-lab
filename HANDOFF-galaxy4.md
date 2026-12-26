@@ -45,6 +45,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Maps side by side: `scripts/galaxy4-maps.mjs --maps=standard,large,rich,fifth,third --n=200 --out=<folder>` (200 games of one map take about 6 minutes on four cores; `--repeat` counts worlds that come again). `scripts/galaxy4-foes.mjs --size=large`, `npm run galaxy4-sim -- --size=large` (writes only its part of the balance).
   - A place in a dust cloud has no `world`, only `hid`. On Large, worlds that are spoken of lie in dust, so anything that shows a rumour reads `R.worldAt(G, id)`.
   - The check's part `large` plays seed 4. Known and not caused by the size: the card at the end of a reveal can be too tall for the window on both sizes (seen with Gemina and Orpheon); with seeds 9 or 33 the check stops there. The tester now and then builds almost nothing (seeds 9 and 12): systems of the simulated games build as much on Large as on Standard.
+  - A strong computer player wins about 8 points more often on Large than on Standard, on Tough and on Fierce (`DECISIONS.md`). Nothing was changed for it.
   - Open: Brian plays one game on Large (fun, commons at the end, did travelling feel long). Why it is this map: `DECISIONS.md`, "The Large map".
 - **Kelly's notes, watched by Brian (2026-12-26, session 45):** the fourteen notes and what was made of each: `DECISIONS.md`, "Kelly's game on the fourth version".
   - The Heart: `heartSay()` in `main.js` gives [short for the board, long for the card], null once it is taken. A new reason goes there and nowhere else.
