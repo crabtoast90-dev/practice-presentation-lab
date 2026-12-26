@@ -7,7 +7,7 @@ const D = Math.PI / 180, V = (x = 0, y = 0, z = 0) => new Vector3(x, y, z), X = 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), soft = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const about = (axis, a) => new Quaternion().setFromAxisAngle(axis, a);
 const turn = (yaw, pitch, roll) => about(Y, yaw * D).multiply(about(X, pitch * D)).multiply(about(Z, roll * D));
-const GROUP = { px: 'hips', py: 'hips', pz: 'hips', hy: 'hips', hp: 'hips', hr: 'hips', lh: 'hips', rh: 'hips', cy: 'chest', cp: 'chest', cr: 'chest', ly: 'head', lp: 'head', ga: 'arms', gz: 'arms', gr: 'arms', el: 'arms', er: 'arms', tilt: 'arms', be: 'blade', ba: 'blade' };
+const GROUP = { px: 'hips', py: 'hips', pz: 'hips', hy: 'hips', hp: 'hips', hr: 'hips', lh: 'hips', rh: 'hips', cy: 'chest', cp: 'chest', cr: 'chest', ly: 'head', lp: 'head', ga: 'arms', gz: 'arms', gr: 'arms', el: 'arms', er: 'arms', tilt: 'arms', dr: 'arms', be: 'blade', ba: 'blade' };
 const FIST = V(.090, -.028, 0), HOLD = { R: .062, L: -.062 };                     // the wrist seen from the grip, and where each hand holds the handle
 const REACH = .985;
 
@@ -24,15 +24,19 @@ function curve(k) {
 }
 
 const CURVES = {};
-for (const [name, mv] of Object.entries(MOVES)) {
+export function build(name, mv = MOVES[name]) {
   const T = TIMES[name], c = {}; for (const k of mv.keys) if (T[k.at] === undefined) throw Error(`${name}: no time called ${k.at}`);
   for (const ch of Object.keys(STANCE)) c[ch] = curve(mv.keys.filter((k) => ch in k).map((k) => [T[k.at], k[ch]]));
   CURVES[name] = c;
 }
+Object.keys(MOVES).forEach((n) => build(n));
 
 function channels(move, t) {
   if (move.free) return { ...STANCE, breath: 0, ...move.free };
-  if (move === 'stance') { const b = (1 - Math.cos(t / LENGTH.stance * 2 * Math.PI)) / 2, S = STANCE; return { ...S, py: S.py - .007 * b, px: S.px - .006 * b, cp: S.cp - 2.2 * b, cr: S.cr + .5 * b, ga: S.ga + 1.6 * b, gr: S.gr + .006 * b, be: S.be + 2.4 * b, lp: S.lp + .8 * b, breath: b }; }
+  if (move === 'stance') {    // one breath: hips sink and drift to the back foot, then the chest fills, then the arms and the sword, each a little after the last; all are back at zero when it starts over
+    const w = t / LENGTH.stance * 2 * Math.PI, wave = (late) => (1 - Math.cos(w - late * (1 - Math.cos(w)))) / 2, h = wave(0), b = wave(.25), a = wave(.5), S = STANCE;
+    return { ...S, py: S.py - .024 * h, px: S.px - .012 * h, pz: S.pz - .028 * h, hr: S.hr + 1.5 * h, hy: S.hy - 2.5 * h, cp: S.cp - 7 * b, cr: S.cr + 1.5 * b, cy: S.cy + 3 * b, ga: S.ga + 5 * a, gr: S.gr + .016 * a, be: S.be + 8 * a, ba: S.ba + 3 * a, lp: S.lp + 2 * b, ly: S.ly - 3 * a, breath: b };
+  }
   const c = CURVES[move], k = LAGS[move], out = { breath: 0 }; for (const ch in GROUP) out[ch] = c[ch](t - LAG[GROUP[ch]] * k); return out;
 }
 
@@ -80,7 +84,7 @@ export function makeRig(info) {
     // ---- the sword: hands on an arc about the shoulders, blade by its own angle
     const lean = about(Z, c.tilt * D), mid = on('uarmL').add(on('uarmR')).multiplyScalar(.5), arc = (e, z) => V(0, Math.sin(e * D), Math.cos(e * D)).applyQuaternion(about(Y, z * D)).applyQuaternion(lean);
     const grip = mid.clone().addScaledVector(arc(c.ga - 90, c.gz), c.gr), blade = arc(c.be, c.ba);
-    const chestPoint = mid.clone().add(V(0, -.10, -.04).applyQuaternion(chestRot));
+    const chestPoint = mid.clone().add(V(0, -c.dr, -.04).applyQuaternion(chestRot));
     const clav = (s, hand) => { const k = s === 'L' ? 1 : -1, sh = on('uarm' + s), d = hand.clone().sub(sh).normalize(), up = soft((d.y + .35) / 1.25), fwd = clamp(d.clone().applyQuaternion(chestRot.clone().invert()).x * -k, -.2, 1); const q = chestRot.clone().multiply(about(Z, k * 24 * D * up)).multiply(about(Y, -k * 14 * D * (.35 + fwd * .65))); return { q, at: on('clav' + s), sh: R('uarm' + s).clone().sub(R('clav' + s)).applyQuaternion(q).add(on('clav' + s)) }; };
     let arms, swordRot;
     for (let round = 0; round < 6; round++) {
@@ -91,7 +95,7 @@ export function makeRig(info) {
         const high = soft((hold.y - sh.y + .12) / .45), pole = V(k * (.55 + .55 * high), -1 + .95 * high, -.25 + .55 * high).applyQuaternion(chestRot), axis = hold.clone().sub(sh).normalize(); pole.applyAxisAngle(axis, -k * swing);
         let cuff = back.clone(), wrist, elbow, handRot;
         for (let i = 0; i < 3; i++) {
-          if (elbow) { const w = perp(elbow.clone().sub(hold), blade), a = clamp(Math.atan2(back.clone().cross(w).dot(blade), back.dot(w)), -.65, .65) * soft(w.length() / .08); cuff = back.clone().applyAxisAngle(blade, a); }
+          if (elbow) { const w = perp(elbow.clone().sub(hold), blade), a = clamp(Math.atan2(back.clone().cross(w).dot(blade), back.dot(w)), -1.05, 1.05) * soft(w.length() / .08); cuff = back.clone().applyAxisAngle(blade, a); }
           handRot = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(cuff, blade, cuff.clone().cross(blade))); wrist = FIST.clone().applyQuaternion(handRot).add(hold); elbow = bend(sh, wrist, L.up, L.lo, pole);
         }
         arms[s] = { ...C, wrist, elbow, handRot, over: wrist.distanceTo(sh) - (L.up + L.lo) * REACH };

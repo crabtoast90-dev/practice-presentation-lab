@@ -1212,6 +1212,9 @@ date | service | what | credits | running credits
 2026-12-26 | fal | Swordswoman, call 23: 3D part cape (tripo3d/h3.5/image-to-3d) | $0.400 | this test $4.45 · fal ~$126.13
 2026-12-26 | fal | Swordswoman, call 24: reference clip: overhead slash (meta/muse-video-2/image-to-video) | $0.400 | this test $4.85 · fal ~$126.53
 2026-12-26 | fal | Swordswoman, call 25: reference clip: two-hit combo (meta/muse-video-2/image-to-video) | $0.400 | this test $5.25 · fal ~$126.93
+2026-12-26 | fal | Swordswoman, call 26: reference clip: taking a hit (meta/muse-video-2/image-to-video) | $0.400 | this test $5.65 · fal ~$127.33
+2026-12-26 | fal | Swordswoman, call 27: reference clip: taking a hit, take 2 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.05 · fal ~$127.73
+2026-12-26 | fal | Swordswoman, call 28: reference clip: taking a hit, take 3 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.45 · fal ~$128.13
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 

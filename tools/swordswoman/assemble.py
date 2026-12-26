@@ -119,6 +119,9 @@ def cloak(under):
     a, b = [np.stack([np.linalg.norm(q[m['F'][:, i]] - q[m['F'][:, (i + 1) % 3]], axis=1) for i in range(3)], 1) for q in (P0, P)]; g = P0[m['F']].mean(1)
     side = (g[:, 1] > 1.18) & (g[:, 1] < 1.44) & (g[:, 2] > -.075) & (f[m["F"]].mean(1) > .004); m['P'] = P; m['P0'] = P0; ok = ~(side | ((b / np.maximum(a, .002)).max(1) > 1.7))                 # the strip that would be dragged across the shoulder goes; the cowl covers its top
     u, i = np.unique(m['F'][ok], return_inverse=True); m = {**m, **{k: m[k][u] for k in ('P', 'N', 'UV')}, 'F': i.reshape(-1, 3)}; I = islands(m['F'], weld(m['P'])); u, n = np.unique(I, return_counts=True); m = keep(m, np.isin(I, u[n > 300])); print('cloak pieces', sorted(n)[-5:])
+    # the outer columns start lower than the middle ones: they are drawn up and in, so the whole cape comes out from under the cowl
+    P = m['P']; hang = (P[:, 2] < -.07) & (P[:, 1] < 1.34); xs = np.arange(-.40, .401, .02); top = np.array([np.percentile(P[hang & (np.abs(P[:, 0] - x) < .02), 1], 99.5) if (hang & (np.abs(P[:, 0] - x) < .02) & (P[:, 1] > .9)).sum() > 20 else np.nan for x in xs]); ok = ~np.isnan(top); top = np.interp(xs, xs[ok], top[ok]); top = np.convolve(np.pad(top, 1, 'edge'), [.25, .5, .25], 'valid'); t = np.interp(P[:, 0], xs, top); print('cape tops', np.round(top[::3], 2))
+    w = np.where(hang, smooth((P[:, 1] - .45) / np.maximum(t - .45, .1)), 0); lift = np.maximum(0, 1.33 - t) * w; P[:, 1] += lift; P[:, 0] *= 1 - np.where(hang, .24 * smooth((P[:, 1] - .75) / .55), 0); m['P'] = P
     m['P'] = clear(m['P'], under); return m
 
 

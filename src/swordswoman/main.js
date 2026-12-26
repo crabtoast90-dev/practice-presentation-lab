@@ -1,9 +1,9 @@
 import { loadFigure } from './figure.js'; import { makeView } from './view.js'; import { LENGTH } from './pose.js'; import { SHOW } from './show.js';
 const $ = (s) => document.querySelector(s), Q = new URLSearchParams(location.search), TEST = Q.has('test'), canvas = $('#c');
 const at = { show: 'stance', t: 0, cam: Q.get('cam') === 'close' ? 'close' : 'high', speed: 1, tab: 'moves', all: false, plays: {} };
-const by = Object.fromEntries(SHOW.map((s) => [s.id, s])); let view, figure, last = 0;
+const by = Object.fromEntries(SHOW.map((s) => [s.id, s])); let view, figure, last = 0; const MP4 = !!$('#clip').canPlayType('video/mp4; codecs="avc1.64001f"');
 
-function clip() { const v = $('#clip'), s = by[at.show]; if (at.tab !== 'beside' || !s.clip) return; if (!v.src.endsWith(s.clip.src)) { v.src = './swordswoman/' + s.clip.src; v.load(); } v.playbackRate = Math.max(.0625, s.clip.rate * at.speed); const want = s.clip.from + at.t * s.clip.rate; if (v.readyState >= 1 && Math.abs(v.currentTime - want) > (v.paused ? .02 : .12)) v.currentTime = want; if (v.paused && !TEST) v.play().catch(() => {}); }
+function clip() { const v = $('#clip'), s = by[at.show]; if (at.tab !== 'beside' || !s.clip) return; const src = MP4 ? s.clip.src : s.clip.src.replace('.mp4', '.webm'); if (!v.src.endsWith(src)) { v.src = './swordswoman/' + src; v.load(); } v.playbackRate = Math.max(.0625, s.clip.rate * at.speed); const want = s.clip.from + at.t * s.clip.rate; if (v.readyState >= 1 && Math.abs(v.currentTime - want) > (v.paused ? .02 : .12)) v.currentTime = want; if (v.paused && !TEST) v.play().catch(() => {}); }
 function play(id, all = false) { at.show = id; at.t = 0; at.all = all; $('#clip').pause(); marks(); clip(); }
 function marks() {
   document.querySelectorAll('#moves button').forEach((b) => b.classList.toggle('on', at.all ? b.dataset.all !== undefined || b.dataset.id === at.show : b.dataset.id === at.show)); document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('on', b.dataset.cam === at.cam)); document.querySelectorAll('[data-speed]').forEach((b) => b.classList.toggle('on', +b.dataset.speed === at.speed)); document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === at.tab));

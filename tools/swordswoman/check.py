@@ -195,8 +195,8 @@ def main():
                 for m in todo:
                     L = R[m]['frames'] - 1; loop = list(range(0, L + 1, 15)); hits = page_hits(m); near = sorted({n for h in hits for n in range(max(0, h - 14), min(L, h + 16) + 1, 2)}); want = sorted({*loop, *near}) if '--quick' in FLAGS else range(L + 1); jobs += [(m, c, n) for c in CAMS for n in want]
                     for c in CAMS:
-                        sheets.append((folder, m, c, 'loop', loop, clips.get(m) if m in ('video', 'combo') else None))
-                        if near: sheets.append((folder, m, c, 'strike', near, clips.get(m) if m in ('video', 'combo') else None))
+                        sheets.append((folder, m, c, 'loop', loop, clips.get(m) if m in ('video', 'combo', 'hurt') else None))
+                        if near: sheets.append((folder, m, c, 'strike', near, clips.get(m) if m in ('video', 'combo', 'hurt') else None))
                 pool.map(render, [(folder, jobs[k::WORKERS]) for k in range(WORKERS)], chunksize=1); print(f'({len(jobs)} pictures by {time.time() - t0:.0f} s)', *pool.map(sheet, sheets), flush=True)
                 for m, at, diff in pool.imap(seek, [(m, R[m]['frames']) for m in todo]): good += diff == 0; total += 1; print(('  PASS  ' if diff == 0 else '  FAIL  ') + f'seek, {m}: {diff} pixels differ at frame {at}, drawn first against drawn in order')
                 if '--quick' not in FLAGS:

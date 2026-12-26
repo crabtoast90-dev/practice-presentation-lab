@@ -4,4 +4,5 @@ export const SHOW = [
   { id: 'A', move: 'video', name: 'Slash A', clip: { src: 'clip-A.mp4', from: 0, rate: 1 } },
   { id: 'B', move: 'words', name: 'Slash B', clip: { src: 'clip-B.mp4', from: 0, rate: 1 } },
   { id: 'combo', move: 'combo', name: 'Two cuts', clip: { src: 'clip-combo.mp4', from: 0, rate: 1 } },
+  { id: 'hurt', move: 'hurt', name: 'Taking a hit', clip: { src: 'clip-hurt.mp4', from: 0, rate: 1 } },
 ];
