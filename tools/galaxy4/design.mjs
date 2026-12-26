@@ -96,7 +96,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 | Before the start | Choose how hard the rivals are, one of three kinds of probe, and the first of your planets out of three common worlds of different elements and resources |
 | 0 | One planet, one person in it and one in the capital, ${PRICE.start} Energy, ${TRAVEL.probes} probes (three with Pathfinders). You see everything within two jumps |
 | 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
-| ${RAID.from}, then every ${RAID.every} years | One band of raiders leaves a camp in each sector |
+| ${RAID.from}, then every ${RAID.every} years | One band of raiders leaves a camp in each sector (these times are Standard's; Large in section 15) |
 | ${COMET.from} on | Comets, a new one every ${COMET.every} years |
 | ${CALL.from} | Your capital can take its calling |
 | ${DUST.map((d) => d.year).join(', ')} | Dust clears and shows ${DUST.map((d) => 5 * ((d.common ?? 0) + (d.rare ?? 0) + (d.hidden ?? 0))).join(', ')} new worlds |
@@ -265,8 +265,8 @@ ${row('Empty places', per - 1 - S.common - S.rare - 2 - MAP.camps - MAP.moons - 
 
 - **What you see:** places within ${TRAVEL.see} jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides ${DUST.reduce((a, d) => a + (d.common ?? 0) + (d.rare ?? 0) + (d.hidden ?? 0), 0)} worlds of each sector until year ${DUST.map((d) => d.year).join(', ')}, never the two beside a home. The map says when a cloud clears.
-- **Comets** come from year ${COMET.from} on, one every ${COMET.every} years, at most ${COMET.most} at a time, and stay ${COMET.life} years. The first probe or system to get there takes what they carry: Energy (${up(COMET.gives.energy)}), Science (${up(COMET.gives.science)}) or Prestige (${up(COMET.gives.prestige)}).
-- **Rumours.** Three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- **Comets,** on Standard, come from year ${COMET.from} on, one every ${COMET.every} years, at most ${COMET.most} at a time, and stay ${COMET.life} years. The first probe or system to get there takes what they carry: Energy (${up(COMET.gives.energy)}), Science (${up(COMET.gives.science)}) or Prestige (${up(COMET.gives.prestige)}).
+- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. A beacon with nothing to tell gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
 ## 16. Probes
