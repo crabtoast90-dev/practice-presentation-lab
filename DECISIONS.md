@@ -503,7 +503,7 @@ Brian's notes "from watching Kelly playing the current build", as he wrote them.
 - The Technologies button stands bottom right over the board on a laptop and beside the probes on a phone. The newest technology is on top.
 - While a planet is dragged the whole list of what changes is shown, because nobody can point at "and 2 more" with a planet in hand.
 - The film behind a common world's card melts from its end into its beginning. It also plays when the reveal was skipped or is watched again. The planet itself is not seen behind that card any more; the map and the planet's panel show it.
-- The games simulated again (80 for each map, 40 for each other way of playing, as before): Fire wins 18% of its games on Standard, 13% before. With 80 games chance alone moves that by about 4 points, so this says only that Fire was not hurt by it.
+- The games simulated again (80 for each map, 40 for each other way of playing, as before): Fire wins 18% of its games on Standard (13% before) and 16% on Large (23% before). One up, one down, and chance alone moves either by 4 to 5 points, so the change to Cindral cannot be seen in who wins.
 - Water music: three candidates, "The deep", "The tide" and "Storm at sea", on `water-music.html`. Today's piece stays in the game until Kelly picks.
 
 ## Two heroes, the co-op version (2026-12-25)
