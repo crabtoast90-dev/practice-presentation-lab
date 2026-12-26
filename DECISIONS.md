@@ -466,7 +466,7 @@ A second map size beside Standard, from the worlds that exist. All *(my call)* u
 - The target of 2.5 common worlds is missed by a little. Systems that fly 30% faster reached 2.51 with 13.4 fights in the same fresh games. Not built in: he allowed a change of speed only if fights fell below 12, and they did not.
 - Speeds on "a third bigger", 200 games each (commons, fights): 15% faster 2.80 and 12.5, 30% faster 2.65 and 13.2, 45% faster 2.69 and 13.1.
 - A correction: the 13 rare and legendary worlds of `RIVALS-answers.md`, part 5, is about what the systems hold in year 60 (12.5 in 400 games). 18 lie open on the Standard map by then and 30 on Large, where systems hold 16.
-- The second legendary world of a sector lies four jumps from any home too, and comes out of the dust in year 46. Five or six of the ten are spoken of.
+- The second legendary world of a sector lies four jumps from any home too, and comes out of the dust in year 46. Six or seven of the ten are spoken of.
 - Camps, moons, wrecks, beacons, comets and raiders grow with the map, so that a stretch of it holds about as many as before. The sixth camp of a sector holds the sixth kind of prize.
 - Standard is unchanged: whole games of the same seed compared with the version before, every five years (`scripts/galaxy4-same.mjs`), and three maps written into the check.
 - He asked to be reminded of two things: the audience call and quality targets, "I want to do it with Kelly when we have time to really sit down and plan things out", and the written question to fal about selling a game with these clips.

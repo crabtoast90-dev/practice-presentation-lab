@@ -247,7 +247,7 @@ ${[...Object.keys(KINDS), ...Object.keys(RES), null].map(tech).join('\n')}
 
 ${sizes}
 
-What makes the map fair holds on both: five equal sectors, two different common worlds beside each home, rare worlds at least two jumps from a home, the legendary worlds of a sector at least four. On Large that also goes for the second legendary world of a sector, which on Standard may lie three jumps away. On Large five or six of the ten legendary worlds are spoken of, on Standard three or four of the six.
+What makes the map fair holds on both: five equal sectors, two different common worlds beside each home, rare worlds at least two jumps from a home, the legendary worlds of a sector at least four. On Large that also goes for the second legendary world of a sector, which on Standard may lie three jumps away. On Large six or seven of the ten legendary worlds are spoken of, on Standard three or four of the six.
 
 **Standard in detail.** A round map of **${1 + 5 * per} places** joined by lanes that never cross: the Heart in the middle and five equal sectors of ${per}, one for each system, so nobody starts better.
 
