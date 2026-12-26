@@ -1,0 +1,16 @@
+hurt: 2.42 s, sword tip fastest at frame 14 (6 m/s)
+  PASS  longest freeze: 0.00 s, from frame 0 (limit 0.4 s)
+  PASS  biggest jump: 11.2 cm, left ankle, frame 31; most sudden left knee, frame 43, 1.3 times the step beside it (limit 3)
+  PASS  feet: slide 0.0 cm right foot frame 139 (limit 1 cm); 0 mm under the floor  frame 0 (limit 3)
+  PASS  arms and hands: limb off its length by 0.0 mm; hand off the grip by 0.0 cm (limit 0.5 cm)
+  FAIL  wrists: bent 79 degrees, left hand, frame 63 (limit 70); turns 31 degrees in a fifth of a second, right hand, frame 103 (limit 120)
+  PASS  joints: widest gap 0 mm, skin at the farmR, frame 144 (limit 3); skin stretched at most 3.4 times, frame 40
+  PASS  cloak through her body: no (0 at most) (limit 1 cm)
+  FAIL  sword through her body: 8.5 cm blade in chest, frame 96; 7.2 cm blade in head, frame 106; 1.1 cm blade in uarmL, frame 70 (limit 1 cm)
+  PASS  arms through her body: no (limit 1.5 cm)
+  PASS  face: head changes shape by 0.00 mm (limit 1)
+  PASS  seam: ends 0.0 cm from the resting stance (biggest normal step 11.2 cm)
+(measured in 19 s)
+(290 pictures by 44 s) sheet-hurt-loop-close-first-try.jpg sheet-hurt-strike-close-first-try.jpg sheet-hurt-loop-high-first-try.jpg sheet-hurt-strike-high-first-try.jpg
+  PASS  seek, hurt: 0 pixels differ at frame 58, drawn first against drawn in order
+10 of 12 pass, 55 s

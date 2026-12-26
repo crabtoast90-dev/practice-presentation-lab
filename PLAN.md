@@ -277,3 +277,7 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] P9 After all of it: an exhaustive design document of the game, every detail except the list of single planets' traits, as the reference for a new master design chat (Brian, 2026-12-25)
 - [x] P10 A separate document with every single planet and its traits, generated from the data (Brian, 2026-12-25)
 - P7 also: clips load too slowly on a phone (Brian, 2026-12-25: "Only issue is the reveal clips are taking a long time to load ... We should be cognizant of phone loading for clips though")
+
+## Generated swordswoman (Brian, 2026-12-26)
+- [x] W1 One generated character, a slash from words and one from a video clip, two cuts, taking a hit, both cameras, clip beside her: `swordswoman.html`, `HANDOFF-swordswoman.md`
+- [ ] W2 Brian's scores (model, slashes A and B, two cuts, first try, from both cameras), then tell him which slash was which and update KellyNToast1

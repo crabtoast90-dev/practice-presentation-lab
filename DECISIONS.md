@@ -564,3 +564,11 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - 2026-12-26: A thought of the new rivals is spread over several steps of the clock, so the page hesitates less than it did with the old ones *(my call)*.
 - 2026-12-26: Brian on the rivals: "we want it to be strong off actually playing well, not getting artificial advantages over the player". Then: "lets add the late rule and give them the 20% share of the old bonuses for now". Fierce earns 7 to 22% more (was 17 to 55% for some hours, 35 to 110% before) and pays 95%. "Late" is for Fierce only and Tough stays as it was, since he asked for Fierce *(my call)*. Measured: the two were then about equally hard. A Fierce game begun this morning gets the new thinking when it is opened again.
 - 2026-12-26: Brian: "Lower Tough". Tough has no bonus at all any more, neither in earnings nor in prices *(my call on how far)*: it sits between Calm and Fierce (a strong player wins 83, 73 and 56% of 480 games each), and a small bonus made no difference that could be measured.
+
+### Generated swordswoman (session of 2026-12-26)
+- 2026-12-26: The body is one skinned figure in fitted clothes; head, hands, sword and cape are generated apart and fastened to it *(my call)*. That is Meng To's separate parts, except that arms and legs are one skin, because a sleeve cut at the elbow opens a gap.
+- 2026-12-26: Three.js skeleton of our own, not Tripo's automatic one, so every joint can be measured and driven by the grip *(my call)*.
+- 2026-12-26: Clips start from a picture of her in our own stance, filmed with the page's own close camera, so a frame can be laid beside ours *(my call)*.
+- 2026-12-26: The pause after the video slash is a third of a second, not the clip's full second *(my call)*.
+- 2026-12-26: Taking a hit was added, since time and money were left. Three clips, the third used *(my call)*.
+- 2026-12-26: A and B were drawn at random and are not named anywhere Brian reads until he has scored.

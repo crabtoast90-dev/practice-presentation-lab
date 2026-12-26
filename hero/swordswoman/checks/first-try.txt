@@ -1,0 +1,55 @@
+stance: 3.22 s, sword tip fastest at frame 143 (0 m/s)
+  PASS  longest freeze: 0.83 s, from frame 71 (limit 0.4 s)
+  PASS  biggest jump: 0.0 cm, head, frame 48; most sudden hips, frame 0, 0.0 times the step beside it (limit 3)
+  PASS  feet: slide 0.0 cm right foot frame 192 (limit 1 cm); 0 mm under the floor  frame 0 (limit 3)
+  PASS  arms and hands: limb off its length by 0.0 mm; hand off the grip by 0.0 cm (limit 0.5 cm)
+  PASS  wrists: bent 29 degrees, left hand, frame 96 (limit 70); turns 0 degrees in a fifth of a second, right hand, frame 141 (limit 120)
+  PASS  joints: widest gap 0 mm, skin at the farmR, frame 192 (limit 3); skin stretched at most 2.4 times, frame 96
+  PASS  cloak through her body: no (0 at most) (limit 1 cm)
+  PASS  sword through her body: no (0 at most) (limit 1 cm)
+  PASS  arms through her body: no (limit 1.5 cm)
+  PASS  face: head changes shape by 0.00 mm (limit 1)
+  PASS  seam: ends 0.0 cm from the resting stance (biggest normal step 0.0 cm)
+video: 2.92 s, sword tip fastest at frame 84 (18 m/s)
+  PASS  longest freeze: 0.00 s, from frame 0 (limit 0.4 s)
+  PASS  biggest jump: 9.9 cm, right ankle, frame 130; most sudden left knee, frame 136, 2.9 times the step beside it (limit 3)
+  PASS  feet: slide 0.0 cm right foot frame 171 (limit 1 cm); 0 mm under the floor  frame 0 (limit 3)
+  PASS  arms and hands: limb off its length by 0.0 mm; hand off the grip by 0.0 cm (limit 0.5 cm)
+  PASS  wrists: bent 62 degrees, right hand, frame 54 (limit 70); turns 62 degrees in a fifth of a second, right hand, frame 24 (limit 120)
+  PASS  joints: widest gap 0 mm, skin at the farmR, frame 174 (limit 3); skin stretched at most 5.0 times, frame 54
+  PASS  cloak through her body: no (0.3 cm at most) (limit 1 cm)
+  FAIL  sword through her body: 7.6 cm blade in head, frame 52; 5.8 cm blade in shinR, frame 100; 4.6 cm pommel in thighR, frame 92 (limit 1 cm)
+  FAIL  arms through her body: 7.2 cm forearm R in thighR, frame 96; 4.2 cm forearm R in head, frame 40 (limit 1.5 cm)
+  PASS  face: head changes shape by 0.00 mm (limit 1)
+  PASS  seam: ends 0.0 cm from the resting stance (biggest normal step 9.9 cm)
+words: 2.32 s, sword tip fastest at frame 60 (31 m/s)
+  PASS  longest freeze: 0.05 s, from frame 135 (limit 0.4 s)
+  PASS  biggest jump: 12.8 cm, right wrist, frame 67; most sudden left elbow, frame 67, 2.6 times the step beside it (limit 3)
+  PASS  feet: slide 0.3 cm right foot frame 70 (limit 1 cm); 0 mm under the floor  frame 0 (limit 3)
+  PASS  arms and hands: limb off its length by 0.0 mm; hand off the grip by 0.0 cm (limit 0.5 cm)
+  FAIL  wrists: bent 98 degrees, right hand, frame 86 (limit 70); turns 108 degrees in a fifth of a second, left hand, frame 55 (limit 120)
+  PASS  joints: widest gap 0 mm, skin at the farmR, frame 138 (limit 3); skin stretched at most 4.6 times, frame 54
+  PASS  cloak through her body: no (0.8 cm at most) (limit 1 cm)
+  FAIL  sword through her body: 7.5 cm blade in head, frame 56 (limit 1 cm)
+  FAIL  arms through her body: 1.8 cm forearm R in head, frame 52 (limit 1.5 cm)
+  PASS  face: head changes shape by 0.00 mm (limit 1)
+  PASS  seam: ends 0.0 cm from the resting stance (biggest normal step 12.8 cm)
+combo: 2.82 s, sword tip fastest at frame 90 (27 m/s)
+  PASS  longest freeze: 0.00 s, from frame 0 (limit 0.4 s)
+  PASS  biggest jump: 9.6 cm, right elbow, frame 15; most sudden right elbow, frame 95, 2.3 times the step beside it (limit 3)
+  PASS  feet: slide 0.0 cm right foot frame 167 (limit 1 cm); 0 mm under the floor  frame 0 (limit 3)
+  PASS  arms and hands: limb off its length by 0.0 mm; hand off the grip by 0.0 cm (limit 0.5 cm)
+  FAIL  wrists: bent 96 degrees, left hand, frame 126 (limit 70); turns 199 degrees in a fifth of a second, left hand, frame 83 (limit 120)
+  PASS  joints: widest gap 0 mm, skin at the farmR, frame 168 (limit 3); skin stretched at most 4.3 times, frame 26
+  FAIL  cloak through her body: 1.4 cm cloak in uarmL, frame 112 (limit 1 cm)
+  FAIL  sword through her body: 8.2 cm blade in head, frame 20; 1.9 cm pommel in hips, frame 58 (limit 1 cm)
+  FAIL  arms through her body: 1.8 cm forearm R in chest, frame 10 (limit 1.5 cm)
+  PASS  face: head changes shape by 0.00 mm (limit 1)
+  PASS  seam: ends 0.0 cm from the resting stance (biggest normal step 9.6 cm)
+(measured in 28 s)
+(1352 pictures by 117 s) sheet-stance-loop-close-first-try.jpg sheet-stance-loop-high-first-try.jpg sheet-video-loop-close-first-try.jpg sheet-video-strike-close-first-try.jpg sheet-video-loop-high-first-try.jpg sheet-video-strike-high-first-try.jpg sheet-words-loop-close-first-try.jpg sheet-words-strike-close-first-try.jpg sheet-words-loop-high-first-try.jpg sheet-words-strike-high-first-try.jpg sheet-combo-loop-close-first-try.jpg sheet-combo-strike-close-first-try.jpg sheet-combo-loop-high-first-try.jpg sheet-combo-strike-high-first-try.jpg
+  PASS  seek, stance: 0 pixels differ at frame 77, drawn first against drawn in order
+  PASS  seek, video: 0 pixels differ at frame 70, drawn first against drawn in order
+  PASS  seek, words: 0 pixels differ at frame 55, drawn first against drawn in order
+  PASS  seek, combo: 0 pixels differ at frame 67, drawn first against drawn in order
+39 of 48 pass, 137 s

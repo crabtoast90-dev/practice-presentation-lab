@@ -1,0 +1,4 @@
+// Keeps a frozen, playable copy of the page as it is now.   node tools/swordswoman/freeze.mjs first-try
+import { build } from 'vite'; import fs from 'fs'; const out = `public/swordswoman-${process.argv[2]}`; if (fs.existsSync(out)) throw Error(out + ' exists: a frozen copy is never written twice');
+await build({ configFile: false, base: './', publicDir: false, logLevel: 'error', build: { outDir: '../../../tmp/her-build'.replace('../../..', ''), emptyOutDir: true, target: 'esnext', chunkSizeWarningLimit: 3000, rollupOptions: { input: 'swordswoman.html' } } });
+fs.cpSync('/tmp/her-build', out, { recursive: true }); fs.renameSync(out + '/swordswoman.html', out + '/index.html'); fs.cpSync('public/swordswoman', out + '/swordswoman', { recursive: true }); console.log(out, fs.readdirSync(out + '/assets'));

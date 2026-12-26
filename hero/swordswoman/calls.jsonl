@@ -1,0 +1,28 @@
+{"out": "hero/swordswoman/concept", "ep": "bytedance/seedream/v5/pro/text-to-image", "note": "concept picture", "usd": 0.135, "units": "2.0", "secs": 170, "server": 167.0090000629425}
+{"out": "hero/swordswoman/pic-body", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture body", "usd": 0.0675, "units": "1.0", "secs": 37, "server": 34.151999950408936}
+{"out": "hero/swordswoman/pic-cloak", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture cloak", "usd": 0.0675, "units": "1.0", "secs": 53, "server": 49.835999965667725}
+{"out": "hero/swordswoman/pic-fist", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture fist", "usd": 0.0675, "units": "1.0", "secs": 65, "server": 63.70899987220764}
+{"out": "hero/swordswoman/pic-plate", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture plate", "usd": 0.0675, "units": "1.0", "secs": 73, "server": 71.22099995613098}
+{"out": "hero/swordswoman/pic-sword", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture sword", "usd": 0.0675, "units": "1.0", "secs": 130, "server": 128.3970000743866}
+{"out": "hero/swordswoman/pic-body2", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture body2", "usd": 0.0675, "units": "1.0", "secs": 41, "server": 36.38800001144409}
+{"out": "hero/swordswoman/pic-head2", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture head2", "usd": 0.0675, "units": "1.0", "secs": 41, "server": 36.245999813079834}
+{"out": "hero/swordswoman/pic-head-left", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture head-left", "usd": 0.0675, "units": "1.0", "secs": 25, "server": 22.997999906539917}
+{"out": "hero/swordswoman/pic-body-left", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture body-left", "usd": 0.0675, "units": "1.0", "secs": 57, "server": 55.055999994277954}
+{"out": "hero/swordswoman/raw-sword", "ep": "tripo3d/h3.5/image-to-3d", "note": "3D part sword", "usd": 0.4, "units": "40", "secs": 105, "server": 96.20300006866455}
+{"out": "hero/swordswoman/pic-head-back", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture head-back", "usd": 0.0675, "units": "1.0", "secs": 65, "server": 63.58899998664856}
+{"out": "hero/swordswoman/pic-head-right", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture head-right", "usd": 0.0675, "units": "1.0", "secs": 69, "server": 65.10500001907349}
+{"out": "hero/swordswoman/raw-cloak", "ep": "tripo3d/h3.5/image-to-3d", "note": "3D part cloak", "usd": 0.4, "units": "40", "secs": 133, "server": 125.20199990272522}
+{"out": "hero/swordswoman/raw-fist", "ep": "tripo3d/h3.5/image-to-3d", "note": "3D part fist", "usd": 0.4, "units": "40", "secs": 141, "server": 125.87800002098083}
+{"out": "hero/swordswoman/pic-body-back", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture body-back", "usd": 0.0675, "units": "1.0", "secs": 101, "server": 97.55000019073486}
+{"out": "hero/swordswoman/raw-plate", "ep": "tripo3d/h3.5/image-to-3d", "note": "3D part plate", "usd": 0.4, "units": "40", "secs": 170, "server": 156.95600008964539}
+{"out": "hero/swordswoman/raw-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "3D part body", "usd": 0.65, "units": "65", "secs": 195, "server": 190.24699997901917}
+{"out": "hero/swordswoman/raw-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "3D part head", "usd": 0.65, "units": "65", "secs": 279, "server": 278.31700015068054}
+{"out": "hero/swordswoman/pic-cape-back", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture cape-back", "usd": 0.0675, "units": "1.0", "secs": 73, "server": 70.6560001373291}
+{"out": "hero/swordswoman/pic-cape-front", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture cape-front", "usd": 0.0675, "units": "1.0", "secs": 53, "server": 49.98299980163574}
+{"out": "hero/swordswoman/pic-cape-left", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture cape-left", "usd": 0.0675, "units": "1.0", "secs": 85, "server": 83.56599998474121}
+{"out": "hero/swordswoman/raw-cape", "ep": "tripo3d/h3.5/image-to-3d", "note": "3D part cape", "usd": 0.4, "units": "40", "secs": 69, "server": 67.4280002117157}
+{"out": "hero/swordswoman/clip-slash.mp4", "ep": "meta/muse-video-2/image-to-video", "note": "reference clip: overhead slash", "usd": 0.4, "units": "5", "secs": 33, "server": 29.207000017166138}
+{"out": "hero/swordswoman/clip-combo.mp4", "ep": "meta/muse-video-2/image-to-video", "note": "reference clip: two-hit combo", "usd": 0.4, "units": "5", "secs": 57, "server": 54.83699989318848}
+{"out": "hero/swordswoman/clip-hurt", "ep": "meta/muse-video-2/image-to-video", "note": "reference clip: taking a hit", "usd": 0.4, "units": "5", "secs": 33, "server": 29.91100001335144}
+{"out": "hero/swordswoman/clip-hurt-2", "ep": "meta/muse-video-2/image-to-video", "note": "reference clip: taking a hit, take 2", "usd": 0.4, "units": "5", "secs": 32, "server": 29.752000093460083}
+{"out": "hero/swordswoman/clip-hurt-3", "ep": "meta/muse-video-2/image-to-video", "note": "reference clip: taking a hit, take 3", "usd": 0.4, "units": "5", "secs": 33, "server": 29.391000032424927}
