@@ -196,7 +196,7 @@ export const solved = (G, id) => { const n = G.nodes[id]; return n.known[0] || !
 export function clue(G, legend) { if (solved(G, legend)) return; const r = G.rumours.find((x) => x.id === legend); if (!r || r.clue >= 3) return; r.clue++; if (!r.spot) { const n = G.nodes[legend], a = G.rnd() * 6.28; r.spot = [n.x + Math.cos(a) * 14, n.y + Math.sin(a) * 14]; const b = G.rnd() * 6.28; r.spot2 = [n.x + Math.cos(b) * 6, n.y + Math.sin(b) * 6]; } if (r.clue === 3) G.nodes[legend].seen[0] = true; tell(G, 'clue', { r }); }
 export const ring = (r) => (r.clue === 1 ? { x: r.spot[0], y: r.spot[1], r: 36 } : r.clue === 2 ? { x: r.spot2[0], y: r.spot2[1], r: 17 } : null);
 
-export const hard = (G) => (G.old && FOES[G.foes].was) || FOES[G.foes]; // the numbers of this difficulty; old: the game as it was scored, with the rivals of then and what they earned
+export const hard = (G) => (G.old && FOES[G.foes].was) || sizeOf(G).foes?.[G.foes] || FOES[G.foes]; // the numbers of this difficulty; old: the game as it was scored, with the rivals of then and what they earned
 export const boost = (G, s) => (s.hand ?? (s.side && !G.fair ? hard(G).boost[0] + (hard(G).boost[1] - hard(G).boost[0]) * Math.min(1, G.t / 60) : 0)); // how much more a rival earns than you would
 export const stake = (G, s) => { const o = G.sys.filter((x) => x !== s), a = Math.max(1, o.reduce((n, x) => n + x.score, 0) / o.length); return Math.min(FIGHT.top, FIGHT.share + FIGHT.more * Math.max(0, s.score / a - 1)); }; // what share of its Prestige it loses with a fight: the further ahead, the more
 

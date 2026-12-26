@@ -375,6 +375,8 @@ Tough plays on equal terms with you: no extra earnings, the same prices. A stron
 ${head('Difficulty', 'They pay', 'They earn more than you would, from the start to year 60')}
 ${Object.values(FOES).map((f) => row(`**${f.name}**, "${f.line}"`, `${pc(f.ease)} of your prices`, `${pc(f.boost[0])} to ${pc(f.boost[1])}`)).join('\n')}
 
+On the Large map Fierce earns ${pc(SIZES.large.foes.fierce.boost[0])} to ${pc(SIZES.large.foes.fierce.boost[1])} more and pays ${pc(SIZES.large.foes.fierce.ease)}, because Large gives a good player more to take.
+
 Before the rivals learned Brian's rules, Tough earned ${pc(FOES.even.was.boost[0])} to ${pc(FOES.even.was.boost[1])} more and paid ${pc(FOES.even.was.ease)}, Fierce ${pc(FOES.fierce.was.boost[0])} to ${pc(FOES.fierce.was.boost[1])} and ${pc(FOES.fierce.was.ease)}. That game is still there: add \`?rivals=old\` to the address.
 
 ## 23. The reveal
@@ -419,7 +421,7 @@ There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} film
 
 - **${A.common + A.rare + A.legendary + 1} worlds lie on the Standard map** and ${Q.common + Q.rare + Q.legendary + 1} on the Large one, and five more are where the systems start, out of ${WORLDS.length}. The browser remembers what you saw in earlier games and puts those worlds last.
 - On Standard about 4 of the 18 rare and legendary worlds were also in the game before; on Large 24 of 30 (19 of its 20 rare and 5 of its 10 legendary ones), because the library holds only 21 and 15. Large pays for its supply with variety until there are more worlds.
-- A strong computer player wins more often on Large: 79% of 240 games against Tough and 65% against Fierce, against 73% and 56% of 480 on Standard. The rivals' bonuses are the same on both.
+- A strong computer player wins more often on Large: 79% of 240 games against Tough, 73% of 480 on Standard. Against Fierce it is about the same on both, 58% and 56%, because Fierce has larger bonuses on Large.
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
 - On Calm the rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
 - **The Heart is always the same world.**

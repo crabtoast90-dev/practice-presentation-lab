@@ -186,3 +186,17 @@ Brian: "we want it to be strong off actually playing well, not getting artificia
   Tough with 4 to 16% more gave 69%, with 0 to 8% more 71% (240 games each, paying 100%): too close to none to be worth having.
 - **On the Large map** the strong player wins 79% of 240 games against Tough and 65% against Fierce: easier than Standard on both, the order is the same. All of this was measured before Cindral changed (session 46), a single common world.
 - **Brian, 2026-12-26, asked for a game on Fierce:** fun 4.8. Did the rivals feel smarter: "Yes a bit". On the Large map, the same day: "0, I had 5 legendaries and demolished the enemies on Fierce" (asked how many common worlds he had at the end).
+
+## 7. A harder Fierce on the Large map *(2026-12-26)*
+
+Brian: "Yes let's test a harder Fierce on large, and don't be afraid to bump their bonuses back up a bit, maybe 30% of original values?" The strong player on Large, 240 games each, the same maps (chance about 3 points):
+
+| Share of the old bonuses | Fierce earns more, and pays | The strong player wins |
+|---|---|---|
+| 20% (Standard, and Large until now) | 7 to 22%, 95% | 65% |
+| **30%, in the game on Large** | **10 to 33%, 92%** | **58%** |
+| 45% | 16 to 50%, 89% | 51% |
+
+- 30% makes Large about as hard as Standard (56%). Standard is proven unchanged. Tough stays without bonuses on both.
+- **Money does not make them strong.** The strongest rival's Strength in the middle one of 24 games on Large, by share of the old bonuses: year 48 1.1k at 20%, 1.3k at 30%, 1.5k at 45% and at 100%; year 78 40k, 42k, 29k and 38k. Brian had 9.6k in year 48 and 241k in year 78. The gap he saw is in what they build, not in what they earn.
+- Why a rival leaves a legendary world it knows alone (562 looks from year 60 on in 16 games): it cannot pay 31%, the guards are too strong 21%, it is hunting somebody 14%, its planets are dark 12%, the rest is on the way, saving for it or too far.
