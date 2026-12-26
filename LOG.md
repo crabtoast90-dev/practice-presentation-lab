@@ -2,7 +2,7 @@
 
 The user never edits this file. Claude writes one row per session (a look score only when the session was a scored test, otherwise `-`; and the answer to "Anything annoy you this session?" in the notes); `npm run log-time` fills the three time columns and the totals line.
 
-<!-- time-totals: written by npm run log-time -->All sessions: **2720 min** in total (Claude 2532 min, you 267 min). Time when several sessions ran at once is counted once.
+<!-- time-totals: written by npm run log-time -->All sessions: **2736 min** in total (Claude 2549 min, you 267 min). Time when several sessions ran at once is counted once.
 
 date | session | start time | end time | Claude min | you min | total min | shipped/killed | usage cap hit | fun 1-5 | look 1-5 | notes
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -56,4 +56,4 @@ date | session | start time | end time | Claude min | you min | total min | ship
 2026-12-26 | 47 Movie studio, one movie | - | - | 19 | 0 | 19 | shipped: movie.html, one movie from founding the studio to the box office with a trailer the player cuts; 24 clips, three stars, four tones; check passes on laptop and phone, ten random movies clean; two fresh reviewers gave "felt like my movie" 3.6 and 3.7, look 3.7 and 4.0; then, on his word, the game cuts the trailer itself; $21.64 of $35 fal | no | - | - | Brian on the first version: fun 3.2, look 3.4, "it felt like my movie" 4.3; the second: fun 3.6, look 3.9, "it felt like my movie" 4.4. Shelved. Annoyed by: "No".
 2026-12-26 | 48 Open galaxy 4, the Water music picked | - | - | 5 | 0 | 5 | shipped: galaxy-4.html, "The tide" plays when a world of Water is revealed; the page for choosing is taken out; $0 | no | - | - | Brian picked it from four. Annoyed by: asked in session 46, not answered yet.
 2026-12-26 | 49 Open galaxy 4, a harder Fierce on Large | - | - | 36 | 5 | 41 | shipped: on the Large map Fierce has 30% of its old bonuses (20% on Standard); found that more money does not raise the rivals' Strength; $0 | no | - | - | Not yet scored. Annoyed by: asked, not answered yet.
-2026-12-26 | 50 Spy splash art | - | - | - | - | - | shipped: spies.html, four finalists of one ninja spy from three takes, the sheet of the first twelve pictures, a style note for the next spy; four picture models compared; check passes on laptop and phone; $6.83 of $10 fal | no | - | - | Scores asked, not answered yet. Annoyed by: asked, not answered yet.
+2026-12-26 | 50 Spy splash art | - | - | 17 | 0 | 17 | shipped: spies.html, four finalists of one ninja spy from three takes, the sheet of the first twelve pictures, a style note for the next spy; four picture models compared; check passes on laptop and phone; $6.83 of $10 fal | no | - | - | Scores asked, not answered yet. Annoyed by: asked, not answered yet.
