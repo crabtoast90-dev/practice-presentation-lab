@@ -281,3 +281,10 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 ## Generated swordswoman (Brian, 2026-12-26)
 - [x] W1 One generated character, a slash from words and one from a video clip, two cuts, taking a hit, both cameras, clip beside her: `swordswoman.html`, `HANDOFF-swordswoman.md`
 - [ ] W2 Brian's scores (model, slashes A and B, two cuts, first try, from both cameras), then tell him which slash was which and update KellyNToast1
+
+## The movie studio, one movie (`movie.html`, Brian 2026-12-26)
+- [x] M1 Style, a test shot per combination, then 24 clips, three stars, four pieces of music
+- [x] M2 The steps of play, from the studio to the box office
+- [x] M3 Its check, ten random movies, sheet of six random movies
+- [x] M4 Fresh reviewer's movie, and the fixes it led to (the captain fits any star, cards on the player's own footage, premise kept whole, budgets that add up, hit or flop)
+- [ ] M5 Brian scores it: fun, look, "it felt like my movie"

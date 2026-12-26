@@ -492,6 +492,20 @@ Brian's notes "from watching Kelly playing the current build", as he wrote them.
 13. "He was able to capture Cyonsure without staying 5 years for the gate by using the "remind me when I can afford this" feature on it, it seems this does not respect the gate. Actually it seemed like it was going to let him buy it, but then didn't." *(Found: the purchase is refused without an open gate, as it should be, but the card offers to wait for the Energy anyway.)*
 14. "He was sitting at the Heart for a while but not getting progress on the Gate opening. He was there before turn 58, though his system was disabled when it became turn 58 as he had lost a fight beforehand." *(Found: nothing counts while the guards stand, and a system that lost a fight at the Heart has to leave and come back before it may try again. Both are the rules as designed; the game says neither.)*
 
+**What was made of them (2026-12-26, session 46; all of it *(my call)* unless it says otherwise):**
+- The Heart: one sentence for the button of your system and one for its card, from the same place in the code, for each reason nothing happens there. They also stand in the prompt of year 58 when you are there.
+- "Go on, and pause when I have enough" and "You can afford" only come when Energy is the one thing missing, for every world.
+- Kelly's case is the rule, not a fault: a fight lost at the Heart before year 58 already shuts the gate to that system until it leaves; when the Heart opens the guards stand as well, and dark planets do not count. The rule was left as it is; the check plays the case.
+- The camp's maps get a prompt of their own after the fight, with the number, and "Show me" fits all of the worlds into the picture. Marks are pink rings with a small arrow, a colour nothing else on the map has. A mark goes when you open the place, or rest the mouse on it. The same marks serve new lights after dust.
+- Seven names for what changes a fight: **Barrage** (hits all enemy planets), **Haste** (faster), **Frenzy** (faster every second), **Growth** (harder with each strike), **Revenge** (harder for each dark planet of yours), **Rally** (all your planets faster for each dark one), **Rage** (harder the more it is hurt). Rage was not on Brian's list and is the same kind of thing. More Health also moved up beside the Strike. On the board each stands as a small sign under the elements.
+- Cindral (the design room's proposal, Brian's brief): Strike 7 and 25% Haste, exactly like Oriel and Sirocco. Its line now reads "One storm never waits for the last one to end."
+- The Great Arsenal still gives any planet Barrage and still says so in its own words: buildings get their own pass (Brian).
+- The Technologies button stands bottom right over the board on a laptop and beside the probes on a phone. The newest technology is on top.
+- While a planet is dragged the whole list of what changes is shown, because nobody can point at "and 2 more" with a planet in hand.
+- The film behind a common world's card melts from its end into its beginning. It also plays when the reveal was skipped or is watched again. The planet itself is not seen behind that card any more; the map and the planet's panel show it.
+- The games simulated again (80 for each map, 40 for each other way of playing, as before): Fire wins 18% of its games on Standard (13% before) and 16% on Large (23% before). One up, one down, and chance alone moves either by 4 to 5 points, so the change to Cindral cannot be seen in who wins.
+- Water music: three candidates, "The deep", "The tide" and "Storm at sea", on `water-music.html`. Today's piece stays in the game until Kelly picks.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -572,3 +586,18 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - 2026-12-26: The pause after the video slash is a third of a second, not the clip's full second *(my call)*.
 - 2026-12-26: Taking a hit was added, since time and money were left. Three clips, the third used *(my call)*.
 - 2026-12-26: A and B were drawn at random and are not named anywhere Brian reads until he has scored.
+
+## The movie studio, one movie (`movie.html`, 2026-12-26)
+- Kept the suggested set: Alien Invasion and Pirates, Horror and Comedy *(my call; Brian left it open)*.
+- House style: live-action look, blue dusk or night with one warm amber light. The lead wears one costume per topic (yellow raincoat, red captain's coat) and is always seen from behind; the chosen star wears the same costume on the poster and the star card, so the figure in the clips reads as the star *(my call)*.
+- The aliens have paper-lantern heads. A first design was dropped before use because it resembled a monster from a well-known series *(my call)*.
+- Six shots are two each of three kinds: Big picture, Up close, Jolt. A shot can run long or quick. Cards (premise, star and lead, tagline, title) are pieces in the same strip as shots, and the music's hit can go on any piece *(my call)*.
+- Three rules, always on screen, 15% of the opening weekend each: show all three kinds of shot, music hits on a Jolt, end on the title *(my call)*.
+- The title card is required to premiere; every other card is optional *(my call)*.
+- A topic, genre or tone that fits badly is allowed and says so: "Odd fit, critics will split" *(my call)*.
+- The reviews: each critic gives a verdict, a line about the player's own words, and a line about a choice *(my call)*.
+- "Make another movie" keeps the studio, logo and star and blanks the movie; "Found a new studio" clears everything *(my call; nothing about the first movie counts in the second)*.
+- The clips' own sound is not used: it was muffled, and three had music. Each shot has its own sound instead *(my call)*.
+- After the first fresh reviewer said the captain's long hair and pale hands were "not my star": eleven pirate shots made again with a turned-up collar, no hair and black gloves, so any of the three stars could be inside the coat *(my call, $5.20)*.
+- The grim and heartfelt cards stand on the shot before them in the player's cut, far out of focus. The first heartfelt card (orange with floating circles) looked like a greeting card to the reviewer *(my call)*.
+- The premise is only split into breaths where the player put a comma or a stop. One critic always names the movie. The box office says what the movie cost and whether it is a hit *(my call)*.

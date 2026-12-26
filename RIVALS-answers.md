@@ -184,3 +184,4 @@ Brian: "we want it to be strong off actually playing well, not getting artificia
   | Fierce | 7 to 22% more, pays 95% | 56% | 56% | 56% |
 
   Tough with 4 to 16% more gave 69%, with 0 to 8% more 71% (240 games each, paying 100%): too close to none to be worth having.
+- **On the Large map** the strong player wins 79% of 240 games against Tough and 65% against Fierce: easier than Standard on both, the order is the same. All of this was measured before Cindral changed (session 46), a single common world.

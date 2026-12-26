@@ -1,6 +1,6 @@
 // Every planet of the fourth open galaxy with its traits, written from the game's own data and in the game's own words.   node tools/galaxy4/content.mjs   (writes PLANETS-galaxy4.md)
 import { writeFileSync } from 'node:fs';
-const S = '../../src/galaxy4/', { WORLDS } = await import(S + 'worlds.js'), { traitLine, worth } = await import(S + 'words.js'), { HULL, PRICE, KINDS, RES } = await import(S + 'data.js');
+const S = '../../src/galaxy4/', { WORLDS } = await import(S + 'worlds.js'), { traitLine, worth, KEYS } = await import(S + 'words.js'), { HULL, PRICE, KINDS, RES } = await import(S + 'data.js');
 const say = (h) => h.replace(/<\/span> (?=<span class="fx )/g, ', ').replace(/<span class="fxm">(.*?)<\/span>$/, '. $1.').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim(), cap = (t) => t[0].toUpperCase() + t.slice(1), nm = (k) => (RES[k] ?? KINDS[k]).name;
 const byName = (a, b) => a.name.localeCompare(b.name), of = (r) => WORLDS.filter((w) => w.rarity === r).sort(byName), home = (w) => (w.climate ? cap(w.climate) : 'None'), pair = (w) => `${w.res.length === 4 ? 'All four' : w.res.map(nm).join(' + ')} / ${w.kinds.length === 5 ? 'All five' : w.kinds.map(nm).join(' + ')}`;
 const cell = ([n, d, t]) => `**${n}**${t.rare ? ' (rare trait)' : ''}<br>*${d}*<br>${say(traitLine(t))}`, row = (w) => { const T = (k) => w.traits.filter((t) => t[2].type === k).map(cell).join('<br><br>') || '-'; return w.rarity === 'legendary' ? `| **${w.name}**<br>${w.type} | ${home(w)} | ${T('eco')} | ${T('war')} | ${T('one')} |` : `| **${w.name}**<br>${w.type} | ${home(w)} | ${T('eco')} | ${T('war')} |`; };
@@ -18,6 +18,12 @@ Written from the game's own data by \`node tools/galaxy4/content.mjs\`; run it a
 - Common worlds have two ordinary traits. A rare world has one trait of rare strength, a legendary world has a rare trait and its unique one.
 - Prices before anything makes them dearer: ${PRICE.common}, ${PRICE.rare} and ${PRICE.legendary} Energy. Health: ${HULL.common}, ${HULL.rare} and ${HULL.legendary}.
 - All numbers are those of a fresh planet with one person, away from home, with nothing beside it. "Beside" means on the ring next to it.
+
+## What some planets do in a fight
+
+These stand beside the Strike, as Burn and Echo do:
+
+${['all', 'quick', 'whirl', 'grow', 'grudge', 'surge', 'rage'].map((k) => `- **${KEYS[k][0]}:** ${KEYS[k][2]}`).join('\n')}
 
 ## Which pairs exist
 

@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import * as D from '../../src/galaxy4/data.js';
 import { TECHS } from '../../src/galaxy4/tech.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
+import { KEYS } from '../../src/galaxy4/words.js';
 const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
@@ -165,9 +166,11 @@ ${row('Legendary', 'one ordinary, one rare, and a **unique** one that changes a 
 
 **Traits that earn** make one or two resources, and may add a condition: more beside a certain trait, from a number of people on, as the innermost or outermost planet, for each year with you (up to 100%), for each other planet of a kind; they may also help their neighbours or pay each time you win a fight.
 
-**Traits that fight** have one or two elements and a Strike, and may add: hits every enemy, more beside a certain trait, more while outermost, faster strikes, more Health, more for its neighbours, stronger the more it is hurt.
+**Traits that fight** have one or two elements and a Strike, and may add conditions: more beside a certain trait, more while outermost, more for its neighbours. Some also have more Health, or one of these, which stand beside the Strike as named keywords:
 
-**Traits that change during a fight** (about one world in six, so that a fight can turn): it grows with every strike it makes, it turns faster with every second, it strikes harder for each of your planets that has gone dark, or all your planets turn faster for each one lost.
+${['all', 'quick', 'whirl', 'grow', 'grudge', 'surge', 'rage'].map((k) => `- **${KEYS[k][0]}:** ${KEYS[k][2]}`).join('\n')}
+
+**Traits that change during a fight** (about one world in six, so that a fight can turn) are Growth, Frenzy, Revenge and Rally.
 
 **Unique traits** each belong to one legendary world and change a rule: a planet that comes back in every fight, all planets counting as neighbours, Burn that never fades, births that pay. The Heart has two.
 
@@ -311,7 +314,7 @@ ${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, '
 **You prepare a fight; you do not steer it.** Rings, neighbours, moons, buildings and technologies decide. You watch it, at normal or double speed, pause it, or skip to the end.
 
 1. Every planet turns on its ring and strikes each time it comes round; inner ones more often.
-2. A strike hits the enemy's **outermost** planet, unless it hits every enemy. Then each takes less, but at least ${pc(.4)}.
+2. A strike hits the enemy's **outermost** planet, unless it has Barrage and hits them all. Then each takes less, but at least ${pc(.4)}.
 3. Armour goes first, then Health. Burn ignores Armour.
 4. A planet without Health goes **dark**: it neither fights nor counts for anything.
 5. Whoever has no planet left loses. After ${FIGHT.tireFrom} seconds every hit grows harder by ${pc(FIGHT.tire)} a second; after ${FIGHT.longest} seconds whoever has more of their Health left wins.
@@ -416,7 +419,7 @@ There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} film
 
 - **${A.common + A.rare + A.legendary + 1} worlds lie on the Standard map** and ${Q.common + Q.rare + Q.legendary + 1} on the Large one, and five more are where the systems start, out of ${WORLDS.length}. The browser remembers what you saw in earlier games and puts those worlds last.
 - On Standard about 4 of the 18 rare and legendary worlds were also in the game before; on Large 24 of 30 (19 of its 20 rare and 5 of its 10 legendary ones), because the library holds only 21 and 15. Large pays for its supply with variety until there are more worlds.
-- A strong computer player wins more often on Large: 52% of 960 games against Tough and Fierce, 44% on Standard. The bonuses are the same on both.
+- A strong computer player wins more often on Large: 79% of 240 games against Tough and 65% against Fierce, against 73% and 56% of 480 on Standard. The rivals' bonuses are the same on both.
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
 - On Calm the rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
 - **The Heart is always the same world.**

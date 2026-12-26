@@ -15,7 +15,7 @@ const W = {
   // Fire
   twochain: ['hot', ['Volcano Chain', 'One wakes the next.', C('heat', 8, { near: ['heat', .5] })], ['Black Glass', 'Every lens in the Reach starts here.', E({ science: 5 })]],
   io: ['hot', ['Acid Lakes', 'Pressure builds, then finds a way out.', C('heat', 8, { burn: .4 })], ['Restless Ground', 'It throws up ore by the hour.', E({ energy: 4.5 })]],
-  twoash: ['hot', ['Ash Veil', 'Its storms are let off the leash all at once.', C('heat', 8, { all: 1 })], ['Lightning Lake', 'Ships cross the dark to watch it.', E({ prestige: 5 }, { city: [5, .5] })]],
+  twoash: ['hot', ['Ash Veil', 'One storm never waits for the last one to end.', C('heat', 7, { quick: .25 })], ['Lightning Lake', 'Ships cross the dark to watch it.', E({ prestige: 5 }, { city: [5, .5] })]],
   tworift: ['hot', ['Open Rift', 'It is coming apart, and it aims the pieces.', C('heat', 8, { whirl: .05 })], ['The Long Fall', 'Nobody forgets standing at the edge.', E({ prestige: 5 })]],
   sahel: ['hot', ['Endless Noon', 'Mirrors of melted sand, and no night at all.', E({ energy: 4.5 }, { inner: .4 })], ['Glass Sands', 'It never cools down between shots.', C('heat', 7, { quick: .25 })]],
   ashlar: ['hot', ['Glass Crater', 'The fire came from above, and stayed.', C('heat', 8, { burn: .4 })], ['Old Scars', 'You can read its whole past in the rock.', E({ science: 4 }, { near: ['shadow', .5] })]],
