@@ -1,13 +1,13 @@
 // Proof that the log of the fourth open galaxy is true and harmless: a game played with the log and without it ends the same; every moment in it is the game as it stood; and the first, a middle and the last moment play on to year 90.
 //   node scripts/galaxy4-log.mjs [--game=0,1,2] [--out=folder] (game: Large Fierce, Standard Calm, Large Even; about half a minute each; out: keeps the logs)
 import { writeFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
-import * as R from '../src/galaxy4/game.js'; import { makeBrain, think, wits } from '../src/galaxy4/brain.js'; import { diff, entries, fileOf, gameAt, headOf, makeLog, plain, plainOf } from '../src/galaxy4/log.js';
+import * as R from '../src/galaxy4/game.js'; import { makeBrain, think, wits } from '../src/galaxy4/brain.js'; import { VERSION } from '../src/galaxy4/version.js'; import { diff, entries, fileOf, gameAt, headOf, makeLog, plain, plainOf } from '../src/galaxy4/log.js';
 const arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d;
 // One whole game played by the computer, its first player too. log: listen to it.
 export function whole({ seed = 1, size = 'large', foes = 'fierce', log = true, dt = .05, probe = 'path', from = null, spy } = {}) {
   const G = from?.G ?? R.newGame({ seed, size, foes, probe, auto: true, keen: [0, 1, 2, 3, 4].map((i) => i > 0 && foes !== 'calm') }), rules = wits(foes), brains = from?.brains ?? G.sys.map((s) => (s.side ? makeBrain(s.side, rules ? { rules } : {}) : makeBrain(0, { mix: true }))), lines = [], L = log ? makeLog(G, { brains, write: (x) => lines.push(x) }) : null;
   if (from && !brains.some((b) => b.side === 0)) brains.unshift(makeBrain(0, { mix: true }));
-  G.auto = true; /* fights settle at once */ R.listen(L); L?.start();
+  G.auto = true; /* fights settle at once */ R.listen(L); L?.start('start', { version: VERSION });
   while (!G.over) { R.tick(G, dt); if (!G.over) for (const b of brains) think(G, b); G.news.length = 0; spy?.(G, lines, brains); }
   R.listen(null); return { G, lines, brains };
 }
