@@ -6,7 +6,7 @@ Started 2026-12-26 11:31 UTC, six hours: live and reported by 17:31 UTC.
 After making one movie, does it feel like mine? Four ways are tested at once: cutting the trailer, the player's own words on screen, a logo and star designed once, and tone as a layer over the same clips. No tycoon game yet. His full request and direction: KellyNToast1, `prototypes/2026-12-26-studio-tycoon-one-movie/`.
 
 ## Limits in force
-$35 on fal for this test ($16.44 used, 144 calls, ledger `hero/movie/calls.jsonl`, a line each in `COSTS.md`). No picture, clip or text made while playing. No real films, studios or actors. Every other page untouched.
+$35 on fal for this test ($21.64 used, 166 calls, ledger `hero/movie/calls.jsonl`, a line each in `COSTS.md`). No picture, clip or text made while playing. No real films, studios or actors. Every other page untouched.
 
 ## What does what
 - Numbers, shots, stars, budgets, the three cut rules: `src/movie/data.js`. Rules and timing: `rules.js` (no picture or sound). Every written line and how a review is put together: `words.js`.

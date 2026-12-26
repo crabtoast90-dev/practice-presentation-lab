@@ -5,7 +5,7 @@ import { timeline, kept, ready, result, CARDS, cardReady, pieceBeats, leadName, 
 import { Film } from './film.js';
 import { drawLogo } from './logo.js';
 import { drawPoster } from './poster.js';
-import { card } from './cards.js';
+import { card, under } from './cards.js';
 import { clean } from './type.js';
 import * as snd from './sound.js';
 
@@ -73,16 +73,17 @@ const STEPS = {
   },
   words() {
     const c = m.topic + m.genre, see = (id) => (focus) => { if (focus && film.items[0]?.id === id && mode?.kind === 'look') return; if (!cardReady(m, id)) { one(any(SHOTS_OF(c)), 'shot', 4); return; } const long = id === 'premise' ? 6 : 4.5; if (!focus && film.items[0]?.id === id && film.items[0].k === 'card') { film.m = { ...m }; if (id === 'premise') { base = wall() - .9; } else base = wall() - (m.tone === 'heartfelt' ? 1.7 : m.tone === 'grim' ? 1.5 : 1); return; } one(id, 'card', long); };
-    snd.load(`music/${m.tone}`); desk.append(el('div', { class: 'words2' }, field('title', 'Title', 'Untitled', { idea: () => IDEAS.title[c], seen: see('title') }), field('lead', 'Lead character\'s name', leadName({ topic: m.topic }), { idea: () => IDEAS.lead[m.topic], seen: see('lead') }), field('premise', 'What is it about, in one line?', 'A lighthouse keeper finds...', { idea: () => IDEAS.premise[c], area: true, seen: see('premise') }), field('tagline', 'Tagline for the poster', 'The sea keeps its promises.', { idea: () => IDEAS.tagline[c], seen: see('tagline') })), el('p', { class: 'left' }, `${TOPICS[m.topic].lead} That is ${m.star}. Anything left empty stays off the screen.`), foot('Start shooting', () => { stage = 0; go('money'); }, 'pitch')); one('title', 'card', 4.5);
+    snd.load(`music/${m.tone}`); desk.append(el('div', { class: 'words2' }, field('title', 'Title', 'Untitled', { idea: () => IDEAS.title[c], seen: see('title') }), field('lead', 'Lead character\'s name', leadName({ topic: m.topic }), { idea: () => IDEAS.lead[m.topic], seen: see('lead') }), field('premise', 'What is it about, in one line?', 'A lighthouse keeper finds...', { idea: () => IDEAS.premise[c], area: true, seen: see('premise') }), field('tagline', 'Tagline for the poster', 'The sea keeps its promises.', { idea: () => IDEAS.tagline[c], seen: see('tagline') })), el('p', { class: 'left' }, `${TOPICS[m.topic].lead} That is ${m.star}. Anything left empty stays off the screen.`), fixing ? foot('Back to the cutting room', () => go('cut')) : foot('Start shooting', () => { stage = 0; go('money'); }, 'pitch')); one('title', 'card', 4.5);
   },
   money() {
     const s = STAGES[stage], total = BUDGET[stage], shot = [1, 4, 5][stage]; head(s.name, `You have $${total} million for this. Split it any way you like.`); const slate = (clap) => look([{ k: 'slate', t: 0, d: 1e6, shot, roll: stage + 1, clap }], { loop: false }); slate(false);
     const rows = s.things.map((t, i) => { const out = el('output', { htmlFor: `s-${t.id}` }), r = el('input', { type: 'range', min: 0, max: 100, step: 1, id: `s-${t.id}` }); r.addEventListener('input', () => share(i, +r.value)); return { r, out, node: el('div', { class: 'pay' }, el('div', { class: 'row' }, el('label', { htmlFor: `s-${t.id}` }, el('b', {}, t.name)), out), r, el('p', {}, t.hint[m.genre])) }; });
-    const paint = () => rows.forEach(({ r, out }, i) => { const v = m.money[stage][i]; r.value = v; r.style.setProperty('--v', `${v}%`); out.textContent = `$${(v / 100 * total).toFixed(1)}m`; r.setAttribute('aria-valuetext', out.textContent); });
+    const tenths = () => { const x = m.money[stage].map((v) => v / 100 * total * 10), y = x.map(Math.floor); let left = total * 10 - y.reduce((a, b) => a + b); for (const i of [0, 1, 2].sort((a, b) => (x[b] - y[b]) - (x[a] - y[a]))) if (left-- > 0) y[i]++; return y; };   // what is shown always adds up
+    const paint = () => rows.forEach(({ r, out }, i) => { const v = m.money[stage][i]; r.value = v; r.style.setProperty('--v', `${v}%`); out.textContent = `$${(tenths()[i] / 10).toFixed(1)}m`; r.setAttribute('aria-valuetext', out.textContent); });
     const share = (i, v) => { const a = m.money[stage], o = [0, 1, 2].filter((k) => k !== i), rest = 100 - v, sum = a[o[0]] + a[o[1]]; a[i] = v; a[o[0]] = Math.round(sum ? rest * a[o[0]] / sum : rest / 2); a[o[1]] = rest - a[o[0]]; paint(); }; paint();
     const f = foot(['Roll cameras', 'That\'s a wrap', 'Lock the picture'][stage], () => { const a = m.money[stage], top = s.things[a.indexOf(Math.max(...a))]; slate(true); snd.click('slate', .8); rows.forEach(({ r }) => { r.disabled = true; }); f.replaceWith(el('p', { class: 'news' }, news(top.id, { ...m, lead: leadName(m) })), foot(['On to the shoot', 'On to the edit', 'Into the cutting room'][stage], () => { if (stage < 2) { stage++; go('money'); } else go('cut'); }, null, 'on')); $('#on').focus({ preventScroll: true }); if (innerWidth < 900) $('#on').scrollIntoView({ block: 'end', behavior: 'smooth' }); }, stage === 0 ? 'words' : null); desk.append(...rows.map((r) => r.node), f);
   },
-  cut() { cutting(); },
+  cut() { fixing = false; cutting(); },
   premiere() { desk.append(el('button', { type: 'button', class: 'skip', id: 'skip', onclick: () => { halt(); after(); } }, 'Skip to the poster')); play(0, after); },
   poster() {
     const c = el('canvas', { class: 'poster in', id: 'poster', role: 'img', aria: { label: `Poster of ${shown(m)}` } }), hit = m.cut.find((p) => p.uid === m.hit), id = hit?.k === 'shot' ? hit.id : m.cut.find((p) => p.k === 'shot').id; res = result(m);
@@ -99,15 +100,17 @@ const STEPS = {
     desk.append(el('div', { class: 'boxes' }, el('div', {}, num, why, again), c)); const line = (a, b, no) => why.append(el('li', no ? { class: 'no' } : {}, el('span', {}, a), el('b', {}, b))), t0 = wall(), D = TEST ? .6 : 4.2, full = res.open * 1e6; let last = 0, here = num;
     const run = () => { if (!here.isConnected) return; const x = Math.min(1, (wall() - t0) / D), v = full * (1 - (1 - x) ** 3); num.textContent = `$${Math.round(v).toLocaleString('en-US')}`; if (x < 1) { if (wall() - last > .11) { last = wall(); snd.click('tick', .16); } requestAnimationFrame(run); return; } snd.click('cash', .7); snd.click(res.avg >= 6 ? 'crowd' : 'crowd-low', .5);
       line(`The reviews, ${res.scores.reduce((a, b) => a + b)} out of 40, were worth`, money(res.plain)); for (const r of RULES) line(r.name, res.kept[r.id] ? `+ ${money(res.plain * CUT.bonus)}` : 'Not this time', !res.kept[r.id]);
+      const cost = BUDGET.reduce((a, b) => a + b), won = res.open / cost; line('It cost, to make', money(cost)); why.after(el('p', { class: 'news' }, won >= 1 ? 'A smash. It paid for itself in one weekend.' : won >= .72 ? 'A hit. By next weekend it is in profit.' : won >= .52 ? 'Doing fine. It will need people to tell their friends.' : 'A flop. Give it twenty years and a midnight screening.'));
       again.append(el('div', { class: 'foot' }, el('button', { type: 'button', class: 'go', id: 'again', onclick: () => { snd.click('stamp', .5); film.drop([]); const keep = { studio: m.studio, logo: m.logo, face: m.face, star: m.star }; m = { ...keep, ...blank() }; go('pitch'); } }, 'Make another movie'), el('button', { type: 'button', class: 'back', onclick: () => go('premiere') }, 'Watch the trailer again'), el('button', { type: 'button', class: 'back', id: 'fresh', onclick: () => { film.drop([]); m = { ...house(), ...blank() }; go('studio'); } }, 'Found a new studio')));
     }; requestAnimationFrame(run);
   },
 };
-let stage = 0; const after = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); go('poster'); };
+let stage = 0, fixing = false;   // fixing: the words were reopened from the cutting room
+ const after = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); go('poster'); };
 
 /* ---- the cutting room ---- */
 const thumbs = {}; let marks = [];
-function thumb(p, w = 320, h = 180) { const key = [p.k, p.id, m.tone, p.k === 'card' ? JSON.stringify([m.title, m.tagline, m.lead, m.premise, m.star, m.face]) : ''].join(); const out = el('canvas', { width: w, height: h }); const paint = (c) => out.getContext('2d').drawImage(c, 0, 0, w, h); if (thumbs[key]) paint(thumbs[key]); else if (p.k === 'shot') film.image(`clips/${p.id}.jpg`).then((i) => { paint(thumbs[key] = film.still(i, m.tone, 320, 180)); }); else Promise.all([film.image(`stars/${m.face}${m.topic}${m.genre}.webp`), fonts]).then(([star]) => { const c = el('canvas', { width: 1280, height: 720 }); card(c.getContext('2d'), m, p.id, p.id === 'premise' ? 1.4 : 2.2, 9, { star }); paint(thumbs[key] = c); }); return out; }
+function thumb(p, w = 320, h = 180) { const key = [p.k, p.id, m.tone, p.k === 'card' ? JSON.stringify([m.title, m.tagline, m.lead, m.premise, m.star, m.face, under(m, p.id)]) : ''].join(); const out = el('canvas', { width: w, height: h }); const paint = (c) => out.getContext('2d').drawImage(c, 0, 0, w, h); if (thumbs[key]) paint(thumbs[key]); else if (p.k === 'shot') film.image(`clips/${p.id}.jpg`).then((i) => { paint(thumbs[key] = film.still(i, m.tone, 320, 180)); }); else Promise.all([film.image(`stars/${m.face}${m.topic}${m.genre}.webp`), film.image(`clips/${under(m, p.id)}.jpg`), fonts]).then(([star, shot]) => { const c = el('canvas', { width: 1280, height: 720 }); card(c.getContext('2d'), m, p.id, p.id === 'premise' ? 1.4 : 2.2, 9, { star, shot }); paint(thumbs[key] = c); }); return out; }
 const CARDNAME = { premise: 'What it is about', lead: 'Star and lead', tagline: 'Tagline', title: 'Title' };
 function mark(t) { marks.forEach(([e, a, b]) => e.classList.toggle('now', t >= a && t < b)); }
 function cutting() {
@@ -130,7 +133,7 @@ function cutting() {
   async function open() {   // the premiere: everything it needs is already here, or we say what we are waiting for
     premiere.disabled = true; halt(); snd.wake(); best.pressed = performance.now(); const need2 = m.cut.filter((p) => p.k === 'shot').map((p) => p.id); if (!film.clipsReady(need2)) { $('#wait').hidden = false; $('#wait').textContent = 'Threading the projector...'; } document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
     await Promise.race([Promise.all([film.fetchClips(need2), ...snd.needs(m).map(snd.load), fonts]), new Promise((r) => setTimeout(r, 25000))]); go('premiere'); }
-  desk.append(bin, chips, el('p', { class: 'left' }, 'The lead is always seen from behind. The face is on the poster.')); const strip = el('section', { id: 'strip', aria: { label: 'Your trailer' } }, el('div', { class: 'watch' }, watch, tools, length), track, el('div', { class: 'under' }, rules, el('div', {}, need, el('div', { class: 'foot' }, premiere, el('button', { type: 'button', class: 'back', onclick: () => go('words') }, 'Change the words'))))); app.append(strip); paint(); rest();
+  desk.append(bin, chips, el('p', { class: 'left' }, 'The lead is always seen from behind. The face is on the poster.')); const strip = el('section', { id: 'strip', aria: { label: 'Your trailer' } }, el('div', { class: 'watch' }, watch, tools, length), track, el('div', { class: 'under' }, rules, el('div', {}, need, el('div', { class: 'foot' }, premiere, el('button', { type: 'button', class: 'back', onclick: () => { fixing = true; go('words'); } }, 'Change the words'))))); app.append(strip); paint(); rest();
 }
 
 $('#sound').addEventListener('click', () => { snd.mute(snd.audio.on); $('#sound').textContent = snd.audio.on ? 'Sound on' : 'Sound off'; $('#sound').setAttribute('aria-pressed', String(!snd.audio.on)); });

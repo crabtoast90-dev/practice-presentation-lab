@@ -29,8 +29,8 @@ export const KINDS = { big: 'Big picture', close: 'Up close', jolt: 'Jolt' };
 export const SHOTS = {
   ah1: ['The sky over Main Street', 'big', .1, 1], ah2: ['A field of empty cars', 'big', .1, 1.4], ah3: ['The thing in the corridor', 'close', .5, 1.2], ah4: ['Faces at the window', 'close', .5, 1], ah5: ['Hands on the glass', 'jolt', .3, .9], ah6: ['Dinner goes up', 'jolt', .3, 1.1],
   ac1: ['Bad parking', 'big', .1, .8], ac2: ['Beach day', 'big', .3, 1], ac3: ['Thirty garden gnomes', 'close', .4, .7], ac4: ['Walking the pet', 'close', .2, .7], ac5: ['Toast', 'jolt', .1, .2], ac6: ['The bouncy castle leaves', 'jolt', .9, 1.5],
-  ph1: ['Out of the fog', 'big', .3, 1.2], ph2: ['Low tide', 'big', .1, .5], ph3: ['Below deck', 'close', 1.1, 2.2], ph4: ['All hands', 'close', .3, .8], ph5: ['The deck gives way', 'jolt', .1, .5], ph6: ['What was in the chest', 'jolt', .3, .8],
-  pc1: ['Stuck under the bridge', 'big', 1, 2.6], pc2: ['The swan armada', 'big', .1, 1], pc3: ['The big map', 'close', .3, .7], pc4: ['A large parrot', 'close', .2, .3], pc5: ['Wrong way round', 'jolt', .4, .6], pc6: ['Broadside of pies', 'jolt', .3, .8],
+  ph1: ['Out of the fog', 'big', .3, 1.2], ph2: ['Low tide', 'big', .1, .5], ph3: ['Below deck', 'close', 1.2, 2.8], ph4: ['All hands', 'close', .3, .8], ph5: ['The deck gives way', 'jolt', .1, .5], ph6: ['What was in the chest', 'jolt', .3, .8],
+  pc1: ['Stuck under the bridge', 'big', 1.2, 3.4], pc2: ['The swan armada', 'big', .1, 1], pc3: ['The big map', 'close', .1, .5], pc4: ['A large parrot', 'close', .2, .3], pc5: ['Wrong way round', 'jolt', .1, .3], pc6: ['Broadside of pies', 'jolt', .3, .8],
 };
 export const SHOTS_OF = (combo) => [1, 2, 3, 4, 5, 6].map((i) => combo + i);
 export const STARS = {

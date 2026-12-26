@@ -142,3 +142,25 @@
 {"out": "hero/movie/sfx/x-pc4", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc4", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.6730000972747803}
 {"out": "hero/movie/sfx/x-pc5", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc5", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.4549999237060547}
 {"out": "hero/movie/sfx/x-pc6", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc6", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.7129998207092285}
+{"out": "hero/movie/stills/ph3-g", "ep": "google/nano-banana-3/edit", "note": "still ph3, captain covered up", "usd": 0.070177227, "units": "0.070177227", "secs": 21, "server": 18.871999979019165}
+{"out": "hero/movie/stills/pc3-g", "ep": "google/nano-banana-3/edit", "note": "still pc3, captain covered up", "usd": 0.074103462, "units": "0.074103462", "secs": 21, "server": 19.69700002670288}
+{"out": "hero/movie/stills/ph6-g", "ep": "google/nano-banana-3/edit", "note": "still ph6, captain covered up", "usd": 0.069886068, "units": "0.069886068", "secs": 21, "server": 17.813999891281128}
+{"out": "hero/movie/stills/pc2-g", "ep": "google/nano-banana-3/edit", "note": "still pc2, captain covered up", "usd": 0.072841773, "units": "0.072841773", "secs": 21, "server": 18.314000129699707}
+{"out": "hero/movie/stills/ph4-g", "ep": "google/nano-banana-3/edit", "note": "still ph4, captain covered up", "usd": 0.07009782, "units": "0.070097820", "secs": 21, "server": 18.229000091552734}
+{"out": "hero/movie/stills/ph1-g", "ep": "google/nano-banana-3/edit", "note": "still ph1, captain covered up", "usd": 0.078073812, "units": "0.078073812", "secs": 29, "server": 27.77900004386902}
+{"out": "hero/movie/stills/ph2-g", "ep": "google/nano-banana-3/edit", "note": "still ph2, captain covered up", "usd": 0.077923821, "units": "0.077923821", "secs": 33, "server": 28.491000175476074}
+{"out": "hero/movie/stills/pc1-g", "ep": "google/nano-banana-3/edit", "note": "still pc1, captain covered up", "usd": 0.07936197, "units": "0.079361970", "secs": 33, "server": 32.09599995613098}
+{"out": "hero/movie/stills/pc4-g", "ep": "google/nano-banana-3/edit", "note": "still pc4, captain covered up", "usd": 0.066453921, "units": "0.066453921", "secs": 16, "server": 15.022000074386597}
+{"out": "hero/movie/stills/pc5-g", "ep": "google/nano-banana-3/edit", "note": "still pc5, captain covered up", "usd": 0.06568632, "units": "0.065686320", "secs": 16, "server": 14.789999961853027}
+{"out": "hero/movie/stills/pc6-g", "ep": "google/nano-banana-3/edit", "note": "still pc6, captain covered up", "usd": 0.078082635, "units": "0.078082635", "secs": 32, "server": 29.00600004196167}
+{"out": "hero/movie/clips/pc3-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip pc3+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 6.979000091552734}
+{"out": "hero/movie/clips/ph3-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip ph3+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 12, "server": 9.053999900817871}
+{"out": "hero/movie/clips/pc2-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip pc2+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 12, "server": 8.60700011253357}
+{"out": "hero/movie/clips/ph6-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip ph6+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 12, "server": 8.466000080108643}
+{"out": "hero/movie/clips/ph4-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip ph4+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 8.723000049591064}
+{"out": "hero/movie/clips/pc1-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip pc1+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 9.358000040054321}
+{"out": "hero/movie/clips/ph1-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip ph1+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 9.396999835968018}
+{"out": "hero/movie/clips/ph2-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip ph2+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 8.476999998092651}
+{"out": "hero/movie/clips/pc5-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip pc5+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 6.73799991607666}
+{"out": "hero/movie/clips/pc4-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip pc4+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 12, "server": 8.948999881744385}
+{"out": "hero/movie/clips/pc6-h3g", "ep": "minimax/h3-max/image-to-video", "note": "clip pc6+h3g, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 7.875}

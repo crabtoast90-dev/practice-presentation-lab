@@ -48,12 +48,15 @@ const VERDICT = [
 ];
 const REASON = [
   // their own words
-  ['crane', has('premise'), 'It opens on {P} and, to its credit, it means it.'], ['crane', all(has('premise'), down), 'We are promised this: {P} We are still waiting.'], ['crane', all(has('premise'), up), 'You read {P} on the way in and roll your eyes. You do not roll them on the way out.'],
+  ['crane', has('premise'), 'The pitch is {P} and, to its credit, it means it.'], ['crane', all(has('premise'), down), 'We are promised this: {P} We are still waiting.'], ['crane', all(has('premise'), up), 'You read {P} on the way in and roll your eyes. You do not roll them on the way out.'],
   ['crane', has('tagline'), 'The poster says {G} The film mostly agrees.'], ['crane', all(has('tagline'), down), 'The poster says {G} The poster is the best part.'],
   ['bibi', has('lead'), 'I am dressing up as {L} for the next three parties, sorry in advance.'], ['bibi', has('star'), '{S} as {L}? Whoever thought of that deserves a cake.'], ['bibi', all(has('star'), down), '{S} is trying so hard. Somebody give {S} a hug and a better film.'], ['bibi', all(has('star'), up), '{S} could read me a gas bill and I would cry.'],
   ['bibi', has('tagline'), '{G} I have said it to four people today already.'], ['bibi', has('premise'), 'My sister asked what it was about. I said {P} She already had her coat on.'],
   ['bibi', has('studio'), 'I cheered when the {U} logo came up and I do not even know them.'],
   ['quill', has('studio'), '{U} is a studio with a point of view. I look forward to finding out what it is.'], ['quill', has('star'), '{S} plays {L} from the shoulders down. It is a brave choice and the right one.'],
+  ['crane', has('title'), 'I wrote {T} on my hand so I would remember to have an opinion.'], ['crane', has('title'), '{T} looks well on a marquee, which is half the battle.'],
+  ['bibi', has('title'), 'I said {T} out loud on the bus and two people asked for tickets.'], ['bibi', has('title'), 'If you see one film called {T} this year, let it be this one.'],
+  ['quill', has('title'), 'One leaves asking what {T} truly refers to. I have three theories.'], ['quill', has('title'), 'Say {T} slowly. That is most of the argument.'],
   ['midge', has('title'), 'Gary has been whispering {T} in a deep voice all day.'], ['midge', has('tagline'), 'Trailer goes {G} and the whole row went OOOOH.'], ['midge', has('lead'), 'Every time {L} came on we threw popcorn. In a good way.'], ['midge', has('star'), 'If {S} is reading this: hi.'], ['midge', has('premise'), 'It is about, and I quote, {P} Sold. Shut up. Sold.'], ['midge', noTitle, 'It has no title. No title! Gary asked for two tickets to nothing and got in.'],
   ['crane', noTitle, 'They have released it untitled. I respect the honesty.'], ['quill', noTitle, 'Leaving it untitled is either courage or an oversight. I have chosen courage.'], ['bibi', noTitle, 'It does not have a name, so I am calling it Kevin.'],
   // the pairing
@@ -88,10 +91,11 @@ export function reviews(m, scores) {
   const fill = (t) => t.replace(/\{P\}(?= and| on)/g, '{p}').replace(/\{([TGLSUHFZPp])\}/g, (_, k) => say[k]);   // one pass, so nothing the player types is ever read as a blank
   const own = (t) => /\{[TGLPSU]\}/.test(t), take = (list) => { const x = list[Math.floor(r() * list.length)]; used.add(x[2]); return x[2]; };
   const tokens = (t) => t.match(/\{[A-Z]\}/g) ?? [];
+  const namer = Math.floor(r() * CRITICS.length);   // one critic always names the movie
   return CRITICS.map((c, i) => {   // three lines: a verdict, one that quotes the player's own words, one that reacts to a choice
     const f = { ...m, s: scores[i] }, ok = (x) => x[0] === c.id && x[1](f) && !used.has(x[2]) && !(x[2].includes('{T}') && m.notitle), fresh = (x) => tokens(x[2]).every((t) => (themes[t] ?? 0) < (t === '{T}' ? 2 : 1)), theirs = (x) => own(x[2]) || x[1] === noTitle;
     const from = (...lists) => { const l = lists.find((y) => y.length) ?? []; if (!l.length) return ''; const x = take(l); for (const t of tokens(x)) themes[t] = (themes[t] ?? 0) + 1; return x; }, R = REASON.filter(ok), V = VERDICT.filter(ok);
-    const verdict = from(V.filter((x) => !own(x[2])), V), words = from(R.filter((x) => theirs(x) && fresh(x)), V.filter((x) => own(x[2])), R.filter(theirs)), choice = from(R.filter((x) => !theirs(x) && fresh(x)), R.filter((x) => !theirs(x)));
+    const verdict = from(V.filter((x) => !own(x[2])), V), words = from(i === namer ? R.filter((x) => x[2].includes('{T}')) : [], R.filter((x) => theirs(x) && fresh(x)), V.filter((x) => own(x[2])), R.filter(theirs)), choice = from(R.filter((x) => !theirs(x) && fresh(x)), R.filter((x) => !theirs(x)));
     return { ...c, score: scores[i], lines: [verdict, words, choice].map(fill) };
   });
 }

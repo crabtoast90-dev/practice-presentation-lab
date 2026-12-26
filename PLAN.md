@@ -286,5 +286,5 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] M1 Style, a test shot per combination, then 24 clips, three stars, four pieces of music
 - [x] M2 The steps of play, from the studio to the box office
 - [x] M3 Its check, ten random movies, sheet of six random movies
-- [ ] M4 Fresh reviewer's movie
+- [x] M4 Fresh reviewer's movie, and the fixes it led to (the captain fits any star, cards on the player's own footage, premise kept whole, budgets that add up, hit or flop)
 - [ ] M5 Brian scores it: fun, look, "it felt like my movie"

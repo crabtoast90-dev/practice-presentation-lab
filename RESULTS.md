@@ -616,3 +616,6 @@ Kelly, 2026-12-25 (relayed by Brian): look **4.5**, feels like Othercide **4.5**
 
 ## Generated swordswoman (2026-12-26)
 Page `swordswoman.html`. Question: does a generated body, animated from video clips, beat a fighter built in code? Paid: $6.45 of $15 (pictures by Seedream 5.0 Pro, models by Tripo H3.5, five clips by Muse Video 2). One agent session. Checks: first try 39 of 48, final 60 of 60 with the hit added. Fresh reviewers named both slashes and the combo right, first try and final; taking a hit was never named (fail). Not yet scored by Brian.
+
+## The movie studio, one movie (2026-12-26)
+Page `movie.html`. Question: after making one movie, does it feel like mine? Paid: $21.64. One agent session. Not yet scored by Brian. A fresh reviewer (another Claude session, pictures only, no sound) gave the first version "it felt like my movie" 3.6 and look 3.7, before its points were fixed.

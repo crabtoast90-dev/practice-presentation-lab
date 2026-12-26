@@ -1362,6 +1362,28 @@ date | service | what | credits | running credits
 2026-12-26 | fal | Movie studio, call 142: sound x-pc4 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.42 · fal ~$144.55
 2026-12-26 | fal | Movie studio, call 143: sound x-pc5 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.43 · fal ~$144.56
 2026-12-26 | fal | Movie studio, call 144: sound x-pc6 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.44 · fal ~$144.57
+2026-12-26 | fal | Movie studio, call 145: still ph3, captain covered up (google/nano-banana-3/edit) | $0.070 | this test $16.51 · fal ~$144.64
+2026-12-26 | fal | Movie studio, call 146: still pc3, captain covered up (google/nano-banana-3/edit) | $0.074 | this test $16.58 · fal ~$144.71
+2026-12-26 | fal | Movie studio, call 147: still ph6, captain covered up (google/nano-banana-3/edit) | $0.070 | this test $16.65 · fal ~$144.78
+2026-12-26 | fal | Movie studio, call 148: still pc2, captain covered up (google/nano-banana-3/edit) | $0.073 | this test $16.73 · fal ~$144.86
+2026-12-26 | fal | Movie studio, call 149: still ph4, captain covered up (google/nano-banana-3/edit) | $0.070 | this test $16.80 · fal ~$144.93
+2026-12-26 | fal | Movie studio, call 150: still ph1, captain covered up (google/nano-banana-3/edit) | $0.078 | this test $16.88 · fal ~$145.01
+2026-12-26 | fal | Movie studio, call 151: still ph2, captain covered up (google/nano-banana-3/edit) | $0.078 | this test $16.95 · fal ~$145.08
+2026-12-26 | fal | Movie studio, call 152: still pc1, captain covered up (google/nano-banana-3/edit) | $0.079 | this test $17.03 · fal ~$145.16
+2026-12-26 | fal | Movie studio, call 153: still pc4, captain covered up (google/nano-banana-3/edit) | $0.066 | this test $17.10 · fal ~$145.23
+2026-12-26 | fal | Movie studio, call 154: still pc5, captain covered up (google/nano-banana-3/edit) | $0.066 | this test $17.16 · fal ~$145.29
+2026-12-26 | fal | Movie studio, call 155: still pc6, captain covered up (google/nano-banana-3/edit) | $0.078 | this test $17.24 · fal ~$145.37
+2026-12-26 | fal | Movie studio, call 156: clip pc3+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $17.64 · fal ~$145.77
+2026-12-26 | fal | Movie studio, call 157: clip ph3+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $18.04 · fal ~$146.17
+2026-12-26 | fal | Movie studio, call 158: clip pc2+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $18.44 · fal ~$146.57
+2026-12-26 | fal | Movie studio, call 159: clip ph6+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $18.84 · fal ~$146.97
+2026-12-26 | fal | Movie studio, call 160: clip ph4+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $19.24 · fal ~$147.37
+2026-12-26 | fal | Movie studio, call 161: clip pc1+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $19.64 · fal ~$147.77
+2026-12-26 | fal | Movie studio, call 162: clip ph1+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $20.04 · fal ~$148.17
+2026-12-26 | fal | Movie studio, call 163: clip ph2+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $20.44 · fal ~$148.57
+2026-12-26 | fal | Movie studio, call 164: clip pc5+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $20.84 · fal ~$148.97
+2026-12-26 | fal | Movie studio, call 165: clip pc4+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $21.24 · fal ~$149.37
+2026-12-26 | fal | Movie studio, call 166: clip pc6+h3g, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $21.64 · fal ~$149.77
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
@@ -1369,4 +1391,4 @@ date | service | what | credits | running credits
 
 **Totals:** fal ~$68.18 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$85.24 plus the unpriced Atlas calls. The 3D grid fight (2026-12-24) has its own $5 cap, no call over $1, and used $0.30 of it, all sound effects: $0.14 for Tidewatch (54 calls) and $0.16 for its new look, Lightfast (2026-12-25, 54 calls). The timed-press act and its three-act version (2026-12-24) share a $10 cap, no call over $1: $0.31 for the act and $8.52 for the three acts, 200 calls in all. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.
 
-**The movie studio, one movie (2026-12-26):** $16.44 of its own $35 cap, 144 calls, none over $0.40. Clips $11.20 (24 used, 4 tries), stills and star pictures $3.64, music $0.90, listening checks $0.36, sounds $0.34.
+**The movie studio, one movie (2026-12-26):** $21.64 of its own $35 cap, 166 calls, none over $0.40. Clips $15.60 (24 used; 11 pirate shots made twice, 4 other tries), stills and star pictures $4.44, music $0.90, listening checks $0.36, sounds $0.34.

@@ -6,6 +6,7 @@ const JOINED = /[\u0600-\u08ff\u0900-\u0dff\u0f00-\u0fff\u1000-\u109f\u1780-\u17
 const FALL = ', "Noto Sans", "Hanken Grotesk", system-ui, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
 export const font = (f, px) => `${f.style ?? ''} ${f.weight ?? 400} ${px}px "${f.family}"${FALL}`;
 export const width = (g, s, track = 0) => (track ? parts(s).reduce((w, c) => w + g.measureText(c).width + track, -track) : g.measureText(s).width);
+export const whole = (s) => s.replaceAll(' ', '\u00a0');   // a name that should not be split over two lines
 function wrap(g, text, max, track) {
   const out = []; let line = '';
   for (const word of text.split(' ')) {

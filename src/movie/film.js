@@ -1,6 +1,6 @@
 // The screen: plays a list of items (shots, cards, sting, credits, slate) through one shader that gives the four tones their colour, picture shape and transitions. The tone is a layer: the clips are the same files for all four.
 import { TONES, SHOTS } from './data.js';
-import { W, H, card, sting, credits, FONTS, paper } from './cards.js';
+import { W, H, card, sting, credits, FONTS, paper, under } from './cards.js';
 import { drawLogo } from './logo.js';
 import { balance, write } from './type.js';
 const BASE = 'movie/', VS = `#version 300 es
@@ -70,7 +70,7 @@ export class Film {
     let src, grade = 0; const g = this.pads[slot].getContext('2d'), u = t - it.t;
     if (it.k === 'shot') { const o = this.videos[it.id]; src = o?.ok && o.v.readyState >= 2 && !it.still ? o.v : this.got(`clips/${it.id}.jpg`); grade = 1; }
     if (!src) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.save(); const art = { star: this.m.topic && this.m.genre ? this.got(`stars/${this.m.face}${this.m.topic}${this.m.genre}.webp`) : null };
-      if (it.k === 'sting') sting(g, this.m, u, it.d); else if (it.k === 'credits') credits(g, this.m, u, it.d, art); else if (it.k === 'card') card(g, this.m, it.id, u, it.d, art); else if (it.k === 'slate') { slate(g, this, it, u); } else if (it.k === 'face') face(g, this, u); else { g.fillStyle = '#0b0a0c'; g.fillRect(0, 0, W, H); } g.restore(); src = this.pads[slot]; grade = 0; }
+      if (it.k === 'sting') sting(g, this.m, u, it.d); else if (it.k === 'credits') credits(g, this.m, u, it.d, art); else if (it.k === 'card') { art.shot = this.got(`clips/${under(this.m, it.id)}.jpg`); card(g, this.m, it.id, u, it.d, art); } else if (it.k === 'slate') { slate(g, this, it, u); } else if (it.k === 'face') face(g, this, u); else { g.fillStyle = '#0b0a0c'; g.fillRect(0, 0, W, H); } g.restore(); src = this.pads[slot]; grade = 0; }
     if (this.flat) return src; const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, this.tex[slot]); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); } catch { /* a frame that is not ready keeps the last picture */ } this.uploads++; return grade;
   }
   draw(t = this.t) {

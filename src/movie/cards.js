@@ -2,7 +2,7 @@
 import { TONES } from './data.js';
 import { leadName, shown } from './rules.js';
 import { drawLogo } from './logo.js';
-import { balance, write, letters } from './type.js';
+import { balance, write, letters, whole } from './type.js';
 export const W = 1280, H = 720;
 const C = (x) => Math.min(1, Math.max(0, x)), out = (x) => 1 - (1 - C(x)) ** 3, back = (x) => { x = C(x); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; }, rnd = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 export const FONTS = {
@@ -13,11 +13,17 @@ const cx = W / 2, cy = H / 2;
 const safe = (tone) => { const a = TONES[tone].aspect; return a > 16 / 9 ? [W, W / a] : [H * a, H]; };   // the part of the frame that this tone's picture shape leaves visible
 export const paper = (tone, topic) => ({ grim: ['#05080a', '#dfe7ea', '#8fb1bd'], camp: topic === 'p' ? ['#c3264f', '#ffe9b8', '#ffb51f'] : ['#5b1d8c', '#ffe9b8', '#ff5fa2'], heartfelt: ['#2a1710', '#ffedd2', '#ffc277'], nasty: ['#150a06', '#ffd81f', '#e5231b'] }[tone]);
 
-function ground(g, m, t, d, n) {   // what is behind the letters
+// The player's own footage, far out of focus and slowly drifting: what the grim and the heartfelt cards stand on
+const blurs = new WeakMap();
+function soft(g, art, t, a) {
+  const im = art?.shot; if (!im) return; let c = blurs.get(im); if (!c) { let from = im; for (const [w, h] of [[320, 180], [80, 45], [36, 20], [96, 54], [320, 180]]) { c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(from, 0, 0, w, h); from = c; } blurs.set(im, c); }
+  const s = 1.08 + t * .012; g.save(); g.globalAlpha = a; g.imageSmoothingQuality = 'high'; g.translate(cx, cy); g.scale(s, s); g.drawImage(c, -cx, -cy, W, H); g.restore();
+}
+function ground(g, m, t, d, n, art) {   // what is behind the letters
   const [bg, ink, hot] = paper(m.tone, m.topic); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  if (m.tone === 'grim') { const r = g.createRadialGradient(cx, cy + 260, 20, cx, cy + 200, 760); r.addColorStop(0, '#1d3038'); r.addColorStop(1, '#05080a'); g.fillStyle = r; g.fillRect(0, 0, W, H); for (let i = 0; i < 46; i++) { const x = (rnd(i + n) * W + t * (6 + rnd(i) * 16)) % W, y = (rnd(i * 3 + n) * H - t * (5 + 12 * rnd(i * 7)) + H * 4) % H; g.fillStyle = `rgba(200,225,235,${.08 + .3 * rnd(i * 5)})`; g.beginPath(); g.arc(x, y, .8 + 2 * rnd(i * 9), 0, 7); g.fill(); } }
+  if (m.tone === 'grim') { const r = g.createRadialGradient(cx, cy + 260, 20, cx, cy + 200, 760); r.addColorStop(0, '#1d3038'); r.addColorStop(1, '#05080a'); g.fillStyle = r; g.fillRect(0, 0, W, H); soft(g, art, t, .3); const v = g.createRadialGradient(cx, cy, 200, cx, cy, 700); v.addColorStop(0, 'rgba(5,8,10,.25)'); v.addColorStop(1, 'rgba(5,8,10,.85)'); g.fillStyle = v; g.fillRect(0, 0, W, H); for (let i = 0; i < 46; i++) { const x = (rnd(i + n) * W + t * (6 + rnd(i) * 16)) % W, y = (rnd(i * 3 + n) * H - t * (5 + 12 * rnd(i * 7)) + H * 4) % H; g.fillStyle = `rgba(200,225,235,${.08 + .3 * rnd(i * 5)})`; g.beginPath(); g.arc(x, y, .8 + 2 * rnd(i * 9), 0, 7); g.fill(); } }
   if (m.tone === 'camp') { g.save(); g.translate(cx, cy); g.rotate(t * .16 + n); g.fillStyle = hot; g.globalAlpha = .34; const k = 18, o = out(t / .5) * 900; for (let i = 0; i < k; i++) { const a = i / k * Math.PI * 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * o, Math.sin(a) * o); g.lineTo(Math.cos(a + Math.PI / k) * o, Math.sin(a + Math.PI / k) * o); g.fill(); } g.restore(); for (let i = 0; i < 30; i++) { const p = (t * .7 + rnd(i * 4)) % 1, x = rnd(i + n * 9) * W, y = rnd(i * 2 + n) * H; sparkle(g, x, y, 13 * Math.sin(p * Math.PI) * (.4 + rnd(i * 8)), ink); } }
-  if (m.tone === 'heartfelt') { const r = g.createLinearGradient(0, 0, 0, H); r.addColorStop(0, '#3b2117'); r.addColorStop(.62, '#a5562a'); r.addColorStop(1, '#f2a75a'); g.fillStyle = r; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const x = (rnd(i + n) * W + Math.sin(t * .5 + i) * 26), y = rnd(i * 3) * H - t * 9 * rnd(i), s = 14 + 60 * rnd(i * 6); g.fillStyle = `rgba(255,${170 + 60 * rnd(i) | 0},110,${.05 + .09 * rnd(i * 5) * (1 + Math.sin(t * 1.3 + i * 2))})`; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); } g.globalCompositeOperation = 'source-over'; }
+  if (m.tone === 'heartfelt') { const r = g.createLinearGradient(0, 0, 0, H); r.addColorStop(0, '#6b3420'); r.addColorStop(.6, '#b96a3c'); r.addColorStop(1, '#eba65e'); g.fillStyle = r; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'overlay'; soft(g, art, t, .85); g.globalCompositeOperation = 'lighter'; soft(g, art, t, .35); g.globalCompositeOperation = 'source-over'; const v = g.createRadialGradient(cx, cy, 60, cx, cy, 760); v.addColorStop(0, 'rgba(48,20,10,.42)'); v.addColorStop(.6, 'rgba(48,20,10,.2)'); v.addColorStop(1, 'rgba(24,10,5,.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 34; i++) { const x = rnd(i + n) * W + Math.sin(t * .5 + i) * 18, y = (rnd(i * 3 + n) * H - t * (8 + 16 * rnd(i)) + H * 4) % H; g.fillStyle = `rgba(255,205,140,${.12 + .4 * rnd(i * 5) * (1 + Math.sin(t * 1.3 + i * 2)) / 2})`; g.beginPath(); g.arc(x, y, .9 + 1.8 * rnd(i * 9), 0, 7); g.fill(); } g.globalCompositeOperation = 'source-over'; }
   if (m.tone === 'nasty') { const k = Math.floor(t * 12), f = k % 9 === 0 || (t < .24 && k % 2 === 0); g.fillStyle = f ? hot : bg; g.fillRect(0, 0, W, H); g.fillStyle = f ? bg : hot; for (let i = 0; i < 9; i++) { const y = rnd(i + n) * H, h = 2 + 26 * rnd(i * 3 + n), w = W * (.2 + .7 * rnd(i * 5 + n)); g.save(); g.globalAlpha = .55; g.translate((rnd(i * 7) - .3) * W, y); g.rotate(-.06); g.fillRect(0, 0, w * out(t * 5 - i * .1), h); g.restore(); } }
 }
 function sparkle(g, x, y, r, ink) { if (r < 1) return; g.fillStyle = ink; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, q = i % 2 ? r * .22 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); }
@@ -32,14 +38,15 @@ function say(g, m, text, t, d, { y = cy, big = 90, w = .8, h = .6, most = 4, col
   return b;
 }
 const inside = (g, f) => { g.save(); f(); g.restore(); };
-// A premise is said the way trailers say things: in two or three breaths
+// A premise is said the way trailers say things, a breath at a time, but only where the player put a comma or a stop; otherwise it stays whole
 export function breaths(s) {
-  const w = s.split(' '); if (w.length < 7) return [s]; const n = w.length > 15 ? 3 : 2, out = []; let from = 0;
-  for (let k = 1; k < n; k++) { const want = Math.round(w.length * k / n); let best = want, score = 1e9; for (let i = Math.max(from + 2, want - 3); i <= Math.min(w.length - 2, want + 3); i++) { const cost = Math.abs(i - want) - (/[,.;:!?]$/.test(w[i - 1]) ? 4 : 0) - (/^(and|but|when|who|that|until|only|for|with|in|then|to|the|a)$/i.test(w[i]) ? 1.2 : 0) + (/^(a|an|the|of|to|her|his|their|my|only)$/i.test(w[i - 1]) ? 3 : 0); if (cost < score) { score = cost; best = i; } } out.push(w.slice(from, best).join(' ')); from = best; }
-  out.push(w.slice(from).join(' ')); return out;
+  const out = []; let now = []; const words = s.split(' '); words.forEach((w, i) => { now.push(w); if (/[,.;:!?\u2026]["\u201d']?$/.test(w) && now.length > 2 && words.length - i - 1 > 2 && out.length < 2) { out.push(now.join(' ')); now = []; } });
+  if (now.length) out.push(now.join(' ')); return out;
 }
+// The shot a card stands on: the one before it in the player's cut, else the next one
+export const under = (m, id) => { const at = m.cut.findIndex((p) => p.id === id), before = m.cut.slice(0, Math.max(0, at)).reverse().find((p) => p.k === 'shot'), next = m.cut.find((p) => p.k === 'shot'); return (before ?? next)?.id ?? `${m.topic}${m.genre}1`; };
 export function card(g, m, id, t, d, art) {
-  const [sw, sh] = safe(m.tone), [bg, ink, hot] = paper(m.tone, m.topic), n = { premise: 1, lead: 2, tagline: 3, title: 4 }[id]; ground(g, m, t, d, n);
+  const [sw, sh] = safe(m.tone), [bg, ink, hot] = paper(m.tone, m.topic), n = { premise: 1, lead: 2, tagline: 3, title: 4 }[id]; ground(g, m, t, d, n, art);
   if (id === 'premise') { const parts = breaths(m.premise), each = d / parts.length, k = Math.min(parts.length - 1, Math.floor(t / each)); inside(g, () => say(g, m, parts[k], t - k * each, each, { big: m.tone === 'grim' ? 50 : 82, w: .8, h: .62 })); return; }
   if (id === 'tagline') { inside(g, () => say(g, m, m.tagline, t, d, { big: m.tone === 'grim' ? 54 : 96, w: .82, h: .66 })); return; }
   if (id === 'lead') {   // the star's face in this movie's costume, their name, and who they play
@@ -58,7 +65,7 @@ export function sting(g, m, t, d) {   // shape, emblem, name; always the studio'
 export function credits(g, m, t, d, art) {   // logo, star, billing
   g.fillStyle = '#060506'; g.fillRect(0, 0, W, H); const [sw, sh] = safe(m.tone), [, ink, hot] = paper(m.tone, m.topic), a = C(t / .5) * C((d - t) / .7), col = m.tone === 'nasty' ? '#ffd81f' : ink; g.globalAlpha = a;
   inside(g, () => { g.fillStyle = col; write(g, balance(g, shown(m), FONTS[m.tone], sw * .7, sh * .24, 74, 10, 2), cx, cy - sh * .27); });
-  const small = { family: 'Hanken Grotesk', weight: 500, lead: 1.4 }, bill = [`${m.star} as ${leadName(m)}`, `A ${m.studio} picture`].join('  ·  '); g.globalAlpha = a * C((t - .5) / .5); g.fillStyle = '#e9e2d6'; write(g, balance(g, bill, small, sw * .72, sh * .2, 27, 11, 3), cx, cy - sh * .02);
+  const small = { family: 'Hanken Grotesk', weight: 500, lead: 1.4 }, bill = [`${whole(m.star)} as ${whole(leadName(m))}`, whole(`A ${m.studio} picture`)].join('  ·  '); g.globalAlpha = a * C((t - .5) / .5); g.fillStyle = '#e9e2d6'; write(g, balance(g, bill, small, sw * .72, sh * .2, 27, 11, 3), cx, cy - sh * .02);
   g.globalAlpha = a * C((t - .9) / .5); if (art?.star) { const h = sh * .34, w = h * .8; g.save(); g.beginPath(); g.arc(cx - 104, cy + sh * .27, sh * .135, 0, 7); g.fillStyle = hot; g.fill(); g.clip(); const im = art.star, k = sh * .62; g.drawImage(im, cx - 104 - im.width / im.height * k / 2, cy + sh * .14, im.width / im.height * k, k); g.restore(); }
-  drawLogo(g, m.logo, cx + 104, cy + sh * .27, sh * .27); g.globalAlpha = 1;
+  g.fillStyle = m.logo.paper; g.beginPath(); g.arc(cx + 104, cy + sh * .27, sh * .135, 0, 7); g.fill(); drawLogo(g, m.logo, cx + 104, cy + sh * .27, sh * .17); g.globalAlpha = 1;
 }

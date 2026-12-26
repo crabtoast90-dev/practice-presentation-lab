@@ -583,3 +583,6 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - The reviews: each critic gives a verdict, a line about the player's own words, and a line about a choice *(my call)*.
 - "Make another movie" keeps the studio, logo and star and blanks the movie; "Found a new studio" clears everything *(my call; nothing about the first movie counts in the second)*.
 - The clips' own sound is not used: it was muffled, and three had music. Each shot has its own sound instead *(my call)*.
+- After the first fresh reviewer said the captain's long hair and pale hands were "not my star": eleven pirate shots made again with a turned-up collar, no hair and black gloves, so any of the three stars could be inside the coat *(my call, $5.20)*.
+- The grim and heartfelt cards stand on the shot before them in the player's cut, far out of focus. The first heartfelt card (orange with floating circles) looked like a greeting card to the reviewer *(my call)*.
+- The premise is only split into breaths where the player put a comma or a stop. One critic always names the movie. The box office says what the movie cost and whether it is a hit *(my call)*.
