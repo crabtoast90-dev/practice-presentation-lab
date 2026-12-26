@@ -1,6 +1,6 @@
 // The sting, the four kinds of card and the credits, drawn in code and different in every tone. Everything is a function of time, so the same second always looks the same.
 import { TONES } from './data.js';
-import { leadName, shown } from './rules.js';
+import { leadName, shown, breaths } from './rules.js';
 import { drawLogo } from './logo.js';
 import { balance, write, letters, whole } from './type.js';
 export const W = 1280, H = 720;
@@ -38,16 +38,11 @@ function say(g, m, text, t, d, { y = cy, big = 90, w = .8, h = .6, most = 4, col
   return b;
 }
 const inside = (g, f) => { g.save(); f(); g.restore(); };
-// A premise is said the way trailers say things, a breath at a time, but only where the player put a comma or a stop; otherwise it stays whole
-export function breaths(s) {
-  const out = []; let now = []; const words = s.split(' '); words.forEach((w, i) => { now.push(w); if (/[,.;:!?\u2026]["\u201d']?$/.test(w) && now.length > 2 && words.length - i - 1 > 2 && out.length < 2) { out.push(now.join(' ')); now = []; } });
-  if (now.length) out.push(now.join(' ')); return out;
-}
-// The shot a card stands on: the one before it in the player's cut, else the next one
-export const under = (m, id) => { const at = m.cut.findIndex((p) => p.id === id), before = m.cut.slice(0, Math.max(0, at)).reverse().find((p) => p.k === 'shot'), next = m.cut.find((p) => p.k === 'shot'); return (before ?? next)?.id ?? `${m.topic}${m.genre}1`; };
-export function card(g, m, id, t, d, art) {
+// The shot a card stands on: the one before it, else the next one
+export const under = (m, uid) => { const at = m.cut.findIndex((p) => p.uid === uid), before = m.cut.slice(0, Math.max(0, at)).reverse().find((p) => p.k === 'shot'), next = m.cut.find((p) => p.k === 'shot'); return (before ?? next)?.id ?? null; };
+export function card(g, m, id, t, d, art, part) {
   const [sw, sh] = safe(m.tone), [bg, ink, hot] = paper(m.tone, m.topic), n = { premise: 1, lead: 2, tagline: 3, title: 4 }[id]; ground(g, m, t, d, n, art);
-  if (id === 'premise') { const parts = breaths(m.premise), each = d / parts.length, k = Math.min(parts.length - 1, Math.floor(t / each)); inside(g, () => say(g, m, parts[k], t - k * each, each, { big: m.tone === 'grim' ? 50 : 82, w: .8, h: .62 })); return; }
+  if (id === 'premise') { const parts = part === undefined ? breaths(m.premise) : [breaths(m.premise)[part]], each = d / parts.length, k = Math.min(parts.length - 1, Math.floor(t / each)); inside(g, () => say(g, m, parts[k], t - k * each, each, { big: m.tone === 'grim' ? 50 : 82, w: .8, h: .62 })); return; }
   if (id === 'tagline') { inside(g, () => say(g, m, m.tagline, t, d, { big: m.tone === 'grim' ? 54 : 96, w: .82, h: .66 })); return; }
   if (id === 'lead') {   // the star's face in this movie's costume, their name, and who they play
     const im = art?.star, side = sw * .24, h = sh * 1.18, x = cx - side + (m.tone === 'grim' ? t * 5 : 0); if (im) { const w = im.width / im.height * h; g.save(); g.globalAlpha = m.tone === 'nasty' ? 1 : C(t / .4) * (m.tone === 'camp' ? 1 : C((d - t) / .3)); const s = 1 + t * .018, pop = m.tone === 'camp' ? (1 - back(t / .45)) * 500 : 0; g.translate(x, cy + sh * .5 + pop); g.scale(s, s); g.drawImage(im, -w / 2, -h * .86, w, h); g.restore(); }

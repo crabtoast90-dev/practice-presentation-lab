@@ -1,5 +1,5 @@
 // Every word of the movie page that is assembled while playing: ideas for people who are stuck, what happened on set, and the four critics. Nothing here comes from an AI service at play time.
-import { TOPICS, GENRES, SHOTS, STAGES } from './data.js';
+import { TOPICS, GENRES, STAGES } from './data.js';
 
 export const IDEAS = {
   studio: ['Second Kettle Pictures', 'Bad Weather Films', 'Tall Order Studios', 'Left Shoe Pictures', 'Quiet Tuesday', 'Big Spoon Productions', 'Wet Paint Films'],
@@ -78,15 +78,11 @@ const REASON = [
   ['crane', is('top', 'script'), 'The money went into the script and you can hear it.'], ['crane', is('starved', 'script'), 'I am told the script cost next to nothing. I could have guessed the figure.'], ['quill', is('top', 'camera'), 'The camera and light were given a fortune, and they gave it back with interest.'], ['quill', is('starved', 'camera'), 'It was lit, I think, by somebody opening a fridge.'], ['quill', is('top', 'sets'), 'The sets are so good that I looked for the door.'], ['quill', is('top', 'edit'), 'Cut with a scalpel. Not one shot overstays.'], ['quill', is('starved', 'edit'), 'The scenes end when they get tired.'],
   ['bibi', is('top', 'casting'), 'Spent it all on the cast, and every face is a treat.'], ['bibi', is('top', 'acting'), 'The acting! I forgot I was sitting next to my ex.'], ['bibi', is('starved', 'acting'), 'Some of the acting could be sanded down and sold as shelves.'], ['bibi', is('starved', 'casting'), 'I am fairly sure one of them was just passing by.'],
   ['midge', is('top', 'stunts'), 'The STUNTS. Somebody\'s insurance man is crying and it was worth it.'], ['midge', is('starved', 'stunts'), 'The big stunt is a man sitting down quickly.'], ['midge', is('top', 'effects'), 'They blew the money on effects, the only correct place to blow it.'], ['midge', is('starved', 'effects'), 'I could see the string. Everybody could see the string. I loved the string.'], ['midge', is('top', 'sound'), 'So LOUD. My fillings are humming.'], ['midge', is('starved', 'sound'), 'Sounded like it was recorded in a sock.'],
-  // the cut
-  ['midge', has('hitShot'), 'The music drops right on {H} and the whole row lost it.'], ['midge', has('hitTitle'), 'The music drops right on the title. Goosebumps. On my KNEES.'], ['midge', has('first'), 'It opens on {F}. OPENS on it. Who does that? I love them.'], ['midge', all(has('short')), 'Tiny trailer. In, out, wallet gone.'], ['midge', has('fast'), 'That trailer is cut so fast I think I am in it.'],
-  ['quill', has('first'), 'To begin with {F} is a statement.'], ['quill', has('slow'), 'The trailer lets its shots breathe. Nobody lets shots breathe any more.'], ['crane', has('lastTitle'), 'The trailer ends on the title, as God and the projectionist intended.'], ['bibi', has('last'), 'The trailer finishes on {Z} and I bought my ticket in the dark.'], ['bibi', has('hitShot'), 'When the music hit on {H} I grabbed a stranger. We are having lunch.'],
 ];
 // a hash that turns one movie into one fixed set of reviews
 export function seedOf(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; }
 export function dice(seed) { let a = seed; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const stop = (s) => (/[.!?…。！？]$/.test(s) ? s : s + '.');
-const low = (s) => `“${s}”`;
 
 // facts: what rules.js knows about the movie. Returns one line of verdict and one of reason per critic; at least two of the four quote the player's own words.
 // Who the premise is about: "A night janitor hears..." gives "night janitor". Only a plain "a" or "an" and at most three words before something that ends it; when in doubt, nothing.
@@ -97,9 +93,9 @@ export function about(s) {
   return '';
 }
 export function reviews(m, scores) {
-  const r = dice(seedOf(JSON.stringify([m.title, m.tagline, m.lead, m.premise, m.combo, m.tone, m.first, m.hit, m.last, scores]))), used = new Set(), themes = {};
-  const say = { N: about(m.premise), T: m.title ? q(m.title) : 'This untitled thing', G: q(stop(m.tagline)), L: m.lead, S: m.star, U: m.studio, H: low(SHOTS[m.hitShot]?.[0] ?? ''), F: low(SHOTS[m.first]?.[0] ?? ''), Z: low(SHOTS[m.last]?.[0] ?? ''), P: q(stop(m.premise)), p: q(m.premise.replace(/[.\u3002]+$/, '')) };
-  const fill = (t) => t.replace(/\{P\}(?= and| on)/g, '{p}').replace(/\{([TGLSUHFZPpN])\}/g, (_, k) => say[k]);   // one pass, so nothing the player types is ever read as a blank
+  const r = dice(seedOf(JSON.stringify([m.title, m.tagline, m.lead, m.premise, m.combo, m.tone, scores]))), used = new Set(), themes = {};
+  const say = { N: about(m.premise), T: m.title ? q(m.title) : 'This untitled thing', G: q(stop(m.tagline)), L: m.lead, S: m.star, U: m.studio, P: q(stop(m.premise)), p: q(m.premise.replace(/[.\u3002]+$/, '')) };
+  const fill = (t) => t.replace(/\{P\}(?= and| on)/g, '{p}').replace(/\{([TGLSUPpN])\}/g, (_, k) => say[k]);   // one pass, so nothing the player types is ever read as a blank
   const own = (t) => /\{[TGLPSUN]\}/.test(t), take = (list) => { const x = list[Math.floor(r() * list.length)]; used.add(x[2]); return x[2]; };
   const tokens = (t) => t.match(/\{[A-Z]\}/g) ?? [];
   m = { ...m, about: about(m.premise) };

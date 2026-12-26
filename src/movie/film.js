@@ -1,5 +1,5 @@
 // The screen: plays a list of items (shots, cards, sting, credits, slate) through one shader that gives the four tones their colour, picture shape and transitions. The tone is a layer: the clips are the same files for all four.
-import { TONES, SHOTS } from './data.js';
+import { TONES } from './data.js';
 import { W, H, card, sting, credits, FONTS, paper, under } from './cards.js';
 import { drawLogo } from './logo.js';
 import { balance, write } from './type.js';
@@ -58,19 +58,20 @@ export class Film {
   clipsReady(ids) { return ids.every((id) => this.videos[id]?.ok); }
   tone() { return TONES[this.m?.tone ?? 'grim']; }
   place(it, t) {   // where in the clip we are at trailer time t
-    const T = this.tone(), [, , long, quick] = SHOTS[it.id], rate = T.rate, need = (it.d + T.cross) * rate, at = Math.max(.32 * rate, Math.min(it.quick ? quick : long, 5.05 - need)); return Math.max(0, at + (t - it.t) * rate);
+    const T = this.tone(), rate = T.rate, at = Math.max(.32 * rate, Math.min(it.from ?? 0, 5.05 - (it.d + T.cross) * rate)); return Math.max(0, at + (t - it.t) * rate);
   }
-  show(items, m, { t = 0, loop = false } = {}) { this.items = items; this.m = m; this.loop = loop; this.end = items.length ? items.at(-1).t + items.at(-1).d : 0; this.t = t; for (const o of Object.values(this.videos)) { o.v.pause(); o.live = false; } for (const it of items) if (it.k === 'shot') { const o = this.videos[it.id]; if (o?.ok) try { o.v.currentTime = this.place(it, Math.max(t, it.t - .32)); } catch { /* not seekable yet */ } } }
-  runVideos(t, go) {
-    for (const it of this.items) { if (it.k !== 'shot') continue; const o = this.videos[it.id]; if (!o?.ok) continue; const on = t > it.t - .32 && t < it.t + it.d + this.tone().cross + .05;
-      if (on && go) { if (!o.live) { o.live = true; const want = this.place(it, t); if (Math.abs(o.v.currentTime - want) > .12) o.v.currentTime = want; o.v.playbackRate = this.tone().rate; o.v.play().catch(() => {}); } }
-      else if (o.live && !this.items.some((x) => x !== it && x.id === it.id)) { o.live = false; o.v.pause(); } }
+  cue(o, t) { const next = this.items.find((x) => x.k === 'shot' && x.id === o.id && t < x.t + x.d); if (next && o.ok) try { o.v.currentTime = this.place(next, Math.max(t, next.t - .32)); } catch { /* not seekable yet */ } }   // wait at the next place this clip is needed
+  show(items, m, { t = 0, loop = false } = {}) { this.items = items; this.m = m; this.loop = loop; this.end = items.length ? items.at(-1).t + items.at(-1).d : 0; this.t = t; for (const o of Object.values(this.videos)) { o.v.pause(); o.live = null; this.cue(o, t); } }
+  runVideos(t, go) {   // one clip can be used more than once in a trailer: between uses it goes and waits at the next one
+    for (const o of Object.values(this.videos)) { if (!o.ok) continue; const on = this.items.findLast((x) => x.k === 'shot' && x.id === o.id && t > x.t - .32 && t < x.t + x.d + this.tone().cross + .05);
+      if (on && go) { if (o.live !== on) { o.live = on; const want = this.place(on, t); if (Math.abs(o.v.currentTime - want) > .12) o.v.currentTime = want; o.v.playbackRate = this.tone().rate; o.v.play().catch(() => {}); } }
+      else if (o.live) { o.live = null; o.v.pause(); this.cue(o, t); } }
   }
   put(slot, it, t) {   // the picture of one item into a texture; returns 1 if the tone's colour goes on it
     let src, grade = 0; const g = this.pads[slot].getContext('2d'), u = t - it.t;
     if (it.k === 'shot') { const o = this.videos[it.id]; src = o?.ok && o.v.readyState >= 2 && !it.still ? o.v : this.got(`clips/${it.id}.jpg`); grade = 1; }
     if (!src) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.save(); const art = { star: this.m.topic && this.m.genre ? this.got(`stars/${this.m.face}${this.m.topic}${this.m.genre}.webp`) : null };
-      if (it.k === 'sting') sting(g, this.m, u, it.d); else if (it.k === 'credits') credits(g, this.m, u, it.d, art); else if (it.k === 'card') { art.shot = this.got(`clips/${under(this.m, it.id)}.jpg`); card(g, this.m, it.id, u, it.d, art); } else if (it.k === 'slate') { slate(g, this, it, u); } else if (it.k === 'face') face(g, this, u); else { g.fillStyle = '#0b0a0c'; g.fillRect(0, 0, W, H); } g.restore(); src = this.pads[slot]; grade = 0; }
+      if (it.k === 'sting') sting(g, this.m, u, it.d); else if (it.k === 'credits') credits(g, this.m, u, it.d, art); else if (it.k === 'card') { const at = under(this.m, it.uid); art.shot = at && this.got(`clips/${at}.jpg`); card(g, this.m, it.id, u, it.d, art, it.part); } else if (it.k === 'slate') { slate(g, this, it, u); } else if (it.k === 'face') face(g, this, u); else { g.fillStyle = '#0b0a0c'; g.fillRect(0, 0, W, H); } g.restore(); src = this.pads[slot]; grade = 0; }
     if (this.flat) return src; const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, this.tex[slot]); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); } catch { /* a frame that is not ready keeps the last picture */ } this.uploads++; return grade;
   }
   draw(t = this.t) {
@@ -87,7 +88,7 @@ export class Film {
 }
 // The clapperboard of the production step
 function slate(g, film, it, u) {
-  const m = film.m, im = film.got(`clips/${m.topic}${m.genre}${it.shot}.jpg`); g.fillStyle = '#0d2b29'; g.fillRect(0, 0, W, H); if (im) { g.globalAlpha = .38; const z = 1.06 + u * .004; g.drawImage(im, W / 2 - W * z / 2, H / 2 - H * z / 2, W * z, H * z); g.globalAlpha = 1; }
+  const m = film.m; g.fillStyle = '#0d2b29'; g.fillRect(0, 0, W, H);
   g.save(); g.translate(W / 2, H / 2 + 34); g.rotate(-.035); const x = -390, w = 780; g.fillStyle = '#16181b'; g.fillRect(x, -170, w, 420); const clap = it.clap ? Math.max(0, 1 - u / .13) : .42 + Math.sin(u * 1.4) * .03; const bar = (r) => { g.save(); g.translate(x, -182); g.rotate(-r); g.fillStyle = '#f7e8cb'; g.fillRect(0, -56, w, 54); g.fillStyle = '#16181b'; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(i * 104 + 6, -2); g.lineTo(i * 104 + 58, -2); g.lineTo(i * 104 + 96, -56); g.lineTo(i * 104 + 44, -56); g.fill(); } g.restore(); }; bar(clap * .62); g.fillStyle = '#f7e8cb'; g.fillRect(x, -184, w, 14);
   const lab = { family: 'Hanken Grotesk', weight: 800, upper: true, track: .08 }, hand = { family: 'Londrina Solid', weight: 400, lead: 1 }, row = (name, text, y, bx, bw, big = 62) => { g.fillStyle = '#7fb8b0'; write(g, balance(g, name, lab, bw, 24, 17), bx + 60, y - 42); g.fillStyle = '#f7e8cb'; const b = balance(g, text, hand, bw - 20, 74, big, 12, 2); write(g, b, bx + Math.max(b.w / 2 + 8, 0), y + 10); };
   row('Movie', m.title || 'Untitled', -78, x + 24, w - 60, 72); g.fillStyle = '#3a4146'; g.fillRect(x + 20, -14, w - 40, 3); row('Studio', m.studio, 46, x + 24, w - 60, 54); g.fillRect(x + 20, 104, w - 40, 3); g.fillStyle = '#3a4146'; g.fillRect(x + 20, 104, w - 40, 3); row('Star', m.star, 164, x + 24, 460, 48); row('Roll', String(it.roll), 164, x + 540, 200, 62); g.restore();

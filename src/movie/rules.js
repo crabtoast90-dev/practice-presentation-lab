@@ -1,5 +1,5 @@
-// The rules of one movie: is a cut allowed, how long is it, what do the critics give and how does it open. No picture and no sound in here; scripts/movie-sim.mjs and the check use it too.
-import { PAIR, FIT, TONES, SHOTS, STAGES, CUT, SCORE, OPENING, RULES } from './data.js';
+// The rules of one movie: how the trailer is cut, what do the critics give and how does it open. No picture and no sound in here.
+import { PAIR, FIT, TONES, CUTS, STAGES, SCORE, OPENING } from './data.js';
 import { CRITICS, reviews, seedOf, dice } from './words.js';
 
 export const combo = (m) => m.topic + m.genre;
@@ -7,24 +7,29 @@ export const leadName = (m) => m.lead || (m.topic === 'p' ? 'The Captain' : 'The
 export const shown = (m) => m.title || 'Untitled';
 export const CARDS = ['premise', 'lead', 'tagline', 'title'];
 export const cardReady = (m, k) => k === 'title' || k === 'lead' || !!m[k];
-// How long a card must stay up to be read, in beats of this tone
-export function cardBeats(m, k) {
-  const T = TONES[m.tone], beat = 60 / T.bpm, words = { premise: m.premise, lead: m.star + leadName(m), tagline: m.tagline, title: shown(m) }[k] ?? '';
-  const read = k === 'title' ? 2.6 : 1.1 + [...words].length / 19; return Math.max(k === 'title' ? T.title : T.card, Math.ceil(read / beat));
+// A premise is said the way trailers say things, a breath at a time, but only where the player put a comma or a stop; otherwise it stays whole
+export function breaths(s) {
+  const out = []; let now = []; const words = s.split(' '); words.forEach((w, i) => { now.push(w); if (/[,.;:!?\u2026]["\u201d']?$/.test(w) && now.length > 2 && words.length - i - 1 > 2 && out.length < 2) { out.push(now.join(' ')); now = []; } });
+  if (now.length) out.push(now.join(' ')); return out;
 }
-export const pieceBeats = (m, p) => p.k === 'shot' ? (p.quick ? TONES[m.tone].quick : TONES[m.tone].long) : cardBeats(m, p.id);
-// The trailer as a list with times: sting, the player's strip, credits
-export const STING = 3.6, CREDITS = 5.2;
+// Seconds a card stays up: long enough to read, no longer
+function cardTime(m, k, part = 0) {
+  const T = TONES[m.tone]; if (k === 'title') return T.title; const words = { premise: breaths(m.premise)[part], lead: m.star + leadName(m), tagline: m.tagline }[k] ?? '';
+  return Math.max(T.card + (k === 'lead' ? .4 : 0), .8 + [...words].length / 21);
+}
+// The game's own cut: the player's words between the shots, in one of two orders for this pair of topic and genre. The same words always give the same trailer.
+export function cutFor(m) {
+  const C = CUTS[combo(m)][seedOf([m.title, m.lead, m.premise, m.tagline].join('|')) % 2], said = m.premise ? breaths(m.premise) : [], beat = 60 / TONES[m.tone].bpm, out = [];
+  const shot = ([id, from, s], least = 2) => out.push({ k: 'shot', id, from, d: Math.max(least, Math.round(s * TONES[m.tone].pace / beat)) * beat, uid: out.length + 1 }), words = (id, part) => out.push({ k: 'card', id, part, d: Math.ceil(cardTime(m, id, part) / beat) * beat, uid: out.length + 1 });
+  C.open.forEach((s, i) => { if (said[i]) words('premise', i); shot(s); }); if (said[2]) words('premise', 2); words('lead'); const hit = out.length + 1; C.run.forEach((s) => shot(s)); if (m.tagline) words('tagline'); C.flash.forEach((s) => shot(s, 1)); words('title'); shot(C.last);
+  return { cut: out, hit };
+}
+// The trailer as a list with times: sting, the cut, credits
+export const STING = 3, CREDITS = 4.4;
 export function timeline(m) {
-  const beat = 60 / TONES[m.tone].bpm; let t = STING; const items = [{ k: 'sting', t: 0, d: STING }];
-  for (const p of m.cut) { const d = pieceBeats(m, p) * beat; items.push({ ...p, t, d }); t += d; }
-  items.push({ k: 'credits', t, d: CREDITS }); const hit = items.find((i) => i.uid !== undefined && i.uid === m.hit) ?? items.find((i) => i.k === 'shot'); return { items, end: t + CREDITS, hit: hit ? hit.t : STING, hitItem: hit };
+  let t = STING; const items = [{ k: 'sting', t: 0, d: STING }]; for (const p of m.cut) { items.push({ ...p, t }); t += p.d; }
+  items.push({ k: 'credits', t, d: CREDITS }); const hit = items.find((i) => i.uid === m.hit); return { items, end: t + CREDITS, hit: hit.t, hitItem: hit };
 }
-export function kept(m) {   // the three plain rules of the cut
-  const shots = m.cut.filter((p) => p.k === 'shot'), hit = m.cut.find((p) => p.uid === m.hit), last = m.cut.at(-1);
-  return { kinds: new Set(shots.map((p) => SHOTS[p.id][1])).size === 3, jolt: hit?.k === 'shot' && SHOTS[hit.id][1] === 'jolt', title: last?.k === 'card' && last.id === 'title' };
-}
-export const ready = (m) => m.cut.filter((p) => p.k === 'shot').length >= CUT.least && m.cut.some((p) => p.id === 'title') && m.cut.some((p) => p.uid === m.hit);
 export function craft(m) {   // 0 to 1: how close the three splits are to what the genre wants
   let off = 0; STAGES.forEach((s, i) => s.things.forEach((t, j) => { off += Math.abs(m.money[i][j] - t.want[m.genre]); })); return Math.max(0, 1 - off / 180);
 }
@@ -34,15 +39,8 @@ export function result(m) {
   const rank = Object.entries(share).sort((a, b) => b[1] - a[1]), top = rank[0][1] >= 45 ? rank[0][0] : null, starved = rank.at(-1)[1] <= 15 ? rank.at(-1)[0] : null;
   const loves = { story: share.script * 1.2, fun: (share.casting + share.acting) * .6, craft: (share.camera + share.edit) * .6, trailer: (share.stunts + share.effects + share.sound) * .4 };
   const raw = CRITICS.map((k, i) => SCORE.base + pair.pts + fit.pts + SCORE.craft * (q - .35) + k.bias + (loves[k.cares] - 40) / 28 + (fit.split ? (i % 2 ? 1 : -1) * fit.split * (seedOf(shown(m)) % 2 ? 1 : -1) : 0) + (r() - .5) * 1.2);
-  const scores = raw.map((s) => Math.round(Math.min(SCORE.high, Math.max(SCORE.low, s)))), avg = scores.reduce((a, b) => a + b, 0) / scores.length, k = kept(m), n = RULES.filter((x) => k[x.id]).length;
-  const shots = m.cut.filter((p) => p.k === 'shot'), hit = m.cut.find((p) => p.uid === m.hit), quick = shots.filter((p) => p.quick).length;
-  const facts = { ...m, title: m.title, notitle: !m.title, lead: leadName(m), combo: c, top, starved, first: m.cut[0]?.k === 'shot' ? m.cut[0].id : null, last: m.cut.at(-1)?.k === 'shot' ? m.cut.at(-1).id : null, lastTitle: k.title, hitShot: hit?.k === 'shot' ? hit.id : null, hitTitle: hit?.id === 'title', short: shots.length === 3, fast: quick >= 4, slow: quick === 0 && shots.length >= 4 };
-  const plain = OPENING.base * (avg / OPENING.mid) ** OPENING.power, open = plain * (1 + CUT.bonus * n);
-  return { reviews: reviews(facts, scores), scores, avg, craft: q, kept: k, plain, bonus: open - plain, open, top, starved, pair, fit };
-}
-// How many different trailers one set of words can become: which shots, their order, quick or long, where the cards go, where the hit falls
-export function countTrailers(cards = 4) {
-  const f = (n) => (n < 2 ? 1 : n * f(n - 1)), ch = (n, k) => f(n) / f(k) / f(n - k); let sum = 0;
-  for (let s = CUT.least; s <= 6; s++) for (let c = 1; c <= cards; c++) sum += ch(6, s) * ch(cards - 1, c - 1) * f(s + c) * 2 ** s * (s + c);
-  return sum;
+  const scores = raw.map((s) => Math.round(Math.min(SCORE.high, Math.max(SCORE.low, s)))), avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+  const facts = { ...m, title: m.title, notitle: !m.title, lead: leadName(m), combo: c, top, starved };
+  const open = OPENING.base * (avg / OPENING.mid) ** OPENING.power;
+  return { reviews: reviews(facts, scores), scores, avg, craft: q, open, top, starved, pair, fit };
 }

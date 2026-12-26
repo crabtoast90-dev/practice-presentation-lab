@@ -16,7 +16,7 @@ export function stop(fade = .15) { if (!ctx) return; for (const { s, g } of live
 export const needs = (m) => [`music/${m.tone}`, `sfx/c-${m.tone}`, 'sfx/whoosh', 'sfx/sting', `sfx/e-${m.logo.emblem}`, ...m.cut.filter((p) => p.k === 'shot').map((p) => `sfx/x-${p.id}`)];
 // Every sound of a trailer: [name, time, loudness, length, fade in, fade out, where to begin in the file]
 export function plan(m, tl) {
-  const T = TONES[m.tone], out = [['sfx/sting', .05, .55, 3.6], [`sfx/e-${m.logo.emblem}`, .6, .6, 2.4]], cr = tl.items.at(-1), begin = Math.max(STING - .25, tl.hit - T.drop);
+  const T = TONES[m.tone], out = [['sfx/sting', .05, .55, 3.2], [`sfx/e-${m.logo.emblem}`, .6, .6, 2.4]], cr = tl.items.at(-1), begin = Math.max(STING - .25, tl.hit - T.drop);
   out.push([`music/${m.tone}`, begin, .8, tl.end - begin, .5, 3.4, Math.max(0, T.drop - (tl.hit - begin))]);
   for (const it of tl.items) { if (it.k === 'shot') out.push([`sfx/x-${it.id}`, it.t, it.t >= tl.hit ? .4 : .55, Math.min(4, it.d + .25), .03, .35]); if (it.k === 'card') { out.push(['sfx/whoosh', Math.max(0, it.t - .22), .22, 1]); out.push([`sfx/c-${m.tone}`, it.t, it.id === 'title' ? .75 : .32, 3]); } }
   out.push([`sfx/c-${m.tone}`, cr.t, .4, 3]); return out;

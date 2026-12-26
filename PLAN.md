@@ -287,4 +287,5 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] M2 The steps of play, from the studio to the box office
 - [x] M3 Its check, ten random movies, sheet of six random movies
 - [x] M4 Fresh reviewer's movie, and the fixes it led to (the captain fits any star, cards on the player's own footage, premise kept whole, budgets that add up, hit or flop)
-- [ ] M5 Brian scores it: fun, look, "it felt like my movie"
+- [x] M5 Brian scored it: fun 3.2, look 3.4, "it felt like my movie" 4.3
+- [ ] M6 The game cuts the trailer (built): Brian tries it and scores it again
