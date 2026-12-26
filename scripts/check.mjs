@@ -961,7 +961,7 @@ if (want('coop')) for (const [name, [opts, , touch]] of Object.entries(DEVICES))
 if (want('roguelike-slow')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await roguelikeCheck({ browser, base, name: `${name}-roguelike-slow`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs, slow: true });
 if (want('grid')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await gridCheck({ browser, base, name: `${name}-grid`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('lightfast')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await lightCheck({ browser, base, name: `${name}-lightfast`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
-if (want('swordswoman')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await swordswomanCheck({ browser, base, name: `${name}-swordswoman`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
+if (want('swordswoman')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await swordswomanCheck({ browser, base, name: `${name}-swordswoman`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART });
 if (want('rhythm')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await rhythmCheck({ browser, base, name: `${name}-rhythm`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');
 
