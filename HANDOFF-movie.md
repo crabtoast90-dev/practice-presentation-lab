@@ -23,4 +23,6 @@ $35 on fal for this test ($21.64 used, 166 calls, ledger `hero/movie/calls.jsonl
 Smoothness, how the music and sounds really feel, real full screen on a phone.
 
 ## Still open
-Brian's scores for the second version, where the game cuts the trailer. Put them in `RESULTS.md` here and in the prototype's folder and board row in KellyNToast1.
+Nothing. Shelved by Brian on 2026-12-26: "Let's shelve for now". Second version: fun 3.6, look 3.9, "it felt like my movie" 4.4; the clips landed as jokes "Better yes". The page stays live.
+
+If it is picked up again, his open points are: the clips fit the topic and genre but not the story he wrote; the realism holds clips and star to a high standard; he counted only one female option among the stars and was not excited by her look *(his points, shortened)*.
