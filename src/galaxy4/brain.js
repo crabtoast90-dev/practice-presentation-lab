@@ -7,8 +7,8 @@ import { ponder } from './wits.js';
 
 const LATE = 58; // from here on everybody would rather bring the leader down
 const NAMES = Object.keys(BUILD);
-export const wits = () => Object.fromEntries(ALL.map((k) => [k, true]));
-export const ALL = ['commons', 'swap', 'early', 'heart', 'awake'];
+export const wits = (foes) => Object.fromEntries(ALL.filter((k) => k !== 'late' || foes === 'fierce').map((k) => [k, true])); // the rules of a difficulty: fighting first late is what sets Fierce apart (Brian, 2026-12-26)
+export const ALL = ['commons', 'swap', 'early', 'heart', 'late', 'awake'];
 // style: rules: Brian's rules of play, by name (wits.js); without them this file thinks. war: how much strength counts; mix: true takes whatever is best; kin: how much it prefers its own two traits; still: a stubborn way to order the rings.
 export function makeBrain(side, style) { return { side, next: .3 + side * .13, st: { war: 1, mix: false, kin: 1.8, dare: .12, still: null, ...style } }; }
 export const WANT = { energy: [1.5, -1.35], food: [1.55, -1.6], science: [1.25, -1.15], prestige: [.7, 1.5], might: [.5, 1.1] };

@@ -81,7 +81,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 | Before the start | Choose how hard the rivals are, one of three kinds of probe, and the first of your planets out of three common worlds of different elements and resources |
 | 0 | One planet, one person in it and one in the capital, 36 Energy, 2 probes (three with Pathfinders). You see everything within two jumps |
 | 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
-| 4, then every 6 years | One band of raiders leaves a camp in each sector |
+| 4, then every 6 years | One band of raiders leaves a camp in each sector (these times are Standard's; Large in section 15) |
 | 9 on | Comets, a new one every 1.7 years |
 | 22 | Your capital can take its calling |
 | 30, 46, 62 | Dust clears and shows 15, 10, 10 new worlds |
@@ -302,7 +302,30 @@ The capital is your star. It cannot be attacked, does not fight, and makes a lit
 
 ## 15. The map and everything on it
 
-A round map of **211 places** joined by lanes that never cross: the Heart in the middle and five equal sectors of 42, one for each system, so nobody starts better.
+**Two sizes, chosen on the start page beside the difficulty.** Standard is the game Brian scored and what you get without asking. Large (2026-12-26) is made of the same worlds, laid out by the same rules; everything not named in this table is the same in both.
+
+| On the whole map | Standard | Large |
+|---|---|---|
+| Places, with the Heart | 211 | 256 |
+| Common worlds | 52 | 45 |
+| Rare worlds | 12 | 20 |
+| Legendary worlds, besides the Heart | 6 | 10 |
+| Raider camps | 25 | 30 |
+| Loose moons | 20 | 25 |
+| Wrecks | 20 | 25 |
+| Beacons | 15 | 20 |
+| Empty places | 55 | 75 |
+| Worlds that come out of the dust in years 30, 46, 62 | 15, 10, 10 | 15, 15, 10 |
+| Years between two comets | 1.7 | 1.4 |
+| Comets at once, at most | 7 | 9 |
+| Years between two raids | 6 | 5 |
+| Bands of raiders on the move, at most | 10 | 12 |
+| Units across | 306 | 338 |
+| How far a system flies in a year | 14 | 14 |
+
+What makes the map fair holds on both: five equal sectors, two different common worlds beside each home, rare worlds at least two jumps from a home, the legendary worlds of a sector at least four. On Large that also goes for the second legendary world of a sector, which on Standard may lie three jumps away. On Large six or seven of the ten legendary worlds are spoken of, on Standard three or four of the six.
+
+**Standard in detail.** A round map of **211 places** joined by lanes that never cross: the Heart in the middle and five equal sectors of 42, one for each system, so nobody starts better.
 
 | In each sector | How many | What it is |
 |---|---|---|
@@ -319,8 +342,8 @@ A round map of **211 places** joined by lanes that never cross: the Heart in the
 
 - **What you see:** places within 2 jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides 7 worlds of each sector until year 30, 46, 62, never the two beside a home. The map says when a cloud clears.
-- **Comets** come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. The first probe or system to get there takes what they carry: Energy (16 + 1.5 for each year of the game), Science (12 + 1.2 for each year of the game) or Prestige (10 + 1.6 for each year of the game).
-- **Rumours.** Three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. The first probe or system to get there takes what they carry: Energy (16 + 1.5 for each year of the game), Science (12 + 1.2 for each year of the game) or Prestige (10 + 1.6 for each year of the game).
+- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. A beacon with nothing to tell gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
 ## 16. Probes
@@ -419,13 +442,19 @@ What only Tough and Fierce do:
 - **The Heart, a weighted chance.** In year 48 each of them draws whether to go: 95% if clearly the strongest, 55% in a close field, 20% if clearly weaker. Who goes is standing there when it opens. Who stays away is asked again every 4 years, and if nobody would go, the strongest does.
 - **No waiting for nothing.** They leave a world that somebody else has taken. The older thinking sometimes waited there for the rest of the game.
 
-Four more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting first from year 66, fighting raiders on the way to a purchase, and taking chances when far behind (`RIVALS-answers.md`, part 5).
+What only Fierce does:
+
+- **Late, fighting first.** From year 66 on Strength counts for more, buildings that only earn give way to ones that fight, and they fly much further for a fight they can win, first of all for the ones that pay most Prestige.
+
+Three more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting raiders on the way to a purchase, and taking chances when far behind (`RIVALS-answers.md`, parts 5 and 6).
+
+Fierce earns less extra than Tough and plays better. Measured, the two are now about equally hard: a strong computer player wins 60% of 240 games against Tough and 56% of the same 240 against Fierce, which is within chance.
 
 | Difficulty | They pay | They earn more than you would, from the start to year 60 |
 |---|---|---|
 | **Calm**, "Room to look around" | 110% of your prices | 0% to 10% |
 | **Tough**, "They keep up with you" | 95% of your prices | 8% to 33% |
-| **Fierce**, "They mean to win" | 87% of your prices | 17% to 55% |
+| **Fierce**, "They mean to win" | 95% of your prices | 7% to 22% |
 
 Before the rivals learned Brian's rules, Tough earned 15% to 60% more and paid 90%, Fierce 35% to 110% and 75%. That game is still there: add `?rivals=old` to the address.
 
@@ -469,7 +498,9 @@ There are 161 films; only the Heart has none of its own and borrows four. Rare a
 
 ## 26. Replays: what differs from game to game
 
-- **71 worlds lie on the map,** and five more are where the systems start, out of 111. The browser remembers what you saw in earlier games and puts those worlds last.
+- **71 worlds lie on the Standard map** and 76 on the Large one, and five more are where the systems start, out of 111. The browser remembers what you saw in earlier games and puts those worlds last.
+- On Standard about 4 of the 18 rare and legendary worlds were also in the game before; on Large 24 of 30 (19 of its 20 rare and 5 of its 10 legendary ones), because the library holds only 21 and 15. Large pays for its supply with variety until there are more worlds.
+- A strong computer player wins more often on Large: 52% of 960 games against Tough and Fierce, 44% on Standard. The bonuses are the same on both.
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
 - On Calm the rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
 - **The Heart is always the same world.**
@@ -478,7 +509,7 @@ There are 161 films; only the Heart has none of its own and borrows four. Rare a
 
 Whole games between five automatic players. Nobody among them plays as well as a person, so this shows the shape, not the fun.
 
-Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, all thinking like the rivals of Tough and Fierce and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
@@ -556,6 +587,86 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 | 75 | 193 | 183 | 182 | 170 | 12263 | 6.0 | 11 | 16 | 16 | 1792 |
 | 89 | 231 | 226 | 223 | 221 | 19311 | 6.0 | 11 | 17 | 18 | 3817 |
 
+### The Large map
+
+Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+
+| Element | Wins its game (a fifth is even) | Prestige at the end |
+|---|---|---|
+| Fire | 23% | 7115 |
+| Ice | 21% | 7854 |
+| Water | 28% | 8218 |
+| Light | 15% | 6973 |
+| Shadow | 14% | 7073 |
+
+| Resource | Wins its game (a fifth is even) | Prestige at the end |
+|---|---|---|
+| Energy | 21% | 7720 |
+| Food | 17% | 6871 |
+| Science | 26% | 7947 |
+| Prestige | 17% | 7201 |
+
+| Fights between systems: row beats column | Fire | Ice | Water | Light | Shadow |
+|---|---|---|---|---|---|
+| Fire | - | 36% | 39% | 46% | 53% |
+| Ice | 64% | - | 44% | 51% | 65% |
+| Water | 61% | 56% | - | 57% | 64% |
+| Light | 54% | 49% | 43% | - | 65% |
+| Shadow | 47% | 35% | 36% | 35% | - |
+
+| Way of playing (first player) | Wins |
+|---|---|
+| Brian's rules, like the four rivals | 33% |
+| The thinking before them (still that of Calm): prefers its own two traits | 25% |
+| The thinking before them, taking the best of everything | 28% |
+| The rules, with every planet on its own climate whatever else it costs | 15% |
+| The rules, but never moves a planet | 20% |
+| The rules, hardly caring for strength | 18% |
+| The rules, living for fights | 35% |
+| The rules, with Leapers | 35% |
+| The rules, with Prospectors | 33% |
+
+| Measure | Now |
+|---|---|
+| First fight of the first player, middle game | year 12 |
+| First fight between two systems, middle game | year 28 |
+| Fights of the first player in a game | 16.0 |
+| Of those, lost to raiders | 4% |
+| Fights between systems in a game | 12.6 |
+| Seconds a fight lasts, before year 30, to 60, after | 16, 13, 10 |
+| Map unseen at the end | 6% |
+| Worlds the first player knows at the end | 58 |
+| Leader at year 60 wins | 45% |
+| First beats second by (middle game) | 1.5 times |
+| Loser of the first big fight wins (a fifth is even) | 16% |
+| Orbit full (six planets) | year 33 |
+| Worlds taken, and after year 60 | 10.5, 3.5 |
+| Leader at year 45 wins (a fifth is even) | 33% |
+| Places seen by the first player at years 30, 45, 60, 75 | 62%, 73%, 81%, 87% |
+| Worlds the first player knows at years 30, 45, 60, 75 | 20%, 35%, 53%, 68% |
+| Worlds its probes and system find after year 45 | 30.9 |
+| Comets the first player catches | 12.8 |
+| Its fights after year 60 | 6.1 |
+| Share of all Prestige earned after year 60 | 68% |
+| The Heart is taken | in 100% of games, year 63 in the middle game |
+| Callings of the capitals | Exchange 168, Academy 156, Granary 76 |
+| Times a capital is raised, all five together | 14.9 |
+| What raider camps gave, in a game | prestige 0.9, energy 0.9, moon 0.8, people 0.8, science 1.0, maps 0.7 |
+| Buildings standing | Observatory 29%, Foundry 29%, Gardens 28%, Relay 10%, Arsenal 4%, Bastion 0% |
+| Technologies most chosen | Flashover 4.2, Applied Theory 4.2, Bulk Orders 3.7, Settlers 3.4, Survey Corps 3.3, The Long Loan 3.3 |
+| Least chosen | Hardened Crust 0.1, Ambush 0.3, Siege Craft 0.4, Slingshot 0.8, Glacier Plates 1.2, Shatter 1.6 |
+| Energy left over, a system | 2794 |
+
+| Year | Energy | Food | Science | Prestige | Strength | Planets | Buildings | Technologies | People in a place | Energy in hand |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10 | 18 | 17 | 14 | 6 | 33 | 2.9 | 1 | 3 | 3 | 48 |
+| 20 | 31 | 33 | 29 | 11 | 83 | 4.2 | 2 | 5 | 5 | 142 |
+| 30 | 52 | 58 | 61 | 26 | 194 | 5.2 | 4 | 8 | 7 | 220 |
+| 45 | 88 | 116 | 104 | 66 | 715 | 5.8 | 7 | 12 | 10 | 374 |
+| 60 | 136 | 179 | 143 | 107 | 1506 | 5.9 | 9 | 14 | 13 | 903 |
+| 75 | 196 | 247 | 223 | 201 | 15792 | 6.0 | 10 | 16 | 16 | 1764 |
+| 89 | 221 | 268 | 263 | 255 | 28508 | 6.0 | 11 | 17 | 19 | 3722 |
+
 ## 28. Weak spots and open questions
 
 **Known weak spots**
@@ -619,5 +730,5 @@ Worth knowing before suggesting them again.
 - A web page; nothing to install. It saves in the browser. No accounts, no server, no other players.
 - The films live in a public repository of their own, `planet-clips`, with its own site.
 - Films and planet pictures were made with paid image and video models, about $25 for this version. Music and most sounds are composed in our own code.
-- The rules hold no picture, so whole games can be simulated: `npm run galaxy4-sim` writes `BALANCE-galaxy4.md`. An automatic check plays parts of games on laptop and phone before anything goes live.
+- The rules hold no picture, so whole games can be simulated: `npm run galaxy4-sim` writes `BALANCE-galaxy4.md` (with `-- --size=large` its part for the Large map), and `scripts/galaxy4-maps.mjs` puts sizes of map side by side. An automatic check plays parts of games on laptop and phone before anything goes live.
 - For whoever builds on it: `HANDOFF-galaxy4.md`.

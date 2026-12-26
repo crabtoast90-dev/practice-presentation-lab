@@ -114,7 +114,7 @@ A strong first player (it earns a constant amount more than its planets make, at
 | Tough, before | 15 to 60% | 90% | 40% of 450 games |
 | **Tough, now** | **8 to 33%** | **95%** | 43% of 300 games |
 | Fierce, before | 35 to 110% | 75% | 55% of 450 games |
-| **Fierce, now** | **17 to 55%** | **87%** | 55% of 240 games (54% before, on the same maps) |
+| **Fierce, that morning** (now lower, see part 6) | **17 to 55%** | **87%** | 55% of 240 games (54% before, on the same maps) |
 
 Chance alone moves these by about 3 to 4 points. Both bonuses are about half of what they were. Calm is unchanged.
 
@@ -131,6 +131,8 @@ Chance alone moves these by about 3 to 4 points. Both bonuses are about half of 
 | Reported only: the leader of year 60 wins | 40% of 80 games among equals; 32 to 36% in the tests of new against old | |
 
 **Why two commons cannot be reached.** In year 60 a game holds about 13 rare and legendary worlds besides the Heart (16 games counted), and the five systems have about 30 planets between them. If every one of those worlds were taken, 17 commons would be left, 3.4 for each system. The new rivals already hold 12 of the 13. Fewer commons need more good worlds on the map or a way to raise a planet's rarity.
+
+*(Corrected later on 2026-12-26: 13 is about what the systems hold in year 60. 18 lie open on the map by then; the rest are guarded, unknown to whoever could use them, or no gain to them. See `DECISIONS.md`, "The Large map".)*
 
 **Why the Energy stays.** They now earn more than the old rivals did, and from about year 75 every planet has its building, the good worlds are gone and prices have grown with everything they own. Energy in hand among equals: 860 in year 60, 1,800 in year 75, 3,800 in year 89. This is the game missing something to buy late, not the rivals missing a use for it.
 
@@ -149,3 +151,27 @@ They play alike to within chance, because whoever stays away is asked again ever
 - Something worth buying after year 75 (above).
 - More rare and legendary worlds, or raising a planet's rarity, to get to two commons.
 - Coming back from far behind: chances taken late mostly lose, because fighting power grows so steeply that a weaker system does not win a lucky fight.
+
+## 6. How far the bonuses can fall *(2026-12-26, asked by Brian after the first round)*
+
+Brian: "we want it to be strong off actually playing well, not getting artificial advantages over the player". Two new Fierce rivals against three old ones that keep all of their bonuses (35 to 110% more, paying 75%). 400 games at each step, chance about 2.5 points, unless it says otherwise. 40% is evenly matched.
+
+| Share of the old bonuses the new ones get | The four rules in the game | With "late" added |
+|---|---|---|
+| 100% | 62.0% of 200 games | - |
+| 75% | 53.0% | - |
+| 50% (in the game since this morning) | 38.8% | 58.5% |
+| 35% | - | 51.8% |
+| 25% | 28.0% of 200 games | - |
+| 20% | - | 49.3% |
+| 10% | - | 39.5% |
+| 0% | 14.0% of 200 games | 37.0% |
+
+- **"Late" is worth keeping after all.** Together with the others it adds about 20 points at the same bonuses. Alone it had missed the line, which is why it was dropped.
+- **Settings read off a line through these points, with "late":** 50% at about 30% of the old bonuses (10 to 33% more, paying 92 to 93%); 40% at about 5 to 10%, which is next to nothing.
+- **Against a strong player** (240 games, the maps used before): with "late" and a quarter of the old bonuses it wins 47%. Today's game: 55%. The scored game: 54%.
+- With "late" the leader of year 60 wins about 30% of the games between rivals, against about 39% without it.
+- **In the game since 2026-12-26:** Fierce has "late" and 20% of the old bonuses (7 to 22% more, paying 95%). Brian: "lets add the late rule and give them the 20% share of the old bonuses for now". Tough keeps the four rules and its bonuses. Measured as it is in the game:
+  - Against the old Fierce rivals on all of their bonuses it wins 45.5% of 200 fresh games, 48.0% of all 600 at this setting.
+  - A strong player wins 56% of 240 games against it, as before (55% with half the bonuses, 54% in the scored game, the same maps).
+  - **Tough is now about as hard as Fierce.** The strong player wins 60% of the same 240 maps against Tough, which is within chance (about 4.5 points). In duels with rivals that think and are paid like Tough, two of the new Fierce win 41% of 100 games, where 40% is even. Tough's bonuses would have to come down, or Fierce's go up, for the two to differ.
