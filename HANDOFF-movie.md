@@ -9,9 +9,10 @@ After making one movie, does it feel like mine? Four ways are tested at once: cu
 $35 on fal for this test ($21.64 used, 166 calls, ledger `hero/movie/calls.jsonl`, a line each in `COSTS.md`). No picture, clip or text made while playing. No real films, studios or actors. Every other page untouched.
 
 ## What does what
-- Numbers, shots, stars, budgets, the three cut rules: `src/movie/data.js`. Rules and timing: `rules.js` (no picture or sound). Every written line and how a review is put together: `words.js`.
-- Steps of play and the cutting room: `main.js`. Picture and the four tones: `film.js` (one shader over the clips), `cards.js`, `logo.js`, `poster.js`. Text that never leaves its box: `type.js`. Sound planned ahead so the music's hit lands on the chosen cut: `sound.js`.
-- Clips: every shot has a long and a quick starting point in `SHOTS`. Lengths are whole beats of the tone's music, so cuts fall on the beat.
+- Numbers, shots, stars, budgets, the two hand-made cuts per combination (`CUTS`): `src/movie/data.js`. Rules, timing and how the player's words go into the cut (`cutFor`): `rules.js` (no picture or sound). Every written line and how a review is put together: `words.js`.
+- Steps of play: `main.js` (no clip may be on screen before the premiere; the check watches for it). Picture and the four tones: `film.js` (one shader over the clips), `cards.js`, `logo.js`, `poster.js`. Text that never leaves its box: `type.js`. Sound planned ahead so the music's hit lands on the chosen cut: `sound.js`.
+- The first version, where the player cut the trailer, is in the history up to 2026-12-26 (Brian: fun 3.2, look 3.4, felt like mine 4.3).
+- Clips: one clip can be used up to three times in a trailer, from different seconds. Lengths are whole beats of the tone's music, so cuts fall on the beat.
 - Making art and sound: `tools/movie/` (`shots.py` holds all the prompts, `gen.py` the paid calls; never run two at once). Masters are not in the repository; the web copies in `public/movie/` are.
 
 ## Checks
@@ -22,4 +23,4 @@ $35 on fal for this test ($21.64 used, 166 calls, ledger `hero/movie/calls.jsonl
 Smoothness, how the music and sounds really feel, real full screen on a phone.
 
 ## Still open
-Brian's three scores and his answers. Put them in `RESULTS.md` here and in the prototype's folder and board row in KellyNToast1.
+Brian's scores for the second version, where the game cuts the trailer. Put them in `RESULTS.md` here and in the prototype's folder and board row in KellyNToast1.

@@ -13,24 +13,32 @@ export const PAIR = {   // how well a topic and a genre go together: shown while
   ph: { label: 'Good fit', pts: .5, why: 'The sea gives back what it took. Rarely done, so it had better be good.' },
   pc: { label: 'Great fit', pts: 1.1, why: 'Big hats, small brains, open water.' },
 };
-// beats: how many beats a long shot, a quick shot and a card last. drop: where the hit sits in the music file (tools/movie/sound-build.py prints it).
+// card, title: seconds a card stays up at the least. drop: where the hit sits in the music file (tools/movie/sound-build.py prints it).
 export const TONES = {
-  grim: { name: 'Grim', line: 'Cold, slow, no jokes.', bpm: 80, drop: 51.098, long: 4, quick: 2, rate: .92, cross: .3, aspect: 2.39, card: 4, title: 6 },
-  camp: { name: 'Camp', line: 'More sequins. No, more.', bpm: 120, drop: 46.103, long: 6, quick: 2, rate: 1, cross: .4, aspect: 1.85, card: 6, title: 8 },
-  heartfelt: { name: 'Heartfelt', line: 'Bring tissues for the row behind.', bpm: 90, drop: 45.461, long: 6, quick: 3, rate: .9, cross: .7, aspect: 2, card: 5, title: 6 },
-  nasty: { name: 'Cheap and nasty', line: 'Shot in nine days. Looks like eight.', bpm: 143.09, drop: 37.104, long: 6, quick: 2, rate: 1.1, cross: 0, aspect: 4 / 3, card: 6, title: 10 },
+  grim: { name: 'Grim', line: 'Cold, slow, no jokes.', bpm: 80, drop: 51.098, rate: .92, cross: .3, aspect: 2.39, card: 2.6, title: 3.4, pace: 1.15 },
+  camp: { name: 'Camp', line: 'More sequins. No, more.', bpm: 120, drop: 46.103, rate: 1, cross: .4, aspect: 1.85, card: 1.9, title: 2.6, pace: 1 },
+  heartfelt: { name: 'Heartfelt', line: 'Bring tissues for the row behind.', bpm: 90, drop: 45.461, rate: .9, cross: .7, aspect: 2, card: 2.8, title: 3.4, pace: 1.2 },
+  nasty: { name: 'Cheap and nasty', line: 'Shot in nine days. Looks like eight.', bpm: 143.09, drop: 37.104, rate: 1.1, cross: 0, aspect: 4 / 3, card: 1.6, title: 2.4, pace: 0.85 },
 };
 export const FIT = {   // tone against genre: shown while picking
   hgrim: { label: 'Great fit', pts: .8 }, hcamp: { label: 'Good fit', pts: .4 }, hheartfelt: { label: 'Odd fit, critics will split', pts: 0, split: 1.3 }, hnasty: { label: 'Good fit', pts: .4 },
   cgrim: { label: 'Odd fit, critics will split', pts: 0, split: 1.3 }, ccamp: { label: 'Great fit', pts: .8 }, cheartfelt: { label: 'Good fit', pts: .4 }, cnasty: { label: 'Good fit', pts: .4 },
 };
-export const KINDS = { big: 'Big picture', close: 'Up close', jolt: 'Jolt' };
-// Shots: name on the strip, kind, and the second in the clip where a long and a quick use start
-export const SHOTS = {
-  ah1: ['The sky over Main Street', 'big', .1, 1], ah2: ['A field of empty cars', 'big', .1, 1.4], ah3: ['The thing in the corridor', 'close', .5, 1.2], ah4: ['Faces at the window', 'close', .5, 1], ah5: ['Hands on the glass', 'jolt', .3, .9], ah6: ['Dinner goes up', 'jolt', .3, 1.1],
-  ac1: ['Bad parking', 'big', .1, .8], ac2: ['Beach day', 'big', .3, 1], ac3: ['Thirty garden gnomes', 'close', .4, .7], ac4: ['Walking the pet', 'close', .2, .7], ac5: ['Toast', 'jolt', .1, .2], ac6: ['The bouncy castle leaves', 'jolt', .9, 1.5],
-  ph1: ['Out of the fog', 'big', .3, 1.2], ph2: ['Low tide', 'big', .1, .5], ph3: ['Below deck', 'close', 1.2, 2.8], ph4: ['All hands', 'close', .3, .8], ph5: ['The deck gives way', 'jolt', .1, .5], ph6: ['What was in the chest', 'jolt', .3, .8],
-  pc1: ['Stuck under the bridge', 'big', 1.2, 3.4], pc2: ['The swan armada', 'big', .1, 1], pc3: ['The big map', 'close', .1, .5], pc4: ['A large parrot', 'close', .2, .3], pc5: ['Wrong way round', 'jolt', .1, .3], pc6: ['Broadside of pies', 'jolt', .3, .8],
+// The trailers. The game cuts them; the player never sees a clip before the premiere. A shot is [clip, second it starts from, seconds on screen]; the seconds are stretched by the tone's pace and rounded to beats.
+// Told the way real trailers are: open = shots between the parts of the premise, then the star, then run = the music's hit and the big moments, the tagline, flash = a burst of glimpses, the title, and last = one more joke or scare after the title.
+export const CUTS = {
+  pc: [
+    { open: [['pc1', .5, 2], ['pc2', .2, 2]], run: [['pc5', .35, 1.6], ['pc4', .35, 1.3], ['pc3', .35, 1.6], ['pc6', 1.6, 1.4]], flash: [['pc2', 3.4, .5], ['pc5', 1, .5], ['pc6', 3.8, .5]], last: ['pc1', 3.5, 1.5] },
+    { open: [['pc4', .3, 1.8], ['pc1', .5, 1.8]], run: [['pc6', 1.7, 1.6], ['pc2', .3, 1.6], ['pc5', .35, 1.5]], flash: [['pc4', 2.2, .5], ['pc6', 3.8, .5], ['pc1', 4, .5]], last: ['pc3', .4, 2.2] }],
+  ac: [
+    { open: [['ac2', .3, 2], ['ac3', .5, 1.8]], run: [['ac5', .8, 1.6], ['ac1', .5, 1.3], ['ac4', .4, 1.5]], flash: [['ac2', 2.2, .5], ['ac5', 2.2, .5], ['ac3', 3, .5]], last: ['ac6', 1.7, 2.2] },
+    { open: [['ac1', .4, 2], ['ac4', .3, 1.8]], run: [['ac6', 1.8, 1.8], ['ac3', .5, 1.4], ['ac2', 1.6, 1.5]], flash: [['ac4', 3, .5], ['ac1', 2.4, .5], ['ac6', 3.8, .5]], last: ['ac5', .7, 2] }],
+  ph: [
+    { open: [['ph1', .5, 2.2], ['ph3', 1.8, 2]], run: [['ph4', .4, 1.6], ['ph2', .6, 1.4], ['ph5', .4, 1.6]], flash: [['ph3', 3.6, .5], ['ph1', 3, .5], ['ph4', 2.6, .5]], last: ['ph6', .5, 1.9] },
+    { open: [['ph2', .4, 2.2], ['ph1', .5, 2]], run: [['ph6', .5, 1.7], ['ph4', .4, 1.5], ['ph3', 2.4, 1.6]], flash: [['ph2', 2.8, .5], ['ph6', 3.2, .5], ['ph4', 2.6, .5]], last: ['ph5', .4, 1.9] }],
+  ah: [
+    { open: [['ah1', .4, 2.2], ['ah2', .6, 2]], run: [['ah4', .6, 1.8], ['ah3', 1.2, 1.5], ['ah6', .6, 1.5]], flash: [['ah2', 3, .5], ['ah1', 3.2, .5], ['ah6', 3, .5]], last: ['ah5', 1.3, 1.9] },
+    { open: [['ah2', .4, 2.2], ['ah4', .6, 2]], run: [['ah5', 1.4, 1.7], ['ah1', .8, 1.4], ['ah6', .6, 1.5]], flash: [['ah4', 3.2, .5], ['ah5', 3.4, .5], ['ah2', 3, .5]], last: ['ah3', .6, 2.2] }],
 };
 export const SHOTS_OF = (combo) => [1, 2, 3, 4, 5, 6].map((i) => combo + i);
 export const STARS = {
@@ -53,14 +61,8 @@ export const STAGES = [   // three stages, three things to pay for in each. want
     { id: 'sound', name: 'Sound', want: { h: 45, c: 25 }, hint: { h: 'Audiences hear a horror film before they see it.', c: 'A good splat needs a good splat noise.' } }] },
 ];
 export const BUDGET = [4, 9, 5];   // millions per stage
-export const CUT = { least: 3, most: 6, bonus: .15 };
-export const RULES = [   // the only three things the cut changes, shown to the player all the time
-  { id: 'kinds', name: 'Show all three kinds of shot', small: 'Big picture, Up close and Jolt' },
-  { id: 'jolt', name: 'Music hits on a Jolt', small: 'Put the hit on a Jolt shot' },
-  { id: 'title', name: 'End on the title', small: 'Title card last in the strip' },
-];
 export const SCORE = { base: 5.4, craft: 3.4, low: 2, high: 10 };
-export const OPENING = { base: 11.5, power: 1.7, mid: 6.5 };   // millions: base x (average score / mid) ^ power x 15% per rule kept
+export const OPENING = { base: 15, power: 1.7, mid: 6.5 };   // millions: base x (average score / mid) ^ power
 export const LIMIT = { studio: 26, star: 28, title: 44, tagline: 74, lead: 28, premise: 120 };
 export const SHAPES = ['disc', 'arch', 'ticket', 'burst', 'drop', 'tower'];
 export const EMBLEMS = ['moth', 'whale', 'cactus', 'teapot', 'key', 'bell', 'snail', 'hand'];
