@@ -524,6 +524,8 @@ On the rings *(Claude, from the code)*: a ring leaves when the pointer rests on 
 
 On the log *(Claude's answer, his call to make)*: yes. The game already keeps itself as a small file of plain facts and remakes the map from its number, so a log is that file at every decision he makes, with what he chose. No server and no account: a button on the end page that saves or shares one file. Not built yet.
 
+Brian, the same day: "Yes write the kickoff". One session for the log and the rings: KellyNToast1, `prototypes/2026-12-26-open-galaxy-game-log/`. In it *(my calls, his to change)*: the log asks once for a first name, to tell his games from Kelly's; the rings show for a few seconds after "Show me" and then become a small mark in a colour no rival has; a reader for the design room that sets a Fierce rival's choice beside each of his.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
