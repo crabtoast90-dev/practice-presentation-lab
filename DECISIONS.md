@@ -470,6 +470,7 @@ A second map size beside Standard, from the worlds that exist. All *(my call)* u
 - A correction: the 13 rare and legendary worlds of `RIVALS-answers.md`, part 5, is about what the systems hold in year 60 (12.5 in 400 games). 18 lie open on the Standard map by then and 30 on Large, where systems hold 16.
 - The second legendary world of a sector lies four jumps from any home too, and comes out of the dust in year 46. Six or seven of the ten are spoken of.
 - Camps, moons, wrecks, beacons, comets and raiders grow with the map, so that a stretch of it holds about as many as before. The sixth camp of a sector holds the sixth kind of prize.
+- News of a legendary world can now be about one that a dust cloud still hides (about three of the six a Large map speaks of; Standard has none). The message says until which year. The first build of Large stopped dead at such news, in about four of ten games already in year 2; found by playing more test games, repaired before the merge, and part of the check now.
 - Standard is unchanged: whole games of the same seed compared with the version before, every five years (`scripts/galaxy4-same.mjs`), and three maps written into the check.
 - He asked to be reminded of two things: the audience call and quality targets, "I want to do it with Kelly when we have time to really sit down and plan things out", and the written question to fal about selling a game with these clips.
 
