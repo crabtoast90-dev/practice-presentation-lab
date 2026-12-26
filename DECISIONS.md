@@ -441,6 +441,20 @@ Built this way:
 - What is on it *(my calls)*: three shelves (legendary, rare, common), every world as a card with its globe, home rings, price, Health, and each trait with its name, its line and what it does in the game's words; search; filters for rarity, element, resource and home rings (two elements or two resources picked together show worlds that have both); the table of pairs, where a number opens its worlds; ordering by name, Strike or earnings; the game's keywords explain themselves as in the game.
 - It has its own check, which fails if a world has no card or no globe picture, so a new world cannot be forgotten. *(my call)*
 
+### The design room on the fourth version (Brian, 2026-12-25)
+His calls in the main design room for this game, after about six games of version four. Nothing here is built yet unless it says so.
+- Score: "Version four I would still score at 4.8". "Yes year 60 to 90 is now worth playing. Games are often close and contested late, with late game fights for Prestige often determining the winner. And yes subsequent games still hold something new, I've played around 6 now and still want to play more."
+- More depth: "I think we want a larger library of planets (and clips as a result) and a larger map, as well as settings options for number of opponents and map size."
+- No subtraction pass: "I don't think we need a subtraction pass, I think everything is pulling it's weight right now." And: "any systems that get added into the game from here on should face intense scrutiny, as right now the game plays very well and is pretty understandable, I do not want to bloat complexity."
+- Fighting power: "I agree that fighting power is too multiplicative currently". "I like that the game has combinatoric elements and keyword synergies are a big part of what makes it fun so I don't want to lose this, but right now it's too sharp, it shouldn't be possible to be anywhere near this much stronger than an opponent who is doing fine in the game." His Strength was about 120 times that of the Prestige leader in a game on Fierce.
+- The target for it: "I don't want to overswing here, going from over 100x to 3-4 is a huge swing that may cause us to oversolve for neutering some of the cool synergies that are compelling in the game right now. We can shoot for 30x for now." What was measured and the options are in `IDEAS.md`.
+- His own pass on the mechanics: "In general I am going to want to do a deep dive pass on every game mechanic myself and change some things, all the builds were designed by the code rooms and they did a good job, but I definitely want to change some build mechanics."
+- The capital's calling (`DESIGN-capital-callings.md`): "Aligned I don't like the Furnace, the other two both have merit I think. Lets table this for now and note those two as options, we can have a dedicated brainstorming for it later." So The Seventh Planet and The Charter remain; the Furnace is out.
+- Buildings stay for now: "I think there NEEDS to be a system to let you invest in your planets somehow. Buildings are doing that, though I'm quite certain there's a better version out there."
+- A target: "For the current 5 player game, I'd say the year-60 leader should win about 50% of the time ideally." The balance run of 2026-12-26 shows 34%.
+- Rivals: his answers to the six situations are in `RIVALS-answers.md`. "Yes agreed Tough and Fierce should play for first." "Agreed, Calm having clear builds is valuable for new players". The Heart is a weighted chance, not a fixed rule (his words are in that file).
+- He asked to be reminded of two things: the audience call and quality targets, "I want to do it with Kelly when we have time to really sit down and plan things out", and the written question to fal about selling a game with these clips.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

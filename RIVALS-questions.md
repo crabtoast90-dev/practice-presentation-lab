@@ -1,5 +1,7 @@
 # Six situations for Brian
 
+**Answered on 2026-12-25: [`RIVALS-answers.md`](RIVALS-answers.md).**
+
 To make the rivals of the fourth open galaxy smarter (your idea, `IDEAS.md`). In each one you are the system at the bottom of the picture, played so far by one of today's computer players on Even. Say what you would do and **why**; a sentence or two is enough, and "none of these, I'd never have got here" is a good answer too. Read what the computer did only afterwards.
 
 ## 1. Year 12: a rare at the door
