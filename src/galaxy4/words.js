@@ -37,12 +37,12 @@ export const KEYS = {
   whirl: ['Frenzy', 'whirl', 'It turns, and so strikes, this much faster with every second of a fight. At 5%, after 20 seconds it strikes twice as often.'],
   grow: ['Growth', 'grow', 'Each strike it makes in a fight makes all its next ones this much harder. A strike set off by an Echo counts too. It starts again in the next fight.'],
   grudge: ['Revenge', 'grudge', 'It strikes this much harder for each of your planets that has gone dark.'],
-  surge: ['Rally', 'surge', 'All your planets turn, and so strike, this much faster for each of them that has gone dark.'],
+  surge: ['Rally', 'surge', 'All your planets turn, and so strike, this much faster for each of them that has gone dark. Only while this planet is still lit.'],
   rage: ['Rage', 'rage', 'The more it is hurt, the harder it strikes: up to this much, just before it goes dark.'],
   health: ['Health', 'wall', 'How much a planet can take before it goes dark. In a fight, Armour is used up first. Late in the game strikes outgrow Health, so in a fight the Health on both sides counts several times over; the fight tells you how many. It comes back by itself between fights.'],
   strength: ['Strength', 'might', 'Your whole system in a fight, as one number: what all your strikes, Armour, Mending and Health come to together. Higher is better, but the right element can beat a higher number.'],
   beside: ['Beside', null, 'The next planet inward and the next one outward. Free rings in between do not matter.'],
-  home: ['At home', null, `On a ring of its own climate, hot, mild or cold, a planet earns ${Math.round(HOME * 100)}% more.`],
+  home: ['At home', null, `On a ring of its own climate, hot, mild or cold, a planet earns ${Math.round(HOME * 100)}% more. Terraforming adds to that.`],
 };
 export const key = (k, text) => `<span class="kw k-${k}" data-kw="${k}" tabindex="0">${text ?? KEYS[k][0]}</span>`;
 export const keyTip = (k) => `<b>${KEYS[k][1] ? icon(KEYS[k][1]) : ''}${KEYS[k][0]}</b><span>${KEYS[k][2]}</span>`;
@@ -53,7 +53,7 @@ const SHOW = { heat: 'burn', cold: 'armour', water: 'mending', light: 'charge', 
 export const effect = (k, v, card = false) => `<span class="fx ${k}">${icon(k, card ? KINDS[k].color : undefined)}${k === 'light' || k === 'shadow' ? '' : fmt(v) + ' '}${key(SHOW[k])}${k === 'light' || k === 'shadow' ? (v ? ' ' + v : '') : ''}</span>`;
 const a = (k) => `${/^[aeiou]/i.test(nameOf(k)) ? 'an' : 'a'} ${nameOf(k)} planet`;
 // The keywords that make one planet fight unlike others: which, how much in percent (null where there is no number), and what it does in a few words.
-const POWERS = { all: 'every strike hits all enemy planets', quick: 'it strikes that much faster', whirl: 'it strikes that much faster with every second', grow: 'every strike makes its next ones that much harder', grudge: 'it strikes that much harder for each of your planets that is dark', surge: 'all your planets strike that much faster for each one that is dark', rage: 'up to that much harder the more it is hurt' };
+const POWERS = { all: 'every strike hits all enemy planets', quick: 'it strikes that much faster', whirl: 'it strikes that much faster with every second', grow: 'every strike makes its next ones that much harder', grudge: 'it strikes that much harder for each of your planets that is dark', surge: 'all your planets strike that much faster for each one that is dark, while this one is lit', rage: 'up to that much harder the more it is hurt' };
 export const powersOf = (t) => (t.type === 'war' ? Object.keys(POWERS).filter((k) => t[k]).map((k) => ({ k, v: k === 'all' ? null : Math.round(t[k] * 100), told: POWERS[k] })) : []);
 const FORCE = '#ffc2ad';
 export const powerWord = ({ k, v }, card = false) => `<span class="fx pw">${icon(k, card ? FORCE : undefined)}${v == null ? '' : v + '% '}${key(k)}</span>`;

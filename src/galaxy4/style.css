@@ -275,3 +275,4 @@ body[data-rarity='rare'] #onward b { color: var(--rare); } body[data-rarity='leg
 #mysys.says small { max-width: 250px; white-space: normal; line-height: 1.25; color: var(--legend); } @media (max-aspect-ratio: 1/1) { #mysys.says { flex: 1 0 100%; } #mysys.says small { max-width: none; font-size: 13px; } }
 #film.loop #vids { scale: 1; transition: none; filter: none; } #film.loop #vids video { transition: opacity .6s; }
 @media (max-aspect-ratio: 1/1) { #film.loop #vids { bottom: var(--cut, 34%); -webkit-mask: none; mask: none; } }
+@media (min-aspect-ratio: 1/1) { #pop.heart { width: 520px; } }
