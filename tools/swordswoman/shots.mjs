@@ -1,0 +1,9 @@
+// Stills on one sheet.   node tools/swordswoman/shots.mjs out.jpg "stance@0:close,words@0.5:high" [w] [h] [cols] [free camera "x,y,z,tx,ty,tz,fov"]
+import { chromium } from 'playwright-core'; import { createServer } from 'vite'; import fs from 'fs';
+const [out, list, w = 640, h = 480, cols = 4, free] = process.argv.slice(2);
+const s = await createServer({ logLevel: 'error', server: { port: 0, hmr: false }, cacheDir: '/tmp/vite-' + process.pid, optimizeDeps: { noDiscovery: false } }); await s.listen(); const port = s.httpServer.address().port;
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage(); p.on('pageerror', (e) => console.log('ERROR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log(m.text()));
+await p.goto(`http://localhost:${port}/swordswoman.html?test`); await p.waitForSelector('body.ready', { timeout: 60000 });
+const url = await p.evaluate(([list, w, h, cols, free]) => { const J = list.split(','), c = document.createElement('canvas'), n = J.length; c.width = w * Math.min(cols, n); c.height = h * Math.ceil(n / cols); const g = c.getContext('2d'); g.font = '16px sans-serif'; g.fillStyle = '#fff';
+  J.forEach((j, i) => { const [m, r] = j.split('@'), [t, cam] = r.split(':'), H = window.__her; H.renderAt(m, +t, cam || 'close', w, h); if (free) { const f = free.split(',').map(Number), C = H.view.cam; C.position.set(f[0], f[1], f[2]); C.fov = f[6]; C.lookAt(f[3], f[4], f[5]); C.updateProjectionMatrix(); H.view.r.render(H.view.s, C); } g.drawImage(document.getElementById('c'), i % cols * w, Math.floor(i / cols) * h); g.fillText(j, i % cols * w + 8, Math.floor(i / cols) * h + 20); }); return c.toDataURL('image/jpeg', .9); }, [list, +w, +h, +cols, free]);
+fs.writeFileSync(out, Buffer.from(url.split(',')[1], 'base64')); await b.close(); await s.close(); process.exit(0);
