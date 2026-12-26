@@ -96,7 +96,7 @@ It was beaten, stood at 10 Strength six years later, and gained nothing in 29 ye
 - **You:** Six Prestige planets, Strength 192. The Orrery has 26,850 and grows by winning fights. The Heart is 12.6 years away.
 - **Within reach:** Zephyrine (rare, Energy and Prestige, Light): 7.7 years, 273 Energy; Nothing with more Prestige is known nearby.
 
-**You earn the most of all. What do you do with your place on the map, and with each 45 Energy, until year 90?**
+**Your Prestige income is high, your strength is not. What do you do with your place on the map, and with each 45 Energy, until year 90?**
 
 <details><summary>What the computer did</summary>
 
