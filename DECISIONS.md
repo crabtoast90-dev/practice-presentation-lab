@@ -492,7 +492,7 @@ Brian's notes "from watching Kelly playing the current build", as he wrote them.
 13. "He was able to capture Cyonsure without staying 5 years for the gate by using the "remind me when I can afford this" feature on it, it seems this does not respect the gate. Actually it seemed like it was going to let him buy it, but then didn't." *(Found: the purchase is refused without an open gate, as it should be, but the card offers to wait for the Energy anyway.)*
 14. "He was sitting at the Heart for a while but not getting progress on the Gate opening. He was there before turn 58, though his system was disabled when it became turn 58 as he had lost a fight beforehand." *(Found: nothing counts while the guards stand, and a system that lost a fight at the Heart has to leave and come back before it may try again. Both are the rules as designed; the game says neither.)*
 
-**What was made of them (2026-12-26, session 45; all of it *(my call)* unless it says otherwise):**
+**What was made of them (2026-12-26, session 46; all of it *(my call)* unless it says otherwise):**
 - The Heart: one sentence for the button of your system and one for its card, from the same place in the code, for each reason nothing happens there. They also stand in the prompt of year 58 when you are there.
 - "Go on, and pause when I have enough" and "You can afford" only come when Energy is the one thing missing, for every world.
 - Kelly's case is the rule, not a fault: a fight lost at the Heart before year 58 already shuts the gate to that system until it leaves; when the Heart opens the guards stand as well, and dark planets do not count. The rule was left as it is; the check plays the case.
@@ -576,3 +576,11 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - 2026-12-26: `?rivals=old` plays the rivals of the game he scored, with their old bonuses. A game saved before this change goes on with the old rivals *(my call)*.
 - 2026-12-26: A thought of the new rivals is spread over several steps of the clock, so the page hesitates less than it did with the old ones *(my call)*.
 - 2026-12-26: Brian on the rivals: "we want it to be strong off actually playing well, not getting artificial advantages over the player". Then: "lets add the late rule and give them the 20% share of the old bonuses for now". Fierce earns 7 to 22% more (was 17 to 55% for some hours, 35 to 110% before) and pays 95%. "Late" is for Fierce only and Tough stays as it was, since he asked for Fierce *(my call)*. Measured: the two are now about equally hard, for him to decide. A Fierce game begun this morning gets the new thinking when it is opened again.
+
+### Generated swordswoman (session of 2026-12-26)
+- 2026-12-26: The body is one skinned figure in fitted clothes; head, hands, sword and cape are generated apart and fastened to it *(my call)*. That is Meng To's separate parts, except that arms and legs are one skin, because a sleeve cut at the elbow opens a gap.
+- 2026-12-26: Three.js skeleton of our own, not Tripo's automatic one, so every joint can be measured and driven by the grip *(my call)*.
+- 2026-12-26: Clips start from a picture of her in our own stance, filmed with the page's own close camera, so a frame can be laid beside ours *(my call)*.
+- 2026-12-26: The pause after the video slash is a third of a second, not the clip's full second *(my call)*.
+- 2026-12-26: Taking a hit was added, since time and money were left. Three clips, the third used *(my call)*.
+- 2026-12-26: A and B were drawn at random and are not named anywhere Brian reads until he has scored.

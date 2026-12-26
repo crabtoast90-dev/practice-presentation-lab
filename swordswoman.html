@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Swordswoman: generated body, two ways to animate</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/swordswoman/style.css">
+</head>
+<body>
+<nav id="tabs" role="tablist"><button data-tab="moves" role="tab">Her moves</button><button data-tab="beside" role="tab">Beside the clip</button></nav>
+<main>
+  <div id="stage"><div id="ref" hidden><video id="clip" muted playsinline preload="auto"></video><span class="tag">Reference clip</span></div><div id="her"><canvas id="c"></canvas><span class="tag" id="now"></span></div></div>
+</main>
+<footer>
+  <div class="row" id="moves"></div>
+  <div class="row"><div class="set" id="cams"><button data-cam="high">High camera</button><button data-cam="close">Close camera</button></div><div class="set" id="speeds"><button data-speed="1">Full speed</button><button data-speed="0.25">Quarter speed</button></div></div>
+  <p id="hint"></p>
+  <p class="more"><a href="./swordswoman-first-try/index.html">Open the untouched first try</a> <a href="./swordswoman-hurt-first-try/index.html">First try of taking a hit</a></p>
+</footer>
+<div id="wait">Loading</div>
+<script type="module" src="./src/swordswoman/main.js"></script>
+</body>
+</html>

@@ -1187,6 +1187,36 @@ date | service | what | credits | running credits
 2026-12-25 | fal | Open galaxy 4, call 151: clip cyan-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.03 · fal ~$121.42
 2026-12-25 | fal | Open galaxy 4, call 152: still corvane-2 (google/nano-banana-3/edit) | $0.069 | this test $25.09 · fal ~$121.48
 2026-12-25 | fal | Open galaxy 4, call 153: clip corvane-2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.29 · fal ~$121.68
+2026-12-26 | fal | Swordswoman, call 1: concept picture (bytedance/seedream/v5/pro/text-to-image) | $0.135 | this test $0.14 · fal ~$121.82
+2026-12-26 | fal | Swordswoman, call 2: part picture body (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.20 · fal ~$121.88
+2026-12-26 | fal | Swordswoman, call 3: part picture cloak (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.27 · fal ~$121.95
+2026-12-26 | fal | Swordswoman, call 4: part picture fist (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.34 · fal ~$122.02
+2026-12-26 | fal | Swordswoman, call 5: part picture plate (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.41 · fal ~$122.09
+2026-12-26 | fal | Swordswoman, call 6: part picture sword (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.47 · fal ~$122.15
+2026-12-26 | fal | Swordswoman, call 7: part picture body2 (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.54 · fal ~$122.22
+2026-12-26 | fal | Swordswoman, call 8: part picture head2 (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.61 · fal ~$122.29
+2026-12-26 | fal | Swordswoman, call 9: part picture head-left (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.68 · fal ~$122.36
+2026-12-26 | fal | Swordswoman, call 10: part picture body-left (bytedance/seedream/v5/pro/edit) | $0.068 | this test $0.74 · fal ~$122.42
+2026-12-26 | fal | Swordswoman, call 11: 3D part sword (tripo3d/h3.5/image-to-3d) | $0.400 | this test $1.14 · fal ~$122.82
+2026-12-26 | fal | Swordswoman, call 12: part picture head-back (bytedance/seedream/v5/pro/edit) | $0.068 | this test $1.21 · fal ~$122.89
+2026-12-26 | fal | Swordswoman, call 13: part picture head-right (bytedance/seedream/v5/pro/edit) | $0.068 | this test $1.28 · fal ~$122.96
+2026-12-26 | fal | Swordswoman, call 14: 3D part cloak (tripo3d/h3.5/image-to-3d) | $0.400 | this test $1.68 · fal ~$123.36
+2026-12-26 | fal | Swordswoman, call 15: 3D part fist (tripo3d/h3.5/image-to-3d) | $0.400 | this test $2.08 · fal ~$123.76
+2026-12-26 | fal | Swordswoman, call 16: part picture body-back (bytedance/seedream/v5/pro/edit) | $0.068 | this test $2.15 · fal ~$123.83
+2026-12-26 | fal | Swordswoman, call 17: 3D part plate (tripo3d/h3.5/image-to-3d) | $0.400 | this test $2.54 · fal ~$124.23
+2026-12-26 | fal | Swordswoman, call 18: 3D part body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this test $3.20 · fal ~$124.88
+2026-12-26 | fal | Swordswoman, call 19: 3D part head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this test $3.85 · fal ~$125.53
+2026-12-26 | fal | Swordswoman, call 20: part picture cape-back (bytedance/seedream/v5/pro/edit) | $0.068 | this test $3.91 · fal ~$125.59
+2026-12-26 | fal | Swordswoman, call 21: part picture cape-front (bytedance/seedream/v5/pro/edit) | $0.068 | this test $3.98 · fal ~$125.66
+2026-12-26 | fal | Swordswoman, call 22: part picture cape-left (bytedance/seedream/v5/pro/edit) | $0.068 | this test $4.05 · fal ~$125.73
+2026-12-26 | fal | Swordswoman, call 23: 3D part cape (tripo3d/h3.5/image-to-3d) | $0.400 | this test $4.45 · fal ~$126.13
+2026-12-26 | fal | Swordswoman, call 24: reference clip: overhead slash (meta/muse-video-2/image-to-video) | $0.400 | this test $4.85 · fal ~$126.53
+2026-12-26 | fal | Swordswoman, call 25: reference clip: two-hit combo (meta/muse-video-2/image-to-video) | $0.400 | this test $5.25 · fal ~$126.93
+2026-12-26 | fal | Swordswoman, call 26: reference clip: taking a hit (meta/muse-video-2/image-to-video) | $0.400 | this test $5.65 · fal ~$127.33
+2026-12-26 | fal | Swordswoman, call 27: reference clip: taking a hit, take 2 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.05 · fal ~$127.73
+2026-12-26 | fal | Swordswoman, call 28: reference clip: taking a hit, take 3 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.45 · fal ~$128.13
+
+**The generated swordswoman (2026-12-26):** fal $6.45 of its own $15 cap, no call over $2; like the open galaxy it is only in the running figure beside each call.
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
