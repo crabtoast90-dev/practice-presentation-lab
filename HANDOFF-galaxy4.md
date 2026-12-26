@@ -39,3 +39,8 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Bonuses now: Tough 8 to 33%, pays 95%; Fierce 17 to 55%, pays 87%. On the same 240 maps a strong player wins 55% against the new Fierce rivals, 54% against the old.
   - Open: Brian picks one of the three sets of chances for the Heart; one game on Fierce for a fun score. Known and small: a rival on its way to the Heart starts out even with its planets dark; the old thinking (Calm) can wait for ever at a world somebody took.
   - Run the check in parts, two at a time (`--no-build --device= --part=`): all at once overloads a small machine and reports slow loads and cards off the screen that are not there.
+- **Two sizes of map (2026-12-26):**
+  - `SIZES` in `data.js`: `standard` only points at `MAP` and `DUST`; `large` brings its own. Read them through `R.sizeOf(G)`, never `MAP` directly. `G.size` is kept with a saved game; one without it is Standard. The page keeps the choice as `galaxy4.size`; `?size=large`.
+  - Standard may not change: `node scripts/galaxy4-same.mjs --old=<an older checkout>` compares whole games, `--part=sizes` of the check holds three maps by their sum. If Standard is ever changed on purpose, those sums have to be made anew.
+  - Maps side by side: `scripts/galaxy4-maps.mjs --maps=standard,large,rich,fifth,third --n=200 --out=<folder>` (200 games of one map take about 6 minutes on four cores; `--repeat` counts worlds that come again). `scripts/galaxy4-foes.mjs --size=large`, `npm run galaxy4-sim -- --size=large` (writes only its part of the balance).
+  - Open: Brian plays one game on Large (fun, commons at the end, did travelling feel long). Why it is this map: `DECISIONS.md`, "The Large map".

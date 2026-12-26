@@ -253,6 +253,8 @@ All of Kelly's notes on the third version and Brian's from watching, plus more w
 - [x] **I9. Clips on their own site:** in the public repository `planet-clips` with its own GitHub Pages site (Cloudflare's builds failed without a reason). This site went from 954 to 644 MB (Brian, 2026-12-25).
 - [x] **I10. The reveal ends on a card, own planets say all they do, straight through raiders it beats, a rival's yearly output, five years to open the gate of the Heart, short reveals for common worlds, hidden guards on unknown legendary worlds** (Brian, 2026-12-25).
 - [ ] **I8. Brian and Kelly score it:** fun and look, one decimal each.
+- [x] **I11. A second map size, Large** (2026-12-26): from the worlds that exist, found in simulated games; Standard unchanged. SHARED: `scripts/galaxy4-check.mjs` parts `sizes` and `large`.
+- [ ] **I12. Brian plays one game on Large:** fun, how many common worlds he ended with, whether travelling felt long.
 
 ## The grid fight's new look, Lightfast (Brian, 2026-12-25)
 Can a 3D game like this look good, with the same fight? Page `lightfast.html`; Tidewatch stays at `grid.html`.

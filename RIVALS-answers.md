@@ -132,6 +132,8 @@ Chance alone moves these by about 3 to 4 points. Both bonuses are about half of 
 
 **Why two commons cannot be reached.** In year 60 a game holds about 13 rare and legendary worlds besides the Heart (16 games counted), and the five systems have about 30 planets between them. If every one of those worlds were taken, 17 commons would be left, 3.4 for each system. The new rivals already hold 12 of the 13. Fewer commons need more good worlds on the map or a way to raise a planet's rarity.
 
+*(Corrected later on 2026-12-26: 13 is about what the systems hold in year 60. 18 lie open on the map by then; the rest are guarded, unknown to whoever could use them, or no gain to them. See `DECISIONS.md`, "The Large map".)*
+
 **Why the Energy stays.** They now earn more than the old rivals did, and from about year 75 every planet has its building, the good worlds are gone and prices have grown with everything they own. Energy in hand among equals: 860 in year 60, 1,800 in year 75, 3,800 in year 89. This is the game missing something to buy late, not the rivals missing a use for it.
 
 ### The three sets of chances for the Heart
