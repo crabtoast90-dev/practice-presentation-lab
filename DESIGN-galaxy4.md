@@ -1,0 +1,608 @@
+# Open Galaxy: the full design
+
+**What this is.** A complete description of the game as it stands in its fourth version, written as the reference for a master design conversation. It covers every rule, number and screen. The only thing left out is the list of single planets and their traits, which is in `PLANETS-galaxy4.md`.
+
+- **Play it:** https://crabtoast90-dev.github.io/practice-presentation-lab/galaxy-4.html
+- **Planets and traits:** `PLANETS-galaxy4.md` · **Three designs for the capital:** `DESIGN-capital-callings.md` · **Every decision and who made it:** `DECISIONS.md` · **Ideas and open questions:** `IDEAS.md`, all in the repository `crabtoast90-dev/practice-presentation-lab`
+- **State:** a browser prototype for laptop and phone, one player against four computer rivals. Version three was scored fun 4.7 and look 4.7 by Kelly. Version four has no scores yet.
+- Numbers and tables here are written from the game's own data by `node tools/galaxy4/design.mjs`.
+
+## Contents
+
+1. The game in one page
+2. What the design is trying to do
+3. The course of a game
+4. The clock
+5. The four resources
+6. Your system: rings, climate, people
+7. Planets, rarity and traits
+8. The five elements
+9. Two, four and six of a kind
+10. Moons
+11. Buildings
+12. The capital and its calling
+13. Technologies
+14. Prices
+15. The map and everything on it
+16. Probes
+17. Travel and chasing
+18. Raiders
+19. Fights
+20. Prestige at stake
+21. The Heart
+22. Rivals and difficulty
+23. The reveal
+24. Screens and controls
+25. Sound and music
+26. Replays: what differs from game to game
+27. Balance today
+28. Weak spots and open questions
+29. What was tried and removed
+30. Words of the game
+31. How it is made
+
+---
+
+## 1. The game in one page
+
+You are not an empire with borders. You are **one star with up to six planets, always travelling together** through a galaxy you share with four rivals who do the same. You send probes to find worlds, watch them revealed one by one, buy the ones that fit, and arrange them on six rings round your star.
+
+Every planet does two things: one trait **earns**, the other **fights**. Which ones you carry, on which ring and beside whom decides what your system is good at.
+
+After **90 years** whoever has the most **Prestige** wins. Planets earn it, and winning a fight takes a share of the loser's. A game takes about 40 minutes to an hour, because time stops whenever something needs you.
+
+The loop, over and over:
+
+1. A probe finds a light. Its colour says the element, nothing more.
+2. You reveal it: a short film with music for each trait. Is there another one coming?
+3. You decide whether it belongs in your build, and fly there.
+4. You buy it, choose its ring, and see at once what gets better and what gets worse.
+5. Your planets earn, grow people, get buildings and technologies.
+6. Somebody hunts you, or you hunt somebody.
+
+## 2. What the design is trying to do
+
+These are the aims the game has been steered by, most of them in Brian's own words.
+
+- **The next reveal is the reward.** "This should mean every reveal of a trait you are anticipating 'is there going to be another one?!?'". Rare and legendary worlds should feel different in kind: Phaedra's power, a planet that comes back from the dead, was a "holy shit that's OP" moment, and that is the bar for a legendary.
+- **You carry it all.** No colonies: "it really degrades the metaphor, at that point I'm effectively carrying around a hologram of the planet with me or something, and building on it doesn't make sense."
+- **Builds you grow into.** Traits, neighbours, sets, technologies and the capital should pull in one direction, so that two games end with two different systems.
+- **Growth you can read, not runaway multiplication.** Bonuses on a planet are added together. The old Relay was replaced because it was "by far the best late game building due to their muktiplicative nature".
+- **Time waits for the player.** Real time with pause: "I'm very bullish on the real time direction", and "I want the game to pause when my system reaches it's destination".
+- **Always say why.** Every number can be opened to show what makes it, and dragging a planet shows the result before you let go.
+- **The second half must stay worth playing.** Worlds hidden by dust, comets that grow, the Heart in year 58 and Prestige taken in fights all serve that.
+- **Surprises stay surprises.** Nothing on the map gives away an unknown legendary world unless there was a rumour about it.
+- **Common things are quick, special things take their time.** Commons are revealed without ceremony; rare and legendary worlds wait for your press on their last picture.
+
+## 3. The course of a game
+
+| Year | What happens |
+|---|---|
+| Before the start | Choose how hard the rivals are, one of three kinds of probe, and the first of your planets out of three common worlds of different elements and resources |
+| 0 | One planet, one person in it and one in the capital, 36 Energy, 2 probes (three with Pathfinders). You see everything within two jumps |
+| 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
+| 4, then every 6 years | One band of raiders leaves a camp in each sector |
+| 9 on | Comets, a new one every 1.7 years |
+| 22 | Your capital can take its calling |
+| 30, 46, 62 | Dust clears and shows 15, 10, 10 new worlds |
+| about 35 | Six planets: from now on a new one replaces an old one |
+| 58 | The Heart opens. If you lead, everybody now turns on you |
+| 90 | The end. Every 4 Energy left over count as 1 Prestige |
+
+The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, Great buildings, the calling, to year 60), **contesting** (the Heart and the leader, to the end). More than half of all Prestige is earned after year 60.
+
+## 4. The clock
+
+- One year lasts 8 seconds at normal speed. There are two faster speeds, twice and four times.
+- **Time runs only after you press Go on.** Orders can be given while it stands still.
+- It stops by itself when: your system arrives; a probe finds a world; you can afford a building; there is news of a legendary world; a technology is ready; dust clears; the Heart opens; a rival starts opening its gate; somebody hunts you or raiders are a jump away; a world you were waiting to afford can be paid for. The first four can be switched off in Help.
+- **Fights happen outside the years.** The galaxy stands still, the fight plays out in its own seconds, then the years go on. Fights between rivals are settled at once and only reported.
+- While something is asked, nothing runs. A fight is never interrupted by a question.
+- The game saves itself about once a year in the browser and continues where you left it, paused.
+
+## 5. The four resources
+
+| Resource | What it does | How it is used |
+|---|---|---|
+| **Energy** | Energy buys planets and buildings. | Piles up; you spend it |
+| **Food** | Food grows the population of your planets and your capital. Each person adds 10% to everything that place does. | Shared out at once; it never piles up |
+| **Science** | Science piles up. Each time it reaches the next mark, you choose one of three technologies. | Piles up to the next mark |
+| **Prestige** | Prestige is the score. The most after 90 years wins. | Only grows, except when you lose a fight |
+
+**How a planet's yearly output is worked out:**
+
+1. Take the number in its trait.
+2. Add up all percentages: people, at home, neighbours, conditions of its trait, sets. They are **added**, never multiplied with each other.
+3. A Foundry multiplies the result. Gardens and Observatories add their amount.
+4. **Technologies come last** and count on everything the place puts out, from whatever source. Two technologies also count on each other. (Brian: "It should apply to all output, all technologies with % bonuses should work this way".)
+
+Pointing at a resource at the top, or tapping it on a phone, lists every place that makes some and every reason with its own amount.
+
+## 6. Your system: rings, climate, people
+
+**Six rings**, from the star outwards. One planet to a ring.
+
+| Ring | Climate | Strikes a second in a fight |
+|---|---|---|
+| 1 (innermost) | Hot | 0.6 |
+| 2 | Hot | 0.54 |
+| 3 | Mild | 0.47 |
+| 4 | Mild | 0.42 |
+| 5 | Cold | 0.37 |
+| 6 (outermost) | Cold | 0.33 |
+
+- **At home:** a planet on a ring of its own climate earns 50% more.
+- **Inner planets strike more often. The outermost planet is hit first.** So a ring is a choice between earning, hitting and standing in front.
+- **Beside** means the next planet inward and the next one outward. Free rings in between do not matter.
+- Planets can be rearranged at any time outside a fight, free, by dragging. Before you let go, the page shows what you gain and lose, in numbers and in words: who helps whom now, who no longer does.
+
+**People.** Every planet and the capital have people. **Each person after the first adds 10%** to what the place earns, how hard it strikes and how much Health it has.
+
+- All Food of a year is shared evenly between the planets and the capital. You can favour one place: it gets half of everything and the others share the rest.
+- Every next person costs more Food:
+
+| Person number | Food for that one | What the place now has |
+|---|---|---|
+| 2 | 5 | +10% |
+| 5 | 17 | +40% |
+| 10 | 56 | +90% |
+| 15 | 112 | +140% |
+| 20 | 184 | +190% |
+
+- A world nobody has taken gains a person every 9 years by itself, so late worlds arrive already settled.
+
+## 7. Planets, rarity and traits
+
+There are **111 worlds**: 74 common, 21 rare, 16 legendary. Each has a name, a kind of place, a look of its own, a home climate and its traits. The same world never appears twice in one game.
+
+| Rarity | Traits | Price before it grows | Health |
+|---|---|---|---|
+| Common | one that earns, one that fights | 34 Energy | 150 |
+| Rare | the same, and one of the two is of rare strength | 70 Energy | 185 |
+| Legendary | one ordinary, one rare, and a **unique** one that changes a rule | 130 Energy | 235 |
+
+**Traits that earn** make one or two resources, and may add a condition: more beside a certain trait, from a number of people on, as the innermost or outermost planet, for each year with you (up to 100%), for each other planet of a kind; they may also help their neighbours or pay each time you win a fight.
+
+**Traits that fight** have one or two elements and a Strike, and may add: hits every enemy, more beside a certain trait, more while outermost, faster strikes, more Health, more for its neighbours, stronger the more it is hurt.
+
+**Traits that change during a fight** (about one world in six, so that a fight can turn): it grows with every strike it makes, it turns faster with every second, it strikes harder for each of your planets that has gone dark, or all your planets turn faster for each one lost.
+
+**Unique traits** each belong to one legendary world and change a rule: a planet that comes back in every fight, all planets counting as neighbours, Burn that never fades, births that pay. The Heart has two.
+
+**When a seventh world arrives** it takes the place of one you choose. It inherits that planet's building, its moon and its people if there were more. The old planet stays behind on the map with nothing on it, and anybody can take it.
+
+## 8. The five elements
+
+| Element | What a strike does besides its damage | Strikes compared with the average | How to beat it |
+|---|---|---|---|
+| **Fire** | Its strikes leave Burn: it keeps hurting, and armour does not stop it. | 107% | Goes through armour. Hit hard and fast before it adds up. |
+| **Ice** | Each strike puts Armour on your outermost planet, and hits harder for all the Armour you have. | 83% | Harder to hurt the longer it lasts. Burn goes straight through it. |
+| **Water** | Each strike mends your most hurt planet. Mending nobody needs goes into its next strike. | 100% | It outlasts you. A few big blows beat it, small ones do not. |
+| **Light** | Each strike charges the planets beside it: their next strike hits twice as hard. | 75% | One charged planet does most of the work. Put that one out. |
+| **Shadow** | Each strike makes the next planet inward strike again at once. | 106% | Many strikes, each of them small. Armour holds against it. |
+
+The numbers behind them:
+
+- **Burn:** 55% of a Fire hit stays as Burn. Every second 17% of the Burn hurts, through Armour, and 11% of it fades.
+- **Armour:** each strike puts up 1.25 times its strength on your outermost planet. Every Ice strike also hits harder by 5% of all Armour you have.
+- **Mending:** each strike mends your most hurt planet by 1.7 times its strength. 70% of what nobody needs goes into its next strike.
+- **Charge:** a charged planet's next strike hits twice as hard, then the Charge is gone.
+- **Echo:** the next planet inward strikes at once, at 67% of its strength, with everything its own element does.
+- A planet with two elements does both, and its Strike is the average of the two.
+
+## 9. Two, four and six of a kind
+
+The planets you carry are counted by trait, elements and resources alike. A planet with two elements counts for both. The counters stand beside your rings. Two and four are common goals; six means every planet you have.
+
+| Trait | Two | Four | Six |
+|---|---|---|---|
+| **Fire** | Burn is 75% stronger | All your planets leave Burn | Burn you leave on one enemy planet spreads to all the others, at 50% |
+| **Ice** | 75% more Armour | Armour counts double in your strikes | The Armour you put up goes on every one of your planets, at 50% |
+| **Water** | Mending is 75% stronger | Mending reaches all your planets | All your Mending also hits the enemy, at 35% |
+| **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | A Charge lasts for two strikes instead of one |
+| **Shadow** | Shadow planets strike 30% harder | Echoes reach two planets inward | Echoes reach every planet inward |
+| **Energy** | 40% more Energy | Everything costs 15% less | Everything costs 35% less |
+| **Food** | 40% more Food | Each person adds 16% instead of 10% | Each person adds 20% |
+| **Science** | 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
+| **Prestige** | 40% more Prestige | 150% more on top | 100% more on top of that |
+
+Planets that are dark do not count.
+
+## 10. Moons
+
+A moon carries one element. Hung on a planet, it lets that planet fight with that element **as well**, and counts towards the sets. Once hung it stays there; hanging another one on the same planet gives you the first back. Moons lie loose on the map (4 in each sector), and one kind of raider camp holds one.
+
+## 11. Buildings
+
+One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
+
+| Building | What it does | Great |
+|---|---|---|
+| **Foundry** | This planet earns 35% more, on top of everything | It earns 55% more on top of everything, and the planets beside it 30% more |
+| **Gardens** | +5 Food a year | +14 Food a year |
+| **Observatory** | +6 Science a year | +16 Science a year |
+| **Arsenal** | This planet strikes 70% harder | It strikes 125% harder, and hits every enemy planet |
+| **Bastion** | It has two and a half times as much Health | It has four times as much Health, and the planets beside it 40% more |
+| **Relay** | The planets beside it lend it 30% of their Strength | All your other planets lend it 18% of their Strength |
+
+- A building can be torn down for nothing back, to make room for another.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend 30% of their own Strength, or all others 18% to a Great one. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+
+## 12. The capital and its calling
+
+The capital is your star. It cannot be attacked, does not fight, and makes a little of everything each year: 4 Energy, 3 Food, 2.5 Science, 2 Prestige. It has people like a planet.
+
+**In year 22** it takes one calling, for good. It can then be raised four times, for 130, 300, 600, 1100 Energy. Every calling pays by the people living in the capital.
+
+| Calling | For each person in the capital, level 1 to 5 |
+|---|---|
+| **Exchange** | 0.8, 1.5, 2.4, 3.6, 5.2 Energy a year |
+| **Granary** | 0.8, 1.5, 2.4, 3.6, 5.2 Food a year |
+| **Academy** | 0.7, 1.3, 2.1, 3.1, 4.5 Science a year |
+| **Court** | 0.6, 1.1, 1.8, 2.7, 4 Prestige a year |
+| **War Council** | 2%, 4%, 7%, 11%, 16% more Strike on all planets |
+| **Citadel** | 2.5%, 5%, 8.5%, 13%, 19% more Health on all planets |
+
+**Known problem.** Brian: "Right now the system is simple and the correct choice is usually to take the resource you have the least generation of, which is the opposite of what we want from a specialization system". Three designs that answer it are written in `DESIGN-capital-callings.md`: The Seventh Planet (rewards what you have), The Furnace (what you earn), The Charter (what you do). None is built.
+
+## 13. Technologies
+
+- Science piles up. The first mark is 18, and each next one is 35% further: 18, 24, 33, 60, 109, 268, 660 for the first, second, third, fifth, seventh, tenth and thirteenth.
+- At each mark you choose **one of three**. With four Science planets, one of four; with six, a second one from the same choice comes along.
+- The more of a trait you carry, the likelier its technologies are offered. Never two of the same trait at once, and never two of the general fighting ones.
+- Strong ones appear after your third technology.
+- A choice can be left open; Science goes on piling up.
+- **The dividing line:** a technology makes something you do stronger; only legendary worlds break rules.
+
+| Technology | Belongs to | When | What it does |
+|---|---|---|---|
+| **Kindling** | Fire | early | Your Burn is 50% stronger |
+| **Wildfire** | Fire | early | Fire planets strike 25% more often |
+| **Flashover** | Fire | strong | When an enemy planet goes dark, its Burn jumps to the next one, twice as strong |
+| **Tempered Ice** | Ice | early | You put up 50% more Armour |
+| **Glacier Plates** | Ice | early | Every planet starts a fight with Armour worth 25% of its Health |
+| **Shatter** | Ice | strong | Your Armour counts for twice as much in your Ice strikes |
+| **Deep Wells** | Water | early | Your mending is 50% stronger |
+| **Undertow** | Water | early | Water planets strike 25% more often |
+| **Flood** | Water | strong | All your mending also goes into your next strike |
+| **Great Lenses** | Light | early | Light planets strike 25% more often |
+| **Focus** | Light | early | Charged strikes hit 40% harder |
+| **First Light** | Light | strong | All your planets start a fight charged, and Light planets strike 40% harder |
+| **Resonance** | Shadow | early | Echoed strikes hit 25% harder |
+| **Nightfall** | Shadow | early | Shadow planets strike 25% more often |
+| **Chorus** | Shadow | strong | Every echo happens twice |
+| **Star Collectors** | Energy | early | You earn 35% more Energy |
+| **Bulk Orders** | Energy | early | Buildings cost 30% less |
+| **The Long Loan** | Energy | strong | A quarter of the Energy you earn comes as Prestige as well |
+| **Irrigation** | Food | early | You earn 35% more Food |
+| **Settlers** | Food | early | Every world you take arrives with 4 more people |
+| **Metropolis** | Food | strong | Every place with 10 people or more does 20% more |
+| **Shared Archives** | Science | early | You earn 35% more Science |
+| **Survey Corps** | Science | early | Each world you reveal brings Science, more every year |
+| **Applied Theory** | Science | strong | You earn 2% more of everything for each technology you have |
+| **Famous Skies** | Prestige | early | You earn 35% more Prestige |
+| **Heralds** | Prestige | early | Winning a fight brings Prestige, more every year |
+| **Monuments** | Prestige | strong | Every Great building brings 6 Prestige a year |
+| **Hardened Crust** | any system | early | All your planets have 30% more Health |
+| **Siege Craft** | any system | early | All your planets strike 25% harder |
+| **Slingshot** | any system | strong | In a fight all your planets turn and strike 4% faster with every second |
+| **Ambush** | any system | strong | For the first 6 seconds of a fight you strike twice as often |
+| **Star Drive** | any system | early | Your system travels 40% faster |
+| **Shining Capital** | any system | early | Your capital makes 60% more |
+| **Terraforming** | any system | strong | Planets at home earn 100% more instead of 50% |
+| **Arcologies** | any system | strong | You earn 20% more of everything |
+
+## 14. Prices
+
+- Common world 34, rare 70, legendary 130, building 48, making it Great 115.
+- **Everything you own makes the next thing dearer:** each planet, building and Great building raises all these prices by 12%, on top of each other. With six planets, six buildings and three Great ones, a common world costs 166 Energy and a Great building 562.
+- The capital's calling does not grow dearer with what you own.
+- Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
+- If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
+
+## 15. The map and everything on it
+
+A round map of **211 places** joined by lanes that never cross: the Heart in the middle and five equal sectors of 42, one for each system, so nobody starts better.
+
+| In each sector | How many | What it is |
+|---|---|---|
+| Home | 1 | Where that system starts |
+| Common worlds | 10 | Two of them lie next to the home and differ in element and resource |
+| Rare worlds | 2 | At least two jumps from any home |
+| Legendary world | 1 | At least four jumps away, guarded. In three or four sectors there are rumours of it |
+| One more world | 1 | Of the five on the map one is legendary, two are rare, two common. Nobody ever speaks of it |
+| Raider camps | 5 | Each of the five holds something else |
+| Loose moons | 4 | Your system picks one up by passing |
+| Wrecks | 4 | Energy: 12 to 24, doubled by year 30, tripled by year 60. By passing |
+| Beacons | 3 | A clue to a legendary world, read by a probe or your system |
+| Empty places | 11 | Where comets can stop |
+
+- **What you see:** places within 2 jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
+- **Dust** hides 7 worlds of each sector until year 30, 46, 62, never the two beside a home. The map says when a cloud clears.
+- **Comets** come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. The first probe or system to get there takes what they carry: Energy (16 + 1.5 for each year of the game), Science (12 + 1.2 for each year of the game) or Prestige (10 + 1.6 for each year of the game).
+- **Rumours.** Three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
+
+## 16. Probes
+
+Probes are fast, free and cannot be lost. They look; they take nothing and never fight. You choose their kind once, before the game.
+
+| Kind | What it is | In detail |
+|---|---|---|
+| **Pathfinders** | Three of them, and they explore by themselves | Three probes instead of two. They find unknown worlds, beacons and comets on their own, and you never give them an order. |
+| **Leapers** | They fly straight, off the lanes | Any place in a straight line, 15% faster, and they see one place further. They wait for your orders. |
+| **Prospectors** | They bring something home | Every world they reveal pays Energy, more each year, and comets they catch give 40% more. They wait for your orders. |
+
+- A probe flies 30 units a year, your system 14. The map is 306 units across.
+- Prospectors get 5 + 0.35 for each year of the game Energy for each world a probe reveals.
+- Pathfinders cannot be ordered about. That is the price for a third probe and no work.
+- The other kinds take orders from the map, several in a row if you like, and fly as near as they can to a spot in the dark.
+
+## 17. Travel and chasing
+
+- All five systems can be seen on the map at all times.
+- Your system flies along the lanes, at once when told, several stops in a row if you like. Passing a moon, a wreck or a comet is enough to take it.
+- It flies **straight through raiders it would beat** in a trial fight and goes round those it would lose to. A detour of more than a year is announced.
+- **Chasing** a rival or a band of raiders: your system then flies 30% faster than the quicker of the two, so it always catches up, and works out where to meet them. The fight starts as soon as it is near.
+- After a fight the two who fought leave each other alone for 6 years, and cannot start a chase on each other. Nobody else is bound by that.
+- **Known problem, left alone for now:** chasing somebody is the fastest way to cross the map. Three solutions are in `IDEAS.md`.
+
+## 18. Raiders
+
+Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice), Bloom (Water), Lamps (Light), Husks (Shadow). They start with one or two planets and gain one every 24 years, up to six.
+
+**How strong they are.** Trial fights find the strength at which they would be an even match for the **middle one** of the five systems, and they get a share of it. So growing strong pays, and falling behind is dangerous.
+
+| Who | Share of an even fight | What beating them gives |
+|---|---|---|
+| Bands on the move | anything from 35% to 125% | Energy (14 + 0.7 for each year of the game) and one resource (8 + 0.5 for each year of the game) |
+| Camps | about 55% | the same Energy and 10 more, and what the camp holds |
+| Guards of a legendary world | about 72%, one planet more | the way to that world |
+| Guards of the Heart | about 72%, one planet more | the way to the gate |
+
+**What the five camps of a sector hold,** a different one of six things each, shown before you attack: a moon; Energy (26 + 1.5 for each year of the game); Science (14 + 1.1 for each year of the game); Prestige (12 + 1.3 for each year of the game); people for your capital (2, later 5); the places of 3 unknown worlds.
+
+**Bands** go for the nearest system within 42 units. If they win they steal 20% of your Energy, and raiders then leave you alone for about four years. You can attack any raiders at any time. After losing to guards you can stay beside them without being attacked again until you say so.
+
+## 19. Fights
+
+**You prepare a fight; you do not steer it.** Rings, neighbours, moons, buildings and technologies decide. You watch it, at normal or double speed, pause it, or skip to the end.
+
+1. Every planet turns on its ring and strikes each time it comes round; inner ones more often.
+2. A strike hits the enemy's **outermost** planet, unless it hits every enemy. Then each takes less, but at least 40%.
+3. Armour goes first, then Health. Burn ignores Armour.
+4. A planet without Health goes **dark**: it neither fights nor counts for anything.
+5. Whoever has no planet left loses. After 16 seconds every hit grows harder by 10% a second; after 40 seconds whoever has more of their Health left wins.
+
+- **Health counts several times over in late fights,** the same for both sides, so that a fight still lasts about 15 seconds when strikes have outgrown Health. The page says how many times.
+- **Afterwards:** the winner's dark planets return after 0.8 years, the loser's after 3.5, both with half their Health. Planets mend 25% of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
+- **The winner gets** 14 Energy, 6 more for each planet put out, and part of the loser's Prestige.
+- **The forecast.** Before any fight a trial is run three times: as things stand, and with either side hitting a third harder. Only what comes out the same three times is called certain; otherwise "It could go either way". It also says what hurts you most and what would answer it.
+- **After it,** you see who did how much damage, what else each planet put up, what fell first and why.
+
+**Strength** is one number for a whole system: all strikes, Armour, Mending and Health together, with everything planets do for each other. Higher is better, but the right element can beat a higher number.
+
+## 20. Prestige at stake
+
+Losing to a rival costs 20% of all your Prestige, and the winner gets it. If you are ahead it costs more: 6% more for each time you have as much again as the others on average, up to 35%. Both amounts stand on a rival's card before you attack.
+
+This is the main way back for whoever trails, and the reason to be strong when you lead. Raiders never take Prestige.
+
+## 21. The Heart
+
+The world in the middle, **Cynosure**, is the greatest there is: all four resources, all five elements, and two unique traits. Everybody knows it is there from the start.
+
+1. It opens in **year 58**, under guard.
+2. Somebody beats the guard.
+3. That system has to **stay 5 years** to open the gate. Everyone is told at once. (Brian: "so other players have some time to react and try and contest you taking it".)
+4. Leaving, or losing a fight there, throws the count away. Who lost there has to leave before trying again. One system at a time.
+5. With the gate open it can be bought, at the price of a legendary world.
+
+## 22. Rivals and difficulty
+
+**The Vanth, The Orrery, The Cael, The Ninefold.** Each sets out with a favourite element and a favourite resource and judges worlds by them. They play by the same rules, see only what they have explored, and are readable: their card shows their planets, yearly output, technologies, calling, what they are building towards, where they are flying and how a fight would go.
+
+How they think, about three times a year:
+
+- What a resource is worth to them shifts over the game: Energy, Food and Science early, Prestige and strength late.
+- They try out every planet, ring, building, technology and calling in their head and take the best for its price.
+- They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight and the Prestige they would win.
+- From year 58 on they would rather bring the leader down than fight each other. If that is you, the game says so.
+- Seven in ten want the Heart badly; the others only if it is handy. Whoever opens its gate is worth a long trip to them.
+
+| Difficulty | They pay | They earn more than you would, from the start to year 60 |
+|---|---|---|
+| **Calm**, "Room to look around" | 110% of your prices | 0% to 10% |
+| **Tough**, "They keep up with you" | 90% of your prices | 15% to 60% |
+| **Fierce**, "They mean to win" | 75% of your prices | 35% to 110% |
+
+**Known problem.** Brian on the hardest level: the bonuses "slingshot them so far ahead on economy/prestige that the only way to win is as a player is to get a stronger combat build and run around fighting them". It stays because it can be won, and because the rivals need to play better before the bonuses can shrink.
+
+## 23. The reveal
+
+The heart of the game's appeal, and the most worked on part.
+
+**Common worlds:** the planet turns in the light, one film of one of its traits passes by, and the card is there after about 7 seconds. No darkening, no flash, no press needed.
+
+**Rare worlds:** two films, the rare trait last. **Legendary worlds:** a film for every trait, the unique one last. The Heart has four.
+
+- Every reveal opens the same way whatever the rarity. Each trait lands on a beat of the music: the first after about ten seconds, each further one about seven seconds later. Then a breath: is there another?
+- **The dark, the held breath and the flash come once,** before the last trait of a rare or legendary world.
+- The rarity of the world is said only after the last landing. Then the picture stays until you press.
+- **The card** at the end: the globe, name, rarity, home climate, every trait with its numbers and what makes it rare, price, and where it would fit in your system.
+- A legendary world you had clues about gets one more moment on the map before it starts: everything goes dark except a light over the place.
+- Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
+- **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
+
+There are 161 films; only the Heart has none of its own and borrows four. Rare and unique traits have one of their own; common traits may share (Brian: "I think common traits sharing art is totally fine").
+
+## 24. Screens and controls
+
+**The map** fills the screen. **Top:** the year and four speed buttons, the four resources with stock and yearly output, the four rivals with their Prestige, and buttons for finding your system, the log, help and sound. **Bottom:** your six rings as a board, with planets, people, buildings, moons, yearly output, Strike and Health, lines showing who helps whom, the set counters, the capital, Strength and Health. **Above the board:** your probes, your system and Go on.
+
+- **A place on the map** opens a card that says what it is, what a probe could do there and what your system could do, with the years it takes and, for a world, the Energy you will have on arrival. On the map a white arrowhead marks what a probe can do and a gold star what needs your system.
+- **A planet of yours** opens its card: traits, what each number is made of, buildings, favouring it with Food, its moon, its reveal.
+- **A rival's name** opens their board under the top line, with the forecast and the chase.
+- **Capturing** puts the new world in your hand: choose a ring, see the change, confirm.
+- **The log** keeps everything that happened with its amounts, and a press takes you to the place.
+- **Tips** come one at a time, the first time each thing matters, beside the thing itself.
+- **Keys:** Space stops and starts, F changes the speed, 1 to 3 pick up a probe or your system, Shift queues, L opens the log, Escape puts things down. A right click sends the system.
+- **On a phone:** taps and drags do everything; the board fits the width, set counters have a row of their own, and long panels scroll.
+
+**The ending:** who won and by how much, a podium, a graph of everybody's Prestige with up to six numbered turning points, where your own Prestige came from, your final system, your greatest finds and a few totals.
+
+## 25. Sound and music
+
+- Each element has reveal music of its own, each pair of elements a richer one with two leading voices, and the Heart its own: sixteen pieces. They are built in parts so that every landing falls on a beat, whatever the number of traits.
+- The map has a quiet background, and small sounds for arriving, finding, building and warnings. Every kind of strike has its own sound in a fight.
+
+## 26. Replays: what differs from game to game
+
+- **71 worlds lie on the map,** and five more are where the systems start, out of 111. The browser remembers what you saw in earlier games and puts those worlds last.
+- The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
+- Rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
+- **The Heart is always the same world.**
+
+## 27. Balance today
+
+Whole games between five automatic players. Nobody among them plays as well as a person, so this shows the shape, not the fun.
+
+Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, each preferring one element and one resource, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+
+| Element | Wins its game (a fifth is even) | Prestige at the end |
+|---|---|---|
+| Fire | 14% | 5045 |
+| Ice | 16% | 5401 |
+| Water | 26% | 5924 |
+| Light | 19% | 5149 |
+| Shadow | 25% | 5191 |
+
+| Resource | Wins its game (a fifth is even) | Prestige at the end |
+|---|---|---|
+| Energy | 27% | 5766 |
+| Food | 20% | 5313 |
+| Science | 23% | 5367 |
+| Prestige | 9% | 4851 |
+
+| Fights between systems: row beats column | Fire | Ice | Water | Light | Shadow |
+|---|---|---|---|---|---|
+| Fire | - | 58% | 42% | 45% | 41% |
+| Ice | 42% | - | 33% | 45% | 42% |
+| Water | 58% | 67% | - | 48% | 59% |
+| Light | 55% | 55% | 52% | - | 43% |
+| Shadow | 59% | 58% | 41% | 57% | - |
+
+| Way of playing (first player) | Wins |
+|---|---|
+| Prefers its own two traits | 24% |
+| Takes the best of everything | 13% |
+| Every planet on its own climate, nothing else matters | 10% |
+| Never moves a planet | 20% |
+| Hardly cares for strength | 13% |
+| Lives for fights | 25% |
+| Its own two traits, with Leapers | 25% |
+| Its own two traits, with Prospectors | 38% |
+
+| Measure | Now |
+|---|---|
+| First fight of the first player, middle game | year 12 |
+| First fight between two systems, middle game | year 23 |
+| Fights of the first player in a game | 17.2 |
+| Of those, lost to raiders | 2% |
+| Fights between systems in a game | 17.7 |
+| Seconds a fight lasts, before year 30, to 60, after | 16, 13, 11 |
+| Map unseen at the end | 1% |
+| Worlds the first player knows at the end | 56 |
+| Leader at year 60 wins | 45% |
+| First beats second by (middle game) | 1.6 times |
+| Loser of the first big fight wins (a fifth is even) | 5% |
+| Orbit full (six planets) | year 35 |
+| Worlds taken, and after year 60 | 8.1, 1.9 |
+| Leader at year 45 wins (a fifth is even) | 35% |
+| Places seen by the first player at years 30, 45, 60, 75 | 73%, 83%, 90%, 93% |
+| Worlds the first player knows at years 30, 45, 60, 75 | 25%, 43%, 59%, 74% |
+| Worlds its probes and system find after year 45 | 24.7 |
+| Comets the first player catches | 11.6 |
+| Its fights after year 60 | 6.3 |
+| Share of all Prestige earned after year 60 | 58% |
+| The Heart is taken | in 91% of games, year 73 in the middle game |
+| Callings of the capitals | Exchange 154, War Council 95, Granary 67, Court 42, Academy 42 |
+| Times a capital is raised, all five together | 10.9 |
+| What raider camps gave, in a game | moon 1.1, energy 1.2, prestige 1.1, maps 1.0, science 0.8, people 0.9 |
+| Buildings standing | Foundry 44%, Gardens 28%, Observatory 15%, Arsenal 6%, Relay 5%, Bastion 1% |
+| Technologies most chosen | Flashover 3.8, Applied Theory 3.4, Heralds 3.2, Bulk Orders 3.0, Settlers 2.9, Survey Corps 2.9 |
+| Least chosen | Hardened Crust 0.1, Siege Craft 0.1, Ambush 0.4, Slingshot 0.8, Glacier Plates 1.1, Tempered Ice 1.3 |
+| Energy left over | 1716 |
+
+| Year | Energy | Food | Science | Prestige | Strength | Planets | Buildings | Technologies | People in a place | Energy in hand |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10 | 15 | 14 | 11 | 9 | 31 | 2.9 | 1 | 2 | 3 | 50 |
+| 20 | 23 | 30 | 18 | 18 | 77 | 4.3 | 2 | 5 | 5 | 74 |
+| 30 | 38 | 42 | 28 | 33 | 230 | 5.0 | 4 | 7 | 7 | 124 |
+| 45 | 59 | 62 | 41 | 57 | 601 | 5.7 | 6 | 10 | 9 | 205 |
+| 60 | 71 | 73 | 50 | 73 | 1069 | 5.9 | 8 | 12 | 11 | 355 |
+| 75 | 87 | 94 | 59 | 105 | 2831 | 6.0 | 9 | 13 | 13 | 903 |
+| 89 | 99 | 101 | 63 | 140 | 5463 | 6.0 | 10 | 14 | 14 | 1613 |
+
+## 28. Weak spots and open questions
+
+**Known weak spots**
+
+- The capital's calling rewards filling a hole (section 12).
+- The hardest level lives from bonuses, not from cleverness (section 22).
+- Rivals end with a pile of Energy they found no use for. A person often does too, once everything is built.
+- The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
+- A build for Prestige wins least often.
+- Chasing is the fastest way to travel (section 17).
+
+**Open questions**
+
+- **Should planets keep fixed identities, or be made anew each game?** Fixed ones give "very strong identity and thematic resonance for the Legendary/unique bonuses especially", but it "reduces game to game variance pretty meaningfully". On the table: a larger library (about 300 worlds), wholly random planets, or a middle way in which legendary worlds stay fixed and the others roll one of their traits.
+- Which of the three designs should replace the callings?
+- Do buildings earn their place at all, next to planets, people and technologies?
+
+**Ideas waiting**
+
+- **Elite raider camps:** "Elite raider camps with large resource rewards. Tougher fights to leverage your combat power on".
+- **Combined sets:** "like having 2 water and 2 fire means you also get 2 Steam, etc.."
+- **Stranger worlds:** a few rare and legendary ones that show nothing from Earth; the power does what the picture shows.
+- Another world at the Heart each game; legendary worlds that answer each other; a capital that can be besieged late; rivals that talk and offer peace; a second job for probes.
+
+## 29. What was tried and removed
+
+Worth knowing before suggesting them again.
+
+- **Colonies left behind on the map.** They break the picture of one travelling system.
+- **Supply, Prosperity and three buildings on a planet** (version one). Too many small decisions.
+- **Breaking away from a losing fight.** Removed: "lets just remove Break Away as a mechanic for now".
+- **Cheaper prices for whoever trails.** Removed on his word; the leader at year 60 now wins more often.
+- **The Relay that made other planets strike.** It multiplied.
+- **Pathfinders you could also steer.** They now fly alone and are three.
+- **A symbol for the guards of unknown legendary worlds, element signs over the reveal, and the ceremony for common worlds.** They gave surprises away or stood in the way of the art.
+
+## 30. Words of the game
+
+| Word | Meaning |
+|---|---|
+| System | A star with its planets, yours or a rival's |
+| Capital | The star itself: earns, has people, takes a calling, cannot be attacked |
+| Ring | One of six places for a planet |
+| At home | On a ring of its own climate |
+| Beside | The next planet inward or outward |
+| Dark | Out of Health: earns nothing, does not fight, comes back by itself |
+| Strike | How hard one hit lands |
+| Health | What a planet can take before it goes dark |
+| Strength | A whole system in a fight, as one number |
+| Reveal | Finding out what a world is |
+| Capture | Buying a revealed world for your system |
+| Calling | What the capital specializes in |
+| Great | A building raised to its second and last level |
+| The gate | The 5 years somebody has to hold the Heart before it can be bought |
+
+## 31. How it is made
+
+- A web page; nothing to install. It saves in the browser. No accounts, no server, no other players.
+- The films live in a public repository of their own, `planet-clips`, with its own site.
+- Films and planet pictures were made with paid image and video models, about $25 for this version. Music and most sounds are composed in our own code.
+- The rules hold no picture, so whole games can be simulated: `npm run galaxy4-sim` writes `BALANCE-galaxy4.md`. An automatic check plays parts of games on laptop and phone before anything goes live.
+- For whoever builds on it: `HANDOFF-galaxy4.md`.

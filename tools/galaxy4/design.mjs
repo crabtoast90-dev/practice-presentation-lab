@@ -1,0 +1,465 @@
+// Writes DESIGN-galaxy4.md: the whole design of the fourth open galaxy in plain words. Numbers and tables come from the game's own data, so run it again after a change: node tools/galaxy4/design.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
+import * as D from '../../src/galaxy4/data.js';
+import { TECHS } from '../../src/galaxy4/tech.js';
+import { WORLDS } from '../../src/galaxy4/worlds.js';
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS } = D;
+const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
+const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
+const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
+const bal = readFileSync('BALANCE-galaxy4.md', 'utf8').split('\n').slice(2).join('\n').trim();
+const people = [2, 5, 10, 15, 20].map((n) => row(n, Math.round(POP.cost[0] + POP.cost[1] * (n - 1) ** POP.cost[2]), `+${Math.round((n - 1) * POP.each * 100)}%`)).join('\n');
+const tech = (k) => TECHS.filter((t) => t.tag === k).map((t) => row(`**${t.name}**`, t.tag ? (KINDS[t.tag] ?? RES[t.tag]).name : 'any system', t.tier === 2 ? 'strong' : 'early', t.line)).join('\n');
+const md = `# Open Galaxy: the full design
+
+**What this is.** A complete description of the game as it stands in its fourth version, written as the reference for a master design conversation. It covers every rule, number and screen. The only thing left out is the list of single planets and their traits, which is in \`PLANETS-galaxy4.md\`.
+
+- **Play it:** https://crabtoast90-dev.github.io/practice-presentation-lab/galaxy-4.html
+- **Planets and traits:** \`PLANETS-galaxy4.md\` · **Three designs for the capital:** \`DESIGN-capital-callings.md\` · **Every decision and who made it:** \`DECISIONS.md\` · **Ideas and open questions:** \`IDEAS.md\`, all in the repository \`crabtoast90-dev/practice-presentation-lab\`
+- **State:** a browser prototype for laptop and phone, one player against four computer rivals. Version three was scored fun 4.7 and look 4.7 by Kelly. Version four has no scores yet.
+- Numbers and tables here are written from the game's own data by \`node tools/galaxy4/design.mjs\`.
+
+## Contents
+
+1. The game in one page
+2. What the design is trying to do
+3. The course of a game
+4. The clock
+5. The four resources
+6. Your system: rings, climate, people
+7. Planets, rarity and traits
+8. The five elements
+9. Two, four and six of a kind
+10. Moons
+11. Buildings
+12. The capital and its calling
+13. Technologies
+14. Prices
+15. The map and everything on it
+16. Probes
+17. Travel and chasing
+18. Raiders
+19. Fights
+20. Prestige at stake
+21. The Heart
+22. Rivals and difficulty
+23. The reveal
+24. Screens and controls
+25. Sound and music
+26. Replays: what differs from game to game
+27. Balance today
+28. Weak spots and open questions
+29. What was tried and removed
+30. Words of the game
+31. How it is made
+
+---
+
+## 1. The game in one page
+
+You are not an empire with borders. You are **one star with up to six planets, always travelling together** through a galaxy you share with four rivals who do the same. You send probes to find worlds, watch them revealed one by one, buy the ones that fit, and arrange them on six rings round your star.
+
+Every planet does two things: one trait **earns**, the other **fights**. Which ones you carry, on which ring and beside whom decides what your system is good at.
+
+After **${TIME.years} years** whoever has the most **Prestige** wins. Planets earn it, and winning a fight takes a share of the loser's. A game takes about 40 minutes to an hour, because time stops whenever something needs you.
+
+The loop, over and over:
+
+1. A probe finds a light. Its colour says the element, nothing more.
+2. You reveal it: a short film with music for each trait. Is there another one coming?
+3. You decide whether it belongs in your build, and fly there.
+4. You buy it, choose its ring, and see at once what gets better and what gets worse.
+5. Your planets earn, grow people, get buildings and technologies.
+6. Somebody hunts you, or you hunt somebody.
+
+## 2. What the design is trying to do
+
+These are the aims the game has been steered by, most of them in Brian's own words.
+
+- **The next reveal is the reward.** "This should mean every reveal of a trait you are anticipating 'is there going to be another one?!?'". Rare and legendary worlds should feel different in kind: Phaedra's power, a planet that comes back from the dead, was a "holy shit that's OP" moment, and that is the bar for a legendary.
+- **You carry it all.** No colonies: "it really degrades the metaphor, at that point I'm effectively carrying around a hologram of the planet with me or something, and building on it doesn't make sense."
+- **Builds you grow into.** Traits, neighbours, sets, technologies and the capital should pull in one direction, so that two games end with two different systems.
+- **Growth you can read, not runaway multiplication.** Bonuses on a planet are added together. The old Relay was replaced because it was "by far the best late game building due to their muktiplicative nature".
+- **Time waits for the player.** Real time with pause: "I'm very bullish on the real time direction", and "I want the game to pause when my system reaches it's destination".
+- **Always say why.** Every number can be opened to show what makes it, and dragging a planet shows the result before you let go.
+- **The second half must stay worth playing.** Worlds hidden by dust, comets that grow, the Heart in year ${TIME.heart} and Prestige taken in fights all serve that.
+- **Surprises stay surprises.** Nothing on the map gives away an unknown legendary world unless there was a rumour about it.
+- **Common things are quick, special things take their time.** Commons are revealed without ceremony; rare and legendary worlds wait for your press on their last picture.
+
+## 3. The course of a game
+
+| Year | What happens |
+|---|---|
+| Before the start | Choose how hard the rivals are, one of three kinds of probe, and the first of your planets out of three common worlds of different elements and resources |
+| 0 | One planet, one person in it and one in the capital, ${PRICE.start} Energy, ${TRAVEL.probes} probes (three with Pathfinders). You see everything within two jumps |
+| 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
+| ${RAID.from}, then every ${RAID.every} years | One band of raiders leaves a camp in each sector |
+| ${COMET.from} on | Comets, a new one every ${COMET.every} years |
+| ${CALL.from} | Your capital can take its calling |
+| ${DUST.map((d) => d.year).join(', ')} | Dust clears and shows ${DUST.map((d) => 5 * ((d.common ?? 0) + (d.rare ?? 0) + (d.hidden ?? 0))).join(', ')} new worlds |
+| about 35 | Six planets: from now on a new one replaces an old one |
+| ${TIME.heart} | The Heart opens. If you lead, everybody now turns on you |
+| ${TIME.years} | The end. Every 4 Energy left over count as 1 Prestige |
+
+The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, Great buildings, the calling, to year 60), **contesting** (the Heart and the leader, to the end). More than half of all Prestige is earned after year 60.
+
+## 4. The clock
+
+- One year lasts ${1 / TIME.second} seconds at normal speed. There are two faster speeds, twice and four times.
+- **Time runs only after you press Go on.** Orders can be given while it stands still.
+- It stops by itself when: your system arrives; a probe finds a world; you can afford a building; there is news of a legendary world; a technology is ready; dust clears; the Heart opens; a rival starts opening its gate; somebody hunts you or raiders are a jump away; a world you were waiting to afford can be paid for. The first four can be switched off in Help.
+- **Fights happen outside the years.** The galaxy stands still, the fight plays out in its own seconds, then the years go on. Fights between rivals are settled at once and only reported.
+- While something is asked, nothing runs. A fight is never interrupted by a question.
+- The game saves itself about once a year in the browser and continues where you left it, paused.
+
+## 5. The four resources
+
+${head('Resource', 'What it does', 'How it is used')}
+${row('**Energy**', RES.energy.line, 'Piles up; you spend it')}
+${row('**Food**', RES.food.line, 'Shared out at once; it never piles up')}
+${row('**Science**', RES.science.line, 'Piles up to the next mark')}
+${row('**Prestige**', RES.prestige.line, 'Only grows, except when you lose a fight')}
+
+**How a planet's yearly output is worked out:**
+
+1. Take the number in its trait.
+2. Add up all percentages: people, at home, neighbours, conditions of its trait, sets. They are **added**, never multiplied with each other.
+3. A Foundry multiplies the result. Gardens and Observatories add their amount.
+4. **Technologies come last** and count on everything the place puts out, from whatever source. Two technologies also count on each other. (Brian: "It should apply to all output, all technologies with % bonuses should work this way".)
+
+Pointing at a resource at the top, or tapping it on a phone, lists every place that makes some and every reason with its own amount.
+
+## 6. Your system: rings, climate, people
+
+**Six rings**, from the star outwards. One planet to a ring.
+
+${head('Ring', 'Climate', 'Strikes a second in a fight')}
+${RINGS.map((r, i) => row(i + 1 + (i === 0 ? ' (innermost)' : i === 5 ? ' (outermost)' : ''), D.ZONES[r.zone].name, r.strike)).join('\n')}
+
+- **At home:** a planet on a ring of its own climate earns ${pc(HOME)} more.
+- **Inner planets strike more often. The outermost planet is hit first.** So a ring is a choice between earning, hitting and standing in front.
+- **Beside** means the next planet inward and the next one outward. Free rings in between do not matter.
+- Planets can be rearranged at any time outside a fight, free, by dragging. Before you let go, the page shows what you gain and lose, in numbers and in words: who helps whom now, who no longer does.
+
+**People.** Every planet and the capital have people. **Each person after the first adds ${pc(POP.each)}** to what the place earns, how hard it strikes and how much Health it has.
+
+- All Food of a year is shared evenly between the planets and the capital. You can favour one place: it gets half of everything and the others share the rest.
+- Every next person costs more Food:
+
+${head('Person number', 'Food for that one', 'What the place now has')}
+${people}
+
+- A world nobody has taken gains a person every ${POP.wild} years by itself, so late worlds arrive already settled.
+
+## 7. Planets, rarity and traits
+
+There are **${WORLDS.length} worlds**: ${N('common')} common, ${N('rare')} rare, ${N('legendary')} legendary. Each has a name, a kind of place, a look of its own, a home climate and its traits. The same world never appears twice in one game.
+
+${head('Rarity', 'Traits', 'Price before it grows', 'Health')}
+${row('Common', 'one that earns, one that fights', PRICE.common + ' Energy', HULL.common)}
+${row('Rare', 'the same, and one of the two is of rare strength', PRICE.rare + ' Energy', HULL.rare)}
+${row('Legendary', 'one ordinary, one rare, and a **unique** one that changes a rule', PRICE.legendary + ' Energy', HULL.legendary)}
+
+**Traits that earn** make one or two resources, and may add a condition: more beside a certain trait, from a number of people on, as the innermost or outermost planet, for each year with you (up to 100%), for each other planet of a kind; they may also help their neighbours or pay each time you win a fight.
+
+**Traits that fight** have one or two elements and a Strike, and may add: hits every enemy, more beside a certain trait, more while outermost, faster strikes, more Health, more for its neighbours, stronger the more it is hurt.
+
+**Traits that change during a fight** (about one world in six, so that a fight can turn): it grows with every strike it makes, it turns faster with every second, it strikes harder for each of your planets that has gone dark, or all your planets turn faster for each one lost.
+
+**Unique traits** each belong to one legendary world and change a rule: a planet that comes back in every fight, all planets counting as neighbours, Burn that never fades, births that pay. The Heart has two.
+
+**When a seventh world arrives** it takes the place of one you choose. It inherits that planet's building, its moon and its people if there were more. The old planet stays behind on the map with nothing on it, and anybody can take it.
+
+## 8. The five elements
+
+${head('Element', 'What a strike does besides its damage', 'Strikes compared with the average', 'How to beat it')}
+${Object.entries(KINDS).map(([k, v]) => row(`**${v.name}**`, v.line, pc(v.strike), BUILDS[k])).join('\n')}
+
+The numbers behind them:
+
+- **Burn:** ${pc(BURN.leave)} of a Fire hit stays as Burn. Every second ${pc(BURN.tick)} of the Burn hurts, through Armour, and ${pc(BURN.fade)} of it fades.
+- **Armour:** each strike puts up ${ARMOUR.put} times its strength on your outermost planet. Every Ice strike also hits harder by ${pc(ARMOUR.hit)} of all Armour you have.
+- **Mending:** each strike mends your most hurt planet by ${MEND.put} times its strength. ${pc(MEND.over)} of what nobody needs goes into its next strike.
+- **Charge:** a charged planet's next strike hits ${CHARGE === 2 ? 'twice' : CHARGE + ' times'} as hard, then the Charge is gone.
+- **Echo:** the next planet inward strikes at once, at ${pc(ECHO)} of its strength, with everything its own element does.
+- A planet with two elements does both, and its Strike is the average of the two.
+
+## 9. Two, four and six of a kind
+
+The planets you carry are counted by trait, elements and resources alike. A planet with two elements counts for both. The counters stand beside your rings. Two and four are common goals; six means every planet you have.
+
+${head('Trait', 'Two', 'Four', 'Six')}
+${Object.entries(SETS).map(([k, v]) => row(`**${(KINDS[k] ?? RES[k]).name}**`, ...v)).join('\n')}
+
+Planets that are dark do not count.
+
+## 10. Moons
+
+A moon carries one element. Hung on a planet, it lets that planet fight with that element **as well**, and counts towards the sets. Once hung it stays there; hanging another one on the same planet gives you the first back. Moons lie loose on the map (${MAP.moons} in each sector), and one kind of raider camp holds one.
+
+## 11. Buildings
+
+One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
+
+${head('Building', 'What it does', 'Great')}
+${Object.values(BUILD).map((b) => row(`**${b.name}**`, b.short, b.great)).join('\n')}
+
+- A building can be torn down for nothing back, to make room for another.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend ${pc(RELAY[0])} of their own Strength, or all others ${pc(RELAY[1])} to a Great one. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+
+## 12. The capital and its calling
+
+The capital is your star. It cannot be attacked, does not fight, and makes a little of everything each year: ${Object.entries(HUB).map(([k, v]) => `${v} ${RES[k].name}`).join(', ')}. It has people like a planet.
+
+**In year ${CALL.from}** it takes one calling, for good. It can then be raised four times, for ${CALL.cost.slice(1).join(', ')} Energy. Every calling pays by the people living in the capital.
+
+${head('Calling', 'For each person in the capital, level 1 to 5')}
+${Object.values(CALLINGS).map((c) => row(`**${c.name}**`, `${c.side === 'war' ? c.per.map(pc).join(', ') : c.per.join(', ')} ${c.res === 'strike' ? 'more Strike on all planets' : c.res === 'wall' ? 'more Health on all planets' : `${RES[c.res].name} a year`}`)).join('\n')}
+
+**Known problem.** Brian: "Right now the system is simple and the correct choice is usually to take the resource you have the least generation of, which is the opposite of what we want from a specialization system". Three designs that answer it are written in \`DESIGN-capital-callings.md\`: The Seventh Planet (rewards what you have), The Furnace (what you earn), The Charter (what you do). None is built.
+
+## 13. Technologies
+
+- Science piles up. The first mark is ${TECH.first}, and each next one is ${pc(TECH.more - 1)} further: ${[0, 1, 2, 4, 6, 9, 12].map((n) => Math.round(TECH.first * TECH.more ** n)).join(', ')} for the first, second, third, fifth, seventh, tenth and thirteenth.
+- At each mark you choose **one of three**. With four Science planets, one of four; with six, a second one from the same choice comes along.
+- The more of a trait you carry, the likelier its technologies are offered. Never two of the same trait at once, and never two of the general fighting ones.
+- Strong ones appear after your third technology.
+- A choice can be left open; Science goes on piling up.
+- **The dividing line:** a technology makes something you do stronger; only legendary worlds break rules.
+
+${head('Technology', 'Belongs to', 'When', 'What it does')}
+${[...Object.keys(KINDS), ...Object.keys(RES), null].map(tech).join('\n')}
+
+## 14. Prices
+
+- Common world ${PRICE.common}, rare ${PRICE.rare}, legendary ${PRICE.legendary}, building ${PRICE.build}, making it Great ${PRICE.great}.
+- **Everything you own makes the next thing dearer:** each planet, building and Great building raises all these prices by ${pc(PRICE.more - 1)}, on top of each other. With six planets, six buildings and three Great ones, a common world costs ${Math.round(PRICE.common * PRICE.more ** 14)} Energy and a Great building ${Math.round(PRICE.great * PRICE.more ** 14)}.
+- The capital's calling does not grow dearer with what you own.
+- Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
+- If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
+
+## 15. The map and everything on it
+
+A round map of **${1 + 5 * per} places** joined by lanes that never cross: the Heart in the middle and five equal sectors of ${per}, one for each system, so nobody starts better.
+
+${head('In each sector', 'How many', 'What it is')}
+${row('Home', 1, 'Where that system starts')}
+${row('Common worlds', S.common, 'Two of them lie next to the home and differ in element and resource')}
+${row('Rare worlds', S.rare, 'At least two jumps from any home')}
+${row('Legendary world', 1, 'At least four jumps away, guarded. In three or four sectors there are rumours of it')}
+${row('One more world', 1, 'Of the five on the map one is legendary, two are rare, two common. Nobody ever speaks of it')}
+${row('Raider camps', MAP.camps, 'Each of the five holds something else')}
+${row('Loose moons', MAP.moons, 'Your system picks one up by passing')}
+${row('Wrecks', MAP.wrecks, `Energy: ${MAP.wreck.join(' to ')}, doubled by year 30, tripled by year 60. By passing`)}
+${row('Beacons', MAP.beacons, 'A clue to a legendary world, read by a probe or your system')}
+${row('Empty places', per - 1 - S.common - S.rare - 2 - MAP.camps - MAP.moons - MAP.wrecks - MAP.beacons, 'Where comets can stop')}
+
+- **What you see:** places within ${TRAVEL.see} jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
+- **Dust** hides ${DUST.reduce((a, d) => a + (d.common ?? 0) + (d.rare ?? 0) + (d.hidden ?? 0), 0)} worlds of each sector until year ${DUST.map((d) => d.year).join(', ')}, never the two beside a home. The map says when a cloud clears.
+- **Comets** come from year ${COMET.from} on, one every ${COMET.every} years, at most ${COMET.most} at a time, and stay ${COMET.life} years. The first probe or system to get there takes what they carry: Energy (${up(COMET.gives.energy)}), Science (${up(COMET.gives.science)}) or Prestige (${up(COMET.gives.prestige)}).
+- **Rumours.** Three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
+
+## 16. Probes
+
+Probes are fast, free and cannot be lost. They look; they take nothing and never fight. You choose their kind once, before the game.
+
+${head('Kind', 'What it is', 'In detail')}
+${Object.values(PROBES).map((p) => row(`**${p.name}**`, p.line, p.more)).join('\n')}
+
+- A probe flies ${TRAVEL.probe} units a year, your system ${TRAVEL.speed}. The map is ${MAP.size * 2} units across.
+- Prospectors get ${up(PROBES.mine.pay)} Energy for each world a probe reveals.
+- Pathfinders cannot be ordered about. That is the price for a third probe and no work.
+- The other kinds take orders from the map, several in a row if you like, and fly as near as they can to a spot in the dark.
+
+## 17. Travel and chasing
+
+- All five systems can be seen on the map at all times.
+- Your system flies along the lanes, at once when told, several stops in a row if you like. Passing a moon, a wreck or a comet is enough to take it.
+- It flies **straight through raiders it would beat** in a trial fight and goes round those it would lose to. A detour of more than a year is announced.
+- **Chasing** a rival or a band of raiders: your system then flies 30% faster than the quicker of the two, so it always catches up, and works out where to meet them. The fight starts as soon as it is near.
+- After a fight the two who fought leave each other alone for ${FIGHT.truce} years, and cannot start a chase on each other. Nobody else is bound by that.
+- **Known problem, left alone for now:** chasing somebody is the fastest way to cross the map. Three solutions are in \`IDEAS.md\`.
+
+## 18. Raiders
+
+Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice), Bloom (Water), Lamps (Light), Husks (Shadow). They start with one or two planets and gain one every ${RAID.size[1]} years, up to six.
+
+**How strong they are.** Trial fights find the strength at which they would be an even match for the **middle one** of the five systems, and they get a share of it. So growing strong pays, and falling behind is dangerous.
+
+${head('Who', 'Share of an even fight', 'What beating them gives')}
+${row('Bands on the move', `anything from ${pc(RAID.match.roam[0])} to ${pc(RAID.match.roam[0] + RAID.match.roam[1])}`, `Energy (${up(RAID.prize)}) and one resource (${up(LOOSE)})`)}
+${row('Camps', `about ${pc(RAID.match.camp)}`, 'the same Energy and 10 more, and what the camp holds')}
+${row('Guards of a legendary world', `about ${pc(RAID.match.legend)}, one planet more`, 'the way to that world')}
+${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, 'the way to the gate')}
+
+**What the five camps of a sector hold,** a different one of six things each, shown before you attack: a moon; Energy (${up(LOOT.energy)}); Science (${up(LOOT.science)}); Prestige (${up(LOOT.prestige)}); people for your capital (${LOOT.people[0]}, later ${at(LOOT.people, 80)}); the places of ${LOOT.maps[0]} unknown worlds.
+
+**Bands** go for the nearest system within ${RAID.eyes} units. If they win they steal ${pc(RAID.theft)} of your Energy, and raiders then leave you alone for about four years. You can attack any raiders at any time. After losing to guards you can stay beside them without being attacked again until you say so.
+
+## 19. Fights
+
+**You prepare a fight; you do not steer it.** Rings, neighbours, moons, buildings and technologies decide. You watch it, at normal or double speed, pause it, or skip to the end.
+
+1. Every planet turns on its ring and strikes each time it comes round; inner ones more often.
+2. A strike hits the enemy's **outermost** planet, unless it hits every enemy. Then each takes less, but at least ${pc(.4)}.
+3. Armour goes first, then Health. Burn ignores Armour.
+4. A planet without Health goes **dark**: it neither fights nor counts for anything.
+5. Whoever has no planet left loses. After ${FIGHT.tireFrom} seconds every hit grows harder by ${pc(FIGHT.tire)} a second; after ${FIGHT.longest} seconds whoever has more of their Health left wins.
+
+- **Health counts several times over in late fights,** the same for both sides, so that a fight still lasts about ${FIGHT.pace} seconds when strikes have outgrown Health. The page says how many times.
+- **Afterwards:** the winner's dark planets return after ${FIGHT.won} years, the loser's after ${FIGHT.dark}, both with half their Health. Planets mend ${pc(HULL.mend)} of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
+- **The winner gets** ${FIGHT.spoils} Energy, ${FIGHT.each} more for each planet put out, and part of the loser's Prestige.
+- **The forecast.** Before any fight a trial is run three times: as things stand, and with either side hitting a third harder. Only what comes out the same three times is called certain; otherwise "It could go either way". It also says what hurts you most and what would answer it.
+- **After it,** you see who did how much damage, what else each planet put up, what fell first and why.
+
+**Strength** is one number for a whole system: all strikes, Armour, Mending and Health together, with everything planets do for each other. Higher is better, but the right element can beat a higher number.
+
+## 20. Prestige at stake
+
+Losing to a rival costs ${pc(FIGHT.share)} of all your Prestige, and the winner gets it. If you are ahead it costs more: ${pc(FIGHT.more)} more for each time you have as much again as the others on average, up to ${pc(FIGHT.top)}. Both amounts stand on a rival's card before you attack.
+
+This is the main way back for whoever trails, and the reason to be strong when you lead. Raiders never take Prestige.
+
+## 21. The Heart
+
+The world in the middle, **Cynosure**, is the greatest there is: all four resources, all five elements, and two unique traits. Everybody knows it is there from the start.
+
+1. It opens in **year ${TIME.heart}**, under guard.
+2. Somebody beats the guard.
+3. That system has to **stay ${TIME.gate} years** to open the gate. Everyone is told at once. (Brian: "so other players have some time to react and try and contest you taking it".)
+4. Leaving, or losing a fight there, throws the count away. Who lost there has to leave before trying again. One system at a time.
+5. With the gate open it can be bought, at the price of a legendary world.
+
+## 22. Rivals and difficulty
+
+**${RIVALS.map((r) => r.name).join(', ')}.** Each sets out with a favourite element and a favourite resource and judges worlds by them. They play by the same rules, see only what they have explored, and are readable: their card shows their planets, yearly output, technologies, calling, what they are building towards, where they are flying and how a fight would go.
+
+How they think, about three times a year:
+
+- What a resource is worth to them shifts over the game: Energy, Food and Science early, Prestige and strength late.
+- They try out every planet, ring, building, technology and calling in their head and take the best for its price.
+- They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight and the Prestige they would win.
+- From year 58 on they would rather bring the leader down than fight each other. If that is you, the game says so.
+- Seven in ten want the Heart badly; the others only if it is handy. Whoever opens its gate is worth a long trip to them.
+
+${head('Difficulty', 'They pay', 'They earn more than you would, from the start to year 60')}
+${Object.values(FOES).map((f) => row(`**${f.name}**, "${f.line}"`, `${pc(f.ease)} of your prices`, `${pc(f.boost[0])} to ${pc(f.boost[1])}`)).join('\n')}
+
+**Known problem.** Brian on the hardest level: the bonuses "slingshot them so far ahead on economy/prestige that the only way to win is as a player is to get a stronger combat build and run around fighting them". It stays because it can be won, and because the rivals need to play better before the bonuses can shrink.
+
+## 23. The reveal
+
+The heart of the game's appeal, and the most worked on part.
+
+**Common worlds:** the planet turns in the light, one film of one of its traits passes by, and the card is there after about 7 seconds. No darkening, no flash, no press needed.
+
+**Rare worlds:** two films, the rare trait last. **Legendary worlds:** a film for every trait, the unique one last. The Heart has four.
+
+- Every reveal opens the same way whatever the rarity. Each trait lands on a beat of the music: the first after about ten seconds, each further one about seven seconds later. Then a breath: is there another?
+- **The dark, the held breath and the flash come once,** before the last trait of a rare or legendary world.
+- The rarity of the world is said only after the last landing. Then the picture stays until you press.
+- **The card** at the end: the globe, name, rarity, home climate, every trait with its numbers and what makes it rare, price, and where it would fit in your system.
+- A legendary world you had clues about gets one more moment on the map before it starts: everything goes dark except a light over the place.
+- Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
+- **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
+
+There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} films; only the Heart has none of its own and borrows four. Rare and unique traits have one of their own; common traits may share (Brian: "I think common traits sharing art is totally fine").
+
+## 24. Screens and controls
+
+**The map** fills the screen. **Top:** the year and four speed buttons, the four resources with stock and yearly output, the four rivals with their Prestige, and buttons for finding your system, the log, help and sound. **Bottom:** your six rings as a board, with planets, people, buildings, moons, yearly output, Strike and Health, lines showing who helps whom, the set counters, the capital, Strength and Health. **Above the board:** your probes, your system and Go on.
+
+- **A place on the map** opens a card that says what it is, what a probe could do there and what your system could do, with the years it takes and, for a world, the Energy you will have on arrival. On the map a white arrowhead marks what a probe can do and a gold star what needs your system.
+- **A planet of yours** opens its card: traits, what each number is made of, buildings, favouring it with Food, its moon, its reveal.
+- **A rival's name** opens their board under the top line, with the forecast and the chase.
+- **Capturing** puts the new world in your hand: choose a ring, see the change, confirm.
+- **The log** keeps everything that happened with its amounts, and a press takes you to the place.
+- **Tips** come one at a time, the first time each thing matters, beside the thing itself.
+- **Keys:** Space stops and starts, F changes the speed, 1 to 3 pick up a probe or your system, Shift queues, L opens the log, Escape puts things down. A right click sends the system.
+- **On a phone:** taps and drags do everything; the board fits the width, set counters have a row of their own, and long panels scroll.
+
+**The ending:** who won and by how much, a podium, a graph of everybody's Prestige with up to six numbered turning points, where your own Prestige came from, your final system, your greatest finds and a few totals.
+
+## 25. Sound and music
+
+- Each element has reveal music of its own, each pair of elements a richer one with two leading voices, and the Heart its own: sixteen pieces. They are built in parts so that every landing falls on a beat, whatever the number of traits.
+- The map has a quiet background, and small sounds for arriving, finding, building and warnings. Every kind of strike has its own sound in a fight.
+
+## 26. Replays: what differs from game to game
+
+- **${71} worlds lie on the map,** and five more are where the systems start, out of ${WORLDS.length}. The browser remembers what you saw in earlier games and puts those worlds last.
+- The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
+- Rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
+- **The Heart is always the same world.**
+
+## 27. Balance today
+
+Whole games between five automatic players. Nobody among them plays as well as a person, so this shows the shape, not the fun.
+
+${bal}
+
+## 28. Weak spots and open questions
+
+**Known weak spots**
+
+- The capital's calling rewards filling a hole (section 12).
+- The hardest level lives from bonuses, not from cleverness (section 22).
+- Rivals end with a pile of Energy they found no use for. A person often does too, once everything is built.
+- The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
+- A build for Prestige wins least often.
+- Chasing is the fastest way to travel (section 17).
+
+**Open questions**
+
+- **Should planets keep fixed identities, or be made anew each game?** Fixed ones give "very strong identity and thematic resonance for the Legendary/unique bonuses especially", but it "reduces game to game variance pretty meaningfully". On the table: a larger library (about 300 worlds), wholly random planets, or a middle way in which legendary worlds stay fixed and the others roll one of their traits.
+- Which of the three designs should replace the callings?
+- Do buildings earn their place at all, next to planets, people and technologies?
+
+**Ideas waiting**
+
+- **Elite raider camps:** "Elite raider camps with large resource rewards. Tougher fights to leverage your combat power on".
+- **Raising a planet's rarity:** "Have a rare way to increase a planets rarity, no new clips required, but set effects for upgrading a planet to match now being Rare or Legendary (can't upgrade a legendary)". One rank up would be enough.
+- **Combined sets:** "like having 2 water and 2 fire means you also get 2 Steam, etc.."
+- **Stranger worlds:** a few rare and legendary ones that show nothing from Earth; the power does what the picture shows.
+- Another world at the Heart each game; legendary worlds that answer each other; a capital that can be besieged late; rivals that talk and offer peace; a second job for probes.
+
+## 29. What was tried and removed
+
+Worth knowing before suggesting them again.
+
+- **Colonies left behind on the map.** They break the picture of one travelling system.
+- **Supply, Prosperity and three buildings on a planet** (version one). Too many small decisions.
+- **Breaking away from a losing fight.** Removed: "lets just remove Break Away as a mechanic for now".
+- **Cheaper prices for whoever trails.** Removed on his word; the leader at year 60 now wins more often.
+- **The Relay that made other planets strike.** It multiplied.
+- **Pathfinders you could also steer.** They now fly alone and are three.
+- **A symbol for the guards of unknown legendary worlds, element signs over the reveal, and the ceremony for common worlds.** They gave surprises away or stood in the way of the art.
+
+## 30. Words of the game
+
+${head('Word', 'Meaning')}
+${row('System', 'A star with its planets, yours or a rival\'s')}
+${row('Capital', 'The star itself: earns, has people, takes a calling, cannot be attacked')}
+${row('Ring', 'One of six places for a planet')}
+${row('At home', 'On a ring of its own climate')}
+${row('Beside', 'The next planet inward or outward')}
+${row('Dark', 'Out of Health: earns nothing, does not fight, comes back by itself')}
+${row('Strike', 'How hard one hit lands')}
+${row('Health', 'What a planet can take before it goes dark')}
+${row('Strength', 'A whole system in a fight, as one number')}
+${row('Reveal', 'Finding out what a world is')}
+${row('Capture', 'Buying a revealed world for your system')}
+${row('Calling', 'What the capital specializes in')}
+${row('Great', 'A building raised to its second and last level')}
+${row('The gate', `The ${TIME.gate} years somebody has to hold the Heart before it can be bought`)}
+
+## 31. How it is made
+
+- A web page; nothing to install. It saves in the browser. No accounts, no server, no other players.
+- The films live in a public repository of their own, \`planet-clips\`, with its own site.
+- Films and planet pictures were made with paid image and video models, about $25 for this version. Music and most sounds are composed in our own code.
+- The rules hold no picture, so whole games can be simulated: \`npm run galaxy4-sim\` writes \`BALANCE-galaxy4.md\`. An automatic check plays parts of games on laptop and phone before anything goes live.
+- For whoever builds on it: \`HANDOFF-galaxy4.md\`.
+`;
+writeFileSync('DESIGN-galaxy4.md', md); console.log(md.length, 'letters');

@@ -22,8 +22,9 @@ export function gainOf(G, s, id, w, st) { // what taking a world would add, and 
   for (let r = 0; r < 6; r++) { const there = s.rings[r]; if (!full && there) continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const v = value(as(s, m), w) - base; if (!best || v > best.v) best = { v, at: r, swap: full }; } if (!best) return { v: 0 }; best.v *= liking(st, s.build, id); return best;
 }
 export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
-export function think(G, B) {
-  if (G.over || G.fight || G.t < B.next) return; B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
+export function think(G, B) { if (G.over || G.fight || G.t < B.next) return; R.thinking(true); try { mull(G, B); } finally { R.thinking(false); } }
+function mull(G, B) {
+  B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
   if (s.offer) R.learn(G, i, bestTech(s, w));
   for (const p of s.probes) if (p.at != null && !p.path.length) R.scout(G, i, p, own?.el);
   if (G.t >= CALL.from && !s.call) R.setCall(G, i, bestCall(s, w, G.rnd()));
@@ -47,6 +48,6 @@ export function think(G, B) {
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
 }
 const sure = new WeakMap(); // how a fight for a place would go is worked out once every three years
-function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 3) return q.v > need; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
-function beats1(G, s, x) { let r = G.raiders.find((q) => q.guard === x.id), made = false; if (!r) { r = R.raider(G, x.id, x.guardK ?? .85, x.id, (x.guardK ?? 0) > 1 ? 1 : 0, s); made = true; } const m = trial(s, r, { dt: .16 }).margin; if (made) G.raiders.splice(G.raiders.indexOf(r), 1); return m; }
+function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
+const beats1 = (G, s, x) => trial(s, R.guardOf(G, x), { dt: .16 }).margin; // against the guards that stand there, or a stand-in of the same kind, made once a year for everybody
 export { planet };

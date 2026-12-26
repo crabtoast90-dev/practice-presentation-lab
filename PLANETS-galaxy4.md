@@ -2,7 +2,7 @@
 
 Written from the game's own data by `node tools/galaxy4/content.mjs`; run it again after a change. The rules behind the words (Strike, Burn, home rings, people, sets) are in `DESIGN-galaxy4.md`.
 
-**111 worlds:** 74 common, 21 rare, 16 legendary. A single game holds 71 of them. Home climates: 34 hot, 43 mild, 34 cold.
+**111 worlds:** 74 common, 21 rare, 16 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 34 hot, 43 mild, 34 cold.
 
 - Every world has one trait that **earns** and one that **fights**. A legendary world also has a **unique** trait that changes a rule and that no other world has.
 - Common worlds have two ordinary traits. A rare world has one trait of rare strength, a legendary world has a rare trait and its unique one.

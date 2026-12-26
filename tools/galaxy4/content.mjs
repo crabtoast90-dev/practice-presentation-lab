@@ -12,7 +12,7 @@ writeFileSync(new URL('../../PLANETS-galaxy4.md', import.meta.url), `# Every pla
 
 Written from the game's own data by \`node tools/galaxy4/content.mjs\`; run it again after a change. The rules behind the words (Strike, Burn, home rings, people, sets) are in \`DESIGN-galaxy4.md\`.
 
-**${WORLDS.length} worlds:** ${n('common')} common, ${n('rare')} rare, ${n('legendary')} legendary. A single game holds 71 of them. Home climates: ${climates}.
+**${WORLDS.length} worlds:** ${n('common')} common, ${n('rare')} rare, ${n('legendary')} legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: ${climates}.
 
 - Every world has one trait that **earns** and one that **fights**. A legendary world also has a **unique** trait that changes a rule and that no other world has.
 - Common worlds have two ordinary traits. A rare world has one trait of rare strength, a legendary world has a rare trait and its unique one.

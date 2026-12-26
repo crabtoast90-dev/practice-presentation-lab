@@ -14,8 +14,6 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - The bug behind most of Brian's reports: the truce after a fight also stopped fights a player asked for, and a raider band that had left its camp was no place on the map. Both have a check (`--part=orders`).
 - Names: a new world called Scoria clashed with a set of the same name, so it shows as Fumara.
 - Tools that open the page must not run while files are edited (the page reloads); use a second port.
-- Thin: `public/` is close to the 1 GB the site may hold.
-- Thin: about 1,400 Energy is left over at the end of computer-played games; the Bastion is hardly built; Light wins least (9% of its games) although it fights as well as the others.
 - 2026-12-25, after Brian's playtest notes: Pathfinders take no orders and are three (`PROBES.path.count`, `flyAlone()`); `wish` in `game.js` stops the years when the world the system waits at can be paid for; Break Away and `EASE` are gone.
 - **The card at the end of a reveal** (`plate` in `reveal.js`, `#plate` in `style.css`, its lower part `after` and `fitPlate` in `main.js`): parts of it may only fade in, a part that moves counts as text that does not fit.
 - **The gate of the Heart** (`gate`, `shutGate`, `gateLeft` in `game.js`, `TIME.gate`): `nodes[0].gate = { side, t, open }`; `barred` on a system that lost there. Rivals: `opens` and `gate` in `brain.js`.
@@ -23,5 +21,11 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Reveals** (`reveal.js`): one timing for every rarity, `plan(w)`: first landing 9.6 s, each further one 7.2 s later, the answer 2.4 s after the last. How many clips: `SHOWN` and `ONCE` in `worlds.js`. Nothing may show the rarity before `told`; the check looks (`--part=reveals`).
 - **Music:** `tools/galaxy4/music.py` writes all of `public/planets/sound/g4/` (parts a to d, endings e1 to e4 by number of landings). The picture follows the music's clock.
 - A test that sets a rumour's `clue` by hand must use 3: 1 and 2 need the ring's place too.
-- Thin: without the discount for whoever trails, the leader at year 60 wins 43% of games, and going for Prestige wins only 6%. Raise it with Brian before changing anything.
 - Clips live in the repository `planet-clips` (own site; address in `src/planets/clip-home.js`, copy new ones into its `clips/` and push that first). Common worlds: `plan(w).quick` in `reveal.js`.
+- 2026-12-25, the polish round he approved (`PLAN.md`, P1 to P10):
+  - **Percentages of technologies** come last and count on everything: `onAll`, `onRes`, `times` in `core.js`; per planet `x.M` (resources), `x.MC` (Strike), `x.MH` (Health). `sources()` has to add up to `read()`; the check compares them.
+  - **The Relay lends Strength** (`RELAY` in `data.js`, the block after the planets in `read`). Lent Strength is taken from `own`, so nothing feeds itself.
+  - **Clips:** `once.js` must stay the first import of `main.js`. Phones held upright take `tall/` from the planet-clips repository: after a new clip run `tools/galaxy4/clips-tall.sh` and look at the framing. `fetchAhead()` fetches in the last two years of a flight.
+  - **The phone layout** is the last block of `style.css`. `--board` is the height of your board; the panels above are measured from it.
+  - **Rivals think in one go, and that must stay cheap:** `R.thinking()` remembers for one thought what they fly round, `guardOf` hands out one stand-in for each kind of guard for about a year. Before that a thought could freeze the page for 60 ms and more.
+  - **Documents:** `node tools/galaxy4/content.mjs` writes `PLANETS-galaxy4.md`, `node tools/galaxy4/design.mjs` writes `DESIGN-galaxy4.md` (it takes in `BALANCE-galaxy4.md`, so run the balance first). `DESIGN-capital-callings.md` is written by hand; nothing of it is built, Brian has to pick.
