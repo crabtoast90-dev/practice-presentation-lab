@@ -149,3 +149,24 @@ They play alike to within chance, because whoever stays away is asked again ever
 - Something worth buying after year 75 (above).
 - More rare and legendary worlds, or raising a planet's rarity, to get to two commons.
 - Coming back from far behind: chances taken late mostly lose, because fighting power grows so steeply that a weaker system does not win a lucky fight.
+
+## 6. How far the bonuses can fall *(2026-12-26, asked by Brian after the first round)*
+
+Brian: "we want it to be strong off actually playing well, not getting artificial advantages over the player". Two new Fierce rivals against three old ones that keep all of their bonuses (35 to 110% more, paying 75%). 400 games at each step, chance about 2.5 points, unless it says otherwise. 40% is evenly matched.
+
+| Share of the old bonuses the new ones get | The four rules in the game | With "late" added |
+|---|---|---|
+| 100% | 62.0% of 200 games | - |
+| 75% | 53.0% | - |
+| 50% (in the game since this morning) | 38.8% | 58.5% |
+| 35% | - | 51.8% |
+| 25% | 28.0% of 200 games | - |
+| 20% | - | 49.3% |
+| 10% | - | 39.5% |
+| 0% | 14.0% of 200 games | 37.0% |
+
+- **"Late" is worth keeping after all.** Together with the others it adds about 20 points at the same bonuses. Alone it had missed the line, which is why it was dropped.
+- **Settings read off a line through these points, with "late":** 50% at about 30% of the old bonuses (10 to 33% more, paying 92 to 93%); 40% at about 5 to 10%, which is next to nothing.
+- **Against a strong player** (240 games, the maps used before): with "late" and a quarter of the old bonuses it wins 47%. Today's game: 55%. The scored game: 54%.
+- With "late" the leader of year 60 wins about 30% of the games between rivals, against about 39% without it.
+- Not built yet: the game still has four rules and half the bonuses. Tough was not tested here.
