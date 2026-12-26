@@ -586,6 +586,7 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - 2026-12-26: The pause after the video slash is a third of a second, not the clip's full second *(my call)*.
 - 2026-12-26: Taking a hit was added, since time and money were left. Three clips, the third used *(my call)*.
 - 2026-12-26: A and B were drawn at random and are not named anywhere Brian reads until he has scored.
+- 2026-12-26: Brian: model 4.3, slash A 3.5, slash B 3.3, two cuts 2.7, first try 3.0; no fighter made this way in a game seen from the high camera. A was from the clip, B from words.
 
 ## The movie studio, one movie (`movie.html`, 2026-12-26)
 - Kept the suggested set: Alien Invasion and Pirates, Horror and Comedy *(my call; Brian left it open)*.

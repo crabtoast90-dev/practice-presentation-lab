@@ -2,7 +2,7 @@
 
 Order of work, so that git can show it: the brief for the slash from words and its animation were committed before any clip of a slash existed (`BRIEF-W.md`, commit "generated parts, skeleton, page, and the slash from words"). Then the clips, then the slash from video and the two cuts, then the first try was frozen (`public/swordswoman-first-try/`) after checking only that it loads.
 
-In this file the two slashes are called "words" and "video". Which is A and which is B is told to Brian after he has scored.
+In this file the two slashes are called "words" and "video". On the page A is video and B is words; Brian was told after he had scored (3.5 and 3.3).
 
 ## What was read off the clips
 Measured on every frame (24 a second): 33 body points with a pose reader, the line and tip of the blade, both feet on the floor. Our own skeleton was then fitted to those points, and the poses at named moments became the keys.

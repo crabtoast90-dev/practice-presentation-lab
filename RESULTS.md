@@ -615,7 +615,20 @@ Page `lightfast.html`. Question: can a 3D game like this look good, with the sam
 Kelly, 2026-12-25 (relayed by Brian): look **4.5**, feels like Othercide **4.5**. "The turn order preview constantly moving around as you are seeing where you can move is distracting"; "Loves the walls dynamically hiding from view/fading so you can pan the camera, thinks this is incredibly well done"; "Generally impressed by the graphics and visual style, though there is a lot of clipping on capes when moving for Sunniva"; "pretty sold on this game idea after seeing this, thinks we can definitely make this high quality. Excellent prototype result."
 
 ## Generated swordswoman (2026-12-26)
-Page `swordswoman.html`. Question: does a generated body, animated from video clips, beat a fighter built in code? Paid: $6.45 of $15 (pictures by Seedream 5.0 Pro, models by Tripo H3.5, five clips by Muse Video 2). One agent session. Checks: first try 39 of 48, final 60 of 60 with the hit added. Fresh reviewers named both slashes and the combo right, first try and final; taking a hit was never named (fail). Not yet scored by Brian.
+Page `swordswoman.html`. Question: does a generated body, animated from video clips, beat a fighter built in code? Paid: $6.45 of $15 (pictures by Seedream 5.0 Pro, models by Tripo H3.5, five clips by Muse Video 2). One agent session. Checks: first try 39 of 48, final 60 of 60 with the hit added. Fresh reviewers named both slashes and the combo right, first try and final; taking a hit was never named (fail). 
+
+Brian, 2026-12-26, one score for both cameras ("You can assume same scores for high and close here"):
+
+What | Score
+--- | ---
+Model | **4.3**
+Slash A (from the video clip) | 3.5
+Slash B (from words) | 3.3
+Two cuts (from a video clip) | 2.7
+First try | 3.0
+A fighter made this way in a game seen from the high camera | "No"
+
+Verdict: the generated body passes and beats the knight's 4.0; the animation fails, from a clip as from words.
 
 ## The movie studio, one movie (2026-12-26)
 Page `movie.html`. Question: after making one movie, does it feel like mine? Paid: $21.64. One agent session. **Brian, 2026-12-26, first version (he cut the trailer): fun 3.2, look 3.4, "it felt like my movie" 4.3.** Second version, the game cuts it: not yet scored. A fresh reviewer (another Claude session, pictures only, no sound) gave the first version "it felt like my movie" 3.6 and look 3.7, before its points were fixed. A second one, on the fixed version: 3.7 and 4.0.
