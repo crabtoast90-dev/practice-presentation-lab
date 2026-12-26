@@ -22,7 +22,7 @@ export const KINDS = {
 export const BURN = { leave: .55, tick: .17, fade: .11 };   // share of a hit that stays as Burn; share of the Burn that hurts each second; share that fades each second
 export const ARMOUR = { put: 1.25, hit: .05 };              // Armour for each point of strike; share of all your Armour an Ice strike adds
 export const MEND = { put: 1.7, over: .7 };                // mending for each point of strike; share of unneeded mending that goes into the next strike
-export const CHARGE = 2, ECHO = .6;
+export const CHARGE = 2, ECHO = .67;
 export const TWO = { eco: .4, el: .75, light: .6, shadow: .3, four: 1.5, fold: .16 };  // what the second planet of a trait adds: resources, Fire/Ice/Water, Light, Shadow; then the fourth of Prestige and what each person adds with four Food
 export const SIX = { spread: .5, plate: .5, drown: .35, cost: [.85, .65], fold: .2, fame: 1 };  // what the sixth planet of a trait adds
 const p = (x) => `${Math.round(x * 100)}%`;
