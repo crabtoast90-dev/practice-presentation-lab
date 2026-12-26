@@ -54,6 +54,10 @@ const REASON = [
   ['bibi', has('tagline'), '{G} I have said it to four people today already.'], ['bibi', has('premise'), 'My sister asked what it was about. I said {P} She already had her coat on.'],
   ['bibi', has('studio'), 'I cheered when the {U} logo came up and I do not even know them.'],
   ['quill', has('studio'), '{U} is a studio with a point of view. I look forward to finding out what it is.'], ['quill', has('star'), '{S} plays {L} from the shoulders down. It is a brave choice and the right one.'],
+  ['crane', has('about'), 'I went in for the monsters and stayed for the {N}.'], ['crane', has('about'), 'A film about somebody like the {N} should know what that somebody does all day. This one does, just.'],
+  ['bibi', has('about'), 'The {N}! I would follow the {N} into any building, lit or unlit.'], ['bibi', has('about'), 'Whoever decided the {N} should carry this one, I am buying you lunch.'],
+  ['quill', has('about'), 'That it should all fall to the {N}, of all people, is the whole of the idea. It is a good idea.'], ['quill', has('about'), 'The {N} is all of us, on a bad night.'],
+  ['midge', has('about'), 'Finally, the {N} gets a film. Gary has been asking since March.'], ['midge', has('about'), 'My uncle knew somebody just like the {N}. He says it is nothing like this. He cried anyway.'],
   ['crane', has('title'), 'I wrote {T} on my hand so I would remember to have an opinion.'], ['crane', has('title'), '{T} looks well on a marquee, which is half the battle.'],
   ['bibi', has('title'), 'I said {T} out loud on the bus and two people asked for tickets.'], ['bibi', has('title'), 'If you see one film called {T} this year, let it be this one.'],
   ['quill', has('title'), 'One leaves asking what {T} truly refers to. I have three theories.'], ['quill', has('title'), 'Say {T} slowly. That is most of the argument.'],
@@ -85,17 +89,25 @@ const stop = (s) => (/[.!?…。！？]$/.test(s) ? s : s + '.');
 const low = (s) => `“${s}”`;
 
 // facts: what rules.js knows about the movie. Returns one line of verdict and one of reason per critic; at least two of the four quote the player's own words.
+// Who the premise is about: "A night janitor hears..." gives "night janitor". Only a plain "a" or "an" and at most three words before something that ends it; when in doubt, nothing.
+const ENDS = /^(who|whose|that|which|and|or|but|with|in|on|at|of|from|to|for|when|while|is|was|has|had|can|must|will|would|may|gets|goes|the|a|an|her|his|their|must|cannot|won't|can't|about|by|under|inside|and|whom|made|found|lost)$|[^s]s$/i;
+export function about(s) {
+  const m = /^(?:when |after |if |as |one night,? )?an? (.+)/i.exec((s ?? '').trim()); if (!m) return ''; const out = [];
+  for (const w of m[1].split(' ')) { if (out.length && ENDS.test(w)) return out.join(' ').toLowerCase(); if (!/^[a-z][a-z'-]*,?$/i.test(w) || out.length === 3) return ''; out.push(w.replace(',', '')); if (w.endsWith(',')) return out.join(' ').toLowerCase(); }
+  return '';
+}
 export function reviews(m, scores) {
   const r = dice(seedOf(JSON.stringify([m.title, m.tagline, m.lead, m.premise, m.combo, m.tone, m.first, m.hit, m.last, scores]))), used = new Set(), themes = {};
-  const say = { T: m.title ? q(m.title) : 'This untitled thing', G: q(stop(m.tagline)), L: m.lead, S: m.star, U: m.studio, H: low(SHOTS[m.hitShot]?.[0] ?? ''), F: low(SHOTS[m.first]?.[0] ?? ''), Z: low(SHOTS[m.last]?.[0] ?? ''), P: q(stop(m.premise)), p: q(m.premise.replace(/[.\u3002]+$/, '')) };
-  const fill = (t) => t.replace(/\{P\}(?= and| on)/g, '{p}').replace(/\{([TGLSUHFZPp])\}/g, (_, k) => say[k]);   // one pass, so nothing the player types is ever read as a blank
-  const own = (t) => /\{[TGLPSU]\}/.test(t), take = (list) => { const x = list[Math.floor(r() * list.length)]; used.add(x[2]); return x[2]; };
+  const say = { N: about(m.premise), T: m.title ? q(m.title) : 'This untitled thing', G: q(stop(m.tagline)), L: m.lead, S: m.star, U: m.studio, H: low(SHOTS[m.hitShot]?.[0] ?? ''), F: low(SHOTS[m.first]?.[0] ?? ''), Z: low(SHOTS[m.last]?.[0] ?? ''), P: q(stop(m.premise)), p: q(m.premise.replace(/[.\u3002]+$/, '')) };
+  const fill = (t) => t.replace(/\{P\}(?= and| on)/g, '{p}').replace(/\{([TGLSUHFZPpN])\}/g, (_, k) => say[k]);   // one pass, so nothing the player types is ever read as a blank
+  const own = (t) => /\{[TGLPSUN]\}/.test(t), take = (list) => { const x = list[Math.floor(r() * list.length)]; used.add(x[2]); return x[2]; };
   const tokens = (t) => t.match(/\{[A-Z]\}/g) ?? [];
-  const namer = Math.floor(r() * CRITICS.length);   // one critic always names the movie
+  m = { ...m, about: about(m.premise) };
+  const namer = Math.floor(r() * CRITICS.length), noticer = (namer + 1 + Math.floor(r() * 3)) % 4;   // one critic always names the movie, and another says who it is about, when the premise tells
   return CRITICS.map((c, i) => {   // three lines: a verdict, one that quotes the player's own words, one that reacts to a choice
     const f = { ...m, s: scores[i] }, ok = (x) => x[0] === c.id && x[1](f) && !used.has(x[2]) && !(x[2].includes('{T}') && m.notitle), fresh = (x) => tokens(x[2]).every((t) => (themes[t] ?? 0) < (t === '{T}' ? 2 : 1)), theirs = (x) => own(x[2]) || x[1] === noTitle;
     const from = (...lists) => { const l = lists.find((y) => y.length) ?? []; if (!l.length) return ''; const x = take(l); for (const t of tokens(x)) themes[t] = (themes[t] ?? 0) + 1; return x; }, R = REASON.filter(ok), V = VERDICT.filter(ok);
-    const verdict = from(V.filter((x) => !own(x[2])), V), words = from(i === namer ? R.filter((x) => x[2].includes('{T}')) : [], R.filter((x) => theirs(x) && fresh(x)), V.filter((x) => own(x[2])), R.filter(theirs)), choice = from(R.filter((x) => !theirs(x) && fresh(x)), R.filter((x) => !theirs(x)));
+    const verdict = from(V.filter((x) => !own(x[2])), V), words = from(i === namer ? R.filter((x) => x[2].includes('{T}')) : i === noticer ? R.filter((x) => x[2].includes('{N}')) : [], R.filter((x) => theirs(x) && fresh(x)), V.filter((x) => own(x[2])), R.filter(theirs)), choice = from(R.filter((x) => !theirs(x) && fresh(x)), R.filter((x) => !theirs(x)));
     return { ...c, score: scores[i], lines: [verdict, words, choice].map(fill) };
   });
 }
