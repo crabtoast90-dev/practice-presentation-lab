@@ -31,11 +31,13 @@ for (const [name, mv] of Object.entries(MOVES)) {
 }
 
 function channels(move, t) {
+  if (move.free) return { ...STANCE, breath: 0, ...move.free };
   if (move === 'stance') { const b = (1 - Math.cos(t / LENGTH.stance * 2 * Math.PI)) / 2, S = STANCE; return { ...S, py: S.py - .007 * b, px: S.px - .006 * b, cp: S.cp - 2.2 * b, cr: S.cr + .5 * b, ga: S.ga + 1.6 * b, gr: S.gr + .006 * b, be: S.be + 2.4 * b, lp: S.lp + .8 * b, breath: b }; }
   const c = CURVES[move], k = LAGS[move], out = { breath: 0 }; for (const ch in GROUP) out[ch] = c[ch](t - LAG[GROUP[ch]] * k); return out;
 }
 
 function foot(move, side, t) {
+  if (move.feet) return { lift: 0, tip: 0, ...move.feet[side] };
   let at = { ...FEET[side] }, lift = 0, tip = 0;
   if (move !== 'stance') for (const s of MOVES[move].steps) {
     if (s.foot !== side) continue; const a = TIMES[move][s.off], b = TIMES[move][s.on]; if (t <= a) break;

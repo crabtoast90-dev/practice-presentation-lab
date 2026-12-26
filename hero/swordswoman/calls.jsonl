@@ -21,3 +21,5 @@
 {"out": "hero/swordswoman/pic-cape-front", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture cape-front", "usd": 0.0675, "units": "1.0", "secs": 53, "server": 49.98299980163574}
 {"out": "hero/swordswoman/pic-cape-left", "ep": "bytedance/seedream/v5/pro/edit", "note": "part picture cape-left", "usd": 0.0675, "units": "1.0", "secs": 85, "server": 83.56599998474121}
 {"out": "hero/swordswoman/raw-cape", "ep": "tripo3d/h3.5/image-to-3d", "note": "3D part cape", "usd": 0.4, "units": "40", "secs": 69, "server": 67.4280002117157}
+{"out": "hero/swordswoman/clip-slash.mp4", "ep": "meta/muse-video-2/image-to-video", "note": "reference clip: overhead slash", "usd": 0.4, "units": "5", "secs": 33, "server": 29.207000017166138}
+{"out": "hero/swordswoman/clip-combo.mp4", "ep": "meta/muse-video-2/image-to-video", "note": "reference clip: two-hit combo", "usd": 0.4, "units": "5", "secs": 57, "server": 54.83699989318848}

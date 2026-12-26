@@ -1,7 +1,7 @@
 // The plain dark floor, the light and the two cameras.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-export const CAMS = { close: { from: [3.05, 1.02, 2.0], to: [0, .90, .22], fov: 34 }, high: { from: [3.5, 5.6, 3.6], to: [0, .80, .22], fov: 20 } };
+export const CAMS = { close: { from: [3.05, 1.02, 2.0], to: [0, .90, .22], fov: 34 }, high: { from: [3.5, 5.6, 3.6], to: [0, .80, .22], fov: 20 }, clip: { from: [3.05, 1.02, 2.0], to: [.1, 1.13, .15], fov: 46 } };
 
 export function makeView(canvas, figure) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.12; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
