@@ -435,6 +435,12 @@ Built this way:
 - The site's size: "Ok lets do the cloudflare solve then". The clips stay in this repository (`cdn/`) and Cloudflare publishes that folder; he sets up the account, the steps are in `cdn/README.md`.
 - Fixed identities or planets made anew each game: "Log this as an open question for the project". In `IDEAS.md`, with the ways discussed; nothing decided.
 
+### The planet library (Brian, 2026-12-25)
+- "Turn this Planets document into an aesthetically pleasing and easy to navigate library web page of the planets so I can easily go through and read what they do." Then: "Lets add this to the repository and update it anytime we update planets in the game going forward, so it can be a handy reference page for Kelly and I".
+- Built as `planet-library.html`, live with the site. It is not a copy of `PLANETS-galaxy4.md`: the page reads the game's own worlds, numbers and wording when it opens, so it changes with the game and nobody has to remake it. *(my call)*
+- What is on it *(my calls)*: three shelves (legendary, rare, common), every world as a card with its globe, home rings, price, Health, and each trait with its name, its line and what it does in the game's words; search; filters for rarity, element, resource and home rings (two elements or two resources picked together show worlds that have both); the table of pairs, where a number opens its worlds; ordering by name, Strike or earnings; the game's keywords explain themselves as in the game.
+- It has its own check, which fails if a world has no card or no globe picture, so a new world cannot be forgotten. *(my call)*
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
