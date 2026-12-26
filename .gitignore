@@ -19,3 +19,11 @@ hero/galaxy3/globes/
 hero/galaxy4/clips/
 hero/galaxy4/stills/
 hero/galaxy4/globes/
+
+# Clip masters and stills of the one-movie studio: the web copies are in public/movie
+hero/movie/clips/
+hero/movie/stills/
+hero/movie/stars/
+hero/movie/music/
+hero/movie/sfx/
+hero/movie/**/*.result.json

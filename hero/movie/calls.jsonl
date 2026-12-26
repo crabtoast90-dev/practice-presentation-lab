@@ -1,0 +1,144 @@
+{"out": "hero/movie/refs/s2", "ep": "google/nano-banana-3", "note": "star face s2", "usd": 0.045115958, "units": "0.045115958", "secs": 8, "server": 7.158999919891357}
+{"out": "hero/movie/refs/s1", "ep": "google/nano-banana-3", "note": "star face s1", "usd": 0.045355943, "units": "0.045355943", "secs": 12, "server": 8.743000030517578}
+{"out": "hero/movie/refs/crew", "ep": "google/nano-banana-3", "note": "design sheet crew", "usd": 0.053873663, "units": "0.053873663", "secs": 12, "server": 11.529000043869019}
+{"out": "hero/movie/refs/s3", "ep": "google/nano-banana-3", "note": "star face s3", "usd": 0.046091783, "units": "0.046091783", "secs": 12, "server": 8.898000001907349}
+{"out": "hero/movie/refs/alien", "ep": "google/nano-banana-3", "note": "design sheet alien", "usd": 0.04863101, "units": "0.048631010", "secs": 12, "server": 9.286999940872192}
+{"out": "hero/movie/refs/dead", "ep": "google/nano-banana-3", "note": "design sheet dead", "usd": 0.058117529, "units": "0.058117529", "secs": 20, "server": 16.822999954223633}
+{"out": "hero/movie/stills/pc4", "ep": "google/nano-banana-3/edit", "note": "still pc4", "usd": 0.066727341, "units": "0.066727341", "secs": 12, "server": 11.99399995803833}
+{"out": "hero/movie/stills/ac3", "ep": "google/nano-banana-3/edit", "note": "still ac3", "usd": 0.067710216, "units": "0.067710216", "secs": 12, "server": 11.927000045776367}
+{"out": "hero/movie/stills/ph4", "ep": "google/nano-banana-3/edit", "note": "still ph4", "usd": 0.083145177, "units": "0.083145177", "secs": 28, "server": 26.655999898910522}
+{"out": "hero/movie/stills/ah3", "ep": "google/nano-banana-3/edit", "note": "still ah3", "usd": 0.094922118, "units": "0.094922118", "secs": 49, "server": 46.90499997138977}
+{"out": "hero/movie/refs/alien", "ep": "google/nano-banana-3", "note": "design sheet alien", "usd": 0.059280362, "units": "0.059280362", "secs": 20, "server": 17.371000051498413}
+{"out": "hero/movie/stills/ac3", "ep": "google/nano-banana-3/edit", "note": "still ac3", "usd": 0.067122597, "units": "0.067122597", "secs": 16, "server": 13.650999784469604}
+{"out": "hero/movie/stills/ah3", "ep": "google/nano-banana-3/edit", "note": "still ah3", "usd": 0.067212597, "units": "0.067212597", "secs": 16, "server": 13.72000002861023}
+{"out": "hero/movie/stars/s2ah", "ep": "google/nano-banana-3/edit", "note": "star in costume s2ah", "usd": 0.045436421, "units": "0.045436421", "secs": 8, "server": 7.3399999141693115}
+{"out": "hero/movie/clips/ac3-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ac3+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 6.937999963760376}
+{"out": "hero/movie/clips/ph4-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ph4+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 9, "server": 6.420000076293945}
+{"out": "hero/movie/stars/s1pc", "ep": "google/nano-banana-3/edit", "note": "star in costume s1pc", "usd": 0.048907385, "units": "0.048907385", "secs": 16, "server": 13.305000066757202}
+{"out": "hero/movie/stars/s2pc", "ep": "google/nano-banana-3/edit", "note": "star in costume s2pc", "usd": 0.045492884, "units": "0.045492884", "secs": 16, "server": 13.506999969482422}
+{"out": "hero/movie/stars/s1ac", "ep": "google/nano-banana-3/edit", "note": "star in costume s1ac", "usd": 0.055916381, "units": "0.055916381", "secs": 20, "server": 18.188999891281128}
+{"out": "hero/movie/stars/s2ac", "ep": "google/nano-banana-3/edit", "note": "star in costume s2ac", "usd": 0.056685746, "units": "0.056685746", "secs": 20, "server": 17.706000089645386}
+{"out": "hero/movie/stars/s1ah", "ep": "google/nano-banana-3/edit", "note": "star in costume s1ah", "usd": 0.058078016, "units": "0.058078016", "secs": 20, "server": 18.551000118255615}
+{"out": "hero/movie/stars/s1ph", "ep": "google/nano-banana-3/edit", "note": "star in costume s1ph", "usd": 0.054174716, "units": "0.054174716", "secs": 24, "server": 22.425999879837036}
+{"out": "hero/movie/stars/s2ph", "ep": "google/nano-banana-3/edit", "note": "star in costume s2ph", "usd": 0.061427222, "units": "0.061427222", "secs": 24, "server": 22.335999965667725}
+{"out": "hero/movie/stars/s3ah", "ep": "google/nano-banana-3/edit", "note": "star in costume s3ah", "usd": 0.062965958, "units": "0.062965958", "secs": 20, "server": 18.937000036239624}
+{"out": "hero/movie/stars/s3ph", "ep": "google/nano-banana-3/edit", "note": "star in costume s3ph", "usd": 0.053221832, "units": "0.053221832", "secs": 16, "server": 15.90500020980835}
+{"out": "hero/movie/stars/s3pc", "ep": "google/nano-banana-3/edit", "note": "star in costume s3pc", "usd": 0.051263126, "units": "0.051263126", "secs": 16, "server": 12.674999952316284}
+{"out": "hero/movie/clips/ph4", "ep": "meta/muse-video-2/image-to-video", "note": "clip ph4, 5 s", "usd": 0.4, "units": "5", "secs": 41, "server": 36.37100005149841}
+{"out": "hero/movie/clips/ac3", "ep": "meta/muse-video-2/image-to-video", "note": "clip ac3, 5 s", "usd": 0.4, "units": "5", "secs": 41, "server": 37.00999999046326}
+{"out": "hero/movie/clips/pc4", "ep": "meta/muse-video-2/image-to-video", "note": "clip pc4, 5 s", "usd": 0.4, "units": "5", "secs": 45, "server": 41.407999992370605}
+{"out": "hero/movie/stars/s3ac", "ep": "google/nano-banana-3/edit", "note": "star in costume s3ac", "usd": 0.060980783, "units": "0.060980783", "secs": 28, "server": 24.876999855041504}
+{"out": "hero/movie/stills/ah3", "ep": "google/nano-banana-3/edit", "note": "still ah3", "usd": 0.118251879, "units": "0.118251879", "secs": 61, "server": 59.1729998588562}
+{"out": "hero/movie/stills/ah5", "ep": "google/nano-banana-3/edit", "note": "still ah5", "usd": 0.066526161, "units": "0.066526161", "secs": 12, "server": 11.654000043869019}
+{"out": "hero/movie/stills/ac2", "ep": "google/nano-banana-3/edit", "note": "still ac2", "usd": 0.067715493, "units": "0.067715493", "secs": 16, "server": 12.628000020980835}
+{"out": "hero/movie/stills/ac1", "ep": "google/nano-banana-3/edit", "note": "still ac1", "usd": 0.067623711, "units": "0.067623711", "secs": 16, "server": 13.167999982833862}
+{"out": "hero/movie/stills/ac4", "ep": "google/nano-banana-3/edit", "note": "still ac4", "usd": 0.066443244, "units": "0.066443244", "secs": 17, "server": 12.23200011253357}
+{"out": "hero/movie/stills/ah4", "ep": "google/nano-banana-3/edit", "note": "still ah4", "usd": 0.074855067, "units": "0.074855067", "secs": 25, "server": 22.54099988937378}
+{"out": "hero/movie/stills/ah6", "ep": "google/nano-banana-3/edit", "note": "still ah6", "usd": 0.106771419, "units": "0.106771419", "secs": 37, "server": 32.585999965667725}
+{"out": "hero/movie/stills/ac5", "ep": "google/nano-banana-3/edit", "note": "still ac5", "usd": 0.079462446, "units": "0.079462446", "secs": 24, "server": 23.108999967575073}
+{"out": "hero/movie/stills/ah2", "ep": "google/nano-banana-3/edit", "note": "still ah2", "usd": 0.097976622, "units": "0.097976622", "secs": 41, "server": 38.6470000743866}
+{"out": "hero/movie/stills/ph3", "ep": "google/nano-banana-3/edit", "note": "still ph3", "usd": 0.06730788, "units": "0.067307880", "secs": 16, "server": 12.509999990463257}
+{"out": "hero/movie/stills/ac6", "ep": "google/nano-banana-3/edit", "note": "still ac6", "usd": 0.08729727, "units": "0.087297270", "secs": 32, "server": 28.944000005722046}
+{"out": "hero/movie/stills/ph1", "ep": "google/nano-banana-3/edit", "note": "still ph1", "usd": 0.085389756, "units": "0.085389756", "secs": 32, "server": 28.76900005340576}
+{"out": "hero/movie/stills/ah1", "ep": "google/nano-banana-3/edit", "note": "still ah1", "usd": 0.086686719, "units": "0.086686719", "secs": 53, "server": 50.28099989891052}
+{"out": "hero/movie/stills/ph6", "ep": "google/nano-banana-3/edit", "note": "still ph6", "usd": 0.073397544, "units": "0.073397544", "secs": 16, "server": 15.585000038146973}
+{"out": "hero/movie/stills/ph5", "ep": "google/nano-banana-3/edit", "note": "still ph5", "usd": 0.071871165, "units": "0.071871165", "secs": 20, "server": 17.504000186920166}
+{"out": "hero/movie/stills/pc2", "ep": "google/nano-banana-3/edit", "note": "still pc2", "usd": 0.067521402, "units": "0.067521402", "secs": 16, "server": 15.437999963760376}
+{"out": "hero/movie/stills/ph2", "ep": "google/nano-banana-3/edit", "note": "still ph2", "usd": 0.103933914, "units": "0.103933914", "secs": 44, "server": 41.937999963760376}
+{"out": "hero/movie/stills/pc3", "ep": "google/nano-banana-3/edit", "note": "still pc3", "usd": 0.068075487, "units": "0.068075487", "secs": 16, "server": 14.065000057220459}
+{"out": "hero/movie/stills/pc5", "ep": "google/nano-banana-3/edit", "note": "still pc5", "usd": 0.067346706, "units": "0.067346706", "secs": 16, "server": 13.675999879837036}
+{"out": "hero/movie/stills/pc6", "ep": "google/nano-banana-3/edit", "note": "still pc6", "usd": 0.070988835, "units": "0.070988835", "secs": 16, "server": 13.316999912261963}
+{"out": "hero/movie/stills/pc1", "ep": "google/nano-banana-3/edit", "note": "still pc1", "usd": 0.095507952, "units": "0.095507952", "secs": 37, "server": 35.85599994659424}
+{"out": "hero/movie/clips/ac5-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ac5+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 9, "server": 7.371000051498413}
+{"out": "hero/movie/clips/ac4-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ac4+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 9, "server": 6.991999864578247}
+{"out": "hero/movie/clips/ah1-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ah1+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 9.719000101089478}
+{"out": "hero/movie/clips/ah4-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ah4+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 9.848000049591064}
+{"out": "hero/movie/clips/ah6-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ah6+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 11.011000156402588}
+{"out": "hero/movie/clips/ac1-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ac1+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 9.494999885559082}
+{"out": "hero/movie/clips/ah3-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ah3+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 8.210999965667725}
+{"out": "hero/movie/clips/ac2-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ac2+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 9.11299991607666}
+{"out": "hero/movie/clips/ac6-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ac6+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 7.392000198364258}
+{"out": "hero/movie/clips/ph3-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ph3+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 6.851999998092651}
+{"out": "hero/movie/clips/ph6-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ph6+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 6.569999933242798}
+{"out": "hero/movie/clips/pc1-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip pc1+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 6.473999977111816}
+{"out": "hero/movie/clips/ph1-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ph1+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 12, "server": 8.081000089645386}
+{"out": "hero/movie/clips/ph2-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ph2+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 12, "server": 9.051999807357788}
+{"out": "hero/movie/clips/pc2-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip pc2+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 12, "server": 10.45300006866455}
+{"out": "hero/movie/clips/pc3-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip pc3+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 12, "server": 9.361999988555908}
+{"out": "hero/movie/clips/pc4-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip pc4+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 5.986999988555908}
+{"out": "hero/movie/stills/pc6", "ep": "google/nano-banana-3/edit", "note": "still pc6", "usd": 0.066797904, "units": "0.066797904", "secs": 16, "server": 15.035000085830688}
+{"out": "hero/movie/stills/ph5", "ep": "google/nano-banana-3/edit", "note": "still ph5", "usd": 0.080517702, "units": "0.080517702", "secs": 28, "server": 24.9060001373291}
+{"out": "hero/movie/stills/ah2", "ep": "google/nano-banana-3/edit", "note": "still ah2", "usd": 0.07964418, "units": "0.079644180", "secs": 28, "server": 24.996000051498413}
+{"out": "hero/movie/stills/ah5", "ep": "google/nano-banana-3/edit", "note": "still ah5", "usd": 0.092975736, "units": "0.092975736", "secs": 32, "server": 29.241000175476074}
+{"out": "hero/movie/stills/pc5", "ep": "google/nano-banana-3/edit", "note": "still pc5", "usd": 0.081895827, "units": "0.081895827", "secs": 28, "server": 25.776000022888184}
+{"out": "hero/movie/clips/ah5-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ah5+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 9, "server": 7.927999973297119}
+{"out": "hero/movie/clips/ph5-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ph5+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 9, "server": 7.418999910354614}
+{"out": "hero/movie/clips/pc5-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip pc5+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 7.419999837875366}
+{"out": "hero/movie/clips/ah2-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip ah2+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 9, "server": 7.138000011444092}
+{"out": "hero/movie/clips/pc6-h3", "ep": "minimax/h3-max/image-to-video", "note": "clip pc6+h3, 5 s", "usd": 0.4, "units": "8.0", "secs": 13, "server": 8.276999950408936}
+{"out": "hero/movie/music/grim", "ep": "google/lyria-3.5", "note": "music grim", "usd": 0.1, "units": "1", "secs": 28, "server": 20.07699990272522}
+{"out": "hero/movie/sfx/e-moth", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound e-moth", "usd": 0.005, "units": "2", "secs": 4, "server": 1.4869999885559082}
+{"out": "hero/movie/sfx/e-whale", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound e-whale", "usd": 0.006200000000000001, "units": "3", "secs": 4, "server": 1.3650000095367432}
+{"out": "hero/movie/music/camp", "ep": "google/lyria-3.5", "note": "music camp", "usd": 0.1, "units": "1", "secs": 45, "server": 20.563999891281128}
+{"out": "hero/movie/sfx/e-cactus", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound e-cactus", "usd": 0.004200000000000001, "units": "2", "secs": 8, "server": 6.865000009536743}
+{"out": "hero/movie/music/grim-2", "ep": "google/lyria-3.5", "note": "music grim+2", "usd": 0.1, "units": "1", "secs": 49, "server": 41.449000120162964}
+{"out": "hero/movie/music/camp-2", "ep": "google/lyria-3.5", "note": "music camp+2", "usd": 0.1, "units": "1", "secs": 40, "server": 23.265000104904175}
+{"out": "hero/movie/sfx/e-teapot", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound e-teapot", "usd": 0.0054, "units": "3", "secs": 4, "server": 1.320000171661377}
+{"out": "hero/movie/sfx/e-key", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound e-key", "usd": 0.0046, "units": "2", "secs": 4, "server": 1.9760000705718994}
+{"out": "hero/movie/sfx/e-bell", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound e-bell", "usd": 0.006200000000000001, "units": "3", "secs": 4, "server": 1.4159998893737793}
+{"out": "hero/movie/sfx/e-hand", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound e-hand", "usd": 0.004200000000000001, "units": "2", "secs": 4, "server": 1.4609999656677246}
+{"out": "hero/movie/sfx/sting", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound sting", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.8280000686645508}
+{"out": "hero/movie/sfx/c-grim", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound c-grim", "usd": 0.006200000000000001, "units": "3", "secs": 4, "server": 1.5929999351501465}
+{"out": "hero/movie/sfx/c-camp", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound c-camp", "usd": 0.0046, "units": "2", "secs": 4, "server": 1.7300000190734863}
+{"out": "hero/movie/sfx/c-heartfelt", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound c-heartfelt", "usd": 0.006200000000000001, "units": "3", "secs": 4, "server": 1.496000051498413}
+{"out": "hero/movie/sfx/c-nasty", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound c-nasty", "usd": 0.0038, "units": "2", "secs": 4, "server": 1.5389997959136963}
+{"out": "hero/movie/sfx/whoosh", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound whoosh", "usd": 0.003, "units": "1", "secs": 4, "server": 1.816999912261963}
+{"out": "hero/movie/sfx/projector", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound projector", "usd": 0.013000000000000001, "units": "6", "secs": 4, "server": 2.2829999923706055}
+{"out": "hero/movie/sfx/curtain", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound curtain", "usd": 0.005, "units": "2", "secs": 4, "server": 1.3480000495910645}
+{"out": "hero/movie/sfx/crowd", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound crowd", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.7639999389648438}
+{"out": "hero/movie/sfx/crowd-low", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound crowd-low", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.6399998664855957}
+{"out": "hero/movie/sfx/splice", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound splice", "usd": 0.003, "units": "1", "secs": 4, "server": 1.8589999675750732}
+{"out": "hero/movie/sfx/stamp", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound stamp", "usd": 0.003, "units": "1", "secs": 4, "server": 1.6449999809265137}
+{"out": "hero/movie/sfx/tick", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound tick", "usd": 0.003, "units": "1", "secs": 4, "server": 1.3199999332427979}
+{"out": "hero/movie/sfx/slate", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound slate", "usd": 0.003, "units": "1", "secs": 4, "server": 1.3309998512268066}
+{"out": "hero/movie/sfx/cash", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound cash", "usd": 0.0034, "units": "2", "secs": 4, "server": 1.564000129699707}
+{"out": "hero/movie/music/heartfelt", "ep": "google/lyria-3.5", "note": "music heartfelt", "usd": 0.1, "units": "1", "secs": 65, "server": 30.69099998474121}
+{"out": "hero/movie/music/heartfelt-2", "ep": "google/lyria-3.5", "note": "music heartfelt+2", "usd": 0.1, "units": "1", "secs": 65, "server": 25.187000036239624}
+{"out": "hero/movie/music/nasty-2", "ep": "google/lyria-3.5", "note": "music nasty+2", "usd": 0.1, "units": "1", "secs": 105, "server": 17.920000076293945}
+{"out": "hero/movie/stills/ac4", "ep": "google/nano-banana-3/edit", "note": "still ac4", "usd": 0.088767189, "units": "0.088767189", "secs": 32, "server": 30.006999969482422}
+{"out": "hero/movie/clips/ac4-h3b", "ep": "minimax/h3-max/image-to-video", "note": "clip ac4+h3b, 5 s", "usd": 0.4, "units": "8.0", "secs": 8, "server": 7.251999855041504}
+{"out": "hero/movie/sfx/e-snail", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound e-snail", "usd": 0.0046, "units": "2", "secs": 4, "server": 1.870999813079834}
+{"out": "hero/movie/music/nasty-4", "ep": "google/lyria-3.5", "note": "music nasty+4", "usd": 0.1, "units": "1", "secs": 33, "server": 21.020999908447266}
+{"out": "hero/movie/music/nasty-3", "ep": "google/lyria-3.5", "note": "music nasty+3", "usd": 0.1, "units": "1", "secs": 33, "server": 21.236000061035156}
+{"out": "hero/movie/sfx/listen-ac", "ep": "openrouter/router/audio", "note": "listening check of clip sound ac", "usd": 0.04, "units": "2.64280000", "secs": 16, "server": 14.116000175476074}
+{"out": "hero/movie/sfx/listen-pc", "ep": "openrouter/router/audio", "note": "listening check of clip sound pc", "usd": 0.04, "units": "2.49160000", "secs": 16, "server": 12.535000085830688}
+{"out": "hero/movie/sfx/listen-ph", "ep": "openrouter/router/audio", "note": "listening check of clip sound ph", "usd": 0.04, "units": "2.62960000", "secs": 16, "server": 13.6489999294281}
+{"out": "hero/movie/sfx/listen-ah", "ep": "openrouter/router/audio", "note": "listening check of clip sound ah", "usd": 0.04, "units": "1.96960000", "secs": 16, "server": 13.003999948501587}
+{"out": "hero/movie/music/listen-heartfelt", "ep": "openrouter/router/audio", "note": "listening check of music heartfelt", "usd": 0.05, "units": "1.94920000", "secs": 16, "server": 15.448999881744385}
+{"out": "hero/movie/music/listen-camp", "ep": "openrouter/router/audio", "note": "listening check of music camp", "usd": 0.05, "units": "1.49040000", "secs": 16, "server": 12.646000146865845}
+{"out": "hero/movie/music/listen-nasty", "ep": "openrouter/router/audio", "note": "listening check of music nasty", "usd": 0.05, "units": "1.75380000", "secs": 16, "server": 14.174999952316284}
+{"out": "hero/movie/music/listen-grim", "ep": "openrouter/router/audio", "note": "listening check of music grim", "usd": 0.05, "units": "1.76140000", "secs": 24, "server": 23.447999954223633}
+{"out": "hero/movie/sfx/x-ah3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ah3", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.4229998588562012}
+{"out": "hero/movie/sfx/x-ah1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ah1", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.4890000820159912}
+{"out": "hero/movie/sfx/x-ah2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ah2", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.319000005722046}
+{"out": "hero/movie/sfx/x-ah5", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ah5", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 2.312000036239624}
+{"out": "hero/movie/sfx/x-ac2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ac2", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 2.128999948501587}
+{"out": "hero/movie/sfx/x-ah4", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ah4", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.819000005722046}
+{"out": "hero/movie/sfx/x-ah6", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ah6", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.7339999675750732}
+{"out": "hero/movie/sfx/x-ac1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ac1", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 2.2639999389648438}
+{"out": "hero/movie/sfx/x-ac3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ac3", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.6779999732971191}
+{"out": "hero/movie/sfx/x-ac4", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ac4", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.5470001697540283}
+{"out": "hero/movie/sfx/x-ac5", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ac5", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 2.008999824523926}
+{"out": "hero/movie/sfx/x-ac6", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ac6", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.8369998931884766}
+{"out": "hero/movie/sfx/x-ph1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ph1", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.7009999752044678}
+{"out": "hero/movie/sfx/x-ph2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ph2", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.6480000019073486}
+{"out": "hero/movie/sfx/x-ph3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ph3", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.7720000743865967}
+{"out": "hero/movie/sfx/x-ph4", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ph4", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.627000093460083}
+{"out": "hero/movie/sfx/x-ph5", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ph5", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.6129999160766602}
+{"out": "hero/movie/sfx/x-ph6", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-ph6", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.61899995803833}
+{"out": "hero/movie/sfx/x-pc1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc1", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 2.247999906539917}
+{"out": "hero/movie/sfx/x-pc2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc2", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.7750000953674316}
+{"out": "hero/movie/sfx/x-pc3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc3", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.8420000076293945}
+{"out": "hero/movie/sfx/x-pc4", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc4", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.6730000972747803}
+{"out": "hero/movie/sfx/x-pc5", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc5", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.4549999237060547}
+{"out": "hero/movie/sfx/x-pc6", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound x-pc6", "usd": 0.009000000000000001, "units": "4", "secs": 4, "server": 1.7129998207092285}
