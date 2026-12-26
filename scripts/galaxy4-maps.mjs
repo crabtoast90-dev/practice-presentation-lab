@@ -9,6 +9,7 @@ const TRY = {
   rich: () => grown(42, { planets: { common: 8, rare: 3 }, slots: [[L, L, L, L, Q], [C, C, Q, C, Q]] }, [{ year: 30, common: 1, rare: 1 }, { year: 46, common: 1, hidden: 2 }, { year: 62, common: 2 }]),
   fifth: () => grown(51, { planets: { common: 11, rare: 3 }, slots: [[L, L, L, L, Q], [C, C, Q, C, Q]] }, [{ year: 30, common: 2, rare: 1 }, { year: 46, common: 1, hidden: 2 }, { year: 62, common: 3 }]),
   fifth2: () => grown(51, { planets: { common: 11, rare: 4 }, slots: [[L, L, L, L, L]] }, [{ year: 30, common: 2, rare: 1 }, { year: 46, common: 1, rare: 1, hidden: 1 }, { year: 62, common: 3 }]),
+  fifth3: () => grown(51, { planets: { common: 9, rare: 4 }, slots: [[L, L, L, L, L]] }, [{ year: 30, common: 2, rare: 1 }, { year: 46, common: 1, rare: 1, hidden: 1 }, { year: 62, common: 2 }]),
   third: () => grown(56, { planets: { common: 13, rare: 4 }, slots: [[L, L, L, L, L]] }, [{ year: 30, common: 3, rare: 1 }, { year: 46, common: 1, rare: 1, hidden: 1 }, { year: 62, common: 3 }]),
 };
 for (const [k, f] of Object.entries(TRY)) D.SIZES[k] = { name: k, ...f() }; if (arg('speed')) for (const k in D.SIZES) if (k !== 'standard') D.SIZES[k].speed = +arg('speed');
