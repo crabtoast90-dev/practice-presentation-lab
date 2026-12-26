@@ -11,7 +11,7 @@ export function whole({ seed = 1, size = 'large', foes = 'fierce', log = true, d
   while (!G.over) { R.tick(G, dt); if (!G.over) for (const b of brains) think(G, b); G.news.length = 0; spy?.(G, lines, brains); }
   R.listen(null); return { G, lines, brains };
 }
-export const headFor = (G, o = {}) => headOf(G, { hooks: {}, date: '2026-12-26', on: 'computer player', name: 'The computer', ...o });
+export const headFor = (G, o = {}) => headOf(G, { hooks: {}, date: new Date().toISOString().slice(0, 10), on: 'computer player', name: 'The computer', ...o });
 // The first, a middle and the last moment of a log: built again from the file, compared with the plain numbers beside it, and played on to the end.
 export function tryMoments(log) {
   const good = [], out = []; for (const e of entries(log)) { if (e.k === 'gap') out.push([false, `entries are missing before number ${e.n}`]); if (e.at) good.push(e.n); } if (good.length < 3) return [[false, `only ${good.length} moments`]]; const pick = [good[0], good[good.length >> 1], good.at(-1)];

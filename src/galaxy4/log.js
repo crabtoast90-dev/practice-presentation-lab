@@ -53,25 +53,27 @@ const KINDS = {
   learn: (G, me, id) => { const offer = me.offer?.slice(), n = me.tech.length; return () => { const more = me.tech.slice(n + 1); return { k: 'technology', id, offer, ...(more.length ? { also: more } : {}) }; }; },
   wish: (G, me, id) => { const was = me.wish; return () => ({ k: 'save up', for: G.nodes[id].world, on: me.wish === id && was !== id }); },
 };
+const AGAIN = 15; // years after which a moment is written in full again, so that a lost entry spoils no more than these
 // brains: the minds of the game, so that it can be played on. write(text, entry): where an entry goes. n: the number of the first entry.
 export function makeLog(G, { brains = [], write = () => {}, n = 0 } = {}) {
-  let snap = null, num = n, year = -1; const me = G.sys[0], L = { G, get n() { return num; }, size: 0 };
+  let snap = null, num = n, year = -1, whole = 0, before = null; const me = G.sys[0], L = { G, get n() { return num; }, size: 0 };
   const put = (o) => { const text = JSON.stringify({ n: num++, t: +G.t.toFixed(3), ...o }); L.size += text.length + 2; write(text, num - 1); };
   // What has changed is worked out first and only counts once the entry is written.
-  const look = () => { const now = rootOf(G, brains); if (!snap) { const f = plain(now); f.G.t = G.t; return { f }; } const d = diff(snap, now) ?? {}; if (snap.G.t !== G.t) (d.G ??= {}).t = G.t; else delete d.G?.t; return { d }; };
-  const keep = (o, m) => { put({ ...o, ...m }); if (m.f) snap = m.f; else apply(snap, m.d); };
+  const look = () => { const now = rootOf(G, brains); if (!snap || G.t - whole > AGAIN) { const f = plain(now); f.G.t = G.t; return { f }; } const d = diff(snap, now) ?? {}; if (snap.G.t !== G.t) (d.G ??= {}).t = G.t; else delete d.G?.t; return { d }; };
+  const keep = (o, m) => { put({ ...o, ...m }); if (m.f) { snap = m.f; whole = G.t; } else apply(snap, m.d); };
   L.act = (name, a, go) => { const m = look(), after = KINDS[name](G, me, ...a), r = go(); if (!r) return r; const o = after(); if (o) keep({ k: name, ...o }, m); return r; };
-  L.fight = (a, b) => { const mine = a.side === 0 || b.side === 0; if (!mine) return; const foe = a === me ? b : a, side = (s) => shown(s), how = foe.raider ? (me.hunt === foe.id ? 'you chased them' : foe.guard == null ? 'raiders came for you' : 'you attacked their camp or the world they guard') : a === me ? 'you chased them' : 'they chased you';
+  L.fight = (a, b) => { const mine = a.side === 0 || b.side === 0; if (!mine) return; before = [me.score, me.energy]; const foe = a === me ? b : a, side = (s) => shown(s), how = foe.raider ? (me.hunt === foe.id ? 'you chased them' : foe.guard == null ? 'raiders came for you' : me.dare === foe.guard ? 'you attacked their camp or the world they guard' : 'you ran into them where they stand guard') : a === me ? 'you chased them' : 'they chased you';
     keep({ k: 'fight', foe: foe.raider ? 'raiders' : foe.name, side: foe.side, ...(foe.raider ? { kind: foe.kind, worlds: foe.rings.filter(Boolean).length, guard: foe.guard != null } : {}), by: how.startsWith('you ') ? 'you' : 'they', how, you: side(me), them: side(foe) }, look()); };
   L.news = (e) => {
     const nm = (s) => (s.raider ? 'raiders' : s.side ? s.name : 'you');
-    if (e.k === 'fightEnd') { const { f, win, how, pays } = e, W = win ? f.b : f.a, l = win ? f.a : f.b; if (W.raider && l.side || (l.raider && W.side)) return; put({ k: 'fight over', won: nm(W), lost: nm(l), prestige: W.raider || l.raider ? 0 : pays.prestige, seconds: +f.t.toFixed(1), ...(how === 'time' ? { how: 'time ran out' } : {}), ...(W.side === 0 || l.side === 0 ? { pays: plain(pays) } : {}) }); }
+    if (e.k === 'fightEnd') { const { f, win, how, pays } = e, W = win ? f.b : f.a, l = win ? f.a : f.b; if (W.raider && l.side || (l.raider && W.side)) return; put({ k: 'fight over', won: nm(W), lost: nm(l), prestige: W.raider || l.raider ? 0 : pays.prestige, seconds: +f.t.toFixed(1), ...(how === 'time' ? { how: 'time ran out' } : {}), ...(before && (W.side === 0 || l.side === 0) ? { yours: { prestige: Math.round(me.score - before[0]), energy: Math.round(me.energy - before[1]) }, pays: plain(pays) } : {}) }); }
     else if (e.k === 'took' && e.side) put({ k: 'rival took', who: G.sys[e.side].name, world: e.id }); else if (e.k === 'tech' && e.side === 0) put({ k: 'offer', offer: me.offer.slice() }); else if ((e.k === 'comet' || e.k === 'moon' || e.k === 'wreck') && e.side === 0) put({ k: 'found', what: e.k, gives: e.moon ?? e.res ?? 'energy', ...(e.n ? { much: Math.round(e.n) } : {}) }); else if (['gate', 'gateOpen', 'gateLost'].includes(e.k)) put({ k: { gate: 'gate opening', gateOpen: 'gate open', gateLost: 'gate shut' }[e.k], who: nm(G.sys[e.side]) }); else if (e.k === 'dust' && e.n) put({ k: 'dust clears', lights: e.n });
     else if (e.k === 'over') { L.year(); put({ k: 'end', final: R.final(G).map((x) => [nm(G.sys[x.side]), x.score]) }); }
   };
   // Once a year the numbers of all five: Prestige, Strength, Health, Energy.
   L.year = () => { const y = Math.floor(G.t + 1e-6); if (y <= year) return; year = y; put({ k: 'year', all: G.sys.map((s) => { const q = shown(s); return [Math.floor(s.score), Math.round(q.strength), Math.round(q.health), Math.floor(s.energy)]; }) }); };
-  L.start = (k = 'start', o = {}) => { snap = null; keep({ k, ...o }, look()); L.year(); };
+  // Taken up again, only a line is written; the next decision holds the whole moment. So a phone that reloads the page now and then does not make the log heavy.
+  L.start = (k = 'start', o = {}) => { snap = null; if (k === 'start') keep({ k, ...o }, look()); else put({ k, ...o }); L.year(); };
   return L;
 }
 // The top of a file. hooks: what stood in the address and changes the game. from: the year the log begins, when that is not the first.
