@@ -352,7 +352,13 @@ What only Tough and Fierce do:
 - **The Heart, a weighted chance.** In year ${WITS.decide} each of them draws whether to go: ${pc(WITS.heart[WITS.hearts].clear)} if clearly the strongest, ${pc(WITS.heart[WITS.hearts].close)} in a close field, ${pc(WITS.heart[WITS.hearts].weak)} if clearly weaker. Who goes is standing there when it opens. Who stays away is asked again every ${WITS.again} years, and if nobody would go, the strongest does.
 - **No waiting for nothing.** They leave a world that somebody else has taken. The older thinking sometimes waited there for the rest of the game.
 
-Four more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting first from year 66, fighting raiders on the way to a purchase, and taking chances when far behind (\`RIVALS-answers.md\`, part 5).
+What only Fierce does:
+
+- **Late, fighting first.** From year ${WITS.late} on Strength counts for more, buildings that only earn give way to ones that fight, and they fly much further for a fight they can win, first of all for the ones that pay most Prestige.
+
+Three more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting raiders on the way to a purchase, and taking chances when far behind (\`RIVALS-answers.md\`, parts 5 and 6).
+
+Fierce earns less extra than Tough and plays better. Measured, the two are now about equally hard: a strong computer player wins 60% of 240 games against Tough and 56% of the same 240 against Fierce, which is within chance.
 
 ${head('Difficulty', 'They pay', 'They earn more than you would, from the start to year 60')}
 ${Object.values(FOES).map((f) => row(`**${f.name}**, "${f.line}"`, `${pc(f.ease)} of your prices`, `${pc(f.boost[0])} to ${pc(f.boost[1])}`)).join('\n')}

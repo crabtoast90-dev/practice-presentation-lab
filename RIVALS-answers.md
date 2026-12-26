@@ -114,7 +114,7 @@ A strong first player (it earns a constant amount more than its planets make, at
 | Tough, before | 15 to 60% | 90% | 40% of 450 games |
 | **Tough, now** | **8 to 33%** | **95%** | 43% of 300 games |
 | Fierce, before | 35 to 110% | 75% | 55% of 450 games |
-| **Fierce, now** | **17 to 55%** | **87%** | 55% of 240 games (54% before, on the same maps) |
+| **Fierce, that morning** (now lower, see part 6) | **17 to 55%** | **87%** | 55% of 240 games (54% before, on the same maps) |
 
 Chance alone moves these by about 3 to 4 points. Both bonuses are about half of what they were. Calm is unchanged.
 
@@ -169,4 +169,7 @@ Brian: "we want it to be strong off actually playing well, not getting artificia
 - **Settings read off a line through these points, with "late":** 50% at about 30% of the old bonuses (10 to 33% more, paying 92 to 93%); 40% at about 5 to 10%, which is next to nothing.
 - **Against a strong player** (240 games, the maps used before): with "late" and a quarter of the old bonuses it wins 47%. Today's game: 55%. The scored game: 54%.
 - With "late" the leader of year 60 wins about 30% of the games between rivals, against about 39% without it.
-- Not built yet: the game still has four rules and half the bonuses. Tough was not tested here.
+- **In the game since 2026-12-26:** Fierce has "late" and 20% of the old bonuses (7 to 22% more, paying 95%). Brian: "lets add the late rule and give them the 20% share of the old bonuses for now". Tough keeps the four rules and its bonuses. Measured as it is in the game:
+  - Against the old Fierce rivals on all of their bonuses it wins 45.5% of 200 fresh games, 48.0% of all 600 at this setting.
+  - A strong player wins 56% of 240 games against it, as before (55% with half the bonuses, 54% in the scored game, the same maps).
+  - **Tough is now about as hard as Fierce.** The strong player wins 60% of the same 240 maps against Tough, which is within chance (about 4.5 points). In duels with rivals that think and are paid like Tough, two of the new Fierce win 41% of 100 games, where 40% is even. Tough's bonuses would have to come down, or Fierce's go up, for the two to differ.
