@@ -1,4 +1,4 @@
-// How the rivals of Tough and Fierce think: today's thinking (brain.js) with Brian's rules of play laid over it (RIVALS-answers.md: the rules in part 3, what each was worth in part 5). commons: rare and legendary worlds before a second common; swap: whatever raises Strength most; early: an economy first; heart: the weighted chance; awake: a repair, see there. Each is a switch in st.rules; with all of them off this plays exactly like brain.js. The rules that did not win are not in here. Numbers in data.js, WITS.
+// How the rivals of Tough and Fierce think: today's thinking (brain.js) with Brian's rules of play laid over it (RIVALS-answers.md: the rules in part 3, what each was worth in parts 5 and 6). commons: rare and legendary worlds before a second common; swap: whatever raises Strength most; early: an economy first; heart: the weighted chance; late: fighting first from year WITS.late on (Fierce only); awake: a repair, see there. Each is a switch in st.rules; with all of them off this plays exactly like brain.js. The rules that did not win are not in here. Numbers in data.js, WITS.
 import { CALL, CALLINGS, TIME, WITS } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, might, read, trial } from './core.js';
@@ -19,11 +19,12 @@ function liking(st, s, id, gone, year) {
 
 // What taking a world would add, and on which ring. up: how many times the Strength it would make.
 function gainOf(G, s, id, w, st, ahead, no = null) {
-  const L = st.rules, year = G.t + ahead, base = value(ahead ? as(s, s.rings, { year }) : s, w), m0 = L.swap ? might(s) : 0, full = !R.free(s), few = L.commons && G.t > WITS.mid && full && rarity(id) !== 'common' && commons(s) > 1; let best = null, top = null;
+  const war = st.rules.late && G.t >= WITS.late, swaps = st.rules.swap || war, lose = war ? WITS.give : WITS.lose;
+  const L = st.rules, year = G.t + ahead, base = value(ahead ? as(s, s.rings, { year }) : s, w), m0 = swaps ? might(s) : 0, full = !R.free(s), few = L.commons && G.t > WITS.mid && full && rarity(id) !== 'common' && commons(s) > 1; let best = null, top = null;
   for (let r = 0; r < 6; r++) {
     const there = s.rings[r]; if (!full && there) continue; if (few && rarity(there.id) !== 'common') continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const t = as(s, m, ahead ? { year } : {}), v = value(t, w) - base;
     const q = { v: v > 0 ? v * liking(st, s, id, full ? there : null, G.t) : v, raw: v, at: r, swap: full, rings: m }; if (!L.commons) { if (!best || v > best.raw) best = q; } else if (!best || q.v > best.v) best = q;
-    if (L.swap && full) { q.up = might(t) / Math.max(1, m0); if (v > -base * WITS.lose && (!top || q.up > top.up)) top = q; }
+    if (swaps && full) { q.up = might(t) / Math.max(1, m0); if (v > -base * lose && (!top || q.up > top.up)) top = q; }
   }
   if (!best) return { v: 0 }; if (!L.commons) best.v = best.raw * liking(st, s, id, null, G.t);
   if (few && best.v < base * .06 && best.raw > -base * WITS.few) best.v = base * (rarity(id) === 'legendary' ? .16 : .08);
@@ -32,6 +33,13 @@ function gainOf(G, s, id, w, st, ahead, no = null) {
 }
 // The Strength number misjudges some combinations, so the new system has to beat the old one in a trial fight.
 const better = (s, g) => { const a = fresh(copy(as(s, g.rings))), b = fresh(copy(s)); return trial(a, b, { dt: .16 }).margin > 0; };
+
+// Late: every building that only earns can give way to one that fights, when the Energy is there for it.
+function arm(G, i, s, keep) {
+  const c1 = R.buildPrice(s), c2 = c1 + R.buildPrice(s, true) * 1.15, purse = s.energy - keep; if (purse < c1) return false; const m0 = might(s); let best = null;
+  for (const { p, r } of live(s)) { if (p.dark || !p.b || ['arsenal', 'relay', 'bastion'].includes(p.b)) continue; for (const b of ['arsenal', 'relay', 'bastion']) { const m = s.rings.slice(), great = purse >= c2; m[r] = { ...p, b, great }; const t = as(s, m), up = might(t) / Math.max(1, m0); if (!best || up > best.up) best = { r, b, up, great, rings: m }; } }
+  if (!best || best.up < WITS.arm || !better(s, best)) return false; R.raze(G, i, best.r); if (!R.build(G, i, best.r, best.b)) return false; if (best.great) R.makeGreat(G, i, best.r); return true;
+}
 
 // The Heart: a weighted chance, drawn for all rivals at the same moment, and again every few years for those who stayed away, for as long as nobody has it. The strongest goes if nobody else would.
 export function drawHeart(G, sides, set) {
@@ -42,14 +50,15 @@ export function drawHeart(G, sides, set) {
 
 // The world it saves for: the best rare or legendary one it knows, as long as it can be paid for within a few years. Everything you own makes the next thing dearer, so that world comes before more buildings.
 function dream(G, B, s, w, st, ahead, inc) {
-  if (B.dream && G.t < B.dream.till) return B.dream; let best = null; const few = st.rules.commons && (R.free(s) || commons(s) > 1), swap = st.rules.swap && G.t > WITS.mid && !R.free(s); if (few || swap) for (const n of G.nodes) if (n.world && n.world !== HEART && n.taken < 0 && n.known[s.side] && (swap || rarity(n.world) !== 'common') && !(n.hold?.[s.side] > G.t)) { const y = R.years(G, s, n.id), c = R.priceOf(n.world, s), wait = (c - s.energy) / Math.max(1, inc); if (y == null || y > 14 || wait > WITS.save) continue; const g = gainOf(G, s, n.world, w, st, ahead, B.no), v = g.v / (4 + Math.max(y, wait)); if (g.v > 0 && (!best || v > best.v) && (!n.guardK || n.done || beats(G, s, n))) best = { id: n.id, c, v }; }
+  if (B.dream && G.t < B.dream.till) return B.dream; let best = null; const few = st.rules.commons && (R.free(s) || commons(s) > 1), swap = ((st.rules.swap && G.t > WITS.mid) || (st.rules.late && G.t >= WITS.late)) && !R.free(s); if (few || swap) for (const n of G.nodes) if (n.world && n.world !== HEART && n.taken < 0 && n.known[s.side] && (swap || rarity(n.world) !== 'common') && !(n.hold?.[s.side] > G.t)) { const y = R.years(G, s, n.id), c = R.priceOf(n.world, s), wait = (c - s.energy) / Math.max(1, inc); if (y == null || y > 14 || wait > WITS.save) continue; const g = gainOf(G, s, n.world, w, st, ahead, B.no), v = g.v / (4 + Math.max(y, wait)); if (g.v > 0 && (!best || v > best.v) && (!n.guardK || n.done || beats(G, s, n))) best = { id: n.id, c, v }; }
   return (B.dream = { ...best, till: G.t + 1.5 });
 }
 
 export function* ponder(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, L = st.rules, own = s.build, inc = () => read(s).tot.energy * (1 + R.boost(G, s)), young = L.early && G.t < WITS.early, ahead = young ? WITS.ahead : 0;
   if (L.heart && !(G.suitors ??= []).includes(i)) G.suitors.push(i);
-  const w = want(G, st); if (young) w.prestige *= WITS.prestige; const lead = Math.max(...G.sys.map((q) => q.score)), left = TIME.years - G.t;
+  const w = want(G, st); if (young) w.prestige *= WITS.prestige; const lead = Math.max(...G.sys.map((q) => q.score)), left = TIME.years - G.t, war = L.late && G.t >= WITS.late, end = L.late && left <= WITS.end;
+  if (war) w.might *= WITS.war;
   if (s.offer) R.learn(G, i, bestTech(s, w));
   for (const p of s.probes) if (p.at != null && !p.path.length) R.scout(G, i, p, own?.el);
   if (G.t >= CALL.from && !s.call) { const luck = G.rnd(); if (L.early) { const n = { energy: 0, food: 0, science: 0 }; for (const x of read(s).on) for (const k in n) n[k] += (x.earn[k] ?? 0) * w[k]; R.setCall(G, i, SUITS[Object.keys(n).sort((a, b) => n[a] - n[b])[0]]); } else R.setCall(G, i, bestCall(s, w, luck)); }
@@ -69,15 +78,16 @@ export function* ponder(G, B) {
   // On its way to the Heart, to stand there when it opens
   if (mine && !G.heart && s.hunt == null) { const y = s.at === 0 ? 0 : R.years(G, s, 0); if (y != null) { if (G.t + y >= TIME.heart - WITS.before - 3) saving = Math.max(saving, price(HEART)); if (G.t + y >= TIME.heart - WITS.before) { if (s.at === 0) B.goal = { id: 0, wait: true }; else if (B.goal?.id !== 0 || (!s.path.length && !s.leg)) { B.goal = { id: 0 }; R.send(G, i, 0); } } } }
   const goal = B.goal && !B.goal.wait && G.nodes[B.goal.id]; if (goal?.world && goal.known[i] && goal.taken < 0 && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, price(goal.world));
-  if ((L.commons || L.swap) && G.t > WITS.from) { const d = dream(G, B, s, w, st, ahead, inc()); if (d.id != null && G.nodes[d.id].taken < 0) hoard = d.c; }
+  if ((L.commons || L.swap || war) && G.t > WITS.from) { const d = dream(G, B, s, w, st, ahead, inc()); if (d.id != null && G.nodes[d.id].taken < 0) hoard = d.c; }
   if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w); if (!B.goal?.wait && s.energy - c >= hoard && (!o || q > o.q)) R.raiseCall(G, i); }
   const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w) : null; if (b && s.energy - b.c >= Math.max(hoard, B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal?.id ?? 0) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
+  if (war && G.t > (B.armed ?? 0) && left > 3) { yield; if (!arm(G, i, s, Math.max(saving, hoard))) B.armed = G.t + 2; else B.sorted = 0; }
   if (B.goal?.wait && n?.id === B.goal.id) return;
   if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (G.nodes[B.goal.id].taken >= 0 || (B.goal.id && G.nodes[B.goal.id].done) || (!B.goal.id && gate && gate.side !== i))) B.goal = null; else if (s.hunt == null && (mine && B.goal?.id === 0 || G.rnd() > .15)) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
 
   yield; // the thought goes on in the next step of the clock (think in brain.js)
   // Where next?
-  const I = read(s).L, base = value(s, w), hurt = I.reduce((a, x) => a + x.p.hp, 0) / Math.max(1, I.reduce((a, x) => a + x.wall, 0)), opts = []; if (hurt < .6 && left > 3) return void (s.path.length || R.send(G, i, null));
+  const I = read(s).L, base = value(s, w), hurt = I.reduce((a, x) => a + x.p.hp, 0) / Math.max(1, I.reduce((a, x) => a + x.wall, 0)), opts = []; if (hurt < (war ? WITS.rest : .6) && left > 3) return void (s.path.length || R.send(G, i, null));
   let keen = L.heart ? !!mine : B.heart > 2, pull = L.heart ? (keen ? 6 : 0) : B.heart;
   for (const x of G.nodes) if (x.seen[i] && x.id !== s.at) {
     if (trials.n > 0) yield;
@@ -88,15 +98,17 @@ export function* ponder(G, B) {
       if (x.heart) { if (!L.heart) { pull = B.heart ??= G.rnd() < .7 ? 6 : 1.5; keen = pull > 2; } if (!pull) continue; v = Math.max(v, base * .1 / (1 + y * .2)) * pull; }
       if (x.guardK && !x.done && !beats(G, s, x, x.heart && pull > 2 ? -.08 : .1)) continue;
     } else if ((x.type === 'moon' || x.type === 'wreck') && !x.done) { y = R.years(G, s, x.id); if (y == null || y > 9) continue; v = (x.type === 'moon' ? base * .08 * (live(s).some((q) => !q.p.moon) ? 1 : 0) : x.gift * .3) * 3 / (1.5 + y); }
-    else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * Math.min(1.5, st.war) / (2 + y); }
+    else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * Math.min(1.5, st.war) / (2 + y); if (end) v *= .5; }
     else if (x.type === 'empty' || x.type === 'beacon' || x.done) { y = R.years(G, s, x.id); if (y == null || x.to.every((q) => G.nodes[q].seen[i])) continue; v = .5 / (1 + y); }
     if (v > 0) opts.push({ x, v: v * (.9 + G.rnd() * .2), y, g: gn });
   }
   // Or a fight
-  if (G.t > 12 && hurt > .85) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) {
-    const d = R.between(s, o), opens = gate?.side === o.side && keen; if (d > (opens ? 160 : 75)) continue; /* whoever opens the gate is worth stopping */ if (trials.n++ > 0) { yield; trials.n = 1; }
-    const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o, { dt: .16 }).margin + late * .1; if (!(m > (o.score === lead ? st.dare - .06 : st.dare) - (opens ? .12 : 0))) continue; const y = d / 9;
+  const far = war ? WITS.far : 75; // the trial fight counts its wounds, so late it need not be whole again first
+  if (G.t > 12 && hurt > (war ? WITS.rest : .85)) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) {
+    const d = R.between(s, o), opens = gate?.side === o.side && keen; if (d > (opens ? 160 : far)) continue; /* whoever opens the gate is worth stopping */ if (trials.n++ > 0) { yield; trials.n = 1; }
+    const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o, { dt: .16 }).margin + late * .1, dare = war ? WITS.dare : st.dare; if (!(m > (o.score === lead ? dare - .06 : dare) - (opens ? .12 : 0))) continue; const y = d / 9;
     let v = (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) / (1 + y * .5);
+    if (war) v = Math.max(v, o.score * R.stake(G, o) * w.prestige * (.7 + .3 * Math.min(1, m * 2)) * 9 / Math.max(5, left) / (3 + y));
     if (G.heart && G.nodes[0].taken < 0 && keen && (o.at === 0 || o.path.at(-1) === 0)) v *= opens ? 5 : 1.8; opts.push({ hunt: o.side, v, y });
   }
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { if (o.g?.sure === false && B.passed !== o.x.world) { yield; if (better(s, o.g)) B.passed = o.x.world; else { (B.no ??= {})[o.x.world] = G.t + 6; B.next = G.t + .1; return; } } B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
