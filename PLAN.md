@@ -277,3 +277,10 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] P9 After all of it: an exhaustive design document of the game, every detail except the list of single planets' traits, as the reference for a new master design chat (Brian, 2026-12-25)
 - [x] P10 A separate document with every single planet and its traits, generated from the data (Brian, 2026-12-25)
 - P7 also: clips load too slowly on a phone (Brian, 2026-12-25: "Only issue is the reveal clips are taking a long time to load ... We should be cognizant of phone loading for clips though")
+
+## The movie studio, one movie (`movie.html`, Brian 2026-12-26)
+- [x] M1 Style, a test shot per combination, then 24 clips, three stars, four pieces of music
+- [x] M2 The steps of play, from the studio to the box office
+- [x] M3 Its check, ten random movies, sheet of six random movies
+- [ ] M4 Fresh reviewer's movie
+- [ ] M5 Brian scores it: fun, look, "it felt like my movie"

@@ -562,3 +562,15 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - 2026-12-26: `?rivals=old` plays the rivals of the game he scored, with their old bonuses. A game saved before this change goes on with the old rivals *(my call)*.
 - 2026-12-26: A thought of the new rivals is spread over several steps of the clock, so the page hesitates less than it did with the old ones *(my call)*.
 - 2026-12-26: Brian on the rivals: "we want it to be strong off actually playing well, not getting artificial advantages over the player". Then: "lets add the late rule and give them the 20% share of the old bonuses for now". Fierce earns 7 to 22% more (was 17 to 55% for some hours, 35 to 110% before) and pays 95%. "Late" is for Fierce only and Tough stays as it was, since he asked for Fierce *(my call)*. Measured: the two are now about equally hard, for him to decide. A Fierce game begun this morning gets the new thinking when it is opened again.
+
+## The movie studio, one movie (`movie.html`, 2026-12-26)
+- Kept the suggested set: Alien Invasion and Pirates, Horror and Comedy *(my call; Brian left it open)*.
+- House style: live-action look, blue dusk or night with one warm amber light. The lead wears one costume per topic (yellow raincoat, red captain's coat) and is always seen from behind; the chosen star wears the same costume on the poster and the star card, so the figure in the clips reads as the star *(my call)*.
+- The aliens have paper-lantern heads. A first design was dropped before use because it resembled a monster from a well-known series *(my call)*.
+- Six shots are two each of three kinds: Big picture, Up close, Jolt. A shot can run long or quick. Cards (premise, star and lead, tagline, title) are pieces in the same strip as shots, and the music's hit can go on any piece *(my call)*.
+- Three rules, always on screen, 15% of the opening weekend each: show all three kinds of shot, music hits on a Jolt, end on the title *(my call)*.
+- The title card is required to premiere; every other card is optional *(my call)*.
+- A topic, genre or tone that fits badly is allowed and says so: "Odd fit, critics will split" *(my call)*.
+- The reviews: each critic gives a verdict, a line about the player's own words, and a line about a choice *(my call)*.
+- "Make another movie" keeps the studio, logo and star and blanks the movie; "Found a new studio" clears everything *(my call; nothing about the first movie counts in the second)*.
+- The clips' own sound is not used: it was muffled, and three had music. Each shot has its own sound instead *(my call)*.

@@ -1187,9 +1187,155 @@ date | service | what | credits | running credits
 2026-12-25 | fal | Open galaxy 4, call 151: clip cyan-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.03 · fal ~$121.42
 2026-12-25 | fal | Open galaxy 4, call 152: still corvane-2 (google/nano-banana-3/edit) | $0.069 | this test $25.09 · fal ~$121.48
 2026-12-25 | fal | Open galaxy 4, call 153: clip corvane-2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.29 · fal ~$121.68
+2026-12-26 | fal | Movie studio, call 1: star face s2 (google/nano-banana-3) | $0.045 | this test $0.05 · fal ~$121.73
+2026-12-26 | fal | Movie studio, call 2: star face s1 (google/nano-banana-3) | $0.045 | this test $0.09 · fal ~$121.77
+2026-12-26 | fal | Movie studio, call 3: design sheet crew (google/nano-banana-3) | $0.054 | this test $0.14 · fal ~$121.82
+2026-12-26 | fal | Movie studio, call 4: star face s3 (google/nano-banana-3) | $0.046 | this test $0.19 · fal ~$121.87
+2026-12-26 | fal | Movie studio, call 5: design sheet alien (google/nano-banana-3) | $0.049 | this test $0.24 · fal ~$121.92
+2026-12-26 | fal | Movie studio, call 6: design sheet dead (google/nano-banana-3) | $0.058 | this test $0.30 · fal ~$121.98
+2026-12-26 | fal | Movie studio, call 7: still pc4 (google/nano-banana-3/edit) | $0.067 | this test $0.36 · fal ~$122.04
+2026-12-26 | fal | Movie studio, call 8: still ac3 (google/nano-banana-3/edit) | $0.068 | this test $0.43 · fal ~$122.11
+2026-12-26 | fal | Movie studio, call 9: still ph4 (google/nano-banana-3/edit) | $0.083 | this test $0.51 · fal ~$122.19
+2026-12-26 | fal | Movie studio, call 10: still ah3 (google/nano-banana-3/edit) | $0.095 | this test $0.61 · fal ~$122.29
+2026-12-26 | fal | Movie studio, call 11: design sheet alien (google/nano-banana-3) | $0.059 | this test $0.67 · fal ~$122.35
+2026-12-26 | fal | Movie studio, call 12: still ac3 (google/nano-banana-3/edit) | $0.067 | this test $0.74 · fal ~$122.42
+2026-12-26 | fal | Movie studio, call 13: still ah3 (google/nano-banana-3/edit) | $0.067 | this test $0.80 · fal ~$122.48
+2026-12-26 | fal | Movie studio, call 14: star in costume s2ah (google/nano-banana-3/edit) | $0.045 | this test $0.85 · fal ~$122.53
+2026-12-26 | fal | Movie studio, call 15: clip ac3+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $1.25 · fal ~$122.93
+2026-12-26 | fal | Movie studio, call 16: clip ph4+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $1.65 · fal ~$123.33
+2026-12-26 | fal | Movie studio, call 17: star in costume s1pc (google/nano-banana-3/edit) | $0.049 | this test $1.70 · fal ~$123.38
+2026-12-26 | fal | Movie studio, call 18: star in costume s2pc (google/nano-banana-3/edit) | $0.045 | this test $1.74 · fal ~$123.42
+2026-12-26 | fal | Movie studio, call 19: star in costume s1ac (google/nano-banana-3/edit) | $0.056 | this test $1.80 · fal ~$123.48
+2026-12-26 | fal | Movie studio, call 20: star in costume s2ac (google/nano-banana-3/edit) | $0.057 | this test $1.86 · fal ~$123.54
+2026-12-26 | fal | Movie studio, call 21: star in costume s1ah (google/nano-banana-3/edit) | $0.058 | this test $1.91 · fal ~$123.59
+2026-12-26 | fal | Movie studio, call 22: star in costume s1ph (google/nano-banana-3/edit) | $0.054 | this test $1.97 · fal ~$123.65
+2026-12-26 | fal | Movie studio, call 23: star in costume s2ph (google/nano-banana-3/edit) | $0.061 | this test $2.03 · fal ~$123.71
+2026-12-26 | fal | Movie studio, call 24: star in costume s3ah (google/nano-banana-3/edit) | $0.063 | this test $2.09 · fal ~$123.77
+2026-12-26 | fal | Movie studio, call 25: star in costume s3ph (google/nano-banana-3/edit) | $0.053 | this test $2.15 · fal ~$123.83
+2026-12-26 | fal | Movie studio, call 26: star in costume s3pc (google/nano-banana-3/edit) | $0.051 | this test $2.20 · fal ~$123.88
+2026-12-26 | fal | Movie studio, call 27: clip ph4, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $2.60 · fal ~$124.28
+2026-12-26 | fal | Movie studio, call 28: clip ac3, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $3.00 · fal ~$124.68
+2026-12-26 | fal | Movie studio, call 29: clip pc4, 5 s (meta/muse-video-2/image-to-video) | $0.400 | this test $3.40 · fal ~$125.08
+2026-12-26 | fal | Movie studio, call 30: star in costume s3ac (google/nano-banana-3/edit) | $0.061 | this test $3.46 · fal ~$125.14
+2026-12-26 | fal | Movie studio, call 31: still ah3 (google/nano-banana-3/edit) | $0.118 | this test $3.58 · fal ~$125.26
+2026-12-26 | fal | Movie studio, call 32: still ah5 (google/nano-banana-3/edit) | $0.067 | this test $3.64 · fal ~$125.32
+2026-12-26 | fal | Movie studio, call 33: still ac2 (google/nano-banana-3/edit) | $0.068 | this test $3.71 · fal ~$125.39
+2026-12-26 | fal | Movie studio, call 34: still ac1 (google/nano-banana-3/edit) | $0.068 | this test $3.78 · fal ~$125.46
+2026-12-26 | fal | Movie studio, call 35: still ac4 (google/nano-banana-3/edit) | $0.066 | this test $3.84 · fal ~$125.52
+2026-12-26 | fal | Movie studio, call 36: still ah4 (google/nano-banana-3/edit) | $0.075 | this test $3.92 · fal ~$125.60
+2026-12-26 | fal | Movie studio, call 37: still ah6 (google/nano-banana-3/edit) | $0.107 | this test $4.03 · fal ~$125.71
+2026-12-26 | fal | Movie studio, call 38: still ac5 (google/nano-banana-3/edit) | $0.079 | this test $4.11 · fal ~$125.79
+2026-12-26 | fal | Movie studio, call 39: still ah2 (google/nano-banana-3/edit) | $0.098 | this test $4.20 · fal ~$125.88
+2026-12-26 | fal | Movie studio, call 40: still ph3 (google/nano-banana-3/edit) | $0.067 | this test $4.27 · fal ~$125.95
+2026-12-26 | fal | Movie studio, call 41: still ac6 (google/nano-banana-3/edit) | $0.087 | this test $4.36 · fal ~$126.04
+2026-12-26 | fal | Movie studio, call 42: still ph1 (google/nano-banana-3/edit) | $0.085 | this test $4.44 · fal ~$126.12
+2026-12-26 | fal | Movie studio, call 43: still ah1 (google/nano-banana-3/edit) | $0.087 | this test $4.53 · fal ~$126.21
+2026-12-26 | fal | Movie studio, call 44: still ph6 (google/nano-banana-3/edit) | $0.073 | this test $4.60 · fal ~$126.28
+2026-12-26 | fal | Movie studio, call 45: still ph5 (google/nano-banana-3/edit) | $0.072 | this test $4.68 · fal ~$126.36
+2026-12-26 | fal | Movie studio, call 46: still pc2 (google/nano-banana-3/edit) | $0.068 | this test $4.74 · fal ~$126.42
+2026-12-26 | fal | Movie studio, call 47: still ph2 (google/nano-banana-3/edit) | $0.104 | this test $4.85 · fal ~$126.53
+2026-12-26 | fal | Movie studio, call 48: still pc3 (google/nano-banana-3/edit) | $0.068 | this test $4.91 · fal ~$126.59
+2026-12-26 | fal | Movie studio, call 49: still pc5 (google/nano-banana-3/edit) | $0.067 | this test $4.98 · fal ~$126.66
+2026-12-26 | fal | Movie studio, call 50: still pc6 (google/nano-banana-3/edit) | $0.071 | this test $5.05 · fal ~$126.73
+2026-12-26 | fal | Movie studio, call 51: still pc1 (google/nano-banana-3/edit) | $0.096 | this test $5.15 · fal ~$126.83
+2026-12-26 | fal | Movie studio, call 52: clip ac5+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $5.55 · fal ~$127.23
+2026-12-26 | fal | Movie studio, call 53: clip ac4+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $5.95 · fal ~$127.63
+2026-12-26 | fal | Movie studio, call 54: clip ah1+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $6.35 · fal ~$128.03
+2026-12-26 | fal | Movie studio, call 55: clip ah4+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $6.75 · fal ~$128.43
+2026-12-26 | fal | Movie studio, call 56: clip ah6+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $7.15 · fal ~$128.83
+2026-12-26 | fal | Movie studio, call 57: clip ac1+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $7.55 · fal ~$129.23
+2026-12-26 | fal | Movie studio, call 58: clip ah3+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $7.95 · fal ~$129.63
+2026-12-26 | fal | Movie studio, call 59: clip ac2+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $8.35 · fal ~$130.03
+2026-12-26 | fal | Movie studio, call 60: clip ac6+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $8.75 · fal ~$130.43
+2026-12-26 | fal | Movie studio, call 61: clip ph3+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $9.15 · fal ~$130.83
+2026-12-26 | fal | Movie studio, call 62: clip ph6+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $9.55 · fal ~$131.23
+2026-12-26 | fal | Movie studio, call 63: clip pc1+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $9.95 · fal ~$131.63
+2026-12-26 | fal | Movie studio, call 64: clip ph1+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $10.35 · fal ~$132.03
+2026-12-26 | fal | Movie studio, call 65: clip ph2+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $10.75 · fal ~$132.43
+2026-12-26 | fal | Movie studio, call 66: clip pc2+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $11.15 · fal ~$132.83
+2026-12-26 | fal | Movie studio, call 67: clip pc3+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $11.55 · fal ~$133.23
+2026-12-26 | fal | Movie studio, call 68: clip pc4+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $11.95 · fal ~$133.63
+2026-12-26 | fal | Movie studio, call 69: still pc6 (google/nano-banana-3/edit) | $0.067 | this test $12.02 · fal ~$133.70
+2026-12-26 | fal | Movie studio, call 70: still ph5 (google/nano-banana-3/edit) | $0.081 | this test $12.10 · fal ~$133.78
+2026-12-26 | fal | Movie studio, call 71: still ah2 (google/nano-banana-3/edit) | $0.080 | this test $12.18 · fal ~$133.86
+2026-12-26 | fal | Movie studio, call 72: still ah5 (google/nano-banana-3/edit) | $0.093 | this test $12.27 · fal ~$133.95
+2026-12-26 | fal | Movie studio, call 73: still pc5 (google/nano-banana-3/edit) | $0.082 | this test $12.35 · fal ~$134.03
+2026-12-26 | fal | Movie studio, call 74: clip ah5+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $12.75 · fal ~$134.43
+2026-12-26 | fal | Movie studio, call 75: clip ph5+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $13.15 · fal ~$134.83
+2026-12-26 | fal | Movie studio, call 76: clip pc5+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $13.55 · fal ~$135.23
+2026-12-26 | fal | Movie studio, call 77: clip ah2+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $13.95 · fal ~$135.63
+2026-12-26 | fal | Movie studio, call 78: clip pc6+h3, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $14.35 · fal ~$136.03
+2026-12-26 | fal | Movie studio, call 79: music grim (google/lyria-3.5) | $0.100 | this test $14.45 · fal ~$136.13
+2026-12-26 | fal | Movie studio, call 80: sound e-moth (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $14.46 · fal ~$136.14
+2026-12-26 | fal | Movie studio, call 81: sound e-whale (fal-ai/elevenlabs/sound-effects/v3) | $0.006 | this test $14.46 · fal ~$136.14
+2026-12-26 | fal | Movie studio, call 82: music camp (google/lyria-3.5) | $0.100 | this test $14.56 · fal ~$136.24
+2026-12-26 | fal | Movie studio, call 83: sound e-cactus (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $14.57 · fal ~$136.25
+2026-12-26 | fal | Movie studio, call 84: music grim+2 (google/lyria-3.5) | $0.100 | this test $14.67 · fal ~$136.35
+2026-12-26 | fal | Movie studio, call 85: music camp+2 (google/lyria-3.5) | $0.100 | this test $14.77 · fal ~$136.45
+2026-12-26 | fal | Movie studio, call 86: sound e-teapot (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $14.77 · fal ~$136.45
+2026-12-26 | fal | Movie studio, call 87: sound e-key (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $14.78 · fal ~$136.46
+2026-12-26 | fal | Movie studio, call 88: sound e-bell (fal-ai/elevenlabs/sound-effects/v3) | $0.006 | this test $14.78 · fal ~$136.46
+2026-12-26 | fal | Movie studio, call 89: sound e-hand (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $14.79 · fal ~$136.47
+2026-12-26 | fal | Movie studio, call 90: sound sting (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $14.80 · fal ~$136.48
+2026-12-26 | fal | Movie studio, call 91: sound c-grim (fal-ai/elevenlabs/sound-effects/v3) | $0.006 | this test $14.80 · fal ~$136.48
+2026-12-26 | fal | Movie studio, call 92: sound c-camp (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $14.81 · fal ~$136.49
+2026-12-26 | fal | Movie studio, call 93: sound c-heartfelt (fal-ai/elevenlabs/sound-effects/v3) | $0.006 | this test $14.81 · fal ~$136.49
+2026-12-26 | fal | Movie studio, call 94: sound c-nasty (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $14.82 · fal ~$136.50
+2026-12-26 | fal | Movie studio, call 95: sound whoosh (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $14.82 · fal ~$136.50
+2026-12-26 | fal | Movie studio, call 96: sound projector (fal-ai/elevenlabs/sound-effects/v3) | $0.013 | this test $14.83 · fal ~$136.51
+2026-12-26 | fal | Movie studio, call 97: sound curtain (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $14.84 · fal ~$136.52
+2026-12-26 | fal | Movie studio, call 98: sound crowd (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $14.85 · fal ~$136.53
+2026-12-26 | fal | Movie studio, call 99: sound crowd-low (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $14.86 · fal ~$136.54
+2026-12-26 | fal | Movie studio, call 100: sound splice (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $14.86 · fal ~$136.54
+2026-12-26 | fal | Movie studio, call 101: sound stamp (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $14.86 · fal ~$136.54
+2026-12-26 | fal | Movie studio, call 102: sound tick (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $14.86 · fal ~$136.54
+2026-12-26 | fal | Movie studio, call 103: sound slate (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $14.87 · fal ~$136.55
+2026-12-26 | fal | Movie studio, call 104: sound cash (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $14.87 · fal ~$136.55
+2026-12-26 | fal | Movie studio, call 105: music heartfelt (google/lyria-3.5) | $0.100 | this test $14.97 · fal ~$136.65
+2026-12-26 | fal | Movie studio, call 106: music heartfelt+2 (google/lyria-3.5) | $0.100 | this test $15.07 · fal ~$136.75
+2026-12-26 | fal | Movie studio, call 107: music nasty+2 (google/lyria-3.5) | $0.100 | this test $15.17 · fal ~$136.85
+2026-12-26 | fal | Movie studio, call 108: still ac4 (google/nano-banana-3/edit) | $0.089 | this test $15.26 · fal ~$136.94
+2026-12-26 | fal | Movie studio, call 109: clip ac4+h3b, 5 s (minimax/h3-max/image-to-video) | $0.400 | this test $15.66 · fal ~$137.34
+2026-12-26 | fal | Movie studio, call 110: sound e-snail (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $15.66 · fal ~$137.34
+2026-12-26 | fal | Movie studio, call 111: music nasty+4 (google/lyria-3.5) | $0.100 | this test $15.76 · fal ~$137.44
+2026-12-26 | fal | Movie studio, call 112: music nasty+3 (google/lyria-3.5) | $0.100 | this test $15.86 · fal ~$137.54
+2026-12-26 | fal | Movie studio, call 113: listening check of clip sound ac (openrouter/router/audio) | $0.040 | this test $15.90 · fal ~$137.58
+2026-12-26 | fal | Movie studio, call 114: listening check of clip sound pc (openrouter/router/audio) | $0.040 | this test $15.94 · fal ~$137.62
+2026-12-26 | fal | Movie studio, call 115: listening check of clip sound ph (openrouter/router/audio) | $0.040 | this test $15.98 · fal ~$137.66
+2026-12-26 | fal | Movie studio, call 116: listening check of clip sound ah (openrouter/router/audio) | $0.040 | this test $16.02 · fal ~$137.70
+2026-12-26 | fal | Movie studio, call 117: listening check of music heartfelt (openrouter/router/audio) | $0.050 | this test $16.07 · fal ~$137.75
+2026-12-26 | fal | Movie studio, call 118: listening check of music camp (openrouter/router/audio) | $0.050 | this test $16.12 · fal ~$137.80
+2026-12-26 | fal | Movie studio, call 119: listening check of music nasty (openrouter/router/audio) | $0.050 | this test $16.17 · fal ~$137.85
+2026-12-26 | fal | Movie studio, call 120: listening check of music grim (openrouter/router/audio) | $0.050 | this test $16.22 · fal ~$137.90
+2026-12-26 | fal | Movie studio, call 121: sound x-ah3 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.23 · fal ~$137.91
+2026-12-26 | fal | Movie studio, call 122: sound x-ah1 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.24 · fal ~$137.92
+2026-12-26 | fal | Movie studio, call 123: sound x-ah2 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.25 · fal ~$137.93
+2026-12-26 | fal | Movie studio, call 124: sound x-ah5 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.26 · fal ~$137.94
+2026-12-26 | fal | Movie studio, call 125: sound x-ac2 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.27 · fal ~$137.95
+2026-12-26 | fal | Movie studio, call 126: sound x-ah4 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.28 · fal ~$137.96
+2026-12-26 | fal | Movie studio, call 127: sound x-ah6 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.29 · fal ~$137.97
+2026-12-26 | fal | Movie studio, call 128: sound x-ac1 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.30 · fal ~$137.98
+2026-12-26 | fal | Movie studio, call 129: sound x-ac3 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.31 · fal ~$137.99
+2026-12-26 | fal | Movie studio, call 130: sound x-ac4 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.31 · fal ~$137.99
+2026-12-26 | fal | Movie studio, call 131: sound x-ac5 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.32 · fal ~$138.00
+2026-12-26 | fal | Movie studio, call 132: sound x-ac6 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.33 · fal ~$138.01
+2026-12-26 | fal | Movie studio, call 133: sound x-ph1 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.34 · fal ~$138.02
+2026-12-26 | fal | Movie studio, call 134: sound x-ph2 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.35 · fal ~$138.03
+2026-12-26 | fal | Movie studio, call 135: sound x-ph3 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.36 · fal ~$138.04
+2026-12-26 | fal | Movie studio, call 136: sound x-ph4 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.37 · fal ~$138.05
+2026-12-26 | fal | Movie studio, call 137: sound x-ph5 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.38 · fal ~$138.06
+2026-12-26 | fal | Movie studio, call 138: sound x-ph6 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.39 · fal ~$138.07
+2026-12-26 | fal | Movie studio, call 139: sound x-pc1 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.40 · fal ~$138.08
+2026-12-26 | fal | Movie studio, call 140: sound x-pc2 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.40 · fal ~$138.08
+2026-12-26 | fal | Movie studio, call 141: sound x-pc3 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.41 · fal ~$138.09
+2026-12-26 | fal | Movie studio, call 142: sound x-pc4 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.42 · fal ~$138.10
+2026-12-26 | fal | Movie studio, call 143: sound x-pc5 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.43 · fal ~$138.11
+2026-12-26 | fal | Movie studio, call 144: sound x-pc6 (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $16.44 · fal ~$138.12
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
 **The open galaxy, third version (2026-12-25):** fal $28.37 of its own $30 cap, no call over $2; it is not part of the older totals below, only of the running figure beside each call.
 
 **Totals:** fal ~$68.18 · RunPod $0.06 · Atlas $17.00 plus the unpriced calls · all ~$85.24 plus the unpriced Atlas calls. The 3D grid fight (2026-12-24) has its own $5 cap, no call over $1, and used $0.30 of it, all sound effects: $0.14 for Tidewatch (54 calls) and $0.16 for its new look, Lightfast (2026-12-25, 54 calls). The timed-press act and its three-act version (2026-12-24) share a $10 cap, no call over $1: $0.31 for the act and $8.52 for the three acts, 200 calls in all. The timed-press party (2026-12-24) has its own $10 cap, no call over $1, and used $0.62 of it in 57 calls; its lines count the fal total from $52.42, before the wandering system's $6.32 was merged in. The wandering system (2026-12-24) has its own $10 cap, no call over $2, and used $6.32 of it: eleven stills and eleven clips of planets. The orbit combat toy (2026-12-24) has its own $5 cap, no call over $1, and used $0.15 of it, all sound effects. The planet reveal (2026-12-23) has its own $30 cap and used $10.96 of it. The animal test (2026-12-23) has its own $10 cap (ask at $8) and used $3.37 of it; its lines count the fal total from $21.54, before the listening test's $2.08 was merged in. The Strike test (2026-12-23) has its own cap (fal $10, ask at $8) and used ~$6.15 of it. The second Atlas test (2026-12-22) had its own cap (Atlas $15, fal $1): it used $11.00 priced Atlas plus the unpriced camera reads and views, and $0.27 fal. The Atlas test has its own $20 budget (Atlas $18, fal $2) on top of the earlier ones; it used ~$0.42 of its fal $2. The fal spend is past the lab's original $10 because Brian approved extra budgets on top: $3 for the arena (test 5) and $6 for the sound test (2026-12-21). Acting test: $2.24 of its $8. Fight slice v2 and the battlefield test: $1.88 of its $6. Arena (test 5): $0.07 of its $3. Sound test: $4.63 of its $6. The sprite test (2026-12-23) had its own $10 cap: $4.59 used. The Strike polish (version H) has its own $10 cap and used $0.01 of it. The zoo loop (2026-12-23) has its own $20 cap (tell Brian at $10) and used $10.78 of it in 155 calls.
+
+**The movie studio, one movie (2026-12-26):** $16.44 of its own $35 cap, 144 calls, none over $0.40. Clips $11.20 (24 used, 4 tries), stills and star pictures $3.64, music $0.90, listening checks $0.36, sounds $0.34.
