@@ -529,3 +529,11 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - 2026-12-26: The first player of the test stands for a strong player at three strengths, not one, because one strength moves by ten points from one batch of games to the next *(my call)*. Bonuses were set where it wins as often as before: Tough from 15 to 60% more, paying 90%, to 8 to 33%, paying 95%; Fierce from 35 to 110%, paying 75%, to 17 to 55%, paying 87%.
 - 2026-12-26: `?rivals=old` plays the rivals of the game he scored, with their old bonuses. A game saved before this change goes on with the old rivals *(my call)*.
 - 2026-12-26: A thought of the new rivals is spread over several steps of the clock, so the page hesitates less than it did with the old ones *(my call)*.
+
+### Generated swordswoman (session of 2026-12-26)
+- 2026-12-26: The body is one skinned figure in fitted clothes; head, hands, sword and cape are generated apart and fastened to it *(my call)*. That is Meng To's separate parts, except that arms and legs are one skin, because a sleeve cut at the elbow opens a gap.
+- 2026-12-26: Three.js skeleton of our own, not Tripo's automatic one, so every joint can be measured and driven by the grip *(my call)*.
+- 2026-12-26: Clips start from a picture of her in our own stance, filmed with the page's own close camera, so a frame can be laid beside ours *(my call)*.
+- 2026-12-26: The pause after the video slash is a third of a second, not the clip's full second *(my call)*.
+- 2026-12-26: Taking a hit was added, since time and money were left. Three clips, the third used *(my call)*.
+- 2026-12-26: A and B were drawn at random and are not named anywhere Brian reads until he has scored.

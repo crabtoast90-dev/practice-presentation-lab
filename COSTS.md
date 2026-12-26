@@ -1216,6 +1216,8 @@ date | service | what | credits | running credits
 2026-12-26 | fal | Swordswoman, call 27: reference clip: taking a hit, take 2 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.05 · fal ~$127.73
 2026-12-26 | fal | Swordswoman, call 28: reference clip: taking a hit, take 3 (meta/muse-video-2/image-to-video) | $0.400 | this test $6.45 · fal ~$128.13
 
+**The generated swordswoman (2026-12-26):** fal $6.45 of its own $15 cap, no call over $2; like the open galaxy it is only in the running figure beside each call.
+
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
 **The open galaxy, third version (2026-12-25):** fal $28.37 of its own $30 cap, no call over $2; it is not part of the older totals below, only of the running figure beside each call.

@@ -46,23 +46,23 @@ combo: 3.12 s, sword tip fastest at frame 90 (38 m/s)
   PASS  arms through her body: no (limit 1.5 cm)
   PASS  face: head changes shape by 0.00 mm (limit 1)
   PASS  seam: ends 0.0 cm from the resting stance (biggest normal step 11.9 cm)
-hurt: 2.42 s, sword tip fastest at frame 8 (11 m/s)
+hurt: 2.42 s, sword tip fastest at frame 4 (7 m/s)
   PASS  longest freeze: 0.00 s, from frame 0 (limit 0.4 s)
   PASS  biggest jump: 12.9 cm, left ankle, frame 22; most sudden hips, frame 1, 1.8 times the step beside it (limit 3)
   PASS  feet: slide 0.0 cm right foot frame 137 (limit 1 cm); 0 mm under the floor  frame 0 (limit 3)
   PASS  arms and hands: limb off its length by 0.0 mm; hand off the grip by 0.0 cm (limit 0.5 cm)
-  PASS  wrists: bent 59 degrees, left hand, frame 86 (limit 70); turns 44 degrees in a fifth of a second, right hand, frame 19 (limit 120)
-  PASS  joints: widest gap 0 mm, skin at the farmR, frame 144 (limit 3); skin stretched at most 3.6 times, frame 30
+  PASS  wrists: bent 65 degrees, left hand, frame 61 (limit 70); turns 58 degrees in a fifth of a second, left hand, frame 27 (limit 120)
+  PASS  joints: widest gap 0 mm, skin at the farmR, frame 144 (limit 3); skin stretched at most 3.4 times, frame 30
   PASS  cloak through her body: no (0 at most) (limit 1 cm)
   PASS  sword through her body: no (0 at most) (limit 1 cm)
   PASS  arms through her body: no (limit 1.5 cm)
   PASS  face: head changes shape by 0.00 mm (limit 1)
   PASS  seam: ends 0.0 cm from the resting stance (biggest normal step 12.9 cm)
-(measured in 32 s)
-(1678 pictures by 138 s) sheet-stance-loop-close-final.jpg sheet-stance-loop-high-final.jpg sheet-video-loop-close-final.jpg sheet-video-strike-close-final.jpg sheet-video-loop-high-final.jpg sheet-video-strike-high-final.jpg sheet-words-loop-close-final.jpg sheet-words-strike-close-final.jpg sheet-words-loop-high-final.jpg sheet-words-strike-high-final.jpg sheet-combo-loop-close-final.jpg sheet-combo-strike-close-final.jpg sheet-combo-loop-high-final.jpg sheet-combo-strike-high-final.jpg sheet-hurt-loop-close-final.jpg sheet-hurt-strike-close-final.jpg sheet-hurt-loop-high-final.jpg sheet-hurt-strike-high-final.jpg
+(measured in 35 s)
+(1678 pictures by 170 s) sheet-stance-loop-close-final.jpg sheet-stance-loop-high-final.jpg sheet-video-loop-close-final.jpg sheet-video-strike-close-final.jpg sheet-video-loop-high-final.jpg sheet-video-strike-high-final.jpg sheet-words-loop-close-final.jpg sheet-words-strike-close-final.jpg sheet-words-loop-high-final.jpg sheet-words-strike-high-final.jpg sheet-combo-loop-close-final.jpg sheet-combo-strike-close-final.jpg sheet-combo-loop-high-final.jpg sheet-combo-strike-high-final.jpg sheet-hurt-loop-close-final.jpg sheet-hurt-strike-close-final.jpg sheet-hurt-loop-high-final.jpg sheet-hurt-strike-high-final.jpg
   PASS  seek, stance: 0 pixels differ at frame 77, drawn first against drawn in order
   PASS  seek, video: 0 pixels differ at frame 70, drawn first against drawn in order
   PASS  seek, words: 0 pixels differ at frame 55, drawn first against drawn in order
   PASS  seek, combo: 0 pixels differ at frame 74, drawn first against drawn in order
   PASS  seek, hurt: 0 pixels differ at frame 58, drawn first against drawn in order
-60 of 60 pass, 166 s
+60 of 60 pass, 207 s

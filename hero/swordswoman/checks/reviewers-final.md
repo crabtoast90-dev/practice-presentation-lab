@@ -3,33 +3,35 @@ The words of reviewers who saw only unlabelled stills, unedited.
 # Resting stance
 
 **What is she doing?**
-She is standing still in a two-handed sword guard, blade angled up and forward, breathing very slightly. It is a combat idle. No attack, step or reaction happens in any of the 20 stills.
+She is standing in a sword-ready guard, idling. She holds a longsword up in front of her with both hands and barely moves: a slow breath or weight shift back and then forward again, with the sword and cape drifting along. No attack, step or reaction happens.
 
-**What looks wrong?** (most serious first; "P1" = side camera, "P2" = high camera)
+**What looks wrong?** (most serious first; picture 1 = side camera, picture 2 = high camera)
 
-1. **Timing: almost nothing moves (all stills, both pictures).** At first glance it is one frozen pose pasted 20 times. The only change I can find is the sword tip drifting a few pixels, furthest around stills 9 to 11 and back by 16 to 20, plus a 1 to 2 pixel dip of the head. From the high camera she could be a statue. There is no weight shift, no visible chest or shoulder breathing, no regrip, no glance.
+1. **Body/timing: almost nothing moves (1 to 20, both pictures).** The feet, legs and hips look identical in every still. The only readable changes are a few pixels of head and upper-body drift, the sword angle and the cape hem. In picture 2, at that size, it could pass for a frozen model. There is no visible chest rise, shoulder lift or knee give.
 
-2. **Body: what does move, moves as one stiff block (P1, 1 vs 10 vs 20).** Head, chest, arms and sword seem to drift together. Nothing leads and nothing lags. The sword does not look like it has weight that the arms are managing.
+2. **Body: what does move looks like one stiff piece (about 6 to 15, picture 1).** Head, chest, arms and sword tilt back together and return together. I see no overlap: the hips don't lead, the head doesn't counter, and the hands don't lag. It reads as a statue being tipped, not a person breathing.
 
-3. **Cloth: the cape is a plank (P1 all, worst in the side silhouette; P2 all).** It hangs dead straight from shoulder to calf in hard parallel ridges, like corrugated board, and does not visibly sway in any still. It also stands off her back with a sharp corner at the shoulder, as if hung on a rod, instead of draping over the shoulder and back. In P2 it ends in a stiff, pointed strip.
+3. **Balance: the stance has no weight or threat (all stills, clearest in picture 1).** The torso is bolt upright, even slightly leaned back, over bent legs. The front shin is near vertical, and the back leg trails with the heel seemingly raised. It looks like a walk stopped mid-step. The upper body says "standing at attention" and the legs say "stepping". She needs to sink, with her weight forward or clearly between the feet.
 
-4. **Balance and stance: half-committed (P1 all).** The knees are bent but the torso is bolt upright, so she looks caught mid-step or about to sit, not braced to fight. The feet are close together for a sword this long. The hips are not sunk between the feet. It has no threat and no readiness to spring.
+4. **Feet: narrow and unstable (all stills, worst in picture 2).** From above, the feet fall nearly on one line. The back foot is lost behind the cape and in shadow, so she seems to balance on one front foot with the toe pointing down. The feet don't slide, but they don't react to the body's shift either.
 
-5. **Feet: weak contact with the ground (P1 all, P2 all).** The back heel is lifted and the foot seems to trail, not push. The front foot has almost no contact shadow, and the visible shadow sits behind her by the back foot, so she looks slightly pasted on the floor. In P2 there is almost no readable ground shadow, the front foot points down like a tiptoe, and the back leg vanishes behind the cape, so she seems to balance on one leg or float.
+5. **Sword: too light, and it waves (1 vs 11 to 13 vs 20, both pictures).** The tip swings back towards her by roughly a tenth of the blade's length, then returns, while the hands hardly move. It pivots at the wrists like a pointer or metronome. It is the biggest movement in the clip, so the eye goes to the sword and not to her. A heavy sword should settle and lag behind the arms.
 
-6. **Arms and hands: cramped (P1 all, P2 all).** The hands are tucked at the belly with elbows folded in, so the guard looks timid and has no reach. The two hands and forearms merge into one dark lump. I cannot see a clear two-handed grip, and the lower hand looks as if it may be beside or under the handle and not around it. Check that up close.
+6. **Arms and hands: cramped and weak grip (all stills, picture 1).** The hands are tucked at the belly with the elbows bent close in, so there is no reach or readiness. The two hands bunch into one dark lump. The rear hand looks as if it floats under or beside the handle and doesn't clearly close round it. I can't confirm a gap at this size, so check it close up.
 
-7. **Sword: too big and too light (P1 all).** The blade is about as long as her legs and torso together, yet it is held far out in front from the belly with no lean back or strain to counter it. In P2 it points off to the side at a low angle and reads as loosely carried, not aimed at anyone.
+7. **Cape: a stiff board (all stills, both pictures).** It hangs as a narrow, straight slab with fixed parallel folds. From about 6 to 15 the whole sheet swings out from the shoulder like a hinged plank, hem furthest out around 11 to 13, then swings back. The folds don't change and no ripple travels down it. The swing is also too big for such a tiny body movement, so it looks like wind on the cape only. At the shoulder it makes a hard corner standing off the back (picture 1).
 
-8. **Face and head: blank and locked (P1 all).** The same fixed scowl and gaze throughout, with no blink or head movement that I can see. The head sits very upright on a thick scarf that hides the neck, so it looks stuck on. In P2 she appears to look down at the floor or her hands, not at an opponent.
+8. **Face and head: dead (all stills).** Same fixed scowl throughout, with no visible blink, eye movement or small head turn. The head seems locked to the chest. In picture 2 she appears to look at the floor instead of at an opponent; part of that is the high camera, but it still costs her presence.
 
-9. **Readability (P2 all).** Black outfit on a dark floor: legs, arms and torso merge into one shape. Only the scarf, cape edge and hair read.
+9. **Scarf (all stills, both pictures).** It sits like a solid collar, doesn't respond to breath or head, and hides the neck, which makes the head look stuck on.
 
-**What is not broken:** no visible popping, foot sliding, twisted joints or sword jumps between stills. Still 20 is very close to still 1, so it probably loops cleanly.
+10. **Readability (all stills).** Black leather on a near-black background swallows the arms, hands and legs, above all in picture 2. Only the face, the red cloth and the blade read. In picture 2 the ground shadow is almost invisible, so she looks pasted on or floating.
 
-**Limits:** she is small in both pictures, so fingers, face detail and small cloth clipping cannot be judged with confidence. Stills also cannot show jitter between frames, and I do not know the clip's length.
+**What is not broken:** I see no foot sliding, no popping, no obviously broken joints, and no clear case of the sword or cape passing through the body. Still 20 nearly matches still 1, so it should loop cleanly.
 
-**Verdict:** the pose is recognisable and unbroken, but lifeless. Fix first: visible breathing and weight shift, a lag in the sword and arms, a cape that drapes and moves, then a wider, lower stance.
+**Limits:** these are small stills with no stated length, so I can't judge real speed, and finger or face faults could be hiding.
+
+**Verdict:** technically clean but lifeless. It is a held pose with a wobbling sword and a hinged cape. Fix first: weight and breathing through hips, chest and shoulders; then sword and cape following late; then a head and eyes that look alive.
 
 # Slash from words
 
@@ -182,3 +184,74 @@ An armoured swordswoman in a red cape raises a two-handed longsword overhead, st
 **What holds up:** the overhead raise and the low finish (3 to 6) read immediately as a heavy chop, 12 and 13 have a clear outline, both hands seem to stay on the sword in most stills, and I saw no obviously broken joints or the sword passing through her body.
 
 **Fix first:** hold a clear hit pose on the first chop, load the hips before the second cut, and let the feet turn with it.
+
+# Taking a hit
+
+**What is she doing?**
+She holds a two-handed sword in guard, leans back to wind up, then drops into a wide crouch and chops down in front of her. She holds the low end pose, then stands back up into guard. The chop is so small that it could also pass for a parry, or for heaving a heavy sword down.
+
+**What looks wrong?** (most serious first; "side" = t1.jpg, "high" = t2.jpg)
+
+1. **Feet and direction: she seems to retreat while attacking (3 to 6, both pictures).** The sword goes left, but her front foot lands further right, away from the target, and the back foot goes further back still. Her head and hips also end up further right than in 1. The cut gets no forward drive. This assumes the camera is still, which the backdrop suggests.
+
+2. **Arms and sword: there is no real wind-up (2, 3, both).** Her hands only rise to about chest height and never go over the shoulder or head. The blade tilts up a little from guard and that is all. For such a big sword this is a weak chop from the elbows and wrists.
+
+3. **Body and balance: the wind-up is a backward lean, not a coil (2, 3, worst in side).** Her chest and head tip back, her belly pushes forward and her lower back arches. It looks like flinching or limbo. I see little hip or shoulder twist to store power, and her weight does not clearly load onto a bent back leg.
+
+4. **Timing: the hit is over almost at once and the aftermath drags (both).** The cut happens in about 4 to 6. Then 7 to 13 are nearly the same crouch, with the sword creeping up. That is about a third of the clip in a near-freeze, followed by a slow rise in 14 to 17. It looks sluggish, as if she were stuck or tired.
+
+5. **Body: the end pose looks like effort, not a strike (6 to 10, both).** She is hunched with rounded shoulders, bent arms and hands down at her front knee. The arms never extend at the moment of the hit. It looks like leaning on the sword or prying something off the floor. From the high camera she folds into a lump and the pose is hard to read.
+
+6. **Sword: no weight and no clear point of impact (5 to 8, both).** The tip drifts down and stops just above the floor. I see no overshoot, bounce or settle, so nothing says whether it hit, missed or was stopped.
+
+7. **Cloth: the cloak behaves like a stiff sheet.**
+   - 6, high: the end curls up into a hook, the ugliest cloth frame of the set.
+   - 7 and 8, both: it sticks out behind her as a flat, stiff wedge, too much for such a small body move.
+   - 11 to 15, side: it hangs away from her back like a leaning board, with straight edges and even, ribbed folds.
+   - 16 and 17, side: it kicks out in a stiff curve, then drops dead straight by 19 and 20.
+
+8. **Feet: the steps look slid, not stepped (3 to 4 and 14 to 16, both).** In 4 and 15 the feet are suddenly almost together under her, and one still later they are apart again. I see no clear lifted foot or push-off. At 15 she is on a very narrow base while still holding a heavy sword out in front. Stills cannot prove sliding, so check this in motion.
+
+9. **Hands: they crowd the front knee (7 to 10, both).** The grip and gloves overlap the knee and thigh and may be passing through them. The two hands also sit in one dark clump, so the grip is hard to read. The wrists look locked, with the same grip from start to finish.
+
+10. **Face and head: no acting (all stills).** The expression looks the same in wind-up, strike and rest. In 2 and 3 (side) the chin lifts and she looks over the target. In 6 to 9 (both) she stares at the floor or her sword instead of the enemy.
+
+11. **Recovery: it is the attack played slowly backwards (11 to 18, side).** The sword comes up along the same path, in the same plane, with the body unfolding evenly. Nothing leads and nothing follows. 18 to 20 are almost frozen, with no visible breath or settling.
+
+**What holds up:** the body keeps its proportions, no limb is broken, the sword stays in her hands, and the start and end poses nearly match.
+
+**Fix first:** drive her forward into the cut, raise the hands properly in the wind-up, extend the arms at the hit, and shorten the low hold.
+
+**Limits:** I judged only the 20 stills per camera. The figure is small, so the hand, face and foot-sliding points are less certain than the rest.
+
+# Resting stance, one round earlier (not the final one)
+
+**What is she doing?**
+She is standing still in a two-handed sword guard, blade angled up and forward, breathing very slightly. It is a combat idle. No attack, step or reaction happens in any of the 20 stills.
+
+**What looks wrong?** (most serious first; "P1" = side camera, "P2" = high camera)
+
+1. **Timing: almost nothing moves (all stills, both pictures).** At first glance it is one frozen pose pasted 20 times. The only change I can find is the sword tip drifting a few pixels, furthest around stills 9 to 11 and back by 16 to 20, plus a 1 to 2 pixel dip of the head. From the high camera she could be a statue. There is no weight shift, no visible chest or shoulder breathing, no regrip, no glance.
+
+2. **Body: what does move, moves as one stiff block (P1, 1 vs 10 vs 20).** Head, chest, arms and sword seem to drift together. Nothing leads and nothing lags. The sword does not look like it has weight that the arms are managing.
+
+3. **Cloth: the cape is a plank (P1 all, worst in the side silhouette; P2 all).** It hangs dead straight from shoulder to calf in hard parallel ridges, like corrugated board, and does not visibly sway in any still. It also stands off her back with a sharp corner at the shoulder, as if hung on a rod, instead of draping over the shoulder and back. In P2 it ends in a stiff, pointed strip.
+
+4. **Balance and stance: half-committed (P1 all).** The knees are bent but the torso is bolt upright, so she looks caught mid-step or about to sit, not braced to fight. The feet are close together for a sword this long. The hips are not sunk between the feet. It has no threat and no readiness to spring.
+
+5. **Feet: weak contact with the ground (P1 all, P2 all).** The back heel is lifted and the foot seems to trail, not push. The front foot has almost no contact shadow, and the visible shadow sits behind her by the back foot, so she looks slightly pasted on the floor. In P2 there is almost no readable ground shadow, the front foot points down like a tiptoe, and the back leg vanishes behind the cape, so she seems to balance on one leg or float.
+
+6. **Arms and hands: cramped (P1 all, P2 all).** The hands are tucked at the belly with elbows folded in, so the guard looks timid and has no reach. The two hands and forearms merge into one dark lump. I cannot see a clear two-handed grip, and the lower hand looks as if it may be beside or under the handle and not around it. Check that up close.
+
+7. **Sword: too big and too light (P1 all).** The blade is about as long as her legs and torso together, yet it is held far out in front from the belly with no lean back or strain to counter it. In P2 it points off to the side at a low angle and reads as loosely carried, not aimed at anyone.
+
+8. **Face and head: blank and locked (P1 all).** The same fixed scowl and gaze throughout, with no blink or head movement that I can see. The head sits very upright on a thick scarf that hides the neck, so it looks stuck on. In P2 she appears to look down at the floor or her hands, not at an opponent.
+
+9. **Readability (P2 all).** Black outfit on a dark floor: legs, arms and torso merge into one shape. Only the scarf, cape edge and hair read.
+
+**What is not broken:** no visible popping, foot sliding, twisted joints or sword jumps between stills. Still 20 is very close to still 1, so it probably loops cleanly.
+
+**Limits:** she is small in both pictures, so fingers, face detail and small cloth clipping cannot be judged with confidence. Stills also cannot show jitter between frames, and I do not know the clip's length.
+
+**Verdict:** the pose is recognisable and unbroken, but lifeless. Fix first: visible breathing and weight shift, a lag in the sword and arms, a cape that drapes and moves, then a wider, lower stance.
+
