@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import * as D from '../../src/galaxy4/data.js';
 import { TECHS } from '../../src/galaxy4/tech.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
-const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS } = D;
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
@@ -346,7 +346,13 @@ What both do, about three times a year:
 
 What only Tough and Fierce do:
 
-@@RULES@@
+- **No sitting on commons, legendary worlds first.** From year ${WITS.mid} on, once every ring is full, a rare or legendary world only ever replaces a common one, as long as they hold more than one. A legendary that fits what they hold comes before one that starts something new, and no rare or legendary world is marked down for lying outside the favourite build. They save for such a world before they build.
+- **The swap rule.** From year ${WITS.mid} on they look at every world they know for the one that raises their Strength most in place of one of theirs. A trial fight against their own old self has to confirm it.
+- **The early game.** They never open on a Prestige planet, judge worlds up to year ${WITS.early} by what they will be worth ${WITS.ahead} years later, and give the capital the resource their planets make least of.
+- **The Heart, a weighted chance.** In year ${WITS.decide} each of them draws whether to go: ${pc(WITS.heart[WITS.hearts].clear)} if clearly the strongest, ${pc(WITS.heart[WITS.hearts].close)} in a close field, ${pc(WITS.heart[WITS.hearts].weak)} if clearly weaker. Who goes is standing there when it opens. Who stays away is asked again every ${WITS.again} years, and if nobody would go, the strongest does.
+- **No waiting for nothing.** They leave a world that somebody else has taken. The older thinking sometimes waited there for the rest of the game.
+
+Four more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting first from year 66, fighting raiders on the way to a purchase, and taking chances when far behind (\`RIVALS-answers.md\`, part 5).
 
 ${head('Difficulty', 'They pay', 'They earn more than you would, from the start to year 60')}
 ${Object.values(FOES).map((f) => row(`**${f.name}**, "${f.line}"`, `${pc(f.ease)} of your prices`, `${pc(f.boost[0])} to ${pc(f.boost[1])}`)).join('\n')}
@@ -409,8 +415,8 @@ ${bal}
 **Known weak spots**
 
 - The capital's calling rewards filling a hole (section 12).
-- The hardest level lives from bonuses, not from cleverness (section 22).
-- Rivals end with about 4,000 Energy they found no use for. Ten other sets of priorities for them were tried against today's and none was better, so better rivals need new abilities, not new weights.
+- Tough and Fierce still need bonuses, though smaller ones than before (section 22).
+- Rivals end the game with thousands of Energy they found no use for (@@LEFT@@). In the last thirty years there is too little left to buy.
 - Water systems win least often among the elements (9% of their games), although they hold their own in fights.
 - The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
 - A build for Prestige wins least often.
@@ -426,7 +432,7 @@ ${bal}
 
 - **Elite raider camps:** "Elite raider camps with large resource rewards. Tougher fights to leverage your combat power on".
 - **Raising a planet's rarity:** "Have a rare way to increase a planets rarity, no new clips required, but set effects for upgrading a planet to match now being Rare or Legendary (can't upgrade a legendary)". One rank up would be enough.
-- **Teaching the rivals from Brian's own thinking:** show him a situation, ask what he would do and why, turn each answer into a rule and keep it only if it wins.
+- **More rules from Brian's own thinking.** The first round is in the game (section 22). Dropped rules could be tried again after the changes to fighting power.
 - **Combined sets:** "like having 2 water and 2 fire means you also get 2 Steam, etc.."
 - **Stranger worlds:** a few rare and legendary ones that show nothing from Earth; the power does what the picture shows.
 - Another world at the Heart each game; legendary worlds that answer each other; a capital that can be besieged late; rivals that talk and offer peace; a second job for probes.

@@ -73,3 +73,36 @@ I'd probably do similar to the computer here, except I'd try and find some way t
 - **The favourite build.** A world with both of a rival's favourite traits counts about 3.2 times, one with neither a little over half (`liking`, `kin` 1.8). A legendary outside the build loses to a common inside it. But without the favourites ("takes the best of everything") a player wins 23% of its games against 31% with them (`BALANCE-galaxy4.md`): the favourites stand in for planning, since a first planet of a set is worth nothing until the second comes. The replacement is to favour what a system already holds most of and never to mark a legendary down, not to have no preference.
 - **One step ahead.** Each purchase is judged by what it adds today. The capital takes the calling of the favourite resource in almost half of all games (`bestCall`), the opposite of filling a gap, and the Heart is only considered once it is open.
 - **An earlier try** (`DECISIONS.md`, 2026-12-25, "Smarter rivals at the same difficulty"): a new way of thinking and ten sets of weights reached 48% at best where 40% is even, within chance, and caring more or less for strength was clearly worse. So these are rules, not weights.
+
+## 5. What each rule was worth *(session of 2026-12-26)*
+
+**How it was measured.** Whole games between five automatic players who all earn the same: two with the new thinking, three with the one Brian scored. If a rule did nothing, the two would win 40% of the games between them. With 200 games, chance alone moves that by about 3.5 points. A rule stays only at 47% or more. Rules were built and mended on one set of games and judged on others they had never seen, so the numbers below are not flattered by the mending. The same thinking on both sides gave 43.0% in 200 games.
+
+| Rule (numbers as in part 3) | Wins, alone | Games | Kept? |
+|---|---|---|---|
+| 2 and 3. Legendary first, no sitting on commons | **52.5%** | 200 | Yes |
+| 1. The early game | **48.5%** | 200 | Yes |
+| 4. The swap rule | **47.5%** | 200 | Yes |
+| 6. The Heart as a weighted chance | 44.5%, then **47.5%** | 200, then 200 others | Yes, the second version |
+| 7. Late, from year 66 | 42.5%, then 43.5% | 200, then 200 others | No |
+| 9. Playing for first | 40.5% | 200 | No |
+| The favourite build, replaced and not removed (5, "tidy up", is part of it) | 40.5% | 200 | No |
+| 8. Raiders on the way to a purchase | **31.0%** | 200 | No, it does harm |
+| Not one of his: never wait for a world that somebody else took | 42.5% | 200 | Yes, as a repair of a fault *(my call)* |
+
+With 47% as the line and 3.5 points of chance, the early game, the swap rule and the Heart are likely gains, not proven ones. The first rule and all of them together are beyond doubt.
+
+**All that were kept, together:** @@TOGETHER@@
+
+### Rule by rule
+
+- **Legendary first, no sitting on commons.** The strongest of all. Everything a system owns makes the next thing dearer, so a rival that buys buildings first can never pay for the legendary. Saving for it is what made the rule work. A legendary is no longer marked down for lying outside the favourite build: that part of the favourite-build rule won its place here.
+- **The early game.** They judge a world in the first twenty years by what it will be worth ten years later, never open on a Prestige planet, and the capital supplies what the planets lack.
+- **The swap rule.** A world that raises Strength most, confirmed by a trial fight between the new self and the old.
+- **The Heart.** The first version drew once, and whoever drew "stay away" was out for the whole game. In the second they are asked again every four years while nobody has it.
+- **Late.** Alone it stays within chance, so it is out by the rule he set. @@LATE@@
+- **Playing for first.** Taking chances when far behind mostly loses Prestige faster. In this game a system that trails late rarely has the Strength to turn it.
+- **The favourite build.** Favouring what a system already holds most of was no better than a favourite chosen at the start. The favourite stays, but only as a tie-breaker for common worlds.
+- **Raiders on the way.** The camps cost Health and years, and the world is often gone by then. The other half of the rule, building while travelling, the rivals already did.
+
+@@AFTER@@
