@@ -277,3 +277,5 @@ body[data-rarity='rare'] #onward b { color: var(--rare); } body[data-rarity='leg
 #film.loop #vids { scale: 1; transition: none; filter: none; } #film.loop #vids video { transition: opacity .6s; }
 @media (max-aspect-ratio: 1/1) { #film.loop #vids { bottom: var(--cut, 34%); -webkit-mask: none; mask: none; } }
 @media (min-aspect-ratio: 1/1) { #pop.heart { width: 520px; } }
+/* Handing over the log of a game */
+.logBox { position: relative; z-index: 1; margin: 14px 0; max-width: 620px; } .logBox p { margin: 7px 0 0; } .logBox p:first-child { margin: 0 0 8px; } .logBox .quiet { min-height: 0; padding: 8px 4px; font-size: inherit; text-decoration: underline; color: inherit; } .logBox form { display: grid; grid-template-columns: 1fr auto; gap: 8px; } .logBox label { grid-column: 1 / -1; } .logBox input { font: inherit; font-size: 18px; color: var(--ink); background: #0b0d15; border: 1px solid #ffffff50; border-radius: 8px; padding: 0 14px; min-height: 48px; min-width: 0; }

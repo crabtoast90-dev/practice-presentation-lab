@@ -20,7 +20,7 @@ export function newGame({ seed = 1, size = 'standard', builds = null, first = nu
     s.rings[{ hot: 1, mild: 2, cold: 4 }[w.climate]] = planet(w.id); s.gifts[w.id] = 1; fresh(s); G.sys.push(s); see(G, i, h.id, TRAVEL.see); }
   return G;
 }
-export const tell = (G, k, o = {}) => G.news.push({ k, t: G.t, ...o });
+export const tell = (G, k, o = {}) => { const e = { k, t: G.t, ...o }; G.news.push(e); if (ear?.G === G) ear.news(e); };
 export const known = (G, i, id) => G.nodes[id].known[i];
 export function see(G, i, id, jumps) { let q = [id]; const got = new Set(q); G.nodes[id].seen[i] = true; for (let j = 0; j < jumps; j++) { const next = []; for (const a of q) for (const b of G.nodes[a].to) if (!got.has(b)) { got.add(b); G.nodes[b].seen[i] = true; next.push(b); } q = next; } }
 export const near = (G, id, jumps) => { const d = new Map([[id, 0]]), q = [id]; for (const a of q) if (d.get(a) < jumps) for (const b of G.nodes[a].to) if (!d.has(b)) { d.set(b, d.get(a) + 1); q.push(b); } return d; };
@@ -53,7 +53,7 @@ export const detour = (G, u, to) => { const a = route(G, u, to), b = route(G, u,
 export const years = (G, u, to) => { const r = route(G, u, to); return r ? r.d / speedOf(G, u) : null; };
 // An order to the system. more: it goes on the end of the list instead of replacing it. Flying to a place under guard means that you want that fight.
 export function send(G, i, to, { more = false, keep = false } = {}) { const s = G.sys[i]; if (G.fight || G.over) return false; if (more && (s.path.length || s.leg)) { if ((s.queue.at(-1) ?? s.path.at(-1) ?? s.leg?.b) !== to) s.queue.push(to); return true; } if (!keep) { s.queue = []; s.goal = null; } s.hunt = null; if (!steer(G, s, to)) return false; s.dare = to != null && guarded(G, to) ? to : null; return true; }
-export const engage = (G, i) => { const s = G.sys[i]; if (G.fight || s.at == null || !guarded(G, s.at) || out(s)) return false; s.dare = s.at; s.shun = null; return true; }; // standing among guards you once lost to: attack them now
+export let engage = (G, i) => { const s = G.sys[i]; if (G.fight || s.at == null || !guarded(G, s.at) || out(s)) return false; s.dare = s.at; s.shun = null; return true; }; // standing among guards you once lost to: attack them now
 // As near as it can get to any spot on the map, seen or not. It looks again wherever it arrives, because it sees further from there.
 export function seek(G, i, u, x, y, first = true) { const s = G.sys[i], far = (n) => Math.hypot(n.x - x, n.y - y), fly = !u.rings && PROBES[s.probe].straight; let best = null; for (const n of G.nodes) if ((fly || n.seen[i]) && (!best || far(n) < far(best))) best = n; if (first) { u.queue = []; u.goal = { x, y, d: 1e9 }; } if (!best || far(best) > u.goal.d - .01) { u.goal = null; return false; } u.goal.d = far(best); if (best.id === u.at) { u.goal = null; return first; } const ok = u.rings ? send(G, i, best.id, { keep: true }) : sendProbe(G, i, u.n, best.id, { keep: true }); if (!ok) u.goal = null; return ok; }
 const onward = (G, i, u) => { if (u.goal) return seek(G, i, u, u.goal.x, u.goal.y, false); while (u.queue.length) { const to = u.queue.shift(); if (to !== u.at && (u.rings ? send(G, i, to, { keep: true }) : sendProbe(G, i, u.n, to, { keep: true }))) return true; } return false; };
@@ -167,7 +167,7 @@ function loot(G, s, n, kind, pays) { const k = n.loot, v = lootOf(G, n), i = s.s
 // ---- One step of time
 const RANGE = FIGHT.reach; export const between = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // A fight. Years stand still while it lasts. One without the first player is settled at once.
-export function startFight(G, a, b) { const f = { a, b, t: 0, id: `${a.id ?? a.side}-${b.id ?? b.side}`, mine: a.side === 0 || b.side === 0 }; a.took = b.took = a.paid = b.paid = 0; a.hunted = b.hunted = false; square(a, b); ready(a); ready(b); a.fight = b.fight = f; if (f.mine && !G.auto) { G.fight = f; tell(G, 'fight', { f }); return f; } tell(G, 'fight', { f }); while (!step(G, f, .1)); return f; }
+export function startFight(G, a, b) { const f = { a, b, t: 0, id: `${a.id ?? a.side}-${b.id ?? b.side}`, mine: a.side === 0 || b.side === 0 }; if (ear?.G === G) ear.fight(a, b); a.took = b.took = a.paid = b.paid = 0; a.hunted = b.hunted = false; square(a, b); ready(a); ready(b); a.fight = b.fight = f; if (f.mine && !G.auto) { G.fight = f; tell(G, 'fight', { f }); return f; } tell(G, 'fight', { f }); while (!step(G, f, .1)); return f; }
 function step(G, f, dt) { const { a, b } = f; fight1(a, dt, b, a.acts, f.t); fight1(b, dt, a, b.acts, f.t); f.t += dt; const A = out(a), B = out(b); if (A || B) { endFight(G, f, A && B ? (a.took >= b.took ? 0 : 1) : A ? 1 : 0); return true; } if (f.t >= FIGHT.longest) { endFight(G, f, leftOf(a) >= leftOf(b) ? 0 : 1, 'time'); return true; } return false; }
 export const fightStep = (G, dt) => { while (dt > 1e-6 && G.fight) { const d = Math.min(.05, dt); dt -= d; if (step(G, G.fight, d)) break; } };
 function endFight(G, f, win, how = null) {
@@ -242,3 +242,9 @@ export { copy, might, worldOf, HEART, HULL, techBy };
 const DROP = new Set(['info', 'fight', 'acts', 'dirty', 'burnt']);
 export const pack = (G) => JSON.stringify({ ...G, map: undefined, rnd: undefined, news: [], stats: { fights: [] } }, (k, v) => (DROP.has(k) ? undefined : v));
 export function unpack(text) { const o = JSON.parse(text), G = newGame({ seed: o.seed, size: o.size, foes: o.foes, first: o.homes[0], seen: o.seenWorlds ?? [] }), map = makeMap(o.seed, o.homes, o.seenWorlds ?? [], o.size); G.map = map; const nodes = map.nodes; o.nodes.forEach((n, i) => { for (const k of Object.keys(nodes[i])) if (!(k in n)) delete nodes[i][k]; Object.assign(nodes[i], n); }); /* what the saved game no longer has must not come back: cleared dust once brought a second copy of a world */ delete o.nodes; for (const k of Object.keys(o)) G[k] = o[k]; G.nodes = nodes; G.fight = null; G.rnd = seeded(G.seed + Math.floor(G.t * 1000)); for (const s of [...G.sys, ...G.raiders]) { s.dirty = true; read(s); } return G; }
+// ---- The log (log.js) may listen to one game: it hears the decisions of the first player as they are made, not what the rules then do with them (deep). It never changes anything, and scripts/galaxy4-same.mjs proves it.
+let ear = null, deep = 0; export const listen = (l) => { ear = l; };
+const alone = (f) => { deep++; try { return f(); } finally { deep--; } }, heard = (k, f) => (G, i, ...a) => (ear?.G !== G || i !== 0 || deep ? f(G, i, ...a) : alone(() => ear.act(k, a, () => f(G, i, ...a))));
+send = heard('send', send); sendProbe = heard('sendProbe', sendProbe); seek = heard('seek', seek); hunt = heard('hunt', hunt); engage = heard('engage', engage); survey = heard('survey', survey); capture = heard('capture', capture); build = heard('build', build); makeGreat = heard('makeGreat', makeGreat); raze = heard('raze', raze); setMoon = heard('setMoon', setMoon); order = heard('order', order); setCall = heard('setCall', setCall); raiseCall = heard('raiseCall', raiseCall); favour = heard('favour', favour); learn = heard('learn', learn);
+{ const f = wish; wish = (G, id) => (ear?.G !== G || deep ? f(G, id) : alone(() => { let r; ear.act('wish', [id], () => { r = f(G, id); return true; }); return r; })); }
+{ const f = tick; tick = (G, dt) => { if (ear?.G !== G) return f(G, dt); alone(() => f(G, dt)); ear.year(); }; }

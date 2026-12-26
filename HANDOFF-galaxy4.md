@@ -56,3 +56,10 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Water music: "The tide" was picked and plays for every world of Water alone. `PICK` in `tools/galaxy4/music.py` says which piece `water` makes. The pieces for two elements with Water in them are as they were. The page for choosing and the other candidates are out; the tool can make them again (`deep`, `storm`).
   - A world becomes ready without a prompt in two more ways: with the stop "A probe finds a world" switched off there is only a short line at the edge and in the log; and prompts still waiting when the page is closed do not come back with the kept game (its light still says "Press to reveal").
   - The card after a reveal uses `heartSay()` too, and never offers to fly to where you already are. The Heart's card is wider on a laptop while you are there (`#pop.heart`), or its guards slide under the text.
+
+## The log of a game, and the rings after dust (session of Dec 26, 2026, kickoff 27)
+
+- **The log**: `src/galaxy4/log.js` writes it (it listens through `listen` at the end of `game.js`, which only wraps the player's calls), `log-keep.js` keeps it entry by entry in the browser's storage and hands it over, `version.js` holds the number of the rules (never by hand: `node scripts/galaxy4-version.mjs`, and the check fails if it was forgotten after a change of rules).
+- **Proofs**: `node scripts/galaxy4-log.mjs --game=0|1|2` (same game with and without the log; first, middle and last moment play on to year 90), parts `log`, `rings` and `end` of the check, `galaxy4-same.mjs`.
+- **Rings**: `rings` in `main.js` (five seconds after Show me), the small green mark `marks()` in `view.js`; pictures `node scripts/galaxy4-rings.mjs <folder>`.
+- **The reader**: `node scripts/galaxy4-read.mjs <log.txt> <page.html>`.
