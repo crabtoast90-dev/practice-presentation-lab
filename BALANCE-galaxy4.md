@@ -1,6 +1,6 @@
 # Balance of the fourth open galaxy
 
-Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, all thinking like the rivals of Tough and Fierce and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
@@ -80,7 +80,7 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 ## The Large map
 
-Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five automatic players, all thinking like the rivals of Tough and Fierce and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|

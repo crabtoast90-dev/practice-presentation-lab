@@ -442,13 +442,19 @@ What only Tough and Fierce do:
 - **The Heart, a weighted chance.** In year 48 each of them draws whether to go: 95% if clearly the strongest, 55% in a close field, 20% if clearly weaker. Who goes is standing there when it opens. Who stays away is asked again every 4 years, and if nobody would go, the strongest does.
 - **No waiting for nothing.** They leave a world that somebody else has taken. The older thinking sometimes waited there for the rest of the game.
 
-Four more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting first from year 66, fighting raiders on the way to a purchase, and taking chances when far behind (`RIVALS-answers.md`, part 5).
+What only Fierce does:
+
+- **Late, fighting first.** From year 66 on Strength counts for more, buildings that only earn give way to ones that fight, and they fly much further for a fight they can win, first of all for the ones that pay most Prestige.
+
+Three more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting raiders on the way to a purchase, and taking chances when far behind (`RIVALS-answers.md`, parts 5 and 6).
+
+Fierce earns less extra than Tough and plays better. Measured, the two are now about equally hard: a strong computer player wins 60% of 240 games against Tough and 56% of the same 240 against Fierce, which is within chance.
 
 | Difficulty | They pay | They earn more than you would, from the start to year 60 |
 |---|---|---|
 | **Calm**, "Room to look around" | 110% of your prices | 0% to 10% |
 | **Tough**, "They keep up with you" | 95% of your prices | 8% to 33% |
-| **Fierce**, "They mean to win" | 87% of your prices | 17% to 55% |
+| **Fierce**, "They mean to win" | 95% of your prices | 7% to 22% |
 
 Before the rivals learned Brian's rules, Tough earned 15% to 60% more and paid 90%, Fierce 35% to 110% and 75%. That game is still there: add `?rivals=old` to the address.
 
@@ -502,7 +508,7 @@ There are 161 films; only the Heart has none of its own and borrows four. Rare a
 
 Whole games between five automatic players. Nobody among them plays as well as a person, so this shows the shape, not the fun.
 
-Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, all thinking like the rivals of Tough and Fierce and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|

@@ -190,6 +190,8 @@ function touch(G, i, id, s) { // s: the system itself, or null for a probe
   if (s && !n.done) { if (n.type === 'moon') { n.done = true; s.moons.push(n.moon); tell(G, 'moon', { side: i, node: id, moon: n.moon }); } if (n.type === 'wreck') { n.done = true; const g = Math.round(n.gift * (1 + G.t / 30)); s.energy += g; tell(G, 'wreck', { side: i, node: id, n: g }); } }
 }
 // A legendary world you have already found, or that somebody took, needs no more clues.
+// The world at a place, also while a dust cloud still hides it (on a Large map some worlds that are spoken of lie in dust).
+export const worldAt = (G, id) => G.nodes[id].world ?? G.nodes[id].hid;
 export const solved = (G, id) => { const n = G.nodes[id]; return n.known[0] || !!n.found?.[0] || n.taken >= 0; };
 export function clue(G, legend) { if (solved(G, legend)) return; const r = G.rumours.find((x) => x.id === legend); if (!r || r.clue >= 3) return; r.clue++; if (!r.spot) { const n = G.nodes[legend], a = G.rnd() * 6.28; r.spot = [n.x + Math.cos(a) * 14, n.y + Math.sin(a) * 14]; const b = G.rnd() * 6.28; r.spot2 = [n.x + Math.cos(b) * 6, n.y + Math.sin(b) * 6]; } if (r.clue === 3) G.nodes[legend].seen[0] = true; tell(G, 'clue', { r }); }
 export const ring = (r) => (r.clue === 1 ? { x: r.spot[0], y: r.spot[1], r: 36 } : r.clue === 2 ? { x: r.spot2[0], y: r.spot2[1], r: 17 } : null);

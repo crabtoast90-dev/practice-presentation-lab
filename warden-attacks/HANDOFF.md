@@ -6,4 +6,4 @@ Started 01:41 UTC, 25 December 2026. Stop and report by 03:41 UTC.
 - Source in `src/`: times `clock.js`, poses `attacks.js`, body and hands `rig.js`, recording `tracks.js`. `node build.mjs` makes the page.
 - `python3 check.py --numbers` (15 to 60 s) for the measurements; `python3 check.py warden-attacks.html -final` for measurements, frames, sheets and videos (about 9 minutes, run it in the background).
 - Stills: `python3 dev/look.py out.png attack cam box cols frames`. Enlarged hands: `dev/hands.py`.
-- The work is finished: six rounds used, final numbers in `checks-final-run.txt`. What is left after Brian's scores: the studio repository (`prototypes/2026-12-24-warden-new-attacks/`, its index row, `recipes/characters-3d-in-code.md`), `RESULTS.md` and the scores in `LOG.md`.
+- The work is finished and closed: six rounds used, final numbers in `checks-final-run.txt`. Brian did not score it: no better than other methods, for a lot of time (Dec 26, 2026).
