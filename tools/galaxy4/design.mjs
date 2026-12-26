@@ -333,20 +333,25 @@ The world in the middle, **Cynosure**, is the greatest there is: all four resour
 
 ## 22. Rivals and difficulty
 
-**${RIVALS.map((r) => r.name).join(', ')}.** Each sets out with a favourite element and a favourite resource and judges worlds by them. They play by the same rules, see only what they have explored, and are readable: their card shows their planets, yearly output, technologies, calling, what they are building towards, where they are flying and how a fight would go.
+**${RIVALS.map((r) => r.name).join(', ')}.** They play by the same rules as you, see only what they have explored, and are readable: their card shows their planets, yearly output, technologies, calling, the element and resource most of their planets carry, where they are flying and how a fight would go.
 
-How they think, about three times a year:
+**There are two ways of thinking.** On **Calm** each rival sets out with a favourite element and a favourite resource and judges worlds by them, which gives clear builds to learn from. On **Tough** and **Fierce** they play by Brian's own rules, taken from how he plays (\`RIVALS-answers.md\`), and they play for first.
+
+What both do, about three times a year:
 
 - What a resource is worth to them shifts over the game: Energy, Food and Science early, Prestige and strength late.
 - They try out every planet, ring, building, technology and calling in their head and take the best for its price.
 - They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight and the Prestige they would win.
 - From year 58 on they would rather bring the leader down than fight each other. If that is you, the game says so.
-- Seven in ten want the Heart badly; the others only if it is handy. Whoever opens its gate is worth a long trip to them.
+
+What only Tough and Fierce do:
+
+@@RULES@@
 
 ${head('Difficulty', 'They pay', 'They earn more than you would, from the start to year 60')}
 ${Object.values(FOES).map((f) => row(`**${f.name}**, "${f.line}"`, `${pc(f.ease)} of your prices`, `${pc(f.boost[0])} to ${pc(f.boost[1])}`)).join('\n')}
 
-**Known problem.** Brian on the hardest level: the bonuses "slingshot them so far ahead on economy/prestige that the only way to win is as a player is to get a stronger combat build and run around fighting them". It stays because it can be won, and because the rivals need to play better before the bonuses can shrink.
+Before the rivals learned Brian's rules, Tough earned ${pc(FOES.even.was.boost[0])} to ${pc(FOES.even.was.boost[1])} more and paid ${pc(FOES.even.was.ease)}, Fierce ${pc(FOES.fierce.was.boost[0])} to ${pc(FOES.fierce.was.boost[1])} and ${pc(FOES.fierce.was.ease)}. That game is still there: add \`?rivals=old\` to the address.
 
 ## 23. The reveal
 
@@ -390,7 +395,7 @@ There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} film
 
 - **${71} worlds lie on the map,** and five more are where the systems start, out of ${WORLDS.length}. The browser remembers what you saw in earlier games and puts those worlds last.
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
-- Rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
+- On Calm the rivals set out with other favourites; which legendary worlds are spoken of changes; so do the first three planets offered.
 - **The Heart is always the same world.**
 
 ## 27. Balance today

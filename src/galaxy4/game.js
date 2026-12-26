@@ -9,11 +9,11 @@ const each = (v) => Array(SIDES).fill(v);
 // Three worlds to choose your first from: different elements, different resources.
 export function firsts(seed, seen = []) { const rnd = seeded(seed * 17 + 3), L = WORLDS.filter((w) => w.rarity === 'common').map((w) => [rnd() + stale(seen, w.id), w]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), o = []; for (const w of L) if (!o.some((x) => x.kinds[0] === w.kinds[0] || x.res[0] === w.res[0])) o.push(w); return o.slice(0, 3).map((w) => w.id); }
 // builds: what each side sets out to do, { el, res }. auto: every fight is settled at once, for the balance runs.
-export function newGame({ seed = 1, builds = null, first = null, fair = false, foes = 'even', probe = 'path', auto = false, seen = [] } = {}) {
-  const rnd = seeded(seed * 31 + 5), mixUp = (a) => a.map((x) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), els = mixUp(Object.keys(KINDS)), res = mixUp(['energy', 'food', 'science', 'prestige']), want = each(0).map((_, i) => builds?.[i] ?? { el: els[i % 5], res: res[i % 4] });
+export function newGame({ seed = 1, builds = null, first = null, fair = false, foes = 'even', probe = 'path', auto = false, seen = [], keen = [], old = false } = {}) {
+  const rnd = seeded(seed * 31 + 5), mixUp = (a) => a.map((x) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), els = mixUp(Object.keys(KINDS)), res = mixUp(['energy', 'food', 'science', 'prestige']), want = each(0).map((_, i) => builds?.[i] ?? { el: els[i % 5], res: res[i % 4] }); /* keen: rivals that never open on a Prestige planet (Brian's rule) */ want.forEach((b, i) => { if (keen[i] && b.res === 'prestige') want[i] = { ...b, res: ['energy', 'food', 'science'][(seed + i) % 3] }; });
   const homes = []; for (let i = 0; i < SIDES; i++) { if (!i && first) { homes.push(first); continue; } const L = mixUp(WORLDS.filter((w) => w.rarity === 'common' && !homes.includes(w.id) && w.id !== first)).sort((a, b) => stale(seen, a.id) - stale(seen, b.id)), b = want[i]; homes.push((L.find((w) => w.kinds[0] === b.el && w.res[0] === b.res && !stale(seen, w.id)) ?? L.find((w) => w.kinds[0] === b.el && !stale(seen, w.id)) ?? L[0]).id); }
   const map = makeMap(seed, homes, seen);
-  const G = { seed, seenWorlds: seen, fair, foes, auto, homes, map, nodes: map.nodes, t: 0, news: [], rnd, sys: [], raiders: [], fight: null, raid: RAID.from, over: false, nextRaid: 1, heart: false, comet: COMET.from, rumours: map.rumoured.map((id) => ({ id, clue: 0 })), stats: { fights: [] } };
+  const G = { seed, seenWorlds: seen, fair, foes, old, auto, homes, map, nodes: map.nodes, t: 0, news: [], rnd, sys: [], raiders: [], fight: null, raid: RAID.from, over: false, nextRaid: 1, heart: false, comet: COMET.from, rumours: map.rumoured.map((id) => ({ id, clue: 0 })), stats: { fights: [] } };
   G.nodes.forEach((n) => { n.known = each(false); n.seen = each(false); n.taken = -1; });
   for (let k = 0; k < SIDES; k++) { const D = mixUp(Object.keys(LOOT)); for (const n of G.nodes) if (n.type === 'camp' && (n.id - 1) % SIDES === k) n.loot = D.shift(); } // five camps to a sector, each holding something else
   for (let i = 0; i < SIDES; i++) { const h = G.nodes[1 + i], w = byId[homes[i]], s = { side: i, name: i ? RIVALS[i - 1].name : 'You', build: want[i], rings: Array(6).fill(null), hub: { pop: 1, food: 0 }, tech: [], offer: null, science: 0, energy: PRICE.start, score: 0, fav: null, dirty: true, year: 0, aged: 0, at: h.id, home: h.id, last: h.id, path: [], leg: null, x: h.x, y: h.y, moons: [], probes: Array.from({ length: (!i && PROBES[probe].count) || TRAVEL.probes }, (_, n) => ({ n, at: h.id, path: [], queue: [], goal: null, auto: !i && !!PROBES[probe].auto, x: h.x, y: h.y })), probe: i ? 'path' : probe, call: null, queue: [], goal: null, dare: null, shun: null, truce: 0, calm: each(0), hunt: null, gifts: {}, won: 0, lost: 0, ease: 1 };
@@ -193,13 +193,14 @@ export const solved = (G, id) => { const n = G.nodes[id]; return n.known[0] || !
 export function clue(G, legend) { if (solved(G, legend)) return; const r = G.rumours.find((x) => x.id === legend); if (!r || r.clue >= 3) return; r.clue++; if (!r.spot) { const n = G.nodes[legend], a = G.rnd() * 6.28; r.spot = [n.x + Math.cos(a) * 14, n.y + Math.sin(a) * 14]; const b = G.rnd() * 6.28; r.spot2 = [n.x + Math.cos(b) * 6, n.y + Math.sin(b) * 6]; } if (r.clue === 3) G.nodes[legend].seen[0] = true; tell(G, 'clue', { r }); }
 export const ring = (r) => (r.clue === 1 ? { x: r.spot[0], y: r.spot[1], r: 36 } : r.clue === 2 ? { x: r.spot2[0], y: r.spot2[1], r: 17 } : null);
 
-export const boost = (G, s) => (s.hand ?? (s.side && !G.fair ? FOES[G.foes].boost[0] + (FOES[G.foes].boost[1] - FOES[G.foes].boost[0]) * Math.min(1, G.t / 60) : 0)); // how much more a rival earns than you would
+export const hard = (G) => (G.old && FOES[G.foes].was) || FOES[G.foes]; // the numbers of this difficulty; old: the game as it was scored, with the rivals of then and what they earned
+export const boost = (G, s) => (s.hand ?? (s.side && !G.fair ? hard(G).boost[0] + (hard(G).boost[1] - hard(G).boost[0]) * Math.min(1, G.t / 60) : 0)); // how much more a rival earns than you would
 export const stake = (G, s) => { const o = G.sys.filter((x) => x !== s), a = Math.max(1, o.reduce((n, x) => n + x.score, 0) / o.length); return Math.min(FIGHT.top, FIGHT.share + FIGHT.more * Math.max(0, s.score / a - 1)); }; // what share of its Prestige it loses with a fight: the further ahead, the more
 
 export const second = (G, i = 0) => Math.max(1, ...G.sys.filter((s) => s.side !== i).map((s) => s.score));
 
 export function tick(G, dt = TIME.tick) {
-  if (G.over || G.fight) return; G.t += dt; raids(G); for (const s of G.sys) s.ease = s.side && !G.fair ? FOES[G.foes].ease : 1; /* how dearly it pays: the difficulty, nothing else */
+  if (G.over || G.fight) return; G.t += dt; raids(G); for (const s of G.sys) s.ease = s.side && !G.fair ? hard(G).ease : 1; /* how dearly it pays: the difficulty, nothing else */
   if (!G.calls && G.t >= CALL.from) { G.calls = true; tell(G, 'calling', { side: 0 }); }
   if (!G.pact && G.t >= 58) { G.pact = 1; if (G.sys[0].score > second(G)) tell(G, 'pact'); }
   if (!G.heart && G.t >= TIME.heart) { G.heart = true; const n = G.nodes[0]; n.guardK = RAID.heart; n.guardMade = true; tell(G, 'heart'); for (const s of G.sys) if (s.at === 0) touch(G, s.side, 0, s); }

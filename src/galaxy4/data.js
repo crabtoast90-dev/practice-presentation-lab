@@ -54,7 +54,7 @@ export const CALLINGS = {
   shield: { name: 'Citadel', res: 'wall', side: 'war', per: [.025, .05, .085, .13, .19], line: (v) => `All your planets have ${p(v)} more Health for each person in your capital` },
 };
 export const PRICE = { common: 34, rare: 70, legendary: 130, build: 48, great: 115, more: 1.12, start: 36 };  // more: each planet and building you own makes the next this many times dearer
-export const FOES = { calm: { name: 'Calm', line: 'Room to look around', ease: 1.1, boost: [0, .1] }, even: { name: 'Tough', line: 'They keep up with you', ease: .9, boost: [.15, .6] }, fierce: { name: 'Fierce', line: 'They mean to win', ease: .75, boost: [.35, 1.1] } };  // how hard the rivals play: what they pay beside you, and how much more they earn at the start and from year 60 on (even between)
+export const FOES = { calm: { name: 'Calm', line: 'Room to look around', ease: 1.1, boost: [0, .1] }, even: { name: 'Tough', line: 'They keep up with you', ease: .9, boost: [.15, .6], was: { ease: .9, boost: [.15, .6] } }, fierce: { name: 'Fierce', line: 'They mean to win', ease: .75, boost: [.35, 1.1], was: { ease: .75, boost: [.35, 1.1] } } };  // how hard the rivals play: what they pay beside you, and how much more they earn at the start and from year 60 on (even between); was: the same for the rivals of the game as Brian scored it (?rivals=old)
 export const HULL = { common: 150, rare: 185, legendary: 235, mend: .25 };  // Health; share mended by itself in a year
 export const TECH = { first: 18, more: 1.35, tier: 3 };      // Science for the first technology, how much more each time, and after how many the strong ones appear
 export const TRAVEL = { speed: 14, probe: 30, probes: 2, see: 2 };
@@ -80,3 +80,11 @@ export const BUILDS = {
 };
 
 export const ONES = { trophy: .06, crown: .3, thorn: .3, phoenix: .6, bloom: 8 };   // the unique traits of the worlds added for variety: Strike for every fight won, the share of the others' Strike your outermost planet gets, the share of damage thrown back, the Health a planet returns with, and what every birth brings
+
+// How the rivals of Tough and Fierce think (wits.js).
+export const WITS = {
+  mid: 20, from: 10, save: 8, legendary: [2, 1.5], rare: [1.2, .9], few: .12, hold: .6,   // no sitting on commons: from which year; years it is ready to save for such a world; what a legendary and a rare one count at least, if they fit and if they do not; how much of everything a swap of a common may cost; how much less another common counts
+  up: 1.1, pull: .5, lose: .15,                    // the swap rule: least gain in Strength, how much it counts, and how much of everything else it may cost
+  early: 20, ahead: 10, prestige: .3,              // the early game: until when, how many years ahead it judges, and what Prestige counts
+  decide: 48, again: 4, before: 1, clear: 1.5, hearts: 'B', heart: { A: { clear: .9, close: .4, weak: .1 }, B: { clear: .95, close: .55, weak: .2 }, C: { clear: 1, close: .75, weak: .35 } },   // the Heart: year of the draw, years until those who stayed away are asked again, years there before it opens, what clearly stronger is, and the chances
+};

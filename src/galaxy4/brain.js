@@ -3,16 +3,19 @@ import { BUILD, CALL, CALLINGS, TIME } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { live, might, planet, read, trial } from './core.js';
 import * as R from './game.js';
+import { ponder } from './wits.js';
 
 const LATE = 58; // from here on everybody would rather bring the leader down
 const NAMES = Object.keys(BUILD);
-// style: war: how much strength counts; mix: true takes whatever is best; kin: how much it prefers its own two traits; still: a stubborn way to order the rings.
+export const wits = () => Object.fromEntries(ALL.map((k) => [k, true]));
+export const ALL = ['commons', 'swap', 'early', 'heart', 'awake'];
+// style: rules: Brian's rules of play, by name (wits.js); without them this file thinks. war: how much strength counts; mix: true takes whatever is best; kin: how much it prefers its own two traits; still: a stubborn way to order the rings.
 export function makeBrain(side, style) { return { side, next: .3 + side * .13, st: { war: 1, mix: false, kin: 1.8, dare: .12, still: null, ...style } }; }
 export const WANT = { energy: [1.5, -1.35], food: [1.55, -1.6], science: [1.25, -1.15], prestige: [.7, 1.5], might: [.5, 1.1] };
 export const want = (G, st) => { const k = G.t / TIME.years, w = {}; for (const [q, [a, b]] of Object.entries(WANT)) w[q] = Math.max(.06, a + b * k); w.might *= st.war; return w; };
 export function value(sys, w) { const T = read(sys).tot; return T.energy * w.energy + T.food * w.food + T.science * w.science + T.prestige * w.prestige + 4 * Math.pow(might(sys), .62) * w.might; }
-const as = (s, rings, more = {}) => ({ side: s.side, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, ...more });
-const SUITS = { energy: 'market', food: 'granary', science: 'academy', prestige: 'court' };
+export const as = (s, rings, more = {}) => ({ side: s.side, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, ...more });
+export const SUITS = { energy: 'market', food: 'granary', science: 'academy', prestige: 'court' };
 export function bestCall(s, w, luck = 1) { if (s.build && luck < .45) return SUITS[s.build.res]; if (s.build && luck < .7) return w.might > .6 ? 'arms' : 'shield';  let best = null; for (const k of Object.keys(CALLINGS)) { const v = value(as(s, s.rings, { call: { k, lv: 2 } }), w); if (!best || v > best.v) best = { v, k }; } return best.k; } // judged by its second level, because it is for good
 const liking = (st, b, id) => { if (st.mix || !b) return 1; const w = byId[id]; return (w.kinds.includes(b.el) ? st.kin : 1 / Math.sqrt(st.kin)) * (w.res.includes(b.res) ? st.kin : 1 / Math.sqrt(st.kin)); };
 export function sort(s, w) { let rings = s.rings.slice(), v = value(as(s, rings), w); for (let go = true, n = 0; go && n < 5; n++) { go = false; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 6; j++) { if (!rings[i] && !rings[j]) continue; const t = rings.slice(); [t[i], t[j]] = [t[j], t[i]]; const q = value(as(s, t), w); if (q > v * 1.001) { v = q; rings = t; go = true; } } } return { rings, v }; }
@@ -22,7 +25,7 @@ export function gainOf(G, s, id, w, st) { // what taking a world would add, and 
   for (let r = 0; r < 6; r++) { const there = s.rings[r]; if (!full && there) continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const v = value(as(s, m), w) - base; if (!best || v > best.v) best = { v, at: r, swap: full }; } if (!best) return { v: 0 }; best.v *= liking(st, s.build, id); return best;
 }
 export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
-export function think(G, B) { if (G.over || G.fight || G.t < B.next) return; R.thinking(true); try { mull(G, B); } finally { R.thinking(false); } }
+export function think(G, B) { if (G.over || G.fight || G.t < B.next) return; R.thinking(true); try { (B.st.rules ? ponder : mull)(G, B); } finally { R.thinking(false); } }
 function mull(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
   if (s.offer) R.learn(G, i, bestTech(s, w));
@@ -48,6 +51,6 @@ function mull(G, B) {
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
 }
 const sure = new WeakMap(); // how a fight for a place would go is worked out once every three years
-function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
+export function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
 const beats1 = (G, s, x) => trial(s, R.guardOf(G, x), { dt: .16 }).margin; // against the guards that stand there, or a stand-in of the same kind, made once a year for everybody
 export { planet };
