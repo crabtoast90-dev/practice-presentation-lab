@@ -112,7 +112,7 @@ A strong first player (it earns a constant amount more than its planets make, at
 | | They earn more than you would, start to year 60 | They pay | The strong player wins |
 |---|---|---|---|
 | Tough, before | 15 to 60% | 90% | 40% of 450 games |
-| **Tough, now** | **8 to 33%** | **95%** | 43% of 300 games |
+| **Tough, that morning** (now none, see part 6) | **8 to 33%** | **95%** | 43% of 300 games |
 | Fierce, before | 35 to 110% | 75% | 55% of 450 games |
 | **Fierce, that morning** (now lower, see part 6) | **17 to 55%** | **87%** | 55% of 240 games (54% before, on the same maps) |
 
@@ -173,3 +173,12 @@ Brian: "we want it to be strong off actually playing well, not getting artificia
   - Against the old Fierce rivals on all of their bonuses it wins 45.5% of 200 fresh games, 48.0% of all 600 at this setting.
   - A strong player wins 56% of 240 games against it, as before (55% with half the bonuses, 54% in the scored game, the same maps).
   - **Tough is now about as hard as Fierce.** The strong player wins 60% of the same 240 maps against Tough, which is within chance (about 4.5 points). In duels with rivals that think and are paid like Tough, two of the new Fierce win 41% of 100 games, where 40% is even. Tough's bonuses would have to come down, or Fierce's go up, for the two to differ.
+- **Tough then lost its bonuses altogether** (Brian: "Lower Tough"): it earns and pays what you do. The strong player's wins, 240 games each on the maps used before and 240 on fresh ones:
+
+  | | Bonuses | First maps | Fresh maps | All 480 |
+  |---|---|---|---|---|
+  | Calm | 0 to 10% more, pays 110% | 82% | 85% | 83% |
+  | **Tough** | **none, pays 100%** | 72% | 74% | **73%** |
+  | Fierce | 7 to 22% more, pays 95% | 56% | 56% | 56% |
+
+  Tough with 4 to 16% more gave 69%, with 0 to 8% more 71% (240 games each, paying 100%): too close to none to be worth having.

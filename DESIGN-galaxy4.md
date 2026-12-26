@@ -425,12 +425,12 @@ What only Fierce does:
 
 Three more of his rules were tried and dropped, because rivals with them won no more often: the favourite build replaced by whatever they hold most of, fighting raiders on the way to a purchase, and taking chances when far behind (`RIVALS-answers.md`, parts 5 and 6).
 
-Fierce earns less extra than Tough and plays better. Measured, the two are now about equally hard: a strong computer player wins 60% of 240 games against Tough and 56% of the same 240 against Fierce, which is within chance.
+Tough plays on equal terms with you: no extra earnings, the same prices. A strong computer player (it earns more than its planets make) wins 83% of 480 games on Calm, 73% on Tough and 56% on Fierce.
 
 | Difficulty | They pay | They earn more than you would, from the start to year 60 |
 |---|---|---|
 | **Calm**, "Room to look around" | 110% of your prices | 0% to 10% |
-| **Tough**, "They keep up with you" | 95% of your prices | 8% to 33% |
+| **Tough**, "They keep up with you" | 100% of your prices | 0% to 0% |
 | **Fierce**, "They mean to win" | 95% of your prices | 7% to 22% |
 
 Before the rivals learned Brian's rules, Tough earned 15% to 60% more and paid 90%, Fierce 35% to 110% and 75%. That game is still there: add `?rivals=old` to the address.
