@@ -473,6 +473,7 @@ A second map size beside Standard, from the worlds that exist. All *(my call)* u
 - News of a legendary world can now be about one that a dust cloud still hides (about three of the six a Large map speaks of; Standard has none). The message says until which year. The first build of Large stopped dead at such news, in about four of ten games already in year 2; found by playing more test games, repaired before the merge, and part of the check now.
 - Standard is unchanged: whole games of the same seed compared with the version before, every five years (`scripts/galaxy4-same.mjs`), and three maps written into the check.
 - The strong computer player wins more often on Large: 52% of 960 games, 44% on Standard, more than chance (about 2.3 points). Tough, at two strengths: 27 to 38% and 52 to 59%; Fierce as main has it now: 40 to 49% and 55 to 60% (240 games each). Bonuses were left alone, as he asked.
+- Brian after one game on Large against Fierce, 2026-12-26: fun **4.8**. Common worlds he ended with: "0, I had 5 legendaries and demolished the enemies on Fierce". *(Claude's note)*: he won clearly, which fits the measurement above that a strong player wins more often on Large; it is one game, and nothing was changed for it.
 - He asked to be reminded of two things: the audience call and quality targets, "I want to do it with Kelly when we have time to really sit down and plan things out", and the written question to fal about selling a game with these clips.
 
 ### Kelly's game on the fourth version, watched by Brian (2026-12-26)
