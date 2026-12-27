@@ -32,3 +32,9 @@ hero/movie/**/*.result.json
 hero/spies/*.png
 hero/spies/*.result.json
 hero/spies/*.png.json
+
+# one-week spy game: masters stay out, web copies are in public/spy
+hero/spy/*.png
+hero/spy/*.json
+hero/spy/sfx/
+hero/spy/music/

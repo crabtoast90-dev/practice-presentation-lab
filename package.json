@@ -22,6 +22,7 @@
     "grid-sim": "node scripts/grid-sim.mjs",
     "party-sim": "node scripts/party-sim.mjs",
     "orbit-sim": "node scripts/orbit-sim.mjs",
+    "spy-sim": "node scripts/spy-sim.mjs",
     "zoo-sim": "node scripts/zoo-sim.mjs",
     "log-time": "node scripts/log-time.mjs"
   },

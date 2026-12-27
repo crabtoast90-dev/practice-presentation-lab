@@ -1467,6 +1467,34 @@ date | service | what | credits | running credits
 2026-12-27 | fal | Spy splash art, call 81: refine, g-s7-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $8.36 · fal ~$158.13
 2026-12-27 | fal | Spy splash art, call 82: refine, g-s6-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $8.47 · fal ~$158.24
 2026-12-27 | fal | Spy splash art, call 83: refine, g-s4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $8.58 · fal ~$158.35
+2026-12-27 | fal | Spy game, one week, call 1: picture, verrek (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.10 · fal ~$158.45
+2026-12-27 | fal | Spy game, one week, call 2: picture, marg-desk (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.20 · fal ~$158.55
+2026-12-27 | fal | Spy game, one week, call 3: picture, way-park (openai/gpt-image-2.6/sunburst/text-to-image) | $0.099 | this test $0.30 · fal ~$158.65
+2026-12-27 | fal | Spy game, one week, call 4: picture, way-exit (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.40 · fal ~$158.75
+2026-12-27 | fal | Spy game, one week, call 5: picture, way-service (openai/gpt-image-2.6/sunburst/text-to-image) | $0.099 | this test $0.50 · fal ~$158.85
+2026-12-27 | fal | Spy game, one week, call 6: picture, hotel (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.60 · fal ~$158.95
+2026-12-27 | fal | Spy game, one week, call 7: picture, way-floor (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.70 · fal ~$159.05
+2026-12-27 | fal | Spy game, one week, call 8: picture, props (openai/gpt-image-2.6/sunburst/text-to-image) | $0.064 | this test $0.76 · fal ~$159.11
+2026-12-27 | fal | Spy game, one week, call 9: picture, lena (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.86 · fal ~$159.21
+2026-12-27 | fal | Spy game, one week, call 10: picture, way-basement (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.96 · fal ~$159.31
+2026-12-27 | fal | Spy game, one week, call 11: picture, bar (openai/gpt-image-2.6/sunburst/text-to-image) | $0.099 | this test $1.06 · fal ~$159.41
+2026-12-27 | fal | Spy game, one week, call 12: picture, plan (openai/gpt-image-2.6/sunburst/edit) | $0.116 | this test $1.18 · fal ~$159.53
+2026-12-27 | fal | Spy game, one week, call 13: picture, cutaway (openai/gpt-image-2.6/sunburst/edit) | $0.059 | this test $1.24 · fal ~$159.59
+2026-12-27 | fal | Spy game, one week, call 14: picture, verrek-suite (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $1.35 · fal ~$159.70
+2026-12-27 | fal | Spy game, one week, call 15: picture, marg-keys (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $1.46 · fal ~$159.81
+2026-12-27 | fal | Spy game, one week, call 16: picture, lena-suspicious (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.57 · fal ~$159.92
+2026-12-27 | fal | Spy game, one week, call 17: picture, lena-afraid (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.68 · fal ~$160.03
+2026-12-27 | fal | Spy game, one week, call 18: picture, lena-pleased (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.79 · fal ~$160.14
+2026-12-27 | fal | Spy game, one week, call 19: picture, lena-leaving (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.90 · fal ~$160.25
+2026-12-27 | fal | Spy game, one week, call 20: picture, lena-tempted (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.01 · fal ~$160.36
+2026-12-27 | fal | Spy game, one week, call 21: picture, verrek-corridor (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $2.13 · fal ~$160.48
+2026-12-27 | fal | Spy game, one week, call 22: picture, marg-burned (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $2.24 · fal ~$160.59
+2026-12-27 | fal | Spy game, one week, call 23: picture, marg-low (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $2.35 · fal ~$160.70
+2026-12-27 | fal | Spy game, one week, call 24: picture, verrek-terrace (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $2.46 · fal ~$160.81
+2026-12-27 | fal | Spy game, one week, call 25: picture, after-suite (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.57 · fal ~$160.92
+2026-12-27 | fal | Spy game, one week, call 26: picture, after-terrace (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.68 · fal ~$161.03
+2026-12-27 | fal | Spy game, one week, call 27: picture, after-corridor (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.79 · fal ~$161.14
+2026-12-27 | fal | Spy game, one week, call 28: picture, lena-tempted (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.90 · fal ~$161.25
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
