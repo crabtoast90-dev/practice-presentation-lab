@@ -303,4 +303,4 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] W2 The whole loop by real clicks, briefing to last cable, laptop and phone
 - [x] W3 People and places drawn, sounds and three pieces of music
 - [x] W4 A fresh player who had not seen the work, and the fixes it led to
-- [ ] W5 Brian scores it: the sitting, the look, each of the four minigames, and whether the week changed the night
+- [x] W5 Brian, 2026-12-27: fun 3.7, look 4.4; getting in 2.8, conversation 3.9, window 3.7, getting out 3.5. Direction set aside; next a loop closer to Sigma Theory

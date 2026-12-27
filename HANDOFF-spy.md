@@ -22,3 +22,6 @@ $12 on fal for this test, ledger `hero/spy/calls.jsonl`, a line each in `COSTS.m
 
 ## Not checked here (no graphics card, no ears)
 Smoothness, how the single press in the window feels, how the sounds and music really sound.
+
+## Where it stands
+Brian, 2026-12-27: fun 3.7, look 4.4. Set aside, the page stays live. Next he wants a game loop closer to Sigma Theory. His words on each part, and what to carry on: KellyNToast1, `prototypes/2026-12-26-spy-one-week/README.md`.
