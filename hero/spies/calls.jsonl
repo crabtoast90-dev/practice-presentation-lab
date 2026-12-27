@@ -64,3 +64,19 @@
 {"out": "hero/spies/e7-r4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e7-r4-2", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 42.75800013542175}
 {"out": "hero/spies/e7-r4-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e7-r4-1", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 42.00099992752075}
 {"out": "hero/spies/e7-k4-2", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, e7-k4-2", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 43.4520001411438}
+{"out": "hero/spies/w2-s2", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, s2", "usd": 0.1007, "units": "0.1007", "secs": 41, "server": 39.03200006484985}
+{"out": "hero/spies/w2-s1", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, s1", "usd": 0.1007, "units": "0.1007", "secs": 45, "server": 42.48699998855591}
+{"out": "hero/spies/w2-m3", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, m3", "usd": 0.1006, "units": "0.1006", "secs": 45, "server": 42.39099979400635}
+{"out": "hero/spies/w2-m1", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, m1", "usd": 0.1006, "units": "0.1006", "secs": 45, "server": 42.90399980545044}
+{"out": "hero/spies/w2-s4", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, s4", "usd": 0.1006, "units": "0.1006", "secs": 45, "server": 41.71799993515015}
+{"out": "hero/spies/w2-s3", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, s3", "usd": 0.1007, "units": "0.1007", "secs": 53, "server": 50.33300018310547}
+{"out": "hero/spies/w2-m4", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, m4", "usd": 0.1006, "units": "0.1006", "secs": 53, "server": 50.498000144958496}
+{"out": "hero/spies/w2-m2", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, m2", "usd": 0.1005, "units": "0.1005", "secs": 57, "server": 53.77900004386902}
+{"out": "hero/spies/w2-s5", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, s5", "usd": 0.101, "units": "0.101", "secs": 37, "server": 35.84299993515015}
+{"out": "hero/spies/w2-m6", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, m6", "usd": 0.1008, "units": "0.1008", "secs": 41, "server": 37.753000020980835}
+{"out": "hero/spies/w2-m7", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, m7", "usd": 0.1008, "units": "0.1008", "secs": 41, "server": 38.12899994850159}
+{"out": "hero/spies/w2-m5", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, m5", "usd": 0.1008, "units": "0.1008", "secs": 41, "server": 40.19000005722046}
+{"out": "hero/spies/w2-s7", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, s7", "usd": 0.1009, "units": "0.1009", "secs": 49, "server": 45.414000034332275}
+{"out": "hero/spies/w2-s6", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "round two sheet, s6", "usd": 0.1009, "units": "0.1009", "secs": 49, "server": 44.77199983596802}
+{"out": "hero/spies/g-s7-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, g-s7-1", "usd": 0.1109, "units": "0.1109", "secs": 45, "server": 42.00200009346008}
+{"out": "hero/spies/g-s6-1", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "refine, g-s6-1", "usd": 0.1111, "units": "0.1111", "secs": 45, "server": 41.888999938964844}

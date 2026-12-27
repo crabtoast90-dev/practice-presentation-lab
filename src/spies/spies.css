@@ -8,7 +8,7 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, .no { font-family: Antonio, Impact, sans-serif; font-weight: 700; line-height: 1.1; }
 header { max-width: 1600px; margin: 0 auto; padding: 28px 32px 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; }
 h1 { font-size: 34px; }
-header p, #passed > p { color: #b9b4c2; max-width: 62ch; }
+header p, .passed > p { color: #b9b4c2; max-width: 62ch; }
 article { max-width: 1600px; margin: 0 auto 88px; }
 article > img { display: block; width: 100%; height: auto; }
 .who { display: grid; grid-template-columns: auto 1fr auto; column-gap: 24px; row-gap: 4px; align-items: center; padding: 20px 32px 0; }
@@ -21,7 +21,7 @@ h2 em { font-style: normal; color: var(--hue); }
 .who button, #close { font: inherit; color: #0d0c12; background: var(--hue, #f3f0ea); border: 0; border-radius: 4px; min-height: 48px; padding: 0 22px; cursor: pointer; }
 .who button:hover, #close:hover { filter: brightness(1.15); }
 button:focus-visible, #pan:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-#passed { max-width: 1600px; margin: 0 auto; padding: 40px 32px 72px; border-top: 1px solid #2c2937; }
+.passed { max-width: 1600px; margin: 0 auto; padding: 40px 32px 72px; border-top: 1px solid #2c2937; }
 h3 { font-size: 17px; font-weight: 600; color: var(--hue); margin: 30px 0 10px; }
 .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .row button { position: relative; padding: 0; border: 0; background: none; cursor: zoom-in; }
@@ -34,7 +34,7 @@ h3 { font-size: 17px; font-weight: 600; color: var(--hue); margin: 30px 0 10px; 
 #full.loading #big { visibility: hidden; }
 #close { position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 14px; }
 @media (max-width: 760px) {
-  header, #passed { padding-inline: 18px; }
+  header, .passed { padding-inline: 18px; }
   article { margin-bottom: 60px; }
   .who { grid-template-columns: auto 1fr; padding: 14px 18px 0; column-gap: 16px; }
   .no { grid-row: 1 / 3; font-size: 58px; min-width: 32px; }
@@ -42,3 +42,6 @@ h3 { font-size: 17px; font-weight: 600; color: var(--hue); margin: 30px 0 10px; 
   .who button { grid-column: 1 / 3; grid-row: auto; margin-top: 10px; }
   .row { grid-template-columns: 1fr 1fr; }
 }
+#passed2 { margin-bottom: 40px; }
+#one { padding-bottom: 28px; }
+#finalists h2, .passed h2 { font-size: 30px; }

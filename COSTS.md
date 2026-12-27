@@ -1450,6 +1450,22 @@ date | service | what | credits | running credits
 2026-12-26 | fal | Spy splash art, call 64: refine, e7-r4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.61 · fal ~$156.38
 2026-12-26 | fal | Spy splash art, call 65: refine, e7-r4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.72 · fal ~$156.49
 2026-12-26 | fal | Spy splash art, call 66: refine, e7-k4-2 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $6.83 · fal ~$156.60
+2026-12-26 | fal | Spy splash art, call 67: round two sheet, s2 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $6.94 · fal ~$156.71
+2026-12-26 | fal | Spy splash art, call 68: round two sheet, s1 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.04 · fal ~$156.81
+2026-12-26 | fal | Spy splash art, call 69: round two sheet, m3 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.14 · fal ~$156.91
+2026-12-26 | fal | Spy splash art, call 70: round two sheet, m1 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.24 · fal ~$157.01
+2026-12-26 | fal | Spy splash art, call 71: round two sheet, s4 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.34 · fal ~$157.11
+2026-12-26 | fal | Spy splash art, call 72: round two sheet, s3 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.44 · fal ~$157.21
+2026-12-26 | fal | Spy splash art, call 73: round two sheet, m4 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.54 · fal ~$157.31
+2026-12-26 | fal | Spy splash art, call 74: round two sheet, m2 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.64 · fal ~$157.41
+2026-12-27 | fal | Spy splash art, call 75: round two sheet, s5 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.74 · fal ~$157.51
+2026-12-27 | fal | Spy splash art, call 76: round two sheet, m6 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.84 · fal ~$157.61
+2026-12-27 | fal | Spy splash art, call 77: round two sheet, m7 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $7.94 · fal ~$157.71
+2026-12-27 | fal | Spy splash art, call 78: round two sheet, m5 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $8.04 · fal ~$157.81
+2026-12-27 | fal | Spy splash art, call 79: round two sheet, s7 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $8.14 · fal ~$157.91
+2026-12-27 | fal | Spy splash art, call 80: round two sheet, s6 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $8.24 · fal ~$158.01
+2026-12-27 | fal | Spy splash art, call 81: refine, g-s7-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $8.36 · fal ~$158.13
+2026-12-27 | fal | Spy splash art, call 82: refine, g-s6-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $8.47 · fal ~$158.24
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
