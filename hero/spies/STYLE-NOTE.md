@@ -1,4 +1,18 @@
-# Style note: how the first spy was drawn
+# Style note: how the spies are drawn
+
+## Use round two (2026-12-26). Brian: "they look lethal first"
+Round one below scored up to 4.7 for look, but was "too flashy and colorful": weapons and colours that sell "some extra identity", women posing like models. For the next spy:
+- **Plain, close-fitting, near-black clothes that could be climbed and fought in. One ordinary weapon with a real grip. Caught at work, not posing. Not smiling, not flirting.** No bright costume colour, no glow, no ribbons, no ornaments. At most one small muted accent.
+- **Still beautiful.** The first eight pictures only asked for lethal, and came out drab and grim. Ask for the face, the figure and a clear cool light on them as well.
+- **Vary the camera.** His favourite is not a template.
+- **Watch for known characters.** Long red hair, a bandage top and wide black trousers came out as a famous anime swordswoman. Several knives between the fingers came out as claws: ask for one single knife.
+
+**Paid route:** the words are `STYLE2`, `WHO2`, `PEOPLE2`, `POSES2` in `tools/spies/prompts2.py`; GPT Image 2.6 as below, about $0.10 a picture; `gen.py` sends them.
+
+**Free route:** ComfyUI with Anima Turbo v1.2, the model of our portrait recipe. Words in `tools/spies/prompts3.py` (tags, then plain sentences), sent by `tools/spies/comfy.py`. First picture 1344 x 768, 8 steps, cfg 1, euler_ancestral, simple. The keepers are drawn again from themselves at 1920 x 1088, 4 steps, denoise 0.35, which cleans the face and hands and adds detail, then enlarged to 2560. Two seeds for each of nine poses gave four finalists. A reviewer who had not seen the work ranked the paid ones higher (Mikage in the armchair first) and called the free ones another style: thicker outlines, harder shadows. Pick one route for a whole cast. Free pictures of one woman also drift apart (Kaya's two did not look like the same person), and everyone in black on black blurs side by side.
+- It runs on a computer with a graphics card, and also in a cloud session with no graphics card: under 3 minutes for a first picture, 4 to 5 for a redraw. For that, start ComfyUI with `--cpu --bf16-unet` and make `should_use_bf16` in its `comfy/model_management.py` return True for a CPU; without that change a picture takes 8 minutes.
+
+# Round one: how the first spy was drawn
 
 For making the next Super Anime Spies character sit beside her. Written 2026-12-26. "The best one" here is Claude's pick, Kohaku in the rain *(my call)*; the other finalists were made the same way, with the wording in `tools/spies/prompts.py`.
 

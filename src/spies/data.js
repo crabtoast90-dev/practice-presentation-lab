@@ -11,8 +11,18 @@ export const ROUND2 = [
   { id: 'sayo-cut', who: 'sayo', alt: 'Sayo in a low lunge in a moonlit hall, her blade stretched out in one straight line', face: [.74, .24] },
   { id: 'mikage-aim', who: 'mikage', alt: 'Mikage close up, levelling a silenced pistol past the viewer', face: [.6, .3] },
   { id: 'mikage-chair', who: 'mikage', alt: 'Mikage in an armchair in a dark flat, legs crossed, her pistol already pointing at the opening door', face: [.3, .15] },
+  { id: 'nagi-roof', who: 'nagi', alt: 'Nagi lunging across a rooftop at night, knife drawn back, one hand reaching ahead', face: [.27, .3] },
+  { id: 'nagi-beam', who: 'nagi', alt: 'Nagi crouched on a steel beam in a dark warehouse, knife low, looking down at the viewer', face: [.45, .18] },
+  { id: 'kaya-corridor', who: 'kaya', alt: 'Kaya with her back half turned, looking over her shoulder, a bare katana low in her hand', face: [.64, .12] },
+  { id: 'fuyu-ledge', who: 'fuyu', alt: 'Fuyu low on a wet ledge above the city in the rain, dagger held in a reverse grip', face: [.38, .16] },
 ];
-export const SHEET2 = []; // [picture, name, became a finalist]
+export const SHEET2 = [ // [picture, who, became a finalist]
+  ['s6', 'sayo', 1], ['s7', 'sayo', 1], ['s5', 'sayo', 0], ['s1', 'sayo', 0], ['s2', 'sayo', 0], ['s3', 'sayo', 0], ['s4', 'sayo', 0],
+  ['m7', 'mikage', 1], ['m5', 'mikage', 1], ['m6', 'mikage', 0], ['m1', 'mikage', 0], ['m2', 'mikage', 0], ['m3', 'mikage', 0], ['m4', 'mikage', 0],
+  ['k3-21', 'nagi', 1], ['k1-22', 'nagi', 1], ['k1-21', 'nagi', 0], ['k3-22', 'nagi', 0],
+  ['n3-21', 'kaya', 1], ['n2-21', 'kaya', 0], ['n1-22', 'kaya', 0], ['n3-22', 'kaya', 0],
+  ['r1-22', 'fuyu', 1], ['r1-21', 'fuyu', 0], ['r3-22', 'fuyu', 0], ['r2-22', 'fuyu', 0],
+];
 export const TAKES = {
   k: { name: 'Kohaku Amano', code: 'Last Umbrella', line: 'She returns every umbrella she borrows, and every bullet she’s sent.', take: 'Take 1: gold, a bladed steel parasol, amused and elegant', hue: '#f6a512' },
   t: { name: 'Tsumugi Aoi', code: 'Loose End', line: 'By the time you feel the thread, she is holding the other end.', take: 'Take 2: electric blue, razor thread and a bladed braid, sly and patient', hue: '#5b8cff' },

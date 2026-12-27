@@ -293,4 +293,6 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 ## Super Anime Spies, first splash art (`spies.html`, Brian 2026-12-26)
 - [x] S1 Three takes in words, four picture models compared, a sheet of twelve
 - [x] S2 Four finalists fixed and checked at full size, two reviewers who had not seen the work, `hero/spies/STYLE-NOTE.md`
-- [ ] S3 Brian scores each finalist and names the character; KellyNToast1 updated
+- [x] S3 Brian, 2026-12-26: Kohaku 4.7, Tsumugi 4.4, Rin 3.6 (best picture of each). None is the character he had in mind
+- [x] S4 Round two, lethal first: Sayo and Mikage by the paid model, Nagi, Kaya and Fuyu free by ComfyUI, on the same page
+- [ ] S5 Brian scores round two

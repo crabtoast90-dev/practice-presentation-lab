@@ -1475,4 +1475,4 @@ date | service | what | credits | running credits
 
 **The movie studio, one movie (2026-12-26):** $21.64 of its own $35 cap, 166 calls, none over $0.40. Clips $15.60 (24 used; 11 pirate shots made twice, 4 other tries), stills and star pictures $4.44, music $0.90, listening checks $0.36, sounds $0.34.
 
-**The spy splash art (2026-12-26):** $6.83 of its own $10 cap, 66 calls, none over $0.12: $0.51 comparing four picture models, $1.21 for the sheet of twelve, $5.11 for fixes.
+**The spy splash art (2026-12-26):** $8.47 of its own $10 cap, 82 calls, none over $0.12: round one $6.83 ($0.51 comparing four picture models, $1.21 for the sheet of twelve, $5.11 for fixes), round two $1.64 (14 first pictures, 2 fixes). Three of round two's five spies were drawn free.
