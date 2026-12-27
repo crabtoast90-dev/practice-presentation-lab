@@ -553,6 +553,14 @@ Built and measured, 2026-12-27 (session 54). Rare 84, legendary 182, the Heart w
 - The strong computer player is given 2.4 and 3.5 times its Energy, so it says little about a player who is short of Energy. *(note)*
 - The card at the end of a reveal cut off the unique trait of Gemina when it was guarded and completed six sets. The fault was known; it stopped the check once the new prices led its Large game there. When nothing else helps, such a card now shows only the names of the sets *(my call)*.
 
+Brian after his game, 2026-12-27, fun **4.8**: "Played a game, happened to get a lot of Energy early, think it was going well but then I ran into this bug where it was giving hints for Argents location despite it being covered by dust. I wasted a ton of time flying there and then getting nothing, which set me far behind and I could not recover. Overall game tuning felt good though. I think fun is still 4.8, and Legendary pricing felt reasonable" The prices stay.
+
+**No clue about a world that dust still hides** (Brian's report, the same day; rules number 3).
+- The cause: on Large, news could be about a world in a dust cloud (Argent, hidden until year 46, in his year 25). It was let through on purpose when Large was built, with the year in the message; that was a bad call of Claude's, because such a world cannot be found or taken until the cloud clears. In 16 simulated Large games 8.8 of 14.3 clues a game were about such worlds. Standard never had one.
+- Now no beacon and no rumour speaks of a world in dust. A rumour of year 2, 16 or 30 that could only be about such a world waits until a cloud clears *(my call)*. A beacon with nothing else to tell gives Science, by the rule there was already. In the same 16 games: 11.0 clues a game, none about a world in dust, 5.4 worlds heard of (was 5.9); before year 46 there are 7.6 clues, was 13.8. A beacon gives Science 7.6 times a game, was 3.0.
+- A game kept from before the change shows no ring for a world in dust until its cloud clears.
+- Standard plays as before: 514 comparisons, all the same.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

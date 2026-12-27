@@ -307,4 +307,5 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 
 ## Open galaxy 4, dearer rare and legendary worlds (Brian, 2026-12-27)
 - [x] D1 Rare 84, legendary 182, on both sizes; rules number 2; measured on 200 maps before and after
-- [ ] D2 Brian plays one game: fun score, and did he have to choose between legendary worlds for want of Energy
+- [x] D2 Brian played one game: fun 4.8, "Legendary pricing felt reasonable"
+- [x] D3 His bug: no clue about a legendary world that a dust cloud still hides (Large only); rules number 3
