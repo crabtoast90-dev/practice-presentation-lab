@@ -28,7 +28,7 @@ hero/movie/music/
 hero/movie/sfx/
 hero/movie/**/*.result.json
 
-# Spy splash art: masters and tries at 5 MB each. The four finalists and the twelve first pictures are at full size in public/spies
+# Spy splash art: masters and tries at 5 MB each. Every distinct picture is kept, lossless, in art-library/spies
 hero/spies/*.png
 hero/spies/*.result.json
 hero/spies/*.png.json

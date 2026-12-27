@@ -295,4 +295,5 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] S2 Four finalists fixed and checked at full size, two reviewers who had not seen the work, `hero/spies/STYLE-NOTE.md`
 - [x] S3 Brian, 2026-12-26: Kohaku 4.7, Tsumugi 4.4, Rin 3.6 (best picture of each). None is the character he had in mind
 - [x] S4 Round two, lethal first: Sayo and Mikage by the paid model, Nagi, Kaya and Fuyu free by ComfyUI, on the same page
-- [ ] S5 Brian scores round two
+- [x] S5 Brian, 2026-12-26: Sayo 4.7 (corridor) and 4.5 (lunge), Mikage 4.7 and 4.7, Nagi 3.8 and 3.6, Kaya 4.3, Fuyu 4.0. Sayo and Mikage usable "right out of the box"
+- [x] S6 Every distinct picture stored at full quality by character, `art-library/spies/`. No more spies for now
