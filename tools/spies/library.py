@@ -14,7 +14,8 @@ SPIES = {
  ('w2-s1','beam-crouch','Crouched in dark rafters, sword along her arm','Waiting above a target','"stunning"'),
  ('w2-s2','paper-corridor','Standing far down a corridor of paper screens','Entering a house, a witness','"stunning"'),
  ('w2-s3','cut-screen','Wide stance, a paper screen falling apart behind her','The strike','"stunning"'),
- ('w2-s4','drawing-in-rain','Close, drawing the sword in the rain, light across her eyes','A decision, a betrayal','"especially", but "the blade is longer than the sheath"'),
+ ('g-s4-2','drawing-in-rain','Close, drawing the sword in the rain, light across her eyes','A decision, a betrayal','"stunning, especially" this one. Sheath made longer at his word'),
+ ('w2-s4','drawing-in-rain-first','The rain picture before its fix (the sheath too short for the blade)','',''),
  ('w2-s6','corridor-look-back-first','The corridor picture before its fix (a slit at the hip, hair cropped)','',''),
  ('w2-s7','moonlit-lunge-first','The lunge before its fix (a slit at the hip)','','')]),
 'mikage': ("Mikage", "Silenced pistol. Long dark brown hair, wine-red lips. Brian: usable \"right out of the box\"", [

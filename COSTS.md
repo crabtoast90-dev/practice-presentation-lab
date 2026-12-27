@@ -1466,6 +1466,7 @@ date | service | what | credits | running credits
 2026-12-27 | fal | Spy splash art, call 80: round two sheet, s6 (openai/gpt-image-2.6/sunburst/text-to-image) | $0.101 | this test $8.24 · fal ~$158.01
 2026-12-27 | fal | Spy splash art, call 81: refine, g-s7-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $8.36 · fal ~$158.13
 2026-12-27 | fal | Spy splash art, call 82: refine, g-s6-1 (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $8.47 · fal ~$158.24
+2026-12-27 | fal | Spy splash art, call 83: refine, g-s4-1 (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $8.58 · fal ~$158.35
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
@@ -1475,4 +1476,4 @@ date | service | what | credits | running credits
 
 **The movie studio, one movie (2026-12-26):** $21.64 of its own $35 cap, 166 calls, none over $0.40. Clips $15.60 (24 used; 11 pirate shots made twice, 4 other tries), stills and star pictures $4.44, music $0.90, listening checks $0.36, sounds $0.34.
 
-**The spy splash art (2026-12-26):** $8.47 of its own $10 cap, 82 calls, none over $0.12: round one $6.83 ($0.51 comparing four picture models, $1.21 for the sheet of twelve, $5.11 for fixes), round two $1.64 (14 first pictures, 2 fixes). Three of round two's five spies were drawn free.
+**The spy splash art (2026-12-26):** $8.58 of its own $10 cap, 83 calls, none over $0.12: round one $6.83 ($0.51 comparing four picture models, $1.21 for the sheet of twelve, $5.11 for fixes), round two $1.75 (14 first pictures, 3 fixes). Three of round two's five spies were drawn free.

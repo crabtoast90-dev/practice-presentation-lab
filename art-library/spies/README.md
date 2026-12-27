@@ -18,7 +18,8 @@ Short sword. Black jaw-length hair, a scar through one eyebrow. Brian: "an excel
 | [beam-crouch](sayo/beam-crouch.webp) | Crouched in dark rafters, sword along her arm | Waiting above a target | "stunning" | 2560 x 1440 | GPT Image 2.6 | `w2-s1` |
 | [paper-corridor](sayo/paper-corridor.webp) | Standing far down a corridor of paper screens | Entering a house, a witness | "stunning" | 2560 x 1440 | GPT Image 2.6 | `w2-s2` |
 | [cut-screen](sayo/cut-screen.webp) | Wide stance, a paper screen falling apart behind her | The strike | "stunning" | 2560 x 1440 | GPT Image 2.6 | `w2-s3` |
-| [drawing-in-rain](sayo/drawing-in-rain.webp) | Close, drawing the sword in the rain, light across her eyes | A decision, a betrayal | "especially", but "the blade is longer than the sheath" | 2560 x 1440 | GPT Image 2.6 | `w2-s4` |
+| [drawing-in-rain](sayo/drawing-in-rain.webp) | Close, drawing the sword in the rain, light across her eyes | A decision, a betrayal | "stunning, especially" this one. Sheath made longer at his word | 2560 x 1440 | GPT Image 2.6, then fixed | `g-s4-2` |
+| [drawing-in-rain-first](sayo/drawing-in-rain-first.webp) | The rain picture before its fix (the sheath too short for the blade) |  |  | 2560 x 1440 | GPT Image 2.6 | `w2-s4` |
 | [corridor-look-back-first](sayo/corridor-look-back-first.webp) | The corridor picture before its fix (a slit at the hip, hair cropped) |  |  | 2560 x 1440 | GPT Image 2.6 | `w2-s6` |
 | [moonlit-lunge-first](sayo/moonlit-lunge-first.webp) | The lunge before its fix (a slit at the hip) |  |  | 2560 x 1440 | GPT Image 2.6 | `w2-s7` |
 

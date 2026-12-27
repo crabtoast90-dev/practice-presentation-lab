@@ -8,7 +8,7 @@ Round one below scored up to 4.7 for look, but was "too flashy and colorful": we
 - **Do not throw a picture out for a loose resemblance.** Claude dropped a red-haired swordswoman (Akane) for recalling a known character; Brian: "We should absolutely not throw her away, I think you are way too worried about similarity here". Mention a resemblance and let him decide.
 - **Show him the whole sheet, not only the finalists.** He liked many pictures that Claude had passed over, among them Nagi with knives between her fingers, which Claude had called claws.
 - **Several pictures of each spy,** for story beats and not only the splash. They are kept in `art-library/spies/`, with a catalogue.
-- **Look at blade against sheath.** In Sayo's rain picture the blade is longer than its sheath, and he saw it.
+- **Look at blade against sheath.** In Sayo's rain picture the blade was longer than its sheath, and he saw it. One edit made the sheath longer; only that corner was laid over the original.
 
 **Paid route:** the words are `STYLE2`, `WHO2`, `PEOPLE2`, `POSES2` in `tools/spies/prompts2.py`; GPT Image 2.6 as below, about $0.10 a picture; `gen.py` sends them.
 
