@@ -526,6 +526,20 @@ On the log *(Claude's answer, his call to make)*: yes. The game already keeps it
 
 Brian, the same day: "Yes write the kickoff". One session for the log and the rings: KellyNToast1, `prototypes/2026-12-26-open-galaxy-game-log/`. In it *(my calls, his to change)*: the log asks once for a first name, to tell his games from Kelly's; the rings show for a few seconds after "Show me" and then become a small mark in a colour no rival has; a reader for the design room that sets a Fierce rival's choice beside each of his.
 
+### Dearer rare and legendary worlds (Brian, 2026-12-26, in the design room)
+Brian: "Thinking on the too much energy problem and me steamrolling the computer players with a bunch of Legendaries. We should increase the cost of Rares and Legendaries. I have not been highly prioritizing Energy planets yet im able to go around and purchase all the most expensive planets, that shouldn't be the case"
+
+Not built. What the design room measured first *(Claude; a scratch copy of the rules, nothing in the game changed)*: 40 whole games for each setting on the Large map against Fierce, the same maps each time. The first player is a computer player without bonuses, which in these games earns about half the Energy of a Fierce rival; it is not Brian.
+- Today a Fierce rival earns about 12,700 Energy in a game (11,900 from planets, 900 found or won). It pays about 600 for common worlds, 900 for rare, 1,200 for legendary and 4,600 for buildings, and ends with 5,400 unspent. Rare and legendary worlds together are a sixth of what it earns. A legendary costs it about 550 on average, a rare about 240.
+- His own screenshots say the same: in year 48 he earned 21 Energy a year and The Vanth 148, and he still ended with five legendary worlds.
+- Rare and legendary 50% dearer (105 and 195): a rival holds as many legendary worlds as before (1.8) and ends with 4,500 unspent; its first legendary comes in year 36, not 32; the poorer player holds 1.5 legendary worlds, was 1.6.
+- Twice as dear (140 and 260): a rival still holds 1.8 legendary and 2.1 rare (was 2.4), ends with 4,500 unspent, first legendary in year 36; the poorer player holds 1.3 legendary and 1.8 rare (was 2.3). Common worlds a rival holds in year 60: 2.9, was 2.6.
+- Each legendary held makes the next legendary 50% dearer, each rare the next rare 20%: 4,500 unspent, a rival's first legendary in year 30, holdings as today (1.8 and 2.4); the poorer player 1.6.
+- Prices of both that climb with the years, to two and a half times by year 90: 3,400 unspent, first legendary in year 31; the poorer player 1.2 legendary.
+- The poorer player won 6 of 40 games today and 2 to 3 of 40 under each of the four; too few games to say more than "not better".
+
+What follows *(my read)*: he is right that these worlds cost too little to make Energy matter. A plain raise bites earliest, where Energy is short, and least late, where it is plentiful; it does not empty the rivals' stores, because a rival holds the legendary worlds it can find and reach whatever they cost. A price that climbs with the legendary worlds already held falls on the system that collects five of them and leaves the first one alone. This meets his earlier call that buildings should no longer make planets dearer, which by itself would make a full system's worlds about half as dear: the two belong in one pass.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
