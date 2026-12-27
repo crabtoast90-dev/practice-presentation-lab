@@ -540,6 +540,11 @@ Not built. What the design room measured first *(Claude; a scratch copy of the r
 
 What follows *(my read)*: he is right that these worlds cost too little to make Energy matter. A plain raise bites earliest, where Energy is short, and least late, where it is plentiful; it does not empty the rivals' stores, because a rival holds the legendary worlds it can find and reach whatever they cost. A price that climbs with the legendary worlds already held falls on the system that collects five of them and leaves the first one alone. This meets his earlier call that buildings should no longer make planets dearer, which by itself would make a full system's worlds about half as dear: the two belong in one pass.
 
+Brian's ruling, 2026-12-27: "Let's do my initial suggestion and raise the price of rarest by 20% and Legendaries 40%. I am not trying to solve the rival unsent energy in one go here, and I do not like the rule of legendaries increasing the price of subsequent ones"
+- Rare 70 becomes 84, legendary 130 becomes 182. No price that climbs with the legendary worlds held. *(my reading)*: "rarest" is the rare worlds; the Heart is priced as a legendary world, so it rises too unless he says otherwise.
+- Where this sits among the settings measured above: between today and "50% dearer". Not measured itself yet.
+- The session that puts it in and measures it: KellyNToast1, `prototypes/2026-12-27-open-galaxy-dearer-worlds/`.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
