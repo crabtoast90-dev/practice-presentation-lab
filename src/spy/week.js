@@ -21,7 +21,7 @@ export const moment = (w) => { const m = WEEK.moment[w.day]; return left(w) > 0 
 export const dayOver = (w) => left(w) < 1 && !asks(w) && !moment(w);
 export function nextDay(w) { if (!dayOver(w) || w.day >= 7) return false; w.day++; w.slot = 0; w.today = {}; return true; }
 // Which lock Marguerite points at: the one measured to matter most for the next moment (BALANCE-spy.md)
-export function advice(w) { const order = w.day <= 2 ? ['plan', 'rota'] : w.day <= 4 ? ['file', 'debts'] : []; return [...order, 'carpark', 'evening', 'car', 'rifle', ...(w.day <= 4 ? ['file', 'debts'] : [])].find((id) => can(w, id)) ?? null; }
+export function advice(w) { const d = left(w) > 0 ? w.day : w.day + 1, order = d <= 2 ? ['plan', 'rota'] : d <= 4 ? ['file', 'debts'] : []; return [...order, 'carpark', 'evening', 'car', 'rifle', ...(d <= 4 ? ['file', 'debts'] : [])].find((id) => can(w, id) && d <= lockOf(id).until) ?? null; }
 // The four moments: begin gives the state for the minigame, finish carries its mess into the week
 export const start = {
   sneak: (w) => sneak.begin(w.locks, w.r), talk: (w) => talk.begin(w.locks, w.r),

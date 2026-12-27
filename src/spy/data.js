@@ -45,20 +45,20 @@ export const WINDOW = {
   ways: { // clean: how far from the mark still counts, as a share of the ring's way. gap: seconds of lead it gives or costs
     terrace: { from: '21:10', to: '21:16', at: ['21:10', '21:12', '21:15'], clean: .042, gap: -8 },
     corridor: { from: '22:40', to: '22:42', at: ['22:40', '22:41', '22:42'], clean: .031, gap: 0 },
-    suite: { from: '23:30', to: '24:00', at: ['23:31', '23:40', '23:52'], clean: .04, gap: 12 },
-    burn: { from: '23:30', to: '24:00', at: ['23:31', '23:40', '23:52'], clean: .062, gap: 12 },
+    suite: { from: '23:30', to: '24:00', at: ['23:31', '23:40', '23:52'], clean: .04, gap: 4 },
+    burn: { from: '23:30', to: '24:00', at: ['23:31', '23:40', '23:52'], clean: .062, gap: 4 },
   },
 };
 export const ESCAPE = {
-  base: 62, clean: 10, closeShot: -8, miss: -20, exposure: -.2, noRoom: -10, noTime: -4, burn: 8, burnPerLevel: 4, max: 100,
-  choose: 10, slowLast: 3, dither: 6, loss: 15,      // seconds to choose; Steady works on the last three; cost of not choosing; what trouble costs
+  base: 65, clean: 10, closeShot: -4, miss: -20, exposure: -.25, noRoom: -10, noTime: -4, burn: 8, burnPerLevel: 4, max: 100,
+  choose: 10, slowLast: 3, dither: 6, loss: 12,      // seconds to choose; Steady works on the last three; cost of not choosing; what trouble costs
   // t: seconds it costs. r: chance in a hundred that something is there
   junctions: [
-    { id: 'floor', routes: [{ id: 'stairs', t: 5, r: 55 }, { id: 'lift', t: 9, r: 28 }, { id: 'balcony', t: 14, r: 6 }] },
-    { id: 'service', routes: [{ id: 'kitchen', t: 6, r: 45 }, { id: 'laundry', t: 11, r: 14 }] },
-    { id: 'basement', routes: [{ id: 'boiler', t: 5, r: 55 }, { id: 'stores', t: 9, r: 28 }, { id: 'duct', t: 14, r: 6 }] },
-    { id: 'park', routes: [{ id: 'lane', t: 5, r: 50 }, { id: 'rows', t: 10, r: 18 }] },
-    { id: 'exit', routes: [{ id: 'barrier', t: 6, r: 50 }, { id: 'ramp', t: 14, r: 12 }, { id: 'second', t: 3, r: 0, needs: 'car' }] },
+    { id: 'floor', routes: [{ id: 'stairs', t: 5, r: 68 }, { id: 'lift', t: 9, r: 38 }, { id: 'balcony', t: 14, r: 8 }] },
+    { id: 'service', routes: [{ id: 'kitchen', t: 6, r: 58 }, { id: 'laundry', t: 11, r: 18 }] },
+    { id: 'basement', routes: [{ id: 'boiler', t: 5, r: 68 }, { id: 'stores', t: 9, r: 38 }, { id: 'duct', t: 14, r: 8 }] },
+    { id: 'park', routes: [{ id: 'lane', t: 5, r: 62 }, { id: 'rows', t: 10, r: 20 }] },
+    { id: 'exit', routes: [{ id: 'barrier', t: 6, r: 62 }, { id: 'ramp', t: 14, r: 14 }, { id: 'second', t: 3, r: 0, needs: 'car' }] },
   ],
   breath: { after: 2, cross: .95, lit: .8, darks: [.75, 1.7, .8, 1.9, 1.9], wait: 1.4, caught: 13 },  // seconds of dark between the headlights; what each second of waiting costs
 };

@@ -647,3 +647,15 @@ Brian, with the studio recipe "Making fast timed presses readable" attached: "Im
 - 2026-12-26, spy splash art, Brian: the red-haired swordswoman stays: "We should absolutely not throw her away, I think you are way too worried about similarity here". She is called Akane until he names her *(my call)*.
 - 2026-12-26, spy splash art: the library is in this repository as lossless WebP, a third smaller than the masters and the same to the last pixel; the in-between tries of round one's fixes are not stored *(my calls)*.
 - 2026-12-26, spy splash art, Brian: fix the sheath in Sayo's rain picture. Done in one edit; the picture as it was stays in the library as an earlier version *(my call)*.
+- 2026-12-27, spy game, one week. What Brian's sheet left open, all *(my calls)*:
+  - A day's free slots come before that night's moment, and a lock can no longer be opened once its moment has passed. Exposure starts at 10. One call and one visit a day.
+  - A call is a choice: ask about her (bond +2) or about the job (bond +1, exposure -8). Steady goes from I to II at bond 3 and to III at 6. The sister's letter is worth 2 either way.
+  - Marguerite: level 1 she points at the most useful lock, level 2 she opens one free, level 3 she keeps it quiet (exposure -15). Refusing her favour costs a level and 8 exposure.
+  - Getting in: turn by turn on one map, 42 moves, seen three times and she is walked out. Without the floor plan the guards' footprints stay on the map as you watch them. Being seen at all means a second bodyguard on Sunday; failing means the cameras see her (exposure +12).
+  - The conversation: trust gives the time, then the room, then a door left open. The same lever twice running is noticed. If Lena leaves she warns him, and the terrace is gone.
+  - The window: three minutes per way, one good, one fair, one poor, shuffled each week; Verrek's evening shows which. One press for the shot, with a practice press on the rules page.
+  - Burning Marguerite is offered to everybody, trusted or not. It gives the easiest window and some lead, more if she trusted you; the price stands beside it before the choice.
+  - Getting out: a lead in seconds, five places, ten seconds to choose at each, and headlights to cross between. Caught means captured, not dead.
+  - The days are named Monday to Sunday, so that the mission falls on a Sunday night.
+  - The pictures drawn for it are kept at full quality in `art-library/aurelia/`, after his wish that all the spies' art is stored.
+  - After the fresh player's week, before the merge: the rule about doors on the map was wrong and is right now; Marguerite's tip no longer names something it is too late to buy, and says why; the order to kill Verrek, who Lena is and what exposure does stand in the briefing; getting out has trouble more often on the quick ways and a smaller lead for a good week, so that knowing the ways is a choice again; what Steady did is said after the shot and in the debrief.

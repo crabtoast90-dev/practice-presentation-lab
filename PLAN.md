@@ -297,3 +297,10 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] S4 Round two, lethal first: Sayo and Mikage by the paid model, Nagi, Kaya and Fuyu free by ComfyUI, on the same page
 - [x] S5 Brian, 2026-12-26: Sayo 4.7 (corridor) and 4.5 (lunge), Mikage 4.7 and 4.7, Nagi 3.8 and 3.6, Kaya 4.3, Fuyu 4.0. Sayo and Mikage usable "right out of the box"
 - [x] S6 Every distinct picture stored at full quality by character, `art-library/spies/`. No more spies for now
+
+## Spy game, one week and one mission (`spy.html`, Brian 2026-12-26)
+- [x] W1 The rules of the week and four minigames, 200 scripted weeks of each way of spending
+- [x] W2 The whole loop by real clicks, briefing to last cable, laptop and phone
+- [x] W3 People and places drawn, sounds and three pieces of music
+- [x] W4 A fresh player who had not seen the work, and the fixes it led to
+- [ ] W5 Brian scores it: the sitting, the look, each of the four minigames, and whether the week changed the night

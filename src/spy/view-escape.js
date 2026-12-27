@@ -1,5 +1,5 @@
 // Getting out, the picture: five places on the way down, the lead over the people behind her, and the headlights.
-import { ESCAPE, WINDOW } from './data.js'; import { PLACE, ROUTE, LEAD } from './words.js'; import { h, $, back, load, button, press, run, sleep, tell } from './ui.js'; import { audio } from './audio.js';
+import { ESCAPE, WINDOW } from './data.js'; import { PLACE, ROUTE, LEAD, AFTER } from './words.js'; import { h, $, back, load, button, press, run, sleep, tell } from './ui.js'; import { audio } from './audio.js';
 import * as R from './escape.js';
 const odds = (r) => (r <= 8 ? 'Almost certainly empty' : r <= 20 ? 'Probably empty' : r <= 35 ? 'Could be somebody' : 'Even odds somebody is there');
 export function leadWords(s) { return s.parts.map(([k, n]) => [k === 'shot' || k === 'way' ? LEAD[k][k === 'shot' ? s.c.shot : s.c.way] : LEAD[k], n]).filter(([w, n]) => w && n); }
@@ -7,7 +7,7 @@ export async function play(s, root, { level }) {
   const slow = WINDOW.steady[level - 1]; Object.values(PLACE).forEach((p) => load(p.pic)); load('m-car-park');
   const them = h('i.them', {}, h('span', {}, 'them')), num = h('b'), bar = h('div.lead', {}, h('div.track', {}, h('i.span'), them, h('i.her', {}, h('span', {}, 'Mikage'))), h('p', {}, 'Lead ', num, ' seconds')), cut = h('div.cut', {}, h('img', { src: 'spy/cutaway.webp', alt: '' }), h('i')), box = h('div.junction'); root.append(cut, bar, box);
   const lead = () => { num.textContent = Math.round(s.gap); bar.style.setProperty('--gap', `${Math.min(100, s.gap)}%`); bar.classList.toggle('low', s.gap < 22); cut.style.setProperty('--n', Math.min(4, s.n)); };
-  await back(PLACE.floor.pic, { at: '50% 50%' }); lead(); { const [b, p] = press('Run', { cls: 'go', id: 'run' }); box.replaceChildren(h('div.start', {}, h('h2', {}, `${Math.round(s.gap)} seconds ahead`), h('ul.sum', {}, leadWords(s).map(([w, n]) => h(`li${n < 0 ? '.minus' : '.plus'}`, {}, h('span', {}, w), h('b', {}, `${n > 0 ? '+' : '−'}${Math.abs(n)}`)))), b)); await p; }
+  await back(PLACE.floor.pic, { at: '50% 50%' }); lead(); { const [b, p] = press('Run', { cls: 'go', id: 'run' }); box.replaceChildren(h('div.start', {}, h('h2', {}, `${Math.round(s.gap)} seconds ahead`), h('p', {}, AFTER[s.c.shot]), h('ul.sum', {}, leadWords(s).map(([w, n]) => h(`li${n < 0 ? '.minus' : '.plus'}`, {}, h('span', {}, w), h('b', {}, `${n > 0 ? '+' : '−'}${Math.abs(n)}`)))), b)); await p; }
   audio.bed('chase');
   while (!s.over) {
     if (R.atLights(s)) { await lights(); continue; }

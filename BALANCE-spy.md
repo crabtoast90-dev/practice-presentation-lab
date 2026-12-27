@@ -8,47 +8,47 @@ Written by `npm run spy-sim`. These are warning signs, not proof of fun. "Night"
 
 | How the slots are spent | Night | spread | target down clean | target missed | Mikage gets out | job done and out | exposure at the end |
 |---|---|---|---|---|---|---|---|
-| opens none, talks to nobody, refuses both | 34 | ±25 | 47% | 19% | 11% | 11% | 57 |
-| opens and spends at random | 93 | ±11 | 93% | 0% | 97% | 97% | 25 |
+| opens none, talks to nobody, refuses both | 34 | ±24 | 47% | 19% | 11% | 11% | 57 |
+| opens and spends at random | 92 | ±13 | 93% | 0% | 95% | 95% | 25 |
 | the best five locks, both favours, calls | 97 | ±1 | 100% | 0% | 100% | 100% | 15 |
-| all eight locks, refuses both favours | 94 | ±5 | 85% | 0% | 100% | 100% | 25 |
-| people only, no locks bought | 67 | ±31 | 86% | 1% | 52% | 52% | 22 |
+| all eight locks, refuses both favours | 93 | ±7 | 85% | 0% | 100% | 100% | 25 |
+| people only, no locks bought | 59 | ±29 | 86% | 1% | 37% | 37% | 22 |
 | Mikage first, then locks | 79 | ±26 | 80% | 0% | 77% | 77% | 32 |
 | Marguerite first, then locks | 98 | ±5 | 98% | 0% | 100% | 100% | 5 |
-| only the four locks for Sunday, then people | 90 | ±14 | 97% | 0% | 94% | 94% | 34 |
-| only the four early locks, then people | 75 | ±27 | 100% | 0% | 63% | 63% | 20 |
+| only the four locks for Sunday, then people | 89 | ±15 | 97% | 0% | 93% | 93% | 34 |
+| only the four early locks, then people | 69 | ±28 | 100% | 0% | 51% | 51% | 20 |
 
 **An average player**
 
 | How the slots are spent | Night | spread | target down clean | target missed | Mikage gets out | job done and out | exposure at the end |
 |---|---|---|---|---|---|---|---|
-| opens none, talks to nobody, refuses both | 26 | ±24 | 33% | 35% | 7% | 7% | 68 |
-| opens and spends at random | 84 | ±21 | 78% | 3% | 91% | 89% | 36 |
-| the best five locks, both favours, calls | 93 | ±12 | 92% | 0% | 97% | 97% | 19 |
-| all eight locks, refuses both favours | 86 | ±18 | 64% | 4% | 96% | 94% | 32 |
-| people only, no locks bought | 52 | ±32 | 61% | 7% | 34% | 34% | 33 |
-| Mikage first, then locks | 63 | ±33 | 65% | 7% | 56% | 56% | 48 |
-| Marguerite first, then locks | 93 | ±15 | 79% | 0% | 96% | 96% | 10 |
-| only the four locks for Sunday, then people | 76 | ±28 | 80% | 2% | 75% | 75% | 45 |
-| only the four early locks, then people | 70 | ±29 | 92% | 0% | 56% | 56% | 24 |
+| opens none, talks to nobody, refuses both | 25 | ±22 | 33% | 35% | 5% | 5% | 68 |
+| opens and spends at random | 81 | ±25 | 78% | 3% | 84% | 83% | 36 |
+| the best five locks, both favours, calls | 92 | ±16 | 92% | 0% | 94% | 94% | 19 |
+| all eight locks, refuses both favours | 84 | ±22 | 64% | 4% | 91% | 91% | 32 |
+| people only, no locks bought | 46 | ±28 | 61% | 7% | 22% | 22% | 33 |
+| Mikage first, then locks | 60 | ±33 | 65% | 7% | 50% | 50% | 48 |
+| Marguerite first, then locks | 94 | ±12 | 79% | 0% | 98% | 98% | 10 |
+| only the four locks for Sunday, then people | 74 | ±28 | 80% | 2% | 72% | 72% | 45 |
+| only the four early locks, then people | 62 | ±29 | 92% | 0% | 42% | 42% | 24 |
 
 ## 2. Is one way of spending the slots best every time?
 
 | Locks bought (other slots to people, both favours done) | Night |
 |---|---|
-| plan, rota, file, evening, rifle | 96.9 |
 | plan, rota, file, carpark | 96.9 |
 | plan, rota, file, debts, carpark | 96.9 |
-| plan, rota, file, evening, carpark | 96.9 |
-| plan, rota, file, rifle, carpark | 96.9 |
 | plan, rota, file, carpark, car | 96.9 |
 | plan, rota, file, evening, rifle, carpark | 96.8 |
 | plan, rota, file, evening, rifle, car | 96.8 |
-| rota, debts, rifle | 52.2 |
-| plan, debts, evening | 45.8 |
-| plan, debts, rifle | 45.8 |
+| plan, rota, file, evening, carpark, car | 96.8 |
+| plan, rota, file, rifle, carpark, car | 96.8 |
+| plan, rota, file, evening, rifle, carpark, car | 96.8 |
+| rota, debts, rifle | 47.8 |
+| plan, debts, evening | 46.4 |
+| plan, debts, rifle | 46.4 |
 
-Of 218 sets tried, 79 are within 3 points of the best. How often each lock is in the best twenty: plan 13, rota 20, file 20, debts 8, evening 11, rifle 10, carpark 16, car 9.
+Of 218 sets tried, 78 are within 3 points of the best. How often each lock is in the best twenty: plan 13, rota 19, file 18, debts 5, evening 10, rifle 10, carpark 16, car 12.
 
 ## 3. Each minigame, with its locks and without
 
@@ -83,10 +83,10 @@ Of 218 sets tried, 79 are within 3 points of the best. How often each lock is in
 
 | Locks | careful passes | average passes | what else (careful) |
 |---|---|---|---|
-| none | 33% | 29% | lead left 3, trouble 1.7 times |
-| carpark | 97% | 96% | lead left 19, trouble 0.2 times |
-| car | 55% | 54% | lead left 7, trouble 1.4 times |
-| carpark + car | 100% | 100% | lead left 26, trouble 0.1 times |
+| none | 29% | 29% | lead left 3, trouble 2.3 times |
+| carpark | 96% | 93% | lead left 17, trouble 0.3 times |
+| car | 62% | 62% | lead left 7, trouble 1.9 times |
+| carpark + car | 100% | 100% | lead left 25, trouble 0.2 times |
 
 **The window, by way and by Steady (careful, whole evening known)**
 
@@ -101,14 +101,14 @@ Of 218 sets tried, 79 are within 3 points of the best. How often each lock is in
 
 | The night so far | starting lead | gets away |
 |---|---|---|
-| clean, quiet week | 69 | 35% |
-| clean, exposure 45 | 63 | 23% |
-| close shot, exposure 45 | 45 | 2% |
+| clean, quiet week | 71 | 35% |
+| clean, exposure 45 | 64 | 19% |
+| close shot, exposure 45 | 50 | 3% |
 | missed, exposure 60 | 30 | 0% |
 | missed, exposure 60, room unknown | 20 | 0% |
-| clean from the terrace | 59 | 16% |
-| clean in the suite | 79 | 57% |
-| Marguerite burned (stranger) | 87 | 77% |
-| Marguerite burned (close) | 99 | 92% |
+| clean from the terrace | 61 | 13% |
+| clean in the suite | 73 | 43% |
+| Marguerite burned (stranger) | 81 | 65% |
+| Marguerite burned (close) | 93 | 89% |
 
-**Prepared against unprepared: 63 points apart (careful), 68 (average). Wanted: at least 25.** PASS
+**Prepared against unprepared: 63 points apart (careful), 67 (average). Wanted: at least 25.** PASS

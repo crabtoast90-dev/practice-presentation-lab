@@ -1,0 +1,12 @@
+// About how long a person needs: plays by real clicks, counts every word that appears, every press and every move.   node scripts/spy-time.mjs <address of spy.html>
+// 200 words a minute, 2 s to decide on each press, 2.5 s a move on the map, plus what the page itself takes (rings, headlights, day cards).
+import { createRequire } from 'module'; import { playSpy } from './spy-play.mjs';
+const { chromium } = createRequire('/usr/')('playwright'), url = process.argv[2], b = await chromium.launch({ headless: true }), rows = [];
+await Promise.all([['prepared', ['plan', 'rota', 'visit', 'call', 'file', 'debts', 'evening', 'carpark', 'rifle', 'car'], true], ['bare', [], false]].map(async ([n, plan, prepared]) => {
+  const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+  await p.addInitScript(() => { const T = window.__t = {}, seen = new Set(); addEventListener('DOMContentLoaded', () => { const at = () => { const s = document.querySelector('.rules h2')?.textContent ?? ''; const d = document.body.dataset.screen; return d === 'rules' ? { 'Getting in': 'sneak', 'Setting up': 'talk', 'The window': 'window', 'Getting out': 'escape' }[s] : ['sneak', 'talk', 'window', 'escape'].includes(d) ? d : 'week'; }, o = (k) => (T[k] ??= { words: 0, clicks: 0, moves: 0 });
+    setInterval(() => { const k = at(); for (const e of document.querySelectorAll('#stage h1, #stage h2, #stage h3, #stage p, #stage li, #stage span, #stage em, #stage small, #stage b')) { if (e.children.length) continue; const t = e.textContent.trim(), key = (k === 'week' ? '' : k) + t; if (!t || /^[\d\s+−-]+$/.test(t) || seen.has(key)) continue; seen.add(key); o(k).words += t.split(/\s+/).length; } }, 40);
+    addEventListener('click', (e) => { const k = at(); if (e.target.closest('.plan, .wait')) o(k).moves++; else o(k).clicks++; }, true); }); });
+  await p.goto(url); await p.waitForFunction(() => window.__spy?.ready); await playSpy(p, { plan, prepared, burn: !prepared }); const t = await p.evaluate(() => window.__t); let sum = 0;
+  for (const k of ['week', 'sneak', 'talk', 'window', 'escape']) { const x = t[k] ?? { words: 0, clicks: 0, moves: 0 }, own = { week: 7 * 2.2, sneak: 0, talk: 0, window: 8, escape: 6 }[k], s = x.words / 200 * 60 + x.clicks * 2 + x.moves * 2.5 + own; sum += s; rows.push(`${n} ${k}: ${x.words} words, ${x.clicks} presses, ${x.moves} moves: about ${(s / 60).toFixed(1)} min`); } rows.push(`${n} the whole sitting: about ${(sum / 60).toFixed(1)} min`);
+})); console.log(rows.sort().join('\n')); await b.close();
