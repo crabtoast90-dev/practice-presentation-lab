@@ -6,7 +6,7 @@ Written from the game's own data by `node tools/galaxy4/content.mjs`; run it aga
 
 - Every world has one trait that **earns** and one that **fights**. A legendary world also has a **unique** trait that changes a rule and that no other world has.
 - Common worlds have two ordinary traits. A rare world has one trait of rare strength, a legendary world has a rare trait and its unique one.
-- Prices before anything makes them dearer: 34, 70 and 130 Energy. Health: 150, 185 and 235.
+- Prices before anything makes them dearer: 34, 84 and 182 Energy. Health: 150, 185 and 235.
 - All numbers are those of a fresh planet with one person, away from home, with nothing beside it. "Beside" means on the ring next to it.
 
 ## What some planets do in a fight

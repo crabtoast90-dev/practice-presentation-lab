@@ -304,3 +304,7 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] W3 People and places drawn, sounds and three pieces of music
 - [x] W4 A fresh player who had not seen the work, and the fixes it led to
 - [x] W5 Brian, 2026-12-27: fun 3.7, look 4.4; getting in 2.8, conversation 3.9, window 3.7, getting out 3.5. Direction set aside; next a loop closer to Sigma Theory
+
+## Open galaxy 4, dearer rare and legendary worlds (Brian, 2026-12-27)
+- [x] D1 Rare 84, legendary 182, on both sizes; rules number 2; measured on 200 maps before and after
+- [ ] D2 Brian plays one game: fun score, and did he have to choose between legendary worlds for want of Energy

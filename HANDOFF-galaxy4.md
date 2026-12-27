@@ -41,10 +41,10 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Run the check in parts, two at a time (`--no-build --device= --part=`): all at once overloads a small machine and reports slow loads and cards off the screen that are not there.
 - **Two sizes of map (2026-12-26):**
   - `SIZES` in `data.js`: `standard` only points at `MAP` and `DUST`; `large` brings its own. Read them through `R.sizeOf(G)`, never `MAP` directly. `G.size` is kept with a saved game; one without it is Standard. The page keeps the choice as `galaxy4.size`; `?size=large`.
-  - Standard may not change: `node scripts/galaxy4-same.mjs --old=<an older checkout>` compares whole games, `--part=sizes` of the check holds three maps by their sum. If Standard is ever changed on purpose, those sums have to be made anew.
+  - Standard may not change: `node scripts/galaxy4-same.mjs --old=<an older checkout>` compares whole games, `--part=sizes` of the check holds three maps by their sum. If its map is ever changed on purpose, those sums have to be made anew. After a number is changed on purpose, give the older copy that number: `--set=PRICE.rare:84,PRICE.legendary:182`; "all the same" then means that nothing else changed.
   - Maps side by side: `scripts/galaxy4-maps.mjs --maps=standard,large,rich,fifth,third --n=200 --out=<folder>` (200 games of one map take about 6 minutes on four cores; `--repeat` counts worlds that come again). `scripts/galaxy4-foes.mjs --size=large`, `npm run galaxy4-sim -- --size=large` (writes only its part of the balance).
   - A place in a dust cloud has no `world`, only `hid`. On Large, worlds that are spoken of lie in dust, so anything that shows a rumour reads `R.worldAt(G, id)`.
-  - The check's part `large` plays seed 4. Known and not caused by the size: the card at the end of a reveal can be too tall for the window on both sizes (seen with Gemina and Orpheon); with seeds 9 or 33 the check stops there. The tester now and then builds almost nothing (seeds 9 and 12): systems of the simulated games build as much on Large as on Standard.
+  - The check's part `large` plays seed 4. The card at the end of a reveal could be too tall for the window (Gemina, Orpheon): since 2026-12-27 a last step, `brief` in `fitPlate`, keeps only the names of the completed sets; seeds 9 and 33 were not played again since. The tester now and then builds almost nothing (seeds 9 and 12): systems of the simulated games build as much on Large as on Standard.
   - A strong computer player wins about 8 points more often on Large than on Standard, on Tough and on Fierce (`DECISIONS.md`). With the bonuses of 2026-12-26: 79% on Tough, 65% on Fierce (73 and 56% on Standard). Since then Fierce on Large has its own numbers (`SIZES.large.foes`, 30% of the old bonuses): 58%. More money does not raise the rivals' Strength (`RIVALS-answers.md`, part 7): the next step is what they build. Nothing was changed for it.
   - Brian, 2026-12-26, one game on Large against Fierce: fun **4.8**; common worlds at the end: "0, I had 5 legendaries and demolished the enemies on Fierce". Open: did travelling feel long. Why it is this map: `DECISIONS.md`, "The Large map".
 - **Kelly's notes, watched by Brian (2026-12-26, session 46):** the fourteen notes and what was made of each: `DECISIONS.md`, "Kelly's game on the fourth version".
@@ -63,3 +63,13 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Proofs**: `node scripts/galaxy4-log.mjs --game=0|1|2` (same game with and without the log; first, middle and last moment play on to year 90), parts `log`, `rings` and `end` of the check, `galaxy4-same.mjs`.
 - **Rings**: `rings` in `main.js` (five seconds after Show me), the small green mark `marks()` in `view.js`; pictures `node scripts/galaxy4-rings.mjs <folder>`.
 - **The reader**: `node scripts/galaxy4-read.mjs <log.txt> <page.html>`.
+
+## Dearer rare and legendary worlds (session of Dec 27, 2026, kickoff 28)
+
+- **Prices:** `PRICE` in `data.js`, rare 84 (was 70), legendary and the Heart 182 (was 130). Rules number 2. Nothing else in the rules changed: `galaxy4-same.mjs` with `--set` says so (514 comparisons).
+- **Measuring prices:** `scripts/galaxy4-prices.mjs --out=<folder>` plays the same maps with each set of prices and says of every difference whether it is larger than chance; it goes on where it stopped, `--table` only counts. Kinds: `five` equals, `fierce` and `even` with the strong player, `purse` (one system with half, one with a quarter of the Energy). About 2.7 s a game on four cores.
+- **It can go faster:** in this session `read()` in `core.js` was replaced, in a scratch copy only, by one that leaves out the words of why a number is what it is. The same games to the last byte, about a third faster. Not in the game.
+- **Results and what they mean:** `DECISIONS.md`, "Dearer rare and legendary worlds".
+- **Rivals:** unchanged. A poor rival can still be drawn to the Heart, open its gate and then not be able to pay (seen only among systems made poor on purpose: 3 of 100 games on Standard end without the Heart).
+- **Open:** Brian plays one game: a fun score, and whether he had to choose between legendary worlds for want of Energy.
+- The example page of a log was made with rules number 1 and still says so; made again now, it would leave out the comparison with a rival.

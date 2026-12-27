@@ -545,6 +545,14 @@ Brian's ruling, 2026-12-27: "Let's do my initial suggestion and raise the price 
 - Where this sits among the settings measured above: between today and "50% dearer". Not measured itself yet.
 - The session that puts it in and measures it: KellyNToast1, `prototypes/2026-12-27-open-galaxy-dearer-worlds/`.
 
+Built and measured, 2026-12-27 (session 54). Rare 84, legendary 182, the Heart with them, on both sizes, every level, for everybody. Rules number 2. 200 maps for each setting, the same maps before and after; every table: KellyNToast1, `prototypes/2026-12-27-open-galaxy-dearer-worlds/REPORT.md`.
+- Two players who differ only in the Energy they earn: the one with a quarter of it ends with 0.45 legendary worlds on Large, was 0.92 (Standard 0.23, was 0.35). The one with half of it ends with as many as before (1.21, was 1.20; Standard 0.84, was 0.96, within chance).
+- Among equals the first legendary comes about three years later (year 35 on Standard, 40 on Large); holdings, fights and the Heart are almost as they were. Among equals and against Fierce none of his three warning lines was crossed; Large among equals stands just under the first (39.7, the line was year 40), and in the games with two poor systems on Large, fights fell from 12.3 to 11.5, under his line of 12. Nothing was tuned.
+- The rivals were left as they are *(my call)*: they hold as many legendary worlds as before (1.1 on Standard and 1.5 on Large at the end, against Fierce) and still take the Heart in 99 to 100 of 100 games. No number they think with had to move.
+- "A quarter" and "half" were chosen because in Brian's own game he earned a seventh of a rival's Energy *(my call)*. The computer reckons with its lower income.
+- The strong computer player is given 2.4 and 3.5 times its Energy, so it says little about a player who is short of Energy. *(note)*
+- The card at the end of a reveal cut off the unique trait of Gemina when it was guarded and completed six sets. The fault was known; it stopped the check once the new prices led its Large game there. When nothing else helps, such a card now shows only the names of the sets *(my call)*.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
