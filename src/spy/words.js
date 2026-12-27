@@ -93,13 +93,13 @@ const times = (n) => (n === 0 ? 'never' : n === 1 ? 'once' : n === 2 ? 'twice' :
 export function did(id, w) {
   const t = w.talk, s = w.sneak, v = w.window, e = w.escape, used = (l) => t.said.filter((x) => l.includes(x.lever) && x.marked && x.id !== 'e1').length;
   switch (id) {
-    case 'plan': return `Every guard’s route was drawn. Mikage was seen ${times(s.seen)}.`;
+    case 'plan': return `Every guard’s route was drawn. ${s.seen ? `Mikage was seen ${times(s.seen)}.` : 'Nobody saw Mikage.'}`;
     case 'rota': return `The security office was empty: ${s.guards} guards on the floor instead of three.`;
     case 'file': return `Her pride and her fear were marked. You used ${used(['pride', 'fear'])} of those lines in ${t.said.length} exchanges.`;
     case 'debts': return t.how === 'early' ? 'You bought her debt, and it ended the talk there: the time and the room, no questions.' : t.offered ? `Money was marked, used ${times(used(['money']))}. The line that ends it early was there, and you left it.` : `Money was marked, used ${times(used(['money']))}. She left before the last line came up.`;
     case 'evening': return `You knew what every minute held, and took ${v.minute.t}: “${MINUTE[v.way][v.minute.q]}”`;
     case 'rifle': return w.talk.warned ? 'Lena warned him and he stayed off the terrace. The rifle was never used.' : v.way === 'terrace' ? 'It made the terrace possible, and that is where it ended.' : 'The terrace was possible. You chose another way.';
-    case 'carpark': return `You saw what was down each way before choosing. Mikage met trouble ${times(e.trouble)}.`;
+    case 'carpark': return `You saw what was down each way before choosing. ${e.trouble ? `Mikage met trouble ${times(e.trouble)}.` : 'Nobody stood in her way.'}`;
     case 'car': return e.second ? 'It was waiting at the kerb: three seconds, and nobody there.' : e.ok ? 'It was waiting at the kerb. You went another way.' : 'It was waiting at the kerb. She never reached it.';
   }
 }

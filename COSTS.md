@@ -1495,6 +1495,29 @@ date | service | what | credits | running credits
 2026-12-27 | fal | Spy game, one week, call 26: picture, after-terrace (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.68 · fal ~$161.03
 2026-12-27 | fal | Spy game, one week, call 27: picture, after-corridor (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.79 · fal ~$161.14
 2026-12-27 | fal | Spy game, one week, call 28: picture, lena-tempted (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.90 · fal ~$161.25
+2026-12-27 | fal | Spy game, one week, call 29: sound loud (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $2.91 · fal ~$161.26
+2026-12-27 | fal | Spy game, one week, call 30: sound step-2 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.91 · fal ~$161.26
+2026-12-27 | fal | Spy game, one week, call 31: sound step-3 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.92 · fal ~$161.27
+2026-12-27 | fal | Spy game, one week, call 32: sound seen (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.92 · fal ~$161.27
+2026-12-27 | fal | Spy game, one week, call 33: sound shot (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $2.92 · fal ~$161.27
+2026-12-27 | fal | Spy game, one week, call 34: sound day (fal-ai/elevenlabs/sound-effects/v3) | $0.006 | this test $2.93 · fal ~$161.28
+2026-12-27 | fal | Spy game, one week, call 35: sound open (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.93 · fal ~$161.28
+2026-12-27 | fal | Spy game, one week, call 36: sound glass (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.93 · fal ~$161.28
+2026-12-27 | fal | Spy game, one week, call 37: sound copy (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $2.94 · fal ~$161.29
+2026-12-27 | fal | Spy game, one week, call 38: sound page (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.94 · fal ~$161.29
+2026-12-27 | fal | Spy game, one week, call 39: sound tick (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.94 · fal ~$161.29
+2026-12-27 | fal | Spy game, one week, call 40: sound step-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.95 · fal ~$161.30
+2026-12-27 | fal | Spy game, one week, call 41: sound door (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.95 · fal ~$161.30
+2026-12-27 | fal | Spy game, one week, call 42: sound alarm (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $2.96 · fal ~$161.31
+2026-12-27 | fal | Spy game, one week, call 43: sound car (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $2.96 · fal ~$161.31
+2026-12-27 | fal | Spy game, one week, call 44: sound heart (fal-ai/elevenlabs/sound-effects/v3) | $0.009 | this test $2.97 · fal ~$161.32
+2026-12-27 | fal | Spy game, one week, call 45: sound cable (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $2.97 · fal ~$161.32
+2026-12-27 | fal | Spy game, one week, call 46: sound phone (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.98 · fal ~$161.33
+2026-12-27 | fal | Spy game, one week, call 47: sound breath (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $2.98 · fal ~$161.33
+2026-12-27 | fal | Spy game, one week, call 48: music bar-bed (google/lyria-3.5) | $0.100 | this test $3.08 · fal ~$161.43
+2026-12-27 | fal | Spy game, one week, call 49: music hotel (google/lyria-3.5) | $0.100 | this test $3.18 · fal ~$161.53
+2026-12-27 | fal | Spy game, one week, call 50: music chase (google/lyria-3.5) | $0.100 | this test $3.28 · fal ~$161.63
+2026-12-27 | fal | Spy game, one week, call 51: sound open (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $3.28 · fal ~$161.63
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
