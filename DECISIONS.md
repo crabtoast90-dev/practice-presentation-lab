@@ -582,8 +582,23 @@ Brian: "Sometimes I pass by an enemy player and don't fight them even though bot
 
 ### A chase that lost its target (Brian, 2026-12-28, in the design room)
 Brian: "Also Chase still works inconsistently, in the game I'm playing I chose to chase an enemy from far away, and my system did not properly follow them as they changed position, it went to an old location of theirs without updating my path or destination as they moved."
-- Not mended. *(Claude)*: the rules re-plan a chase at every place and every 0.4 years between places, and in a scratch test on the rules alone 92 chases begun from far away (Fierce, Large) gave 79 fights, 11 ends because the target went dark, and none that lost the trail. So the fault is likely on the page, or in a case that test does not reach (a chase past raiders the system goes round, a target out of sight, the clock waiting).
+- **Found, 2026-12-28, in the log of that game** *(Claude)*: raiders came at his system while it chased The Cael (year 40; again in year 50). He won, and the rules end the winner's chase after any fight it wins, whoever it beat. No notice; the system flew on along the path it had, to where The Cael had been heading. 17 chases begun in that game for 11 fights. The first test below missed it because it counted any fight after a chase as the chase's own. Not mended yet; the kickoff says how.
+- Before the log *(Claude)*: the rules re-plan a chase at every place and every 0.4 years between places, and in a scratch test on the rules alone 92 chases begun from far away (Fierce, Large) gave 79 fights, 11 ends because the target went dark, and none that lost the trail. So the fault is likely on the page, or in a case that test does not reach (a chase past raiders the system goes round, a target out of sight, the clock waiting).
 - It is the second item of the kickoff on fights between systems in range: KellyNToast1, `prototypes/2026-12-28-open-galaxy-meeting-fights/`. A log of the game, saved from the menu, would let the exact moment be played again.
+
+### Three games of Brian's, read from their logs (2026-12-28, in the design room)
+Brian, with three logs: "Some things to adjust:
+1. We can remove the text on reveals that describe things like "they built a city, and then a sea" or "it died, then it spread it's wings" for Phaedra. Some of these are cool (like Phaedra), but I don't think they are necessary and it's hard to have them all be short, descriptive, and not cheesy
+2. We can remove the text at the bottom of set bonuses that say "they add up" or anything else.
+3. Comets are woefully underpowered, lets increase their output by like 3x
+4. Attached 3 game logs, including the one with the chase bug, I was chasing the Cael I think somewhere around turn 40-50. Also I dominated this game, ending with 4 Legendaries. I think Energy is quite powerful now."
+- Notes 1 to 3 are in the kickoff on fights in range (KellyNToast1, `prototypes/2026-12-28-open-galaxy-meeting-fights/`). Not built.
+- The logs are in `hero/galaxy4/logs/` (two came as Word files and were turned back into text). What they say *(Claude's reading)*:
+  - **Standard, Fierce, 2026-12-28, the prices of Dec 27: first, 15,090 to 9,669.** Legendary worlds in years 12, 26, 40 and the Heart in 68, for 228, 402, 451 and 633 Energy. 11 fights with systems won, none lost, 6,966 Prestige from them. Shown Strength in year 78: 8,720 against The Cael's 4,521 and The Vanth's 1,384, so about twice the next and six times the third, far from the 75 times of Dec 26. Energy unspent at the end: his 4,443, The Vanth's 14,440. Fourteen comets gave about 1,290 in all.
+  - **Large, Fierce, 2026-12-27, same rules: second, 8,380 to The Vanth's 34,243.** The Vanth's shown Strength was 17,330 in year 78 and 30,385 at the end; the next rival's 1,134. It beat him three times from year 63 for 4,090 Prestige. He won five fights and lost five.
+  - **Large, Fierce, 2026-12-27, the rules before the prices: fourth, 4,721 to The Ninefold's 24,535.** The Ninefold's shown Strength was 81,285 in year 78 and 258,496 at the end; the next system's 5,677. He started no chase and lost three fights.
+  - In none of the three did the leader of year 60 win.
+- What follows *(my read)*: a Fierce rival now does what he did on Dec 26, and by more. The gap in Strength is the fight's arithmetic, not the rivals' poor play, and it now decides Large games against him too. Unspent Energy late in the game is his own as well, with rivals on small bonuses: 4,443 in the game he won.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
