@@ -568,6 +568,11 @@ Brian: "While I still need to iron out some things, I'm pretty set on making and
 - The design room's outline *(Claude)*: the game is a web page, so each store gets the same game in its own wrapper (a Windows program for Steam, an app for Android, an app for iPhone, which needs a Mac to build). Store accounts carry waiting times that can run beside the work: Steam asks for 30 days after its fee and a public page for two weeks; a new personal Google account must test with 12 people for 14 days.
 - Open before real money goes in: his employer's rules on selling a game, the audience call and quality targets with Kelly, the written question to fal, how the game is sold on each store, and strangers playing it (only Brian and Kelly have so far).
 
+### More rare and legendary worlds (Brian, 2026-12-27, in the design room)
+Brian: "Lets make some more planets/clips, using the fal model we know is safe to ship"
+- Kickoff written, not run: KellyNToast1, `prototypes/2026-12-28-open-galaxy-more-worlds/`. In it *(my calls, his to change)*: twelve rare and six legendary worlds and no common ones, because a Large game already shows 20 of the 21 rare worlds; up to $20; the session drafts what each world does inside his rules and he goes through all of them afterwards; the new worlds enter Standard games too, with the counts per game unchanged.
+- Models *(Claude, from fal's pages)*: clips by MiniMax H3 Max Turbo, first pictures by Nano Banana 3 Edit; both pages carry fal's "Commercial use" label (seen 2026-12-27 and 2026-12-28). Muse Video 2 is left out until fal confirms it.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
