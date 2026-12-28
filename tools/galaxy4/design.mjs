@@ -289,9 +289,10 @@ ${Object.values(PROBES).map((p) => row(`**${p.name}**`, p.line, p.more)).join('\
 - All five systems can be seen on the map at all times.
 - Your system flies along the lanes, at once when told, several stops in a row if you like. Passing a moon, a wreck or a comet is enough to take it.
 - It flies **straight through raiders it would beat** in a trial fight and goes round those it would lose to. A detour of more than a year is announced.
-- **Chasing** a rival or a band of raiders: your system then flies 30% faster than the quicker of the two, so it always catches up, and works out where to meet them. The fight starts as soon as it is near.
-- After a fight the two who fought leave each other alone for ${FIGHT.truce} years, and cannot start a chase on each other. Nobody else is bound by that.
-- **Known problem, left alone for now:** chasing somebody is the fastest way to cross the map. Three solutions are in \`IDEAS.md\`.
+- **Chasing** a rival or a band of raiders: your system works out where to meet them and follows every change of their way. Within ${FIGHT.gain} places of them, counted along the lanes, it flies ${pc(FIGHT.chase - 1)} faster than the quicker of the two; farther off it flies at its ordinary speed. Whoever is between two places counts as standing at the end of its lane that is nearer to the other. Before you begin, the card says when you gain and how long it should take if they hold their course.
+- **A chase ends** when you catch them, call it off or fly elsewhere, when they may no longer be fought, or when you lose a fight. Beating somebody else on the way does not end it. Whenever it ends without the fight, the game says why.
+- **Two systems in range of each other always fight,** chased or not, you and a rival or two rivals. Range is ${FIGHT.near} units, a little over a third of an ordinary lane. They may not when the two of them fought in the last ${FIGHT.truce} years, or while one of them has no planet lit; a second fight waits until the first is over. Nobody else is bound by a truce.
+- **You are told before you confirm a trip** whom you meet on the way and how that should go, and again when a system you can see is about to come within range of you. Your system goes round rivals it would lose to, as it does with raiders, unless you chase them or there is no way round.
 
 ## 18. Raiders
 
@@ -353,7 +354,8 @@ What both do, about three times a year:
 
 - What a resource is worth to them shifts over the game: Energy, Food and Science early, Prestige and strength late.
 - They try out every planet, ring, building, technology and calling in their head and take the best for its price.
-- They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight and the Prestige they would win.
+- They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight, the Prestige they would win and how long the chase should take. They begin none that should take more than seven years.
+- They keep clear of a system they expect to lose to, judged as they judge whom to chase, and fly past the others without minding a fight. One that has just lost leaves the winner\'s range while the truce holds.
 - From year 58 on they would rather bring the leader down than fight each other. If that is you, the game says so.
 
 What only Tough and Fierce do:
@@ -442,7 +444,6 @@ ${bal}
 - Fire systems win least often among the elements now (13% of their games, where a fifth is even), and they lose most fights. Before the rivals changed it was Water.
 - The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
 - Brian: a build for Prestige is not a way to win against a person. Among the automatic players it now wins as often as the others.
-- Chasing is the fastest way to travel (section 17).
 
 **Open questions**
 

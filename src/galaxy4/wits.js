@@ -59,7 +59,7 @@ export function* ponder(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, L = st.rules, own = s.build, inc = () => read(s).tot.energy * (1 + R.boost(G, s)), young = L.early && G.t < WITS.early, ahead = young ? WITS.ahead : 0;
   if (L.heart && !(G.suitors ??= []).includes(i)) G.suitors.push(i);
   const w = want(G, st); if (young) w.prestige *= WITS.prestige; const lead = Math.max(...G.sys.map((q) => q.score)), left = TIME.years - G.t, war = L.late && G.t >= WITS.late, end = L.late && left <= WITS.end;
-  if (war) w.might *= WITS.war;
+  s.nerve = war ? WITS.dare : st.dare; if (war) w.might *= WITS.war;
   if (s.offer) R.learn(G, i, bestTech(s, w));
   for (const p of s.probes) if (p.at != null && !p.path.length) R.scout(G, i, p, own?.el);
   if (G.t >= CALL.from && !s.call) { const luck = G.rnd(); if (L.early) { const n = { energy: 0, food: 0, science: 0 }; for (const x of read(s).on) for (const k in n) n[k] += (x.earn[k] ?? 0) * w[k]; R.setCall(G, i, SUITS[Object.keys(n).sort((a, b) => n[a] - n[b])[0]]); } else R.setCall(G, i, bestCall(s, w, luck)); }
@@ -107,7 +107,7 @@ export function* ponder(G, B) {
   const far = war ? WITS.far : 75; // the trial fight counts its wounds, so late it need not be whole again first
   if (G.t > 12 && hurt > (war ? WITS.rest : .85)) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) {
     const d = R.between(s, o), opens = gate?.side === o.side && keen; if (d > (opens ? 160 : far)) continue; /* whoever opens the gate is worth stopping */ if (trials.n++ > 0) { yield; trials.n = 1; }
-    const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o).margin + late * .1, dare = war ? WITS.dare : st.dare; if (!(m > (o.score === lead ? dare - .06 : dare) - (opens ? .12 : 0))) continue; const y = d / 9;
+    const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o).margin + late * .1, dare = war ? WITS.dare : st.dare; if (!(m > (o.score === lead ? dare - .06 : dare) - (opens ? .12 : 0))) continue; const y = R.reach(G, i, o.side, d); if (y == null) continue;
     let v = (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) / (1 + y * .5);
     if (war) v = Math.max(v, o.score * R.stake(G, o) * w.prestige * (.7 + .3 * Math.min(1, m * 2)) * 9 / Math.max(5, left) / (3 + y));
     if (G.heart && G.nodes[0].taken < 0 && keen && (o.at === 0 || o.path.at(-1) === 0)) v *= opens ? 5 : 1.8; opts.push({ hunt: o.side, v, y });

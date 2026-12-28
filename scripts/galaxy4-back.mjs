@@ -3,7 +3,7 @@
 import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
 const BACK = {
   held: [['core.js', 'sys.held = { ...I.sets };', '']],
-  step: [['core.js', '{ dt = FIGHT.step,', '{ dt = .16,'], ['game.js', 'while (!step(G, f, FIGHT.step));', 'while (!step(G, f, .1));'], ['game.js', 'trial(s, g)', 'trial(s, g, { dt: .1 })']],
+  step: [['core.js', '{ dt = FIGHT.step,', '{ dt = .16,'], ['game.js', 'while (!step(G, f, FIGHT.step));', 'while (!step(G, f, .1));'], ['game.js', 'trial(s, g)', 'trial(s, g, { dt: .1 })'], ['game.js', 'trial(lit(s), lit(o))', 'trial(lit(s), lit(o), { dt: .1 })']],
   strength: [['strength.js', 'export function might(sys) {', 'export function might(sys) { return paper(sys);'], ['strength.js', 'export function guess(sys) {', 'export function guess(sys) { return paper(sys);'], ['strength.js', 'export function lately(G, s) {', 'export function lately(G, s) { return paper(s);']],
 };
 export function back(list) {
