@@ -1,5 +1,5 @@
 // Strength: how strong an opponent a system can just beat (Brian, 2026-12-28: "I think measuring by trial fights makes sense"). No picture in here.
-// It fights copies of three fixed systems (ladder.js), each made stronger rung by rung, and the number is the rung where winning turns into losing, the three averaged. Everybody at full Health; planets that are dark stay dark. The same system always gets the same number, whoever asks.
+// It fights copies of four fixed systems (ladder.js), each made stronger rung by rung, and the number is the rung where winning turns into losing, the four averaged. Everybody at full Health; planets that are dark stay dark. The same system always gets the same number, whoever asks.
 // might(sys) measures, about a dozen trial fights, and remembers. guess(sys) is the sum on paper, corrected by what measuring taught it (FIT): for weighing up what somebody might do, hundreds of times in a thought.
 import { copy, live, paper, planet, read, trial, worldOf } from './core.js';
 import { FIT, LADDER, RUNG, SCALE } from './ladder.js';
@@ -33,8 +33,8 @@ export function* measureRun(sys) {
 const had = new Map(), KEEP = 600; // measured before; the oldest goes first
 const store = (k, v) => { had.set(k, v); if (had.size > KEEP) had.delete(had.keys().next().value); return v; };
 export function might(sys) { const k = keyOf(sys), v = had.get(k); if (v !== undefined) return v; const run = jobs.get(k)?.go ?? measureRun(sys); jobs.delete(k); let r; do r = run.next(); while (!r.done); return store(k, r.value); }
-// For the rules and the rivals: measured at most once a year for each system, and kept with it. Exact to the year is enough for sizing raiders against the middle system and for the rivals' gauge.
-export function lately(G, s) { if (!(G.t - (s.gauged ?? -9) < 1)) { s.gauged = G.t; s.known = might(s); s.gauge = s.known ? s.known / guess(s) : 1; } return s.known; }
+// For the rules and the rivals: measured at most once in two years for each system, and kept with it. That is close enough for sizing raiders against the middle system and for the rivals' gauge.
+export function lately(G, s) { if (!(G.t - (s.gauged ?? -9) < 2)) { s.gauged = G.t; s.known = might(s); s.gauge = s.known ? s.known / guess(s) : 1; } return s.known; }
 // For the page: the number if it is known, else null, and it is worked out little by little by work(ms), called with every picture.
 const jobs = new Map();
 export function soon(sys) { const k = keyOf(sys), v = had.get(k); if (v !== undefined) return v; if (!jobs.has(k)) { if (jobs.size > 12) jobs.delete(jobs.keys().next().value); jobs.set(k, { go: measureRun(copy(sys)) }); } return null; }

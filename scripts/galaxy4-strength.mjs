@@ -1,5 +1,5 @@
 // How often the higher Strength wins, in the fourth open galaxy. Plays whole games, keeps every system as it stood in six years, lets systems of the same year and the same kind of game (half of them Standard against Tough, half Large against Fierce) fight each other, and asks whether the one with more Strength won. Then Brian's seven fights of 2026-12-28, replayed from his log.
-//   node scripts/galaxy4-strength.mjs [--games=24] [--pairs=12000] [--from=501] [--out=pool.json]     fails under 90%
+//   node scripts/galaxy4-strength.mjs [--games=48] [--pairs=16000] [--from=2001] [--out=pool.json]     fails under 90%; about two minutes. Games 501 to 928 were used to choose the ladder and the guess, so the test plays others.
 //   --fit: works out anew how the guess (FIT) and the scale (SCALE) in ladder.js follow from what was measured. Only needed when the ladder or the rules of a fight have changed; it uses other games than the test does.
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url'; import { readFileSync, writeFileSync } from 'node:fs';
 import * as C from '../src/galaxy4/core.js'; import * as R from '../src/galaxy4/game.js'; import { makeBrain, think, wits } from '../src/galaxy4/brain.js'; import { guess, might, traits } from '../src/galaxy4/strength.js'; import { entries, gameAt } from '../src/galaxy4/log.js';
@@ -15,7 +15,7 @@ if (!isMainThread && workerData?.strength) {
   parentPort.postMessage(out);
 }
 const share = (L) => Array.from({ length: CORES }, (_, w) => L.filter((_, i) => i % CORES === w)), run = async (jobs) => (await Promise.all(jobs.map((d) => new Promise((ok, no) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: { strength: true, ...d } }); w.on('message', ok); w.on('error', no); })))).flat();
-export async function measure({ games = 24, from = 501, pairs = 12000 } = {}) {
+export async function measure({ games = 48, from = 2001, pairs = 16000 } = {}) {
   const P = await run(share(Array.from({ length: games }, (_, i) => from + i)).map((seeds) => ({ job: 'play', seeds }))); let q = 7; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647, by = YEARS.map((y) => P.map((x, i) => (x.y === y ? i : -1)).filter((i) => i >= 0)), J = [];
   while (J.length < pairs) { const L = by[Math.floor(rnd() * by.length)], a = L[Math.floor(rnd() * L.length)], b = L[Math.floor(rnd() * L.length)]; if (P[a].seed !== P[b].seed && (P[a].seed - P[b].seed) % KINDS.length === 0) J.push([a, b]); } // two systems of the same year and the same kind of game
   const F = await run(share(J).map((pairs) => ({ job: 'fight', list: P.map((x) => x.s), pairs }))); return { P, F };
@@ -39,7 +39,7 @@ function fit(P) {
   return Object.fromEntries(keys.map((k, i) => [k, +w[i].toFixed(3)]).filter(([, x]) => Math.abs(x) >= .005));
 }
 if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
-  const arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, fitting = process.argv.includes('--fit'), M = await measure({ games: +arg('games', fitting ? 40 : 24), from: +arg('from', fitting ? 901 : 501), pairs: +arg('pairs', fitting ? 100 : 12000) }), { P, F } = M;
+  const arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, fitting = process.argv.includes('--fit'), M = await measure({ games: +arg('games', fitting ? 26 : 48), from: +arg('from', fitting ? 901 : 2001), pairs: +arg('pairs', fitting ? 100 : 16000) }), { P, F } = M;
   if (arg('out')) writeFileSync(arg('out'), JSON.stringify(M));
   if (fitting) { const F0 = new URL('../src/galaxy4/ladder.js', import.meta.url), { SCALE } = await import('../src/galaxy4/ladder.js'), a = [], b = []; for (const y of YEARS.slice(0, 5)) { const L = P.filter((x) => x.y === y); a.push(med(L.map((x) => (Math.log(x.might) - SCALE.at) / SCALE.by))); b.push(med(L.map((x) => Math.log(x.paper)))); } const ma = mean(a), mb = mean(b), by = +(a.reduce((s, x, i) => s + (x - ma) * (b[i] - mb), 0) / a.reduce((s, x) => s + (x - ma) ** 2, 0)).toFixed(3), S = { at: +(mb - by * ma).toFixed(3), by }; for (const x of P) x.might = Math.exp(S.at + S.by * (Math.log(x.might) - SCALE.at) / SCALE.by); const W = fit(P); writeFileSync(F0, readFileSync(F0, 'utf8').replace(/SCALE = \{[^}]*\}/, `SCALE = { at: ${S.at}, by: ${S.by} }`).replace(/FIT = \{[^}]*\}/, `FIT = ${JSON.stringify(W)}`)); console.log(S, Object.keys(W).length, 'corrections from', P.length, 'systems'); process.exit(0); }
   for (const t of told(M)) console.log(t); console.log('Misjudged on paper, a system with it fights like so many times its number: ' + misjudged(P).map(([k, v, n]) => `${k} ${v.toFixed(2)} (${n})`).join(', '));

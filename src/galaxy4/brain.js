@@ -15,7 +15,7 @@ export function makeBrain(side, style) { return { side, next: .3 + side * .13, s
 export const WANT = { energy: [1.5, -1.35], food: [1.55, -1.6], science: [1.25, -1.15], prestige: [.7, 1.5], might: [.5, 1.1] };
 export const want = (G, st) => { const k = G.t / TIME.years, w = {}; for (const [q, [a, b]] of Object.entries(WANT)) w[q] = Math.max(.06, a + b * k); w.might *= st.war; return w; };
 export function value(sys, w) { const T = read(sys).tot; return T.energy * w.energy + T.food * w.food + T.science * w.science + T.prestige * w.prestige + 4 * Math.pow(weigh(sys), .62) * w.might; }
-// Strength of what a rival has not got yet (another world, order, building or technology). Hundreds of these come up in one thought, far too many to fight out, so it takes the guess, corrected by how far the guess is off for the system it has now (gauge: measured once a year, lately in strength.js). Before it gives up a world for Strength, a trial fight against its old self still has to say yes (better in wits.js).
+// Strength of what a rival has not got yet (another world, order, building or technology). Hundreds of these come up in one thought, far too many to fight out, so it takes the guess, corrected by how far the guess is off for the system it has now (gauge: measured every second year, lately in strength.js). Before it gives up a world for Strength, a trial fight against its old self still has to say yes (better in wits.js).
 export const weigh = (sys) => guess(sys) * (sys.gauge ?? 1);
 export const as = (s, rings, more = {}) => ({ side: s.side, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, gauge: s.gauge, ...more });
 export const SUITS = { energy: 'market', food: 'granary', science: 'academy', prestige: 'court' };
