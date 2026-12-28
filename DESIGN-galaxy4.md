@@ -496,7 +496,7 @@ There are 161 films; only the Heart has none of its own and borrows four. Rare a
 **The map** fills the screen. **Top:** the year and four speed buttons, the four resources with stock and yearly output, the four rivals with their Prestige, and buttons for finding your system, the log, help and sound. **Bottom:** your six rings as a board, with planets, people, buildings, moons, yearly output, Strike and Health, lines showing who helps whom, the set counters, the capital, Strength and Health. **Above the board:** your probes, your system and Go on.
 
 - **A place on the map** opens a card that says what it is, what a probe could do there and what your system could do, with the years it takes and, for a world, the Energy you will have on arrival. On the map a white arrowhead marks what a probe can do and a gold star what needs your system.
-- **A planet of yours** opens its card: traits, what each number is made of, buildings, favouring it with Food, its moon, its reveal.
+- **A planet of yours, or of a rival,** opens the same card as a world on the map. Without scrolling it shows the name and rarity, what it earns, how it fights, its Unique in gold, and the one thing to do now (fly there, capture, build, chase). Below: buildings, Food, moon, home rings, people, and what each number is made of. Its picture plays its reveal.
 - **A rival's name** opens their board under the top line, with the forecast and the chase.
 - **Capturing** puts the new world in your hand: choose a ring, see the change, confirm.
 - **The log** keeps everything that happened with its amounts, and a press takes you to the place.
