@@ -572,6 +572,7 @@ Brian: "While I still need to iron out some things, I'm pretty set on making and
 Brian: "Lets make some more planets/clips, using the fal model we know is safe to ship"
 - Kickoff written, not run: KellyNToast1, `prototypes/2026-12-28-open-galaxy-more-worlds/`. In it *(my calls, his to change)*: twelve rare and six legendary worlds and no common ones, because a Large game already shows 20 of the 21 rare worlds; up to $20; the session drafts what each world does inside his rules and he goes through all of them afterwards; the new worlds enter Standard games too, with the counts per game unchanged.
 - Models *(Claude, from fal's pages)*: clips by MiniMax H3 Max Turbo, first pictures by Nano Banana 3 Edit; both pages carry fal's "Commercial use" label (seen 2026-12-27 and 2026-12-28). Muse Video 2 is left out until fal confirms it.
+- Brian, 2026-12-28, shown that kickoff: "I want some more commons as well". Twelve common worlds added to it *(the number is my call)*, one clip each, made after the rare and legendary ones; the cap goes to $25. Among them at least three of Water and at least four that earn Energy, the two things the 74 common worlds are thinnest in.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
