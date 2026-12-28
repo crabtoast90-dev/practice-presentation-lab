@@ -345,3 +345,10 @@ Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-true-strength/`. SHAR
 - [x] T1 Twelve rare, six legendary, twelve common worlds, 54 clips from the two models fal marks for commercial use ($17.91 of $25)
 - [x] T2 Measured before and after, 200 games for each setting on both sizes; fights no sharper; rules number 4
 - [ ] T3 Brian goes through all thirty: which to change or drop; look score for the new reveals as a set (Brian and Kelly)
+
+## Open galaxy 4, technologies, callings and the night on GitHub's machines (Brian, 2026-12-28)
+Kickoff 34 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-nightly-stats/`. No page and no rule changes, no score.
+- [x] Section three, how often each technology wins, in every balance run and from logs; the check asks for it.
+- [x] Section four, the callings, and the fair test (`--callings=200`).
+- [x] The night on GitHub's machines, started by a push to `nightly-request`; one full night on main.
+- [ ] Switch the scheduled task over to it (the design room).

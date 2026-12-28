@@ -1,11 +1,11 @@
 // The night of the open galaxy on GitHub's own machines (Brian, 2026-12-28): thousands of whole games against Fierce, played in parts side by side, put together into WORTH-galaxy4.md, the count in hero/galaxy4/planet-wins.json and a copy of the night in hero/galaxy4/nightly/. Run by .github/workflows/nightly.yml, which stays thin: everything that may change is in here.
 //   node scripts/galaxy4-night.mjs plan                                       checks the rules and their number, and says what tonight plays (as outputs of the step)
-//   node scripts/galaxy4-night.mjs play --plan='<json>' --part=0 --out=file   plays every twentieth game and keeps their records
+//   node scripts/galaxy4-night.mjs play --plan='<json>' --part=0 --out=file   plays one part of the games and keeps their records
 //   node scripts/galaxy4-night.mjs gather --plan='<json>' --dir=folder [--push]   puts the parts together; push: commits the three files to main (only on GitHub's machines)
 // Nothing is repaired: when the rules and their number do not agree, a part is missing or main got other rules meanwhile, it stops with an error and commits nothing.
 import { execFileSync } from 'node:child_process'; import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'; import { availableParallelism } from 'node:os'; import { join } from 'node:path'; import { isMainThread, parentPort, Worker } from 'node:worker_threads'; import { gunzipSync, gzipSync } from 'node:zlib';
 import { FOES, SIZES } from '../src/galaxy4/data.js'; import { VERSION } from '../src/galaxy4/version.js';
-export const NIGHT = { games: 5000, callings: 200, parts: 20 }; // games on each map; maps of the callings test on each map, six games each; machines side by side (GitHub gives a free account twenty)
+export const NIGHT = { games: 5000, callings: 200, parts: 60 }; // games on each map; maps of the callings test on each map, six games each; parts, of which GitHub plays twenty at once on a free account. Three times twenty, because its machines are not equally quick (38 to over 75 minutes for the same share on 2026-12-28): the quick ones then take on more, and nobody waits for the slowest
 const F = 'fierce', KEY = Object.keys(SIZES), [what] = process.argv.slice(2), arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, id = (r) => `${r.size} ${r.map} ${r.deal ?? ''}`, git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 const nightFile = (p) => `hero/galaxy4/nightly/${p.date}-rules-${p.rules}.md`;
 // Every game of the night: [size, map, calling dealt or null].

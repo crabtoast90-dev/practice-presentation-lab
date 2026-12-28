@@ -1,15 +1,15 @@
-# What each resource and each planet goes with, in games people played
+# What each resource, planet, technology and calling of the capital goes with, in games people played
 
 Made by `node scripts/galaxy4-worth.mjs` from the logs in this folder. Every finished game that is added here counts from the next time it runs.
 
 | Log | Size, rivals | Rules | Player's place | Counted |
 |---|---|---|---|---|
-| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_2nd.txt | Large, fierce | 3 | 2 | apart: older rules (now 5) |
-| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_4th.txt | Large, fierce | 2 | 4 | apart: older rules (now 5) |
-| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_1st.txt | Standard, fierce | 3 | 1 | apart: older rules (now 5) |
-| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_5th.txt | Standard, fierce | 3 | 5 | apart: older rules (now 5) |
+| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_2nd.txt | Large, fierce | 3 | 2 | apart: older rules (now 6) |
+| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_4th.txt | Large, fierce | 2 | 4 | apart: older rules (now 6) |
+| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_1st.txt | Standard, fierce | 3 | 1 | apart: older rules (now 6) |
+| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_5th.txt | Standard, fierce | 3 | 5 | apart: older rules (now 6) |
 
-No finished game under the rules of today (number 5) yet.
+No finished game under the rules of today (number 6) yet.
 
 ## Games under older rules (number 3), kept apart
 
@@ -207,6 +207,73 @@ How the numbers were reached:
 - **Allowing for who took it:** a strong system takes more and better worlds, so the plain number flatters some. This one takes everybody who ever took the world, kept or not, and holds them against all systems that took any world at a like moment: in the same part of the game (split at years 10, 20, 30, 45, 60 and 75), at the same place in Strength, and first, second or further back in Prestige. +5 means that those who took it won 5 games in a hundred more than such systems do. It cannot allow for everything: who can pay for a legendary world has saved more.
 - **How sure:** the margin (±) is what chance alone does in 95 of 100 cases, a little wider where several games share a map. With 141 worlds, about 7 fall outside their margin by luck. A world is marked "too few" below 60 games.
 
+### How often each technology wins
+
+From 3 games. **Too few games to read**. The games are played by one person and four rivals each. A fifth is even.
+
+Fewer than 60 systems stand behind each of these 35, so their numbers say little yet:
+
+| Technology | Belongs to | A system that learned it won | Allowing for who learned it | Among its first three | With two or more planets of its element | Learned in year | Systems that learned it | |
+|---|---|---|---|---|---|---|---|---|
+| Slingshot | fighting | 67% | - | - | - | 46 | 3 of 15 | too few |
+| Wildfire | Fire | 40% | - | - | - | 18 | 5 of 15 | too few |
+| Great Lenses | Light | 40% | - | - | - | 51 | 5 of 15 | too few |
+| Resonance | Shadow | 40% | - | - | - | 37 | 5 of 15 | too few |
+| Focus | Light | 38% | - | - | - | 50 | 8 of 15 | too few |
+| First Light | Light | 38% | - | - | - | 56 | 8 of 15 | too few |
+| Metropolis | Food | 33% | - | - | - | 38 | 9 of 15 | too few |
+| Irrigation | Food | 27% | - | - | - | 20 | 11 of 15 | too few |
+| Kindling | Fire | 25% | - | - | - | 18 | 4 of 15 | too few |
+| Deep Wells | Water | 25% | - | - | - | 44 | 4 of 15 | too few |
+| Flood | Water | 25% | - | - | - | 39 | 8 of 15 | too few |
+| Ambush | fighting | 25% | - | - | - | 42 | 4 of 15 | too few |
+| Terraforming | none | 25% | - | - | - | 33 | 8 of 15 | too few |
+| Flashover | Fire | 23% | - | - | - | 35 | 13 of 15 | too few |
+| Shatter | Ice | 20% | - | - | - | 30 | 5 of 15 | too few |
+| Nightfall | Shadow | 20% | - | - | - | 35 | 5 of 15 | too few |
+| Settlers | Food | 20% | - | - | - | 26 | 10 of 15 | too few |
+| Shining Capital | none | 20% | - | - | - | 15 | 15 of 15 | too few |
+| Applied Theory | Science | 18% | - | - | - | 23 | 11 of 15 | too few |
+| Famous Skies | Prestige | 18% | - | - | - | 44 | 11 of 15 | too few |
+| Arcologies | none | 18% | - | - | - | 42 | 11 of 15 | too few |
+| Glacier Plates | Ice | 17% | - | - | - | 45 | 6 of 15 | too few |
+| Chorus | Shadow | 14% | - | - | - | 36 | 7 of 15 | too few |
+| Monuments | Prestige | 14% | - | - | - | 57 | 7 of 15 | too few |
+| Tempered Ice | Ice | 13% | - | - | - | 35 | 8 of 15 | too few |
+| Star Collectors | Energy | 13% | - | - | - | 28 | 8 of 15 | too few |
+| Shared Archives | Science | 13% | - | - | - | 31 | 8 of 15 | too few |
+| Heralds | Prestige | 13% | - | - | - | 23 | 8 of 15 | too few |
+| Bulk Orders | Energy | 11% | - | - | - | 36 | 9 of 15 | too few |
+| Survey Corps | Science | 10% | - | - | - | 31 | 10 of 15 | too few |
+| Undertow | Water | 0% | - | - | - | 53 | 4 of 15 | too few |
+| Hardened Crust | fighting | 0% | - | - | - | 35 | 2 of 15 | too few |
+| Siege Craft | fighting | 0% | - | - | - | 36 | 2 of 15 | too few |
+| The Long Loan | Energy | 0% | - | - | - | 39 | 6 of 15 | too few |
+| Star Drive | none | 0% | - | - | - | 34 | 7 of 15 | too few |
+
+How the numbers were reached:
+- **A system that learned it won:** of all systems that learned the technology, the share that won their game. A technology nearly everybody learns has to come out near a fifth, and a late one comes out high, because systems that are ahead get further.
+- **Allowing for who learned it:** reached the same way as for planets. The systems that learned it are held against all systems that learned any technology at a like moment: in the same part of the game (split at years 10, 20, 30, 45, 60 and 75), at the same place in Strength, and first, second or further back in Prestige. +5 means that they won 5 games in a hundred more than such systems do. It cannot allow for the choice itself: a player takes the one of three that suits it best.
+- **Among its first three, and with two or more planets of its element:** the same number for only these systems, held against others like them (those learning one of their first three; those with as many planets of that element at that moment). In brackets how many systems that is.
+- **How sure:** the margin (±) is what chance alone does in 95 of 100 cases. With 35 technologies, about 2 fall outside their margin by luck.
+
+### How often each calling of the capital wins
+
+From 3 games. **Too few games to read**. The games are played by one person and four rivals each. A fifth is even.
+
+| Calling | Systems that chose it | Raised to, on average | Raised to the top | It won | Allowing for who chose it | |
+|---|---|---|---|---|---|---|
+| Academy | 9 of 15 | level 4.3 | 44% | 11% | - | too few |
+| Exchange | 4 of 15 | level 3.8 | 50% | 25% | - | too few |
+| Granary | 2 of 15 | level 3.5 | 50% | 50% | - | too few |
+| Court | 0 of 15 | - | - | - | - | nobody chose it |
+| War Council | 0 of 15 | - | - | - | - | nobody chose it |
+| Citadel | 0 of 15 | - | - | - | - | nobody chose it |
+
+How the numbers were reached:
+- **Raised to:** the level at the end, from 1 to 5. **Allowing for who chose it:** the systems that chose it are held against all systems that chose any calling at a like moment (same part of the game, same place in Strength, first, second or further back in Prestige), as for planets.
+- This table shows only what the players chose. The computer players of Tough and Fierce choose among the three that bring Energy, Food and Science, whichever they earn least of; so it cannot say whether one calling is better than another. The fair test can.
+
 ## Games under older rules (number 2), kept apart
 
 ### What each resource is worth
@@ -403,4 +470,71 @@ How the numbers were reached:
 - **Allowing for who took it:** a strong system takes more and better worlds, so the plain number flatters some. This one takes everybody who ever took the world, kept or not, and holds them against all systems that took any world at a like moment: in the same part of the game (split at years 10, 20, 30, 45, 60 and 75), at the same place in Strength, and first, second or further back in Prestige. +5 means that those who took it won 5 games in a hundred more than such systems do. It cannot allow for everything: who can pay for a legendary world has saved more.
 - **How sure:** the margin (±) is what chance alone does in 95 of 100 cases, a little wider where several games share a map. With 141 worlds, about 7 fall outside their margin by luck. A world is marked "too few" below 60 games.
 
-In a log the numbers of years 30 and 60 are read at the decision nearest to them, and what was held at the end at the last decision and every world taken after it.
+### How often each technology wins
+
+From 1 game. **Too few games to read**. The games are played by one person and four rivals each. A fifth is even.
+
+Fewer than 60 systems stand behind each of these 35, so their numbers say little yet:
+
+| Technology | Belongs to | A system that learned it won | Allowing for who learned it | Among its first three | With two or more planets of its element | Learned in year | Systems that learned it | |
+|---|---|---|---|---|---|---|---|---|
+| Resonance | Shadow | 100% | - | - | - | 86 | 1 of 5 | too few |
+| Nightfall | Shadow | 100% | - | - | - | 77 | 1 of 5 | too few |
+| Settlers | Food | 100% | - | - | - | 6 | 1 of 5 | too few |
+| Undertow | Water | 50% | - | - | - | 38 | 2 of 5 | too few |
+| Deep Wells | Water | 33% | - | - | - | 41 | 3 of 5 | too few |
+| Flood | Water | 33% | - | - | - | 34 | 3 of 5 | too few |
+| Great Lenses | Light | 33% | - | - | - | 34 | 3 of 5 | too few |
+| Chorus | Shadow | 33% | - | - | - | 72 | 3 of 5 | too few |
+| Star Collectors | Energy | 33% | - | - | - | 24 | 3 of 5 | too few |
+| Applied Theory | Science | 33% | - | - | - | 13 | 3 of 5 | too few |
+| Heralds | Prestige | 33% | - | - | - | 47 | 3 of 5 | too few |
+| Focus | Light | 25% | - | - | - | 39 | 4 of 5 | too few |
+| First Light | Light | 25% | - | - | - | 41 | 4 of 5 | too few |
+| The Long Loan | Energy | 25% | - | - | - | 40 | 4 of 5 | too few |
+| Irrigation | Food | 25% | - | - | - | 14 | 4 of 5 | too few |
+| Metropolis | Food | 25% | - | - | - | 47 | 4 of 5 | too few |
+| Famous Skies | Prestige | 25% | - | - | - | 70 | 4 of 5 | too few |
+| Shining Capital | none | 25% | - | - | - | 35 | 4 of 5 | too few |
+| Bulk Orders | Energy | 20% | - | - | - | 12 | 5 of 5 | too few |
+| Kindling | Fire | 0% | - | - | - | 26 | 2 of 5 | too few |
+| Wildfire | Fire | 0% | - | - | - | 19 | 2 of 5 | too few |
+| Flashover | Fire | 0% | - | - | - | 23 | 3 of 5 | too few |
+| Tempered Ice | Ice | 0% | - | - | - | 90 | 1 of 5 | too few |
+| Glacier Plates | Ice | 0% | - | - | - | 19 | 1 of 5 | too few |
+| Shatter | Ice | 0% | - | - | - | 53 | 2 of 5 | too few |
+| Siege Craft | fighting | 0% | - | - | - | 73 | 1 of 5 | too few |
+| Ambush | fighting | 0% | - | - | - | 36 | 1 of 5 | too few |
+| Shared Archives | Science | 0% | - | - | - | 13 | 2 of 5 | too few |
+| Survey Corps | Science | 0% | - | - | - | 5 | 2 of 5 | too few |
+| Monuments | Prestige | 0% | - | - | - | 56 | 3 of 5 | too few |
+| Star Drive | none | 0% | - | - | - | 32 | 2 of 5 | too few |
+| Arcologies | none | 0% | - | - | - | 31 | 3 of 5 | too few |
+| Hardened Crust | fighting | - | - | - | - | - | 0 of 5 | too few |
+| Slingshot | fighting | - | - | - | - | - | 0 of 5 | too few |
+| Terraforming | none | - | - | - | - | - | 0 of 5 | too few |
+
+How the numbers were reached:
+- **A system that learned it won:** of all systems that learned the technology, the share that won their game. A technology nearly everybody learns has to come out near a fifth, and a late one comes out high, because systems that are ahead get further.
+- **Allowing for who learned it:** reached the same way as for planets. The systems that learned it are held against all systems that learned any technology at a like moment: in the same part of the game (split at years 10, 20, 30, 45, 60 and 75), at the same place in Strength, and first, second or further back in Prestige. +5 means that they won 5 games in a hundred more than such systems do. It cannot allow for the choice itself: a player takes the one of three that suits it best.
+- **Among its first three, and with two or more planets of its element:** the same number for only these systems, held against others like them (those learning one of their first three; those with as many planets of that element at that moment). In brackets how many systems that is.
+- **How sure:** the margin (±) is what chance alone does in 95 of 100 cases. With 35 technologies, about 2 fall outside their margin by luck.
+
+### How often each calling of the capital wins
+
+From 1 game. **Too few games to read**. The games are played by one person and four rivals each. A fifth is even.
+
+| Calling | Systems that chose it | Raised to, on average | Raised to the top | It won | Allowing for who chose it | |
+|---|---|---|---|---|---|---|
+| Exchange | 2 of 5 | level 5.0 | 100% | 0% | - | too few |
+| Academy | 2 of 5 | level 4.0 | 50% | 50% | - | too few |
+| Citadel | 1 of 5 | level 5.0 | 100% | 0% | - | too few |
+| Granary | 0 of 5 | - | - | - | - | nobody chose it |
+| Court | 0 of 5 | - | - | - | - | nobody chose it |
+| War Council | 0 of 5 | - | - | - | - | nobody chose it |
+
+How the numbers were reached:
+- **Raised to:** the level at the end, from 1 to 5. **Allowing for who chose it:** the systems that chose it are held against all systems that chose any calling at a like moment (same part of the game, same place in Strength, first, second or further back in Prestige), as for planets.
+- This table shows only what the players chose. The computer players of Tough and Fierce choose among the three that bring Energy, Food and Science, whichever they earn least of; so it cannot say whether one calling is better than another. The fair test can.
+
+In a log the numbers of years 30 and 60 are read at the decision nearest to them, and what was held at the end at the last decision and every world taken after it. A technology or calling of a rival counts from the player's next decision; one that came after the player's last decision is missed.

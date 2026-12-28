@@ -67,3 +67,4 @@ Every tool, model and asset, with source and license.
 - 2026-12-28, open galaxy, thirty more worlds: first pictures by **Nano Banana 3 Edit** (Google), clips by **H3 Max Turbo** (MiniMax), both through fal, and nothing else paid. Before the first paid call each model's own page was opened, on 2026-12-28, to see that fal marks it for commercial use:
   - https://fal.ai/models/google/nano-banana-3/edit showed the labels "Inference", "Commercial use", "Partner", "Schema" (and `licenseType: "commercial"` in the page's own data).
   - https://fal.ai/models/minimax/h3-max-turbo/image-to-video showed the labels "Inference", "Commercial use", "Schema" (and `licenseType: "commercial"` in the page's own data).
+- 2026-12-28, open galaxy, nightly statistics: played on **GitHub Actions**, standard machines, free for a public repository. No model, no art.
