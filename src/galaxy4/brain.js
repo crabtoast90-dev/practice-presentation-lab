@@ -1,5 +1,5 @@
 // Plays a side: the four rivals, and the automatic players of the balance runs. One plan at a time, thought over a few times a year.
-import { BUILD, CALL, CALLINGS, TIME } from './data.js';
+import { BUILD, CALL, CALLINGS, FIGHT, TIME } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { live, might, planet, read, trial } from './core.js';
 import * as R from './game.js';
@@ -33,7 +33,7 @@ export function think(G, B) {
 }
 function mull(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
-  if (s.offer) R.learn(G, i, bestTech(s, w));
+  steady(G, B, s); if (s.offer) R.learn(G, i, bestTech(s, w));
   for (const p of s.probes) if (p.at != null && !p.path.length) R.scout(G, i, p, own?.el);
   if (G.t >= CALL.from && !s.call) R.setCall(G, i, bestCall(s, w, G.rnd()));
   for (const n of G.nodes) if (n.found?.[i] && !n.known[i]) R.survey(G, i, n.id);
@@ -45,16 +45,20 @@ function mull(G, B) {
   const goal = B.goal && !B.goal.wait && G.nodes[B.goal.id]; if (goal?.world && goal.known[i] && goal.taken < 0 && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, R.priceOf(goal.world, s));
   if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w); if (!B.goal?.wait && (!o || q > o.q)) R.raiseCall(G, i); }
   const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w) : null; if (b && s.energy - b.c >= (B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal.id) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
+  if (away(G, B, s)) return;
   if (B.goal?.wait && n?.id === B.goal.id) return;
   if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (G.nodes[B.goal.id].taken >= 0 || (B.goal.id && G.nodes[B.goal.id].done) || (!B.goal.id && gate && gate.side !== i))) B.goal = null; else if (s.hunt == null && G.rnd() > .15) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
   // Where next?
   const L = read(s).L, hurt = L.reduce((a, x) => a + x.p.hp, 0) / Math.max(1, L.reduce((a, x) => a + x.wall, 0)), base = value(s, w), opts = []; if (hurt < .6 && G.t < TIME.years - 3) return void (s.path.length || R.send(G, i, null));
-  for (const x of G.nodes) if (x.seen[i] && x.id !== s.at) { let v = 0, y = null; if (x.world && x.taken < 0 && (!x.heart || G.heart)) { y = R.years(G, s, x.id); if (y == null) continue; if (x.world === HEART && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue; if (x.known[i]) { const g = gainOf(G, s, x.world, w, st); if (g.v <= base * (g.swap ? .05 : .01)) continue; const wait = Math.max(0, (R.priceOf(x.world, s) - s.energy) / Math.max(1, inc())); v = g.v * Math.min(1, (TIME.years - G.t - y) / 12) * 9 / (4 + Math.max(y, wait)); } else v = base * .2 * (R.free(s) ? 2 : 1) / (1.5 + y); if (x.heart) { B.heart ??= G.rnd() < .7 ? 6 : 1.5; v = Math.max(v, base * .1 / (1 + y * .2)) * B.heart; } if (x.guardK && !x.done && !beats(G, s, x, x.heart && B.heart > 2 ? -.08 : .1)) continue; }
+  for (const x of G.nodes) if (x.seen[i] && x.id !== s.at && !R.crowded(G, s, x.id)) { let v = 0, y = null; if (x.world && x.taken < 0 && (!x.heart || G.heart)) { y = R.years(G, s, x.id); if (y == null) continue; if (x.world === HEART && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue; if (x.known[i]) { const g = gainOf(G, s, x.world, w, st); if (g.v <= base * (g.swap ? .05 : .01)) continue; const wait = Math.max(0, (R.priceOf(x.world, s) - s.energy) / Math.max(1, inc())); v = g.v * Math.min(1, (TIME.years - G.t - y) / 12) * 9 / (4 + Math.max(y, wait)); } else v = base * .2 * (R.free(s) ? 2 : 1) / (1.5 + y); if (x.heart) { B.heart ??= G.rnd() < .7 ? 6 : 1.5; v = Math.max(v, base * .1 / (1 + y * .2)) * B.heart; } if (x.guardK && !x.done && !beats(G, s, x, x.heart && B.heart > 2 ? -.08 : .1)) continue; }
     else if ((x.type === 'moon' || x.type === 'wreck') && !x.done) { y = R.years(G, s, x.id); if (y == null || y > 9) continue; v = (x.type === 'moon' ? base * .08 * (live(s).some((q) => !q.p.moon) ? 1 : 0) : x.gift * .3) * 3 / (1.5 + y); } else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * Math.min(1.5, st.war) / (2 + y); } else if (x.type === 'empty' || x.type === 'beacon' || x.done) { y = R.years(G, s, x.id); if (y == null || x.to.every((q) => G.nodes[q].seen[i])) continue; v = .5 / (1 + y); } if (v > 0) opts.push({ x, v: v * (.9 + G.rnd() * .2), y }); }
   // Or a fight
   if (G.t > 12 && hurt > .85) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) { const d = R.between(s, o), opens = gate?.side === o.side && B.heart > 2; if (d > (opens ? 160 : 75)) continue; /* whoever opens the gate is worth stopping */ const lead = Math.max(...G.sys.map((q) => q.score)), late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o, { dt: .16 }).margin + late * .1; if (m > (o.score === lead ? st.dare - .06 : st.dare) - (opens ? .12 : 0)) { const y = d / 9; opts.push({ hunt: o.side, v: (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) * (G.heart && G.nodes[0].taken < 0 && B.heart > 2 && (o.at === 0 || o.path.at(-1) === 0) ? (opens ? 5 : 1.8) : 1) / (1 + y * .5), y }); } }
-  if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
+  if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.bouts = (s.won ?? 0) + (s.lost ?? 0); B.goal = null; } } else { B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
 }
+// Since any two systems in range fight (Brian, 2026-12-28). After a fight on the way to somebody it thinks again about that chase; and the loser of a fight does not wait beside the winner for the truce to end.
+export function steady(G, B, s) { if (FIGHT.hold && s.hunt != null && (s.won ?? 0) + (s.lost ?? 0) !== B.bouts) R.send(G, s.side, null); }
+export function away(G, B, s) { const id = s.hunt == null ? R.retreat(G, s) : null; if (id == null || !R.send(G, s.side, id)) return false; B.goal = { id }; return true; }
 const sure = new WeakMap(); // how a fight for a place would go is worked out once every three years
 export function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; trials.n++; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
 const beats1 = (G, s, x) => trial(s, R.guardOf(G, x), { dt: .16 }).margin; // against the guards that stand there, or a stand-in of the same kind, made once a year for everybody
