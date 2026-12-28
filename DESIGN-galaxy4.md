@@ -603,25 +603,25 @@ From 400 games on 80 maps (numbers 1 to 80). The games are played by the compute
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 21% (1148) | 18% (747) | 23% (105) | -0.03 ±0.08 | no |
-| Energy | 60 | 21% (977) | 19% (854) | 18% (169) | -0.04 ±0.06 | no |
-| Food | 30 | 17% (1016) | 21% (864) | 41% (120) | +0.13 ±0.06 | yes |
-| Food | 60 | 16% (947) | 20% (688) | 29% (365) | +0.12 ±0.06 | yes |
-| Science | 30 | 18% (1003) | 21% (902) | 28% (95) | +0.08 ±0.06 | yes |
-| Science | 60 | 19% (1020) | 21% (836) | 22% (144) | +0.05 ±0.07 | no |
-| Prestige | 30 | 22% (1525) | 15% (444) | 13% (31) | -0.08 ±0.05 | yes |
-| Prestige | 60 | 22% (1049) | 18% (741) | 16% (210) | -0.05 ±0.07 | no |
+| Energy | 30 | 19% (1123) | 19% (766) | 30% (111) | +0.02 ±0.06 | no |
+| Energy | 60 | 20% (1060) | 21% (800) | 15% (140) | -0.04 ±0.05 | no |
+| Food | 30 | 17% (1070) | 22% (810) | 30% (120) | +0.10 ±0.05 | yes |
+| Food | 60 | 17% (996) | 22% (592) | 25% (412) | +0.10 ±0.05 | yes |
+| Science | 30 | 20% (964) | 20% (900) | 22% (136) | +0.01 ±0.05 | no |
+| Science | 60 | 20% (1012) | 21% (861) | 18% (127) | +0.02 ±0.05 | no |
+| Prestige | 30 | 21% (1504) | 18% (467) | 7% (29, too few) | -0.05 ±0.05 | no |
+| Prestige | 60 | 21% (995) | 20% (771) | 18% (234) | -0.02 ±0.05 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 49 | 45 | +0.5 ±0.7 points | 27 | +1 ±2 points | no |
-| Energy | 60 | 141 | 115 | 0.0 ±0.3 points | 92 | 0 ±2 points | no |
-| Food | 30 | 66 | 54 | +1.9 ±0.6 points | 36 | +7 ±2 points | yes |
-| Food | 60 | 165 | 126 | +0.4 ±0.2 points | 106 | +5 ±2 points | yes |
-| Science | 30 | 62 | 53 | +1.3 ±0.6 points | 40 | +6 ±3 points | yes |
-| Science | 60 | 141 | 117 | +0.4 ±0.2 points | 84 | +4 ±2 points | yes |
-| Prestige | 30 | 26 | 28 | +0.8 ±1.1 points | 23 | +2 ±3 points | no |
-| Prestige | 60 | 108 | 99 | +0.3 ±0.3 points | 82 | +3 ±3 points | yes |
+| Energy | 30 | 51 | 46 | +0.7 ±0.9 points | 29 | +2 ±3 points | no |
+| Energy | 60 | 139 | 114 | +0.2 ±0.3 points | 89 | +2 ±2 points | no |
+| Food | 30 | 63 | 53 | +1.2 ±0.7 points | 37 | +5 ±3 points | yes |
+| Food | 60 | 163 | 126 | +0.3 ±0.2 points | 114 | +4 ±2 points | yes |
+| Science | 30 | 55 | 55 | +0.4 ±0.5 points | 40 | +2 ±2 points | no |
+| Science | 60 | 128 | 119 | +0.1 ±0.2 points | 80 | +1 ±2 points | no |
+| Prestige | 30 | 28 | 28 | +0.3 ±1.0 points | 23 | +1 ±2 points | no |
+| Prestige | 60 | 119 | 103 | +0.3 ±0.2 points | 91 | +3 ±2 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -717,25 +717,25 @@ From 400 games on 80 maps (numbers 1 to 80). The games are played by the compute
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 20% (1019) | 19% (798) | 22% (183) | -0.02 ±0.06 | no |
-| Energy | 60 | 21% (843) | 20% (970) | 17% (187) | -0.03 ±0.05 | no |
-| Food | 30 | 15% (1083) | 24% (794) | 37% (123) | +0.15 ±0.06 | yes |
-| Food | 60 | 15% (975) | 22% (685) | 29% (340) | +0.15 ±0.06 | yes |
-| Science | 30 | 19% (998) | 22% (930) | 11% (72) | +0.04 ±0.06 | no |
-| Science | 60 | 19% (953) | 21% (909) | 17% (138) | +0.01 ±0.05 | no |
-| Prestige | 30 | 21% (1582) | 18% (395) | 13% (23, too few) | -0.07 ±0.06 | yes |
-| Prestige | 60 | 19% (1002) | 22% (790) | 17% (208) | 0.00 ±0.04 | no |
+| Energy | 30 | 21% (1012) | 19% (833) | 19% (155) | -0.01 ±0.04 | no |
+| Energy | 60 | 23% (890) | 18% (914) | 17% (196) | -0.04 ±0.05 | no |
+| Food | 30 | 18% (1108) | 22% (788) | 29% (104) | +0.10 ±0.07 | yes |
+| Food | 60 | 17% (1027) | 20% (606) | 27% (367) | +0.10 ±0.07 | yes |
+| Science | 30 | 19% (974) | 21% (843) | 24% (183) | +0.06 ±0.06 | yes |
+| Science | 60 | 19% (992) | 22% (850) | 18% (158) | +0.03 ±0.06 | no |
+| Prestige | 30 | 21% (1415) | 19% (548) | 5% (37) | -0.02 ±0.05 | no |
+| Prestige | 60 | 18% (887) | 22% (852) | 19% (261) | +0.03 ±0.05 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 54 | 48 | +0.9 ±0.8 points | 27 | +3 ±2 points | yes |
-| Energy | 60 | 163 | 117 | +0.4 ±0.2 points | 94 | +4 ±2 points | yes |
-| Food | 30 | 67 | 53 | +1.6 ±0.5 points | 37 | +6 ±2 points | yes |
-| Food | 60 | 183 | 127 | +0.4 ±0.2 points | 114 | +5 ±2 points | yes |
-| Science | 30 | 59 | 54 | +0.9 ±0.7 points | 37 | +4 ±3 points | yes |
-| Science | 60 | 138 | 123 | +0.1 ±0.2 points | 84 | +1 ±2 points | no |
-| Prestige | 30 | 28 | 28 | +0.4 ±0.9 points | 21 | +1 ±2 points | no |
-| Prestige | 60 | 134 | 102 | +0.4 ±0.2 points | 86 | +4 ±2 points | yes |
+| Energy | 30 | 53 | 47 | +0.9 ±0.5 points | 27 | +2 ±2 points | yes |
+| Energy | 60 | 148 | 115 | +0.3 ±0.2 points | 90 | +3 ±2 points | yes |
+| Food | 30 | 60 | 51 | +1.5 ±0.6 points | 35 | +5 ±2 points | yes |
+| Food | 60 | 164 | 126 | +0.3 ±0.2 points | 115 | +3 ±2 points | yes |
+| Science | 30 | 62 | 56 | +0.9 ±0.5 points | 41 | +4 ±2 points | yes |
+| Science | 60 | 137 | 122 | +0.3 ±0.3 points | 81 | +2 ±2 points | yes |
+| Prestige | 30 | 31 | 31 | +0.6 ±0.9 points | 24 | +2 ±2 points | no |
+| Prestige | 60 | 142 | 112 | +0.4 ±0.1 points | 96 | +4 ±1 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
