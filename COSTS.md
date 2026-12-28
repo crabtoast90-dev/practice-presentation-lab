@@ -1642,3 +1642,5 @@ date | service | what | credits | running credits
 **The spy splash art (2026-12-26):** $8.58 of its own $10 cap, 83 calls, none over $0.12: round one $6.83 ($0.51 comparing four picture models, $1.21 for the sheet of twelve, $5.11 for fixes), round two $1.75 (14 first pictures, 3 fixes). Three of round two's five spies were drawn free.
 
 **The spy game, one week (2026-12-27):** $3.28 of its own $12 cap, 51 calls, none over $0.12: people, places and objects $2.90, three pieces of music $0.30, twenty sounds $0.08.
+
+**Open galaxy 4, thirty more worlds (2026-12-28):** $17.91 of its own $25 cap, 112 calls, none over $0.35: 54 finished scenes, each a first picture (Nano Banana 3 Edit) and a clip of five seconds (MiniMax H3 Max Turbo). Drawn again once each: one picture and three clips.
