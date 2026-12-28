@@ -197,7 +197,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 ${head('Trait', 'Two', 'Four', 'Six')}
 ${Object.entries(SETS).map(([k, v]) => row(`**${(KINDS[k] ?? RES[k]).name}**`, ...v)).join('\n')}
 
-Planets that are dark do not count.
+Planets that are dark do not count. **In a fight the bonuses hold:** each system, raiders included, keeps from the first second to the last the ones it went in with, whichever planets fall. A world's own Unique rule still ends when that world is knocked out (Brian, 2026-12-28).
 
 ## 10. Moons
 
@@ -325,7 +325,7 @@ ${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, '
 - **The forecast.** Before any fight a trial is run three times: as things stand, and with either side hitting a third harder. Only what comes out the same three times is called certain; otherwise "It could go either way". It also says what hurts you most and what would answer it.
 - **After it,** you see who did how much damage, what else each planet put up, what fell first and why.
 
-**Strength** is one number for a whole system: all strikes, Armour, Mending and Health together, with everything planets do for each other. Higher is better, but the right element can beat a higher number.
+**Strength** is one number for a whole system: how strong an opponent it can just beat. It is found by trial fights against four fixed systems, each made stronger step by step until winning turns into losing, everybody at full Health; the four results are averaged. The same system always shows the same number, whoever looks. Of two systems from the same year within 2.5 times each other's Strength, the higher one wins at least nine fights in ten; when the two numbers are close, either may win. The rivals use the same number for the systems that exist, and a quick estimate of it for worlds they are only thinking about.
 
 ## 20. Prestige at stake
 

@@ -1,6 +1,6 @@
 // Strength: how strong an opponent a system can just beat (Brian, 2026-12-28: "I think measuring by trial fights makes sense"). No picture in here.
 // It fights copies of four fixed systems (ladder.js), each made stronger rung by rung, and the number is the rung where winning turns into losing, the four averaged. Everybody at full Health; planets that are dark stay dark. The same system always gets the same number, whoever asks.
-// might(sys) measures, about a dozen trial fights, and remembers. guess(sys) is the sum on paper, corrected by what measuring taught it (FIT): for weighing up what somebody might do, hundreds of times in a thought.
+// might(sys) measures, about eighteen trial fights, and remembers. guess(sys) is the sum on paper, corrected by what measuring taught it (FIT): for weighing up what somebody might do, hundreds of times in a thought.
 import { copy, live, paper, planet, read, trial, worldOf } from './core.js';
 import { FIT, LADDER, RUNG, SCALE } from './ladder.js';
 
