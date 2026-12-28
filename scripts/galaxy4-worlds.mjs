@@ -17,7 +17,7 @@ if (!isMainThread) {
       const T = each((s) => core.read(s).tot), t = G.t; R.tick(G, .05); const dt = G.t - t; each((s, i) => { const k = dt * (1 + R.boost(G, s)); o.glory[i] += T[i].prestige * k; if (G.t <= 20) for (const r in o.made[i]) o.made[i][r] += T[i][r] * (r === 'food' ? dt : k); });
       for (const b of br) B.think(G, b);
       for (const e of G.news) if (e.k === 'took' && e.id !== HEART) { o.took.push([e.id, e.side, +e.t.toFixed(1)]); if (byId[e.id].rarity === 'rare') o.rare[e.side] ??= +e.t.toFixed(1); } G.news.length = 0;
-      for (const [y, k] of [[45, 'm45'], [60, 'm60'], [78, 'm78']]) if (!o[k] && G.t >= y) { o[k] = each((s) => Math.round(core.might(s))); o['f' + y] = each((s) => core.read(s).n.prestige); o['s' + y] = each((s) => Math.round(s.score)); o['h' + y] = each((s) => core.live(s).map((x) => x.p.id)); }
+      for (const [y, k] of [[45, 'm45'], [60, 'm60'], [78, 'm78']]) if (!o[k] && G.t >= y) { o[k] = each((s) => Math.round(R.might(s))); o['f' + y] = each((s) => core.read(s).n.prestige); o['s' + y] = each((s) => Math.round(s.score)); o['h' + y] = each((s) => core.live(s).map((x) => x.p.id)); }
     }
     o.win = R.final(G)[0].side; o.score = each((s) => Math.round(s.score)); o.glory = o.glory.map(Math.round); o.end = each((s) => core.live(s).map((x) => x.p.id)); for (const m of o.made) for (const r in m) m[r] = +m[r].toFixed(1); return o;
   };

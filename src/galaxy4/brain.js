@@ -1,7 +1,8 @@
 // Plays a side: the four rivals, and the automatic players of the balance runs. One plan at a time, thought over a few times a year.
 import { BUILD, CALL, CALLINGS, TIME } from './data.js';
 import { byId, HEART } from './worlds.js';
-import { live, might, planet, read, trial } from './core.js';
+import { live, planet, read, trial } from './core.js';
+import { guess, lately } from './strength.js';
 import * as R from './game.js';
 import { ponder } from './wits.js';
 
@@ -13,8 +14,10 @@ export const ALL = ['commons', 'swap', 'early', 'heart', 'late', 'awake'];
 export function makeBrain(side, style) { return { side, next: .3 + side * .13, st: { war: 1, mix: false, kin: 1.8, dare: .12, still: null, ...style } }; }
 export const WANT = { energy: [1.5, -1.35], food: [1.55, -1.6], science: [1.25, -1.15], prestige: [.7, 1.5], might: [.5, 1.1] };
 export const want = (G, st) => { const k = G.t / TIME.years, w = {}; for (const [q, [a, b]] of Object.entries(WANT)) w[q] = Math.max(.06, a + b * k); w.might *= st.war; return w; };
-export function value(sys, w) { const T = read(sys).tot; return T.energy * w.energy + T.food * w.food + T.science * w.science + T.prestige * w.prestige + 4 * Math.pow(might(sys), .62) * w.might; }
-export const as = (s, rings, more = {}) => ({ side: s.side, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, ...more });
+export function value(sys, w) { const T = read(sys).tot; return T.energy * w.energy + T.food * w.food + T.science * w.science + T.prestige * w.prestige + 4 * Math.pow(weigh(sys), .62) * w.might; }
+// Strength of what a rival has not got yet (another world, order, building or technology). Hundreds of these come up in one thought, far too many to fight out, so it takes the guess, corrected by how far the guess is off for the system it has now (gauge: measured once a year, lately in strength.js). Before it gives up a world for Strength, a trial fight against its old self still has to say yes (better in wits.js).
+export const weigh = (sys) => guess(sys) * (sys.gauge ?? 1);
+export const as = (s, rings, more = {}) => ({ side: s.side, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, gauge: s.gauge, ...more });
 export const SUITS = { energy: 'market', food: 'granary', science: 'academy', prestige: 'court' };
 export function bestCall(s, w, luck = 1) { if (s.build && luck < .45) return SUITS[s.build.res]; if (s.build && luck < .7) return w.might > .6 ? 'arms' : 'shield';  let best = null; for (const k of Object.keys(CALLINGS)) { const v = value(as(s, s.rings, { call: { k, lv: 2 } }), w); if (!best || v > best.v) best = { v, k }; } return best.k; } // judged by its second level, because it is for good
 const liking = (st, b, id) => { if (st.mix || !b) return 1; const w = byId[id]; return (w.kinds.includes(b.el) ? st.kin : 1 / Math.sqrt(st.kin)) * (w.res.includes(b.res) ? st.kin : 1 / Math.sqrt(st.kin)); };
@@ -28,7 +31,7 @@ export function bestTech(s, w, kind) { let best = null; const base = value(s, w)
 // By Brian's rules a thought is spread over a few steps of the clock, one trial fight or so in each, so that the picture never waits for it (st.whole: in one go). A fight in between ends it: nothing it was weighing up is true any more.
 const open = new WeakMap(); export const trials = { n: 0 };
 export function think(G, B) {
-  if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5 || G.stats.fights.length !== run.fights)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true);
+  if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5 || G.stats.fights.length !== run.fights)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true); lately(G, G.sys[B.side]);
   try { if (!B.st.rules) return mull(G, B); run ??= { t: G.t, fights: G.stats.fights.length, go: ponder(G, B) }; let r; do { trials.n = 0; r = run.go.next(); } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run); } finally { R.thinking(false); }
 }
 function mull(G, B) {
@@ -52,10 +55,10 @@ function mull(G, B) {
   for (const x of G.nodes) if (x.seen[i] && x.id !== s.at) { let v = 0, y = null; if (x.world && x.taken < 0 && (!x.heart || G.heart)) { y = R.years(G, s, x.id); if (y == null) continue; if (x.world === HEART && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue; if (x.known[i]) { const g = gainOf(G, s, x.world, w, st); if (g.v <= base * (g.swap ? .05 : .01)) continue; const wait = Math.max(0, (R.priceOf(x.world, s) - s.energy) / Math.max(1, inc())); v = g.v * Math.min(1, (TIME.years - G.t - y) / 12) * 9 / (4 + Math.max(y, wait)); } else v = base * .2 * (R.free(s) ? 2 : 1) / (1.5 + y); if (x.heart) { B.heart ??= G.rnd() < .7 ? 6 : 1.5; v = Math.max(v, base * .1 / (1 + y * .2)) * B.heart; } if (x.guardK && !x.done && !beats(G, s, x, x.heart && B.heart > 2 ? -.08 : .1)) continue; }
     else if ((x.type === 'moon' || x.type === 'wreck') && !x.done) { y = R.years(G, s, x.id); if (y == null || y > 9) continue; v = (x.type === 'moon' ? base * .08 * (live(s).some((q) => !q.p.moon) ? 1 : 0) : x.gift * .3) * 3 / (1.5 + y); } else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * Math.min(1.5, st.war) / (2 + y); } else if (x.type === 'empty' || x.type === 'beacon' || x.done) { y = R.years(G, s, x.id); if (y == null || x.to.every((q) => G.nodes[q].seen[i])) continue; v = .5 / (1 + y); } if (v > 0) opts.push({ x, v: v * (.9 + G.rnd() * .2), y }); }
   // Or a fight
-  if (G.t > 12 && hurt > .85) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) { const d = R.between(s, o), opens = gate?.side === o.side && B.heart > 2; if (d > (opens ? 160 : 75)) continue; /* whoever opens the gate is worth stopping */ const lead = Math.max(...G.sys.map((q) => q.score)), late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o, { dt: .16 }).margin + late * .1; if (m > (o.score === lead ? st.dare - .06 : st.dare) - (opens ? .12 : 0)) { const y = d / 9; opts.push({ hunt: o.side, v: (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) * (G.heart && G.nodes[0].taken < 0 && B.heart > 2 && (o.at === 0 || o.path.at(-1) === 0) ? (opens ? 5 : 1.8) : 1) / (1 + y * .5), y }); } }
+  if (G.t > 12 && hurt > .85) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) { const d = R.between(s, o), opens = gate?.side === o.side && B.heart > 2; if (d > (opens ? 160 : 75)) continue; /* whoever opens the gate is worth stopping */ const lead = Math.max(...G.sys.map((q) => q.score)), late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o).margin + late * .1; if (m > (o.score === lead ? st.dare - .06 : st.dare) - (opens ? .12 : 0)) { const y = d / 9; opts.push({ hunt: o.side, v: (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) * (G.heart && G.nodes[0].taken < 0 && B.heart > 2 && (o.at === 0 || o.path.at(-1) === 0) ? (opens ? 5 : 1.8) : 1) / (1 + y * .5), y }); } }
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
 }
 const sure = new WeakMap(); // how a fight for a place would go is worked out once every three years
 export function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; trials.n++; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
-const beats1 = (G, s, x) => trial(s, R.guardOf(G, x), { dt: .16 }).margin; // against the guards that stand there, or a stand-in of the same kind, made once a year for everybody
+const beats1 = (G, s, x) => trial(s, R.guardOf(G, x)).margin; // against the guards that stand there, or a stand-in of the same kind, made once a year for everybody
 export { planet };

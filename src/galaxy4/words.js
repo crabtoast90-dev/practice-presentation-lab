@@ -40,7 +40,7 @@ export const KEYS = {
   surge: ['Rally', 'surge', 'All your planets turn, and so strike, this much faster for each of them that has gone dark. Only while this planet is still lit.'],
   rage: ['Rage', 'rage', 'The more it is hurt, the harder it strikes: up to this much, just before it goes dark.'],
   health: ['Health', 'wall', 'How much a planet can take before it goes dark. In a fight, Armour is used up first. Late in the game strikes outgrow Health, so in a fight the Health on both sides counts several times over; the fight tells you how many. It comes back by itself between fights.'],
-  strength: ['Strength', 'might', 'Your whole system in a fight, as one number: what all your strikes, Armour, Mending and Health come to together. Higher is better, but the right element can beat a higher number.'],
+  strength: ['Strength', 'might', 'Your whole system in a fight, as one number: how strong an opponent it can just beat, found by trial fights at full Health. Between two systems of about the same Strength either may win; the forecast on a card plays the very fight.'],
   beside: ['Beside', null, 'The next planet inward and the next one outward. Free rings in between do not matter.'],
   home: ['At home', null, `On a ring of its own climate, hot, mild or cold, a planet earns ${Math.round(HOME * 100)}% more. Terraforming adds to that.`],
 };

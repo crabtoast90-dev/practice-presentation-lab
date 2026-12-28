@@ -17,10 +17,10 @@ if (!isMainThread) {
       R.tick(G, .05); if (!fair) for (const s of G.sys) s.ease = pay[kind[s.side]].ease; for (const b of br) B.think(G, b);
       for (const e of G.news) { if (e.k === 'took' && e.id === 'cynosure' && !o.heart) o.heart = { side: e.side, t: e.t }; } G.news.length = 0;
       if (G.t >= 50 && G.t < 70 && G.nodes[0].taken < 0) for (const s of G.sys) if ((s.at === 0 || s.path.at(-1) === 0 || (s.leg?.b === 0 && !s.path.length)) && !o.goers.includes(s.side)) o.goers.push(s.side);
-      if (y === 0 && G.t >= 56) { y = 1; o.might = G.sys.map((s) => C.might(s)); }
+      if (y === 0 && G.t >= 56) { y = 1; o.might = G.sys.map((s) => R.might(s)); }
       if (y === 1 && G.t >= 60) { y = 2; o.at60 = G.sys.map((s) => s.score); o.commons = G.sys.map((s) => C.live(s).filter((x) => byId[x.p.id].rarity === 'common').length); o.legends = G.sys.map((s) => C.live(s).filter((x) => byId[x.p.id].rarity === 'legendary').length); o.e60 = G.sys.map((s) => s.energy); }
     }
-    o.win = R.final(G)[0].side; o.score = G.sys.map((s) => Math.round(s.score)); o.energy = G.sys.map((s) => Math.round(s.energy)); o.m90 = G.sys.map((s) => C.might(s)); o.won = G.sys.map((s) => s.won); o.lost = G.sys.map((s) => s.lost); o.commons90 = G.sys.map((s) => C.live(s).filter((x) => byId[x.p.id].rarity === 'common').length); return o;
+    o.win = R.final(G)[0].side; o.score = G.sys.map((s) => Math.round(s.score)); o.energy = G.sys.map((s) => Math.round(s.energy)); o.m90 = G.sys.map((s) => R.might(s)); o.won = G.sys.map((s) => s.won); o.lost = G.sys.map((s) => s.lost); o.commons90 = G.sys.map((s) => C.live(s).filter((x) => byId[x.p.id].rarity === 'common').length); return o;
   };
   parentPort.on('message', (n) => parentPort.postMessage(play(n))); parentPort.postMessage(null);
 } else {
