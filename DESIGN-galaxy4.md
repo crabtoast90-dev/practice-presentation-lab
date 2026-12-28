@@ -597,6 +597,40 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 | 75 | 228 | 247 | 210 | 213 | 11214 | 6.0 | 11 | 16 | 16 | 1751 |
 | 89 | 274 | 312 | 245 | 264 | 18171 | 6.0 | 11 | 17 | 19 | 4181 |
 
+#### What each resource is worth
+
+From 400 games on 80 maps (numbers 1 to 80). The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+
+| Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
+|---|---|---|---|---|---|---|
+| Energy | 30 | 21% (1148) | 18% (747) | 23% (105) | -0.03 ±0.08 | no |
+| Energy | 60 | 21% (977) | 19% (854) | 18% (169) | -0.04 ±0.06 | no |
+| Food | 30 | 17% (1016) | 21% (864) | 41% (120) | +0.13 ±0.06 | yes |
+| Food | 60 | 16% (947) | 20% (688) | 29% (365) | +0.12 ±0.06 | yes |
+| Science | 30 | 18% (1003) | 21% (902) | 28% (95) | +0.08 ±0.06 | yes |
+| Science | 60 | 19% (1020) | 21% (836) | 22% (144) | +0.05 ±0.07 | no |
+| Prestige | 30 | 22% (1525) | 15% (444) | 13% (31) | -0.08 ±0.05 | yes |
+| Prestige | 60 | 22% (1049) | 18% (741) | 16% (210) | -0.05 ±0.07 | no |
+
+| Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
+|---|---|---|---|---|---|---|---|
+| Energy | 30 | 49 | 45 | +0.5 ±0.7 points | 27 | +1 ±2 points | no |
+| Energy | 60 | 141 | 115 | 0.0 ±0.3 points | 92 | 0 ±2 points | no |
+| Food | 30 | 66 | 54 | +1.9 ±0.6 points | 36 | +7 ±2 points | yes |
+| Food | 60 | 165 | 126 | +0.4 ±0.2 points | 106 | +5 ±2 points | yes |
+| Science | 30 | 62 | 53 | +1.3 ±0.6 points | 40 | +6 ±3 points | yes |
+| Science | 60 | 141 | 117 | +0.4 ±0.2 points | 84 | +4 ±2 points | yes |
+| Prestige | 30 | 26 | 28 | +0.8 ±1.1 points | 23 | +2 ±3 points | no |
+| Prestige | 60 | 108 | 99 | +0.3 ±0.3 points | 82 | +3 ±3 points | yes |
+
+How the numbers were reached:
+- **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
+- **Earned a year:** what planets, capital and technologies bring in, with every planet awake. Fights, comets and wrecks are left out, and so is the bonus a rival gets from the difficulty, so its extra earnings are not read as worth.
+- **Ten more a year:** how many points of chance out of a hundred go with ten more of it, while the other three stay as they are, comparing only systems of the same game. Ten is much in year 30 and little in year 60, so "the usual gap" says how far apart the systems of one game typically are, and what that much more goes with. Prestige is the score itself, so part of its number is no surprise.
+- **Sure:** the margin (±) is where 95 of 100 redraws of the maps fall; "no" means that the number could be nothing but chance. Going together is not the same as causing: a system that is winning also has the Energy for more worlds.
+
+How often each planet wins: the same place in `BALANCE-galaxy4.md`.
+
 ### The Large map
 
 Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
@@ -676,6 +710,40 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 | 60 | 135 | 148 | 130 | 108 | 1279 | 5.9 | 8 | 14 | 13 | 806 |
 | 75 | 194 | 211 | 203 | 209 | 11202 | 6.0 | 10 | 16 | 16 | 1513 |
 | 89 | 236 | 262 | 252 | 279 | 22663 | 6.0 | 11 | 17 | 18 | 3183 |
+
+#### What each resource is worth
+
+From 400 games on 80 maps (numbers 1 to 80). The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+
+| Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
+|---|---|---|---|---|---|---|
+| Energy | 30 | 20% (1019) | 19% (798) | 22% (183) | -0.02 ±0.06 | no |
+| Energy | 60 | 21% (843) | 20% (970) | 17% (187) | -0.03 ±0.05 | no |
+| Food | 30 | 15% (1083) | 24% (794) | 37% (123) | +0.15 ±0.06 | yes |
+| Food | 60 | 15% (975) | 22% (685) | 29% (340) | +0.15 ±0.06 | yes |
+| Science | 30 | 19% (998) | 22% (930) | 11% (72) | +0.04 ±0.06 | no |
+| Science | 60 | 19% (953) | 21% (909) | 17% (138) | +0.01 ±0.05 | no |
+| Prestige | 30 | 21% (1582) | 18% (395) | 13% (23, too few) | -0.07 ±0.06 | yes |
+| Prestige | 60 | 19% (1002) | 22% (790) | 17% (208) | 0.00 ±0.04 | no |
+
+| Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
+|---|---|---|---|---|---|---|---|
+| Energy | 30 | 54 | 48 | +0.9 ±0.8 points | 27 | +3 ±2 points | yes |
+| Energy | 60 | 163 | 117 | +0.4 ±0.2 points | 94 | +4 ±2 points | yes |
+| Food | 30 | 67 | 53 | +1.6 ±0.5 points | 37 | +6 ±2 points | yes |
+| Food | 60 | 183 | 127 | +0.4 ±0.2 points | 114 | +5 ±2 points | yes |
+| Science | 30 | 59 | 54 | +0.9 ±0.7 points | 37 | +4 ±3 points | yes |
+| Science | 60 | 138 | 123 | +0.1 ±0.2 points | 84 | +1 ±2 points | no |
+| Prestige | 30 | 28 | 28 | +0.4 ±0.9 points | 21 | +1 ±2 points | no |
+| Prestige | 60 | 134 | 102 | +0.4 ±0.2 points | 86 | +4 ±2 points | yes |
+
+How the numbers were reached:
+- **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
+- **Earned a year:** what planets, capital and technologies bring in, with every planet awake. Fights, comets and wrecks are left out, and so is the bonus a rival gets from the difficulty, so its extra earnings are not read as worth.
+- **Ten more a year:** how many points of chance out of a hundred go with ten more of it, while the other three stay as they are, comparing only systems of the same game. Ten is much in year 30 and little in year 60, so "the usual gap" says how far apart the systems of one game typically are, and what that much more goes with. Prestige is the score itself, so part of its number is no surprise.
+- **Sure:** the margin (±) is where 95 of 100 redraws of the maps fall; "no" means that the number could be nothing but chance. Going together is not the same as causing: a system that is winning also has the Energy for more worlds.
+
+How often each planet wins: the same place in `BALANCE-galaxy4.md`.
 
 ## 28. Weak spots and open questions
 
