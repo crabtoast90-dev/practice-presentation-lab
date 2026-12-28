@@ -331,7 +331,7 @@ Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-meeting-fights/`. SHA
 - [x] **M3. Told beforehand:** the card of a place, orders on the map, a system coming near; going round rivals you would lose to.
 - [x] **M4. Small changes:** story lines out of reveals, the text under a set bonus gone, comets times three.
 - [x] **M5. The rivals** keep clear of those they would lose to and use the truce to get away.
-- [ ] **M6. Measured** in three states on the same maps.
+- [x] **M6. Measured** in three states on the same 164 maps for each setting. Fights fell (10.7 a game among equals on Large, under the line of 12).
 - [ ] Brian plays one game: fun score, and did any fight take him by surprise?
 
 ## Open galaxy 4, sets that hold and Strength by trial fights (Brian, 2026-12-28)
