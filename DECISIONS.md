@@ -574,6 +574,12 @@ Brian: "Lets make some more planets/clips, using the fal model we know is safe t
 - Models *(Claude, from fal's pages)*: clips by MiniMax H3 Max Turbo, first pictures by Nano Banana 3 Edit; both pages carry fal's "Commercial use" label (seen 2026-12-27 and 2026-12-28). Muse Video 2 is left out until fal confirms it.
 - Brian, 2026-12-28, shown that kickoff: "I want some more commons as well". Twelve common worlds added to it *(the number is my call)*, one clip each, made after the rare and legendary ones; the cap goes to $25. Among them at least three of Water and at least four that earn Energy, the two things the 74 common worlds are thinnest in.
 
+### Two systems in range always fight (Brian, 2026-12-28, in the design room)
+Brian: "Sometimes I pass by an enemy player and don't fight them even though both our planets are active and we haven't fought recently. I have to choose to face them to trigger the fight. Two players in range of each other should always fight unless inelligible."
+- What the game does today *(Claude, from the code)*: two systems fight only when one of them is chasing the other and comes near; two that pass never fight. Raiders come at anyone in range. A pair may not fight for six years after they fought, while every planet of one is dark, or while another fight runs. So this is a rule he is changing, not a fault.
+- Not built. Kickoff: KellyNToast1, `prototypes/2026-12-28-open-galaxy-meeting-fights/`. In it *(my calls, his to change)*: one range for everybody, starting from the distance at which a chaser gets its fight today; a route that leads past a system says so before he confirms; his system goes round a rival it would lose to, as it does round raiders, unless he flies at them on purpose; the rivals keep clear of systems they would lose to.
+- To watch *(my read)*: Strength will decide more, and his best systems are already far stronger than a rival's; a weak system that cannot get away could be beaten every six years by the same neighbour. The session measures both and is told not to tune around them.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
