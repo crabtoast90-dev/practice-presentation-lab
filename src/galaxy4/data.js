@@ -86,7 +86,8 @@ export const BUILDS = {
   heat: 'Goes through armour. Hit hard and fast before it adds up.', cold: 'Harder to hurt the longer it lasts. Burn goes straight through it.', water: 'It outlasts you. A few big blows beat it, small ones do not.', light: 'One charged planet does most of the work. Put that one out.', shadow: 'Many strikes, each of them small. Armour holds against it.',
 };
 
-export const ONES = { trophy: .06, crown: .3, thorn: .3, phoenix: .6, bloom: 8 };   // the unique traits of the worlds added for variety: Strike for every fight won, the share of the others' Strike your outermost planet gets, the share of damage thrown back, the Health a planet returns with, and what every birth brings
+export const ONES = { trophy: .06, crown: .3, thorn: .3, phoenix: .6, bloom: 8,
+  temper: .05, haven: 2, renown: .05, swell: .03, winters: [.015, .6], tribute: .35 };   // the unique traits of the worlds added for variety: Strike for every fight won, the share of the others' Strike your outermost planet gets, the share of damage thrown back, the Health a planet returns with, and what every birth brings. Of 2026-12-28, each of which adds to the others and never multiplies: Strike for each Fire and each Ice planet, how many times each person counts for Health, Strike for each Prestige planet, earnings for each technology, Strike for each year a planet is yours and the most of it, and the share of a planet's Prestige it also earns in Energy and Science
 
 // How the rivals of Tough and Fierce think (wits.js).
 export const WITS = {

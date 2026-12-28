@@ -74,3 +74,10 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Brian played it:** fun 4.8, "Legendary pricing felt reasonable". The game after that he came second: "Fierce on Large feels like it's in a good spot, I'm getting legitimately challenged now".
 - **No clue about a world in dust** (his bug report, rules number 3): `clue` in `game.js` refuses a place with `dust`, beacons skip it, and a rumour that found nothing else to speak of waits in `G.owed` until a cloud clears. The check tries it in part `sizes`. To compare Large with an older copy, expect differences from here on; Standard is the same.
 - The example page of a log was made with rules number 1 and still says so; made again now, it would leave out the comparison with a rival.
+
+## Thirty more worlds (session of Dec 28, 2026, kickoff 29)
+
+- **What:** twelve rare, six legendary, twelve common worlds in both pools. The counts a map holds are unchanged. Traits in `worlds.js` under "Thirty more on 2026-12-28", one line a world, so a changed trait costs one line and no clip. The six new unique rules: numbers last in `ONES` (`data.js`), wording in `RULES` (`words.js`), effect in `read()` and `sources()` (`core.js`), what it would do for you today in `helps` (`main.js`). Each adds to the others in the same sum and multiplies nothing.
+- **Globes:** `hybrids-5.js`, two older surfaces in new colours: `tone` gives each its colour, how much of it and how bright (`toned` in `tools/galaxy4/blend.py`).
+- **Pictures and clips:** `tools/galaxy4/shots-5.py` (words) and `gen-5.py` (paid calls, only the two models Brian allowed, own ledger `hero/galaxy4/calls-worlds.jsonl`). The masters are not in the repository; the clips are in planet-clips.
+- **Measuring:** `scripts/galaxy4-worlds.mjs` (whole games before and after, how often each world is taken, `--meet`), `scripts/galaxy4-peak.mjs` (the strongest six planets anybody could put together, seconds). Proof that nothing else changed on Standard: `scripts/galaxy4-same.mjs --old=<copy> --without=new`.
