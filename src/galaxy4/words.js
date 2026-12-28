@@ -83,8 +83,8 @@ export function power(t) {
   return { color: KINDS[t.el[0]].color, list: [[icon('strike', '#ff8f7a'), tidy(hit), key('strike')], ...powersOf(t).map(({ k, v }) => [icon(k, FORCE), v, key(k), '% ']), ...t.el.map((k) => [icon(k, KINDS[k].color), V[k] == null ? null : tidy(V[k]), key(SHOW[k])]), ...(t.hull ? [[icon('wall', '#c6d0e4'), Math.round(t.hull * 100), key('health'), '% more ']] : [])], more: [...powersOf(t).map(({ told }) => told.replace(/^./, (c) => c.toUpperCase())), ...(m ? [m[1]] : [])].join('. '), ratio: t.pow / COMMON.war };
 }
 export const emblem = (t) => (t.type === 'one' ? '<svg viewBox="0 0 100 100"><path d="M50 4 61 36 95 37 68 57 78 90 50 70 22 90 32 57 5 37 39 36Z" fill="currentColor"/></svg>' : (t.type === 'eco' ? Object.keys(t.earn).map((k) => icon(k, COLORS[k])) : t.el.map((k) => icon(k, KINDS[k].color))).slice(0, 5).join(''));
-// One order wherever a world's traits are listed (Brian, 2026-12-28): what it earns, how it fights, its Unique. Never list w.traits itself: that is the order of the reveal, the rarest last.
-export const ORDER = ['eco', 'war', 'one'], listed = (w) => w.traits.slice().sort((a, b) => ORDER.indexOf(a[2].type) - ORDER.indexOf(b[2].type));
+// One order wherever a world's traits are listed (Brian, 2026-12-28): its Unique, what it earns, how it fights. Never list w.traits itself: that is the order of the reveal, the rarest last.
+export const ORDER = ['one', 'eco', 'war'], listed = (w) => w.traits.slice().sort((a, b) => ORDER.indexOf(a[2].type) - ORDER.indexOf(b[2].type));
 export const traitTag = (t) => (t.type === 'one' ? '<b class="tt one">Unique</b>' : t.type === 'eco' ? `<b class="tt eco">Earns${t.rare ? ', rare' : ''}</b>` : `<b class="tt war">Fights${t.rare ? ', rare' : ''}</b>`);
 export const traitWords = (w, i) => traitLine(w.traits[i][2]);
 // What a trait does besides its plain numbers: the part that makes a rare one rare.

@@ -313,6 +313,6 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 ## Open galaxy 4, a world's card at a glance (Brian, 2026-12-28)
 Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-world-cards/`. SHARED within the game: `main.js`, `words.js`, `reveal.js`, `style.css` of `src/galaxy4/`.
 - [x] **W1. The card** shows name, every trait and the one thing to do without scrolling, on a phone and in a small window; the same card on the map, with you and with a rival.
-- [x] **W2. One order for traits** everywhere: earns, fights, Unique. Shown both ways to Brian (`?unique=first`).
+- [x] **W2. One order for traits** everywhere: Unique, earns, fights. Brian saw both ways and put the Unique first.
 - [x] **W3. The check** opens every world's card (`--part=cards`).
-- [ ] Look score for the new card, and Brian's word on the Unique first or third.
+- [ ] Look score for the new card.
