@@ -375,6 +375,10 @@ Probes are fast, free and cannot be lost. They look; they take nothing and never
 - Your system flies along the lanes, at once when told, several stops in a row if you like. Passing a moon, a wreck or a comet is enough to take it.
 - It flies **straight through raiders it would beat** in a trial fight and goes round those it would lose to. A detour of more than a year is announced.
 - **Chasing** a rival or a band of raiders: your system then flies 30% faster than the quicker of the two, so it always catches up, and works out where to meet them. The fight starts as soon as it is near.
+- **Any two systems that come within range of each other fight,** whoever they are and whether or not either is chasing (Brian, 2026-12-28). The range is 7.5 for everybody, about half of the shortest lane; raiders keep theirs, 5. Three exceptions: the two fought each other in the last 6 years; every planet of one is dark; another fight is running, and then theirs begins when it ends if they are still in range.
+- **You always know beforehand.** A place whose way leads past a system says on its card whom you meet, when, and how the fight should go, and you confirm there. The same before a chase and before another stop on a list. A system whose way will cross yours stops the years about 1.2 years before.
+- Your system goes round a rival it would lose to, as it does round raiders, and says so. A chase does not: it takes the straight way.
+- **A chase lasts** until it brings the fight. It goes on after a fight with somebody else that you win. If it ends without its fight, the page says why: all their planets dark, or you lost a fight on the way.
 - After a fight the two who fought leave each other alone for 6 years, and cannot start a chase on each other. Nobody else is bound by that.
 - **Known problem, left alone for now:** chasing somebody is the fastest way to cross the map. Three solutions are in `IDEAS.md`.
 
@@ -440,6 +444,7 @@ What both do, about three times a year:
 - What a resource is worth to them shifts over the game: Energy, Food and Science early, Prestige and strength late.
 - They try out every planet, ring, building, technology and calling in their head and take the best for its price.
 - They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight and the Prestige they would win.
+- They do not fly to a place where a system stands, or is about to stand, that they would lose to, and go round one on the way. They do not shy from one they would beat. They judge that by the same trial fight as a hunt. After losing they use the truce to get out of range.
 - From year 58 on they would rather bring the leader down than fight each other. If that is you, the game says so.
 
 What only Tough and Fierce do:

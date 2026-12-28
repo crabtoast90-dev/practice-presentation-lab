@@ -57,7 +57,7 @@ function mull(G, B) {
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.bouts = (s.won ?? 0) + (s.lost ?? 0); B.goal = null; } } else { B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
 }
 // Since any two systems in range fight (Brian, 2026-12-28). After a fight on the way to somebody it thinks again about that chase; and the loser of a fight does not wait beside the winner for the truce to end.
-export function steady(G, B, s) { if (FIGHT.hold && s.hunt != null && (s.won ?? 0) + (s.lost ?? 0) !== B.bouts) R.send(G, s.side, null); }
+export function steady(G, B, s) { if (FIGHT.hold && s.hunt != null && B.bouts != null && (s.won ?? 0) + (s.lost ?? 0) !== B.bouts) R.send(G, s.side, null); }
 export function away(G, B, s) { const id = s.hunt == null ? R.retreat(G, s) : null; if (id == null || !R.send(G, s.side, id)) return false; B.goal = { id }; return true; }
 const sure = new WeakMap(); // how a fight for a place would go is worked out once every three years
 export function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; trials.n++; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
