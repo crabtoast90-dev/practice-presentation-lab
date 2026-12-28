@@ -19,7 +19,7 @@ const NEAR = 2; // how many rungs away the stretching of the fight (square) is s
 const far = (m) => (m > .95 ? 8 : m > .85 ? 4 : m > .75 ? 3 : m > .6 ? 2 : 1); // about how many rungs lie between a win with so much Health to spare and a draw
 export function* measureRun(sys) {
   const me = copy(sys); me.bare = true; me.year = 100; for (const p of me.rings) if (p) p.took = 100 - ageOf(sys, p); whole(me); if (!read(me).on.length) return 0;
-  let sum = 0, off = 0; const g = Math.log(Math.max(1, guess(sys)));
+  let sum = 0, off = 0; const g = Math.log(Math.max(1, paper(me))); // where the search starts: from the copy, and from nothing that does not count in a fight, so that the same system always takes the same way to its number
   for (let j = 0; j < LADDER.length; j++) {
     let n = Math.round(((g - SCALE.at) / SCALE.by + off) / RUNG), thick = null, was = 0, up = null, down = null; // up: the highest rung beaten and by how much; down: the lowest that beat it
     while (!up || !down || down[0] - up[0] > 1) {
@@ -42,5 +42,6 @@ export function work(ms) { const end = performance.now() + ms; while (jobs.size 
 
 // ---- The guess
 // What a system has that the sum on paper misjudges: sets of the elements, rules of single worlds, technologies and buildings that matter in a fight, how many planets it has.
-export function traits(I) { const o = [], n = I.on.length; for (const k of ['heat', 'cold', 'water', 'light', 'shadow']) { if (I.sets[k]) o.push([k + I.sets[k], 1]); if (I.n[k]) o.push([k, I.n[k] / n]); } for (const k in I.rule) o.push(['rule ' + k, 1]); for (const k in I.T) if (typeof I.T[k] === 'number' && I.T[k]) o.push(['tech ' + k, 1]); for (const x of I.on) { for (const k in x.w.war) if (typeof x.w.war[k] === 'number' && k !== 'pow') o.push(['war ' + k, 1 / n]); if (x.p.b) o.push([`b ${x.p.b}${x.p.great ? '!' : ''}`, 1 / n]); } if (I.sets.heat > 2 && I.rule.steam) o.push(['heat3 steam', 1]); if (I.sets.cold > 1 && I.T.ram) o.push(['cold2 ram', 1]); o.push(['planets' + n, 1]); return o; }
+const FIGHTS = ['strike', 'hull', 'burn', 'armour', 'ram', 'mend', 'charge', 'echo', 'chorus', 'spin', 'ambush', 'dawn', 'plated', 'jump', 'flood']; // what technologies add to a fight
+export function traits(I) { const o = [], n = I.on.length; for (const k of ['heat', 'cold', 'water', 'light', 'shadow']) { if (I.sets[k]) o.push([k + I.sets[k], 1]); if (I.n[k]) o.push([k, I.n[k] / n]); } for (const k in I.rule) o.push(['rule ' + k, 1]); for (const k of FIGHTS) if (typeof I.T[k] === 'number' && I.T[k]) o.push(['tech ' + k, 1]); for (const x of I.on) { for (const k in x.w.war) if (typeof x.w.war[k] === 'number' && k !== 'pow') o.push(['war ' + k, 1 / n]); if (['arsenal', 'bastion', 'relay'].includes(x.p.b)) o.push([`b ${x.p.b}${x.p.great ? '!' : ''}`, 1 / n]); } if (I.sets.heat > 2 && I.rule.steam) o.push(['heat3 steam', 1]); if (I.sets.cold > 1 && I.T.ram) o.push(['cold2 ram', 1]); o.push(['planets' + n, 1]); return o; }
 export function guess(sys) { const v = paper(sys); if (!v) return 0; let c = FIT.all ?? 0; for (const [k, w] of traits(sys.info)) c += (FIT[k] ?? 0) * w; return v * Math.exp(c); }
