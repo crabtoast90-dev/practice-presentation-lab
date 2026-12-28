@@ -1,5 +1,7 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+**This branch is a second build of "two systems in range always fight", finished on 2026-12-28 but not live. Do not merge it: another session's build of the same task, with the later wishes in it, went to `main` first and is the game.**
+
 Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and Brian's, adds 30 worlds and lets the start move. Their words and every call: `DECISIONS.md`, "The open galaxy, fourth version". `galaxy-3.html` and `src/galaxy3/` are scored and stay as they are. Spent $19.12 of $20, then $6.17 for 22 clips he asked for; no more paid calls.
 
 ## Where things are
