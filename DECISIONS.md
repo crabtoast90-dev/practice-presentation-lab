@@ -653,6 +653,33 @@ And: "Additional context is that I think this got exacerbated by the recent cost
 - Offered: Strength measured from trial fights against a fixed ladder of reference systems, or the paper sum corrected. Brian: "I think measuring by trial fights makes sense, lets do that after I get the log to you here, finishing the game". So: Strength will be measured by trial fights; the kickoff is written once his log of this game is in and that fight has been replayed. Nothing built yet.
 - Brian, a little later in the same game: "I just lost a fight to the Cael at turn 58, make sure the check the log for that and see what made the difference compared to when I beat them before". To do when the log is in: replay the fight of year 41 (won, he about 850 against about 1,150) and the fight of year 58 (lost), and say what changed between them on each side: worlds, people, sets, technologies, buildings, damage carried in.
 
+### Set bonuses hold through a fight (Brian, 2026-12-28, in the design room)
+- Brian: "Right now you lose your set bonuses when your planets go dark, including in combat. Does that mean for example I lose my 6 fire bonus as soon as one planet is knocked out? I think set bonuses should be static in combat, you should maintain what you went into the combat with."
+- Checked: yes. A system's sets are counted from the planets that are not dark, and counted again the moment one is knocked out (`read` and `hurt` in `src/galaxy4/core.js`). Six Fire falls to the bonus of four when the first Fire planet goes dark, mid-fight. The same holds for the resource sets, so four Food worlds falling to three makes each person on the planets still standing add 10% in place of 16%, to strikes and Health, in the middle of the fight. A world's own Unique rule also ends when that world goes dark (Ondine's with Ondine).
+- His call: a system keeps through a fight the set bonuses it went in with. For every system, raiders included. Outside fights nothing changes: a dark planet still counts for nothing until it is back.
+- Tried in a scratch copy on 20,144 trial fights between computer-played systems (the pool of "Strength against what a fight really does"): the winner changes in 4.0% of fights, in 7.4% of those within a quarter of each other's Strength; a fight lasts 13.7 seconds for 13.6; the winner keeps 88% of its Health for 90%. By set, the only one that moves more than three points is four Water, which wins 50% for 55%: it wins by outlasting, and its enemies no longer weaken as they lose planets. Small for the computer players, whose fights are mostly one-sided; it matters in close fights between systems that lean on a set.
+- Open, his to say: whether a world's Unique rule also holds through a fight once that world is knocked out. Left as today unless he says so *(my call)*.
+- To be built with Strength measured by trial fights, in one kickoff once his log is in, since the new Strength has to be measured on the fight as it will be. Nothing built yet.
+
+### Brian's game of year 33 to 90 against the Cael, read from its log (2026-12-28, in the design room)
+- Brian, sending the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_5th.txt`; Standard, not Large as he first said; rules 3): "Game log, actually finished last off 3 straight loses to the Cael after that initial win, including 2 at the Heart they seemed to just not take damage against me after the start of the fight despite my heavy Burn build, and their damage also seemed to ramp quite a bit over the course of the fight." He ended 5th with 3,437; the Cael 18,419. Four fights lost cost him 2,985 Prestige.
+- All replayed from the log; every replay ends as the game did, to the second.
+
+| Year | His Strength | The Cael's | Result | Health left, he and they |
+|---|---|---|---|---|
+| 41.9 | 853 | 1,487 | he wins | 100%, 0% |
+| 58.9 | 1,285 | 3,274 | they win | 0%, 91% |
+| 66.3 | 1,816 | 4,339 | they win | 0%, 76% (they came with 80%) |
+| 73.6 | 1,856 | 4,634 | they win | 0%, 45% (they came with 46%) |
+
+- Why he won in year 42 with little more than half their Strength: six Fire with Ondine. Burn on all six of their planets mended him as fast as they hurt him, so he lost nothing and they burned down. Without six Fire he loses (they keep 99%); without Ondine's rule he loses. It was close all the same: one more first-tier technology on their side (Nightfall, Shadow planets strike 25% more often) would have turned it.
+- What turned it by year 59: their strikes outgrew his mending. Between the fights the Cael learned Nightfall and Deep Wells (mending 50% stronger), went from 85 to 110 people, and made four buildings Great. Taking both technologies away gives him the fight back, 100% to 0%; either alone does not, nor do their people or buildings of year 42 alone. Taking away any one of Chorus, Resonance, Metropolis, or the step from two Shadow to four also gives it back. So the fight stood on an edge both times, and it always ends all or nothing.
+- What he saw, second by second in year 59: his Burn on them levels off after six seconds (it fades as fast as he adds it) and their mending holds it, so their Health stays between 82% and 91% from then on. Their Burn on him never fades (Kharon) and climbs from 200 to 23,000 in ten seconds; when his first two planets fall in second 12 it is over. His new rule, sets held through a fight, does not change any of the four.
+- His last fight, year 87.5 against the Ninefold: Strength 2,512 against 1,400, and he lost. They held four Ice and four Food with 23 people a planet: both things today's Strength undervalues.
+- He chased into three of the four lost fights (years 58.9, 66.3, 87.5). The forecast plays the same fight as the replay, so it would have said he loses each time. To ask him: what the card said when he set off.
+- The Cael's lead in year 32.5, before the Fierce bonus (then 15%), a year Energy / Food / Science: as they were 127 / 198 / 91; without the set of four Food 113 / 165 / 75; with 7 people a planet as he had 82 / 133 / 59; with both 73 / 118 / 52. His: 37 / 76 / 63. So their Science lead was people alone, their Food lead was four Food worlds and Great gardens first (118 against 76 on equal terms), then people (+49%), then the set (+13%), then the Fierce bonus (+15%).
+- Kickoff 33 written from this: sets hold through a fight, and Strength measured by trial fights, with these fights as its test cases.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
