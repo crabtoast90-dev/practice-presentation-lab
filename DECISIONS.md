@@ -589,6 +589,16 @@ Brian: "Sometimes I pass by an enemy player and don't fight them even though bot
 - Rivals begin only chases that should take seven years at most, because they give up after nine as before *(my call)*. They keep clear by the same nerve with which they choose whom to chase.
 - A system changes its way only for a meeting less than two and a half years off, and having turned round does not turn again for three years *(my call; without it two systems sent each other to and fro)*.
 - Story lines of reveals stay in the files, shown nowhere. Comets give three times as much of everything.
+- Warnings judge both sides as they will be once lit again *(my call, after the reviewer's find)*.
+- **Measured** *(Claude; 164 maps for each setting, the same maps before and after, the galaxy with the thirty new worlds; full table in KellyNToast1, `prototypes/2026-12-28-open-galaxy-meeting-fights/REPORT.md`)*:
+  - Fewer fights, not more, because rivals go round those they would lose to: among five equals 12.5 a game on Standard (was 15.2) and 10.7 on Large (was 12.5), **under Brian's line of 12**; against Fierce 15.1 (was 20.0) and 13.1 (was 17.4). One and a half to two of them nobody chose.
+  - The system that ends last loses about one fight fewer and ends with a little more. The same two systems meet less often.
+  - The leader of year 60 wins as often as before among equals (38% and 40%); against Fierce 59% and 58% (was 51% and 49%, within chance).
+  - The strong computer player wins 57% on Standard (was 48%, just within chance) and 60% on Large (was 47%, larger than chance).
+  - Chases last twice as long (3.6 years, was 1.7) and reach their fight about as often as before (70%, 69%; against Fierce 61%).
+  - The old fault dropped 2.2 chases a game on Standard and 1.8 on Large among five equals, 3.5 and 3.2 against Fierce, all systems together.
+  - Comets give about a tenth of what planets and capital earn among equals; systems do not go out of their way for them.
+  - Nothing was tuned, as he asked.
 
 ### A chase that lost its target (Brian, 2026-12-28, in the design room)
 Brian: "Also Chase still works inconsistently, in the game I'm playing I chose to chase an enemy from far away, and my system did not properly follow them as they changed position, it went to an old location of theirs without updating my path or destination as they moved."
