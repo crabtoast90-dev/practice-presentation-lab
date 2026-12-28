@@ -84,11 +84,14 @@ export function power(t) {
   return { color: KINDS[t.el[0]].color, list: [[icon('strike', '#ff8f7a'), tidy(hit), key('strike')], ...powersOf(t).map(({ k, v }) => [icon(k, FORCE), v, key(k), '% ']), ...t.el.map((k) => [icon(k, KINDS[k].color), V[k] == null ? null : tidy(V[k]), key(SHOW[k])]), ...(t.hull ? [[icon('wall', '#c6d0e4'), Math.round(t.hull * 100), key('health'), '% more ']] : [])], more: [...powersOf(t).map(({ told }) => told.replace(/^./, (c) => c.toUpperCase())), ...(m ? [m[1]] : [])].join('. '), ratio: t.pow / COMMON.war };
 }
 export const emblem = (t) => (t.type === 'one' ? '<svg viewBox="0 0 100 100"><path d="M50 4 61 36 95 37 68 57 78 90 50 70 22 90 32 57 5 37 39 36Z" fill="currentColor"/></svg>' : (t.type === 'eco' ? Object.keys(t.earn).map((k) => icon(k, COLORS[k])) : t.el.map((k) => icon(k, KINDS[k].color))).slice(0, 5).join(''));
+// One order wherever a world's traits are listed (Brian, 2026-12-28): its Unique, what it earns, how it fights. Never list w.traits itself: that is the order of the reveal, the rarest last.
+export const ORDER = ['one', 'eco', 'war'], listed = (w) => w.traits.slice().sort((a, b) => ORDER.indexOf(a[2].type) - ORDER.indexOf(b[2].type));
 export const traitTag = (t) => (t.type === 'one' ? '<b class="tt one">Unique</b>' : t.type === 'eco' ? `<b class="tt eco">Earns${t.rare ? ', rare' : ''}</b>` : `<b class="tt war">Fights${t.rare ? ', rare' : ''}</b>`);
 export const traitWords = (w, i) => traitLine(w.traits[i][2]);
 // What a trait does besides its plain numbers: the part that makes a rare one rare.
 export const traitMore = (t) => (t.type === 'eco' ? traitLine(t).replace(/^.*? a year\.\s*/, '') : (/<span class="fxm">(.*)<\/span>$/.exec(traitLine(t))?.[1] ?? '') && /<span class="fxm">(.*)<\/span>$/.exec(traitLine(t))[1] + '.');
-export const traitRows = (w) => `<dl class="tr">${w.traits.map(([n, , t]) => `<dt>${traitTag(t)} ${n}</dt><dd>${traitLine(t)}</dd>`).join('')}</dl>`;
+// The traits on a world's card: sign, name and numbers share a line where they can, and the Unique has a box of its own. say: other words for a trait, for a planet whose numbers are those of now.
+export const traitRows = (w, say = traitLine) => listed(w).map((x) => { const [n, , t] = x; return `<div class="t ${t.type}${t.rare ? ' rare' : ''}" data-trait="${t.type}"><p class="tn">${t.type === 'one' ? `<i class="star">${emblem(t)}</i>` : traitTag(t)}<b>${n}</b>${t.type === 'one' ? traitTag(t) : ''}</p><div class="tw">${say(t, x)}</div></div>`; }).join('');
 // The six rings as six small bars, inside to outside, with the ones of a climate lit.
 export const homeRings = (c) => (c ? `<span class="hr" aria-hidden="true">${RINGS.map((q) => `<i class="${q.zone === c ? 'on' : ''}" style="--z:${ZONES[q.zone].color}"></i>`).join('')}</span>` : '');
 export const homeLine = (c) => (c ? `${homeRings(c)}<b style="color:${ZONES[c].color}">Home: the ${c} rings</b>` : '');

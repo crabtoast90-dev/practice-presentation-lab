@@ -310,6 +310,13 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] D2 Brian played one game: fun 4.8, "Legendary pricing felt reasonable"
 - [x] D3 His bug: no clue about a legendary world that a dust cloud still hides (Large only); rules number 3
 
+## Open galaxy 4, a world's card at a glance (Brian, 2026-12-28)
+Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-world-cards/`. SHARED within the game: `main.js`, `words.js`, `reveal.js`, `style.css` of `src/galaxy4/`.
+- [x] **W1. The card** shows name, every trait and the one thing to do without scrolling, on a phone and in a small window; the same card on the map, with you and with a rival.
+- [x] **W2. One order for traits** everywhere: Unique, earns, fights. Brian saw both ways and put the Unique first.
+- [x] **W3. The check** opens every world's card (`--part=cards`).
+- [ ] Look score for the new card.
+
 ## Open galaxy 4, thirty more worlds (Brian, 2026-12-28)
 - [x] T1 Twelve rare, six legendary, twelve common worlds, 54 clips from the two models fal marks for commercial use ($17.91 of $25)
 - [x] T2 Measured before and after, 200 games for each setting on both sizes; fights no sharper; rules number 4
