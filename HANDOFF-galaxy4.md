@@ -85,3 +85,8 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Measuring:** `node scripts/galaxy4-meet.mjs --out=<folder>`, three states of the same maps; it goes on where it stopped, `--table` only counts. About two hours for all 2,400 games on four cores.
 - **Check:** parts `chase` and `meet`. The moment of Brian's game (entry 171 of its log in `hero/galaxy4/logs/`) is played in `chase`.
 - Story lines of reveals stay in `worlds.js`, shown nowhere.
+- 2026-12-28, **a world's card at a glance** (Brian: name, every trait and the one thing to do without scrolling, the Unique strongest, one order everywhere):
+  - **Order:** `ORDER` and `listed(w)` in `words.js` (Unique, earns, fights: Brian chose the Unique first after seeing both). Never list `w.traits` itself: that is the order of the reveal, and the clips count by it.
+  - **The card** (`#pop.world`, last block of `style.css`): `headOf` (picture = watch the reveal again), guards, `.must` (the traits, `traitRows`), `.acts` (the main button, the price line `costs`, then any warning about the way), `.low` (everything else). `nodeCard` for a world on the map, `planetCard` for yours, `rivalCard` for a rival's. Warnings about the way belong at the end of `acts`; the check adds one of two lines to every card to keep that room.
+  - **Making room:** `fitCard` tries the steps in `FITS` in turn: taller or wider, smaller type, over your planets.
+  - **Check** `--part=cards`: every world on the map and with you (and a part of them with a rival, behind raiders, beside your system) upright on a phone, in a window of 415 by 650 and at 1280 by 720. Pictures of any card: `node scripts/galaxy4-cards.mjs <folder> --size=phone --ids=nereid --as=map,mine,rival`.

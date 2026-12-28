@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { WORLDS } from '../src/galaxy4/worlds.js';
 import { KINDS } from '../src/galaxy4/data.js';
+import { listed } from '../src/galaxy4/words.js';
 
 export async function libraryCheck({ browser, base, name, opts, failures, summaries, log, OUT, loadMs }) {
   const fail = (m) => failures.push(`[${name}] library: ${m}`), touch = !!opts.hasTouch, narrow = (opts.viewport?.width ?? 1280) <= 760;
@@ -16,6 +17,7 @@ export async function libraryCheck({ browser, base, name, opts, failures, summar
   const filters = async () => { if (narrow && !(await page.evaluate(() => document.querySelector('#bar').classList.contains('open')))) await tap('#more'); };
   if (await shown() !== WORLDS.length) fail(`${await shown()} cards for ${WORLDS.length} worlds`);
   await shot('top'); await sideways('at the top');
+  const order = Object.fromEntries(await page.evaluate(() => [...document.querySelectorAll('article.card')].map((e) => [e.dataset.id, [...e.querySelectorAll('.traits .trait')].map((x) => ['eco', 'war', 'one'].find((k) => x.classList.contains(k))).join()]))), wrong = WORLDS.filter((w) => order[w.id] !== listed(w).map((t) => t[2].type).join() || !/^(one,)*eco,war$/.test(order[w.id])); if (wrong.length) fail(`traits not in the one order (Unique, earns, fights) for ${wrong.map((w) => `${w.name}: ${order[w.id]}`).join('; ')}`);
   const many = (f) => WORLDS.filter(f).length, expect = async (what, want) => { const got = await shown(); if (got !== want) fail(`${what}: ${got} cards, the data says ${want}`); };
   await page.fill('#q', 'phaedra'); await expect('searching for Phaedra', 1); await page.fill('#q', '');
   await filters(); await tap('.pick.rarity.legendary'); await expect('legendary only', many((w) => w.rarity === 'legendary'));

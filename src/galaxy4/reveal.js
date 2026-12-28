@@ -2,7 +2,7 @@
 import { Vector3 } from 'three';
 import { RARITY } from '../planets/worlds.js';
 import { KINDS } from './data.js';
-import { homeLine, kinds, power, res, traitTag, traitWords } from './words.js';
+import { homeLine, kinds, listed, power, res, traitLine, traitTag, traitWords } from './words.js';
 import { CLIPS } from '../planets/clip-home.js';
 
 // Only these clips have a sound of their own. During the others the world's ambience carries on.
@@ -60,7 +60,7 @@ export function makeReveal({ stage, sound, test, onEnd, onLeave, helps }) {
   const plate = (w) => {
     const p = $('#plate'); p.className = w.rarity + ` n${w.traits.length}`; p.style.setProperty('--w', '#3a3d4d'); hue(w.id).then((c) => { if (R?.w === w) p.style.setProperty('--w', c); });
     $('header', p).innerHTML = `<i>${RARITY[w.rarity]} world</i><h2>${w.name}</h2><p>${res(w)} ${kinds(w)}</p>`;
-    $('.mid', p).innerHTML = `${w.climate ? `<p class="hm">${homeLine(w.climate)}</p>` : ''}${w.traits.map(([n, , t], k) => `<section class="${t.type}${t.rare ? ' rare' : ''}" style="--i:${k}"><h3>${n}</h3>${traitTag(t)}<div class="what">${traitWords(w, k)}</div></section>`).join('')}`; p.hidden = false;
+    $('.mid', p).innerHTML = `${w.climate ? `<p class="hm">${homeLine(w.climate)}</p>` : ''}${listed(w).map(([n, , t], k) => `<section class="${t.type}${t.rare ? ' rare' : ''}" style="--i:${k}"><h3>${n}</h3>${traitTag(t)}<div class="what">${traitLine(t)}</div></section>`).join('')}`; p.hidden = false;
   };
   // A trait lands, without a large sign over the picture (Brian): a ribbon saying how rare it is, its name, its number counting up, how that measures against a common trait, and what it does.
   const stamp = (i, big) => {

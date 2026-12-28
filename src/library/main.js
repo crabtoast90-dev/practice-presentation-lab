@@ -2,7 +2,7 @@
 // Nothing here is written by hand or copied: worlds, numbers and wording come straight from the game's own files,
 // so the page changes whenever the game's planets change. When a newer galaxy becomes the current game, change GAME below.
 import { WORLDS, HEART } from '../galaxy4/worlds.js';
-import { traitLine, chip, icon, homeRings, keyTip, worth } from '../galaxy4/words.js';
+import { traitLine, listed, chip, icon, homeRings, keyTip, worth } from '../galaxy4/words.js';
 import { KINDS, RES, ZONES, PRICE, HULL, BUILDS } from '../galaxy4/data.js';
 
 const GAME = { name: 'The Open Galaxy', version: 'fourth version', play: './galaxy-4.html' };
@@ -19,11 +19,11 @@ for (const [k, v] of Object.entries({ ...KINDS, ...RES })) document.documentElem
 for (const [k, v] of Object.entries(ZONES)) document.documentElement.style.setProperty(`--zone-${k}`, v.color);
 
 // ---- what the page knows about each world
-const ORDER = { eco: 0, war: 1, one: 2 }, LABEL = { eco: 'Earns', war: 'Fights', one: 'Unique' };
+const LABEL = { eco: 'Earns', war: 'Fights', one: 'Unique' };
 const strikeOf = (w) => w.war.pow * w.war.el.reduce((a, k) => a + KINDS[k].strike, 0) / w.war.el.length;
 const line = (t) => traitLine(t).replace(/<span class="fxm">(.*?)<\/span>$/, '<span class="fxm">$1.</span>');
 const worlds = WORLDS.map((w) => {
-  const traits = w.traits.slice().sort((a, b) => ORDER[a[2].type] - ORDER[b[2].type]).map(([name, told, t]) => ({ name, told, t, html: line(t) }));
+  const traits = listed(w).map(([name, told, t]) => ({ name, told, t, html: line(t) }));
   return { w, traits, heart: w.id === HEART, strike: strikeOf(w), earns: worth(w.eco), text: [w.name, w.type, w.rarity, w.climate, ...w.kinds.map((k) => KINDS[k].name), ...w.res.map((k) => RES[k].name), ...traits.flatMap((x) => [x.name, x.told, plain(x.html)])].join(' ').toLowerCase() };
 });
 const count = (f) => worlds.filter(f).length;
