@@ -1,0 +1,92 @@
+# The nightly games of the open galaxy (Brian, 2026-12-28). Only standard machines (ubuntu-latest): free for a public repository, larger ones never are.
+# Starts when somebody pushes to the branch nightly-request (an empty commit on top of the newest main is enough), or by hand from the Actions page.
+# How many games and everything else: scripts/galaxy4-night.mjs, always the one on main. A second start on the same day waits, then finds the night's file and does nothing.
+# Its commit does not start the site's deploy: GitHub starts nothing for commits made with a workflow's own token.
+name: Open galaxy nightly stats
+
+on:
+  push:
+    branches: [nightly-request]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-stats
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+      sha: ${{ steps.plan.outputs.sha }}
+      plan: ${{ steps.plan.outputs.plan }}
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            src
+            scripts
+            hero/galaxy4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        run: node scripts/galaxy4-night.mjs plan
+  play:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          sparse-checkout: |
+            src
+            scripts
+            hero/galaxy4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/galaxy4-night.mjs play --plan="$PLAN" --part=${{ matrix.part }} --out=part-${{ matrix.part }}.json.gz
+        env:
+          PLAN: ${{ needs.plan.outputs.plan }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: part-${{ matrix.part }}.json.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  gather:
+    needs: [plan, play]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            src
+            scripts
+            hero/galaxy4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/parts
+      - run: node scripts/galaxy4-night.mjs gather --plan="$PLAN" --dir="$RUNNER_TEMP/parts" --push
+        env:
+          PLAN: ${{ needs.plan.outputs.plan }}
