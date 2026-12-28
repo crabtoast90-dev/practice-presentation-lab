@@ -561,6 +561,8 @@ Brian after his game, 2026-12-27, fun **4.8**: "Played a game, happened to get a
 - A game kept from before the change shows no ring for a world in dust until its cloud clears.
 - Standard plays as before: 514 comparisons, all the same.
 
+Brian, his next game (recorded 2026-12-28), second place: "Played another game, got 2nd, narrowly lost a fight over the Heart that determined the game. Fierce on Large feels like it's in a good spot, I'm getting legitimately challenged now" Fierce on Large stays as it is: its numbers and the prices are not to be tuned without a new word from him *(my reading)*.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

@@ -71,6 +71,6 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **It can go faster:** in this session `read()` in `core.js` was replaced, in a scratch copy only, by one that leaves out the words of why a number is what it is. The same games to the last byte, about a third faster. Not in the game.
 - **Results and what they mean:** `DECISIONS.md`, "Dearer rare and legendary worlds".
 - **Rivals:** unchanged. A poor rival can still be drawn to the Heart, open its gate and then not be able to pay (seen only among systems made poor on purpose: 3 of 100 games on Standard end without the Heart).
-- **Brian played it:** fun 4.8, "Legendary pricing felt reasonable".
+- **Brian played it:** fun 4.8, "Legendary pricing felt reasonable". The game after that he came second: "Fierce on Large feels like it's in a good spot, I'm getting legitimately challenged now".
 - **No clue about a world in dust** (his bug report, rules number 3): `clue` in `game.js` refuses a place with `dust`, beacons skip it, and a rumour that found nothing else to speak of waits in `G.owed` until a cloud clears. The check tries it in part `sizes`. To compare Large with an older copy, expect differences from here on; Standard is the same.
 - The example page of a log was made with rules number 1 and still says so; made again now, it would leave out the comparison with a rival.
