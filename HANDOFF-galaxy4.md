@@ -74,6 +74,11 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Brian played it:** fun 4.8, "Legendary pricing felt reasonable". The game after that he came second: "Fierce on Large feels like it's in a good spot, I'm getting legitimately challenged now".
 - **No clue about a world in dust** (his bug report, rules number 3): `clue` in `game.js` refuses a place with `dust`, beacons skip it, and a rumour that found nothing else to speak of waits in `G.owed` until a cloud clears. The check tries it in part `sizes`. To compare Large with an older copy, expect differences from here on; Standard is the same.
 - The example page of a log was made with rules number 1 and still says so; made again now, it would leave out the comparison with a rival.
+- 2026-12-28, **a world's card at a glance** (Brian: name, every trait and the one thing to do without scrolling, the Unique strongest, one order everywhere):
+  - **Order:** `ORDER` and `listed(w)` in `words.js` (earns, fights, Unique). Never list `w.traits` itself: that is the order of the reveal, and the clips count by it. `?unique=first` puts the Unique on top, for comparing.
+  - **The card** (`#pop.world`, last block of `style.css`): `headOf` (picture = watch the reveal again), guards, `.must` (the traits, `traitRows`), `.acts` (the main button, the price line `costs`, then any warning about the way), `.low` (everything else). `nodeCard` for a world on the map, `planetCard` for yours, `rivalCard` for a rival's. Warnings about the way belong at the end of `acts`; the check adds one of two lines to every card to keep that room.
+  - **Making room:** `fitCard` tries the steps in `FITS` in turn: taller or wider, smaller type, over your planets.
+  - **Check** `--part=cards`: every world on the map and with you (and a part of them with a rival, behind raiders, beside your system) upright on a phone, in a window of 415 by 650 and at 1280 by 720. Pictures of any card: `node scripts/galaxy4-cards.mjs <folder> --size=phone --ids=nereid --as=map,mine,rival`.
 
 ## What each resource and each planet is worth (session of Dec 28, 2026, kickoff 32)
 
