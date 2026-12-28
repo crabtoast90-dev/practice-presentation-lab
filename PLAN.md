@@ -327,6 +327,13 @@ Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-meeting-fights/`. SHA
 - [ ] **M6. Measured** in three states on the same maps.
 - [ ] Brian plays one game: fun score, and did any fight take him by surprise?
 
+## Open galaxy 4, sets that hold and Strength by trial fights (Brian, 2026-12-28)
+Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-true-strength/`. SHARED within the game: `core.js`, `game.js`, `main.js`, `view.js`, `brain.js`, `wits.js`, `log.js` of `src/galaxy4/`.
+- [x] S1 Set bonuses hold through a fight; the forecast plays the very fight; rules number 6
+- [x] S2 Strength measured by trial fights: the higher one wins 91 in 100, with a check that fails under 90
+- [x] S3 Whole games in three states, trial fights set by set, the winner's Health in every balance run
+- [ ] S4 Brian plays one game with it: fun score
+
 ## Open galaxy 4, thirty more worlds (Brian, 2026-12-28)
 - [x] T1 Twelve rare, six legendary, twelve common worlds, 54 clips from the two models fal marks for commercial use ($17.91 of $25)
 - [x] T2 Measured before and after, 200 games for each setting on both sizes; fights no sharper; rules number 4

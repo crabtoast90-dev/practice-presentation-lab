@@ -669,7 +669,74 @@ And: "Additional context is that I think this got exacerbated by the recent cost
 - His call: a system keeps through a fight the set bonuses it went in with. For every system, raiders included. Outside fights nothing changes: a dark planet still counts for nothing until it is back.
 - Tried in a scratch copy on 20,144 trial fights between computer-played systems (the pool of "Strength against what a fight really does"): the winner changes in 4.0% of fights, in 7.4% of those within a quarter of each other's Strength; a fight lasts 13.7 seconds for 13.6; the winner keeps 88% of its Health for 90%. By set, the only one that moves more than three points is four Water, which wins 50% for 55%: it wins by outlasting, and its enemies no longer weaken as they lose planets. Small for the computer players, whose fights are mostly one-sided; it matters in close fights between systems that lean on a set.
 - Open, his to say: whether a world's Unique rule also holds through a fight once that world is knocked out. Left as today unless he says so *(my call)*.
-- To be built with Strength measured by trial fights, in one kickoff once his log is in, since the new Strength has to be measured on the fight as it will be. Nothing built yet.
+- To be built with Strength measured by trial fights, in one kickoff once his log is in, since the new Strength has to be measured on the fight as it will be. Built the same day (below).
+
+### Built: sets hold through a fight, Strength measured by trial fights (2026-12-28, session "Open galaxy 4, true Strength", kickoff 33)
+Rules number 6, both sizes, every level, on top of the meeting fights (number 5). With the three changes put back, whole games come out the same as main's to the last figure (`scripts/galaxy4-same.mjs --back=held,step,strength`).
+
+- **Sets hold** (his call): every system, raiders too, keeps from the first to the last second the sets it went in with, elements and resources. A planet dark before the fight does not count for it. A world's own Unique rule ends with that world (his ruling, the same day). Cynosure's rule, which lifts every set by a step, counts as part of the sets the system went in with, so its lift stays *(my call)*. In a fight the row of planets keeps showing the sets each side went in with; the card of a set says so in one line.
+- **One step of time for every fight** (his order for the forecast): the page's fight, fights between rivals, their trials and the sizing of raiders all use the finest step, 0.05 seconds *(my call to include the last three)*. The forecast also knows who starts the fight, since whoever does moves first in each step.
+- **Strength** is now how strong an opponent a system can just beat, all its planets at full Health: it fights four fixed systems, each made stronger step by step until winning turns into losing, and the number is the average of the four *(my call: four, chosen from 27 on games kept apart from the test, and by his seven fights)*. It keeps the old scale. The same system always has the same number.
+- **Who uses it:** the page, the gate of the Heart, the log and the balance run measure at once; the middle system that raiders are sized against and the rivals' view of who is strong are measured every second year *(my call, for speed)*. Worlds a rival does not hold yet are weighed by the old sum on paper with corrections learned from the measured numbers: it says rightly in 87 of 100 fights who wins, against 83 for the sum on paper and 91 for measuring; as a rule it is 22% off.
+- **On the page** a number that is still being measured shows three dots, usually for less than a second. A difference under 2% is called no change, because the measuring is no finer than that *(my call)*.
+
+**How often the higher Strength wins** (1,305 systems from 48 computer-played games, 9,501 fights between systems of the same year within 2.5 times each other's number):
+
+| | All | Within a tenth | To a quarter more | To half more | To double |
+|---|---|---|---|---|---|
+| On paper, until today | 83% | 61% | 69% | 83% | 91% |
+| Measured | **91%** | 63% | 83% | 95% | 98% |
+
+From one set of games to another it moves between 90 and 92. The check fails under 90. All 27 systems together, or corrections for single traits, did no better.
+
+**Middling system, on paper and measured:** year 25: 118, 108; 35: 216, 206; 45: 382, 372; 55: 526, 520; 65: 730, 785; 72: 927, 998.
+
+**His seven fights** (his number to theirs):
+
+| Year | Against | On paper | Measured | Fought again by today's rules | In his game |
+|---|---|---|---|---|---|
+| 41.9 | the Cael | 853 to 1,487 | 1,573 to 1,315 | he wins | he won |
+| 46.5 | the Ninefold | 1,218 to 546 | 1,931 to 630 | he wins | he won |
+| 58.9 | the Cael | 1,285 to 3,274 | 1,968 to 2,410 | they win | they won |
+| 64.7 | the Ninefold | 1,741 to 952 | 2,442 to 1,193 | he wins | he won |
+| 66.3 | the Cael | 1,816 to 4,339 | 2,505 to 3,114 | they win | they won |
+| 73.6 | the Cael | 1,856 to 4,634 | 2,508 to 3,089 | they win | they won |
+| 87.5 | the Ninefold | 2,512 to 1,400 | 3,066 to 1,432 | **he wins** | **they won** |
+
+The last one is not a mistake of the number: with sets held he wins that fight, with 78% of his Health. Six of seven match his game; the seventh is right for the rules as they are now.
+
+**What the old number misjudged most** (times the old number; systems behind it): four Ice with a ramming technology 1.51 (146), six Ice 1.56 (33), four Ice 1.35 (151), Eldrane 1.34 (46); six Fire only 1.05 (14). Too high: six Shadow 0.41 (20), Corvane 0.44 (20), six Light 0.55 (22), six Water 0.69 (43), Cynosure 0.77 (60). The lead of 2.9 for six Ice was too large, the one for six Fire did not hold.
+
+**The same games in three states** (computer players by his rules; 44 games for each map, level of rivals and state, 176 for each state):
+
+| | Before | Sets held | Sets held and new Strength |
+|---|---|---|---|
+| Leader of year 60 wins | 35% | 36% | 38% |
+| Fights between systems in a game | 13.3 | 12.9 | 12.9 |
+| Whoever chased wins the fight | 93% | 93% | 92% |
+| Health the winner keeps | 94% | 93% | 93% |
+| Fights that end with the winner above 90% | 84% | 82% | 79% |
+| Winner's Strength to the second's, at the end | 7.8 times | 6.2 | 7.6 |
+| First player wins | 28% | 26% | 18% |
+| Wins: Fire, Ice, Water, Light, Shadow | 17, 20, 24, 12, 16 | 16, 20, 24, 19, 14 | 24, 24, 18, 18, 19 |
+
+So the rivals do not pick better fights: a chaser won 93 of 100 already, because before a chase they always fought it on trial. The share of the first player fell from 28% to 18% in these games; 120 fresh games for each state on Standard against Tough, where the gap was widest, gave 30% before and 28% now, so that was chance.
+
+**By set, how often a system holding it wins a trial fight, before and held** (24,000 fights; 2.6% end the other way round):
+
+| Set | Two | Four | Six |
+|---|---|---|---|
+| Fire | 46, 46 | 58, 59 | 81, 81 |
+| Ice | 48, 48 | 74, 74 | 95, 95 |
+| Water | 56, 56 | 73, 72 | 83, 84 |
+| Light | 49, 49 | 67, 67 | 83, 82 |
+| Shadow | 53, 52 | 69, 69 | 92, 93 |
+| Energy | 48, 48 | 59, 59 | 88, 90 |
+| Food | 46, 46 | 73, 72 | 93, 92 |
+| Science | 54, 55 | 73, 73 | 88, 88 |
+| Prestige | 49, 49 | 52, 52 | 57, 56 |
+
+**Found on the way, for Brian:** the winner keeps nearly all its Health in most fights. Every balance run now has a line on it. Nothing was changed for it.
 
 ### Brian's game of year 33 to 90 against the Cael, read from its log (2026-12-28, in the design room)
 - Brian, sending the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_5th.txt`; Standard, not Large as he first said; rules 3): "Game log, actually finished last off 3 straight loses to the Cael after that initial win, including 2 at the Heart they seemed to just not take damage against me after the start of the fight despite my heavy Burn build, and their damage also seemed to ramp quite a bit over the course of the fight." He ended 5th with 3,437; the Cael 18,419. Four fights lost cost him 2,985 Prestige.

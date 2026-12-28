@@ -22,11 +22,12 @@ const put = (v) => (deep(v) ? [plain(v)] : plain(v ?? null));
 export function apply(a, d) { for (const k in d) { const v = d[k]; if (k === '#') a.length = v; else if (Array.isArray(v)) { if (v.length) a[k] = v[0]; else delete a[k]; } else if (deep(v)) apply(a[k], v); else a[k] = v; } return a; }
 
 // The numbers the page shows of a system. Worked out on a copy, so that asking changes nothing.
-const shown = (s) => { const c = { ...s, info: null, dirty: true }; return { strength: small(might(c)), health: small(read(c).on.reduce((a, x) => a + x.wall, 0)), left: small(leftOf(c)) }; };
+// soft: the Strength the rules last measured of a rival (lately in strength.js), at most two years old. A decision or a new year is written down in one picture, and measuring all five in it would hold a phone up. Your own is always measured on the spot, and so are both sides at every fight.
+const shown = (s, soft) => { const c = { ...s, info: null, dirty: true }; return { strength: small(soft && s.known != null ? s.known : might(c)), health: small(read(c).on.reduce((a, x) => a + x.wall, 0)), left: small(leftOf(c)) }; };
 const planetsOf = (s) => s.rings.map((p) => p && { id: p.id, pop: p.pop, ...(p.b ? { b: p.b, great: !!p.great } : {}), ...(p.moon ? { moon: p.moon } : {}), ...(p.dark ? { dark: 1 } : {}) });
 export function plainOf(G) {
   const me = { ...G.sys[0], info: null, dirty: true }, worlds = {}; for (const n of G.nodes) if (n.world && n.taken < 0 && n.known[0]) worlds[n.world] = R.priceOf(n.world, me);
-  return { sys: G.sys.map((s) => ({ name: s.name, prestige: Math.floor(s.score), energy: Math.floor(s.energy), science: Math.floor(s.science), ...shown(s), call: s.call ? `${s.call.k} ${s.call.lv}` : null, tech: s.tech.length, people: s.hub.pop, planets: planetsOf(s) })), worlds, build: R.buildPrice(me), great: R.buildPrice(me, true), raise: me.call && me.call.lv < CALL.cost.length ? R.callPrice(me) : null, tech: R.techPrice(me) };
+  return { sys: G.sys.map((s) => ({ name: s.name, prestige: Math.floor(s.score), energy: Math.floor(s.energy), science: Math.floor(s.science), ...shown(s, s.side > 0), call: s.call ? `${s.call.k} ${s.call.lv}` : null, tech: s.tech.length, people: s.hub.pop, planets: planetsOf(s) })), worlds, build: R.buildPrice(me), great: R.buildPrice(me, true), raise: me.call && me.call.lv < CALL.cost.length ? R.callPrice(me) : null, tech: R.techPrice(me) };
 }
 const rootOf = (G, brains) => { const g = {}; for (const k in G) if (!OUT.has(k)) g[k] = G[k]; g.raiders = Object.fromEntries(G.raiders.map((r) => [r.id, r])); return { G: g, B: brains?.filter((b) => b.side) ?? [], P: plainOf(G) }; }; // raiders by name, so that one of them leaving does not move all the others
 
@@ -72,8 +73,8 @@ export function makeLog(G, { brains = [], write = () => {}, n = 0 } = {}) {
     else if (e.k === 'took' && e.side) put({ k: 'rival took', who: G.sys[e.side].name, world: e.id }); else if (e.k === 'tech' && e.side === 0) put({ k: 'offer', offer: me.offer.slice() }); else if ((e.k === 'comet' || e.k === 'moon' || e.k === 'wreck') && e.side === 0) put({ k: 'found', what: e.k, gives: e.moon ?? e.res ?? 'energy', ...(e.n ? { much: Math.round(e.n) } : {}) }); else if (['gate', 'gateOpen', 'gateLost'].includes(e.k)) put({ k: { gate: 'gate opening', gateOpen: 'gate open', gateLost: 'gate shut' }[e.k], who: nm(G.sys[e.side]) }); else if (e.k === 'dust' && e.n) put({ k: 'dust clears', lights: e.n });
     else if (e.k === 'over') { L.year(); put({ k: 'end', final: R.final(G).map((x) => [nm(G.sys[x.side]), x.score]) }); }
   };
-  // Once a year the numbers of all five: Prestige, Strength, Health, Energy.
-  L.year = () => { const y = Math.floor(G.t + 1e-6); if (y <= year) return; year = y; put({ k: 'year', all: G.sys.map((s) => { const q = shown(s); return [Math.floor(s.score), Math.round(q.strength), Math.round(q.health), Math.floor(s.energy)]; }) }); };
+  // Once a year the numbers of all five: Prestige, Strength (see shown), Health, Energy.
+  L.year = () => { const y = Math.floor(G.t + 1e-6); if (y <= year) return; year = y; put({ k: 'year', all: G.sys.map((s) => { const q = shown(s, s.side > 0); return [Math.floor(s.score), Math.round(q.strength), Math.round(q.health), Math.floor(s.energy)]; }) }); };
   // Taken up again, only a line is written; the next decision holds the whole moment. So a phone that reloads the page now and then does not make the log heavy.
   L.start = (k = 'start', o = {}) => { snap = null; if (k === 'start') keep({ k, ...o }, look()); else put({ k, ...o }); L.year(); };
   return L;
