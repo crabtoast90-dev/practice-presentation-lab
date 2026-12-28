@@ -350,7 +350,7 @@ What makes the map fair holds on both: five equal sectors, two different common 
 
 - **What you see:** places within 2 jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides 7 worlds of each sector until year 30, 46, 62, never the two beside a home. The map says when a cloud clears.
-- **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. The first probe or system to get there takes what they carry: Energy (16 + 1.5 for each year of the game), Science (12 + 1.2 for each year of the game) or Prestige (10 + 1.6 for each year of the game).
+- **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. The first probe or system to get there takes what they carry: Energy (48 + 4.5 for each year of the game), Science (36 + 3.6 for each year of the game) or Prestige (30 + 4.8 for each year of the game).
 - **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
@@ -374,9 +374,10 @@ Probes are fast, free and cannot be lost. They look; they take nothing and never
 - All five systems can be seen on the map at all times.
 - Your system flies along the lanes, at once when told, several stops in a row if you like. Passing a moon, a wreck or a comet is enough to take it.
 - It flies **straight through raiders it would beat** in a trial fight and goes round those it would lose to. A detour of more than a year is announced.
-- **Chasing** a rival or a band of raiders: your system then flies 30% faster than the quicker of the two, so it always catches up, and works out where to meet them. The fight starts as soon as it is near.
-- After a fight the two who fought leave each other alone for 6 years, and cannot start a chase on each other. Nobody else is bound by that.
-- **Known problem, left alone for now:** chasing somebody is the fastest way to cross the map. Three solutions are in `IDEAS.md`.
+- **Chasing** a rival or a band of raiders: your system works out where to meet them and follows every change of their way. Within 2 places of them, counted along the lanes, it flies 30% faster than the quicker of the two; farther off it flies at its ordinary speed. Whoever is between two places counts as standing at the end of its lane that is nearer to the other. Before you begin, the card says when you gain and how long it should take if they hold their course.
+- **A chase ends** when you catch them, call it off or fly elsewhere, when they may no longer be fought, or when you lose a fight. Beating somebody else on the way does not end it. Whenever it ends without the fight, the game says why.
+- **Two systems in range of each other always fight,** chased or not, you and a rival or two rivals. Range is 7.5 units, a little over a third of an ordinary lane. They may not when the two of them fought in the last 6 years, or while one of them has no planet lit; a second fight waits until the first is over. Nobody else is bound by a truce.
+- **You are told before you confirm a trip** whom you meet on the way and how that should go, and again when a system you can see is about to come within range of you. Your system goes round rivals it would lose to, as it does with raiders, unless you chase them or there is no way round.
 
 ## 18. Raiders
 
@@ -439,7 +440,8 @@ What both do, about three times a year:
 
 - What a resource is worth to them shifts over the game: Energy, Food and Science early, Prestige and strength late.
 - They try out every planet, ring, building, technology and calling in their head and take the best for its price.
-- They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight and the Prestige they would win.
+- They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight, the Prestige they would win and how long the chase should take. They begin none that should take more than seven years.
+- They keep clear of a system they expect to lose to, judged as they judge whom to chase, and fly past the others without minding a fight. One that has just lost leaves the winner's range while the truce holds.
 - From year 58 on they would rather bring the leader down than fight each other. If that is you, the game says so.
 
 What only Tough and Fierce do:
@@ -599,29 +601,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80). The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 200 games on 40 maps (numbers 1 to 40), rules number 5. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 19% (1123) | 19% (766) | 30% (111) | +0.02 ±0.06 | no |
-| Energy | 60 | 20% (1060) | 21% (800) | 15% (140) | -0.04 ±0.05 | no |
-| Food | 30 | 17% (1070) | 22% (810) | 30% (120) | +0.10 ±0.05 | yes |
-| Food | 60 | 17% (996) | 22% (592) | 25% (412) | +0.10 ±0.05 | yes |
-| Science | 30 | 20% (964) | 20% (900) | 22% (136) | +0.01 ±0.05 | no |
-| Science | 60 | 20% (1012) | 21% (861) | 18% (127) | +0.02 ±0.05 | no |
-| Prestige | 30 | 21% (1504) | 18% (467) | 7% (29, too few) | -0.05 ±0.05 | no |
-| Prestige | 60 | 21% (995) | 20% (771) | 18% (234) | -0.02 ±0.05 | no |
+| Energy | 30 | 19% (603) | 19% (347) | 32% (50) | +0.04 ±0.10 | no |
+| Energy | 60 | 21% (571) | 18% (362) | 21% (67) | -0.02 ±0.10 | no |
+| Food | 30 | 18% (513) | 23% (422) | 18% (65) | +0.05 ±0.08 | no |
+| Food | 60 | 17% (491) | 20% (316) | 28% (193) | +0.11 ±0.07 | yes |
+| Science | 30 | 19% (482) | 21% (445) | 21% (73) | +0.05 ±0.06 | no |
+| Science | 60 | 20% (491) | 20% (428) | 20% (81) | 0.00 ±0.07 | no |
+| Prestige | 30 | 23% (720) | 13% (264) | 6% (16, too few) | -0.13 ±0.06 | yes |
+| Prestige | 60 | 22% (484) | 18% (403) | 20% (113) | -0.04 ±0.08 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 51 | 46 | +0.7 ±0.9 points | 29 | +2 ±3 points | no |
-| Energy | 60 | 139 | 114 | +0.2 ±0.3 points | 89 | +2 ±2 points | no |
-| Food | 30 | 63 | 53 | +1.2 ±0.7 points | 37 | +5 ±3 points | yes |
-| Food | 60 | 163 | 126 | +0.3 ±0.2 points | 114 | +4 ±2 points | yes |
-| Science | 30 | 55 | 55 | +0.4 ±0.5 points | 40 | +2 ±2 points | no |
-| Science | 60 | 128 | 119 | +0.1 ±0.2 points | 80 | +1 ±2 points | no |
-| Prestige | 30 | 28 | 28 | +0.3 ±1.0 points | 23 | +1 ±2 points | no |
-| Prestige | 60 | 119 | 103 | +0.3 ±0.2 points | 91 | +3 ±2 points | yes |
+| Energy | 30 | 52 | 46 | +1.3 ±1.3 points | 26 | +3 ±4 points | yes |
+| Energy | 60 | 155 | 123 | +0.1 ±0.2 points | 101 | +1 ±2 points | no |
+| Food | 30 | 68 | 57 | +1.0 ±0.9 points | 41 | +4 ±4 points | yes |
+| Food | 60 | 189 | 134 | +0.4 ±0.2 points | 128 | +6 ±3 points | yes |
+| Science | 30 | 58 | 56 | +0.6 ±0.7 points | 43 | +2 ±3 points | no |
+| Science | 60 | 140 | 126 | +0.3 ±0.3 points | 86 | +3 ±3 points | yes |
+| Prestige | 30 | 27 | 31 | -0.8 ±1.3 points | 25 | -2 ±3 points | no |
+| Prestige | 60 | 133 | 112 | +0.3 ±0.3 points | 97 | +3 ±3 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -713,29 +715,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80). The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 200 games on 40 maps (numbers 1 to 40), rules number 5. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 21% (1012) | 19% (833) | 19% (155) | -0.01 ±0.04 | no |
-| Energy | 60 | 23% (890) | 18% (914) | 17% (196) | -0.04 ±0.05 | no |
-| Food | 30 | 18% (1108) | 22% (788) | 29% (104) | +0.10 ±0.07 | yes |
-| Food | 60 | 17% (1027) | 20% (606) | 27% (367) | +0.10 ±0.07 | yes |
-| Science | 30 | 19% (974) | 21% (843) | 24% (183) | +0.06 ±0.06 | yes |
-| Science | 60 | 19% (992) | 22% (850) | 18% (158) | +0.03 ±0.06 | no |
-| Prestige | 30 | 21% (1415) | 19% (548) | 5% (37) | -0.02 ±0.05 | no |
-| Prestige | 60 | 18% (887) | 22% (852) | 19% (261) | +0.03 ±0.05 | no |
+| Energy | 30 | 21% (536) | 19% (387) | 18% (77) | -0.01 ±0.08 | no |
+| Energy | 60 | 20% (464) | 22% (427) | 14% (109) | -0.03 ±0.07 | no |
+| Food | 30 | 16% (593) | 21% (351) | 52% (56) | +0.21 ±0.13 | yes |
+| Food | 60 | 15% (509) | 20% (328) | 37% (163) | +0.21 ±0.11 | yes |
+| Science | 30 | 21% (473) | 20% (431) | 18% (96) | 0.00 ±0.11 | no |
+| Science | 60 | 24% (474) | 17% (449) | 14% (77) | -0.10 ±0.10 | no |
+| Prestige | 30 | 21% (710) | 19% (274) | 13% (16, too few) | -0.04 ±0.09 | no |
+| Prestige | 60 | 21% (444) | 17% (434) | 27% (122) | +0.05 ±0.11 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 53 | 47 | +0.9 ±0.5 points | 27 | +2 ±2 points | yes |
-| Energy | 60 | 148 | 115 | +0.3 ±0.2 points | 90 | +3 ±2 points | yes |
-| Food | 30 | 60 | 51 | +1.5 ±0.6 points | 35 | +5 ±2 points | yes |
-| Food | 60 | 164 | 126 | +0.3 ±0.2 points | 115 | +3 ±2 points | yes |
-| Science | 30 | 62 | 56 | +0.9 ±0.5 points | 41 | +4 ±2 points | yes |
-| Science | 60 | 137 | 122 | +0.3 ±0.3 points | 81 | +2 ±2 points | yes |
-| Prestige | 30 | 31 | 31 | +0.6 ±0.9 points | 24 | +2 ±2 points | no |
-| Prestige | 60 | 142 | 112 | +0.4 ±0.1 points | 96 | +4 ±1 points | yes |
+| Energy | 30 | 56 | 49 | +1.0 ±1.1 points | 28 | +3 ±3 points | no |
+| Energy | 60 | 162 | 122 | +0.2 ±0.3 points | 93 | +2 ±3 points | no |
+| Food | 30 | 73 | 52 | +2.2 ±0.7 points | 39 | +9 ±3 points | yes |
+| Food | 60 | 191 | 131 | +0.5 ±0.2 points | 115 | +7 ±3 points | yes |
+| Science | 30 | 61 | 64 | +0.5 ±0.8 points | 45 | +2 ±4 points | no |
+| Science | 60 | 132 | 140 | -0.1 ±0.3 points | 87 | -1 ±3 points | no |
+| Prestige | 30 | 34 | 32 | +1.1 ±1.2 points | 25 | +3 ±3 points | no |
+| Prestige | 60 | 155 | 112 | +0.6 ±0.4 points | 90 | +6 ±4 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -755,7 +757,6 @@ How often each planet wins: the same place in `BALANCE-galaxy4.md`.
 - Fire systems win least often among the elements now (13% of their games, where a fifth is even), and they lose most fights. Before the rivals changed it was Water.
 - The Bastion and the Arsenal are hardly ever the best building by the automatic players' reckoning.
 - Brian: a build for Prestige is not a way to win against a person. Among the automatic players it now wins as often as the others.
-- Chasing is the fastest way to travel (section 17).
 
 **Open questions**
 

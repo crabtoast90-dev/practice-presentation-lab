@@ -4,12 +4,12 @@ Made by `node scripts/galaxy4-worth.mjs` from the logs in this folder. Every fin
 
 | Log | Size, rivals | Rules | Player's place | Counted |
 |---|---|---|---|---|
-| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_2nd.txt | Large, fierce | 3 | 2 | apart: older rules (now 4) |
-| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_4th.txt | Large, fierce | 2 | 4 | apart: older rules (now 4) |
-| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_1st.txt | Standard, fierce | 3 | 1 | apart: older rules (now 4) |
-| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_5th.txt | Standard, fierce | 3 | 5 | apart: older rules (now 4) |
+| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_2nd.txt | Large, fierce | 3 | 2 | apart: older rules (now 5) |
+| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_4th.txt | Large, fierce | 2 | 4 | apart: older rules (now 5) |
+| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_1st.txt | Standard, fierce | 3 | 1 | apart: older rules (now 5) |
+| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_5th.txt | Standard, fierce | 3 | 5 | apart: older rules (now 5) |
 
-No finished game under the rules of today (number 4) yet.
+No finished game under the rules of today (number 5) yet.
 
 ## Games under older rules (number 3), kept apart
 
