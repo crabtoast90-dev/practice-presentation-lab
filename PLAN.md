@@ -309,3 +309,8 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] D1 Rare 84, legendary 182, on both sizes; rules number 2; measured on 200 maps before and after
 - [x] D2 Brian played one game: fun 4.8, "Legendary pricing felt reasonable"
 - [x] D3 His bug: no clue about a legendary world that a dust cloud still hides (Large only); rules number 3
+
+## Open galaxy 4, thirty more worlds (Brian, 2026-12-28)
+- [x] T1 Twelve rare, six legendary, twelve common worlds, 54 clips from the two models fal marks for commercial use ($17.91 of $25)
+- [x] T2 Measured before and after, 200 games for each setting on both sizes; fights no sharper; rules number 4
+- [ ] T3 Brian goes through all thirty: which to change or drop; look score for the new reveals as a set (Brian and Kelly)

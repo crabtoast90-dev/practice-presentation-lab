@@ -81,3 +81,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Globes:** `hybrids-5.js`, two older surfaces in new colours: `tone` gives each its colour, how much of it and how bright (`toned` in `tools/galaxy4/blend.py`).
 - **Pictures and clips:** `tools/galaxy4/shots-5.py` (words) and `gen-5.py` (paid calls, only the two models Brian allowed, own ledger `hero/galaxy4/calls-worlds.jsonl`). The masters are not in the repository; the clips are in planet-clips.
 - **Measuring:** `scripts/galaxy4-worlds.mjs` (whole games before and after, how often each world is taken, `--meet`), `scripts/galaxy4-peak.mjs` (the strongest six planets anybody could put together, seconds). Proof that nothing else changed on Standard: `scripts/galaxy4-same.mjs --old=<copy> --without=new`.
+- **State:** all thirty in, 54 clips live on the clips' site, rules number 4. Results and calls: `DECISIONS.md`, "Thirty more worlds for the open galaxy". Waiting for Brian's pass over the thirty and a look score.
+- **On the page:** `scripts/galaxy4-new.mjs <folder> laptop|phone <address> <worlds>` finds, reveals and takes each world given in a real game, with pictures.
+- **To change one of the thirty:** edit its line in `worlds.js`, run `galaxy4-peak.mjs` and a few games of `galaxy4-worlds.mjs`, then the version stamp and the documents. If the pool itself changes (a world dropped), the three sums `GOLD` in the check's part `sizes` change too: work them out anew on purpose.
+- **Names:** Meloria is `rosmere` and Dandelle is `soffia` in every file name.
