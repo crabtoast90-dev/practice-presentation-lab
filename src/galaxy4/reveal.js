@@ -13,7 +13,7 @@ export const HTML = `<section id="reveal" hidden>
   <div id="flash"></div>
   <div id="signal"><span></span></div>
   <div id="title"><p id="type"></p></div>
-  <div id="stamp" aria-live="polite"><i class="rib"></i><b></b><span></span><div class="pow"></div><em></em></div>
+  <div id="stamp" aria-live="polite"><i class="rib"></i><b></b><div class="pow"></div><em></em></div>
   <p id="hint">Drag to spin the world</p>
   <p id="onward">Click to go on</p>
   <button id="skip">Skip</button>
@@ -56,15 +56,16 @@ export function makeReveal({ stage, sound, test, onEnd, onLeave, helps }) {
   const flash = (c) => { if (still) return; const f = $('#flash'); f.className = ''; void f.offsetWidth; f.className = c; };
   const once = (k, f) => { if (!R.did[k]) { R.did[k] = 1; f(); } };
   // Every reveal ends on the world's card (Brian's drawing, 2026-12-25): how rare it is, its name and what it is good for on top, its home, a box for each trait, and what to do about it (#after, filled by main.js). The top takes the colour of the world itself.
+  // The second word of a trait is a line of story about it. Reveals no longer show it (Brian, 2026-12-28); the lines stay in worlds.js, unused here.
   const plate = (w) => {
     const p = $('#plate'); p.className = w.rarity + ` n${w.traits.length}`; p.style.setProperty('--w', '#3a3d4d'); hue(w.id).then((c) => { if (R?.w === w) p.style.setProperty('--w', c); });
     $('header', p).innerHTML = `<i>${RARITY[w.rarity]} world</i><h2>${w.name}</h2><p>${res(w)} ${kinds(w)}</p>`;
-    $('.mid', p).innerHTML = `${w.climate ? `<p class="hm">${homeLine(w.climate)}</p>` : ''}${w.traits.map(([n, d, t], k) => `<section class="${t.type}${t.rare ? ' rare' : ''}" style="--i:${k}"><h3>${n}</h3>${traitTag(t)}<p class="lore">${d}</p><div class="what">${traitWords(w, k)}</div></section>`).join('')}`; p.hidden = false;
+    $('.mid', p).innerHTML = `${w.climate ? `<p class="hm">${homeLine(w.climate)}</p>` : ''}${w.traits.map(([n, , t], k) => `<section class="${t.type}${t.rare ? ' rare' : ''}" style="--i:${k}"><h3>${n}</h3>${traitTag(t)}<div class="what">${traitWords(w, k)}</div></section>`).join('')}`; p.hidden = false;
   };
   // A trait lands, without a large sign over the picture (Brian): a ribbon saying how rare it is, its name, its number counting up, how that measures against a common trait, and what it does.
   const stamp = (i, big) => {
-    const [n, d, tr] = R.w.traits[i], s = $('#stamp'), p = power(tr), one = tr.type === 'one', rare = one ? 'legendary' : tr.rare ? 'rare' : 'common', me = R; s.className = ''; s.dataset.r = rare; s.style.setProperty('--k', p.color);
-    $('.rib', s).textContent = one ? 'Unique: no other world has this' : tr.rare ? 'Rare trait' : tr.type === 'eco' ? 'What it earns' : 'How it fights'; $('b', s).textContent = n; $('span', s).textContent = d; $('em', s).innerHTML = one ? '' : p.more; const how = one ? helps?.(R.w, tr) : '';
+    const [n, , tr] = R.w.traits[i], s = $('#stamp'), p = power(tr), one = tr.type === 'one', rare = one ? 'legendary' : tr.rare ? 'rare' : 'common', me = R; s.className = ''; s.dataset.r = rare; s.style.setProperty('--k', p.color);
+    $('.rib', s).textContent = one ? 'Unique: no other world has this' : tr.rare ? 'Rare trait' : tr.type === 'eco' ? 'What it earns' : 'How it fights'; $('b', s).textContent = n; $('em', s).innerHTML = one ? '' : p.more; const how = one ? helps?.(R.w, tr) : '';
     $('.pow', s).innerHTML = one ? `<p class="what">${traitWords(R.w, i)}</p>${how ? `<p class="hlp">${how}</p>` : ''}` : `${p.list.map(([ic, v, name, unit = ' ']) => `<strong>${ic}<u data-to="${v ?? ''}">${v == null ? '' : 0}</u>${v == null ? ' ' : unit}${name}</strong>`).join('')}${p.ratio > 1.15 ? `<p class="cmp"><i style="--w:${100 / p.ratio}%"></i><small>${p.ratio.toFixed(1)} times a common trait</small></p>` : ''}`;
     void s.offsetWidth; s.className = 'in' + (big ? ' big' : '') + (rare !== 'common' ? ' star' : ''); if (innerWidth < innerHeight) { const h = innerHeight, put = (f) => s.querySelectorAll('u[data-to]').forEach((u) => { if (u.dataset.to) u.textContent = f(u); }); put((u) => u.dataset.to); /* measured with the numbers it will count up to: they can take a line more */ s.style.top = Math.min(h * (big ? .47 : .57), h * (big && R.w.rarity !== 'common' ? .79 : 1) - (big ? 12 : 84) - s.offsetHeight) + 'px'; put(() => 0); } else s.style.top = ''; /* on a phone a long trait starts higher, so its last line stays clear of the button */ const U = [...s.querySelectorAll('u')].filter((u) => u.dataset.to), t0 = performance.now(), show = (k) => U.forEach((u) => { const v = +u.dataset.to; u.textContent = v >= 10 || Number.isInteger(v) ? Math.round(v * k) : (v * k).toFixed(1); });
     if (still || test) show(1); else (function step() { if (R !== me) return; const k = clamp((performance.now() - t0 - 180) / 620); show(1 - (1 - k) ** 3); if (k < 1) requestAnimationFrame(step); })();
