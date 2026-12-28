@@ -563,6 +563,11 @@ Brian after his game, 2026-12-27, fun **4.8**: "Played a game, happened to get a
 
 Brian, his next game (recorded 2026-12-28), second place: "Played another game, got 2nd, narrowly lost a fight over the Heart that determined the game. Fierce on Large feels like it's in a good spot, I'm getting legitimately challenged now" Fierce on Large stays as it is: its numbers and the prices are not to be tuned without a new word from him *(my reading)*.
 
+### Brian means to ship the open galaxy (2026-12-27, in the design room)
+Brian: "While I still need to iron out some things, I'm pretty set on making and shipping this game at this point.  I've always been thinking about Steam with my games, but this game I think is also very well suited to mobile. I also think even though this game idea is less than a week old, it's surprisingly close to ship quality. I think I could have it ready to ship in 2-3 months." He has not released a game before and asked what a release on Steam and mobile involves.
+- The design room's outline *(Claude)*: the game is a web page, so each store gets the same game in its own wrapper (a Windows program for Steam, an app for Android, an app for iPhone, which needs a Mac to build). Store accounts carry waiting times that can run beside the work: Steam asks for 30 days after its fee and a public page for two weeks; a new personal Google account must test with 12 people for 14 days.
+- Open before real money goes in: his employer's rules on selling a game, the audience call and quality targets with Kelly, the written question to fal, how the game is sold on each store, and strangers playing it (only Brian and Kelly have so far).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
