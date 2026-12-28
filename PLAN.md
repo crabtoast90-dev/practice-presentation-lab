@@ -316,3 +316,13 @@ Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-world-cards/`. SHARED
 - [x] **W2. One order for traits** everywhere: Unique, earns, fights. Brian saw both ways and put the Unique first.
 - [x] **W3. The check** opens every world's card (`--part=cards`).
 - [ ] Look score for the new card.
+
+## Open galaxy 4, two systems in range always fight (Brian, 2026-12-28)
+Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-meeting-fights/`. SHARED within the game: `data.js`, `game.js`, `main.js`, `reveal.js`, `style.css`, `brain.js`, `wits.js` of `src/galaxy4/`.
+- [x] **M1. The rule:** any two systems in range fight, chased or not; not in the truce, not against a dark system, one fight at a time. Rules number 4, both sizes.
+- [x] **M2. A chase holds,** says why when it ends without the fight, and is faster only within two places of the one chased.
+- [x] **M3. Told beforehand:** the card of a place, orders on the map, a system coming near; going round rivals you would lose to.
+- [x] **M4. Small changes:** story lines out of reveals, the text under a set bonus gone, comets times three.
+- [x] **M5. The rivals** keep clear of those they would lose to and use the truce to get away.
+- [ ] **M6. Measured** in three states on the same maps.
+- [ ] Brian plays one game: fun score, and did any fight take him by surprise?
