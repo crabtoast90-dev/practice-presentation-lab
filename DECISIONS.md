@@ -580,6 +580,16 @@ Brian: "Sometimes I pass by an enemy player and don't fight them even though bot
 - Not built. Kickoff: KellyNToast1, `prototypes/2026-12-28-open-galaxy-meeting-fights/`. In it *(my calls, his to change)*: one range for everybody, starting from the distance at which a chaser gets its fight today; a route that leads past a system says so before he confirms; his system goes round a rival it would lose to, as it does round raiders, unless he flies at them on purpose; the rivals keep clear of systems they would lose to.
 - To watch *(my read)*: Strength will decide more, and his best systems are already far stronger than a rival's; a weak system may be beaten by the same neighbour more often. Brian, on that: "This is already true isn't it? It just requires them to chase them." He is right: a neighbour that chases every time the truce ends can do it today, so the rule adds no new risk there, only fights nobody chose. The session measures both and is told not to tune around them.
 
+**Built, the same day (session "Open galaxy 4, meeting fights").** Rules number 4, both sizes, every level.
+- Range: 7.5, the distance at which a chaser always got its fight, a little over a third of an ordinary lane *(my call: started from that and kept it)*.
+- "Within two places" of the prey: somebody between two places counts as standing at the end of its lane that is nearer to the other one *(my call)*. So the gain begins a little early rather than a little late.
+- Going round: as with raiders there is no limit to how far out of the way; the card says how many years it costs. It looks at where everybody is heading, not only where they are. Chasing them is how to fly straight at one *(my call)*.
+- An order given straight on the map that leads past a system asks first; on a place's card the warning stands above the button *(my call)*.
+- A meeting is told when it is about a year and a half away, once; again only if it comes much sooner or now looks lost *(my call)*.
+- Rivals begin only chases that should take seven years at most, because they give up after nine as before *(my call)*. They keep clear by the same nerve with which they choose whom to chase.
+- A system changes its way only for a meeting less than two and a half years off, and having turned round does not turn again for three years *(my call; without it two systems sent each other to and fro)*.
+- Story lines of reveals stay in the files, shown nowhere. Comets give three times as much of everything.
+
 ### A chase that lost its target (Brian, 2026-12-28, in the design room)
 Brian: "Also Chase still works inconsistently, in the game I'm playing I chose to chase an enemy from far away, and my system did not properly follow them as they changed position, it went to an old location of theirs without updating my path or destination as they moved."
 - **Found, 2026-12-28, in the log of that game** *(Claude)*: raiders came at his system while it chased The Cael (year 40; again in year 50). He won, and the rules end the winner's chase after any fight it wins, whoever it beat. No notice; the system flew on along the path it had, to where The Cael had been heading. 17 chases begun in that game for 11 fights. The first test below missed it because it counted any fight after a chase as the chase's own. Not mended yet; the kickoff says how.
