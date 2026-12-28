@@ -317,6 +317,13 @@ Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-world-cards/`. SHARED
 - [x] **W3. The check** opens every world's card (`--part=cards`).
 - [ ] Look score for the new card.
 
+## Open galaxy 4, what each resource and each planet is worth (Brian, 2026-12-28)
+Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-resource-worth/`. SHARED: `scripts/galaxy4-sim.mjs`, `scripts/galaxy4-check.mjs`. Nothing in `src/`.
+- [x] **W1. Resources:** worlds held and points a year against winning, in every balance run, both sizes.
+- [x] **W2. Planets:** how often each wins, allowing for who took it, piled up from run to run.
+- [x] **W3. The same from played games' logs.**
+- [x] **W4. One wide reading against Fierce,** and the set of four Food worlds switched off in a scratch copy.
+
 ## Open galaxy 4, two systems in range always fight (Brian, 2026-12-28)
 Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-meeting-fights/`. SHARED within the game: `data.js`, `game.js`, `main.js`, `reveal.js`, `style.css`, `brain.js`, `wits.js` of `src/galaxy4/`.
 - [x] **M1. The rule:** any two systems in range fight, chased or not; not in the truce, not against a dark system, one fight at a time. Rules number 5, both sizes.
