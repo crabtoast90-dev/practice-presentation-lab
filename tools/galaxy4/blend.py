@@ -23,6 +23,8 @@ def weights(d, w, n):
     e = np.exp((np.stack(L) - np.max(L, 0)) * 26); return e / e.sum(0)
 def load(id, k):
     f = f'{D}/{id}-{k}.webp'; return np.asarray(Image.open(f).convert('RGB')).astype(np.float32) / 255 if os.path.exists(f) else None
+def toned(x, t):   # an older surface in a new colour: [colour, how much of it, how bright]; its light and dark stay
+    c = np.array([int(t[0][i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32); l = x @ np.array([.3, .59, .11], np.float32); return np.clip((x * (1 - t[1]) + (l / max(.15, float(l.mean())) * .8)[..., None] * c * t[1]) * t[2], 0, 1)
 def one(w):
     ps = w['from']; size = {}
     for k, q in (('c', 86), ('c-s', 82), ('n', 94), ('n-s', 82), ('k', 82)):
@@ -31,6 +33,7 @@ def one(w):
         out = 0
         for i, x in enumerate(im):
             if x is None: continue
+            if k in ('c', 'c-s') and w.get('tone'): x = toned(x, w['tone'][i])
             if k == 'n-s' and i not in w['glowFrom']: continue
             out = out + (x * 2 - 1 if k == 'n' else x * (w.get('gain', [1] * 9)[i] ** .5 if k == 'c' else 1)) * W[i][..., None]
         if k == 'n': out = out / np.maximum(np.linalg.norm(out, axis=2, keepdims=True), 1e-4) * .5 + .5
@@ -38,6 +41,6 @@ def one(w):
         Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8)).save(f"{D}/{w['id']}-{k}.webp", quality=q, method=5, use_sharp_yuv=True)
     return w['id']
 if __name__ == '__main__':
-    ws = json.loads(subprocess.check_output(['node', '-e', "import('./src/galaxy4/hybrids-4.js').then(m=>console.log(JSON.stringify(m.HYBRIDS_4)))"])); only = sys.argv[1:]
+    ws = json.loads(subprocess.check_output(['node', '-e', "Promise.all([import('./src/galaxy4/hybrids-4.js'),import('./src/galaxy4/hybrids-5.js')]).then(([a,b])=>console.log(JSON.stringify([...a.HYBRIDS_4,...b.HYBRIDS_5])))"])); only = sys.argv[1:]
     with ProcessPoolExecutor(2) as ex:
         for x in ex.map(one, [w for w in ws if not only or w['id'] in only]): print(x, flush=True)
