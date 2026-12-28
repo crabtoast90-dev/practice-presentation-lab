@@ -3,7 +3,7 @@
 import { join } from 'node:path';
 import { byId } from '../src/galaxy4/worlds.js';
 import { FOES, SIZES } from '../src/galaxy4/data.js';
-import { traitMore } from '../src/galaxy4/words.js';
+import { traitLine, traitMore } from '../src/galaxy4/words.js';
 import { readFileSync } from 'node:fs';
 import { entries, gameAt } from '../src/galaxy4/log.js';
 import { tryMoments } from './galaxy4-log.mjs';
@@ -75,6 +75,7 @@ export async function galaxy4Check({ browser, base, name, opts, failures, summar
       const told = Object.values(byId).filter((w) => w.traits.some((q) => traitMore(q[2])));
       for (const [k, w] of [told[0], ...told].entries()) { const got = await P.evaluate((id) => { const g = window.__galaxy, s = g.G.sys[0]; s.rings[4] = { ...s.rings.find(Boolean), id, hp: 1 }; g.fresh(s); g.advance(60, 60); document.querySelector('#pop').hidden = true; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return true; }, w.id) && await (async () => { await P.locator('#mine .slot[data-r="4"]').focus(); await P.keyboard.press('Enter'); await P.evaluate(() => window.__galaxy.advance(60, 60)); return P.evaluate(() => document.querySelector('#pop').textContent.replace(/\s+/g, ' ')); })(); if (!k) continue; /* the board draws itself anew once at the start and the first look is lost */ seen++; for (const q of w.traits) { const m = plain(traitMore(q[2])); if (m && q[2].type !== 'one' && !got.includes(m)) fail(`words: the panel of ${w.name} does not say "${m}", but: ${got.slice(0, 160)}`); if (q[2].rare && !got.includes('Rare trait')) fail(`words: the panel of ${w.name} does not mark its rare trait`); } }
       if (seen < 20) fail(`words: only ${seen} panels read`); await context.close(); }
+    for (const w of Object.values(byId)) for (const q of w.traits) if (q[2].type !== 'one') { const text = traitLine(q[2]).replace(/<[^>]+>/g, ''); for (const [k, say] of [['near', /beside/], ['many', /for each other/], ['city', /people/], ['front', /outermost/], ['outer', /outermost/], ['inner', /innermost/], ['lend', /beside it/], ['age', /each year/], ['win', /win a fight/]]) if (q[2][k] && !say.test(text)) fail(`words: "${q[0]}" of ${w.name} never says its rule (${k})`); }
     for (const w of Object.values(byId)) { const r = w.traits.map((t) => (t[2].type === 'one' ? 2 : t[2].rare ? 1 : 0)); if (r.some((x, i) => i && x < r[i - 1])) fail(`words: ${w.name} does not keep its rarest trait for last`); if (w.clips?.length > 1 && w.clips.at(-1).trait !== w.traits.length - 1) fail(`words: the last clip of ${w.name} is not its rarest trait`); }
     const T1 = {}; for (const w of Object.values(byId)) for (const t of w.traits) (T1[t[0]] ??= []).push(w.name + (t[2].type === 'one' || t[2].rare ? '*' : '')); for (const [t, l] of Object.entries(T1)) if (l.length > 1 && l.some((x) => x.endsWith('*'))) fail(`words: ${t} is called rare or unique, but these share it: ${l}`);
     const names = Object.values(byId).map((w) => w.name); if (new Set(names).size !== names.length) fail('words: two worlds share a name'); summaries.push(`${name} words: ${names.length} worlds, keywords and difficulty answer`); await T.context.close();
