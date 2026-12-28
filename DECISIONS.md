@@ -809,6 +809,7 @@ The all or nothing outcomes is also something I want to look at. I'm definitely 
 - **Callings:** the computer players only ever take Exchange, Academy or Granary, whichever they earn least of. Fair test, first player's wins, 200 games each: Standard Court 24.0, Exchange 22.0, Citadel 21.5, Granary 20.5, Academy 20.0, War Council 16.5%; Large Granary 21.5, Court 17.0, Exchange 15.5, Academy 15.0, War Council 12.0, Citadel 11.5%. The Granary beats the War Council and the Citadel by more than chance on Large (+9.5 ±6.3, +10.0 ±6.2), not on Standard (+4.0 ±5.7, -1.0 ±6.2). It says what they are worth to this computer player. Nothing in the game was changed.
 - The night took 80 minutes from the push to the commit: most machines needed about 40, the slowest 78. Under his hour and a half, so it stays at 10,000. It is now cut into 60 parts instead of 20, so that quick machines take on more; not yet timed in full. *(my call)*
 - What the night leaves on GitHub: 16 MB for one day, and about half a megabyte in the count of wins, rewritten each night.
+- The everyday check, all parts, two at a time: about 33 minutes before, 31 after.
 - The quick balance run of this session was played with 20 games for each way of playing instead of 40, to stay inside the sitting; planets are counted on, so nothing is lost there, and the resource tables between equals rest on 200 games instead of 400 until the next run.
 
 ## Two heroes, the co-op version (2026-12-25)
