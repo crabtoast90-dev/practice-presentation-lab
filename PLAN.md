@@ -316,3 +316,8 @@ Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-world-cards/`. SHARED
 - [x] **W2. One order for traits** everywhere: Unique, earns, fights. Brian saw both ways and put the Unique first.
 - [x] **W3. The check** opens every world's card (`--part=cards`).
 - [ ] Look score for the new card.
+
+## Open galaxy 4, thirty more worlds (Brian, 2026-12-28)
+- [x] T1 Twelve rare, six legendary, twelve common worlds, 54 clips from the two models fal marks for commercial use ($17.91 of $25)
+- [x] T2 Measured before and after, 200 games for each setting on both sizes; fights no sharper; rules number 4
+- [ ] T3 Brian goes through all thirty: which to change or drop; look score for the new reveals as a set (Brian and Kelly)

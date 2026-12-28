@@ -80,6 +80,18 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - **Making room:** `fitCard` tries the steps in `FITS` in turn: taller or wider, smaller type, over your planets.
   - **Check** `--part=cards`: every world on the map and with you (and a part of them with a rival, behind raiders, beside your system) upright on a phone, in a window of 415 by 650 and at 1280 by 720. Pictures of any card: `node scripts/galaxy4-cards.mjs <folder> --size=phone --ids=nereid --as=map,mine,rival`.
 
+## Thirty more worlds (session of Dec 28, 2026, kickoff 29)
+
+- **What:** twelve rare, six legendary, twelve common worlds in both pools. The counts a map holds are unchanged. Traits in `worlds.js` under "Thirty more on 2026-12-28", one line a world, so a changed trait costs one line and no clip. The six new unique rules: numbers last in `ONES` (`data.js`), wording in `RULES` (`words.js`), effect in `read()` and `sources()` (`core.js`), what it would do for you today in `helps` (`main.js`). Each adds to the others in the same sum and multiplies nothing.
+- **Globes:** `hybrids-5.js`, two older surfaces in new colours: `tone` gives each its colour, how much of it and how bright (`toned` in `tools/galaxy4/blend.py`).
+- **Pictures and clips:** `tools/galaxy4/shots-5.py` (words) and `gen-5.py` (paid calls, only the two models Brian allowed, own ledger `hero/galaxy4/calls-worlds.jsonl`). The masters are not in the repository; the clips are in planet-clips.
+- **Measuring:** `scripts/galaxy4-worlds.mjs` (whole games before and after, how often each world is taken, `--meet`), `scripts/galaxy4-peak.mjs` (the strongest six planets anybody could put together, seconds). Proof that nothing else changed on Standard: `scripts/galaxy4-same.mjs --old=<copy> --without=new`.
+- **State:** all thirty in, 54 clips live on the clips' site, rules number 4. Results and calls: `DECISIONS.md`, "Thirty more worlds for the open galaxy". Waiting for Brian's pass over the thirty and a look score.
+- **On the page:** `scripts/galaxy4-new.mjs <folder> laptop|phone <address> <worlds>` finds, reveals and takes each world given in a real game, with pictures.
+- **To change one of the thirty:** edit its line in `worlds.js`, run `galaxy4-peak.mjs` and a few games of `galaxy4-worlds.mjs`, then the version stamp and the documents. If the pool itself changes (a world dropped), the three sums `GOLD` in the check's part `sizes` change too: work them out anew on purpose.
+- **Names:** Meloria is `rosmere` and Dandelle is `soffia` in every file name.
+- **Known, not fixed (it was there before):** the log keeps times rounded, so in about one moment in a hundred a planet that lights up again in that very instant reads as lit in one and dark in the other. Found with `scripts/galaxy4-log.mjs`, which now compares every moment and accepts only this.
+
 ## What each resource and each planet is worth (session of Dec 28, 2026, kickoff 32)
 
 - **Where:** the last two sections of each map size in `BALANCE-galaxy4.md`, written by every whole balance run. `--quick` (40 games of each way of playing, 80 of the usual one, about 15 minutes a size on four cores) replaces only these two and leaves the other tables. Runs with `--foes=fierce` write `WORTH-galaxy4.md` instead. The check fails when a section is missing (`lacks`).
