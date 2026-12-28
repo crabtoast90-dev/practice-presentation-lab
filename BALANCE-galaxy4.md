@@ -84,76 +84,76 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Fire | 11% | 6386 |
-| Ice | 21% | 9024 |
-| Water | 23% | 9151 |
-| Light | 20% | 8413 |
-| Shadow | 25% | 7946 |
+| Fire | 10% | 8289 |
+| Ice | 24% | 9365 |
+| Water | 21% | 10738 |
+| Light | 25% | 9898 |
+| Shadow | 20% | 8525 |
 
 | Resource | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Energy | 17% | 7485 |
-| Food | 20% | 8915 |
-| Science | 22% | 8595 |
-| Prestige | 22% | 7858 |
+| Energy | 19% | 8672 |
+| Food | 30% | 10696 |
+| Science | 15% | 9553 |
+| Prestige | 17% | 8646 |
 
 | Fights between systems: row beats column | Fire | Ice | Water | Light | Shadow |
 |---|---|---|---|---|---|
-| Fire | - | 31% | 34% | 34% | 41% |
-| Ice | 69% | - | 47% | 54% | 43% |
-| Water | 66% | 53% | - | 58% | 52% |
-| Light | 66% | 46% | 42% | - | 54% |
-| Shadow | 59% | 57% | 48% | 46% | - |
+| Fire | - | 42% | 29% | 48% | 40% |
+| Ice | 58% | - | 48% | 32% | 53% |
+| Water | 71% | 52% | - | 51% | 60% |
+| Light | 52% | 68% | 49% | - | 50% |
+| Shadow | 60% | 47% | 40% | 50% | - |
 
 | Way of playing (first player) | Wins |
 |---|---|
-| Brian's rules, like the four rivals | 31% |
-| The thinking before them (still that of Calm): prefers its own two traits | 23% |
-| The thinking before them, taking the best of everything | 33% |
-| The rules, with every planet on its own climate whatever else it costs | 25% |
-| The rules, but never moves a planet | 13% |
-| The rules, hardly caring for strength | 23% |
-| The rules, living for fights | 30% |
-| The rules, with Leapers | 15% |
-| The rules, with Prospectors | 30% |
+| Brian's rules, like the four rivals | 38% |
+| The thinking before them (still that of Calm): prefers its own two traits | 30% |
+| The thinking before them, taking the best of everything | 28% |
+| The rules, with every planet on its own climate whatever else it costs | 33% |
+| The rules, but never moves a planet | 25% |
+| The rules, hardly caring for strength | 30% |
+| The rules, living for fights | 25% |
+| The rules, with Leapers | 20% |
+| The rules, with Prospectors | 33% |
 
 | Measure | Now |
 |---|---|
-| First fight of the first player, middle game | year 14 |
-| First fight between two systems, middle game | year 28 |
-| Fights of the first player in a game | 16.3 |
-| Of those, lost to raiders | 1% |
-| Fights between systems in a game | 12.5 |
-| Seconds a fight lasts, before year 30, to 60, after | 15, 13, 10 |
+| First fight of the first player, middle game | year 13 |
+| First fight between two systems, middle game | year 29 |
+| Fights of the first player in a game | 15.3 |
+| Of those, lost to raiders | 4% |
+| Fights between systems in a game | 10.3 |
+| Seconds a fight lasts, before year 30, to 60, after | 15, 13, 11 |
 | Map unseen at the end | 5% |
 | Worlds the first player knows at the end | 58 |
 | Leader at year 60 wins | 43% |
 | First beats second by (middle game) | 1.5 times |
-| Loser of the first big fight wins (a fifth is even) | 9% |
-| Orbit full (six planets) | year 35 |
-| Worlds taken, and after year 60 | 10.3, 3.6 |
-| Leader at year 45 wins (a fifth is even) | 28% |
-| Places seen by the first player at years 30, 45, 60, 75 | 65%, 75%, 83%, 89% |
-| Worlds the first player knows at years 30, 45, 60, 75 | 21%, 37%, 55%, 70% |
-| Worlds its probes and system find after year 45 | 29.3 |
+| Loser of the first big fight wins (a fifth is even) | 5% |
+| Orbit full (six planets) | year 37 |
+| Worlds taken, and after year 60 | 9.7, 3.3 |
+| Leader at year 45 wins (a fifth is even) | 39% |
+| Places seen by the first player at years 30, 45, 60, 75 | 63%, 74%, 81%, 87% |
+| Worlds the first player knows at years 30, 45, 60, 75 | 21%, 36%, 54%, 70% |
+| Worlds its probes and system find after year 45 | 29.7 |
 | Comets the first player catches | 12.8 |
-| Its fights after year 60 | 6.2 |
+| Its fights after year 60 | 6.0 |
 | Share of all Prestige earned after year 60 | 69% |
-| The Heart is taken | in 99% of games, year 63 in the middle game |
-| Callings of the capitals | Academy 162, Exchange 158, Granary 80 |
-| Times a capital is raised, all five together | 14.2 |
-| What raider camps gave, in a game | moon 1.0, science 1.1, maps 1.2, prestige 0.9, people 0.8, energy 0.8 |
-| Buildings standing | Foundry 32%, Observatory 28%, Gardens 27%, Relay 10%, Arsenal 3%, Bastion 0% |
-| Technologies most chosen | Applied Theory 4.2, Flashover 3.8, Bulk Orders 3.6, Star Collectors 3.3, Survey Corps 3.3, The Long Loan 3.3 |
-| Least chosen | Hardened Crust 0.1, Ambush 0.3, Siege Craft 0.5, Slingshot 0.8, Glacier Plates 1.2, Kindling 1.5 |
-| Energy left over, a system | 2336 |
+| The Heart is taken | in 100% of games, year 64 in the middle game |
+| Callings of the capitals | Exchange 168, Academy 166, Granary 66 |
+| Times a capital is raised, all five together | 15.9 |
+| What raider camps gave, in a game | moon 1.0, science 1.1, maps 1.0, people 1.0, energy 0.9, prestige 0.8 |
+| Buildings standing | Foundry 31%, Observatory 28%, Gardens 28%, Relay 9%, Arsenal 3%, Bastion 0% |
+| Technologies most chosen | Applied Theory 4.1, Flashover 4.1, Bulk Orders 3.6, Arcologies 3.4, Survey Corps 3.4, Star Collectors 3.3 |
+| Least chosen | Hardened Crust 0.1, Ambush 0.3, Siege Craft 0.7, Slingshot 0.8, Glacier Plates 1.3, Kindling 1.4 |
+| Energy left over, a system | 3522 |
 
 | Year | Energy | Food | Science | Prestige | Strength | Planets | Buildings | Technologies | People in a place | Energy in hand |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 10 | 19 | 14 | 15 | 5 | 31 | 2.9 | 1 | 3 | 3 | 48 |
-| 20 | 33 | 29 | 29 | 11 | 76 | 4.1 | 2 | 6 | 5 | 156 |
-| 30 | 52 | 52 | 56 | 26 | 173 | 4.8 | 4 | 9 | 7 | 301 |
-| 45 | 81 | 104 | 85 | 64 | 673 | 5.8 | 6 | 12 | 10 | 418 |
-| 60 | 128 | 147 | 130 | 120 | 1420 | 6.0 | 9 | 14 | 13 | 856 |
-| 75 | 185 | 206 | 191 | 222 | 15532 | 6.0 | 10 | 16 | 16 | 1412 |
-| 89 | 245 | 281 | 236 | 288 | 30475 | 6.0 | 11 | 17 | 19 | 3141 |
+| 20 | 33 | 31 | 30 | 12 | 77 | 4.0 | 2 | 6 | 5 | 172 |
+| 30 | 55 | 59 | 58 | 26 | 186 | 4.8 | 4 | 9 | 7 | 288 |
+| 45 | 89 | 109 | 90 | 62 | 782 | 5.6 | 7 | 12 | 10 | 468 |
+| 60 | 145 | 163 | 138 | 111 | 2068 | 5.8 | 9 | 14 | 13 | 1022 |
+| 75 | 220 | 216 | 215 | 229 | 14859 | 5.9 | 11 | 16 | 16 | 2119 |
+| 89 | 282 | 270 | 272 | 310 | 26954 | 6.0 | 11 | 17 | 19 | 4516 |
