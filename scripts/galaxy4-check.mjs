@@ -8,9 +8,11 @@ import { readFileSync } from 'node:fs';
 import { entries, gameAt } from '../src/galaxy4/log.js';
 import { tryMoments } from './galaxy4-log.mjs';
 import { stamp } from './galaxy4-version.mjs';
+import { lacks } from './galaxy4-worth.mjs';
 
 export async function galaxy4Check({ browser, base, name, opts, failures, summaries, log, OUT, loadMs, part }) {
   const touch = !!opts.hasTouch, fail = (m) => failures.push(`[${name}] ${m}`);
+  { const no = lacks(readFileSync('BALANCE-galaxy4.md', 'utf8')); if (no.length) fail(`BALANCE-galaxy4.md lacks ${no.join(' and ')}: run npm run galaxy4-sim -- --quick, and again with --size=large`); } // every balance run says what each resource and each planet is worth (Brian, 2026-12-28)
   const open = async (label, q) => {
     const context = await browser.newContext(opts), page = await context.newPage(); page.setDefaultTimeout(30000);
     page.on('console', (m) => { log.push(`[${name} ${label}] console.${m.type()}: ${m.text()}`); if (m.type() === 'error') fail(`${label}: console.error: ${m.text()}`); }); page.on('pageerror', (e) => fail(`${label}: page error: ${e.stack.slice(0, 300)}`)); page.on('response', (r) => { if (r.status() >= 400) fail(`${label}: HTTP ${r.status()} ${r.url()}`); else if (/\.(mp3|mp4|jpg|webp|png|json)(\?|$)/.test(r.url()) && /text\/html/.test(r.headers()['content-type'] ?? '')) fail(`${label}: missing file ${r.url()}`); /* the local server answers a missing file with a page */ });
