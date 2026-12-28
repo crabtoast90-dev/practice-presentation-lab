@@ -4,12 +4,14 @@ Made by `node scripts/galaxy4-worth.mjs` from the logs in this folder. Every fin
 
 | Log | Size, rivals | Rules | Player's place | Counted |
 |---|---|---|---|---|
-| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_2nd.txt | Large, fierce | 3 | 2 | yes |
-| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_4th.txt | Large, fierce | 2 | 4 | apart: older rules (now 3) |
-| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_1st.txt | Standard, fierce | 3 | 1 | yes |
-| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_5th.txt | Standard, fierce | 3 | 5 | yes |
+| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_2nd.txt | Large, fierce | 3 | 2 | apart: older rules (now 4) |
+| open-galaxy-4_BRIAN_2026-12-27_Large_Fierce_4th.txt | Large, fierce | 2 | 4 | apart: older rules (now 4) |
+| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_1st.txt | Standard, fierce | 3 | 1 | apart: older rules (now 4) |
+| open-galaxy-4_BRIAN_2026-12-28_Standard_Fierce_5th.txt | Standard, fierce | 3 | 5 | apart: older rules (now 4) |
 
-## Games under the rules of today (number 3)
+No finished game under the rules of today (number 4) yet.
+
+## Games under older rules (number 3), kept apart
 
 ### What each resource is worth
 
@@ -54,7 +56,7 @@ From 3 games. **Too few games to read**. The games are played by one person and 
 | Rare | 11% | - | 36 |
 | Common | 16% | - | 31 |
 
-Fewer than 60 games stand behind each of these 111, so their numbers say little yet:
+Fewer than 60 games stand behind each of these 141, so their numbers say little yet:
 
 | World | Rarity | Earns | Its holder at the end won | Holder's place | Taken in year | Allowing for who took it | Games behind it | Taken in, of games it was in | |
 |---|---|---|---|---|---|---|---|---|---|
@@ -161,6 +163,36 @@ Fewer than 60 games stand behind each of these 111, so their numbers say little 
 | Varuna | common | Energy | - | - | - | - | 0 | 1 of 2 | too few |
 | Cypress | common | Food | - | - | - | - | 0 | 0 of 3 | too few |
 | Hush | common | Science | - | - | - | - | 0 | 0 of 3 | too few |
+| Anthra | common | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Pinea | common | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Strata | common | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Floe | common | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Meloria | common | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Gyre | common | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Fontane | common | Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Lagune | common | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Dandelle | common | Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Coralie | common | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Damson | common | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Librane | common | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Chiara | rare | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Violane | rare | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Olympe | rare | Prestige and Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Nephele | rare | Prestige and Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Vernelle | rare | Food and Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Lazuline | rare | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Iridane | rare | Prestige and Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Halgrim | rare | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Nautile | rare | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Cataline | rare | Energy and Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Tarantelle | rare | Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Victrix | rare | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Eldrane | legendary | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Nivane | legendary | Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Celestine | legendary | Prestige and Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Thetis | legendary | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Perenna | legendary | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Proserpine | legendary | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
 | Pellucid | rare | Science | - | - | - | - | 0 | 0 of 2 | too few |
 | Morrow | legendary | Science | - | - | - | - | 0 | 0 of 0 | too few |
 | Corvane | legendary | Science | - | - | - | - | 0 | 0 of 0 | too few |
@@ -173,9 +205,9 @@ Fewer than 60 games stand behind each of these 111, so their numbers say little 
 How the numbers were reached:
 - **Its holder at the end won:** of the games in which some system took the world and still held it in year 90, the share that this system won, with its average place and the average year it took the world. "Games behind it" counts those games; the other column also counts games in which it was given up again.
 - **Allowing for who took it:** a strong system takes more and better worlds, so the plain number flatters some. This one takes everybody who ever took the world, kept or not, and holds them against all systems that took any world at a like moment: in the same part of the game (split at years 10, 20, 30, 45, 60 and 75), at the same place in Strength, and first, second or further back in Prestige. +5 means that those who took it won 5 games in a hundred more than such systems do. It cannot allow for everything: who can pay for a legendary world has saved more.
-- **How sure:** the margin (±) is what chance alone does in 95 of 100 cases, a little wider where several games share a map. With 111 worlds, five or six fall outside their margin by luck. A world is marked "too few" below 60 games.
+- **How sure:** the margin (±) is what chance alone does in 95 of 100 cases, a little wider where several games share a map. With 141 worlds, about 7 fall outside their margin by luck. A world is marked "too few" below 60 games.
 
-## Games under older rules, kept apart
+## Games under older rules (number 2), kept apart
 
 ### What each resource is worth
 
@@ -220,7 +252,7 @@ From 1 game. **Too few games to read**. The games are played by one person and f
 | Rare | 8% | - | 12 |
 | Common | 25% | - | 8 |
 
-Fewer than 60 games stand behind each of these 111, so their numbers say little yet:
+Fewer than 60 games stand behind each of these 141, so their numbers say little yet:
 
 | World | Rarity | Earns | Its holder at the end won | Holder's place | Taken in year | Allowing for who took it | Games behind it | Taken in, of games it was in | |
 |---|---|---|---|---|---|---|---|---|---|
@@ -328,6 +360,36 @@ Fewer than 60 games stand behind each of these 111, so their numbers say little 
 | Orpheon | legendary | Science | - | - | - | - | 0 | 0 of 0 | too few |
 | Calypso | legendary | Food and Prestige | - | - | - | - | 0 | 0 of 0 | too few |
 | Gemina | legendary | Energy and Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Anthra | common | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Pinea | common | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Strata | common | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Floe | common | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Meloria | common | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Gyre | common | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Fontane | common | Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Lagune | common | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Dandelle | common | Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Coralie | common | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Damson | common | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Librane | common | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Chiara | rare | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Violane | rare | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Olympe | rare | Prestige and Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Nephele | rare | Prestige and Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Vernelle | rare | Food and Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Lazuline | rare | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Iridane | rare | Prestige and Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Halgrim | rare | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Nautile | rare | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Cataline | rare | Energy and Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Tarantelle | rare | Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Victrix | rare | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
+| Eldrane | legendary | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Nivane | legendary | Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Celestine | legendary | Prestige and Food | - | - | - | - | 0 | 0 of 0 | too few |
+| Thetis | legendary | Science | - | - | - | - | 0 | 0 of 0 | too few |
+| Perenna | legendary | Energy | - | - | - | - | 0 | 0 of 0 | too few |
+| Proserpine | legendary | Prestige | - | - | - | - | 0 | 0 of 0 | too few |
 | Thalor | rare | Food and Energy | - | - | - | - | 0 | 1 of 1 | too few |
 | Skerry | rare | Energy | - | - | - | - | 0 | 1 of 1 | too few |
 | Pellucid | rare | Science | - | - | - | - | 0 | 0 of 1 | too few |
@@ -339,6 +401,6 @@ Fewer than 60 games stand behind each of these 111, so their numbers say little 
 How the numbers were reached:
 - **Its holder at the end won:** of the games in which some system took the world and still held it in year 90, the share that this system won, with its average place and the average year it took the world. "Games behind it" counts those games; the other column also counts games in which it was given up again.
 - **Allowing for who took it:** a strong system takes more and better worlds, so the plain number flatters some. This one takes everybody who ever took the world, kept or not, and holds them against all systems that took any world at a like moment: in the same part of the game (split at years 10, 20, 30, 45, 60 and 75), at the same place in Strength, and first, second or further back in Prestige. +5 means that those who took it won 5 games in a hundred more than such systems do. It cannot allow for everything: who can pay for a legendary world has saved more.
-- **How sure:** the margin (±) is what chance alone does in 95 of 100 cases, a little wider where several games share a map. With 111 worlds, five or six fall outside their margin by luck. A world is marked "too few" below 60 games.
+- **How sure:** the margin (±) is what chance alone does in 95 of 100 cases, a little wider where several games share a map. With 141 worlds, about 7 fall outside their margin by luck. A world is marked "too few" below 60 games.
 
 In a log the numbers of years 30 and 60 are read at the decision nearest to them, and what was held at the end at the last decision and every world taken after it.
