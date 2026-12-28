@@ -317,9 +317,14 @@ Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-world-cards/`. SHARED
 - [x] **W3. The check** opens every world's card (`--part=cards`).
 - [ ] Look score for the new card.
 
+## Open galaxy 4, thirty more worlds (Brian, 2026-12-28)
+- [x] T1 Twelve rare, six legendary, twelve common worlds, 54 clips from the two models fal marks for commercial use ($17.91 of $25)
+- [x] T2 Measured before and after, 200 games for each setting on both sizes; fights no sharper; rules number 4
+- [ ] T3 Brian goes through all thirty: which to change or drop; look score for the new reveals as a set (Brian and Kelly)
+
 ## Open galaxy 4, two systems in range always fight (Brian, 2026-12-28)
 Kickoff in KellyNToast1 `prototypes/2026-12-28-open-galaxy-meeting-fights/`. SHARED within the game: `game.js`, `brain.js`, `wits.js`, `main.js`, `scripts/galaxy4-check.mjs`.
-- [x] The rule, on both sizes and every level; rules number 4.
+- [x] The rule, on both sizes and every level; rules number 5.
 - [x] A chase holds after a fight with somebody else, and always says why it ended.
 - [x] The game says who you will meet, and how it should go, before you confirm; your system goes round rivals it would lose to.
 - [x] The rivals play by it.
