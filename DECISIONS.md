@@ -600,6 +600,12 @@ Brian, with three logs: "Some things to adjust:
   - In none of the three did the leader of year 60 win.
 - What follows *(my read)*: a Fierce rival now does what he did on Dec 26, and by more. The gap in Strength is the fight's arithmetic, not the rivals' poor play, and it now decides Large games against him too. Unspent Energy late in the game is his own as well, with rivals on small bonuses: 4,443 in the game he won.
 
+### A world's card and the order of its traits (Brian, 2026-12-28, in the design room)
+Brian, with a screenshot of Nereid's card: "We need to do something about this UI for legendary planets, there's just so much information I have to scroll down for, especially to see their Unique which is the most important part.
+Separately, when we do reveals currently, when we show the full planet info at the end, we order it by rarity, with the default being Economic trait on top and combat trait on bottom if it's a common world. We should stick to that layout for Rares as well, always Economic top and combat second/below that, even if the economic is the rare that was revealed 2nd."
+- His screenshot *(Claude's reading)*: a window about 415 by 650. The card shows Nereid's name, Earns (Drowned Streets), Fights, rare (The Drowning Storm), then the box "Your system" with "Fly there: 9.3 years" and three lines about the price, then "Watch its reveal again". The Unique is below, out of view.
+- Not built. Kickoff: KellyNToast1, `prototypes/2026-12-28-open-galaxy-world-cards/`. In it *(my calls, his to change)*: a card shows every trait and its one action without scrolling, on a phone and in a small window; one order everywhere, earns, fights, Unique, with the Unique made the strongest thing on the card; the session also shows the card with the Unique first, for him to choose; home rings, people and what the world would change for his system move below.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
