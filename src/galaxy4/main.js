@@ -17,7 +17,7 @@ import { makeKeep } from './log-keep.js';
 import { VERSION } from './version.js';
 import { makeReveal, HTML, clipBlob, clipFiles, partsOf } from './reveal.js';
 import { View, look } from './view.js';
-import { chip, effect, fmt, homeLine, homeRings, powersOf, powerWord, traitMore, key, keyed, keyTip, setCommon, worth as traitWorth, icon, kinds, list, num, pc, plural, res, ruleOf, signed, listed, ORDER, traitRows, traitTag, traitLine, yrs } from './words.js';
+import { chip, effect, fmt, homeLine, homeRings, powersOf, powerWord, traitMore, key, keyed, keyTip, setCommon, worth as traitWorth, icon, kinds, list, num, pc, plural, res, ruleOf, signed, listed, traitRows, traitTag, traitLine, yrs } from './words.js';
 
 const q = new URLSearchParams(location.search), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], test = q.has('test'), touch = matchMedia('(pointer: coarse)').matches, mix = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 $('#ui').innerHTML = `
@@ -43,7 +43,6 @@ let kwXY = ''; document.addEventListener('pointerover', (e) => { if (e.pointerTy
 document.addEventListener('focusin', (e) => { if (e.target.matches?.('[data-kw], [data-rest]') && e.target.matches(':focus-visible')) kwShow(e.target); });
 document.addEventListener('click', (e) => { const rest = e.target.closest?.('[data-rest]'); if (rest) { e.stopPropagation(); kwHide(); const s = document.createElement('span'); s.innerHTML = $('span', rest).innerHTML; rest.replaceWith(s); return; } const el = e.target.closest?.('[data-kw]'); if (el && !el.closest('button, .slot')) { e.stopPropagation(); if (kwOn === el && touch) kwHide(); else { kwOn = null; kwShow(el); } } else if (touch) kwHide(); }, true);
 addEventListener('scroll', () => { if (performance.now() - kwAt > 350) kwHide(); }, true);
-if (q.get('unique') === 'first') ORDER.unshift(ORDER.pop()); // ?unique=first: the Unique on top in every list, for Brian to compare
 const stage = new Stage($('#cv')), sound = new Sound(SOUND), fx = new FightSound(), view = new View($('#chart')); fx.on = sound.on;
 let G = null, brains = [], mode = 'sheet', speed = 1, paused = true, asks = [], asking = null, pick = null, card = null, spotNode = null, looking = null, bout = null, zoom = 0, still = 0, timers = [], mapAmb = null, fps = 60, slowmo = 0, area = null, warned = new Map(), follow = true, crown = null, stats = null, me = null, drag = null, boardAt = 0, tipAt = 0, beam = null, last = {}, aim = null, plan = null, chain = false, watching = null, spare = 0;
 const later = (ms, f) => timers.push({ ms, f }), disc = (id) => `./space/discs/${id}.webp`, plain = (s) => s.replace(/<[^>]+>/g, '');

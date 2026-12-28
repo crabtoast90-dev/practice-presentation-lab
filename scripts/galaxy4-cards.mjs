@@ -1,5 +1,5 @@
 // The card of any world, in any place it can have: on the map, with you, with a rival, and the sheet at the end of its reveal. For pictures of a change (before and after: run it against two servers) and for the check (part cards).
-//   node scripts/galaxy4-cards.mjs <folder> [--url=http://localhost:5190/] [--size=phone|small|laptop|wide] [--ids=nereid,thalor,kindle] [--as=map,guard,here,siege,mine,built,great,dark,rival,sheet] [--extra=unique=first]
+//   node scripts/galaxy4-cards.mjs <folder> [--url=http://localhost:5190/] [--size=phone|small|laptop|wide] [--ids=nereid,thalor,kindle] [--as=map,guard,here,siege,mine,built,great,dark,rival,sheet] [--extra=size=large]
 import { chromium } from 'playwright-core'; import { mkdirSync } from 'node:fs'; import { join } from 'node:path';
 export const SIZES = { phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, small: { viewport: { width: 415, height: 650 }, deviceScaleFactor: 2 }, laptop: { viewport: { width: 1280, height: 720 } }, wide: { viewport: { width: 1000, height: 600 } } };
 export const START = 'galaxy-4.html?test&q=low&go&notips&seed=5&year=20';
