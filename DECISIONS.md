@@ -587,6 +587,11 @@ Brian: "Sometimes I pass by an enemy player and don't fight them even though bot
   - A system that is being chased does not turn round to dodge its chaser: in a test the two mirrored each other for 40 years. *(my call)*
   - A system whose planets are all dark is judged as it will be when they light again. *(my call)*
   - Rivals: they stay away from places where somebody stronger stands or is heading, go round them, think again about a chase after any fight on the way, and leave during the truce after a loss. On Calm the same, nothing more. *(my call)*
+- **Measured, 2026-12-28,** 800 whole games before and 800 after, the same maps (`scripts/galaxy4-meet.mjs`; every number in KellyNToast1, `prototypes/2026-12-28-open-galaxy-meeting-fights/REPORT.md`). None of his three warning signs came: no system is beaten more often, the leader of year 60 does not win less, fights do not double.
+  - **Fights between systems go down by about three a game:** 15.4 to 12.3 on Standard and 12.9 to 9.7 on Large among equals; 20.1 to 17.0 and 16.2 to 13.8 against Fierce. About a fifth of them are now chosen by nobody. On Large among equals that is under his line of 12 a game from Dec 27.
+  - **Why** (60 further games each, Standard, Fierce): the bare rule alone gives 21.2 for 19.9. Systems going round somebody they would lose to take it down to 17.3; the loser leaving takes it to 17.0.
+  - The last system loses about one fight fewer in a game. On Large against Fierce the leader of year 60 wins 58% for 47%, and the strong computer player 59% for 47%.
+  - Nothing was tuned.
 
 ### A chase that lost its target (Brian, 2026-12-28, in the design room)
 Brian: "Also Chase still works inconsistently, in the game I'm playing I chose to chase an enemy from far away, and my system did not properly follow them as they changed position, it went to an old location of theirs without updating my path or destination as they moved."
