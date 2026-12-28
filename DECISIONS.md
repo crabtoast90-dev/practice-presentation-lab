@@ -580,6 +580,11 @@ Brian: "Sometimes I pass by an enemy player and don't fight them even though bot
 - Not built. Kickoff: KellyNToast1, `prototypes/2026-12-28-open-galaxy-meeting-fights/`. In it *(my calls, his to change)*: one range for everybody, starting from the distance at which a chaser gets its fight today; a route that leads past a system says so before he confirms; his system goes round a rival it would lose to, as it does round raiders, unless he flies at them on purpose; the rivals keep clear of systems they would lose to.
 - To watch *(my read)*: Strength will decide more, and his best systems are already far stronger than a rival's; a weak system may be beaten by the same neighbour more often. Brian, on that: "This is already true isn't it? It just requires them to chase them." He is right: a neighbour that chases every time the truce ends can do it today, so the rule adds no new risk there, only fights nobody chose. The session measures both and is told not to tune around them.
 
+### A chase that lost its target (Brian, 2026-12-28, in the design room)
+Brian: "Also Chase still works inconsistently, in the game I'm playing I chose to chase an enemy from far away, and my system did not properly follow them as they changed position, it went to an old location of theirs without updating my path or destination as they moved."
+- Not mended. *(Claude)*: the rules re-plan a chase at every place and every 0.4 years between places, and in a scratch test on the rules alone 92 chases begun from far away (Fierce, Large) gave 79 fights, 11 ends because the target went dark, and none that lost the trail. So the fault is likely on the page, or in a case that test does not reach (a chase past raiders the system goes round, a target out of sight, the clock waiting).
+- It is the second item of the kickoff on fights between systems in range: KellyNToast1, `prototypes/2026-12-28-open-galaxy-meeting-fights/`. A log of the game, saved from the menu, would let the exact moment be played again.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
