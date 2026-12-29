@@ -59,3 +59,4 @@ hero/registry-operation/*.result.json
 hero/registry-operation/sound/
 hero/registry-operation/*.npz
 hero/registry-operation/tmp/
+!hero/registry-operation/master-*.npz
