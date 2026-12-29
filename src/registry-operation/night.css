@@ -51,4 +51,4 @@ em { font-style: normal; } i { font-style: normal; } s { text-decoration: none; 
 #hud > * { transition: opacity .16s; } #hud[data-close="1"] > :is(#line, #goal, #corner, #tip, #panel, #boss) { opacity: 0; } #hud[data-close="1"] #say .hint { opacity: 0; }
 .g5, [data-five] { align-content: start; justify-content: start; }
 
-[data-five].on { outline: 2px solid #ffd27a; } .chip.mark.missed b { background: #b3261c; color: #fff; }
+[data-five].on { outline: 2px solid #ffd27a; } .chip.mark.missed { background: #b3261c; }

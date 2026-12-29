@@ -1175,3 +1175,8 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - *(my call)* A fallen spy lies for two of her turns before Lantern takes her; lifting her costs 25 points and slows whoever carries her.
 - *(my call)* New opponents: the Caller (raises the alarm at once), the Marksman (shows her line first) and the Shield (hard from the front). Two of them only on the second night.
 - *(my call)* A blind reviewer ranked the new Kaya first, before the castle's rogue and the old Kaya; so the other figures were made.
+- *(my call)* After the first fresh player, who took somebody out behind five silent kills without one shot fired at them: once one of Lantern's people goes down, a mark on the time line says when that one is missed (150 later, 210 if you listened in), and then the alarm goes up. Passing people by starts nothing.
+- *(my call)* The ace: 1,400 Health (Voss 1,650) instead of 1,000 and 1,250. Ambushed, she answers as soon as that turn ends, and from then on an ambush adds 30%, not 100%.
+- *(my call)* The meeting can fail: more trust is needed, and there is one look round the room, not two (True Ear gives a second). A cold meeting played well fails about half the time; after two or three days of homework it is won.
+- *(my call)* A gift taken from an ace on the last night is only shown on the last page: nothing is played after it.
+- *(my call)* Imani was given a body of her own after the first fresh player took her for "a man in a cap".

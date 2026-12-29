@@ -28,13 +28,9 @@ With clean figures, a loop that leads into the mission, and a fight that is less
 | Held back for parts that come out wrong | | | up to $5 |
 
 ## Where each step stands
-1. Figures: Kaya in work (`tools/registry-operation/`, `hero/registry-operation/`).
-2. The city, plain, into the extraction night: in work.
-3. Moving, enemy turns, sneaking that pays: not started.
-4. Meetings, other three nights: not started.
-5. Second operation: not started.
-6. Close shots, carrying, more opponents, sound: not started.
-7. Two fresh players, fixes, report: not started.
+1. Figures: done, fourteen (Imani's own body last). 2. City, meetings, four nights, last page: done. 3. Moving, enemy turns, sneaking that pays: done. 4. Carrying, more opponents, close shots, sound: done. 5. First fresh player: done, answers in the report, fixes made. 6. Second fresh player, report: see the end of `LOG.md`.
+
+**After the first fresh player:** `G.missed`, `G.missedHeard`, `G.wary` in `data.js`; the mark `missed` and the ace's answer to an ambush in `rules.js`; Health of the aces in `city.js`; how much trust a meeting needs in `RULE` in `meet.js`.
 
 If time runs short, cut in this order: the third lead, burning a contact, the openings, more kinds of opponent.
 

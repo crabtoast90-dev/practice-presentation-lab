@@ -419,3 +419,11 @@ Kickoff 39 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-compendium-frame-r
 - [x] What a late picture costs, measured and mended, with a check that keeps it
 - [x] The list of this game's worlds, and the planet library beside the game
 - [ ] Brian or Kelly plays one game with it: look score for the list, and whether it is smooth after the Heart (`?debug` shows the frame rate)
+
+## The Registry, an operation in Seattle (`registry-operation.html`, Brian 2026-12-29)
+Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. The scored `registry-squad.html` stays as it is.
+- [x] Figures made again at full detail, heads of the right size
+- [x] Ten days in the city, three leads, the meeting, four nights, what carries over
+- [x] Moving together with one click, short enemy turns, sneaking that pays
+- [x] Carrying the fallen, three more kinds of opponent, close shots
+- [ ] Brian plays two operations: fun, look of the fight, look of the figures
