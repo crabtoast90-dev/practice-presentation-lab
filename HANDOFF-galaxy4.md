@@ -142,3 +142,13 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Result** of 40 maps a size: `RIVALS-answers.md`, part 8. The nightly run measures the balance under rules number 7.
 - **Seen, not changed:** the game's estimate of a chase can jump once the chaser has turned round (it set off on about one year, then reads ten), so `galaxy4-late.mjs` measures from just before the thought.
 - **State:** waiting for Brian's game (fun score).
+
+## What you were flying for is gone (session of Dec 29, 2026, kickoff 35)
+- **What:** when the thing at a place your system, a later stop of its queue or a probe sent by hand is going to is taken or burns out, the years stop, one line says what went and who took it, the place is ringed. Nothing turns round by itself. Page only: no rule, no number, rules number 7 stays.
+- **Where:** `src/galaxy4/prize.js` looks at the game and never changes it. Before each step `follow` writes down what the place of each new order offers; after it `lost` compares, one entry for each thing however many were going there. The book lies in `stats.prizes`, so it is saved with the game. `anew`: the same place ordered again counts afresh. `gone` (the question) and `showGone` (the picture) in `main.js`; `free` on a question lets a press on the map through. Not with `?bot`.
+- **Out of sight:** a place once seen stays seen in this game, so whatever goes at a place that offered something is known at once. A place never seen offers nothing.
+- **What can go, and the line:** a world ("The Cael took Rime, where your system was heading.", with "They left Obsid there." if they left one), an unknown world ("... took Bracken, the unknown world Probe 1 was heading for."), the Heart ("... took Cynosure at the Heart, where ..."), a comet ("... caught the comet ..." or "The comet your system was heading for has burnt out."), a loose moon ("... picked up ..."), a wreck ("... emptied ..."), a raider camp ("... cleared ..."); at a later stop "... at a later stop of your system." Under dust: once it clears, the world it hid counts.
+- **Never goes:** an old beacon (each reads it for himself). A world whose guards another beat is still there: no stop. A chase has its own notices.
+- **Check:** `--part=gone`, a minute for laptop and phone side by side, 22 cases, nine of them where nothing may stop. Proof that it notices: in a copy where `lost` returns nothing, all thirteen losses and the passing notice fail.
+- **In its pictures** dust reads "until year 1000000000": the check holds the dust still, the game does not.
+- **State:** waiting for Brian's game (fun score).

@@ -392,3 +392,8 @@ Kickoff 30, record in KellyNToast1 `prototypes/2026-12-28-registry-team/`. SHARE
 Kickoff 36 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-late-chase/`. Rules number 7.
 - [x] The rule, his own game as the test, 40 maps a size before and after
 - [ ] Brian plays one game with it: fun score
+
+## Open galaxy 4, what you were flying for is gone (Brian, 2026-12-29)
+Kickoff 35 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-prize-gone/`. The page only, no rule changes.
+- [x] The stop, its switch, the check of 22 cases
+- [ ] Brian plays one game with it: fun score

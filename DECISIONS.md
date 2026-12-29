@@ -819,6 +819,13 @@ The all or nothing outcomes is also something I want to look at. I'm definitely 
 - Brian: "If you are pathing to a node and the thing that was there gets taken by something else (comet gone, moon gone, planet purchased etc.), then the game should pause and tell you so you can give a new command"
 - As the game stands: a rival taking a world shows a passing notice, and nothing is said about a comet or a moon that goes; your system travels on and the game stops only when it arrives at the empty place (`arrived` in `src/galaxy4/main.js`).
 - His call: the years stop and the game says what went, the moment you could know it. Kickoff 35, a sitting of about an hour. Where he did not say *(my calls, his to change)*: it holds for your system, for a stop further along a queue of orders, and for a probe you sent by hand, but a probe exploring by itself just looks for something else without stopping the years; "the moment you could know it" follows what the game already lets you see, so nothing out of sight is given away; it is a stop of the page that can be switched off with the others, and no rule of the game changes.
+- **Built 2026-12-29 (kickoff 35).** The game says who took what, for example "The Cael took Rime, where your system was heading.", rings the place on the map and offers "Give a new order" and "Go on". Your system or probe keeps its course until you say otherwise. All sentences: `HANDOFF-galaxy4.md`.
+  - If several things lie at a place, any one of them going stops the years, and the game says what is still there *(my call)*.
+  - For a probe only what a probe can use counts: unknown worlds and comets *(my call)*.
+  - What appeared at the place after your order does not count; ordering the same place again counts afresh *(my call)*.
+  - The question lets a press on the map through: a press on any place opens its card straight away *(my call)*.
+  - Switched off, the same line comes as a passing notice *(my call)*.
+  - After a fight its result comes first, then this stop, also when the fight was lost *(my call)*.
 
 ### Brian's first win on Prestige worlds, read from its log (2026-12-28, in the design room)
 - Brian, sending the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-28_Large_Fierce_1st.txt`; Large, Fierce, rules number 6, his first log under them): "First game I've tried going heavy Prestige planets, managed to win hitting 6 Prestige late game and flying around the edge uncontested while everyone else fought over the Heart. Could have lost if the Cael (who won the heart) had decided to come after me, but they didn't and my Prestige generation outpaced their winnings against the others.
