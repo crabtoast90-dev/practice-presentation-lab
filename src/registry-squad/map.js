@@ -34,6 +34,7 @@ export const WATCH = [
   { at: [29, 7], route: [[29, 7], [29, 4]] },
 ];
 export const VAN = [[12, 13], [13, 13], [12, 12], [12, 11], [13, 12], [12, 10]];
+export const VAN_EAST = [[21, 13], [22, 13], [23, 13], [24, 13], [22, 12], [23, 12], [24, 12]]; // the later vans stop nearer the pier
 export const HOLLIS_AT = [[24, 12], [24, 2], [15, 12], [28, 6]];
 const FLOOR = ',._=D';
 export const tile = (x, y) => ROWS[y]?.[x] ?? ' ';

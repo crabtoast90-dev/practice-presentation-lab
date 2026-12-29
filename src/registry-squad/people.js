@@ -41,5 +41,8 @@ export class Person {
   arm() { this.armed = true; this.act.stand('gun'); this.hold('gun'); }
   set(k, v) { this.mat.u[k].value = v; this.metal.u[k].value = v; }
   flash(c, k = 1) { this.mat.u.uFl.value.setRGB(...c); this.metal.u.uFl.value.setRGB(...c); this.fl = k; }
-  step(dt) { if (this.fl > 0) { this.fl = Math.max(0, this.fl - dt * 4.5); this.set('uFlash', this.fl); } if (this.going && !(this.stay && this.gone >= -5)) { this.gone = Math.min(1, this.gone + dt / this.going); this.set('uGone', Math.max(0, this.gone)); if (this.gone >= 1) this.group.visible = false; } this.act.step(dt); }
+  step(dt) { if (this.fl > 0) { this.fl = Math.max(0, this.fl - dt * 4.5); this.set('uFlash', this.fl); } if (this.going && !(this.stay && this.gone >= -5)) { this.gone = Math.min(1, this.gone + dt / this.going); this.set('uGone', Math.max(0, this.gone)); if (this.gone >= 1) this.group.visible = false; } this.act.step(dt); if (this.act.fall > 0.38) this.tip(); }
+  tip() { // knees first, then over onto the side
+    const [x, z, y] = this.act.root, t = Math.min(1, (this.act.fall - 0.38) / 0.62), a = 1.50 * t * t * (1.12 - 0.12 * t), g = this.fig.group, [lx, lz] = this.lie ?? [Math.cos(y), -Math.sin(y)], ax = new T.Vector3(lz, 0, -lx), q = new T.Quaternion().setFromAxisAngle(ax, a), c = new T.Vector3(x, 0, z), o = (this.p0 ??= g.position.clone()).clone().sub(c).applyQuaternion(q).add(c); g.quaternion.copy(q); g.position.set(o.x, o.y + 0.15 * t, o.z); g.updateMatrixWorld(true);
+  }
 }

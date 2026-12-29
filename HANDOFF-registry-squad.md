@@ -26,5 +26,8 @@ $15 on fal, ledger `hero/registry-squad/calls.jsonl`, a line each in `COSTS.md`;
 - The door belongs to Reyes first (`kept` in `rules.js`): a spy standing in it once locked him in for good.
 - Advancing the test clock with drawing on, many times over, stalls the pictures here: `advance(ms, false)`.
 
+- A person's Health falls to nothing in one event and their fall is shown in the next: the picture must keep them in between (`sync` in `view.js`), or the dead simply vanish.
+- In a close-up a car, van or stretch of wall in the way goes as a whole (`walls` in `view.js`); cutting through it leaves wreckage.
+
 ## Not checked here
 Smoothness on a real laptop; how the sounds really sound; whether it is fun.

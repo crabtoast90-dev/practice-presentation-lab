@@ -4,7 +4,7 @@
 //   run(S)        time and Lantern, until one of yours is to act (returns them) or it is over
 //   order(S, o)   ['m',x,y] walk  ['f',x,y] turn  ['s',id,x,y] weapon or gift  ['w'] keep watch  ['e'] end the turn  ['leave'] close the door behind Reyes
 import { G, SPIES, REYES, WEAPONS, GIFTS, FOES, INTENTS, HOLLIS } from './data.js';
-import { W, H, tile, floor, inside, START, REYES_AT, GATE, WATCH, VAN, HOLLIS_AT } from './map.js';
+import { W, H, tile, floor, inside, START, REYES_AT, GATE, WATCH, VAN, VAN_EAST, HOLLIS_AT } from './map.js';
 export const key = (x, y) => y * 64 + x;
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]], D4 = DIRS.slice(0, 4);
 const roll = (S) => { let a = (S.rng = (S.rng + 0x6d2b79f5) | 0), t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -86,7 +86,7 @@ export const ambushes = (S, u, v) => u.side === 'us' && v.side === 'them' && (u.
 
 // ---------------------------------------------------------------- noticing, and the alarm
 function notice(S, w, u, why = 'seen') { // a calm one has noticed something: they call it in on their next turn
-  if (S.alarm || !up(w) || w.alert || w.known || w.kind === 'image') return; w.alert = { uid: u?.uid ?? 0, why }; w.calm = false; w.init = Math.min(w.init, G.notice); if (S.actor === w.uid) w.wait = true; if (u) turnTo(w, u.x, u.y); note(S, 'notice', { uid: w.uid, of: u?.uid ?? 0, why });
+  if (S.alarm || !up(w) || w.alert || w.known || w.kind === 'image') return; w.alert = { uid: u?.uid ?? 0, why }; w.calm = false; w.init = Math.min(w.init, G.notice); { const l = spies(S).filter((q) => up(q) && q.uid !== S.actor).map((q) => q.init); if (l.length && !(S.actor && unit(S, S.actor).side === 'us')) w.init = Math.max(w.init, Math.min(...l) + 1); } if (S.actor === w.uid) w.wait = true; if (u) turnTo(w, u.x, u.y); note(S, 'notice', { uid: w.uid, of: u?.uid ?? 0, why });
 }
 function lookAt(S, u) { // she stands on this tile: who sees her?
   if (S.alarm || u.side !== 'us' || u.waits || u.home) return; for (const w of watchers(S)) if (!w.alert && sees(S, w, u.x, u.y, u)) { if (u.kind === 'image') lure(S, w, u); else if (w.kind === 'hollis') alarm(S, w); else notice(S, w, u); }
@@ -156,7 +156,7 @@ export function advance(S) {
   return unit(S, S.actor);
 }
 const room = (S, x, y) => { if (!at(S, x, y) && walk(S, x, y)) return [x, y]; const r = [...reach(S, { x, y, side: 'none' }, 9, 1, 1.4).values()].filter((n) => !at(S, n.x, n.y)).sort((a, b) => a.c - b.c)[0]; return r ? [r.x, r.y] : null; };
-function van(S, m) { const l = []; for (let i = 0; i < m.n && alive(S, 'them').length < G.most; i++) { const p = room(S, ...VAN[i % VAN.length]); if (!p) break; const u = foe(S, 'soldier', p[0], p[1], 14 + i * 7); const n = near(S, u); if (n) turnTo(u, n.x, n.y); l.push(u.uid); } note(S, 'van', { uids: l }); }
+function van(S, m) { const l = [], east = m.id !== 'van0', spots = east ? VAN_EAST : VAN; for (let i = 0; i < m.n && alive(S, 'them').length < G.most; i++) { const far = spots.map((q) => room(S, ...q)).filter(Boolean).map((q) => [q, Math.min(3, ...alive(S, 'us').map((u) => dist(u, { x: q[0], y: q[1] })))]).sort((a, b) => b[1] - a[1])[0], p = far?.[0]; if (!p) break; const u = foe(S, 'soldier', p[0], p[1], 14 + i * 7); const n = near(S, u); if (n) turnTo(u, n.x, n.y); l.push(u.uid); } note(S, 'van', { uids: l, east }); }
 function arrive(S) {
   const l = alive(S, 'us').filter((u) => u.kind !== 'image'), far = (p) => Math.min(...l.map((u) => dist(u, { x: p[0], y: p[1] }))), p = HOLLIS_AT.map((q) => [Math.abs(far(q) - 9), q]).sort((a, b) => a[0] - b[0])[0][1], q = room(S, ...p), u = foe(S, 'hollis', q[0], q[1], 20); S.stats.met = S.clock; const n = near(S, u); if (n) turnTo(u, n.x, n.y); u.intent = { id: 'ear', at: [u.x, u.y] }; u.did = []; note(S, 'hollis', { uid: u.uid });
 }
@@ -250,7 +250,7 @@ export function foeTurn(S) {
     if (u.sweet) { u.sweet = 0; done(K.back); return; } const im = u.lure && unit(S, u.lure);
     if (im && up(im)) { const all = reach(S, u, 99, 1, 1.4); let n = null; for (const [dx, dy] of DIRS) { const m = all.get(key(im.x + dx, im.y + dy)); if (m && (!n || m.c < n.c)) n = m; } if (touch(u, im)) { im.hp = 0; im.down = true; note(S, 'fade', { uid: im.uid, by: u.uid }); u.lure = 0; } else if (n) go(S, u, n, K.walk + 1); lookOut(S, u); done(K.back); return; } u.lure = 0;
     if (u.route.length > 1) { let p = patrol(S, u, K.walk); if (p.length < 2 || (u.x === u.route[u.leg][0] && u.y === u.route[u.leg][1])) { u.leg = (u.leg + 1) % u.route.length; p = patrol(S, u, K.walk); } p = trim(S, u, p); if (p.length > 1) { const q = steps(S, u, p); note(S, 'move', { uid: u.uid, path: q }); if (react(S, u)) { S.actor = 0; return; } } if (u.x === u.route[u.leg][0] && u.y === u.route[u.leg][1]) { u.leg = (u.leg + 1) % u.route.length; const n = patrol(S, u, 1)[1]; if (n) turnTo(u, ...n); } } else if (u.looks) { u.look = ((u.look ?? 0) + 1) % u.looks.length; const d = u.looks[u.look]; u.fx = d[0]; u.fy = d[1]; }
-    note(S, 'face', { uid: u.uid }); lookOut(S, u); done(u.alert ? G.notice : K.back); return;
+    note(S, 'face', { uid: u.uid }); lookOut(S, u); done(u.alert ? Math.max(G.notice, Math.min(60, ...spies(S).filter(up).map((q) => q.init + 1))) : K.back); return;
   }
   hunt(S, u, K); done(K.back);
 }
@@ -262,7 +262,7 @@ function hunt(S, u, K) { // the alarm is up: get into cover with a line on someb
   const sweet = u.sweet, foes = () => (sweet ? alive(S, 'them').filter((v) => v !== u) : alive(S, 'us').filter((v) => !v.borrowed)), gun = { kind: 'gun', reach: K.reach, hit: K.hit }; u.sweet = 0; const L = foes(); if (!L.length) return; const known = sweet ? L : L.filter((v) => alive(S, 'them').some((w) => sees(S, w, v.x, v.y, v)));
   const shot = (p) => { let b = null; for (const v of known) { if (dist(p, v) > K.reach || !sight(p, v)) continue; const f = forecast(S, u, v, gun, p), s = f.pc * f.each * (sweet ? 1 : worth(S, v)) * (v.hp <= f.each ? 1.5 : 1); if (!b || s > b.s) b = { v, s }; } return b; };
   const opt = [{ x: u.x, y: u.y, c: 0 }, ...reach(S, u, K.move, 1, 1.4).values()]; let best = null; for (const n of opt) { const b = shot(n), safe = L.reduce((a, v) => Math.min(a, dist(n, v) < 9 ? cover(v, n) : 2), 2); const s = (b ? b.s * 1.6 : 0) + safe * 7 - n.c * 0.4; if (b && (!best || s > best.s)) best = { n, s }; }
-  if (best) { if (best.n.c && go(S, u, best.n, K.move)) return; if (S.over || !up(u)) return; } else { const t = L.sort((a, b) => dist(u, a) - dist(u, b))[0], all = reach(S, u, 99, 1, 1.4); let n = null; for (const m of all.values()) { const d = dist(m, t); if (d < 6 && sight(m, t) && (!n || m.c + d * 0.3 < n.w)) n = { m, w: m.c + d * 0.3 }; } if (!n) for (const m of all.values()) if (!n || dist(m, t) < n.w) n = { m, w: dist(m, t) }; if (n && go(S, u, n.m, K.move)) return; }
+  if (best) { if (best.n.c && go(S, u, best.n, K.move)) return; if (S.over || !up(u)) return; } else { const want = (q) => dist(u, q) - (q.kind === 'reyes' && S.joined ? 6 : 0), t = L.sort((a, b) => want(a) - want(b))[0], all = reach(S, u, 99, 1, 1.4); let n = null; for (const m of all.values()) { const d = dist(m, t); if (d < 6 && sight(m, t) && (!n || m.c + d * 0.3 < n.w)) n = { m, w: m.c + d * 0.3 }; } if (!n) for (const m of all.values()) if (!n || dist(m, t) < n.w) n = { m, w: dist(m, t) }; if (n && go(S, u, n.m, K.move)) return; }
   const b = shot(u); if (!b) return; turnTo(u, b.v.x, b.v.y); const t = hurt(S, u, b.v, gun); note(S, 'act', { uid: u.uid, skill: 'rifle', tos: [t], sweet: !!sweet }); if (b.v.hp <= 0) fell(S, sweet ? null : u, b.v);
 }
 
@@ -281,7 +281,7 @@ function ace(S, h) {
     h.did.push(it.id); h.intent = null; if (S.over) return;
   }
   // come closer, then choose
-  const us = alive(S, 'us').filter((u) => !u.borrowed); if (!us.length) return; const see = us.filter((u) => sees(S, h, u.x, u.y, u)), pick = see.length ? see.map((u) => [dist(h, u) + (u.kind === 'reyes' ? 1.5 : 0) + (u.kind === 'image' ? -6 : 0) + (has(u, 'sweet') ? 3 : 0) + (u.hp / u.max) * 2 + (u.init > K.back ? 2.5 : 0), u]).sort((a, b) => a[0] - b[0])[0][1] : us.sort((a, b) => dist(h, a) - dist(h, b))[0];
+  const us = alive(S, 'us').filter((u) => !u.borrowed); if (!us.length) return; const see = us.filter((u) => sees(S, h, u.x, u.y, u)), pick = see.length ? see.map((u) => [dist(h, u) + (u.kind === 'reyes' ? 0 : 0) + (u.kind === 'image' ? -6 : 0) + (has(u, 'sweet') ? 3 : 0) + (u.hp / u.max) * 2 + (u.init > K.back ? 2.5 : 0), u]).sort((a, b) => a[0] - b[0])[0][1] : us.sort((a, b) => dist(h, a) - dist(h, b) - (a.kind === 'reyes' && S.joined ? 8 : 0) + (b.kind === 'reyes' && S.joined ? 8 : 0))[0];
   const all = reach(S, h, 99, 1, 1.4), want = h.hp < h.max * HOLLIS.last ? 3 : 4; let n = null; if (!see.length || dist(h, pick) > want + 1) for (const m of all.values()) { const d = dist(m, pick), s = m.c + Math.abs(d - want) * 1.5 + (sight(m, pick) ? 0 : 6) - (cover(pick, m) ? 1 : 0); if (!n || s < n.s) n = { m, s }; } if (n && go(S, h, n.m, K.move)) return; if (S.over || !up(h)) return; lookOut(S, h); turnTo(h, pick.x, pick.y);
   const last = h.did.at(-1), low = h.hp < h.max * HOLLIS.last, seen = sees(S, h, pick.x, pick.y, pick), o = []; const put = (id, w) => { if (id !== last && w > 0) o.push([id, w]); };
   if (!S.alarm || !seen) { put('ear', 5); if (last === 'ear') put(S.alarm ? 'iron' : 'shot', 1); } else { const d = dist(h, pick); put('quick', d <= 8 ? 3 : 1); if (pick.gifts?.length && pick.kind !== 'reyes' && !pick.hushed) put('hush', d <= 6 ? 3 : 0.5); put('iron', h.did.slice(-3).includes('iron') ? 0 : 2); put('shot', 2); put('ear', h.did.slice(-5).includes('ear') ? 0 : 1); if (low) put('breath', 9); }

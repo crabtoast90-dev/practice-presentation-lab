@@ -11,8 +11,8 @@ export const G = {
   // how far Lantern sees. half: half the angle of a calm person's sight. hide: past this, low cover in between hides whoever is behind it
   sight: { inside: 7, outside: 6, hunt: 9, huntOut: 8, half: 62, near: 1.5, hide: 3, fog: 2, loud: 9, thud: 3 },
   notice: 22,                             // whoever notices you calls it in this much later, unless somebody stops them
-  vans: [[45, 3], [175, 3], [300, 3]],    // after the alarm: when, and how many
-  hollis: { alarm: 70, reached: 30 },     // when she arrives, after whichever comes first
+  vans: [[45, 3], [160, 3], [280, 3]],    // after the alarm: when, and how many
+  hollis: { alarm: 60, reached: 45 },     // when she arrives, after whichever comes first
   most: 9,
   walkBlade: 0,
 };
@@ -37,7 +37,7 @@ export const WEAPONS = {
 //   foe: an enemy. tile: an empty tile. self. team: everybody. round: everyone beside her
 export const GIFTS = {
   quietcut: { name: 'Quiet Cut', nature: 'guile', own: true, ap: 40, rest: 0, aim: 'foe', reach: 4, blade: true, hit: 52, stall: 30, bonus: '', text: 'She is behind them before they know it. Nobody notices, and whoever survives acts 30 later.' },
-  steady: { name: 'Steady', nature: 'sight', own: true, ap: 45, rest: 1, aim: 'foe', reach: 12, gun: true, hit: 62, still: 1.5, bonus: '', text: 'One shot, up to 12 tiles, that cannot miss, once a turn. Half as hard again if she has not moved this turn.' },
+  steady: { name: 'Steady', nature: 'sight', own: true, ap: 45, rest: 1, aim: 'foe', reach: 12, gun: true, hit: 76, still: 1.5, bonus: '', text: 'One shot, up to 12 tiles, that cannot miss, once a turn. Half as hard again if she has not moved this turn.' },
   rededge: { name: 'Red Edge', nature: 'force', own: true, ap: 35, rest: 0, aim: 'round', reach: 1, blade: true, hit: 62, bonus: '', text: 'Cuts everyone beside her. Every blow she lands makes the next 20% heavier, up to five.' },
   windstep: { name: 'Wind Step', nature: 'guile', own: true, ap: 25, rest: 0, aim: 'tile', reach: 6, bonus: '', text: 'She is somewhere else, up to 6 tiles away. The next shot at her misses; her next attack is an ambush.' },
 
@@ -66,8 +66,8 @@ export const PREP = {
 };
 export const FOES = {
   watcher: { name: 'Watcher', nature: 'sight', hp: 88, walk: 4, move: 4, back: 50, aim: 62, reach: 6, hit: 18, know: 'Plain clothes. A quiet shot from the side or from behind drops one, from the front it does not. Whoever notices you calls it in on their next turn.' },
-  soldier: { name: 'Tactical', nature: 'force', hp: 115, move: 5, back: 50, aim: 76, reach: 8, hit: 32, know: 'Comes by van once the alarm is raised. Looks for cover, and for your side. Fires at once at whoever walks up to them.' },
-  hollis: { name: 'Hollis', nature: null, hp: 900, move: 4, back: 26, aim: 80, reach: 8, hit: 26, boss: true, know: 'Lantern\'s ace, carrying five copied gifts. She shows what she will do next. Answer it.' },
+  soldier: { name: 'Tactical', nature: 'force', hp: 115, move: 5, back: 50, aim: 74, reach: 8, hit: 30, know: 'Comes by van once the alarm is raised. Looks for cover, and for your side. Fires at once at whoever walks up to them.' },
+  hollis: { name: 'Hollis', nature: null, hp: 850, move: 4, back: 26, aim: 80, reach: 8, hit: 26, boss: true, know: 'Lantern\'s ace, carrying five copied gifts. She shows what she will do next. Answer it.' },
 };
 // What Hollis reaches for. Shown when she decides, done on her next turn. A gift of the nature that beats it breaks it
 export const INTENTS = {

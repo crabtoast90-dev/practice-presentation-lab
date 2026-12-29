@@ -650,3 +650,6 @@ Page `registry-cards.html`. Question: is a duel of reads fun enough to be the wh
 
 ## The Registry, one night as four games (2026-12-29)
 Page `registry-night.html`. Question: can minigames carry a mission when they are built around gifts and around what `spy.html` (fun 3.7) taught us? **Waiting for Brian's scores.** Paid: $2.15 of $5. One agent session. Scripted players (`BALANCE-registry-night.md`): an average player wins each game 66 to 80 times in 100, a careful one 73 to 100, a poor one 16 to 59; no single gift or preparation makes a game automatic. A fresh player would play the yard again first and felt they were "only picking an option" in convincing him; the pointers that caused it are gone since. Report: KellyNToast1, `prototypes/2026-12-28-registry-minigames/REPORT.md`.
+
+## The Registry, the night as squad combat (2026-12-29)
+Page `registry-squad.html`, laptop only. Question: do superhuman spies, sneaking, ambushing and using lent gifts, make squad tactics special? **Waiting for Brian's scores.** Paid: $10.94 of $15. One agent session. Scripted squads (`BALANCE-registry-squad.md`): sneaking brings Reyes home more often than going in loud, guns do about four fifths of the harm, no gift decides the night. Report, with both fresh players' nights unedited: KellyNToast1, `prototypes/2026-12-28-registry-team/REPORT.md`.
