@@ -440,7 +440,7 @@ What both do, about three times a year:
 
 - What a resource is worth to them shifts over the game: Energy, Food and Science early, Prestige and strength late.
 - They try out every planet, ring, building, technology and calling in their head and take the best for its price.
-- They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight, the Prestige they would win and how long the chase should take. They begin none that should take more than seven years.
+- They weigh every trip by what it brings and how long it takes, and every hunt by a trial fight, the Prestige they would win and how long the chase should take. They begin none that should take more than seven years, but for Tough and Fierce late in the game (below).
 - They keep clear of a system they expect to lose to, judged as they judge whom to chase, and fly past the others without minding a fight. One that has just lost leaves the winner's range while the truce holds.
 - From year 58 on they would rather bring the leader down than fight each other. If that is you, the game says so.
 
@@ -450,6 +450,7 @@ What only Tough and Fierce do:
 - **The swap rule.** From year 20 on they look at every world they know for the one that raises their Strength most in place of one of theirs. A trial fight against their own old self has to confirm it.
 - **The early game.** They never open on a Prestige planet, judge worlds up to year 20 by what they will be worth 10 years later, and give the capital the resource their planets make least of.
 - **The Heart, a weighted chance.** In year 48 each of them draws whether to go: 95% if clearly the strongest, 55% in a close field, 20% if clearly weaker. Who goes is standing there when it opens. Who stays away is asked again every 4 years, and if nobody would go, the strongest does.
+- **Late, no chase is too long.** From about year 65 on, another year for each rival and each game, they set off after anybody they expect to beat, however far away, if they get there before the end and the fight is worth the years on the way: it has to bring at least 70% of the Prestige that their own planets, or those of an average system, make in that time. Standing far away is no safe place late in the game; moving on can be.
 - **No waiting for nothing.** They leave a world that somebody else has taken. The older thinking sometimes waited there for the rest of the game.
 
 What only Fierce does:

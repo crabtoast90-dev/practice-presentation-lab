@@ -148,7 +148,9 @@ export function chaseTime(G, i, j) {
   for (const t0 = G.t; g.t - t0 < 25; g.t += .1) { if (between(S, F) < FIGHT.near) { o.years = g.t - t0; break; } if (!follow(g, S)) break; if (S.path.length || S.leg) move(g, S, speedOf(g, S) * .1); if (F.path.length || F.leg) move(g, F, v * .1); } return o;
 }
 // Years a rival reckons with for a chase, or null for one it should not begin: it gives up after nine years (huntTill), so it wants to be there well before. Until 2026-12-28 every chase was the faster one, and it only looked at the distance d.
-export const reach = (G, i, j, d) => { if (FIGHT.gain > 90) return d / 9; const c = chaseTime(G, i, j); return c.years == null || c.years > 7 ? null : c.years; };
+// any: late in the game it may be however long, if it still gets there before the end (Brian, 2026-12-28; wits.js says from when, and whether it is worth it).
+export const LONG = 7;
+export const reach = (G, i, j, d, any = false) => { if (FIGHT.gain > 90) return d / 9; const c = chaseTime(G, i, j); return c.years == null || (c.years > LONG && !(any && G.t + c.years < TIME.years - .5)) ? null : c.years; };
 export function sendProbe(G, i, n, to, { more = false, keep = false } = {}) {
   const s = G.sys[i], p = s.probes[n]; if (G.over) return false; if (more && (p.path.length || p.leg)) { if ((p.queue.at(-1) ?? p.path.at(-1) ?? p.leg?.b) !== to) p.queue.push(to); return true; } if (!keep) { p.queue = []; p.goal = null; }
   if (PROBES[s.probe].straight) { if (p.at === to) p.path = []; else if (p.at != null) p.path = [to]; else { p.leg = { a: p.leg.a, f: { x: p.x, y: p.y }, b: to, d: 0 }; p.path = []; } p.to = to; return true; }

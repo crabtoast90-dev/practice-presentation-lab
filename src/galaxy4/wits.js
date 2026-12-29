@@ -1,4 +1,4 @@
-// How the rivals of Tough and Fierce think: today's thinking (brain.js) with Brian's rules of play laid over it (RIVALS-answers.md: the rules in part 3, what each was worth in parts 5 and 6). commons: rare and legendary worlds before a second common; swap: whatever raises Strength most; early: an economy first; heart: the weighted chance; late: fighting first from year WITS.late on (Fierce only); awake: a repair, see there. Each is a switch in st.rules; with all of them off this plays exactly like brain.js. The rules that did not win are not in here. Numbers in data.js, WITS.
+// How the rivals of Tough and Fierce think: today's thinking (brain.js) with Brian's rules of play laid over it (RIVALS-answers.md: the rules in part 3, what each was worth in parts 5 and 6). commons: rare and legendary worlds before a second common; swap: whatever raises Strength most; early: an economy first; heart: the weighted chance; late: fighting first from year WITS.late on (Fierce only); awake: a repair, see there; cross: late in the game no chase is too long (crossFrom). Each is a switch in st.rules; with all of them off this plays exactly like brain.js. The rules that did not win are not in here. Numbers in data.js, WITS.
 import { CALL, CALLINGS, TIME, WITS } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, read, trial } from './core.js';
@@ -55,6 +55,11 @@ function dream(G, B, s, w, st, ahead, inc) {
   return (B.dream = { ...best, till: G.t + 1.5 });
 }
 
+// Late in the game standing far away is no longer safe (Brian, 2026-12-28): from this year on a rival goes after anybody it expects to beat, however long the chase, if it gets there before the end and the fight is worth the years. Another year for each rival and each game, so that there is no number to learn. It hangs on the map's own number and draws from no other chance, so nothing else in a game moves because of it; it is told nowhere.
+export function crossFrom(G, i) { let h = Math.imul(G.seed ^ Math.imul(i + 1, 0x9e3779b1), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); h = Math.imul(h ^ (h >>> 16), 0x27d4eb2f); return WITS.cross[0] + ((h ^ (h >>> 15)) >>> 0) / 2 ** 32 * WITS.cross[1]; }
+// What a long chase has to win: the Prestige that the years on the way would make, in its own system or in the average one.
+export function worthIt(G, s, o, y) { const a = G.sys.map((q) => read(q).tot.prestige * (1 + R.boost(G, q))); return o.score * R.stake(G, o) >= y * WITS.worth * Math.max(a[s.side], a.reduce((x, q) => x + q, 0) / a.length); }
+
 export function* ponder(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, L = st.rules, own = s.build, inc = () => read(s).tot.energy * (1 + R.boost(G, s)), young = L.early && G.t < WITS.early, ahead = young ? WITS.ahead : 0;
   if (L.heart && !(G.suitors ??= []).includes(i)) G.suitors.push(i);
@@ -104,10 +109,10 @@ export function* ponder(G, B) {
     if (v > 0) opts.push({ x, v: v * (.9 + G.rnd() * .2), y, g: gn });
   }
   // Or a fight
-  const far = war ? WITS.far : 75; // the trial fight counts its wounds, so late it need not be whole again first
+  const cross = !!L.cross && G.t >= crossFrom(G, i), far = cross ? 1e9 : war ? WITS.far : 75; // the trial fight counts its wounds, so late it need not be whole again first
   if (G.t > 12 && hurt > (war ? WITS.rest : .85)) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) {
-    const d = R.between(s, o), opens = gate?.side === o.side && keen; if (d > (opens ? 160 : far)) continue; /* whoever opens the gate is worth stopping */ if (trials.n++ > 0) { yield; trials.n = 1; }
-    const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o).margin + late * .1, dare = war ? WITS.dare : st.dare; if (!(m > (o.score === lead ? dare - .06 : dare) - (opens ? .12 : 0))) continue; const y = R.reach(G, i, o.side, d); if (y == null) continue;
+    const d = R.between(s, o), opens = gate?.side === o.side && keen; if (d > (opens && !cross ? 160 : far)) continue; /* whoever opens the gate is worth stopping */ if (trials.n++ > 0) { yield; trials.n = 1; }
+    const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o).margin + late * .1, dare = war ? WITS.dare : st.dare; if (!(m > (o.score === lead ? dare - .06 : dare) - (opens ? .12 : 0))) continue; if (cross) yield; const y = R.reach(G, i, o.side, d, cross); if (y == null || (y > R.LONG && !worthIt(G, s, o, y))) continue;
     let v = (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) / (1 + y * .5);
     if (war) v = Math.max(v, o.score * R.stake(G, o) * w.prestige * (.7 + .3 * Math.min(1, m * 2)) * 9 / Math.max(5, left) / (3 + y));
     if (G.heart && G.nodes[0].taken < 0 && keen && (o.at === 0 || o.path.at(-1) === 0)) v *= opens ? 5 : 1.8; opts.push({ hunt: o.side, v, y });
