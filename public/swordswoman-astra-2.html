@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Swordswoman · Motion study</title>
+<link rel="modulepreload" href="./swordswoman-astra-2/three.js">
+<link rel="modulepreload" href="./swordswoman-astra-2/stage.js">
+<link rel="preload" href="./swordswoman/her.bin" as="fetch" crossorigin>
+<link rel="preload" href="./swordswoman/body-color.webp" as="image" crossorigin>
+<link rel="preload" href="./swordswoman/head-color.webp" as="image" crossorigin>
+<link rel="stylesheet" href="./swordswoman-astra-2/style.css">
+</head>
+<body>
+<canvas aria-label="Animated swordswoman on a dark floor"></canvas>
+<header>
+ <div><small>ASTRA &nbsp; / &nbsp; MOTION STUDY</small><h1>Swordswoman</h1><button id="body" aria-label="Switch between generated and code models" title="Switch model" aria-pressed="false">Generated model</button></div>
+ <div class="group" aria-label="Camera">
+  <button id="iso" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zM2 14l10 6 10-6"/></svg>Isometric</button>
+  <button id="close" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></svg>Close</button>
+ </div>
+</header>
+<div id="status" role="status">Loading the swordswoman…</div>
+<footer hidden>
+ <div class="controls">
+  <button id="heavy"><svg viewBox="0 0 24 24"><path d="m10 14 1-10 2-3 2 3-1 10M6 14h13m-7 0-.5 6m-2 1h4"/></svg>Overhead slash</button>
+  <button id="pair"><svg viewBox="0 0 24 24"><path d="M2 19Q6 8 17 3 8 10 2 19Zm7 2q4-10 14-14Q14 13 9 21Z"/></svg>Two quick cuts</button>
+  <button id="slow" aria-pressed="false" title="Quarter speed">¼×</button>
+ </div>
+ <div class="timeline">
+  <button id="toggle" aria-label="Play overhead slash"></button>
+  <input id="seek" aria-label="Move position" type="range" min="0" step=".01" value="0" max="104">
+  <output>Guard</output>
+ </div>
+</footer>
+<script type="module" src="./swordswoman-astra-2/main.js"></script>
+</body></html>
