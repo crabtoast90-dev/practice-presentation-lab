@@ -152,3 +152,12 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Check:** `--part=gone`, a minute for laptop and phone side by side, 22 cases, nine of them where nothing may stop. Proof that it notices: in a copy where `lost` returns nothing, all thirteen losses and the passing notice fail.
 - **In its pictures** dust reads "until year 1000000000": the check holds the dust still, the game does not.
 - **State:** waiting for Brian's game (fun score).
+- 2026-12-29, what got in Kelly's way on the page (kickoff 37; words and calls in `DECISIONS.md`, "The page after watching Kelly play"). No rule changed, number of the rules still 7. Check: `--part=kelly` (`scripts/galaxy4-kelly.mjs`, about a minute and a half for each device).
+  - **A skipped fight** is played on with its events kept, and `count(e)` in `main.js` adds them up; `drain()` calls the same `count` for a fight that is watched, so both ends say the same.
+  - **The card after a reveal:** the traits (`.mid`) never give way or scroll; the lower part (`#after`) does, with its buttons held in sight. The guard is a line without a box (`.guards.apart`) under "For you" and "Costs". `settle` fits the card again when a late Strength changes a line.
+  - **What a world adds** (`.foryou`) belongs to `.must` on the map card, above the button, for every rarity.
+  - **The last clip** goes round on every world: `loopMake` when the last trait lands, `loopOn` when the card comes. The globe is therefore seen only on the way in.
+  - **Show on map:** `showMap`, `backToCard`, `dropCard`; `shown` holds the world. The reveal stays alive meanwhile (`hide`, `unhide` in `reveal.js`). Whatever lets the years run or starts another reveal must call `dropCard`; `backBtn` keeps the button true and out of the way of the bar where a place or a ring is chosen.
+  - **The small marks:** `view.signs` says which mark stands where, `SIGN` holds the words. The mark on a found legendary world: `found()` in `view.js`.
+  - **The planet's ring:** worlds with `softRing` (set in `reveal.js` alone) use `RING_SOFT` in `src/planets/glsl.js`; the scored planet pages do not.
+  - **Hiss:** `HUSH` in `reveal.js` turns two ambiences down.

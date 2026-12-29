@@ -39,6 +39,8 @@ export const RING_FRAG = LIT + /* glsl */ `
 in vec3 vO,vW,vN; out vec4 o; uniform vec2 uR; uniform vec3 uA,uB,uSunC; uniform sampler2D tR; uniform float uDense,uPulse; uniform vec3 uN;
 void main(){ float r=length(vO.xy), x=(r-uR.x)/(uR.y-uR.x); if(x<0.||x>1.) discard; vec2 st=texture(tR,vec2(x,.5)).xy; float n=st.x*3.-1.; float gap=smoothstep(.012,.03,abs(x-.63))*smoothstep(.006,.014,abs(x-.86)); float a=clamp(n,0.,1.)*gap*smoothstep(0.,.07,x)*smoothstep(1.,.95,x)*uDense;
   float b=dot(vW,uSun); float per=length(vW-uSun*b); float sh=b<0.?smoothstep(.985,1.03,per):1.; vec3 v=normalize(uCam-vW); float same=sign(dot(v,uN)*dot(uSun,uN)); float fw=pow(max(dot(-v,uSun),0.),6.); float lit=((same>0.?1.05:.34)+fw*1.1)*(1.+uPulse*.9); vec3 c=mix(uA,uB,st.y)*lit*(.03+.97*sh)*uSunC; o=vec4(c*a,a); }`;
+// The same ring for pages whose worlds say softRing (the open galaxy's fourth version, 2026-12-29): when the star or the viewer crosses the plane of the ring, its light turns over smoothly instead of in one picture.
+export const RING_SOFT = RING_FRAG.replace('float same=sign(dot(v,uN)*dot(uSun,uN));', 'float ls=smoothstep(-.13,.13,dot(uSun,uN)), lv=smoothstep(-.07,.07,dot(v,uN)), same=ls*lv+(1.-ls)*(1.-lv);').replace('(same>0.?1.05:.34)', 'mix(.34,1.05,same)');
 export const MOON_FRAG = LIT + /* glsl */ `
 in vec3 vO,vW,vN; out vec4 o; uniform vec3 uCol,uSunC; uniform samplerCube tM;
 void main(){ vec4 m=texture(tM,normalize(vO)); vec3 n=normalize(m.xyz*2.-1.); float h=m.a*2.-1.; float pb=dot(vW,uSun); float sh=pb<0.?smoothstep(.98,1.02,length(vW-uSun*pb)):1.; o=vec4(uCol*(.7+.7*h)*(max(dot(n,uSun),0.)*smoothstep(-.05,.1,dot(normalize(vN),uSun))*sh+.002)*uSunC,1.); }`;

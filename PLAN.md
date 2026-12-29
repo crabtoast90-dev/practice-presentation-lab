@@ -397,3 +397,8 @@ Kickoff 36 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-late-chase/`. Rule
 Kickoff 35 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-prize-gone/`. The page only, no rule changes.
 - [x] The stop, its switch, the check of 22 cases
 - [ ] Brian plays one game with it: fun score
+
+## Open galaxy 4, the page after watching Kelly play (Brian, 2026-12-29)
+Kickoff 37 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-kelly-page-notes/`. No rule changed.
+- [x] The eleven notes, each with a check that plays it
+- [ ] Brian or Kelly plays one game with it: look score for the page
