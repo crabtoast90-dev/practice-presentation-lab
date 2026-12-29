@@ -19,5 +19,8 @@ $5 on fal, ledger `hero/registry/calls.jsonl`, a line each in `COSTS.md`. The sp
 - `npm run registry-sim` writes `BALANCE-registry.md` (`--n=60` faster, `--shows=1|2`); a minute.
 - Hooks: `?test` (no waiting), `?seed=N`, `?shows=2` (the winner shows two cards and plays one), `window.__registry`.
 
+## Where it stands
+Brian, 2026-12-28: fun 3.6. Nothing more is asked for here; the page stays live. If cards are picked up again: a deeper card system, and a showdown locked in as a whole sequence, then shown (`IDEAS.md`).
+
 ## Not checked here
 How the sounds really sound; smoothness on a real phone; whether it is fun.

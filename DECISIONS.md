@@ -997,6 +997,8 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 
 ## The Registry, the night as a card game (Brian's kickoff, 2026-12-28)
 
+- **Brian, 2026-12-28, played as Sayo, captured:** fun 3.6. Disguise past a camera felt superhuman; Quiet Cut on a camera and Sweet Word on Hollis "a little forced"; the showdowns "felt more like the Rock Paper Scissors". He wants more of the disguise and Quick.
+
 **All calls below are Claude's** *(my calls)*:
   - Your hand is five cards at every encounter; a card comes back only at the next one. Their unseen cards show their nature on the back. They know the nature of yours, and by name only what Lantern has seen played.
   - Cards out: more points wins; if level, whoever won the last exchange. No draws. Leftover cards count for nothing, because counting them made one order nearly always best.
