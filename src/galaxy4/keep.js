@@ -6,6 +6,8 @@
 const fresh = () => { const c = document.createElement('canvas'); return { c, g: c.getContext('2d') }; };
 const size = (c, w, h) => { if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } };
 
+const clip = (n, a, b) => Math.min(b, Math.max(a, n));
+
 export class Slab {
   constructor(view) { Object.assign(this, fresh(), { v: view, z: 0, x: 0, y: 0, key: null, was: null, names: [] }); }
   // Lays the layer over the picture; paint() draws it anew into the view's own hand when the zoom, the key or the window has changed, when it has slid too far, or when the map has come to rest between two pixels.
@@ -20,19 +22,21 @@ export class Slab {
 }
 
 export class Smalls { // all on one sheet, each in a square of its own: a browser keeps very small canvases off the graphics card, and one sheet is one image to ask for
-  constructor(view) { Object.assign(this, fresh(), { v: view, all: new Map(), free: [], turn: 0, left: 0, cell: 0, cols: 6, painted: 0 }); }
-  begin() { this.left = 2; this.turn++; } // no more than two are painted for their next step in one picture, so that they never all come at once
+  constructor(view) { Object.assign(this, fresh(), { v: view, all: new Map(), free: [], turn: 0, cell: 0, cols: 6, painted: 0 }); }
+  begin() { this.turn++; } // all come to their next step in the same picture: whenever the sheet changes the browser copies the whole of it, so once in a while is far cheaper than a few at a time
   end() { for (const [id, q] of this.all) if (q.turn < this.turn - 90) { this.all.delete(id); this.free.push(q.at); } }
   room(cell, rows) { this.cell = cell; this.rows = rows; size(this.c, cell * this.cols, cell * rows); this.all.clear(); this.free = Array.from({ length: this.cols * rows }, (_, i) => this.cols * rows - 1 - i); }
-  // id: whose picture; half: how far it reaches from its middle; step: which step its planets have come to; paint draws it round x, y.
-  put(id, key, step, x, y, half, paint) {
+  // id: whose picture; half: how far it reaches from its middle at the most, core: how far without its name; step: which step its planets have come to; paint draws it round x, y.
+  put(id, key, step, x, y, half, core, paint) {
     const v = this.v, k = v.k, W = Math.ceil(2 * half * k) + 2; if (W > this.cell || W < this.cell * .6) this.room(W, 3); if (!this.all.has(id) && !this.free.length) this.room(this.cell, this.rows + 2);
     let q = this.all.get(id); if (!q) this.all.set(id, (q = { at: this.free.pop(), names: [], x: 0, y: 0 })); const dx = (x - q.x) * k, dy = (y - q.y) * k, off = Math.hypot(dx - Math.round(dx), dy - Math.round(dy)), rests = q.was && Math.hypot(x - q.was[0], y - q.was[1]) < .02, X = q.at % this.cols * this.cell, Y = Math.floor(q.at / this.cols) * this.cell; q.was = [x, y]; q.turn = this.turn;
-    if (q.key !== key || q.k !== k || q.half !== half || ((q.step !== step || (rests && off > .2)) && this.left-- > 0)) {
+    if (q.key !== key || q.k !== k || q.half !== half || q.step !== step || (rests && off > .2)) {
       const { g: own } = this, g = v.g, names = v.names, ox = Math.round((x - half) * k) - 1, oy = Math.round((y - half) * k) - 1; own.save(); own.setTransform(1, 0, 0, 1, 0, 0); own.beginPath(); own.rect(X, Y, W, W); own.clip(); own.clearRect(X, Y, W, W); own.setTransform(k, 0, 0, k, X - ox, Y - oy);
-      v.g = own; v.names = []; try { paint(); } finally { q.names = v.names; v.g = g; v.names = names; own.restore(); } Object.assign(q, { key, step, k, half, x, y, ox: ox / k, oy: oy / k }); this.painted++;
+      v.g = own; v.names = []; try { paint(); } finally { q.names = v.names; v.g = g; v.names = names; own.restore(); } Object.assign(q, { key, step, k, half, x, y }); this.painted++;
+      // Only what holds something is laid on the map: the square is as wide as the longest name, most of it is empty.
+      let L = x - core, T = y - core, B = x + core, D = y + core; for (const [a, b, c, d] of q.names) { L = Math.min(L, a - 4); T = Math.min(T, b - 4); B = Math.max(B, c + 4); D = Math.max(D, d + 4); } const cut = (n, o) => clip(Math.floor(n * k) - o, 0, W); q.cx = cut(L, ox); q.cy = cut(T, oy); q.cw = Math.max(1, clip(Math.ceil(B * k) - ox, 0, W) - q.cx); q.ch = Math.max(1, clip(Math.ceil(D * k) - oy, 0, W) - q.cy); q.ox = (ox + q.cx) / k; q.oy = (oy + q.cy) / k;
     }
-    const a0 = x - q.x, b0 = y - q.y; v.g.globalAlpha = 1; v.g.drawImage(this.c, X, Y, W, W, q.ox + a0, q.oy + b0, W / k, W / k); if (v.names) for (const [a, b, c, d] of q.names) v.names.push([a + a0, b + b0, c + a0, d + b0]);
+    const a0 = x - q.x, b0 = y - q.y; v.g.globalAlpha = 1; v.g.drawImage(this.c, X + q.cx, Y + q.cy, q.cw, q.ch, q.ox + a0, q.oy + b0, q.cw / k, q.ch / k); if (v.names) for (const [a, b, c, d] of q.names) v.names.push([a + a0, b + b0, c + a0, d + b0]);
   }
 }
 
