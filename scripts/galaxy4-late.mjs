@@ -8,7 +8,7 @@ if (!isMainThread) {
     const { R, B } = had[state] ??= await load(workerData[state]), G = R.newGame({ seed: seed * 17 + 3, size, foes: 'fierce', keen: [0, 1, 2, 3, 4].map((i) => i > 0), auto: true }); G.sys[0].hand = seed % 2 ? 1.4 : 2.5;
     const br = G.sys.map((s) => B.makeBrain(s.side, s.side ? { rules: B.wits('fierce') } : { mix: true })), o = { size, state, seed, chases: [] }, on = new Map(), top = () => Math.max(...G.sys.map((s) => s.score)), end = (i, how) => { const c = on.get(i); if (c) { c.how = how; c.took = +(G.t - c.t).toFixed(1); on.delete(i); } };
     while (!G.over) {
-      R.tick(G, .05); const born = new Map(); for (const b of br) { const n = G.news.length; B.think(G, b); for (const e of G.news.slice(n)) if (e.k === 'hunt' && typeof e.on === 'number') born.set(e, R.chaseTime(G, e.side, e.on).years); } // measured as it is decided: a moment later the others have moved
+      R.tick(G, .05); const born = new Map(); for (const b of br) { const n = G.news.length, s = G.sys[b.side], was = { ...s, leg: s.leg && { ...s.leg }, path: s.path.slice() }; B.think(G, b); for (const e of G.news.slice(n)) if (e.k === 'hunt' && typeof e.on === 'number') born.set(e, R.chaseTime({ ...G, sys: G.sys.map((q) => (q === s ? was : q)) }, e.side, e.on).years); } // as long as the chaser took it to be: the estimate changes once it has set off and turned round
       for (const e of G.news) {
         if (e.k === 'fightEnd') for (const [a, b] of [[e.f.a, e.f.b], [e.f.b, e.f.a]]) if (!a.raider && on.get(a.side)?.on === (b.raider ? b.id : b.side)) { on.get(a.side).won = (e.win ? e.f.b : e.f.a) === a; on.get(a.side).pays = e.pays.prestige; end(a.side, 'fight'); }
         if (e.k === 'lost') end(e.side, e.why);
