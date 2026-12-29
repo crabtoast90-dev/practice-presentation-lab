@@ -41,6 +41,7 @@ const KINDS = {
   sendProbe: (G, me, n, to, { more } = {}) => fly(me.probes[n], { k: 'probe', probe: n + 1, to, place: nameOf(G, to), ...(more ? { more: 1 } : {}) }),
   seek: (G, me, u, x, y) => fly(u, { k: u.rings ? 'send' : 'probe', ...(u.rings ? {} : { probe: u.n + 1 }), x: small(x), y: small(y), place: 'a spot in the dark' }),
   hunt: (G, me, j) => { const f = R.prey(G, j); return fly(me, { k: 'chase', whom: f?.raider ? 'raiders' : f?.name, on: j }); },
+  straightOn: (G, me) => { const f = R.prey(G, me.hunt); return () => ({ k: 'chase', whom: f?.raider ? 'raiders' : f?.name, on: me.hunt, straight: 1 }); },
   engage: (G, me) => { const o = { k: 'attack', node: me.at, place: me.at == null ? null : nameOf(G, me.at) }; return () => o; },
   survey: (G, me, id) => { const n = G.nodes[id], was = n.known[0], by = me.at === id ? 'your system' : me.probes.some((p) => p.at === id) ? 'a probe' : 'maps or a probe that has moved on'; return () => (was || !n.known[0] ? null : { node: id, world: n.world, by }); },
   capture: (G, me, ring) => { const id = me.at, world = G.nodes[id]?.world, cost = world && R.priceOf(world, { ...me, info: null, dirty: true }), over = R.free(me) ? null : slim(me.rings[ring]); return () => ({ world, node: id, ring: ring + 1, cost, over }); },
