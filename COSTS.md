@@ -1739,6 +1739,20 @@ date | service | what | credits | running credits
 2026-12-29 | fal | Registry operation, call 10: teddy, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $2.12 of $20
 2026-12-29 | fal | Registry operation, call 11: imani, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $2.21 of $20
 2026-12-29 | fal | Registry operation, call 12: sayo, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $2.86 of $20
+2026-12-29 | fal | Registry operation, call 13: akane, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $3.51 of $20
+2026-12-29 | fal | Registry operation, call 14: mikage, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $4.16 of $20
+2026-12-29 | fal | Registry operation, call 15: hollis, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $4.81 of $20
+2026-12-29 | fal | Registry operation, call 16: watcher, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $5.46 of $20
+2026-12-29 | fal | Registry operation, call 17: soldier, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $6.11 of $20
+2026-12-29 | fal | Registry operation, call 18: akane, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $6.76 of $20
+2026-12-29 | fal | Registry operation, call 19: soldier, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $7.41 of $20
+2026-12-29 | fal | Registry operation, call 20: sayo, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $8.06 of $20
+2026-12-29 | fal | Registry operation, call 21: hollis, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $8.71 of $20
+2026-12-29 | fal | Registry operation, call 22: watcher, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $9.36 of $20
+2026-12-29 | fal | Registry operation, call 23: mikage, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $10.01 of $20
+2026-12-29 | fal | Registry operation, call 24: imani, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $10.66 of $20
+2026-12-29 | fal | Registry operation, call 25: reyes, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $11.31 of $20
+2026-12-29 | fal | Registry operation, call 26: teddy, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $11.96 of $20
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 

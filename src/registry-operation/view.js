@@ -90,7 +90,7 @@ if(a<.01)discard;gl_FragColor=vec4(col*1.25,a*k);}` })); marks.position.y = 0.03
   }
   const ray = new T.Raycaster(), pl = new T.Plane(v(0, 1, 0), 0);
   const api = {
-    get near() { return close.on && cs.k > 0.4; }, cam, goal, now, scene, S, P, body, load, X, Z, HUE, closeUp, wide, look, tileOf: (u) => { const r = body(u).act.root; return { x: r[0] / TILE + (W - 1) / 2, y: r[1] / TILE + (H - 1) / 2 }; }, giftFx, hit, puff, shapes, sparks, C,
+    V3: T.Vector3, get near() { return close.on && cs.k > 0.4; }, cam, goal, now, scene, S, P, body, load, X, Z, HUE, closeUp, wide, look, tileOf: (u) => { const r = body(u).act.root; return { x: r[0] / TILE + (W - 1) / 2, y: r[1] / TILE + (H - 1) / 2 }; }, giftFx, hit, puff, shapes, sparks, C,
     get t() { return t; }, get closeK() { return cs.k; },
     size(w, h, d) { vw = w; vh = h; dpr = d; R.setPixelRatio(1); R.setSize(w * d, h * d, false); post.size(w * d, h * d); cam.aspect = w / h; cam.updateProjectionMatrix(); },
     step, draw() { R.info.reset(); post.render(S, cam); }, info: R.info,

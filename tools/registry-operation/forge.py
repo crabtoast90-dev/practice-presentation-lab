@@ -15,13 +15,13 @@ HOLD = float(os.environ.get('HOLD', 8e-4))      # how much the keep-detail group
 LUM = np.array([.3, .59, .11]); unit = lambda P: (P - [0, P[:, 1].min(), 0]) / np.ptp(P[:, 1])
 
 
-def skinny(C): L = C @ LUM; return (L > .38) & ((C[:, 0] - C[:, 2]) / (L + .05) > .262)
+def skinny(C, J={}): l, a, b = (*J.get('skinfrom', (.38, .262)), 9)[:3]; L = C @ LUM; w = (C[:, 0] - C[:, 2]) / (L + .05); return (L > l) & (w > a) & (w < b)
 
 
-def classes(P, C, n=70000):
+def classes(P, C, J={}, n=70000):
     """A cloud of points saying: is this skin? Single light strokes in dark hair are outvoted by what lies round them."""
     from scipy.spatial import cKDTree
-    r = np.random.default_rng(2).choice(len(P), min(n, len(P)), False); p, s = P[r], skinny(C[r]).astype(float); t = cKDTree(p); return p, s[t.query(p, 40)[1]].mean(1)
+    r = np.random.default_rng(2).choice(len(P), min(n, len(P)), False); p, s = P[r], skinny(C[r], J).astype(float); t = cKDTree(p); return p, s[t.query(p, 40)[1]].mean(1)
 
 
 def along(J, P):
@@ -34,13 +34,13 @@ def along(J, P):
 def naked(J, P):
     """0 to 1: her bare arms. arms = (from, to): along the arm from the shoulder joint to the glove or sleeve."""
     if 'arms' not in J: return np.zeros(len(P))
-    u, _, v, _ = along(J, P); a, b = J['arms'][:2]; q = np.abs(P[:, 0]); return ((u > a) & (u < b) & (np.linalg.norm(v, axis=1) < .062) & (q > J['armpit'] - .012 + J.get('lean', .35) * np.maximum(0, J['shoulder'][1] - P[:, 1]))).astype(float)
+    u, _, v, _ = along(J, P); a, b = J['arms'][:2]; q = np.abs(P[:, 0]); return ((u > a - (.035 if a < .05 else 0)) & (u < b) & (np.linalg.norm(v, axis=1) < J.get('armr', .062)) & (P[:, 2] > J.get('armback', -1)) & (q > J['armpit'] - .012 + J.get('lean', .35) * np.maximum(0, J['shoulder'][1] - P[:, 1]))).astype(float)
 
 
 def slim(J, m):
     """The service makes bare arms lumpy: rounder and a little thinner, blending into shoulder and glove."""
     from scipy.ndimage import gaussian_filter
-    P = m['P']; u, foot, v, T = along(J, P); r = np.linalg.norm(v, axis=1); a, b = J['arms'][:2]; q = np.abs(P[:, 0]); on = (u > a - .02) & (u < b + .02) & (r < .062) & (r > .004) & (q > J['armpit'] - .012 + J.get('lean', .35) * np.maximum(0, J['shoulder'][1] - P[:, 1])); X = np.cross(T, [0, 0, 1.]); X /= np.linalg.norm(X, axis=1, keepdims=True); Z = np.cross(X, T); an = np.arctan2((v * X).sum(1), (v * Z).sum(1)); nu, na = 56, 32; fu = (u - a + .02) / (b - a + .04) * nu - .5; fa = (an / 2 / np.pi % 1) * na
+    P = m['P']; u, foot, v, T = along(J, P); r = np.linalg.norm(v, axis=1); a, b = J['arms'][:2]; q = np.abs(P[:, 0]); on = (u > a - .02) & (u < b + .02) & (r < J.get('armr', .062)) & (P[:, 2] > J.get('armback', -1)) & (r > .004) & (q > J['armpit'] - .012 + J.get('lean', .35) * np.maximum(0, J['shoulder'][1] - P[:, 1])); X = np.cross(T, [0, 0, 1.]); X /= np.linalg.norm(X, axis=1, keepdims=True); Z = np.cross(X, T); an = np.arctan2((v * X).sum(1), (v * Z).sum(1)); nu, na = 56, 32; fu = (u - a + .02) / (b - a + .04) * nu - .5; fa = (an / 2 / np.pi % 1) * na
     from scipy.ndimage import map_coordinates
     P = P.copy()
     for side in (P[:, 0] > 0, P[:, 0] <= 0):
@@ -52,10 +52,12 @@ def parts(c):
     J = FIT[c]; b = load(D + f"raw-{J.get('body', c)}-body.glb"); b['P'] = unit(b['P'])
     if J.get('flip'): b['P'] = b['P'] * [-1, 1, -1]; b['N'] = b['N'] * [-1, 1, -1]
     b = keep(b, ~J['cut'](b['P'][b['F']].mean(1))); I = islands(b['F'], weld(b['P'])); u, n = np.unique(I, return_counts=True); b = keep(b, np.isin(I, u[n > 3000])); b = slim(J, b) if 'arms' in J else b
-    h = load(D + f'raw-{c}-head.glb'); h['P'] = unit(h['P'])
+    h = load(D + f'raw-{c}-head.glb'); h['P'] = unit(h['P']) - [J.get('facex', 0), 0, 0]
     if J.get('fliphead'): h['P'] = h['P'] * [-1, 1, -1]; h['N'] = h['N'] * [-1, 1, -1]
-    C = tint(h); g = h['P'][h['F']].mean(1); y, r = J['bust']; sk = C[h['F']].mean(1); light = sk @ LUM > .36; rr = np.hypot(g[:, 0], g[:, 2] - J.get('nape', 0)); h = keep(h, ~((g[:, 1] < y) & ((rr > r) & light | (g[:, 1] < J.get('bustfloor', .15))) | (g[:, 1] < y - .06) & light)); I = islands(h['F'], weld(h['P'])); u, n = np.unique(I, return_counts=True); h = keep(h, np.isin(I, u[n > 1500]))
-    s, x, y, z, ry, rx = J['seat']; h['H'] = h['P'].copy(); st = STRETCH(J); h['P'] = turned(h['P'], ry, rx) * [s, s / st, s] + [x, y, z]; h['N'] = turned(h['N'], ry, rx) * [1, st, 1]; h['N'] /= np.maximum(np.linalg.norm(h['N'], axis=1, keepdims=True), 1e-9); return b, h
+    C = tint(h); g = h['P'][h['F']].mean(1); y, r = J['bust']; sk = C[h['F']].mean(1); light = sk @ LUM > .36
+    if 'skinfrom' in J: from scipy.spatial import cKDTree; CP, CS = classes(h['P'], C, J); light = CS[cKDTree(CP).query(g, workers=3)[1]] > .4
+    rr = np.hypot(g[:, 0], g[:, 2] - J.get('nape', 0)); h = keep(h, ~((g[:, 1] < y) & ((rr > r) & light | (g[:, 1] < J.get('bustfloor', .15))) | (g[:, 1] < y - .06) & light)); I = islands(h['F'], weld(h['P'])); u, n = np.unique(I, return_counts=True); h = keep(h, np.isin(I, u[n > 1500]))
+    s, x, y, z, ry, rx = J['seat']; h['H'] = h['P'].copy(); fl, z0 = J.get('flare', (0, 0)); g = h['P']; k = 1 + fl * np.clip((J.get('chin', .30) - .02 - g[:, 1]) / .14, 0, 1) * (np.hypot(g[:, 0], g[:, 2] - z0) < .17); g[:, 0] *= k; g[:, 2] = z0 + (g[:, 2] - z0) * k; st = STRETCH(J); h['P'] = turned(h['P'], ry, rx) * [s, s / st, s] + [x, y, z]; h['N'] = turned(h['N'], ry, rx) * [1, st, 1]; h['N'] /= np.maximum(np.linalg.norm(h['N'], axis=1, keepdims=True), 1e-9); return b, h
 
 
 def STRETCH(J):
@@ -85,7 +87,7 @@ def thin(c):
     import bl
     from scipy.spatial import cKDTree
     J = FIT[c]; q = np.load(TMP + f'seen-{c}.npz'); b, h = parts(c); bl.clear(); big = [bl.mesh(n, q[n + 'P'], q[n + 'F']) for n in ('body', 'head')]; st = J['seat']; Pb, Ph = co(big[0]), co(big[1]); f = np.array(J['fist']); d = np.zeros(len(Pb)); q = np.abs(Pb[:, 0]); hand = np.linalg.norm(np.stack([q, Pb[:, 1], Pb[:, 2]], 1) - f, axis=1); d = np.maximum(d, np.clip((.050 - hand) / .012, 0, 1)); d = np.maximum(d, .15 * (Pb[:, 1] < .16)); d = np.maximum(d, .40 * (Pb[:, 1] > .80) * (q < .07))
-    H = h['H'][cKDTree(h['P']).query(Ph)[1]]; CP, CS = classes(h['P'], tint(h)); sk = CS[cKDTree(CP).query(Ph)[1]]; face = np.clip((H[:, 2] - J.get('facefront', .10)) / .06, 0, 1) * np.clip((J.get('facewide', .19) - np.abs(H[:, 0])) / .03, 0, 1) * (H[:, 1] > J.get('chin', .30) - .02) * (H[:, 1] < J.get('hairline', .76)); ey = J.get('eyes', .60); eye = face * np.exp(-((H[:, 1] - ey) / .06) ** 2); mouth = face * np.exp(-((H[:, 1] - J.get('mouth', .41)) / .04) ** 2) * (np.abs(H[:, 0]) < .08); dh = np.maximum.reduce([.62 * face, .95 * eye, .9 * mouth, .5 * (sk > .5), .12 * np.ones(len(H))]); dh[H[:, 1] < J.get('chin', .30) - .09] *= .3
+    H = h['H'][cKDTree(h['P']).query(Ph)[1]]; CP, CS = classes(h['P'], tint(h), J); sk = CS[cKDTree(CP).query(Ph)[1]]; face = np.clip((H[:, 2] - J.get('facefront', .10)) / .06, 0, 1) * np.clip((J.get('facewide', .19) - np.abs(H[:, 0])) / .03, 0, 1) * (H[:, 1] > J.get('chin', .30) - .02) * (H[:, 1] < J.get('hairline', .76)); ey = J.get('eyes', .60); eye = face * np.exp(-((H[:, 1] - ey) / .06) ** 2); mouth = face * np.exp(-((H[:, 1] - J.get('mouth', .41)) / .04) ** 2) * (np.abs(H[:, 0]) < .08); dh = np.maximum.reduce([.62 * face, .95 * eye, .9 * mouth, .5 * (sk > .5), .12 * np.ones(len(H))]); dh[H[:, 1] < J.get('chin', .30) - .09] *= .3
     for o, w, goal in ((big[0], d, J['tris']['body']), (big[1], dh, J['tris']['head'])):
         g = o.vertex_groups.new(name='thin'); k = np.round((1 - J.get('keep', .9) * w) * 100).astype(int)
         for v in np.unique(k): g.add(np.where(k == v)[0].tolist(), v / 100, 'REPLACE')
@@ -127,7 +129,7 @@ def lay(c):
     """One picture for all of her: the face is one piece with extra room, creases cut the rest."""
     import bpy, bl
     from scipy.spatial import cKDTree
-    J = FIT[c]; q = np.load(TMP + f'thin-{c}.npz'); b, h = parts(c); CP, CS = classes(h['P'], tint(h)); tree, near = cKDTree(CP), cKDTree(h['P']); bl.clear(); big = []; say('ready')
+    J = FIT[c]; q = np.load(TMP + f'thin-{c}.npz'); b, h = parts(c); CP, CS = classes(h['P'], tint(h), J); tree, near = cKDTree(CP), cKDTree(h['P']); bl.clear(); big = []; say('ready')
     for name, room in (('body', 1.0), ('head', J.get('headroom', 1.35))):
         V, F = q[name + 'P'], q[name + 'F']; o = bl.mesh(name, V, F); big.append(o); me = o.data; me.uv_layers.new(name='UV'); bpy.context.view_layer.objects.active = o; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); n = len(F); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=np.radians(70), island_margin=0, area_weight=.5, correct_aspect=False, scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
         uv = np.empty(n * 6, 'f4'); me.uv_layers[0].uv.foreach_get('vector', uv); first = uv.reshape(n, 3, 2).copy(); L = islands(np.unique(np.c_[F.ravel(), np.round(uv.reshape(-1, 2) * 1e5).astype(int)], axis=0, return_inverse=True)[1].reshape(-1, 3), np.arange(n * 3)); face = np.zeros(n, bool)
@@ -180,18 +182,18 @@ def paint(c):
     from scipy.spatial import cKDTree
     from scipy.ndimage import distance_transform_edt, gaussian_filter
     J = FIT[c]; q = np.load(D + f'game-{c}.npz'); n = SIZE // 2; b, h = parts(c); x = np.asarray(Image.open(TMP + f'forge-{c}-c.png').resize((n, n), Image.LANCZOS)).astype('f4') / 255; N = np.asarray(Image.open(TMP + f'forge-{c}-n.png')).astype('f4') / 127.5 - 1; N = N.reshape(n, 2, n, 2, 3).mean((1, 3)); l = np.linalg.norm(N, axis=2, keepdims=True); bad = (l[..., 0] < .5) | (N[..., 2] < .05); N = N / np.maximum(l, 1e-6); N[bad] = [0, 0, 1]; say('pictures in; relief missing', round(float(bad.mean()), 3))
-    M, front = where(q, n // 2); front0 = front; ok = ~np.isnan(M[..., 0]); CP, CS = [np.concatenate(a) for a in zip(classes(b['P'], tint(b)), classes(h['P'], tint(h)))]; hh = (CP - [J['seat'][1], J['seat'][2], J['seat'][3]]) / [J['seat'][0], J['seat'][0] / STRETCH(J), J['seat'][0]]; nh = np.arange(len(CP)) >= len(CP) // 2; CS = np.where(nh & ((hh[:, 1] > J.get('hairline', .76)) | ((hh[:, 2] < 0) & (hh[:, 1] > J.get('chin', .30)))), 0, CS); tr = cKDTree(CP); sk = np.zeros(M.shape[:2]); d, i = tr.query(M[ok], 6, workers=3); sk[ok] = CS[i].mean(1); s0, _, _, yh, _, _ = J['seat']; st = STRETCH(J); H = np.zeros_like(M); H[ok] = (M[ok] - [J['seat'][1], yh, J['seat'][3]]) / [s0, s0 / st, s0]; hair = ok & (H[..., 1] > .1) & (np.linalg.norm(H - [0, .5, 0], axis=2) < .62) & (sk < .5) & ~front
+    M, front = where(q, n // 2); front0 = front; ok = ~np.isnan(M[..., 0]); CP, CS = [np.concatenate(a) for a in zip(classes(b['P'], tint(b), J), classes(h['P'], tint(h), J))]; hh = (CP - [J['seat'][1], J['seat'][2], J['seat'][3]]) / [J['seat'][0], J['seat'][0] / STRETCH(J), J['seat'][0]]; nh = np.arange(len(CP)) >= len(CP) // 2; CS = np.where(nh & ((hh[:, 1] > J.get('hairline', .76)) | ((hh[:, 2] < 0) & (hh[:, 1] > J.get('chin', .30)))), 0, CS); tr = cKDTree(CP); sk = np.zeros(M.shape[:2]); d, i = tr.query(M[ok], 6, workers=3); sk[ok] = CS[i].mean(1); sk0 = sk; s0, _, _, yh, _, _ = J['seat']; st = STRETCH(J); H = np.zeros_like(M); H[ok] = (M[ok] - [J['seat'][1], yh, J['seat'][3]]) / [s0, s0 / st, s0]; hair = ok & (H[..., 1] > .1) & (np.linalg.norm(H - [0, .5, 0], axis=2) < .62) & (sk < .5) & ~front
     up = lambda a: np.asarray(Image.fromarray(a.astype('f4')).resize((n, n), Image.BILINEAR)); e = distance_transform_edt(~ok, return_distances=False, return_indices=True); sk, front, hair = [up(gaussian_filter(a.astype(float)[tuple(e)], .8)) for a in (sk, front, hair)]
-    R = M[ok]; q1 = np.zeros(ok.shape); q1[ok] = naked(J, R); bare = up(gaussian_filter(q1, .7)); q2 = np.zeros(ok.shape); q3 = q2.copy(); q3[ok] = np.clip((.055 - np.linalg.norm(np.abs(R) * [1, 0, 0] + R * [0, 1, 1] - J['fist'], axis=1)) / .012, 0, 1); hands = up(q3)
+    R = M[ok]; q1 = np.zeros(ok.shape); q1[ok] = naked(J, R); q = np.abs(R[:, 0]) - J['armpit'] - J.get('lean', .35) * np.maximum(0, J['shoulder'][1] - R[:, 1]); q1[ok] *= np.maximum(np.clip((q - .008) / .008, 0, 1), np.clip((sk0[ok] - .35) / .3, 0, 1)) if 'arms' in J else 1; bare = up(gaussian_filter(q1, .7)); q2 = np.zeros(ok.shape); q3 = q2.copy(); q3[ok] = np.clip((.055 - np.linalg.norm(np.abs(R) * [1, 0, 0] + R * [0, 1, 1] - J['fist'], axis=1)) / .012, 0, 1); hands = up(q3)
     if 'arms' in J and len(J['arms']) > 2: u, _, v, _ = along(J, R); q2[ok] = (u >= J['arms'][1]) & (u < J['arms'][1] + J['arms'][2]) & (np.linalg.norm(v, axis=1) < .062) & (np.abs(R[:, 0]) > J['armpit'])
     cuff = up(gaussian_filter(q2, .7)); eyes = up(ok & (np.abs(H[..., 1] - J.get('eyes', .60)) < .05) & (np.abs(H[..., 0]) < .15) & front0); ahead = up(ok & (H[..., 2] > .05) & (H[..., 1] < J.get('hairline', .76)) & (H[..., 1] > 0))
     # painted shine: white strokes in hair, on cloth and along the arms. It turns to chrome in the night's light, so it is pulled down towards the colour round it
-    L = x @ LUM; warm = np.clip(((x[..., 0] - x[..., 2]) / (L + .05) - .20) / .06, 0, 1); surely = np.clip(((x[..., 0] - x[..., 2]) / (L + .05) - .25) / .02, 0, 1) * np.clip((L - .4) * 8, 0, 1) * ahead; hair = hair * (1 - surely); skin = np.maximum(np.clip((sk - .35) / .3, 0, 1), surely); t = np.where(hair > .5, J.get('hairshine', .20), J.get('clothshine', .27)); t = t + (J.get('skinshine', .70) - t) * np.maximum(skin, front); k = np.where(hair > .5, .10, J.get('clothkeep', .14)) * (1 - skin) + .35 * skin; K = np.where(L > t, t + (L - t) * k, L); face = np.clip(front * 4 - 2.5, 0, 1); K = K + (L - K) * face; y = x * (K / np.maximum(L, 1e-3))[..., None]
+    W0 = J.get('skinfrom', (.38, .262))[1]; L = x @ LUM; warm = np.clip(((x[..., 0] - x[..., 2]) / (L + .05) - W0 + .062) / .06, 0, 1); surely = np.clip(((x[..., 0] - x[..., 2]) / (L + .05) - W0 + .012) / .02, 0, 1) * np.clip((L - .4) * 8, 0, 1) * ahead; hair = hair * (1 - surely); skin = np.maximum(np.clip((sk - .35) / .3, 0, 1), surely); t = np.where(hair > .5, J.get('hairshine', .20), J.get('clothshine', .27)); t = t + (J.get('skinshine', .70) - t) * np.maximum(skin, front); k = np.where(hair > .5, .10, J.get('clothkeep', .14)) * (1 - skin) + .35 * skin; K = np.where(L > t, t + (L - t) * k, L); face = np.clip(front * 4 - 2.5, 0, 1); K = K + (L - K) * face; y = x * (K / np.maximum(L, 1e-3))[..., None]
     if 'haircolour' in J: g = np.array(J['haircolour']); g = g / (g @ LUM); f = (np.clip((L - .14) * 5, 0, 1) * np.clip(hair * 2 - .5, 0, 1) * (1 - np.maximum(skin, front)))[..., None]; y = y + ((y @ LUM)[..., None] * g - y) * f * .85
     tone = np.median(x[(skin > .95) & (warm > .9) & (L > .55)].reshape(-1, 3), 0); f = (skin * (1 - front) * np.clip((L - .74) / .1, 0, 1))[..., None]; y = y + (tone * (K / (tone @ LUM))[..., None] - y) * f; own = np.median(x[(bare > .95) & (warm > .7) & (L > .45)].reshape(-1, 3), 0) if (bare > .95).any() else tone; g = (bare * J.get('armflat', .85))[..., None]; y = y + (own * .97 - y) * g; skin = np.maximum(skin, bare)      # bare arms: one even skin tone, the shading is the light's own
     dk = np.median(x[(cuff > .95) & (L < .3)].reshape(-1, 3), 0) if (cuff > .95).any() else tone; g = (cuff * np.clip((L - .20) / .08, 0, 1))[..., None]; y = y + (dk - y) * g; skin = skin * (1 - cuff); y = y * (1 + J.get('handlight', .45) * hands * (1 - skin) + J.get('hairlift', .25) * np.clip(hair * 2 - .5, 0, 1) * (1 - front))[..., None]      # a clean edge where the glove begins; gloves and dark hair a little lighter
     if 'recolour' in J: up3 = lambda A: np.stack([up(np.where(ok, A[..., i], 0)) for i in range(3)], -1); y = J['recolour'](y, up3(M), up3(H), np.clip(hair * 2 - .5, 0, 1) * (1 - front), np.maximum(skin, front))
-    w = eyes * np.clip((L - .16) * 8, 0, 1) * np.clip((.22 - (x[..., 0] - x[..., 2]) / (L + .05)) / .06, 0, 1); y = y * (1 + J.get('eyelight', .15) * w)[..., None]; say('skin tone', tone.round(3)); y = np.clip(y, 0, 1)
+    w = eyes * np.clip((L - .16) * 8, 0, 1) * np.clip((W0 - .042 - (x[..., 0] - x[..., 2]) / (L + .05)) / .06, 0, 1); y = y * (1 + J.get('eyelight', .15) * w)[..., None]; say('skin tone', tone.round(3)); y = np.clip(y, 0, 1)
     os.makedirs(OUT, exist_ok=True); Image.fromarray((y * 255).round().astype('u1')).save(OUT + c + '.webp', quality=92, method=6, use_sharp_yuv=True); Image.fromarray(((N * .5 + .5) * 255).round().astype('u1')).save(OUT + c + '-n.webp', quality=88, method=6)
     # for the material, on each point: roughness, skin, depth of folds, hair
     i = lambda a: a[(q['UV'][:, 1] * n).astype(int).clip(0, n - 1), (q['UV'][:, 0] * n).astype(int).clip(0, n - 1)]; S, Hh, Fr = i(skin), None, i(front); Hh = i(np.clip(hair * 2 - .5, 0, 1)); np.savez_compressed(D + f'mat-{c}.npz', skin=S.astype('f4'), hair=(Hh * (1 - S)).astype('f4'), front=Fr.astype('f4'), eyes=(np.exp(-(((q['P'] - [J['seat'][1], yh, J['seat'][3]]) / [s0, s0 / st, s0] - [0, J.get('eyes', .60), 0])[:, 1] / .035) ** 2) * (q['part'] == 2) * (np.abs(q['P'][:, 0] / s0) < .15)).astype('f4')); say('painted', {f: os.path.getsize(OUT + c + f) // 1024 for f in ('.webp', '-n.webp')}, 'KB')
