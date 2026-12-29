@@ -1123,3 +1123,13 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - After a second fresh player's night, which found the escape too safe: Hollis and the tactical team go for Reyes once he has joined; whoever notices on Lantern's own turn always leaves one of yours a turn to stop them; Steady hits harder (76); a gift that would break Hollis's next move says so on its button; blade blows, Hollis's moves and shots that hit your people are shown close.
   - Watch Hollis now makes breaking Iron Skin or Hush cost her twice the time and 100 Health.
   - A keeps-low order for Reyes, and Keep watch for the spies, were kept from the castle's fight because an escort needs a way to wait.
+
+## Kaya made Kelly's way (2026-12-29)
+- Brian: one of our spies made by Kelly's free method, Kaya only, to see if she looks cleaner in the fight than the paid one. Mara and Tom are not used, only their methods.
+- *(my call)* The body comes from the free tool with only what is in its GitHub copy. Skin colour, eyes, brows, hair, clothes and gun are made by our own scripts.
+- *(my call)* About 79,000 triangles, as the castle's figures have 63,000 to 78,000; the paid Kaya had 27,000. The full-detail original has 611,000 and stays untouched.
+- *(my call)* Her trousers are a lighter grey than in her picture, so that she does not become one dark shape at night.
+- *(my call)* The castle figure on the page is the rogue: the one closest to her in build. It keeps its two blades, so its Fire button shows a shot without a gun.
+- *(my call)* Order A, B, C was fixed before the first look and does not change, so that scores can be written down by letter.
+- *(my call)* Clicking a letter shows that figure alone, from the same side and height for each.
+- *(my call)* The newly remade paid Kaya is not on the page: only her pictures were on main, not her model.

@@ -402,3 +402,8 @@ Kickoff 35 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-prize-gone/`. The 
 Kickoff 37 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-kelly-page-notes/`. No rule changed.
 - [x] The eleven notes, each with a check that plays it
 - [ ] Brian or Kelly plays one game with it: look score for the page
+
+## Kaya made Kelly's way (Brian, 2026-12-29)
+Kickoff in KellyNToast1 `prototypes/2026-12-29-kelly-way-spy/`. One figure, nothing paid.
+- [x] The tool in a cloud session, Kaya at full detail, her game copy, the page, the checks
+- [ ] Brian scores each figure 1 to 5 before showing the names

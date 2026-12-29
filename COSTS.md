@@ -1756,3 +1756,5 @@ date | service | what | credits | running credits
 **The Registry as a card game (2026-12-29):** $0.54 of its own $5 cap, 5 calls: Hollis three times, Reyes twice.
 
 **The Registry, one night as four games (2026-12-29):** $2.15 of its own $5 cap on fal, 27 calls, none over $0.12: 20 pictures (GPT Image 2.6) and 7 sounds (ElevenLabs Sound Effects v3).
+
+**Kaya made Kelly's way (2026-12-29):** $0. No paid calls.
