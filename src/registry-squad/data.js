@@ -37,7 +37,7 @@ export const WEAPONS = {
 export const GIFTS = {
   quietcut: { name: 'Quiet Cut', nature: 'guile', own: true, ap: 40, rest: 0, aim: 'foe', reach: 4, blade: true, hit: 52, stall: 30, bonus: '', text: 'She is behind them before they know it. Nobody notices, and whoever survives acts 30 later.' },
   steady: { name: 'Steady', nature: 'sight', own: true, ap: 45, rest: 0, aim: 'foe', reach: 12, gun: true, hit: 62, still: 1.5, bonus: '', text: 'One shot, up to 12 tiles, that cannot miss. Half as hard again if she has not moved this turn.' },
-  rededge: { name: 'Red Edge', nature: 'force', own: true, ap: 35, rest: 0, aim: 'round', reach: 1, blade: true, hit: 46, bonus: '', text: 'Cuts everyone beside her. Every blow she lands makes the next 25% heavier, up to six.' },
+  rededge: { name: 'Red Edge', nature: 'force', own: true, ap: 35, rest: 0, aim: 'round', reach: 1, blade: true, hit: 62, bonus: '', text: 'Cuts everyone beside her. Every blow she lands makes the next 25% heavier, up to six.' },
   windstep: { name: 'Wind Step', nature: 'guile', own: true, ap: 25, rest: 0, aim: 'tile', reach: 6, bonus: '', text: 'She is somewhere else, up to 6 tiles away. The next shot at her misses; her next attack is an ambush.' },
 
   ear: { name: 'True Ear', nature: 'sight', ap: 25, rest: 3, aim: 'around', reach: 8, text: 'She hears everyone within 8 tiles, through walls. Until her next turn nobody on your side can miss them.', bonus: 'Nobody hits her harder from the side or behind.' },
@@ -49,7 +49,7 @@ export const GIFTS = {
   sweet: { name: 'Sweet Word', nature: 'guile', ap: 30, rest: 3, aim: 'foe', reach: 6, stall: 25, text: 'Somebody within 6 tiles believes her: a calm one forgets what they saw, the others fight for you on their next turn.', bonus: 'They shoot at somebody else if they can.' },
   luck: { name: 'Small Luck', nature: 'guile', ap: 20, rest: 3, aim: 'team', text: 'Until her next turn every shot is rolled twice, and your side gets the better one. Theirs too.', bonus: 'Critical hits 15% more often.' },
   iron: { name: 'Iron Skin', nature: 'force', ap: 20, rest: 3, aim: 'self', hits: 2, text: 'The next two hits do nothing to her.', bonus: '25 more Health.' },
-  heavy: { name: 'Heavy Hand', nature: 'force', ap: 45, rest: 3, aim: 'foe', reach: 1, blade: true, hit: 120, text: 'One blow that ends it: anybody ordinary beside her goes down. Hollis takes 120, more with Red Edge.', bonus: 'Her blades hit 25% harder.' },
+  heavy: { name: 'Heavy Hand', nature: 'force', ap: 35, rest: 3, aim: 'foe', reach: 1, blade: true, hit: 120, text: 'One blow that ends it: anybody ordinary beside her goes down. Hollis takes 120, more with Red Edge.', bonus: 'Her blades hit 25% harder.' },
   quick: { name: 'Quick', nature: 'force', ap: 0, rest: 3, aim: 'self', gain: 50, text: '50 more points this turn.', bonus: 'Her next turn comes 8 sooner.' },
   tire: { name: 'Tireless', nature: 'force', ap: 10, rest: 3, aim: 'again', text: 'Does the last thing she did this turn once more, for nothing, even if it has to rest.', bonus: 'Her gifts rest one turn less.' },
 };

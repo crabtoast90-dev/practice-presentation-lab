@@ -1682,6 +1682,24 @@ date | service | what | credits | running credits
 2026-12-29 | fal | Registry squad night, call 41: hollis, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $9.87 of $15
 2026-12-29 | fal | Registry squad night, call 42: reyes, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $10.27 of $15
 2026-12-29 | fal | Registry squad night, call 43: soldier, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $10.67 of $15
+2026-12-29 | fal | Registry squad night, call 44: sound silenced-3 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this build $10.67 of $15
+2026-12-29 | fal | Registry squad night, call 45: sound rifle-3 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this build $10.67 of $15
+2026-12-29 | fal | Registry squad night, call 46: sound smg-2 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this build $10.68 of $15
+2026-12-29 | fal | Registry squad night, call 47: sound sight-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this build $10.68 of $15
+2026-12-29 | fal | Registry squad night, call 48: sound silenced-2 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this build $10.68 of $15
+2026-12-29 | fal | Registry squad night, call 49: sound alarm-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.007 | this build $10.69 of $15
+2026-12-29 | fal | Registry squad night, call 50: sound rifle-2 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this build $10.69 of $15
+2026-12-29 | fal | Registry squad night, call 51: sound silenced-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this build $10.70 of $15
+2026-12-29 | fal | Registry squad night, call 52: sound smg-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this build $10.70 of $15
+2026-12-29 | fal | Registry squad night, call 53: sound force-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this build $10.70 of $15
+2026-12-29 | fal | Registry squad night, call 54: sound rifle-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this build $10.71 of $15
+2026-12-29 | fal | Registry squad night, call 55: sound guile-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this build $10.71 of $15
+2026-12-29 | fal | Registry squad night, call 56: sound van-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.006 | this build $10.72 of $15
+2026-12-29 | fal | Registry squad night, call 57: sound hollis-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.007 | this build $10.72 of $15
+2026-12-29 | fal | Registry squad night, call 58: sound breath-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.006 | this build $10.73 of $15
+2026-12-29 | fal | Registry squad night, call 59: sound hush-1 (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this build $10.74 of $15
+2026-12-29 | fal | Registry squad night, call 60: music tense (google/lyria-3.5) | $0.100 | this build $10.84 of $15
+2026-12-29 | fal | Registry squad night, call 61: music calm (google/lyria-3.5) | $0.100 | this build $10.94 of $15
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 

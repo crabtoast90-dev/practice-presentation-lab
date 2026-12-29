@@ -47,3 +47,4 @@ hero/registry/*.result.json
 hero/registry-squad/*.png
 hero/registry-squad/*.glb
 hero/registry-squad/*.result.json
+hero/registry-squad/sound/
