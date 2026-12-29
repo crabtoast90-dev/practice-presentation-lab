@@ -109,7 +109,7 @@ function mind(G, s) {
   if (s.path.length || s.leg) {
     const way = wayOf(s); if (!bad(way, 2.5)) return; const keep = G.t < (s.turned ?? -9) + 3, from = s.leg?.a, r = round(G, s, way.at(-1), 0, keep);
     if (r && !(keep && r.back) && !bad(r.path, 99)) take(G, s, r); else if (!keep && !own(G, s.side)) flee(G, s); if (s.leg && s.leg.a !== from) s.turned = G.t;
-  } else if (!own(G, s.side) && G.nodes[0].gate?.side !== s.side && G.sys.some((o) => o !== s && calm(s, o) > 0 && between(s, o) < FIGHT.near * 1.25 && fears(G, s, o))) flee(G, s);
+  } else if (!own(G, s.side) && heartGate(G)?.side !== s.side && G.sys.some((o) => o !== s && calm(s, o) > 0 && between(s, o) < FIGHT.near * 1.25 && fears(G, s, o))) flee(G, s);
 }
 // To the nearest place well out of range of everybody it fears.
 function flee(G, s) { const from = G.sys.filter((o) => o !== s && fears(G, s, o)).flatMap((o) => [o, ...(o.path.length ? [G.nodes[o.path.at(-1)]] : [])]), W = s.at != null ? [[0, ways(G.map, s.at)]] : [[s.leg.d, ways(G.map, s.leg.a)], [G.map.lane(s.leg.a, s.leg.b) - s.leg.d, ways(G.map, s.leg.b)]], shy = danger(G, s.side); let best = null; for (const n of G.nodes) { if (!n.seen[s.side] || n.id === s.at || shy(n.id) || from.some((o) => Math.hypot(o.x - n.x, o.y - n.y) < FIGHT.near * 1.5)) continue; const d = Math.min(...W.map(([a, w]) => a + w.d[n.id])); if (!best || d < best.d) best = { d, id: n.id }; } if (best) { s.queue = []; s.goal = null; s.dare = null; steer(G, s, best.id); } }
@@ -255,6 +255,8 @@ function raids(G) {
 function guards(G, s) { if (s.at == null && !s.leg) return; const ids = s.at != null ? near(G, s.at, 1).keys() : [s.leg.b]; for (const id of ids) { const n = G.nodes[id]; if (n.guardK && !n.done && !G.raiders.some((r) => r.guard === id)) raider(G, id, n.guardK, id, n.guardK > 1 ? 1 : 0, s); } }
 
 // The gate of the Heart (Brian, 2026-12-25: "so other players have some time to react and try and contest you taking it"). Once the guards are beaten, one system at a time can open it, by staying there for TIME.gate years; everyone is told. Leaving, or losing a fight there, throws the count away, and who lost has to leave before trying again.
+// Whether the Heart still lies in the middle. Once somebody has taken it, the planet left in its place is a world like any other, and the gate that was opened for the Heart means nothing any more.
+export const heartHere = (G) => G.nodes[0].world === HEART && G.nodes[0].taken < 0, heartGate = (G) => (heartHere(G) ? G.nodes[0].gate : null);
 export const gateLeft = (G) => { const g = G.nodes[0].gate; return g ? Math.max(0, TIME.gate - g.t) : null; };
 function gate(G, dt) { const n = G.nodes[0]; for (const s of G.sys) if (s.barred && s.at !== 0) s.barred = false; if (!G.heart || n.world !== HEART || n.taken >= 0 || guarded(G, 0)) return; const stays = (s) => s.at === 0 && !s.path.length && !s.barred && !out(s);
   if (n.gate && !stays(G.sys[n.gate.side])) shutGate(G); if (!n.gate) { const s = G.sys.filter(stays).sort((a, b) => might(b) - might(a))[0]; if (!s) return; n.gate = { side: s.side, t: 0, open: false }; tell(G, 'gate', { side: s.side }); }

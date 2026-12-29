@@ -73,7 +73,7 @@ export function* ponder(G, B) {
   if (G.t > (B.sorted ?? 0)) { B.sorted = G.t + 4; if (st.still) st.still(s, w); else R.order(G, i, sort(s, w).rings); }
 
   const n = s.at != null ? G.nodes[s.at] : null, price = (id) => R.priceOf(id, s); let saving = 0, hoard = 0;
-  const gate = G.nodes[0].taken < 0 ? G.nodes[0].gate : null, core = L.heart && G.nodes[0].taken < 0;
+  const here = R.heartHere(G), gate = R.heartGate(G), core = L.heart && here;
   if (core && G.t >= (G.drawn ?? WITS.decide)) { const now = drawHeart(G, G.suitors, st.heart); G.hearts = G.hearts ? Object.fromEntries(G.suitors.map((j) => [j, G.hearts[j] || now[j]])) : now; G.drawn = Math.max(TIME.heart, G.t) + WITS.again; } const mine = core && G.hearts?.[i];
   if (n && R.takeable(G, i, n.id)) {
     let g = gainOf(G, s, n.world, w, st, ahead, B.no); const c = price(n.world); if (g.sure === false && B.passed !== n.world) { if (better(s, g)) B.passed = n.world; else { (B.no ??= {})[n.world] = G.t + 6; g = gainOf(G, s, n.world, w, st, ahead, B.no); } }
@@ -101,8 +101,8 @@ export function* ponder(G, B) {
     if (x.world && x.taken < 0 && (!x.heart || G.heart)) {
       y = R.years(G, s, x.id); if (y == null) continue; if (x.world === HEART && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue;
       if (x.known[i]) { const g = gainOf(G, s, x.world, w, st, ahead, B.no); gn = g; const c = price(x.world); if (g.v <= base * (g.swap ? (L.commons && s.energy > c * 2 ? .01 : .05) : .01)) continue; const wait = Math.max(0, (c - s.energy) / Math.max(1, inc())); v = g.v * Math.min(1, (left - y) / 12) * 9 / (4 + Math.max(y, wait)); if (L.commons && G.t > WITS.mid && R.free(s) && rarity(x.world) === 'common') v *= WITS.hold; } else v = base * .2 * (R.free(s) ? 2 : 1) / (1.5 + y);
-      if (x.heart) { if (!L.heart) { pull = B.heart ??= G.rnd() < .7 ? 6 : 1.5; keen = pull > 2; } if (!pull) continue; v = Math.max(v, base * .1 / (1 + y * .2)) * pull; }
-      if (x.guardK && !x.done && !beats(G, s, x, x.heart && pull > 2 ? -.08 : .1)) continue;
+      if (x.heart && here) { if (!L.heart) { pull = B.heart ??= G.rnd() < .7 ? 6 : 1.5; keen = pull > 2; } if (!pull) continue; v = Math.max(v, base * .1 / (1 + y * .2)) * pull; }
+      if (x.guardK && !x.done && !beats(G, s, x, x.heart && here && pull > 2 ? -.08 : .1)) continue;
     } else if ((x.type === 'moon' || x.type === 'wreck') && !x.done) { y = R.years(G, s, x.id); if (y == null || y > 9) continue; v = (x.type === 'moon' ? base * .08 * (live(s).some((q) => !q.p.moon) ? 1 : 0) : x.gift * .3) * 3 / (1.5 + y); }
     else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * Math.min(1.5, st.war) / (2 + y); if (end) v *= .5; }
     else if (x.type === 'empty' || x.type === 'beacon' || x.done) { y = R.years(G, s, x.id); if (y == null || x.to.every((q) => G.nodes[q].seen[i])) continue; v = .5 / (1 + y); }
@@ -115,7 +115,7 @@ export function* ponder(G, B) {
     const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o).margin + late * .1, dare = war ? WITS.dare : st.dare; if (!(m > (o.score === lead ? dare - .06 : dare) - (opens ? .12 : 0))) continue; if (cross) yield; const y = R.reach(G, i, o.side, d, cross); if (y == null || (y > R.LONG && !worthIt(G, s, o, y))) continue;
     let v = (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) / (1 + y * .5);
     if (war) v = Math.max(v, o.score * R.stake(G, o) * w.prestige * (.7 + .3 * Math.min(1, m * 2)) * 9 / Math.max(5, left) / (3 + y));
-    if (G.heart && G.nodes[0].taken < 0 && keen && (o.at === 0 || o.path.at(-1) === 0)) v *= opens ? 5 : 1.8; opts.push({ hunt: o.side, v, y });
+    if (G.heart && here && keen && (o.at === 0 || o.path.at(-1) === 0)) v *= opens ? 5 : 1.8; opts.push({ hunt: o.side, v, y });
   }
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { if (o.g?.sure === false && B.passed !== o.x.world) { yield; if (better(s, o.g)) B.passed = o.x.world; else { (B.no ??= {})[o.x.world] = G.t + 6; B.next = G.t + .1; return; } } B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
 }

@@ -196,7 +196,8 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 
 ## Debug panel, and the gate goes with the Heart (Dec 29, 2026)
 - **Panel:** `src/galaxy4/debug.js`, key ` or `?debug`. Its first line says where the trouble is: no graphics card, the game's own work, something outside the game, or a game that has stopped. It has a clock of its own, so it still speaks when the game's loop has died. **To be removed before shipping: `SHIPPING.md`.**
-- **Gate:** `view.js` shows it only while the Heart itself lies there (`n.world === R.HEART`). In the rules `n.gate` stays set after the Heart is taken, and rivals still read it (`wits.js`, `gate`): they are less ready to fly to the planet left there. Not changed, because it changes how rivals play and raises the number of the rules.
+- **The Heart is gone (rules number 10):** `heartHere` and `heartGate` in `game.js` say whether the Heart still lies in the middle; map, rivals (`wits.js`, `brain.js`) and the rule about fleeing all ask them. Before, rivals went on treating the planet left there as the Heart: over-keen to fly to it, hunting whoever had opened the gate from much farther away, and that system never fled again. `n.gate` itself stays set and is not to be read directly by rivals.
+- **Before and after:** `node scripts/galaxy4-heart.mjs --old=<copy of rules 9> --n=16` (three minutes; Standard, Fierce, 16 games each): the same to the moment the Heart is taken. After it, fights with whoever took it 4.6 and 5.8 a game (chance 0.9), the planet left there taken in 69% and 38% of games (chance 30%), whoever took the Heart wins 81% and 81%. Large, Tough and Calm were not measured; the night measures Fierce on both maps.
 - **Check:** `--part=debug`.
 
 ## Set bonuses counted, Ice 6 halved, Valdris raised (Dec 29, 2026)

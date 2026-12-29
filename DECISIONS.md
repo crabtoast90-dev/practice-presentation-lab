@@ -1198,3 +1198,6 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - Brian: "Lets buff Valdris". +7.5 Energy a year instead of +6.5, and every fight won makes all planets strike 9% harder instead of 6% *(my call on both numbers)*.
 - Brian: "We should also keep this chart in mind when assessing tuning. For example, Its long been reported that Light is the weakest combat type, but I see now that part of that is that it has the most Prestige planets, which are the weakest resource (somewhat by design)." The chart is "Which pairs exist" in the planet library. The set-bonus section now says for each element which resource its worlds carry most and least often, and the morning message names it whenever it calls an element weak or strong.
 - Rules number 9. The pile of planets, technologies and callings begins again with it.
+
+## Rivals know that the Heart is gone (Brian, 2026-12-29)
+- Brian: "Fix the rivals too". Once the Heart is taken, rivals treat the planet left in its place like any other world, and the gate that was open no longer changes whom they hunt or when they flee. Rules number 10.
