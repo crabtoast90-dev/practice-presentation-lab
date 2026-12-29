@@ -1157,7 +1157,7 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - *(my call)* The castle figure on the page is the rogue: the one closest to her in build. It keeps its two blades, so its Fire button shows a shot without a gun.
 - *(my call)* Order A, B, C was fixed before the first look and does not change, so that scores can be written down by letter.
 - *(my call)* Clicking a letter shows that figure alone, from the same side and height for each.
-- *(my call)* The newly remade paid Kaya is not on the page: only her pictures were on main, not her model.
+- Brian: add the remade paid Kaya, finished later the same day by the operation session. *(my call)* She stands fourth, as D, so that A to C keep the letters he scored; she is read from the operation page's own files, with that page's material and gun.
 
 ## The Registry, an operation in Seattle (`registry-operation.html`, 2026-12-29)
 - Brian: a loop that leads into the squad mission, clean figures, and a fight that is less work to play, not one with fewer turns. The design is his sheet (KellyNToast1 `prototypes/2026-12-29-registry-operation/SHEET.md`); `registry-squad.html` stays as scored.
