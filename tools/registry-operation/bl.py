@@ -1,7 +1,7 @@
 """Blender helpers shared by forge.py and shot.py (python package bpy). Axes stay as in the game: Y up, she faces +Z, her left is +X."""
 import os
 import bpy, numpy as np
-THREADS = 3
+THREADS = int(os.environ.get('THREADS', 3))
 
 
 def clear():
