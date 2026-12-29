@@ -30,9 +30,8 @@ if(a<.01)discard;gl_FragColor=vec4(col*1.25,a*k);}` })); marks.position.y = 0.03
   const ringG = new T.RingGeometry(0.50, 0.58, 40).rotateX(-Math.PI / 2), discG = new T.CircleGeometry(0.58, 32).rotateX(-Math.PI / 2), wedge = new T.RingGeometry(0.62, 0.80, 12, 1, -0.42, 0.84).rotateX(-Math.PI / 2).rotateY(Math.PI / 2), mat = (c, o = 1) => new T.MeshBasicMaterial({ color: new T.Color(...c), transparent: true, opacity: o, depthWrite: false });
   // ---- people
   const yawOf = (fx, fy) => Math.atan2(fx, fy);
-  const AS = { imani: 'reyes', teddy: 'reyes', caller: 'watcher', marksman: 'soldier', shield: 'soldier' };
   function add(u) {
-    const k = u.ward && AS[u.kind] ? AS[u.kind] : u.side === 'them' ? AS[u.kind] ?? u.kind : u.kind, p = new Person(scene, k, u.like ?? k, u); p.uid = u.uid; const c = u.side === 'us' ? (u.ward ? [1.2, 0.95, 0.5] : [0.35, 0.95, 1.25]) : [1.3, 0.30, 0.16]; p.ring = new T.Mesh(ringG, mat(c, 0.75)); p.disc = new T.Mesh(discG, mat(c, 0.10)); p.face = new T.Mesh(wedge, mat(c, 0.85)); for (const o of [p.ring, p.disc, p.face]) { o.renderOrder = 3; S.add(o); } p.act.place(X(u.x), Z(u.y), yawOf(u.fx, u.fy)); S.add(p.group); P.set(u.uid, p); return p;
+    const k = u.kind === 'hollis' ? u.ace ?? 'hollis' : u.kind, p = new Person(scene, k, u.kind === 'image' ? u.like : k, u); p.uid = u.uid; const c = u.side === 'us' ? (u.ward ? [1.2, 0.95, 0.5] : [0.35, 0.95, 1.25]) : [1.3, 0.30, 0.16]; p.ring = new T.Mesh(ringG, mat(c, 0.75)); p.disc = new T.Mesh(discG, mat(c, 0.10)); p.face = new T.Mesh(wedge, mat(c, 0.85)); for (const o of [p.ring, p.disc, p.face]) { o.renderOrder = 3; S.add(o); } p.act.place(X(u.x), Z(u.y), yawOf(u.fx, u.fy)); S.add(p.group); P.set(u.uid, p); return p;
   }
   const body = (uid) => P.get(uid); const drop = (p) => { for (const o of [p.group, p.ring, p.disc, p.face]) S.remove(o); P.delete(p.uid); };
   // ---- camera
