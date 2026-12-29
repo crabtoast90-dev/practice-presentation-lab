@@ -8,6 +8,8 @@ Page: https://crabtoast90-dev.github.io/practice-presentation-lab/figure-test-ka
 - Original: `hero/figure-test-kaya/kaya-master.blend`. Game copy: `public/figure-test-kaya/`.
 - Page: `src/figure-test-kaya/`. Hooks: `?test`, `?twelve`, `?debug`. Check: `npm run check -- --only=figure-test`.
 
+D on the page is the remade paid Kaya, read straight from `src/registry-operation/` and `public/registry-operation/figures/` (`wearRemade` in `figures.js`): she changes when that session changes her.
+
 ## Rebuilding her
 1. `pip install --break-system-packages bpy scipy opencv-python-headless pillow scikit-image trimesh rtree embreex`
 2. `git clone --depth 1 https://github.com/makehumancommunity/mpfb2` outside the repository. Its library of skins, eyes, hair and clothes is on another site and was not used.
