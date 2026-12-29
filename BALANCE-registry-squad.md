@@ -4,38 +4,38 @@ Written by `npm run registry-squad-sim`: scripted squads, 150 nights each, lent 
 
 | Squad | Reyes brought home | Spies home when he is | Your turns | Alarm raised | Alarm before reaching him | Hollis brought down | Of the harm, from guns | Harm taken |
 |---|---|---|---|---|---|---|---|---|
-| Sneaks until the alarm, then fights from cover | 81% | 2.8 of 4 | 35 | 100% | 2% | 73% | 72% | 290 |
-| Fights from the first turn, from cover | 64% | 2.9 of 4 | 34 | 100% | 49% | 79% | 69% | 351 |
-| Fights from the first turn, without cover | 68% | 2.7 of 4 | 33 | 100% | 51% | 77% | 67% | 359 |
+| Sneaks until the alarm, then fights from cover | 53% | 2.4 of 4 | 26 | 100% | 19% | 59% | 80% | 410 |
+| Fights from the first turn, from cover | 31% | 2.4 of 4 | 22 | 100% | 68% | 55% | 77% | 459 |
+| Fights from the first turn, without cover | 36% | 2.6 of 4 | 22 | 100% | 69% | 48% | 78% | 440 |
 
 ## Gifts
 
-Used: how often per ten turns of whoever holds it. Home: how often Reyes came home when somebody carried it (all 300 nights of the first two squads: 73%).
+Used: how often per ten turns of whoever holds it. Home: how often Reyes came home when somebody carried it (all 300 nights of the first two squads: 42%).
 
 | Gift | Used in ten turns | Nights it was never used | Home |
 |---|---|---|---|
-| Quiet Cut | 3.3 | 16% | 73% |
-| Steady | 6.1 | 1% | 73% |
-| Red Edge | 2.5 | 33% | 73% |
-| Wind Step | 3.7 | 9% | 73% |
-| True Ear | 1.2 | 27% | 71% |
-| Still Hands | 3.2 | 2% | 71% |
-| Wayfinder | 2.9 | 0% | 71% |
-| Kept Faces | 4.4 | 1% | 74% |
-| Borrowed Face | 1.9 | 12% | 70% |
-| Second Self | 2.3 | 1% | 74% |
-| Sweet Word | 1.4 | 20% | 73% |
-| Small Luck | 1.5 | 22% | 72% |
-| Iron Skin | 1.6 | 7% | 76% |
-| Heavy Hand | 0.8 | 47% | 70% |
-| Quick | 1.9 | 3% | 75% |
-| Tireless | 2.3 | 14% | 75% |
+| Quiet Cut | 4.0 | 18% | 42% |
+| Steady | 6.6 | 2% | 42% |
+| Red Edge | 2.5 | 36% | 42% |
+| Wind Step | 5.6 | 9% | 42% |
+| True Ear | 1.9 | 23% | 41% |
+| Still Hands | 4.2 | 2% | 42% |
+| Wayfinder | 2.9 | 0% | 39% |
+| Kept Faces | 6.1 | 4% | 40% |
+| Borrowed Face | 2.3 | 17% | 43% |
+| Second Self | 3.0 | 1% | 51% |
+| Sweet Word | 2.0 | 17% | 44% |
+| Small Luck | 2.3 | 17% | 38% |
+| Iron Skin | 2.2 | 9% | 41% |
+| Heavy Hand | 1.2 | 48% | 39% |
+| Quick | 2.9 | 3% | 44% |
+| Tireless | 2.9 | 14% | 42% |
 
 | Preparation | Home, sneaking | Home, loud |
 |---|---|---|
-| Watch Hollis | 76% | 66% |
-| Read his file | 85% | 66% |
-| Walk the yard | 81% | 61% |
-| Wait for the fog | 83% | 62% |
+| Watch Hollis | 42% | 26% |
+| Read his file | 59% | 29% |
+| Walk the yard | 47% | 29% |
+| Wait for the fog | 61% | 42% |
 
-Lost because Reyes fell: 12% of the lost nights. Never finished: 0. Hollis answered 1.0 times a night. Harm by spy: Sayo 608, Mikage 912, Akane 698, Kaya 709.
+Lost because Reyes fell: 10% of the lost nights. Never finished: 0. Hollis answered 1.4 times a night. Harm by spy: Sayo 609, Mikage 911, Akane 515, Kaya 694.

@@ -41,5 +41,5 @@ export class Person {
   arm() { this.armed = true; this.act.stand('gun'); this.hold('gun'); }
   set(k, v) { this.mat.u[k].value = v; this.metal.u[k].value = v; }
   flash(c, k = 1) { this.mat.u.uFl.value.setRGB(...c); this.metal.u.uFl.value.setRGB(...c); this.fl = k; }
-  step(dt) { if (this.fl > 0) { this.fl = Math.max(0, this.fl - dt * 4.5); this.set('uFlash', this.fl); } if (this.going) { this.gone = Math.min(1, this.gone + dt / this.going); this.set('uGone', this.gone); if (this.gone >= 1) this.group.visible = false; } this.act.step(dt); }
+  step(dt) { if (this.fl > 0) { this.fl = Math.max(0, this.fl - dt * 4.5); this.set('uFlash', this.fl); } if (this.going && !(this.stay && this.gone >= -5)) { this.gone = Math.min(1, this.gone + dt / this.going); this.set('uGone', Math.max(0, this.gone)); if (this.gone >= 1) this.group.visible = false; } this.act.step(dt); }
 }

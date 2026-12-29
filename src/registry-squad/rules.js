@@ -34,7 +34,7 @@ export function create(o, rec = false) {
 }
 function foe(S, kind, x, y, init) { const K = FOES[kind], u = { uid: S.next++, side: 'them', kind, name: K.name, x, y, fx: 0, fy: 1, hp: K.hp, max: K.hp, aim: K.aim, crit: 5, dodge: 0, init, calm: false, alert: null, known: 0, marked: 0, sweet: 0 }; S.units.push(u); return u; }
 export const clone = (S) => ({ ...S, avg: true, rec: false, ev: [], units: S.units.map((u) => ({ ...u, rest: { ...u.rest } })), marks: S.marks.map((m) => ({ ...m })), stats: { ...S.stats, uses: { ...S.stats.uses } }, bodies: S.bodies.map((b) => ({ ...b })) });
-const SHOWN = ['uid', 'x', 'y', 'fx', 'fy', 'hp', 'max', 'init', 'calm', 'alert', 'home', 'waits', 'edge', 'iron', 'slip', 'borrowed', 'known', 'marked', 'sweet', 'watch', 'hushed', 'intent', 'hard', 'ahead', 'down', 'gone', 'sure', 'hits'];
+const SHOWN = ['uid', 'x', 'y', 'fx', 'fy', 'hp', 'max', 'init', 'calm', 'alert', 'home', 'waits', 'edge', 'iron', 'slip', 'borrowed', 'known', 'marked', 'sweet', 'watch', 'hushed', 'intent', 'hard', 'ahead', 'down', 'gone', 'sure', 'hits', 'ghost', 'hold', 'risen'];
 export const snap = (S) => ({ clock: S.clock, actor: S.actor, ap: S.ap, alarm: S.alarm, joined: S.joined, known: S.known, bodies: S.bodies.slice(), units: S.units.map((u) => { const o = {}; for (const k of SHOWN) if (u[k] !== undefined) o[k] = u[k]; return o; }), marks: S.marks.map((m) => ({ ...m })) });
 const note = (S, t, o = {}) => { if (S.rec) S.ev.push({ t, ...o, snap: snap(S) }); };
 
@@ -96,8 +96,9 @@ function lookOut(S, w) { // and the other way round: a calm one looks up
   if (S.alarm || !up(w) || w.alert) return; const l = S.units.filter((u) => up(u) && u.side === 'us' && sees(S, w, u.x, u.y, u)).sort((a, b) => dist(w, a) - dist(w, b)); const i = l.find((u) => u.kind === 'image'); if (i) { lure(S, w, i); return; }
   if (l[0]) { if (w.kind === 'hollis') alarm(S, w); else notice(S, w, l[0]); return; } const b = S.bodies.find((q) => !q.found && sees(S, w, q.x, q.y)); if (b && w.kind === 'watcher') { b.found = true; notice(S, w, null, 'body'); }
 }
+export const thud = (w, v) => dist(w, v) <= G.sight.thud && clear(w, v); // whoever stands this close hears it, whichever way they look
 function witness(S, by, l, loud) { // an attack: who sees it, and who hears it
-  if (S.alarm) return; for (const w of watchers(S)) if (!w.alert && w.kind === 'watcher') { if (l.some((v) => v !== w && sees(S, w, v.x, v.y)) || (!by.borrowed && sees(S, w, by.x, by.y, by))) notice(S, w, by); else if (loud && dist(w, by) <= G.sight.loud) notice(S, w, by, 'heard'); }
+  if (S.alarm) return; for (const w of watchers(S)) if (!w.alert && w.kind === 'watcher') { if (l.some((v) => v !== w && (sees(S, w, v.x, v.y) || thud(w, v))) || (!by.borrowed && sees(S, w, by.x, by.y, by))) notice(S, w, by); else if (loud && dist(w, by) <= G.sight.loud) notice(S, w, by, 'heard'); }
 }
 export function alarm(S, by) {
   if (S.alarm) return; S.alarm = true; S.alarmAt = S.clock; S.alarmBy = by?.uid ?? 0; for (const u of S.units) if (u.side === 'them') { u.calm = false; u.alert = null; u.lure = 0; }
@@ -113,21 +114,21 @@ export const beats = (a, b) => !!a && !!b && G.beats[a] === b;
 export function forecast(S, by, to, id, pos = by) {
   const us = by.side === 'us', k = typeof id === 'string' ? thing(id) : id, gun = k.kind === 'gun' || k.gun, melee = !gun, p = { ...by, x: pos.x, y: pos.y }, nat = k.nature ?? (us && by.sure ? 'sight' : us && by.ghost ? 'guile' : null);
   let a = id === 'quietcut' ? 'back' : arc(pos, to); if (!us && has(to, 'ear')) a = 'front'; const moved = pos.x !== by.x || pos.y !== by.y, still = by.still && !moved, amb = us && (S.alarm && moved && !by.borrowed && !by.ghost ? !by.shown && !seers(S, pos.x, pos.y, by).length : ambushes(S, p, to));
-  let n = k.hit * (a === 'back' ? G.arc.backX : a === 'side' ? G.arc.sideX : 1); const c = melee ? 0 : cover(pos, to), d = dist(pos, to);
+  let n = k.hit * (a === 'back' ? G.arc.backX : a === 'side' ? G.arc.sideX : 1); const c = melee ? 0 : cover(pos, to), d = dist(pos, to); const brace = !melee && cover(to, pos) > 0; // she rests the gun on what she stands behind
   if (us) {
-    if (amb) n *= G.ambush; if (k.flank && a !== 'front') n *= k.flank; if (k.still && still) n *= k.still.x ?? k.still; if (melee && by.kind === 'akane') n *= 1 + 0.25 * by.edge; if (k.blade || k.kind === 'blade') { if (has(by, 'heavy')) n *= 1.25; }
+    if (amb) n *= G.ambush; if (k.flank && a !== 'front') n *= k.flank; if (k.still && still) n *= k.still.x ?? k.still; if (melee && by.kind === 'akane') n *= 1 + G.edge.each * by.edge; if (k.blade || k.kind === 'blade') { if (has(by, 'heavy')) n *= 1.25; }
     if (to.known) n *= 1 + GIFTS.faces.more / 100; const w = NAT(to); if (nat && w) n *= G.beats[nat] === w ? G.natureX : G.beats[w] === nat ? G.natureLow : 1; if (id === 'heavy' && to.kind !== 'hollis') n = 999; if (to.hard) n *= 1 - INTENTS.iron.less;
   } else if (to.marked && by.kind === 'hollis') n *= 1.5;
-  const sure = melee || k.sure || id === 'steady' || amb || by.sure || (us && to.heard); let pc = 100; if (!sure) pc = by.aim + (k.still?.aim && still ? k.still.aim : 0) - (c === 2 ? G.cover.high : c ? G.cover.low : 0) - Math.max(0, d - G.far.from) * G.far.each - (k.less ?? 0) - to.dodge - (to.low ? 35 : 0);
+  const sure = melee || k.sure || id === 'steady' || amb || by.sure || (us && to.heard); let pc = 100; if (!sure) pc = by.aim + (brace ? G.cover.brace : 0) + (k.still?.aim && still ? k.still.aim : 0) - (c === 2 ? G.cover.high : c ? G.cover.low : 0) - Math.max(0, d - G.far.from) * G.far.each - (k.less ?? 0) - to.dodge - (to.low ? 35 : 0);
   if (to.dodge && sure && !us) pc = 100 - to.dodge; pc = Math.max(5, Math.min(sure && us ? 100 : 97, pc)) / 100; if (S.lucky) pc = us ? 1 - (1 - pc) ** 2 : pc * pc;
-  const crit = by.sure ? 1 : Math.min(1, (by.crit + (a === 'back' ? 15 : 0)) / 100); return { pc, each: Math.max(1, Math.round(n)), critHit: Math.max(1, Math.round(n * G.critX)), crit: id === 'heavy' && to.kind !== 'hollis' ? 0 : crit, n: k.n ?? 1, arc: a, cover: sure ? 0 : c, ambush: amb, nature: nat, beats: beats(nat, NAT(to)), blocks: to.iron || to.slip || (to.ahead && to.kind === 'reyes' ? 1 : 0) };
+  const crit = by.sure ? 1 : Math.min(1, (by.crit + (a === 'back' ? 15 : 0)) / 100); return { pc, each: Math.max(1, Math.round(n)), critHit: Math.max(1, Math.round(n * G.critX)), crit: id === 'heavy' && to.kind !== 'hollis' ? 0 : crit, n: k.n ?? 1, arc: a, cover: sure ? 0 : c, brace: !sure && brace, ambush: amb, nature: nat, beats: beats(nat, NAT(to)), blocks: to.hold || to.iron || to.slip || (to.ahead && to.kind === 'reyes' ? 1 : 0) };
 }
 export const expected = (f) => f.pc * (f.each * (1 - f.crit) + f.critHit * f.crit) * f.n;
 function hurt(S, by, to, id, f = forecast(S, by, to, id)) { // one attack on one body
   const hits = []; let sum = 0; for (let i = 0; i < f.n && to.hp > 0; i++) {
     let v, miss = false, crit = false, why = ''; if (S.avg) v = f.pc * (f.each * (1 - f.crit) + f.critHit * f.crit); else { miss = roll(S) >= f.pc; crit = !miss && roll(S) < f.crit; v = miss ? 0 : crit ? f.critHit : f.each; }
-    if (!miss && v > 0) { if (to.kind === 'image') { to.hits--; v = 0; why = 'image'; if (to.hits <= 0) to.hp = 0; } else if (to.kind === 'reyes' && to.ahead) { to.ahead = false; v = 0; why = 'ahead'; } else if (to.slip) { to.slip = 0; v = 0; why = 'slip'; } else if (to.iron > 0) { to.iron--; v = 0; why = 'iron'; } }
-    const was = to.hp; if (v) { to.hp -= v; if (to.hp < 0.5) to.hp = 0; } const took = to.kind === 'image' ? 0 : was - to.hp; sum += v; if (by.side === 'us') S.stats[thing(id)?.kind === 'gun' || thing(id)?.gun ? 'gun' : 'blade'] += took; else if (to.side === 'us') S.stats.taken += took; hits.push({ v: Math.round(v), miss, crit, why, hp: to.hp });
+    if (!miss && v > 0) { if (to.kind === 'image') { to.hits--; v = 0; why = 'image'; if (to.hits <= 0) to.hp = 0; } else if (to.kind === 'reyes' && to.ahead) { to.ahead = false; v = 0; why = 'ahead'; } else if (to.hold) { v = 0; why = 'hold'; } else if (to.slip) { to.slip = 0; v = 0; why = 'slip'; } else if (to.iron > 0) { to.iron--; v = 0; why = 'iron'; } }
+    const was = to.hp; if (v) { to.hp -= v; if (to.hp < 0.5) to.hp = 0; if (to.kind === 'hollis' && !to.risen && to.hp <= to.max * HOLLIS.last) { to.hp = to.max * HOLLIS.last; to.hold = true; } } const took = to.kind === 'image' ? 0 : was - to.hp; sum += v; if (by.side === 'us') S.stats[thing(id)?.kind === 'gun' || thing(id)?.gun ? 'gun' : 'blade'] += took; else if (to.side === 'us') S.stats.taken += took; hits.push({ v: Math.round(v), miss, crit, why, hp: to.hp });
   }
   if (by.side === 'us') by.dealt = (by.dealt ?? 0) + sum; if (to.side === 'us' && by.kind === 'hollis' && to.marked) to.marked = 0; return { to: to.uid, arc: f.arc, ambush: f.ambush, cover: f.cover, hits, sum: Math.round(sum), dead: to.hp <= 0 };
 }
@@ -135,9 +136,11 @@ function fell(S, by, v, quiet = false) {
   S.marks = S.marks.filter((m) => m.by !== v.uid); v.down = true; if (v.kind === 'image') { note(S, 'down', { uid: v.uid, by: by?.uid ?? 0 }); return; }
   if (v.side === 'them') { S.stats.downed++; if (by) by.felled = (by.felled ?? 0) + 1; if (!S.alarm && !quiet) S.bodies.push({ x: v.x, y: v.y, uid: v.uid }); } note(S, 'down', { uid: v.uid, by: by?.uid ?? 0 }); check(S);
 }
+// her second wind: no turn of yours, however good, takes her past this mark; she gathers Last Breath at once, and nothing hurts her until she has let it go
+function rise(S) { const h = hollis(S); if (!h || !h.hold || h.risen || S.over) return; const v = near(S, h); if (!v) return; h.risen = true; h.broken = false; h.stalled = 0; { const l = spies(S).filter((u) => up(u) && u.uid !== S.actor).map((u) => u.init).sort((a, b) => a - b); h.init = Math.min(45, Math.max(HOLLIS.rise, (l[0] ?? 0) + 2)); } turnTo(h, v.x, v.y); learn(S, 'breath'); h.intent = { id: 'breath', to: 0, at: [h.x, h.y], tiles: breathTiles(S, h, [v.x, v.y]) }; note(S, 'rise', { uid: h.uid }); }
 const later = (S, u, n) => { const was = u.init; u.init = Math.min(G.line.max, u.init + n); note(S, 'push', { uid: u.uid, from: was, to: u.init }); };
 function check(S) {
-  if (S.over) return; const R = reyes(S), l = spies(S).filter(up); if (R.hp <= 0) S.over = 'lost'; else if (R.home) { if (!l.length) S.over = 'won'; } else if (!l.length) S.over = 'lost'; if (S.over) note(S, 'over', { over: S.over, why: R.hp <= 0 ? 'reyes' : S.over === 'lost' ? 'squad' : 'home' });
+  if (S.over) return; const R = reyes(S), l = spies(S).filter(up); if (R.hp <= 0) S.over = 'lost'; else if (R.home) { if (!l.length) S.over = 'won'; else if (!alive(S, 'them').length) { for (const u of l) { u.home = true; u.left = true; } S.over = 'won'; } } else if (!l.length) S.over = 'lost'; if (S.over) note(S, 'over', { over: S.over, why: R.hp <= 0 ? 'reyes' : S.over === 'lost' ? 'squad' : 'home' });
 }
 
 // ---------------------------------------------------------------- time
@@ -147,7 +150,7 @@ export function advance(S) {
     if (!nx) return null; const dt = Math.max(0, nx.init); S.clock += dt; for (const m of S.marks) m.init -= dt; for (const u of S.units) if (up(u)) u.init = Math.max(0, u.init - dt);
     if (nx.kind === 'van' || (nx.kind === 'hollis' && nx.id === 'hollis')) { S.marks = S.marks.filter((m) => m !== nx); if (nx.kind === 'van') van(S, nx); else arrive(S); continue; }
     S.actor = nx.uid; nx.watch = null; S.last = null;
-    if (nx.side === 'us') { S.ap = G.ap; S.stats.turns++; nx.turns = (nx.turns ?? 0) + 1; nx.still = true; nx.low = false; nx.borrowed = false; nx.ghost = false; nx.shown = false; nx.struck = false; nx.way = !!nx.wayNext; nx.wayNext = false; nx.sure = false; if (nx.kind === 'reyes') nx.ahead = true; for (const k in nx.rest) if (nx.rest[k] > 0) nx.rest[k]--; if (nx.hushed && --nx.hushed.n <= 0) nx.hushed = null; if (S.lucky === nx.uid) S.lucky = 0; for (const v of S.units) { if (v.heard === nx.uid) v.heard = 0; if (v.kind === 'image' && v.of === nx.uid && up(v) && (v.life = (v.life ?? 2) - 1) <= 0) { v.hp = 0; v.down = true; note(S, 'fade', { uid: v.uid }); } } } else S.stats.foeTurns++;
+    if (nx.side === 'us') { S.ap = G.ap; S.stats.turns++; nx.turns = (nx.turns ?? 0) + 1; nx.still = true; nx.low = false; nx.borrowed = false; nx.shown = false; nx.struck = false; nx.way = !!nx.wayNext; nx.wayNext = false; nx.sure = false; if (nx.kind === 'reyes') nx.ahead = true; for (const k in nx.rest) if (nx.rest[k] > 0) nx.rest[k]--; if (nx.hushed && --nx.hushed.n <= 0) nx.hushed = null; if (S.lucky === nx.uid) S.lucky = 0; for (const v of S.units) { if (v.heard === nx.uid) v.heard = 0; if (v.kind === 'image' && v.of === nx.uid && up(v) && (v.life = (v.life ?? 2) - 1) <= 0) { v.hp = 0; v.down = true; note(S, 'fade', { uid: v.uid }); } } } else S.stats.foeTurns++;
     note(S, 'turn', { uid: nx.uid }); if (nx.side === 'us') lookAt(S, nx);
   }
   return unit(S, S.actor);
@@ -192,8 +195,13 @@ function steps(S, u, path) { // walks; returns the part of the path that was wal
 const at2 = (S, u) => S.units.some((v) => v !== u && up(v) && v.x === u.x && v.y === u.y);
 export function move(S, x, y) {
   const u = unit(S, S.actor), n = reach(S, u, S.ap).get(key(x, y)); if (!n) return false; const p = pathTo(n); S.ap -= n.c; if (S.ap < 1e-6) S.ap = 0; u.still = false; u.seenBy = null; steps(S, u, p); note(S, 'move', { uid: u.uid, path: p, cost: n.c });
+  if (S.alarm && !pointBlank(S, u, { x: p[0][0], y: p[0][1] })) return true;
   if (u.seenBy) for (const id of u.seenBy) { const w = unit(S, id); if (w.kind === 'hollis') alarm(S, w); else notice(S, w, u); } u.seenBy = null; join(S, u); door(S, u); return true;
 }
+// a gun waits at close quarters: whoever walks up to one of the tactical team, or to Hollis, is fired at once as she arrives
+export const waiting = (S, u, from, to) => (!S.alarm || u.ghost || u.borrowed ? [] : S.units.filter((w) => up(w) && (w.kind === 'soldier' || w.kind === 'hollis') && !w.sweet && !w.spent && touch(w, to) && !touch(w, from)));
+export const gunOf = (w) => ({ kind: 'gun', reach: FOES[w.kind].reach, hit: FOES[w.kind].hit });
+function pointBlank(S, u, from) { for (const w of waiting(S, u, from, u)) { w.spent = true; turnTo(w, u.x, u.y); const t = hurt(S, w, u, gunOf(w)); note(S, 'act', { uid: w.uid, skill: 'rifle', tos: [t], point: true }); if (u.hp <= 0) { fell(S, w, u); return false; } } return true; }
 function join(S, u) { const R = reyes(S); if (!R.waits || !SPIES[u.kind] || !touch(u, R)) return; R.waits = false; R.init = S.prep.includes('file') ? 0 : 20; S.joined = S.clock || 1; turnTo(R, u.x, u.y); note(S, 'join', { uid: R.uid, by: u.uid }); due(S, G.hollis.reached); lookAt(S, R); }
 const door = (S, u) => { if (tile(u.x, u.y) !== 'D' || (u.kind !== 'reyes' && !reyes(S).home && !S.joined)) return; if (u.kind !== 'reyes' && !reyes(S).home) return; u.home = true; note(S, 'home', { uid: u.uid }); if (u.kind === 'reyes') for (const v of spies(S)) if (up(v) && tile(v.x, v.y) === 'D') { v.home = true; note(S, 'home', { uid: v.uid }); } check(S); };
 export const canLeave = (S) => !S.over && !!reyes(S).home;
@@ -210,11 +218,11 @@ export function use(S, id, x, y, free = false) {
   if (id === 'faces') { l[0].known = 1; if (l[0].alert) { l[0].alert = null; l[0].calm = true; } } if (id === 'sweet') { if (S.alarm && l[0].kind !== 'hollis') l[0].sweet = 1; else if (l[0].kind !== 'hollis') { l[0].alert = null; l[0].calm = true; l[0].sweet = 1; } }
   if (l[0] && k.aim === 'foe') turnTo(u, x, y); note(S, 'gift', { uid: u.uid, skill: id, tos: a.tos }); if (k.aim === 'foe' && l[0].kind === 'hollis') { answer(S, u, l[0], k.nature); if (id === 'sweet') later(S, l[0], k.stall); } return true;
 }
-function answer(S, u, h, nature) { if (!h.intent || !beats(nature, INTENTS[h.intent.id].nature) || h.hp <= 0) return; const id = h.intent.id; learn(S, id); h.intent = null; h.broken = true; S.stats.answered++; note(S, 'broken', { uid: h.uid, by: u.uid, id }); later(S, h, HOLLIS.broken); }
+function answer(S, u, h, nature) { if (!h.intent || !beats(nature, INTENTS[h.intent.id].nature) || h.hp <= 0) return; const id = h.intent.id; learn(S, id); h.intent = null; h.broken = true; h.hold = false; S.stats.answered++; const read = S.prep.includes('hollis') && HOLLIS.read.includes(id); if (read) h.hp = Math.max(h.max * (h.risen ? 0 : HOLLIS.last) + 1, h.hp - HOLLIS.hurt); note(S, 'broken', { uid: h.uid, by: u.uid, id, read }); later(S, h, HOLLIS.broken * (read ? 2 : 1)); }
 const learn = (S, id) => { if (!S.known.includes(id)) S.known = [...S.known, id]; };
 function strike(S, u, id, k, a, l) {
   const from = a.land ? [u.x, u.y] : null, fs = l.map((v) => forecast(S, a.land ? { ...u, x: a.land.x, y: a.land.y, still: u.still } : u, v, id)); if (a.land) { u.x = a.land.x; u.y = a.land.y; } if (k.aim !== 'round') turnTo(u, ...a.aim);
-  const amb = fs.some((f) => f.ambush), nat = fs[0].nature, tos = l.map((v, i) => hurt(S, u, v, id, fs[i])); if (amb) S.stats.ambush++; if (k.kind === 'gun' || k.gun) S.stats.shots++; const blade = k.kind === 'blade' || k.blade, landed = tos.filter((t) => t.hits.some((h) => !h.miss)).length; if (blade && landed && u.kind === 'akane') { u.edge = Math.min(6, u.edge + landed); u.struck = true; } u.sure = false; u.ghost = false; const was = u.borrowed; u.borrowed = false;
+  const amb = fs.some((f) => f.ambush), nat = fs[0].nature, tos = l.map((v, i) => hurt(S, u, v, id, fs[i])); if (amb) S.stats.ambush++; if (k.kind === 'gun' || k.gun) S.stats.shots++; const blade = k.kind === 'blade' || k.blade, landed = tos.filter((t) => t.hits.some((h) => !h.miss)).length; if (blade && landed && u.kind === 'akane') { u.edge = Math.min(G.edge.most, u.edge + landed); u.struck = true; } u.sure = false; u.ghost = false; const was = u.borrowed; u.borrowed = false;
   note(S, 'act', { uid: u.uid, skill: id, tos, ...(from ? { from, to: [u.x, u.y] } : {}) }); const quiet = id === 'quietcut'; if (S.alarm && !quiet) u.shown = true;
   if (!quiet) { u.borrowed = was; witness(S, u, l, k.loud); u.borrowed = false; } for (const v of l) { if (v.hp <= 0) { fell(S, u, v, quiet); if (S.over) return true; } else { if (!S.alarm && v.kind === 'watcher' && !quiet) notice(S, v, u); if (!S.alarm && v.kind === 'hollis') alarm(S, v); if (k.stall) later(S, v, v.kind === 'hollis' ? k.stall / 2 : k.stall); if (v.kind === 'hollis') answer(S, u, v, nat); } }
   if (from) lookAt(S, u); return true;
@@ -222,16 +230,21 @@ function strike(S, u, id, k, a, l) {
 export function watch(S) { const u = unit(S, S.actor), id = SPIES[u?.kind]?.weapons.filter((w) => WEAPONS[w].kind === 'gun').at(-1); if (!id || S.ap < WEAPONS[id].ap) return false; u.watch = id; S.ap -= WEAPONS[id].ap; note(S, 'watch', { uid: u.uid }); end(S); return true; }
 export function end(S) { const u = unit(S, S.actor); if (!u) return; const to = landing(S.ap, u); u.init = to; if (u.kind === 'akane' && !u.struck && u.edge) u.edge--; u.sure = false; u.way = false; S.actor = 0; note(S, 'end', { uid: u.uid, to, left: Math.round(S.ap) }); S.ap = 0; S.last = null; }
 export function order(S, o) {
-  const u = unit(S, S.actor); if (!u || u.side !== 'us') return false; const ok = o[0] === 'm' ? move(S, o[1], o[2]) : o[0] === 'f' ? face(S, o[1], o[2]) : o[0] === 's' ? use(S, o[1], o[2] ?? u.x, o[3] ?? u.y) : o[0] === 'w' ? watch(S) : o[0] === 'leave' ? leave(S) : (end(S), true); if (S.actor === u.uid && !up(u)) { S.actor = 0; S.ap = 0; } return ok;
+  const u = unit(S, S.actor); if (!u || u.side !== 'us') return false; const ok = o[0] === 'm' ? move(S, o[1], o[2]) : o[0] === 'f' ? face(S, o[1], o[2]) : o[0] === 's' ? use(S, o[1], o[2] ?? u.x, o[3] ?? u.y) : o[0] === 'w' ? watch(S) : o[0] === 'leave' ? leave(S) : o[0] === 'clear' ? walkOut(S) : (end(S), true); rise(S); if (S.actor === u.uid && !up(u)) { S.actor = 0; S.ap = 0; } return ok;
 }
-function leave(S) { if (!canLeave(S)) return false; for (const u of spies(S)) if (up(u)) { u.hp = 0; u.left = true; } S.over = 'won'; note(S, 'over', { over: 'won', why: 'left' }); return true; }
+// nobody of Lantern's left, and nobody on the way: everyone simply walks out
+export const clearWay = (S) => !S.over && !!S.joined && S.alarm && !alive(S, 'them').length && !S.marks.some((m) => m.kind === 'van' || m.kind === 'hollis') && !!hollis(S);
+function walkOut(S) { if (!clearWay(S)) return false; for (const u of [reyes(S), ...spies(S)]) if (up(u)) { u.home = true; u.left = true; } S.over = 'won'; note(S, 'over', { over: 'won', why: 'clear' }); return true; }
+// closing the door: whoever Lantern has nobody near slips away on her own; the others are taken
+export const cornered = (S) => spies(S).filter((u) => up(u) && alive(S, 'them').some((w) => dist(w, u) <= HOLLIS.near));
+function leave(S) { if (!canLeave(S)) return false; const l = cornered(S); for (const u of spies(S)) if (up(u)) { if (l.includes(u)) u.hp = 0; else u.home = true; u.left = true; } S.over = 'won'; note(S, 'over', { over: 'won', why: 'left' }); return true; }
 export function run(S) { let g = 0; while (!S.over && g++ < 900) { const u = advance(S); if (!u || S.over) break; if (u.side === 'us') return u; foeTurn(S); } return null; }
 
 // ---------------------------------------------------------------- Lantern's turn
 // where a calm one walks next: up to `n` steps along their route
 export function patrol(S, w, n = FOES.watcher.walk) { if (!w.route || w.route.length < 2) return []; const all = reach(S, { ...w, side: 'none', uid: w.uid, x: w.x, y: w.y }, 99, 1, 1.4); let t = all.get(key(...w.route[w.leg])); if (!t) return []; const p = pathTo(t); return p.slice(0, n + 1); }
 export function foeTurn(S) {
-  const u = unit(S, S.actor), done = (to) => { if (S.actor === u.uid) { u.init = up(u) ? to : 0; S.actor = 0; note(S, 'end', { uid: u.uid, to }); } }; u.wait = false; if (u.kind === 'hollis') { ace(S, u); done(u.back ?? FOES.hollis.back); return; } const K = FOES[u.kind];
+  const u = unit(S, S.actor), done = (to) => { if (S.actor === u.uid) { u.init = up(u) ? to : 0; S.actor = 0; note(S, 'end', { uid: u.uid, to }); } }; u.wait = false; u.spent = false; if (u.kind === 'hollis') { ace(S, u); done(u.back ?? FOES.hollis.back); return; } const K = FOES[u.kind];
   if (!S.alarm) {
     if (u.alert) { alarm(S, u); done(K.back); return; } u.calm = true;
     if (u.sweet) { u.sweet = 0; done(K.back); return; } const im = u.lure && unit(S, u.lure);
@@ -243,7 +256,7 @@ export function foeTurn(S) {
 }
 const trim = (S, u, p) => { while (p.length > 1 && S.units.some((v) => v !== u && (up(v) || v.waits) && v.x === p.at(-1)[0] && v.y === p.at(-1)[1])) p.pop(); return p; };
 function go(S, u, n, budget) { let p = pathTo(n), c = 0, i = 1; for (; i < p.length; i++) { c += p[i][0] !== p[i - 1][0] && p[i][1] !== p[i - 1][1] ? 1.4 : 1; if (c > budget + 1e-6) break; } p = trim(S, u, p.slice(0, i)); if (p.length < 2) return false; const q = steps(S, u, p); note(S, 'move', { uid: u.uid, path: q }); return react(S, u); }
-const worth = (S, v) => (v.kind === 'image' ? 2.2 : v.kind === 'reyes' ? 0.8 : 1) * (has(v, 'sweet') ? 0.6 : 1) * (v.iron ? 0.5 : 1);
+const worth = (S, v) => (v.kind === 'image' ? 4 : v.kind === 'reyes' ? 0.8 : 1) * (has(v, 'sweet') ? 0.6 : 1) * (v.iron ? 0.5 : 1);
 export const prey = (S, u) => alive(S, 'us').filter((v) => !v.borrowed && sees(S, u, v.x, v.y, v));
 function hunt(S, u, K) { // the alarm is up: get into cover with a line on somebody, and fire
   const sweet = u.sweet, foes = () => (sweet ? alive(S, 'them').filter((v) => v !== u) : alive(S, 'us').filter((v) => !v.borrowed)), gun = { kind: 'gun', reach: K.reach, hit: K.hit }; u.sweet = 0; const L = foes(); if (!L.length) return; const known = sweet ? L : L.filter((v) => alive(S, 'them').some((w) => sees(S, w, v.x, v.y, v)));
@@ -256,7 +269,7 @@ function hunt(S, u, K) { // the alarm is up: get into cover with a line on someb
 // ---------------------------------------------------------------- Hollis: she does what she showed, comes closer, and shows the next thing
 export function breathTiles(S, h, to) { const l = Math.hypot(to[0] - h.x, to[1] - h.y) || 1, dx = (to[0] - h.x) / l, dy = (to[1] - h.y) / l, out = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = (x - h.x) * dx + (y - h.y) * dy, b = Math.abs((x - h.x) * dy - (y - h.y) * dx); if (a > 0.4 && a <= INTENTS.breath.reach + 0.3 && b <= 0.6 + a * 0.32 && walk(S, x, y) && clear(h, { x, y })) out.push([x, y]); } return out; }
 function ace(S, h) {
-  const K = FOES.hollis, it = h.intent; h.hard = false; h.broken = false;
+  const K = FOES.hollis, it = h.intent; h.hard = false; h.broken = false; h.hold = false;
   if (it) {
     const v = it.to ? unit(S, it.to) : null, I = INTENTS[it.id]; if (I.nature) learn(S, it.id); const hit = (t, k) => { turnTo(h, t.x, t.y); return hurt(S, h, t, k); }, fin = (tos, extra = {}) => { note(S, 'ace', { uid: h.uid, id: it.id, tos, ...extra }); for (const t of tos) { const q = unit(S, t.to); if (q.hp <= 0 && !q.down) fell(S, h, q); } };
     if (it.id === 'ear') { const l = alive(S, 'us').filter((u) => u.kind !== 'image' && dist(h, u) <= I.reach); for (const u of l) { u.marked = 1; u.shown = true; u.borrowed = false; u.ghost = false; } note(S, 'ace', { uid: h.uid, id: 'ear', tos: [], found: l.map((u) => u.uid) }); if (l.length) alarm(S, h); }
@@ -268,7 +281,7 @@ function ace(S, h) {
     h.did.push(it.id); h.intent = null; if (S.over) return;
   }
   // come closer, then choose
-  const us = alive(S, 'us').filter((u) => !u.borrowed); if (!us.length) return; const see = us.filter((u) => sees(S, h, u.x, u.y, u)), pick = see.length ? see.map((u) => [dist(h, u) + (u.kind === 'reyes' ? 1.5 : 0) + (u.kind === 'image' ? -3 : 0) + (has(u, 'sweet') ? 3 : 0) + (u.hp / u.max) * 2, u]).sort((a, b) => a[0] - b[0])[0][1] : us.sort((a, b) => dist(h, a) - dist(h, b))[0];
+  const us = alive(S, 'us').filter((u) => !u.borrowed); if (!us.length) return; const see = us.filter((u) => sees(S, h, u.x, u.y, u)), pick = see.length ? see.map((u) => [dist(h, u) + (u.kind === 'reyes' ? 1.5 : 0) + (u.kind === 'image' ? -6 : 0) + (has(u, 'sweet') ? 3 : 0) + (u.hp / u.max) * 2 + (u.init > K.back ? 2.5 : 0), u]).sort((a, b) => a[0] - b[0])[0][1] : us.sort((a, b) => dist(h, a) - dist(h, b))[0];
   const all = reach(S, h, 99, 1, 1.4), want = h.hp < h.max * HOLLIS.last ? 3 : 4; let n = null; if (!see.length || dist(h, pick) > want + 1) for (const m of all.values()) { const d = dist(m, pick), s = m.c + Math.abs(d - want) * 1.5 + (sight(m, pick) ? 0 : 6) - (cover(pick, m) ? 1 : 0); if (!n || s < n.s) n = { m, s }; } if (n && go(S, h, n.m, K.move)) return; if (S.over || !up(h)) return; lookOut(S, h); turnTo(h, pick.x, pick.y);
   const last = h.did.at(-1), low = h.hp < h.max * HOLLIS.last, seen = sees(S, h, pick.x, pick.y, pick), o = []; const put = (id, w) => { if (id !== last && w > 0) o.push([id, w]); };
   if (!S.alarm || !seen) { put('ear', 5); if (last === 'ear') put(S.alarm ? 'iron' : 'shot', 1); } else { const d = dist(h, pick); put('quick', d <= 8 ? 3 : 1); if (pick.gifts?.length && pick.kind !== 'reyes' && !pick.hushed) put('hush', d <= 6 ? 3 : 0.5); put('iron', h.did.slice(-3).includes('iron') ? 0 : 2); put('shot', 2); put('ear', h.did.slice(-5).includes('ear') ? 0 : 1); if (low) put('breath', 9); }
