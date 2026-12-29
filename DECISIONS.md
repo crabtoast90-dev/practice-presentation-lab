@@ -911,6 +911,8 @@ Brian's calls: a chase he orders goes the shortest way to where they are now and
 
 **Balance, before and after** (40 maps a size, rules 7 against rules 8, chance in brackets): the strong first player wins 55% and 57% (24) on Standard, 50% and 40% (22) on Large; fights between systems a game 15.3 and 16.2 (1.7), 13.2 and 13.8 (1.8). Only one thing moved by more than chance: games on Standard with a chase of over seven years late in the game, 25% to 48% (22). `--quick` runs of rules 8 on both sizes are in `BALANCE-galaxy4.md`. Redo: `node scripts/galaxy4-late.mjs --old=<a copy with rules 7> --out=<folder> --n=40`.
 
+**Brian's call (2026-12-29):** asked whether a card should say "Your fights end about 3 seconds sooner" when Strength hardly moves: "Leave the card as is". It keeps saying "hardly any difference"; the seconds line and the warning that went with it are not built.
+
 ### The page after watching Kelly play (kickoff 37, 2026-12-29)
 Brian's eleven notes (1 to 6, 8, 9, 10, 15 and 16 above), fixed on the page alone. No rule and no number changed: rules number 7. What was wrong, and what was done:
 - **A skipped fight said 0 damage.** Skipping threw away the record of who hit whom before the rest was played. The rest is now played with its record, only without picture and sound, and both ends count with the same lines. Tried on the same fight twice, watched and skipped, against raiders and against a rival: the same table to the last number.
