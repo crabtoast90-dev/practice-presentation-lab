@@ -973,3 +973,4 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - The rhythm fight's new song is Suno's fourth take: 143.0 beats a minute from start to end. The other three speed up by 2 to 5 beats a minute and were not charted.
   - It has five drops, not the four asked for; all five are used. The first eight bars are its orchestral opening and carry few notes.
   - Boss and backdrop cost nothing: the roguelike's Hollow King in cold colours, and its castle gate in blue moonlight. He is called Halvard.
+- **Brian, 2026-12-28, blind:** battle A 4.7, B 4.5, C 4.7, D 4.1, E 4.5, F 4.2, G 4.3; menu A 4.2, B 3.7, C 4.3, D 3.9, E 4.4, F 4.0, G 3.9. Suno made battle A, C, E, G and menu A, E, F, G. Fight four: fun 4.7; its song "I think it was a little better" than the three we had; "Nothing felt off".

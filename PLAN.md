@@ -358,4 +358,4 @@ Record in KellyNToast1 `prototypes/2026-12-28-suno-music/`. SHARED: `scripts/che
 - [x] Three prompts for Suno; Brian ran each twice and downloaded twelve songs unheard
 - [x] Blind page `suno-listen.html`: seven battle and seven menu loops, same loudness, shuffled, key hidden
 - [x] Four Suno songs for the rhythm fight measured; the steady one charted as fight four
-- [ ] Brian's scores: every blind track, then fun for the rhythm fight on the new song
+- [x] Brian's scores: every blind track, then fun for the rhythm fight on the new song (best battle 4.7 and best menu 4.4, both Suno; fun 4.7)
