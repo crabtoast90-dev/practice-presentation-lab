@@ -53,3 +53,7 @@ hero/registry-night/*.png
 hero/registry-night/*.json
 hero/registry-night/sfx/
 hero/registry-night/music/
+hero/registry-operation/*.png
+hero/registry-operation/*.glb
+hero/registry-operation/*.result.json
+hero/registry-operation/sound/

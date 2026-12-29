@@ -1,0 +1,7 @@
+// Drives the real page from a list of steps: node scripts/registry-operation-page.mjs steps.txt outdir [query]. Steps are separated by ===, first line the name.
+import { chromium } from 'playwright-core'; import { createServer } from 'vite'; import { readFileSync } from 'node:fs';
+const s = await createServer({ server: { port: 5190, strictPort: false }, logLevel: 'error' }); await s.listen(); const url = s.resolvedUrls.local[0];
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1440, height: 810 } }); p.on('console', (m) => { if (m.type() === 'error' || (m.type() === 'warning' && !m.text().includes('GL Driver'))) console.log(m.type(), m.text().slice(0, 1200)); }); p.on('pageerror', (e) => console.log('ERR', e.stack.slice(0, 900)));
+await p.goto(url + 'registry-operation.html?test' + (process.argv[4] ?? ''));
+for (const l of readFileSync(process.argv[2], 'utf8').split('\n===\n')) { const [name, ...c] = l.trim().split('\n'); const t = Date.now(); try { const r = await p.evaluate(`(async()=>{const g=window.__game,S=g.S,R=g.R,V=g.view;${c.join('\n')}})()`); if (r !== undefined) console.log(name, typeof r === 'string' ? r : JSON.stringify(r)); await p.screenshot({ path: `${process.argv[3]}/${name}.png`, timeout: 60000 }); } catch (e) { console.log(name, e.message.slice(0, 900)); } console.log(name, Date.now() - t, 'ms'); }
+await b.close(); await s.close(); process.exit(0);
