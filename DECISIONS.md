@@ -812,6 +812,14 @@ The all or nothing outcomes is also something I want to look at. I'm definitely 
 - The everyday check, all parts, two at a time: about 33 minutes before, 31 after.
 - The quick balance run of this session was played with 20 games for each way of playing instead of 40, to stay inside the sitting; planets are counted on, so nothing is lost there, and the resource tables between equals rest on 200 games instead of 400 until the next run.
 
+### The nightly stats moved to GitHub's machines (2026-12-28, in the design room)
+- The session of Kickoff 34 reported: 12,400 games in 80 minutes on 20 free machines, nothing to click on GitHub's site. As agreed, the design room switched the scheduled task "Open galaxy nightly stats" over the same evening: from the night of Dec 29 it pushes to `nightly-request` at 1:37, waits up to two and a quarter hours for the night's file, and writes Brian the morning message; it no longer plays games in its own session and commits nothing. If the night does not arrive it says so and points to the run's page; it does not play in its place.
+
+### When what you were going for is gone (Brian, 2026-12-28, in the design room)
+- Brian: "If you are pathing to a node and the thing that was there gets taken by something else (comet gone, moon gone, planet purchased etc.), then the game should pause and tell you so you can give a new command"
+- As the game stands: a rival taking a world shows a passing notice, and nothing is said about a comet or a moon that goes; your system travels on and the game stops only when it arrives at the empty place (`arrived` in `src/galaxy4/main.js`).
+- His call: the years stop and the game says what went, the moment you could know it. Kickoff 35, a sitting of about an hour. Where he did not say *(my calls, his to change)*: it holds for your system, for a stop further along a queue of orders, and for a probe you sent by hand, but a probe exploring by itself just looks for something else without stopping the years; "the moment you could know it" follows what the game already lets you see, so nothing out of sight is given away; it is a stop of the page that can be switched off with the others, and no rule of the game changes.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
