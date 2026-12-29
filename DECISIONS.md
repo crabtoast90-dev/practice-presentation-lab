@@ -1180,3 +1180,5 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - *(my call)* The meeting can fail: more trust is needed, and there is one look round the room, not two (True Ear gives a second). A cold meeting played well fails about half the time; after two or three days of homework it is won.
 - *(my call)* A gift taken from an ace on the last night is only shown on the last page: nothing is played after it.
 - *(my call)* Imani was given a body of her own after the first fresh player took her for "a man in a cap".
+- *(my call)* The second night has two more of Lantern's people whom nobody could thin out, because the second fresh player found it "far too easy".
+- *(my call)* "All together" never walks anybody into sight: it stops one step earlier. If it would use up nearly half of the time before a fallen watcher is missed, it says so and asks for a second click.

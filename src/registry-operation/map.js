@@ -45,6 +45,10 @@ export const POSTS = {
   back: [{ at: [34, 4], route: [[34, 4]], looks: [[-1, 0], [0, 1], [-1, 0], [0, -1]], kind: 'soldier' }, { at: [35, 6], route: [[35, 6]], looks: [[0, -1], [-1, 0]], kind: 'soldier' }, { at: [32, 4], route: [[32, 4], [32, 7]] }, { at: [28, 7], route: [[28, 7], [28, 4]] }, { at: [21, 8], route: [[22, 8], [13, 8]] }, { at: [22, 4], route: [[13, 4], [22, 4]] }],
   hunt: [{ at: [31, 11], route: [[31, 11]], looks: [[-1, 0], [0, -1], [-1, 0]], kind: 'soldier' }, { at: [27, 9], route: [[27, 9], [31, 9]] }, { at: [28, 7], route: [[28, 7], [28, 4]] }, { at: [21, 8], route: [[22, 8], [13, 8]] }],
 };
+export const SECOND = { // two more on the second night, whatever was thinned out
+  yard: [{ at: [20, 8], route: [[20, 8]], looks: [[-1, 0], [0, -1], [1, 0], [0, -1]], kind: 'soldier' }, { at: [23, 9], route: [[23, 9]], looks: [[-1, 0], [0, -1], [-1, 0]], kind: 'soldier' }],
+  pier: [{ at: [31, 6], route: [[31, 6]], looks: [[-1, 0], [0, 1], [0, -1]], kind: 'soldier' }, { at: [29, 5], route: [[29, 5], [26, 5]], kind: 'caller' }],
+};
 export const ACE_POST = { hunt: { at: [32, 10], route: [[32, 10]], looks: [[0, -1], [-1, 0], [0, 1], [-1, 0]] }, waiting: { at: [23, 5], route: [[23, 5], [23, 10]] } };
 export const CACHES = { yard: [[12, 6], [22, 3]], pier: [[27, 7], [23, 6]] }; // where a planted cache lies: gold on the ground
 const SHED = [[35, 5], [35, 6]], HEAD = [[25, 6], [25, 7]], LANDING = [[32, 8]], ROAD = [[16, 13], [17, 13]], BOAT = [[22, 0], [23, 0]];

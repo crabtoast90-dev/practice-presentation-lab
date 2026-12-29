@@ -30,3 +30,4 @@
 @media (max-height: 765px) { .city { zoom: .88; min-height: calc(100vh / .88); } .hold { font-size: 21px; } }
 @media (max-height: 680px) { .city { zoom: .8; min-height: calc(100vh / .8); } .talk { gap: 6px; padding-top: 12px; } }
 .heat p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnt { display: block; font: 600 15px/22px Hanken; color: #cfd9e2; text-align: right; }

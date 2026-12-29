@@ -656,3 +656,6 @@ Page `registry-squad.html`, laptop only. Question: do superhuman spies, sneaking
 
 ## Kaya made Kelly's way (2026-12-29)
 Page `figure-test-kaya.html`, laptop only. Question: can a spy be made in Blender for nothing, and does she look cleaner in the fight than the paid one? Not scored by Brian yet. $0, one agent session. Head one part in 7.1 of her height, 79,207 triangles, twelve copies loaded in under 3 seconds in the cloud.
+
+## The Registry, an operation in Seattle (2026-12-29)
+Page `registry-operation.html`, laptop only. Question: with clean figures, a loop that leads into the mission, and a fight that is less work to play, is this something he would play again? Not scored by Brian yet. $13.34, one agent session. Two fresh players (Claude sessions) would both play again; both found one or both nights far too easy, which was worked on after each. Crossing the terminal unseen went from 27 clicks and 51 seconds to 1 click and 12; an enemy turn with shots from 3.1 to 0.9 seconds.

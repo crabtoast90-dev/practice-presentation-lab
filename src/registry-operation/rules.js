@@ -5,7 +5,7 @@
 //   order(S, o)   ['m',x,y] walk  ['f',x,y] turn  ['s',id,x,y] weapon or gift  ['w'] keep watch  ['e'] end the turn  ['leave'] whoever is not cornered slips away
 //                 ['g',x,y] everybody walks there unseen  ['open'] force the door  ['carry',uid] lift a fallen spy  ['clear'] nobody left: walk out
 import { G, SPIES, WARDS, WEAPONS, GIFTS, FOES, INTENTS, HOLLIS } from './data.js';
-import { W, H, tile, floor, inside, park, WAYS, WAY0, WARD_AT, WATCH, THIN, MORE, GUARDS, POSTS, CACHES, EXITS, VAN, VAN_EAST, HOLLIS_AT, ACE_POST } from './map.js';
+import { SECOND, W, H, tile, floor, inside, park, WAYS, WAY0, WARD_AT, WATCH, THIN, MORE, GUARDS, POSTS, CACHES, EXITS, VAN, VAN_EAST, HOLLIS_AT, ACE_POST } from './map.js';
 export const key = (x, y) => y * 64 + x;
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]], D4 = DIRS.slice(0, 4);
 const roll = (S) => { let a = (S.rng = (S.rng + 0x6d2b79f5) | 0), t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -39,6 +39,7 @@ export function create(o, rec = false) {
   const list = back || hunt ? POSTS[o.kind].filter((w, i) => !(o.half && i % 2)) : WATCH.map((w, i) => ({ ...w, i })).filter((w) => !THIN.slice(0, Math.min(8, (o.thin ?? 0) + (o.light ?? 0) + (o.fewer ?? 0))).includes(w.i)), cut = back || hunt ? Math.min(list.length - 2, o.thin ?? 0) : 0; if (cut > 0) list.splice(list.length - cut, cut); if (!back && !hunt) list.push(...GUARDS.slice(0, o.guards ?? 0)); list.push(...MORE.slice(0, o.more ?? 0));
   list.forEach((w, i) => { if (w.route.length > 1 && roll(S) < 0.5) { const q = [w.route[0], ...w.route.slice(1).reverse()], at0 = w.route.length === 2 ? w.route[1] : q[0]; w = { ...w, at: at0, route: w.route.length === 2 ? [w.route[1], w.route[0]] : q }; } const u = foe(S, w.kind ?? (o.second && i % 4 === 1 ? 'caller' : 'watcher'), w.at[0], w.at[1], 20 + i * 6); post(u, w); });
   for (const w of S.units) if (w.side === 'them' && spies(S).some((v) => sees(S, w, v.x, v.y, v))) { w.fx = -w.fx; w.fy = -w.fy; }
+  if (o.second) for (const w of SECOND[back || hunt ? 'pier' : 'yard']) post(foe(S, w.kind ?? 'watcher', w.at[0], w.at[1], 34), w); // the second night: they expect you, and nobody could thin these out
   if (A && (A.waiting || hunt)) { const w = hunt ? ACE_POST.hunt : ACE_POST.waiting, u = foe(S, 'hollis', w.at[0], w.at[1], 30); aceIn(S, u); post(u, w); }
   for (const e of EXITS(o)) for (const [x, y] of e.at) S.doors.push({ x, y, id: e.id, shut: !!e.shut }); for (const c of CACHES[back || hunt ? 'pier' : 'yard'].slice(0, o.cache ?? 0)) S.caches.push({ x: c[0], y: c[1] });
   return S;
@@ -326,8 +327,8 @@ function group(S, x, y) { // everybody walks there by the ordinary rules, turn a
     if (!there || !safe(S, u, null)) { let d = F0, n = near; const w = ward(S); if (w && !w.waits && !w.home && toDoor) n = Math.max(near, 1.5); else if (toDoor) n = 0; const r = creep(S, u, d, n); if (r === false) { why = 'closing'; break; } if (r === true) { any = true; S.went = u.uid; } } 
     if (!quiet(S)) { why = 'seen'; break; } if (S.joined !== J) { why = 'join'; break; } if (S.over ) { why = 'wait'; break; } if (S.actor === u.uid) { if (!up(u)) { S.actor = 0; S.ap = 0; } else end(S); }
   }
-  if (why === 'wait' && mark && since > 0) { const { avg, rec, ev } = S; ev.length = mark.n; Object.assign(S, mark.c, { avg, rec, ev, tt: null }); any = S.clock > start; } // nothing came of the last turns: they stand where they had got to, and no time is lost
-  S.aim = null; S.gt = (S.gt ?? 0) + S.stats.turns - t0; note(S, 'groupEnd', { why, took: S.clock - start, uid: S.actor || from }); S.groupWhy = why; return any || S.clock > start || why === 'there';
+  const by = S.actor || from; if (why === 'seen') why = 'closing'; if (['wait', 'closing'].includes(why) && mark && (since > 0 || why === 'closing')) { const { avg, rec, ev } = S; ev.length = mark.n; Object.assign(S, mark.c, { avg, rec, ev, tt: null }); any = S.clock > start; } // nothing came of the last turns: they stand where they had got to, and no time is lost
+  S.aim = null; S.gt = (S.gt ?? 0) + S.stats.turns - t0; note(S, 'groupEnd', { why, took: S.clock - start, uid: by }); S.groupWhy = why; return any || S.clock > start || why === 'there';
 }
 export function run(S) { let g = 0; while (!S.over && g++ < 900) { const u = advance(S); if (!u || S.over) break; if (u.side === 'us') { if (u.ward && quiet(S) && !doorHeld(S, u)) { escort(S, u); if (S.over) break; if (up(u) && !quiet(S)) return u; if (S.actor === u.uid) { if (up(u)) end(S); else { S.actor = 0; S.ap = 0; } } continue; } return u; } foeTurn(S); } return null; }
 const doorHeld = () => false;

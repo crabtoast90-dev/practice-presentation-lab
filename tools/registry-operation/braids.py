@@ -13,7 +13,7 @@ def rope(way, R, turns, tip=.45, grain=.03, na=44, nl=170):
     return P.reshape(-1, 3), F, np.clip((lobe ** 1.3 * (1 - .5 * band[:, None])).ravel(), 0, 1)
 
 
-def add(h, ropes, dark=(.030, .026, .028), light=(.175, .150, .150)):
+def add(h, ropes, dark=(.030, .026, .028), light=(.23, .195, .185)):
     """Joins them to the head's model; their colours go into a strip added under its picture."""
     im = h['color']; w, H = im.size; e = 64; big = Image.new('RGB', (w, H + e)); big.paste(im, (0, 0)); g = np.linspace(0, 1, w)[None, :, None] * np.ones((e, 1, 1)); big.paste(Image.fromarray(((np.array(dark) + (np.array(light) - dark) * g) * 255).astype('u1')), (0, H)); P, N, U, F, n = [h['P']], [h['N']], [h['UV'] % 1.000001 * [1, H / (H + e)]], [h['F']], len(h['P'])
     for q in ropes:
@@ -23,12 +23,17 @@ def add(h, ropes, dark=(.030, .026, .028), light=(.175, .150, .150)):
     return {**h, 'P': np.concatenate(P), 'N': np.concatenate(N), 'UV': np.concatenate(U), 'F': np.concatenate(F), 'color': big}
 
 
+def ring(mid, normal, size, n=14, start=0., turn=1.04):
+    """The points of a loop round `mid`, lying across `normal`."""
+    n0 = np.array(normal, float); n0 /= np.linalg.norm(n0); a = np.cross(n0, [0, 1, .01]); a /= np.linalg.norm(a); b = np.cross(n0, a); t = np.linspace(0, turn, n) * 2 * np.pi + start; return (np.array(mid) + size * (np.cos(t)[:, None] * a + np.sin(t)[:, None] * b)).tolist()
+
+
 def imani():
-    """Eleven round the nape down to the collar, each a little longer or shorter than the next, and a thin one before each ear as in her portrait."""
-    out = []; r = np.random.default_rng(4)
-    for s in (1, -1):
-        for a, low in ((8, .125), (27, .085), (46, .060), (64, .035), (81, .050)):
-            a += r.uniform(-2, 2); low += r.uniform(-.018, .018); c, z = np.cos(np.radians(a)), np.sin(np.radians(a)); ring = lambda x, d, y: [s * x * c, y, -.045 - d * z]
-            out.append(dict(way=[ring(.175, .15, .52), ring(.225, .185, .42), ring(.250, .205, .30), ring(.262, .222, .19), ring(.275, .240, low)], R=.036 + r.uniform(-.002, .002), turns=2.6 * s + r.uniform(-.2, .2)))
-        out.append(dict(way=[[s * .165, .755, .150], [s * .212, .69, .160], [s * .232, .56, .150], [s * .226, .43, .135], [s * .218, .315 + .03 * (s > 0), .140]], R=.0165, turns=5 * s, tip=.6, nl=200))
+    """As in her portrait: the braids gathered in a big loose knot low at the back, over to her left so that it shows from the front, short ends sticking out of it, and loose braids before the ears."""
+    k = np.array([.195, .375, -.185]); out = [dict(way=ring(k, (.62, .10, -.78), .088), R=.050, turns=4, tip=1), dict(way=ring(k + [.035, .01, -.045], (.62, .10, -.78), .040, start=1.), R=.044, turns=2, tip=1), dict(way=ring(k + [-.03, -.01, .0], (.15, .85, .50), .098, start=2.), R=.044, turns=4, tip=1)]
+    for a, b, c, R in (((.05, -.05, .02), (.125, -.09, .04), (.150, -.175, .055), .030), ((.03, -.06, -.02), (.085, -.13, -.03), (.095, -.215, -.02), .031), ((-.02, -.06, -.03), (.015, -.14, -.075), (.020, -.225, -.085), .031), ((.06, .02, -.02), (.155, .0, -.045), (.180, -.075, -.05), .027), ((-.06, -.05, -.02), (-.065, -.13, -.06), (-.075, -.200, -.085), .029)):
+        out.append(dict(way=[k + a, k + b, k + c], R=R, turns=2, tip=.6, nl=110))
+    for s, low in ((1, .30), (-1, .22)):
+        out.append(dict(way=[[s * .165, .755, .150], [s * .222, .69, .160], [s * .250, .56, .150], [s * .246, .43, .135], [s * .236, low, .140]], R=.0225, turns=4.5 * s, tip=.6, nl=200))
+        out.append(dict(way=[[s * .20, .70, .06], [s * .272, .62, .075], [s * .292, .50, .070], [s * .284, low + .13, .065]], R=.021, turns=3.5 * s, tip=.6))
     return out

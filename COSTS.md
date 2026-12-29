@@ -1785,3 +1785,5 @@ date | service | what | credits | running credits
 **The Registry, one night as four games (2026-12-29):** $2.15 of its own $5 cap on fal, 27 calls, none over $0.12: 20 pictures (GPT Image 2.6) and 7 sounds (ElevenLabs Sound Effects v3).
 
 **Kaya made Kelly's way (2026-12-29):** $0. No paid calls.
+
+**The Registry, an operation in Seattle, 2026-12-29: $13.34 of its own $20, all fal, 29 calls.** 3D models $12.35 (nineteen, $0.65 each), three portraits $0.30, four more expressions $0.44, three three-sided pictures $0.24. No sounds bought.
