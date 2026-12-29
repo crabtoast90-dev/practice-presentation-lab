@@ -1639,6 +1639,49 @@ date | service | what | credits | running credits
 2026-12-29 | fal | Registry card night, call 3: hollis-hush (openai/gpt-image-2.6/sunburst/edit) | $0.113 | this test $0.31
 2026-12-29 | fal | Registry card night, call 4: reyes-coming (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $0.43
 2026-12-29 | fal | Registry card night, call 5: hollis-breath (openai/gpt-image-2.6/sunburst/edit) | $0.113 | this test $0.54
+2026-12-29 | fal | Registry squad night, call 1: reyes, concept picture (openai/gpt-image-2.6/sunburst/edit) | $0.068 | this build $0.07 of $15
+2026-12-29 | fal | Registry squad night, call 2: kaya, concept picture (openai/gpt-image-2.6/sunburst/edit) | $0.077 | this build $0.14 of $15
+2026-12-29 | fal | Registry squad night, call 3: hollis, concept picture (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $0.21 of $15
+2026-12-29 | fal | Registry squad night, call 4: akane, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.073 | this build $0.29 of $15
+2026-12-29 | fal | Registry squad night, call 5: watcher, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $0.36 of $15
+2026-12-29 | fal | Registry squad night, call 6: mikage, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $0.44 of $15
+2026-12-29 | fal | Registry squad night, call 7: soldier, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $0.51 of $15
+2026-12-29 | fal | Registry squad night, call 8: watcher, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $0.57 of $15
+2026-12-29 | fal | Registry squad night, call 9: mikage, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $0.66 of $15
+2026-12-29 | fal | Registry squad night, call 10: soldier, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $0.73 of $15
+2026-12-29 | fal | Registry squad night, call 11: sayo, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $0.81 of $15
+2026-12-29 | fal | Registry squad night, call 12: akane, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.073 | this build $0.88 of $15
+2026-12-29 | fal | Registry squad night, call 13: sayo, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $0.96 of $15
+2026-12-29 | fal | Registry squad night, call 14: kaya, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $1.04 of $15
+2026-12-29 | fal | Registry squad night, call 15: hollis, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $1.11 of $15
+2026-12-29 | fal | Registry squad night, call 16: kaya, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $1.19 of $15
+2026-12-29 | fal | Registry squad night, call 17: reyes, concept picture (openai/gpt-image-2.6/sunburst/edit) | $0.068 | this build $1.26 of $15
+2026-12-29 | fal | Registry squad night, call 18: hollis, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $1.33 of $15
+2026-12-29 | fal | Registry squad night, call 19: reyes, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $1.40 of $15
+2026-12-29 | fal | Registry squad night, call 20: reyes, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.069 | this build $1.47 of $15
+2026-12-29 | fal | Registry squad night, call 21: mikage, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $1.87 of $15
+2026-12-29 | fal | Registry squad night, call 22: watcher, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $2.27 of $15
+2026-12-29 | fal | Registry squad night, call 23: sayo, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $2.67 of $15
+2026-12-29 | fal | Registry squad night, call 24: soldier, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $3.07 of $15
+2026-12-29 | fal | Registry squad night, call 25: akane, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $3.47 of $15
+2026-12-29 | fal | Registry squad night, call 26: watcher, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $3.87 of $15
+2026-12-29 | fal | Registry squad night, call 27: akane, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $4.27 of $15
+2026-12-29 | fal | Registry squad night, call 28: soldier, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $4.67 of $15
+2026-12-29 | fal | Registry squad night, call 29: sayo, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $5.07 of $15
+2026-12-29 | fal | Registry squad night, call 30: mikage, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $5.47 of $15
+2026-12-29 | fal | Registry squad night, call 31: kaya, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $5.87 of $15
+2026-12-29 | fal | Registry squad night, call 32: reyes, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $6.27 of $15
+2026-12-29 | fal | Registry squad night, call 33: hollis, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $6.67 of $15
+2026-12-29 | fal | Registry squad night, call 34: hollis, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $7.07 of $15
+2026-12-29 | fal | Registry squad night, call 35: reyes, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $7.47 of $15
+2026-12-29 | fal | Registry squad night, call 36: kaya, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $7.87 of $15
+2026-12-29 | fal | Registry squad night, call 37: sayo, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $8.27 of $15
+2026-12-29 | fal | Registry squad night, call 38: sayo, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $8.67 of $15
+2026-12-29 | fal | Registry squad night, call 39: kaya, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $9.07 of $15
+2026-12-29 | fal | Registry squad night, call 40: watcher, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $9.47 of $15
+2026-12-29 | fal | Registry squad night, call 41: hollis, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $9.87 of $15
+2026-12-29 | fal | Registry squad night, call 42: reyes, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $10.27 of $15
+2026-12-29 | fal | Registry squad night, call 43: soldier, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.400 | this build $10.67 of $15
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 

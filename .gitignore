@@ -42,3 +42,8 @@ hero/spy/music/
 # Registry card night: masters stay out; full-quality copies in art-library/registry, web copies in public/registry
 hero/registry/*.png
 hero/registry/*.result.json
+
+# The Registry's squad night: big originals of pictures and raw models; small copies (.webp, .npz) are kept beside them
+hero/registry-squad/*.png
+hero/registry-squad/*.glb
+hero/registry-squad/*.result.json

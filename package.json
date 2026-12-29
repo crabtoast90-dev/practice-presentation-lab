@@ -24,6 +24,7 @@
     "orbit-sim": "node scripts/orbit-sim.mjs",
     "registry-sim": "node scripts/registry-sim.mjs",
     "spy-sim": "node scripts/spy-sim.mjs",
+    "registry-squad-sim": "node scripts/registry-squad-sim.mjs",
     "zoo-sim": "node scripts/zoo-sim.mjs",
     "log-time": "node scripts/log-time.mjs"
   },
