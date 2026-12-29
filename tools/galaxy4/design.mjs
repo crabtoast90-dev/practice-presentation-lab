@@ -4,7 +4,7 @@ import * as D from '../../src/galaxy4/data.js';
 import { TECHS } from '../../src/galaxy4/tech.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
-const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
@@ -186,7 +186,7 @@ The numbers behind them:
 - **Burn:** ${pc(BURN.leave)} of a Fire hit stays as Burn. Every second ${pc(BURN.tick)} of the Burn hurts, through Armour, and ${pc(BURN.fade)} of it fades.
 - **Armour:** each strike puts up ${ARMOUR.put} times its strength on your outermost planet. Every Ice strike also hits harder by ${pc(ARMOUR.hit)} of all Armour you have.
 - **Mending:** each strike mends your most hurt planet by ${MEND.put} times its strength. ${pc(MEND.over)} of what nobody needs goes into its next strike.
-- **Charge:** a charged planet's next strike hits ${CHARGE === 2 ? 'twice' : CHARGE + ' times'} as hard, then the Charge is gone.
+- **Charge:** a charged planet's next strike hits ${CHARGE === 2 ? 'twice' : CHARGE + ' times'} as hard, then the Charge is gone. With six Light a planet holds up to ${PILE.most} Charges, and its next strike spends them all: each adds the Charge's bonus again.
 - **Echo:** the next planet inward strikes at once, at ${pc(ECHO)} of its strength, with everything its own element does.
 - A planet with two elements does both, and its Strike is the average of the two.
 
@@ -211,7 +211,7 @@ ${head('Building', 'What it does', 'Great')}
 ${Object.values(BUILD).map((b) => row(`**${b.name}**`, b.short, b.great)).join('\n')}
 
 - A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend ${pc(RELAY[0])} of their own Strength, or all others ${pc(RELAY[1])} to a Great one. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend ${pc(RELAY[0])} of their own Strength, and to a Great one all the others lend ${pc(RELAY[1])} as well. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
 
 ## 12. The capital and its calling
 

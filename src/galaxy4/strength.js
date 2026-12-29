@@ -40,6 +40,15 @@ const jobs = new Map();
 export function soon(sys) { const k = keyOf(sys), v = had.get(k); if (v !== undefined) return v; if (!jobs.has(k)) { if (jobs.size > 12) jobs.delete(jobs.keys().next().value); jobs.set(k, { go: measureRun(copy(sys)) }); } return null; }
 export function work(ms) { const end = performance.now() + ms; while (jobs.size && performance.now() < end) { const [k, q] = jobs.entries().next().value, r = q.go.next(); if (r.done) { jobs.delete(k); store(k, r.value); } } return jobs.size; }
 
+// ---- Is a difference real?
+// The number moves in rungs against four fixed systems, so one of those fights tipping over moves it by a few percent. The page shows a gain or a loss only when it is at least CLOSE and the two systems themselves bear it out: the stronger one beats the other, whichever of them stands first (Brian, 2026-12-29).
+export const CLOSE = .02;
+const whole2 = (sys) => { const s = copy(sys); s.bare = true; return whole(s); };
+export function* proofRun(a, b) { const A = whole2(a), B = whole2(b); if (!read(A).on.length || !read(B).on.length) return true; const m = trial(B, A).margin; yield; return m > 0 && trial(A, B).margin < 0; } // does b beat a?
+const pair = (a, b) => 'proof ' + keyOf(a) + ' > ' + keyOf(b);
+export function proof(a, b) { const k = pair(a, b), v = had.get(k); if (v !== undefined) return v; const run = proofRun(a, b); let r; do r = run.next(); while (!r.done); return store(k, r.value); }
+export function proofSoon(a, b) { const k = pair(a, b), v = had.get(k); if (v !== undefined) return v; if (!jobs.has(k)) jobs.set(k, { go: proofRun(copy(a), copy(b)) }); return null; }
+
 // ---- The guess
 // What a system has that the sum on paper misjudges: sets of the elements, rules of single worlds, technologies and buildings that matter in a fight, how many planets it has.
 const FIGHTS = ['strike', 'hull', 'burn', 'armour', 'ram', 'mend', 'charge', 'echo', 'chorus', 'spin', 'ambush', 'dawn', 'plated', 'jump', 'flood']; // what technologies add to a fight
