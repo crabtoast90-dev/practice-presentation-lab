@@ -129,7 +129,7 @@ The flashy three. Brian: "too flashy and colorful".
 
 ## Midjourney test (Dec 28, 2026)
 
-Sixteen pictures made by Brian by hand in Midjourney, one run of four for each of four moments, no rerolls, to compare with the GPT Image 2.6 pictures above. Folder: [`midjourney/`](midjourney/). 1456 x 816, as Midjourney first makes them (not enlarged). The words are in `KICKOFF.md` of `prototypes/2026-12-28-midjourney-concept-art/` in crabtoast90-dev/KellyNToast1. Not scored yet.
+Sixteen pictures made by Brian by hand in Midjourney, one run of four for each of four moments, no rerolls, to compare with the GPT Image 2.6 pictures above. Folder: [`midjourney/`](midjourney/). 1456 x 816, as Midjourney first makes them (not enlarged). The words are in `KICKOFF.md` of `prototypes/2026-12-28-midjourney-concept-art/` in crabtoast90-dev/KellyNToast1. Brian, Dec 28, 2026: `mikage-chair-1` 4.6; `sayo-lunge-4`, `mikage-chair-2`, `mikage-walk-2`, `mikage-walk-3` 4.4; `sayo-lunge-2`, `mikage-chair-4`, `mikage-walk-4` 4.2; the other eight not kept. "I think the earlier pictures is better than the best Midjourney one in all cases here."
 
 | Moment | Pictures | Earlier picture of the same moment |
 |---|---|---|
