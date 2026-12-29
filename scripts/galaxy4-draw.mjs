@@ -4,7 +4,7 @@
 // --card: also milliseconds, on a graphics card played by the processor (needs Xvfb and Mesa; about half a minute a device; nothing else may run beside it). It says how pictures compare with each other, not how fast a real card is. --parts: the same with parts of the picture left out.
 import { readFileSync } from 'node:fs'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 import { entries, gameAt } from '../src/galaxy4/log.js'; import { pack } from '../src/galaxy4/game.js';
-export const LOG = 'hero/galaxy4/logs/open-galaxy-4_Kelly_2026-12-29_Standard_Tough_1st.txt', LIMIT = 1.6;
+export const LOG = 'hero/galaxy4/logs/open-galaxy-4_Kelly_2026-12-29_Standard_Tough_1st.txt', LIMIT = 1.5;
 export const YEARS = { early: 10, late: 60, heart: 74, end: 88 };
 export const WINDOWS = { laptop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } };
 let log = null; // the game as the page keeps it in the browser, at the last moment of the log up to that year
