@@ -1157,3 +1157,21 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - *(my call)* Order A, B, C was fixed before the first look and does not change, so that scores can be written down by letter.
 - *(my call)* Clicking a letter shows that figure alone, from the same side and height for each.
 - *(my call)* The newly remade paid Kaya is not on the page: only her pictures were on main, not her model.
+
+## The Registry, an operation in Seattle (`registry-operation.html`, 2026-12-29)
+- Brian: a loop that leads into the squad mission, clean figures, and a fight that is less work to play, not one with fewer turns. The design is his sheet (KellyNToast1 `prototypes/2026-12-29-registry-operation/SHEET.md`); `registry-squad.html` stays as scored.
+- Money, Brian: "$12 is fine, no more than $20".
+- *(my call)* "Two operations" is read as two nights: the first changes the board, the ace and the watch of the second. "Ten new days" starts afresh.
+- *(my call)* Four strong fronts instead of five: Mikage the person, Kaya the place, Sayo the rival, Akane the city's people. "Your side" (training, lying low) belongs to nobody. In her front a spy does two steps a day.
+- *(my call)* Heat runs 0 to 10 with a change at 3, 6 and 9. It falls only by lying low.
+- *(my call)* Watching: Reyes has the ordinary watch, Imani two guards more, Teddy two fewer.
+- *(my call)* A walk-out needs the yes, both steps of the way out, and nobody watching that lead tonight. It uses the way out up.
+- *(my call)* After somebody is brought home, half of the watchers you had thinned out come back.
+- *(my call)* The ace comes only from the alarm or from heat, never because you reached the person unseen.
+- *(my call)* The next ace is Katherine Voss: Hollis's figure in other colours, four of her gifts, and Sightline, one long shot. She has 1,250 Health, Hollis 1,000. She also carries the gift of whoever Lantern holds.
+- *(my call)* In the meeting nothing is rolled. Three points of patience, four ways to speak, two looks round the room. Attention wins at once if the right spy was sent, and "Read their life" twice says who that is.
+- *(my call)* A no: Lantern takes them a day sooner. They can still be taken back by force.
+- *(my call)* "All together" sends the whole group by a planned route past the patrols' exact timetable; when there is no way further it stops at the last safe place and says so.
+- *(my call)* A fallen spy lies for two of her turns before Lantern takes her; lifting her costs 25 points and slows whoever carries her.
+- *(my call)* New opponents: the Caller (raises the alarm at once), the Marksman (shows her line first) and the Shield (hard from the front). Two of them only on the second night.
+- *(my call)* A blind reviewer ranked the new Kaya first, before the castle's rogue and the old Kaya; so the other figures were made.
