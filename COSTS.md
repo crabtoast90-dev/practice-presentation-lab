@@ -1655,3 +1655,5 @@ date | service | what | credits | running credits
 **Open galaxy 4, thirty more worlds (2026-12-28):** $17.91 of its own $25 cap, 112 calls, none over $0.35: 54 finished scenes, each a first picture (Nano Banana 3 Edit) and a clip of five seconds (MiniMax H3 Max Turbo). Drawn again once each: one picture and three clips.
 
 **Suno against our music generators (2026-12-28):** $0.40 of its own $2 cap on fal, 4 calls. The twelve Suno songs came from Brian's own Pro plan ($96 for a year, bought by him).
+
+**The Registry as a card game (2026-12-29):** $0.54 of its own $5 cap, 5 calls: Hollis three times, Reyes twice.

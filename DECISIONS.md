@@ -974,3 +974,16 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - It has five drops, not the four asked for; all five are used. The first eight bars are its orchestral opening and carry few notes.
   - Boss and backdrop cost nothing: the roguelike's Hollow King in cold colours, and its castle gate in blue moonlight. He is called Halvard.
 - **Brian, 2026-12-28, blind:** battle A 4.7, B 4.5, C 4.7, D 4.1, E 4.5, F 4.2, G 4.3; menu A 4.2, B 3.7, C 4.3, D 3.9, E 4.4, F 4.0, G 3.9. Suno made battle A, C, E, G and menu A, E, F, G. Fight four: fun 4.7; its song "I think it was a little better" than the three we had; "Nothing felt off".
+
+## The Registry, the night as a card game (Brian's kickoff, 2026-12-28)
+
+**All calls below are Claude's** *(my calls)*:
+  - Your hand is five cards at every encounter; a card comes back only at the next one. Their unseen cards show their nature on the back. They know the nature of yours, and by name only what Lantern has seen played.
+  - Cards out: more points wins; if level, whoever won the last exchange. No draws. Leftover cards count for nothing, because counting them made one order nearly always best.
+  - Watchers and yard draw three cards from four, so nights differ. Reyes's reasons and the yard's dangers have small uses of their own; without them every reader won those encounters.
+  - Losing to the watchers: Hollis hears every gift you carry. Losing to Reyes: he comes, but does not help in the yard or lend his gift. Losing the yard: Hollis starts with one point.
+  - Lantern opens with Sight more often, Reyes starts angry and keeps Ana, Hollis keeps Last Breath. They remember how you opened.
+  - The truth about Ana is a card if you read his file or lend True Ear. Seduction beats "He has seen how this ends" when Mikage goes or Sweet Word is lent, less for Sayo, not for Akane.
+  - Gifts can be changed after the preparations are read. The sheet's small standing bonuses are left out: one use a gift is enough to read.
+  - The rule stays as Brian wrote it (the winner goes first, face up). A variant where the winner shows two and plays one is behind `?shows=2`: it hides more, but fixed orders did better in it.
+  - No portraits of the people who lent gifts: each gift has a drawn mark, and the money went to Hollis and Reyes.
