@@ -52,8 +52,8 @@ def fringe(y, M, H, hair, skin):
     """The tip of her fringe lay in flecks on the bridge of the nose: below the eyes' line it becomes skin."""
     x, h, z = H[..., 0], H[..., 1], H[..., 2]; near = (z > .10) & (np.abs(x) < .08) & (h > .47) & (h < .54); tone = np.median(y[near & (y @ LUM > .5)], 0); d = (y @ LUM) / (tone @ LUM)
     f = np.clip((.578 - h) / .008, 0, 1) * np.clip((h - .495) / .008, 0, 1) * np.clip((x + .002) / .008, 0, 1) * np.clip((.074 - x) / .006, 0, 1) * (z > .10) * np.clip((.97 - d) / .05, 0, 1); y = y + (tone * .97 - y) * f[..., None]
-    b = (M[..., 1] > .60) & (M[..., 1] < .675) & (np.abs(M[..., 0]) < .085) & (M[..., 2] > -.02); L = y @ LUM; own = np.median(y[b & (L > .45) & (y[..., 0] > y[..., 2] + .06)], 0)      # smudges on the belly
-    g = np.clip((M[..., 1] - .627) / .004, 0, 1) * np.clip((.660 - M[..., 1]) / .006, 0, 1) * b * np.clip((own @ LUM * .93 - L) / .08, 0, 1) * .85; return y + (own * .95 - y) * g[..., None]
+    b = (M[..., 1] > .60) & (M[..., 1] < .712) & (np.abs(M[..., 0]) < .085) & (M[..., 2] > -.02); L = y @ LUM; own = np.median(y[b & (L > .45) & (y[..., 0] > y[..., 2] + .06)], 0)      # smudges on the belly
+    g = np.clip((M[..., 1] - .627) / .004, 0, 1) * np.clip((.690 + .016 * (np.abs(M[..., 0]) < .024) - M[..., 1]) / .004, 0, 1) * b * np.clip((own @ LUM * .93 - L) / .08, 0, 1) * .85; return y + (own * .95 - y) * g[..., None]
 
 
 FIT['akane'] = dict(recolour=fringe, shoulder=(0.09, 0.805, -0.004), elbow=(0.152, 0.672, -0.003), wrist=(0.231, 0.56, 0.012), fist=(0.243, 0.515, 0.016), hip=(.055, .540, .010), knee=(.090, .300, .0), ankle=(.120, .075, .004), armpit=0.075, crotch=.50, fold=.03, half=.03, lean=0.28, legout=.30, mane=-.050, soft=.026, rig=dict(shw=0.193),
