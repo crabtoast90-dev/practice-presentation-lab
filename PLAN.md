@@ -375,3 +375,15 @@ Kickoff 28, record in KellyNToast1 `prototypes/2026-12-28-registry-cards/`. SHAR
 - [x] Page, pictures of Hollis and Reyes ($0.54), check by real clicks on laptop and phone
 - [x] A fresh player's night: reading or guessing
 - [ ] Brian plays: fun score and the sheet's questions
+
+## The Registry, the night as squad combat (`registry-squad.html`, Brian 2026-12-28)
+Kickoff 30, record in KellyNToast1 `prototypes/2026-12-28-registry-team/`. SHARED: `scripts/check.mjs`, `vite.config.js`.
+- [x] The castle's 3D fight copied into its own page; Royal Squad untouched
+- [x] Sneaking, sight on the ground, ambush, the alarm that stays up
+- [x] Escort and way out: playable from the terminal to the door, live
+- [x] Four own and twelve lent gifts as abilities
+- [x] Hollis: shows her next move, five gifts, Last Breath, one of hers to keep
+- [x] Eight figures, the place in three parts, sound and two pieces of music
+- [x] Quick check in `BALANCE-registry-squad.md`; check by real clicks until Reyes joins
+- [ ] A fresh player's night
+- [ ] Brian plays: fun score, both looks and the sheet's questions

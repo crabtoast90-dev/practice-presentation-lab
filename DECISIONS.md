@@ -1019,3 +1019,20 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - Each of Sayo, Mikage and Akane keeps to pictures Brian has already scored.
   - After a fresh player's night: the conversation no longer names each line's way of convincing, nor marks the one her search helped (she says so afterwards); Hollis's cards no longer say which gift beats hers; in the yard every light that could reach her next turn is shown, and a red way shows who would see her.
   - Everything of this version is called `registry-night`: the card game already uses `registry`, the squad version `registry-squad`.
+
+## The Registry, the night as squad combat (Brian's kickoff, 2026-12-28)
+
+**All calls below are Claude's** *(my calls)*:
+  - Weapons: Sayo and Akane a silenced pistol and a blade; Mikage one silenced pistol that reaches further and hits a third harder if she has not moved; Kaya a pistol for quiet work and a submachine gun that is loud and much harder from the side.
+  - An ambush is any attack on somebody who has not noticed: twice the harm and it cannot miss. Whoever notices calls it in on their next turn, so there is a moment to stop them. A body found or a loud gun does the same.
+  - Lantern's sight is painted on the floor all the time while the alarm is quiet, 7 tiles indoors and 6 in the fog. A move through it needs a second click and says who would notice.
+  - The natures circle counts: the nature that beats the target's does 40% more. The same circle breaks what Hollis is about to do; with nothing prepared you see what she will do, not what breaks it, until you have broken it once.
+  - Hollis arrives 70 after the alarm or 30 after you reach Reyes. She has 1,000 Health and acts about every 26 to 50 on the line. Below 40% Last Breath comes into her choice and grows as she weakens.
+  - Three vans after the alarm (4, 3 and 3 people, never more than nine at once), always at the south-west corner of the yard and shown on the line before they come.
+  - Reyes comes on your turns and is moved by you. Reading his file makes him faster and saves the first turn. Once he is through you may close the door behind him and win at once, or bring the others out too; whoever is left behind got away on her own.
+  - Ordinary spies are not healed during the night. A spy at nothing is taken by Lantern and shown as captured on the last page.
+  - Heavy Hand takes down anybody ordinary in one blow; Hollis takes 120. Red Edge cuts everyone beside Akane. Both made cheaper or harder after the quick check, because the scripted squad rarely chose them.
+  - Kept Faces also stops that person from raising the alarm. Borrowed Face ends when she attacks, and that attack is an ambush.
+  - The door's tiles are for Reyes until he is through: a spy standing there once locked him in.
+  - All eight figures are ours; none is a stand-in. Kaya got one new picture with the gun, as the design room asked; Reyes was drawn again because he first looked too young.
+  - A keeps-low order for Reyes, and Keep watch for the spies, were kept from the castle's fight because an escort needs a way to wait.
