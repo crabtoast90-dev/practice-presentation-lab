@@ -1,5 +1,5 @@
-// npm run registry-sim: scripted players play the Registry's night; writes BALANCE-registry.md.   --n=300   --quick   --short (players, spies and ways in only)   --print (do not write)   --set=HOLLIS.hp:12
-import { writeFileSync } from 'node:fs'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { cpus } from 'node:os'; import * as D from '../src/registry/data.js'; import * as P from '../src/registry/players.js'; import * as N from '../src/registry/night.js';
+// npm run registry-night-sim: scripted players play the Registry's night; writes BALANCE-registry-night.md.   --n=300   --quick   --short (players, spies and ways in only)   --print (do not write)   --set=HOLLIS.hp:12
+import { writeFileSync } from 'node:fs'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { cpus } from 'node:os'; import * as D from '../src/registry-night/data.js'; import * as P from '../src/registry-night/players.js'; import * as N from '../src/registry-night/night.js';
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1], has = (k) => process.argv.includes(`--${k}`), n = +(arg('n') ?? (has('quick') ? 60 : 300)); for (const a of process.argv.filter((x) => x.startsWith('--set='))) { const [p, v] = a.slice(6).split(':'), k = p.split('.'); let o = D; while (k.length > 1) o = o[k.shift()]; o[k[0]] = +v; }
 const out = [], say = (l = '') => out.push(l), pct = (a) => `${Math.round(100 * a.reduce((x, y) => x + y, 0) / a.length)}%`, G = ['reach', 'convince', 'yard', 'hollis'];
 // what a row is made of: a plain description, so that rows can be played side by side
@@ -10,7 +10,7 @@ const asks = [...Object.keys(P.SKILL).map((skill) => ({ skill })), ...Object.key
 await Promise.all(Array.from({ length: Math.min(4, cpus().length) }, () => new Promise((ok, no) => { const w = new Worker(new URL(import.meta.url), { argv: process.argv.slice(2) }), more = () => { const q = todo.shift(); if (!q) { w.terminate(); ok(); } else w.postMessage([JSON.stringify(q), q]); }; w.on('message', ([k, v]) => { got.set(k, v); more(); }); w.on('error', no); more(); })));
 const games = (q) => got.get(JSON.stringify(q));
 const row = (name, L) => `| ${name} | ${G.map((g) => pct(L.map((x) => +x[g].won))).join(' | ')} | ${pct(L.map((x) => +x.home))} | ${Math.round(L.reduce((a, x) => a + x.exposure, 0) / L.length)} |`, head = (h) => { say(`| ${h} | Reached him unalarmed | Convinced | Yard | Hollis | Reyes home | Exposure at the end |`); say('|---|---|---|---|---|---|---|'); };
-say('# The Registry, one night: what the scripted players found'); say(); say(`Written by \`npm run registry-sim\` (${n} nights a row). Warning signs, not proof of fun.`); say(); say('## Can each game be won and lost?'); say(); head('Player');
+say('# The Registry, one night: what the scripted players found'); say(); say(`Written by \`npm run registry-night-sim\` (${n} nights a row). Warning signs, not proof of fun.`); say(); say('## Can each game be won and lost?'); say(); head('Player');
 for (const k of Object.keys(P.SKILL)) say(row(k, games({ skill: k })));
 say(); say('## Each spy (average player)'); say(); head('Spy'); for (const spy of Object.keys(D.SPIES)) say(row(spy, games({ spy })));
 say(); say('## Each way in, all spies (average player)'); say(); head('Way'); for (const a of ['unseen', 'face', 'straight']) say(row(a, games({ way: a })));
@@ -20,5 +20,5 @@ for (const g of Object.keys(D.GIFTS)) { const a = games({ gift: g }), b = games(
 say(); say('## Each preparation, the same way'); say(); say('| Preparation | Reach | Convince | Yard | Hollis | Automatic? |'); say('|---|---|---|---|---|---|');
 for (const p of D.PREPS) { const a = games({ prep: p }), b = games({ noPrep: p }), auto = G.filter((x) => rate(a, x) > 92); if (auto.length) worst.push(`${p}: ${auto}`); say(`| ${p} | ${G.map((x) => { const d = Math.round(rate(a, x) - rate(b, x)); return (d > 0 ? '+' : '') + d; }).join(' | ')} | ${auto.join(', ') || 'no'} |`); }
 const L = games({ skill: 'average' }); say(); say(`Seconds inside "reach him" (average player): ${Math.round(L.reduce((a, x) => a + x.reach.sec, 0) / L.length)}. Turns in the yard: ${(L.reduce((a, x) => a + x.yard.turns, 0) / L.length).toFixed(1)}. Beats with Hollis: ${(L.reduce((a, x) => a + x.hollis.beats, 0) / L.length).toFixed(1)}.`); say(); say(worst.length ? `**Automatic:** ${worst.join('; ')}` : 'No single gift or preparation lifts an average player over 92% in any game.');
-if (!has('print')) writeFileSync('BALANCE-registry.md', out.join('\n') + '\n'); console.log(out.join('\n'));
+if (!has('print')) writeFileSync('BALANCE-registry-night.md', out.join('\n') + '\n'); console.log(out.join('\n'));
 process.exit(0); }

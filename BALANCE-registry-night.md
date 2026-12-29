@@ -1,6 +1,6 @@
 # The Registry, one night: what the scripted players found
 
-Written by `npm run registry-sim` (44 nights a row). Warning signs, not proof of fun.
+Written by `npm run registry-night-sim` (44 nights a row). Warning signs, not proof of fun.
 
 ## Can each game be won and lost?
 

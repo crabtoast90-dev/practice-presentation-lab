@@ -1,12 +1,12 @@
 // The Registry's check (registry-night.html): whole nights by real clicks or touches, won, lost and mixed, one with each spy; then each game alone from the title screen.
-//   npm run check -- --only=registry [--no-build --device=laptop|phone --part=sayo|mikage|akane|bench]
-import { join } from 'node:path'; import { driver, wait } from './registry-play.mjs';
+//   npm run check -- --only=registry-night [--no-build --device=laptop|phone --part=sayo|mikage|akane|bench]
+import { join } from 'node:path'; import { driver, wait } from './registry-night-play.mjs';
 const NIGHTS = {
   sayo: { seed: 7, preps: ['watch', 'yard'], gifts: ['luck', 'word', 'self', 'skin'], way: 'unseen', win: [1, 1, 1, 1], ends: { hollis: true, home: true } },
   mikage: { seed: 11, preps: ['file', 'fog'], gifts: ['faces', 'ear', 'way', 'hands'], way: 'face', win: [0, 0, 0, 0], ends: { reach: false, convince: false, yard: false, hollis: false, home: false } },
   akane: { seed: 23, preps: ['watch', 'file'], gifts: ['face', 'heavy', 'tireless', 'quick'], way: 'straight', win: [1, 1, 1, 0], ends: { convince: true, hollis: false } },
 };
-export async function registryCheck({ browser, base, name, opts, failures, summaries, log, OUT, loadMs, part }) {
+export async function registryNightCheck({ browser, base, name, opts, failures, summaries, log, OUT, loadMs, part }) {
   const phone = !!opts.hasTouch, open = async (seed, bad) => { const context = await browser.newContext(opts), page = await context.newPage(); page.setDefaultTimeout(20000); page.on('console', (m) => { log.push(`[${name}] console.${m.type()}: ${m.text()}`); if (m.type() === 'error') bad.push(m.text()); }); page.on('pageerror', (e) => bad.push(`page error: ${e.message}`)); page.on('response', (r) => { if (r.status() >= 400) bad.push(`HTTP ${r.status()} ${r.url()}`); else if (/\.(mp3|webp|woff2)$/.test(r.url()) && /html/.test(r.headers()['content-type'] ?? '')) bad.push(`missing file ${r.url()}`); });
     const t = Date.now(); await page.goto(new URL(`registry-night.html?test&seed=${seed}`, base).href); await page.waitForFunction(() => window.__registry?.ready && document.querySelector('#bg img.on')); const load = Date.now() - t; if (load > loadMs) bad.push(`took ${(load / 1000).toFixed(1)} s to open`); return { context, page, load }; };
   // on every picture taken: nothing wider than the screen, no half-made words

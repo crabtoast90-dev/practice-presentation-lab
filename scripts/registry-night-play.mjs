@@ -1,4 +1,4 @@
-// Plays the Registry's night on the real page with real clicks (touches on a phone). Used by check.mjs and by registry-look.mjs.
+// Plays the Registry's night on the real page with real clicks (touches on a phone). Used by check.mjs and by registry-night-look.mjs.
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export function driver(page, { phone = false, snap = async () => {}, log = () => {} } = {}) {
   const ev = (f, a) => page.evaluate(f, a), tap = (x, y) => (phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y)), D = {};

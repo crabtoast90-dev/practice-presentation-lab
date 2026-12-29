@@ -1,5 +1,5 @@
-// Pictures of a whole night, played by itself.   node scripts/registry-look.mjs <folder> laptop|phone [spy] [win: 1111] [url]      or one game alone:  ... laptop sayo 1111 url yard
-import { createRequire } from 'node:module'; import fs from 'node:fs'; import { driver, wait } from './registry-play.mjs';
+// Pictures of a whole night, played by itself.   node scripts/registry-night-look.mjs <folder> laptop|phone [spy] [win: 1111] [url]      or one game alone:  ... laptop sayo 1111 url yard
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import { driver, wait } from './registry-night-play.mjs';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const [out, dev = 'laptop', spy = 'sayo', win = '1111', url = 'http://localhost:4173/registry-night.html', only = null] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
 const KIT = { sayo: { preps: ['watch', 'yard'], gifts: ['luck', 'word', 'self', 'skin'], way: 'unseen' }, mikage: { preps: ['file', 'fog'], gifts: ['faces', 'ear', 'way', 'hands'], way: 'face' }, akane: { preps: ['watch', 'file'], gifts: ['face', 'heavy', 'tireless', 'quick'], way: 'straight' } };

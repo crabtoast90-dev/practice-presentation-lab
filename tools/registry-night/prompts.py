@@ -1,4 +1,4 @@
-# Words for every new picture of the Registry's night.   python3 -I tools/registry/prompts.py name[,name] > jobs.json ; then python3 -I tools/registry/gen.py jobs.json
+# Words for every new picture of the Registry's night.   python3 -I tools/registry-night/prompts.py name[,name] > jobs.json ; then python3 -I tools/registry-night/gen.py jobs.json
 # The style is the one our spies were drawn in (tools/spies/prompts2.py), so new people can sit beside them. Edits send an earlier picture of ours as the reference.
 import json, sys
 STYLE = ("Finished key illustration for a stylised anime video game. Top-tier modern Japanese game illustration: elegant confident line art, crisp cel shading with rich painterly rendering on top, detailed eyes, bold graphic shapes. One strong key light with a clean rim light; the setting is simple, soft and darker. "
@@ -41,6 +41,6 @@ E = {
 SIZE = {'map-reach': (2240, 1280), 'map-yard': (2128, 1232)}
 def job(n):
     w, h = SIZE.get(n, (2560, 1440)); inp = dict(prompt=T[n] if n in T else E[n][1], image_size=dict(width=w, height=h), quality='xhigh', reasoning_effort='high', output_format='png')
-    if n in E: inp['image_urls'] = [f'file:hero/registry/{E[n][0]}.png']
-    return dict(ep='openai/gpt-image-2.6/sunburst/' + ('edit' if n in E else 'text-to-image'), input=inp, out=f'hero/registry/{n}', note=f'picture, {n}', max=.2)
+    if n in E: inp['image_urls'] = [f'file:hero/registry-night/{E[n][0]}.png']
+    return dict(ep='openai/gpt-image-2.6/sunburst/' + ('edit' if n in E else 'text-to-image'), input=inp, out=f'hero/registry-night/{n}', note=f'picture, {n}', max=.2)
 if __name__ == '__main__': print(json.dumps([job(n) for n in sys.argv[1].split(',')]))

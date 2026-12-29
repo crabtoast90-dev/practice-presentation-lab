@@ -2,7 +2,7 @@
 import { audio } from './audio.js'; import * as N from './night.js'; import { PRESS } from './data.js';
 export const $ = (s, el = document) => el.querySelector(s);
 export function h(tag, props = {}, ...kids) { const [t, ...cls] = tag.split('.'), e = document.createElement(t || 'div'); if (cls.length) e.className = cls.join(' '); for (const [k, v] of Object.entries(props ?? {})) { if (v === null || v === undefined || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'html') e.innerHTML = v; else if (k.startsWith('data-')) e.setAttribute(k, v); else if (k in e && k !== 'style' && k !== 'width' && k !== 'height') e[k] = v; else e.setAttribute(k, v === true ? '' : v); } e.append(...kids.flat(9).filter((x) => x !== null && x !== undefined && x !== false)); return e; }
-export const pic = (n) => `registry/${n}.webp`;
+export const pic = (n) => `registry-night/${n}.webp`;
 const got = {}; export const load = (n) => (got[n] ??= new Promise((ok) => { const i = new Image(); i.onload = () => i.decode().catch(() => {}).then(() => ok(i)); i.onerror = () => ok(null); i.src = pic(n); }));
 // where the face is, in hundredths of the picture's width and height, so that a narrow screen crops to it
 export const AT = { 'sayo-corridor': [42, 10], 'sayo-lunge': [83, 14], 'sayo-cut': [59, 14], 'sayo-rain': [53, 14], 'sayo-beam': [57, 14], 'mikage-walk': [49, 14], 'mikage-aim': [68, 20], 'mikage-roof': [31, 16], 'mikage-park': [64, 18], 'mikage-chair': [24, 16], 'akane-draw': [49, 12], 'akane-blade': [50, 14], 'akane-side': [51, 12], 'akane-kneel': [49, 14] };
