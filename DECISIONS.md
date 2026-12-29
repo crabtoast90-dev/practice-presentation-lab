@@ -1035,6 +1035,8 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 
 ## The Registry, the night as squad combat (Brian's kickoff, 2026-12-28)
 
+**Brian, 2026-12-29, after playing:** "We can close out the exploration. I think this is a viable direction, though costly and still with some additional game loop considerations to iron out." "I wouldn't want every mission to be a rescue, so I think we'd want ways to get someone out beforehand, and other reasons to fight."
+
 **All calls below are Claude's** *(my calls)*:
   - Weapons: Sayo and Akane a silenced pistol and a blade; Mikage one silenced pistol that reaches further and hits a third harder if she has not moved; Kaya a pistol for quiet work and a submachine gun that is loud and much harder from the side.
   - An ambush is any attack on somebody who has not noticed: twice the harm and it cannot miss. Whoever notices calls it in on their next turn, so there is a moment to stop them. A body found or a loud gun does the same.

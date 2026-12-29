@@ -1,5 +1,7 @@
 # Handoff: The Registry, the night as squad combat (`registry-squad.html`)
 
+**Closed by Brian on 2026-12-29.** Fun 3.9, look of the fight 3.4, figures 2.4. The most promising of the three versions; nothing further is planned here. What he would change is in `IDEAS.md`.
+
 Started 2026-12-29 06:20 UTC, about eight hours at most.
 
 ## The question (Brian)

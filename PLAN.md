@@ -386,7 +386,7 @@ Kickoff 30, record in KellyNToast1 `prototypes/2026-12-28-registry-team/`. SHARE
 - [x] Eight figures, the place in three parts, sound and two pieces of music
 - [x] Quick check in `BALANCE-registry-squad.md`; check by real clicks until Reyes joins
 - [x] A fresh player's night, twice, and what they found put right (nobody has played since the last changes)
-- [ ] Brian plays: fun score, both looks and the sheet's questions
+- [x] Brian plays: fun 3.9, look of the fight 3.4, figures 2.4 (2026-12-29). He closed the exploration; nothing further is planned here
 
 ## Open galaxy 4, late in the game a rival crosses the map (Brian, 2026-12-29)
 Kickoff 36 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-late-chase/`. Rules number 7.
