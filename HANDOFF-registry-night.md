@@ -22,3 +22,6 @@ Can minigames carry a mission when they are built around gifts and around what t
 - How long a night takes a person is an estimate.
 - One terminal, one yard and one Reyes: a second night in the same place shows the same rooms, with other patrols and another order of Hollis's gifts.
 - Not in it, by the kickoff: the card and squad versions, a week, a base, more nights, 3D.
+
+## Scored
+Brian, 2026-12-29: fun 3.8; reaching 2.6, convincing 3.8, the yard 2.4, Hollis 3.7. Hollis was too easy. His words are in KellyNToast1, `prototypes/2026-12-28-registry-minigames/README.md`.

@@ -304,7 +304,7 @@ Kickoff in KellyNToast1 `prototypes/2026-12-28-registry-minigames/`; content `pr
 - [x] R2 Reyes, Hollis, the terminal and the yard drawn; seven sounds
 - [x] R3 Quick check: each game can be won and lost, no gift makes one automatic; the page's own check plays whole nights by real clicks
 - [x] R4 A fresh player who had not seen the work, and the fixes it led to
-- [ ] R5 Brian plays it: fun, each game, the five questions of the kickoff
+- [x] R5 Brian played it (fun 3.8, 2026-12-29): fun, each game, the five questions of the kickoff
 
 ## Spy game, one week and one mission (`spy.html`, Brian 2026-12-26)
 - [x] W1 The rules of the week and four minigames, 200 scripted weeks of each way of spending
