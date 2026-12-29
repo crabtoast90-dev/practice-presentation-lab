@@ -1150,6 +1150,7 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 
 ## Kaya made Kelly's way (2026-12-29)
 - Brian: one of our spies made by Kelly's free method, Kaya only, to see if she looks cleaner in the fight than the paid one. Mara and Tom are not used, only their methods.
+- Brian: this Kaya is not used in the game for now, "though its fine for a prototype": her face "does not look like Kaya". A realistic figure beside anime portraits is fine only with "higher fidelity and accuracy to the portrait".
 - *(my call)* The body comes from the free tool with only what is in its GitHub copy. Skin colour, eyes, brows, hair, clothes and gun are made by our own scripts.
 - *(my call)* About 79,000 triangles, as the castle's figures have 63,000 to 78,000; the paid Kaya had 27,000. The full-detail original has 611,000 and stays untouched.
 - *(my call)* Her trousers are a lighter grey than in her picture, so that she does not become one dark shape at night.

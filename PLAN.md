@@ -412,7 +412,7 @@ Kickoff 37 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-kelly-page-notes/`
 ## Kaya made Kelly's way (Brian, 2026-12-29)
 Kickoff in KellyNToast1 `prototypes/2026-12-29-kelly-way-spy/`. One figure, nothing paid.
 - [x] The tool in a cloud session, Kaya at full detail, her game copy, the page, the checks
-- [ ] Brian scores each figure 1 to 5 before showing the names
+- [x] Brian scored each figure: rogue 3.8, this Kaya 3.6, old Kaya 2.8
 
 ## Open galaxy 4, the frame rate late in the game, and the worlds found in this game (Brian, 2026-12-29)
 Kickoff 39 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-compendium-frame-rate/`. The page only, no rule changes.
