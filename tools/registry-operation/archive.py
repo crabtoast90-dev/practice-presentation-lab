@@ -29,6 +29,7 @@ if __name__ == '__main__':
     from glb import load
     name, out = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else D).rstrip('/') + '/'; total = 0; os.makedirs(out, exist_ok=True)
     for part in ('body', 'head'):
+        if not os.path.exists(f'{D}raw-{name}-{part}.glb'): print('no', part, 'of its own'); continue
         m = load(f'{D}raw-{name}-{part}.glb', turn=False); f = f'{out}master-{name}-{part}'; pack(m['P'].astype('f8'), m['UV'].astype('f8'), m['F'].astype('i8'), f + '.npz'); m['color'].convert('RGB').save(f + '.webp', quality=96, method=4)
         r = back(f + '.npz'); assert len(r['F']) == len(m['F']) and np.abs(np.sort(r['P'][r['F']].sum(1), 0) - np.sort(m['P'][m['F']].sum(1), 0)).max() < 1e-3
         s = [os.path.getsize(f + e) / 1e6 for e in ('.npz', '.webp')]; total += sum(s); print(f, len(r['F']), 'triangles', len(r['P']), 'points', np.round(s, 1), 'MB', m['color'].size, flush=True)

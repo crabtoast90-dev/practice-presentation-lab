@@ -895,6 +895,22 @@ His answers the same night (2026-12-29, 03:13), to three ways six Light could go
 - **Six Light, as handed to the session of kickoff 38 by a block to paste:** with six Light, Charges pile up. A Light planet's strike adds a Charge to the planets beside it even when they hold one, and a strike spends every Charge it holds, each adding the Charge's bonus again (one Charge three times as hard, two five times, three seven times, with the bonus of four Light). The build it is for: fast Light planets beside one heavy hitter. A cap on how many a planet holds, and the size, chosen so that six Light adds about what six of another element adds over four, and no more than the strongest of them. Nothing that hits every enemy planet. The bonuses of two and four Light stay. *(the details are my call; the direction is his)*
 - **Flashover:** a note, no rule changed. The session of kickoff 38 was given his words, so that what it proposes for the card does not show something that only adds damage as a loss of Strength. Also in `IDEAS.md`.
 
+### Kelly's notes 11, 12, 13, 17 and 19 made (2026-12-29, kickoff 38, rules number 8)
+Brian's calls: a chase he orders goes the shortest way to where they are now and says when it goes round something; the Great Relay keeps the 30% and takes a smaller share of the rest; six Light becomes the build-around; rain for Varuna and a new world for its old clip; "definitely not ideal to be representing a raw power up as power down."
+- **What the previews left out:** only the fights won, and in all of them, because they all go through one place (technology, building, making Great, calling, a world before buying, a moon, moving planets, the list of reasons). Everything else that counts was carried.
+- **What the card shows:** a change of Strength from 2% on, and only when a straight fight between the system with and without the change bears it out. Something only added never shows as a loss. *(my call)*
+- **Kelly's two choices now:** Flashover "hardly any difference" (with his 12 victories the measure says -7% under the rules he played and -1% under the new ones, a straight fight is a draw); Chorus shows no change of Strength, only what it earns.
+- **How often something added costs a fight** (40 whole games, 28,318 fights won without it): 92 lost with it, 0.3%; 0.6% won with clearly less Health; 1,999 lost ones turned into wins, 22 for each one lost. No technology above 0.6% (First Light, Undertow, Great Lenses); Flashover 1 of 816. Where a trait of the other side is the reason, it is Growth (Hoar, Heliodor, Varuna, Kharon and others) most often, then the traits that strike harder as planets fall (Hollowell, Calder, Bellona). In more than half no single trait is.
+- **Proposed for such a card, not built, Brian's to decide:** say what it does ("Your fights end about 3 seconds sooner"), and only when it would turn a fight he now wins into a loss, one line with the name and the reason ("Careful with the Ninefold: Calder strikes harder for every planet they lose").
+- **Why Kelly's system went up:** the chase aimed at where the Ninefold were going to be (the Heart, up the map), so in year 79.6 it flew away from them though they were one lane off. No guard, and not the pause after a turn.
+- **The chase now** *(sizes my call)*: it leaves the way it is on only for one 12% shorter and at least 3 steps shorter. The rivals chase by the same rule: 40 maps on each size, who wins moved by less than chance; Standard has 2 fights more a game (chance 1.4).
+- **The Great Relay: 30% from beside it, 12% from all the others.** With six equal planets 0.96 of a planet (0.9 before, a Relay 0.6). In 17,280 orders of 24 sixes never below a Relay.
+- **Six Light: at most three Charges, each with its full bonus** (3, 5, 7 times as hard) *(my call)*. Six over four, 90 systems for each element: Fire +34%, Ice +96%, Water +32%, Shadow +15%, the average 44%; Light +1% before, now +44% to +47% (a cap of two 32% to 34%, of four 52%). Built round a heavy hitter it is more: Kelly's own system of year 44 goes from 1,106 to about 1,930.
+- **What touches a Charge, with piles:** Chain of Light hands one Charge inward per charged strike, however many were spent; the Black Sun's echoes strike as with one Charge and spend none; First Light starts every planet with one, not three; Focus makes the whole charged strike 40% harder, not each Charge; a world beside all others gives all of them one. Nothing answers itself: one strike set off two others at most in 400 tries. Hitting every enemy planet is still only the Great Arsenal's.
+- **Varuna:** the third clip is in: curtains of rain against the light. In the first two the falling rain faded away. Its first clip was its own and showed what it shows, moss towers and waterfalls, so the new world is **Tourmaline**, common, Food and Water: "Moss Towers. Every ledge of them is a field, and the falls do the watering." (+5 Food) and "Standing Stone. The water has been at it for a million years." (Strike 8, +30% Health), after Merrow. *(name and lines my call)*
+
+**Balance, before and after** (40 maps a size, rules 7 against rules 8, chance in brackets): the strong first player wins 55% and 57% (24) on Standard, 50% and 40% (22) on Large; fights between systems a game 15.3 and 16.2 (1.7), 13.2 and 13.8 (1.8). Only one thing moved by more than chance: games on Standard with a chase of over seven years late in the game, 25% to 48% (22). `--quick` runs of rules 8 on both sizes are in `BALANCE-galaxy4.md`. Redo: `node scripts/galaxy4-late.mjs --old=<a copy with rules 7> --out=<folder> --n=40`.
+
 ### The page after watching Kelly play (kickoff 37, 2026-12-29)
 Brian's eleven notes (1 to 6, 8, 9, 10, 15 and 16 above), fixed on the page alone. No rule and no number changed: rules number 7. What was wrong, and what was done:
 - **A skipped fight said 0 damage.** Skipping threw away the record of who hit whom before the rest was played. The rest is now played with its record, only without picture and sound, and both ends count with the same lines. Tried on the same fight twice, watched and skipped, against raiders and against a rival: the same table to the last number.
@@ -1134,6 +1150,7 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 
 ## Kaya made Kelly's way (2026-12-29)
 - Brian: one of our spies made by Kelly's free method, Kaya only, to see if she looks cleaner in the fight than the paid one. Mara and Tom are not used, only their methods.
+- Brian: this Kaya is not used in the game for now, "though its fine for a prototype": her face "does not look like Kaya". A realistic figure beside anime portraits is fine only with "higher fidelity and accuracy to the portrait".
 - *(my call)* The body comes from the free tool with only what is in its GitHub copy. Skin colour, eyes, brows, hair, clothes and gun are made by our own scripts.
 - *(my call)* About 79,000 triangles, as the castle's figures have 63,000 to 78,000; the paid Kaya had 27,000. The full-detail original has 611,000 and stays untouched.
 - *(my call)* Her trousers are a lighter grey than in her picture, so that she does not become one dark shape at night.
@@ -1141,3 +1158,28 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - *(my call)* Order A, B, C was fixed before the first look and does not change, so that scores can be written down by letter.
 - *(my call)* Clicking a letter shows that figure alone, from the same side and height for each.
 - *(my call)* The newly remade paid Kaya is not on the page: only her pictures were on main, not her model.
+
+## The Registry, an operation in Seattle (`registry-operation.html`, 2026-12-29)
+- Brian: a loop that leads into the squad mission, clean figures, and a fight that is less work to play, not one with fewer turns. The design is his sheet (KellyNToast1 `prototypes/2026-12-29-registry-operation/SHEET.md`); `registry-squad.html` stays as scored.
+- Money, Brian: "$12 is fine, no more than $20".
+- *(my call)* "Two operations" is read as two nights: the first changes the board, the ace and the watch of the second. "Ten new days" starts afresh.
+- *(my call)* Four strong fronts instead of five: Mikage the person, Kaya the place, Sayo the rival, Akane the city's people. "Your side" (training, lying low) belongs to nobody. In her front a spy does two steps a day.
+- *(my call)* Heat runs 0 to 10 with a change at 3, 6 and 9. It falls only by lying low.
+- *(my call)* Watching: Reyes has the ordinary watch, Imani two guards more, Teddy two fewer.
+- *(my call)* A walk-out needs the yes, both steps of the way out, and nobody watching that lead tonight. It uses the way out up.
+- *(my call)* After somebody is brought home, half of the watchers you had thinned out come back.
+- *(my call)* The ace comes only from the alarm or from heat, never because you reached the person unseen.
+- *(my call)* The next ace is Katherine Voss: Hollis's figure in other colours, four of her gifts, and Sightline, one long shot. She has 1,250 Health, Hollis 1,000. She also carries the gift of whoever Lantern holds.
+- *(my call)* In the meeting nothing is rolled. Three points of patience, four ways to speak, two looks round the room. Attention wins at once if the right spy was sent, and "Read their life" twice says who that is.
+- *(my call)* A no: Lantern takes them a day sooner. They can still be taken back by force.
+- *(my call)* "All together" sends the whole group by a planned route past the patrols' exact timetable; when there is no way further it stops at the last safe place and says so.
+- *(my call)* A fallen spy lies for two of her turns before Lantern takes her; lifting her costs 25 points and slows whoever carries her.
+- *(my call)* New opponents: the Caller (raises the alarm at once), the Marksman (shows her line first) and the Shield (hard from the front). Two of them only on the second night.
+- *(my call)* A blind reviewer ranked the new Kaya first, before the castle's rogue and the old Kaya; so the other figures were made.
+- *(my call)* After the first fresh player, who took somebody out behind five silent kills without one shot fired at them: once one of Lantern's people goes down, a mark on the time line says when that one is missed (150 later, 210 if you listened in), and then the alarm goes up. Passing people by starts nothing.
+- *(my call)* The ace: 1,400 Health (Voss 1,650) instead of 1,000 and 1,250. Ambushed, she answers as soon as that turn ends, and from then on an ambush adds 30%, not 100%.
+- *(my call)* The meeting can fail: more trust is needed, and there is one look round the room, not two (True Ear gives a second). A cold meeting played well fails about half the time; after two or three days of homework it is won.
+- *(my call)* A gift taken from an ace on the last night is only shown on the last page: nothing is played after it.
+- *(my call)* Imani was given a body of her own after the first fresh player took her for "a man in a cap".
+- *(my call)* The second night has two more of Lantern's people whom nobody could thin out, because the second fresh player found it "far too easy".
+- *(my call)* "All together" never walks anybody into sight: it stops one step earlier. If it would use up nearly half of the time before a fallen watcher is missed, it says so and asks for a second click.

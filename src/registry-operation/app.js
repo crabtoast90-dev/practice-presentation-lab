@@ -4,7 +4,7 @@ const Q = new URLSearchParams(location.search), TEST = Q.has('test'), KEY = 'reg
 const save = () => { if (!TEST) try { localStorage.setItem(KEY, JSON.stringify(O)); } catch { /* private windows */ } };
 const city = createCity(root, { O: () => O, save, day, night: go, help });
 const show = () => { root.onclick = null; root.dataset.on = ''; Fight.audio.under('quay'); if (O.over) { root.innerHTML = lastPage(O); root.querySelector('[data-again]').onclick = () => { O = Op.create((Date.now() % 1e6) | 0); save(); show(); }; } else { root.dataset.on = 'city'; city.draw(); } scrollTo(0, 0); };
-async function day() { const met = {}; root.dataset.on = 'meet'; for (const m of Op.meetings(O)) { if (met[m.lead]) continue; root.onclick = null; met[m.lead] = (Fight.audio.under('calm'), await meeting(root, O, m.lead, m.spy, m.calm)); } Op.endDay(O, met); save(); show(); }
+async function day() { const met = {}, T = Op.today(O); root.dataset.on = 'meet'; for (const m of Op.meetings(O)) { if (met[m.lead]) continue; root.onclick = null; met[m.lead] = (Fight.audio.under('calm'), await meeting(root, T, m.lead, m.spy, m.calm)); } Op.endDay(O, met); save(); show(); }
 async function go(n, o) {
   night = n; if (n.kind === 'walk') { const by = O.leads[n.lead].by; root.dataset.on = 'walk'; await walkOut(root, O, n, by); Op.after(O, n, { won: true, home: true, captured: [], hurt: {}, changes: Op.changes(O, n) }); save(); show(); return; }
   const ch = Op.changes(O, n); O.going = { n, ch }; save(); await Fight.begin(Op.setup(O, n, o), (r) => back(n, ch, r));

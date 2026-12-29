@@ -19,8 +19,8 @@ def grid(im, x0, y0, k, st, sx=1):
     return d
 for n in names:
     J = FIT.get(n, {}); row = []
-    if os.path.exists(D + f'raw-{n}-body.glb'):
-        m = load(D + f'raw-{n}-body.glb'); P, C = unit(m['P']), tint(m); k = H / 1.02; a = plot(P, C, 2, 0, 480, H, -.27, -.01, k); d = grid(a, -.27, -.01, k, .05); s = plot(P, C, 0, 2, 320, H, -.18, -.01, k); e = grid(s, -.18, -.01, k, .05, -1)
+    if os.path.exists(D + f'raw-{FIT[n].get('body', n)}-body.glb'):
+        m = load(D + f'raw-{FIT[n].get('body', n)}-body.glb'); P, C = unit(m['P']), tint(m); k = H / 1.02; a = plot(P, C, 2, 0, 480, H, -.27, -.01, k); d = grid(a, -.27, -.01, k, .05); s = plot(P, C, 0, 2, 320, H, -.18, -.01, k); e = grid(s, -.18, -.01, k, .05, -1)
         for q in ('shoulder', 'elbow', 'wrist', 'fist', 'hip', 'knee', 'ankle'):
             if q in J:
                 x, y, z = J[q]

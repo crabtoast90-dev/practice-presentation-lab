@@ -10,6 +10,8 @@ export const G = {
   beats: { sight: 'guile', guile: 'force', force: 'sight' }, natureX: 1.4, natureLow: 0.8,
   // how far Lantern sees. half: half the angle of a calm person's sight. hide: past this, low cover in between hides whoever is behind it
   sight: { inside: 7, outside: 6, hunt: 9, huntOut: 8, half: 62, near: 1.5, hide: 3, fog: 2, loud: 9, thud: 3 },
+  missed: 150, missedHeard: 60,            // after the first of theirs goes down unseen: how long until that one is missed and the alarm goes up, and how much longer if you have listened in
+  wary: 1.3,                              // the ace, once she has been hit: an ambush is worth this much against her
   notice: 22,                             // whoever notices you calls it in this much later, unless somebody stops them
   vans: [[45, 3], [160, 3], [280, 3]],    // after the alarm: when, and how many
   hollis: { alarm: 60, near: 25 },       // when the ace arrives after the alarm: plainly, and when heat has her close by. She never comes by herself
@@ -51,7 +53,7 @@ export const GIFTS = {
   ear: { name: 'True Ear', nature: 'sight', ap: 25, rest: 3, aim: 'around', reach: 8, text: 'She hears everyone within 8 tiles, through walls. Until her next turn nobody on your side can miss them.', bonus: 'Nobody hits her harder from the side or behind.' },
   still: { name: 'Still Hands', nature: 'sight', ap: 15, rest: 2, aim: 'self', text: 'Her next shot or cut cannot miss and is a critical.', bonus: 'Her aim is 10 better.' },
   way: { name: 'Wayfinder', nature: 'sight', ap: 20, rest: 3, aim: 'team', text: 'Steps cost everyone half until the end of their next turn.', bonus: 'Each step costs her 1 point less.' },
-  faces: { name: 'Kept Faces', nature: 'sight', ap: 15, rest: 1, aim: 'foe', reach: 10, more: 40, text: 'She knows who they are: they take 40% more harm for the rest of the night, and cannot raise the alarm.', bonus: 'You see every patrol\'s route on the ground.' },
+  faces: { name: 'Kept Faces', nature: 'sight', ap: 15, rest: 1, aim: 'foe', reach: 10, more: 40, text: 'She knows who they are: they take 40% more harm for the rest of the night, and cannot call it in.', bonus: 'You see every patrol\'s route on the ground.' },
   borrowed: { name: 'Borrowed Face', nature: 'guile', ap: 25, rest: 3, aim: 'self', text: 'Until her next turn everybody takes her for one of theirs. Her next attack is an ambush, and ends it.', bonus: 'Calm people see her from 2 tiles less away.' },
   second: { name: 'Second Self', nature: 'guile', ap: 20, rest: 3, aim: 'tile', reach: 6, hits: 3, text: 'Leaves an image of her up to 6 tiles away. They walk to it, and shoot at it before anybody else, three times.', bonus: 'She is 15% harder to hit.' },
   sweet: { name: 'Sweet Word', nature: 'guile', ap: 30, rest: 3, aim: 'foe', reach: 6, stall: 25, text: 'Somebody within 6 tiles believes her: a calm one forgets what they saw, the others fight for you on their next turn.', bonus: 'They shoot at somebody else if they can.' },
@@ -73,7 +75,7 @@ export const LENDER = { ear: 'a court interpreter nobody has lied to in twenty y
 // who gets what if he just presses Go
 export const SUGGEST = { sayo: ['borrowed', 'second'], mikage: ['still', 'ear'], akane: ['iron', 'heavy'], kaya: ['quick', 'sweet'] };
 export const FOES = {
-  watcher: { name: 'Watcher', nature: 'sight', hp: 88, walk: 4, move: 4, back: 50, aim: 62, reach: 6, hit: 18, know: 'Plain clothes. A quiet shot from the side or from behind drops one, from the front it does not. Whoever notices you calls it in on their next turn.' },
+  watcher: { name: 'Watcher', nature: 'sight', hp: 88, walk: 4, move: 4, back: 50, aim: 62, reach: 6, hit: 18, know: 'Plain clothes. An ambush drops one. Once they know about you, a shot from the front does not. Whoever notices you calls it in on their next turn.' },
   soldier: { name: 'Tactical', tac: true, nature: 'force', hp: 115, move: 5, back: 50, aim: 74, reach: 8, hit: 30, know: 'Comes by van once the alarm is raised. Looks for cover, and for your side. Fires at once at whoever walks up to them.' },
   caller: { name: 'Caller', like: 'watcher', nature: 'sight', hp: 80, walk: 4, move: 4, back: 50, aim: 58, reach: 6, hit: 16, quick: 6, know: 'Already on the phone. If a caller notices you, the alarm goes up almost at once.' },
   marksman: { name: 'Marksman', like: 'soldier', tac: true, scope: true, nature: 'sight', hp: 100, move: 3, back: 50, aim: 95, reach: 13, hit: 58, know: 'Reaches 13 tiles. Shows a red line first, and fires on the next turn: leave the line.' },

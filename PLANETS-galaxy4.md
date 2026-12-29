@@ -2,7 +2,7 @@
 
 Written from the game's own data by `node tools/galaxy4/content.mjs`; run it again after a change. The rules behind the words (Strike, Burn, home rings, people, sets) are in `DESIGN-galaxy4.md`.
 
-**141 worlds:** 86 common, 33 rare, 22 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 42 hot, 55 mild, 44 cold.
+**142 worlds:** 87 common, 33 rare, 22 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 42 hot, 56 mild, 44 cold.
 
 - Every world has one trait that **earns** and one that **fights**. A legendary world also has a **unique** trait that changes a rule and that no other world has.
 - Common worlds have two ordinary traits. A rare world has one trait of rare strength, a legendary world has a rare trait and its unique one.
@@ -28,7 +28,7 @@ How many worlds carry each resource together with each element (a world with two
 | | Fire | Ice | Water | Light | Shadow | Worlds |
 |---|---|---|---|---|---|---|
 | Energy | 14 | 9 | 8 | 6 | 7 | 39 |
-| Food | 9 | 6 | 14 | 8 | 6 | 37 |
+| Food | 9 | 6 | 15 | 8 | 6 | 38 |
 | Science | 5 | 11 | 10 | 8 | 12 | 39 |
 | Prestige | 9 | 9 | 8 | 13 | 7 | 41 |
 
@@ -97,7 +97,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Violane**<br>Open geode world | Cold | **Agate Banks**<br>*Every band is a flood, and somebody has counted them.*<br>+5 Science a year. | **The Open Geode** (rare trait)<br>*The more famous your worlds, the darker it glitters.*<br>13 Strike, Echo. +25% for each other Prestige planet you have. |
 | **Zephyrine**<br>Floating island world | Mild | **The Floating Isles** (rare trait)<br>*They sail, they pay, and everybody wants to live on one.*<br>+4.5 Energy +4.5 Prestige a year. | **Quick Skies**<br>*Nothing up here holds still.*<br>6.8 Strike, 20% Haste, Charge |
 
-## Common worlds (86)
+## Common worlds (87)
 
 | World | Home | Earns | Fights |
 |---|---|---|---|
@@ -182,6 +182,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Tarn**<br>Black ice world | Cold | **Black Ice**<br>*There is fuel under it as far as anyone has drilled.*<br>+3.5 Energy a year. 3% more for each year with you, up to 100%. | **Pressure Ridge**<br>*Two plates, neither giving way.*<br>6.6 Strike, 20% Rally, 8.3 Armour |
 | **Tephra**<br>Ash farm world | Hot | **Ash Terraces**<br>*The best soil there is, if you sleep lightly.*<br>+5 Food a year. | **Falling Ash**<br>*It is still hot when it lands.*<br>8.6 Strike, 6.6 Burn |
 | **Threshold**<br>Ruin world | Mild | **The Old Gate**<br>*Someone was here first. They left notes.*<br>+4 Science a year. +8 Science each time you win a fight. | **Quiet Shore**<br>*Whoever built it built it to last.*<br>8.5 Strike, Echo +40% Health |
+| **Tourmaline**<br>Moss tower world | Mild | **Moss Towers**<br>*Every ledge of them is a field, and the falls do the watering.*<br>+5 Food a year. | **Standing Stone**<br>*The water has been at it for a million years.*<br>8 Strike, 14 Mending +30% Health |
 | **Umber**<br>Canyon shade world | Hot | **The Long Shade**<br>*People book years ahead to walk one canyon.*<br>+5 Prestige a year. 50% more from 5 people. | **Ambush Country**<br>*It is always the canyon behind you.*<br>8.5 Strike, 20% Haste, Echo |
 | **Varuna**<br>Endless rain world | Mild | **Endless Rain**<br>*The rain runs the turbines, all year long.*<br>+4.5 Energy a year. | **The Flood**<br>*It rises a little more with every hour.*<br>8 Strike, 9% Growth, 14 Mending |
 | **Verdane**<br>Green giant | Mild | **Living Clouds**<br>*Something in there answers back. It is also delicious.*<br>+5 Food a year. | **Heavy Air**<br>*Whatever is said here is said twice.*<br>9.5 Strike, Echo |

@@ -398,6 +398,12 @@ Kickoff 35 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-prize-gone/`. The 
 - [x] The stop, its switch, the check of 22 cases
 - [ ] Brian plays one game with it: fun score
 
+## Open galaxy 4, what came of watching Kelly play: rules and numbers (Brian, 2026-12-29)
+Kickoff 38 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-kelly-rules-notes/`. Rules number 8.
+- [x] Technology cards, the straight chase, the Great Relay, rain for Varuna and Tourmaline, six Light as a build-around
+- [ ] Brian says what a card should say of a technology like Flashover (proposal in `DECISIONS.md`)
+- [ ] Brian plays one game with it: fun score
+
 ## Open galaxy 4, the page after watching Kelly play (Brian, 2026-12-29)
 Kickoff 37 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-kelly-page-notes/`. No rule changed.
 - [x] The eleven notes, each with a check that plays it
@@ -406,10 +412,18 @@ Kickoff 37 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-kelly-page-notes/`
 ## Kaya made Kelly's way (Brian, 2026-12-29)
 Kickoff in KellyNToast1 `prototypes/2026-12-29-kelly-way-spy/`. One figure, nothing paid.
 - [x] The tool in a cloud session, Kaya at full detail, her game copy, the page, the checks
-- [ ] Brian scores each figure 1 to 5 before showing the names
+- [x] Brian scored each figure: rogue 3.8, this Kaya 3.6, old Kaya 2.8
 
 ## Open galaxy 4, the frame rate late in the game, and the worlds found in this game (Brian, 2026-12-29)
 Kickoff 39 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-compendium-frame-rate/`. The page only, no rule changes.
 - [x] What a late picture costs, measured and mended, with a check that keeps it
 - [x] The list of this game's worlds, and the planet library beside the game
 - [ ] Brian or Kelly plays one game with it: look score for the list, and whether it is smooth after the Heart (`?debug` shows the frame rate)
+
+## The Registry, an operation in Seattle (`registry-operation.html`, Brian 2026-12-29)
+Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. The scored `registry-squad.html` stays as it is.
+- [x] Figures made again at full detail, heads of the right size
+- [x] Ten days in the city, three leads, the meeting, four nights, what carries over
+- [x] Moving together with one click, short enemy turns, sneaking that pays
+- [x] Carrying the fallen, three more kinds of opponent, close shots
+- [ ] Brian plays two operations: fun, look of the fight, look of the figures
