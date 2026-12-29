@@ -26,6 +26,7 @@ import { libraryCheck } from './library-check.mjs';
 import { movieCheck } from './movie-check.mjs';
 import { spiesCheck } from './spies-check.mjs';
 import { spyCheck } from './spy-check.mjs';
+import { registryCheck } from './registry-check.mjs';
 import { orbitCheck } from './orbit-check.mjs';
 import { partyCheck } from './party-check.mjs';
 import { actCheck } from './act-check.mjs';
@@ -959,6 +960,7 @@ if (want('library')) for (const [name, [opts]] of Object.entries(DEVICES)) if (!
 if (want('movie')) for (const [name, [opts]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await movieCheck({ browser, base, name: `${name}-movie`, opts, failures, summaries, OUT, loadMs: TARGET.loadMs });
 if (want('spies')) for (const [name, [opts]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await spiesCheck({ browser, base, name: `${name}-spies`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('spy')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => spyCheck({ browser, base, name: `${name}-spy`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
+if (want('registry')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => registryCheck({ browser, base, name: `${name}-registry`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
 if (want('space')) await Promise.all(Object.entries(DEVICES).filter(([name]) => !DEVICE || name === DEVICE).map(([name, [opts]]) => spaceCheck({ browser, base, name: `${name}-space`, opts, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART })));
 if (want('orbit')) for (const [name, [opts]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await orbitCheck({ browser, base, name: `${name}-orbit`, opts, failures, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('party')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await partyCheck({ browser, base, name: `${name}-party`, opts, touch, failures, summaries, log, OUT, loadMs: TARGET.loadMs });

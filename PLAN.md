@@ -298,6 +298,14 @@ Order *(my call)*: 3 first, since the rivals must learn the buildings as they wi
 - [x] S5 Brian, 2026-12-26: Sayo 4.7 (corridor) and 4.5 (lunge), Mikage 4.7 and 4.7, Nagi 3.8 and 3.6, Kaya 4.3, Fuyu 4.0. Sayo and Mikage usable "right out of the box"
 - [x] S6 Every distinct picture stored at full quality by character, `art-library/spies/`. No more spies for now
 
+## The Registry, one night as four games (`registry-night.html`, Brian 2026-12-28)
+Kickoff in KellyNToast1 `prototypes/2026-12-28-registry-minigames/`; content `prototypes/2026-12-28-registry-one-night/SHEET.md`.
+- [x] R1 All four games plain, playable from the first screen to the last
+- [x] R2 Reyes, Hollis, the terminal and the yard drawn; seven sounds
+- [x] R3 Quick check: each game can be won and lost, no gift makes one automatic; the page's own check plays whole nights by real clicks
+- [x] R4 A fresh player who had not seen the work, and the fixes it led to
+- [ ] R5 Brian plays it: fun, each game, the five questions of the kickoff
+
 ## Spy game, one week and one mission (`spy.html`, Brian 2026-12-26)
 - [x] W1 The rules of the week and four minigames, 200 scripted weeks of each way of spending
 - [x] W2 The whole loop by real clicks, briefing to last cable, laptop and phone
