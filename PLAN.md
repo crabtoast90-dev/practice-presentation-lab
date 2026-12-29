@@ -397,3 +397,9 @@ Kickoff 36 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-late-chase/`. Rule
 Kickoff 35 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-prize-gone/`. The page only, no rule changes.
 - [x] The stop, its switch, the check of 22 cases
 - [ ] Brian plays one game with it: fun score
+
+## Open galaxy 4, what came of watching Kelly play: rules and numbers (Brian, 2026-12-29)
+Kickoff 38 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-kelly-rules-notes/`. Rules number 8.
+- [x] Technology cards, the straight chase, the Great Relay, rain for Varuna and Tourmaline, six Light as a build-around
+- [ ] Brian says what a card should say of a technology like Flashover (proposal in `DECISIONS.md`)
+- [ ] Brian plays one game with it: fun score
