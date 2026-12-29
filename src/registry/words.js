@@ -32,22 +32,22 @@ export const GIFT = {
   hush: { name: 'Hush', use: 'The gift she touches stops working for a while.' }, breath: { name: 'Last Breath', use: 'The worse she is hurt, the harder she hits.' },
 };
 export const PREP = {
-  watch: { name: 'Watch Hollis', what: 'Two nights in a parked car outside her hotel.', gain: 'Learn two of her five gifts before you lend yours.', back: 'Two of her gifts, seen with our own eyes.' },
+  watch: { name: 'Watch Hollis', what: 'Two nights in a parked car outside her hotel.', gain: 'Lantern’s ace carries five gifts. Learn two of them before you lend yours.', back: 'Two of her gifts, seen with our own eyes.' },
   file: { name: 'Read his file', what: 'What burned, and what did not.', gain: 'Learn why Reyes holds out, and what Lantern is lying about.', back: 'The Registry moved him twice, then burned. His sister Ana vanished that night. Lantern says it has her. It does not: the woman in the photograph they gave him is somebody else.' },
   yard: { name: 'Walk the yard', what: 'By daylight, with a ticket to Bainbridge.', gain: 'Learn a second way across.', back: 'There is a walkway under the pier. It is slow and wet, and nobody lights it.' },
   fog: { name: 'Wait for the fog', what: 'One more night. The forecast is good. That is, bad.', gain: 'Lantern’s watchers see less far.', back: 'At one in the morning the end of the pier is a rumour. Their torches stop short.' },
 };
-export const BRIEF = ['Daniel Reyes works the night crossing. He sees ten seconds ahead, and he is on the list.', 'Lantern knows it too. Its people are watching the terminal, and its ace is in the city.', 'Send one of ours. Bring him home.'];
+export const BRIEF = ['Daniel Reyes works the night crossing. He sees ten seconds ahead, and he is on the list.', 'Lantern knows it too. Its people are watching the terminal, and its ace, Evelyn Hollis, is in the city.', 'Send one of ours. Bring him home.'];
 export const APPROACH = {
   unseen: { name: 'Unseen', from: 'From the water', how: 'The quay is dark and long. In the dark, eyes are slow.' }, face: { name: 'As someone else', from: 'By the front door', how: 'A crew jacket. They look and look away, until the jacket wears thin. Stand at a lit spot to belong again.' }, straight: { name: 'Straight through', from: 'By the vehicle gate', how: 'She takes them down as she comes, from any side. Bodies get found.' },
 };
 export const REACHED = { in: { clean: ['Nobody looked up', 'The crew room door closes behind her.'], seen: ['Inside, and not quietly', 'Somebody out there is describing her on a radio.'] }, alarm: ['The terminal is awake', 'She gets to the crew room with the bell ringing. Everything after this is harder.'] };
-export const NEWS = { noticed: 'He has seen her.', luck: 'He looks straight at her, and sneezes. Small Luck.', blown: 'The jacket has stopped working.', alarm: 'The alarm goes.', down: 'Down. Nobody heard.', cut: 'Quiet Cut. He is still standing. He does not know yet.', loud: 'Down, and somebody heard.', slipped: 'He turns round.', held: 'She tears loose. The whole hall heard it.', found: 'Somebody has found him.', pass: 'She has a crew pass.', radio: 'That was the man with the radio. They are slower without him.', coin: '', face: 'They nod to her. She is one of theirs.', lost: 'He has lost her.', grab: 'He has her by the arm.', in: '' };
+export const NEWS = { noticed: 'He has seen her.', luck: 'He looks straight at her, and sneezes. Small Luck.', blown: 'The jacket has stopped working.', alarm: 'Seen a second time. The alarm goes.', alarmslip: 'He turns round and shouts. The alarm goes.', panic: 'People get up and run.', down: 'Down. Nobody heard.', cut: 'Quiet Cut. He is still standing. He does not know yet.', loud: 'Down, and somebody heard.', slipped: 'He turns round.', held: 'She tears loose. The whole hall heard it.', found: 'Somebody has found him.', pass: 'She has a crew pass.', radio: 'That was the man with the radio. They are slower without him.', coin: '', face: 'They nod to her. She is one of theirs.', lost: 'He has lost her.', grab: 'He has her by the arm.', in: '' };
 
 export const WAY = { asylum: { name: 'A safe way out', short: 'Asylum' }, seduce: { name: 'Attention', short: 'Seduction' }, bargain: { name: 'A promise', short: 'A bargain' }, truth: { name: 'The truth', short: 'The truth' } };
 export const MOOD = ['Shut', 'Listening', 'Wavering', 'Ready'];
 export const LOOK = {
-  photo: { name: 'The photograph', says: 'Two children on a jetty. On the back, in pencil: Ana, 9. Dan, 14. The frame is worn where he holds it.' }, bag: { name: 'Under the desk', says: 'A bag, packed. There is dust on it. He has been ready to leave for a long time.' },
+  photo: { name: 'The photograph', says: 'Two children on a jetty. On the back, in pencil: Ana, 9. Dan, 14. The frame is worn where he holds it.' }, bag: { name: 'The bag', says: 'A bag, packed. There is dust on it. He has been ready to leave for a long time.' },
   mugs: { name: 'The shelf', says: 'Two mugs. One of them has never been used.' }, phone: { name: 'The telephone', says: 'Lantern’s telephone, listening. She turns it face down. He breathes out. He will hear her for longer.' },
 };
 export const HOLDS = {
@@ -76,7 +76,7 @@ export const GUESS = { who: ['They’re lying to you. I can’t say about what.'
 export const BELIEVED = 'He doesn’t argue. For a moment it is simply true.';
 export const HEARD = 'She listens to how he says “comfortable”. He has never believed it. He only stopped saying so.';
 export const ASK = { sayo: 'It’s time. Come with me.', mikage: 'Come with me, Daniel.', akane: 'Get your coat, Daniel.' };
-export const YES = { asylum: 'He pulls the bag from under the desk. It has been packed for two years.', seduce: '“One condition,” he says. “You keep calling me Daniel.”', bargain: '“You find her,” he says. “You, not the Registry.” He puts the photograph in his breast pocket.', truth: 'He picks up Lantern’s telephone, looks at it for about ten seconds, and drops it in the bin.' };
+export const YES = { asylum: 'He picks up the bag. It has been packed for two years.', seduce: '“One condition,” he says. “You keep calling me Daniel.”', bargain: '“You find her,” he says. “You, not the Registry.” He puts the photograph in his breast pocket.', truth: 'He picks up Lantern’s telephone, looks at it for about ten seconds, and drops it in the bin.' };
 export const NOTYET = ['“No.” He says it kindly. “Not on that.”', '“You’re asking too soon,” he says. “I’d know.”'];
 export const SHUT = 'He reaches for the telephone. Then headlights cross the ceiling, and nobody in the room is choosing any more. He comes because there is no other door. Not because of her.';
 

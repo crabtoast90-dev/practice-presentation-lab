@@ -22,7 +22,7 @@ export function route(ax, ay, bx, by, cost = null) {
 }
 export function begin(n, approach, r) {
   const m = mods(n), a = { dark: 1, mine: 1, press: 1, ...D.approach[approach] }, mine = SPIES[n.spy].approach === approach, [x, y] = D.start[approach];
-  const s = { n, m, r, approach, a, mine, t: 0, me: { x, y, a: 0, v: 0, run: false, path: [] }, cover: approach === 'face' ? 1 : 0, coins: D.coins, noticed: 0, downed: 0, over: null, ask: null, news: [], rings: [], luck: has(n, 'luck'), face: has(n, 'face') ? 1 : 0, faceT: 0, cuts: own(n) === 'cut' ? 2 : 0, radio: false, pass: false, passAt: r.pick(Object.entries(D.passes).filter(([k]) => k !== approach))[1], taking: 0, seeR: D.see * (prep(n, 'fog') ? D.fogPrep : 1), blend: 0,
+  const s = { n, m, r, approach, a, mine, t: 0, me: { x, y, a: 0, v: 0, run: false, path: [] }, cover: approach === 'face' ? 1 : 0, coins: D.coins, noticed: 0, downed: 0, over: null, ask: null, news: [], rings: [], luck: has(n, 'luck'), face: has(n, 'face') ? 1 : 0, faceT: 0, cuts: own(n) === 'cut' ? 2 : 0, radio: false, pass: false, passAt: r.pick(Object.values(D.passes).filter(([a, b]) => Math.hypot(a - x, b - y) > D.passFar)), taking: 0, seeR: D.see * (prep(n, 'fog') ? D.fogPrep : 1), blend: 0,
     ws: D.watchers.map((w, i) => ({ i, ...w, x: w.path[0][0], y: w.path[0][1], a: 0, k: 1 % w.path.length, wait: (i * .7) % 1.5, eye: 0, mode: 'patrol', way: [], marked: !w.plain || has(n, 'faces'), down: null })) };
   if (approach === 'straight') s.ws[0].path = [[3.5, 6], [3.5, 10.5]]; // the gate man stands further off
   if (prep(n, 'fog')) note(n, 'fog', 'reach'); return s;
@@ -35,8 +35,8 @@ export const dead = (s, w) => w.down !== null;
 export function sees(s, w, x = s.me.x, y = s.me.y) { const dx = x - w.x, dy = y - w.y, d = Math.hypot(dx, dy); if (dead(s, w) || d > s.seeR) return 0; let a = Math.abs(((Math.atan2(dy, dx) - w.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI); if (d > .8 && a > D.half) return 0; if (!clear(w.x, w.y, x, y)) return 0; return 1.2 - d / s.seeR; }
 function hear(s, x, y, reach, why) { for (const w of s.ws) if (!dead(s, w) && w.mode !== 'chase' && Math.hypot(w.x - x, w.y - y) < reach) { w.mode = 'look'; w.way = route(w.x, w.y, x, y).slice(0, why === 'coin' ? 99 : 4); w.wait = 2.4; w.at = [x, y]; } }
 function notice(s, w) {
-  w.eye = 0; if (s.luck) { s.luck = false; note(s.n, 'luck', 'used'); news(s, 'luck', { w }); w.mode = 'patrol'; w.away = 2.5; w.a += Math.PI; return; }
-  s.noticed++; expose(s.n, Math.round(D.notice * (s.radio ? .5 : 1)), 'noticed'); w.mode = 'chase'; w.lost = 0; w.last = [s.me.x, s.me.y]; w.way = []; s.cover = 0; s.faceT = 0; news(s, 'noticed', { w }); if (s.noticed >= D.alarm) { s.over = 'alarm'; news(s, 'alarm'); }
+  w.eye = 0; if (s.luck) { s.luck = false; note(s.n, 'luck', 'used'); news(s, 'luck', { w }); w.mode = 'patrol'; w.away = D.luckFor; w.a += Math.PI / 2; return; }
+  s.noticed++; expose(s.n, Math.round(D.notice * (s.radio ? .5 : 1)), 'noticed'); w.mode = 'chase'; w.lost = 0; w.last = [s.me.x, s.me.y]; w.way = []; s.cover = 0; s.faceT = 0; news(s, 'noticed', { w }); if (s.noticed >= D.alarm) { s.over = 'alarm'; news(s, s.ask0 === 'slip' ? 'alarmslip' : 'alarm'); }
 }
 // the nearest watcher she could take down now
 export function target(s) { let b = null; for (const w of s.ws) { if (dead(s, w) || w.stun > 0) continue; const d = Math.hypot(w.x - s.me.x, w.y - s.me.y); if (d < D.strike && clear(s.me.x, s.me.y, w.x, w.y) && (!b || d < b.d) && (w.marked || w.eye > .1 || d < 1.1)) b = { w, d }; } return b?.w ?? null; }
@@ -44,7 +44,7 @@ export const front = (s, w) => sees(s, w) > 0;
 export function strike(s) { const w = target(s); if (!w || s.ask) return false; const f = front(s, w); s.ask = { kind: 'strike', w, by: s.a.press * (s.approach === 'straight' && s.mine ? 1.15 : 1) * (f && s.approach !== 'straight' ? .7 : 1) }; return true; }
 export function answer(s, g) {
   const { kind, w } = s.ask, far = Math.hypot(w.x - s.me.x, w.y - s.me.y); s.ask = null; w.eye = 0;
-  if (g === 'miss') { if (kind === 'grab') { expose(s.n, D.grab, 'grab'); news(s, 'held', { w }); w.stun = 2.6; w.mode = 'look'; w.wait = 3; w.at = [w.x, w.y]; } else { news(s, 'slipped', { w }); w.stun = .9; notice(s, w); if (w.mode === 'chase') w.stun = .9; } s.cover = 0; return; }
+  if (g === 'miss') { if (kind === 'grab') { expose(s.n, D.grab, 'grab'); news(s, 'held', { w }); w.stun = 2.6; w.mode = 'look'; w.wait = 3; w.at = [w.x, w.y]; } else { news(s, 'slipped', { w }); w.stun = .9; s.ask0 = 'slip'; notice(s, w); s.ask0 = null; if (w.mode === 'chase') w.stun = .9; } s.cover = 0; return; }
   s.downed++; const cut = s.cuts > 0 && kind === 'strike' && g === 'clean'; if (cut) { s.cuts--; note(s.n, 'cut', 'reach'); }
   w.down = { t: s.t, cut, seen: cut }; w.mode = 'down'; if (w.carries && !s.pass) { s.pass = true; if (has(s.n, 'faces')) note(s.n, 'faces', 'pass'); news(s, 'pass', { w }); } if (w.radio) { s.radio = true; news(s, 'radio', { w }); if (has(s.n, 'faces')) note(s.n, 'faces', 'radio'); }
   if (g === 'close') { expose(s.n, D.loud, 'loud'); hear(s, w.x, w.y, 5, 'loud'); s.rings.push({ x: w.x, y: w.y, r: 5, t: s.t }); } news(s, cut ? 'cut' : g === 'clean' ? 'down' : 'loud', { w });

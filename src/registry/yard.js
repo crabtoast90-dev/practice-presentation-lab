@@ -34,7 +34,7 @@ export function sight(s, h, R = null) { // squares that this one lights up
   for (let f = 0; f <= n; f++) for (let l = -Math.ceil(f / (h.car ? 4 : 2)); l <= Math.ceil(f / (h.car ? 4 : 2)); l++) { const x = h.x + fx * f + (fx ? 0 : l), y = h.y + fy * f + (fy ? 0 : l); if (lane(x, y) && y < 10 && clear(h.x, h.y, x, y)) out.push([x, y]); } return out;
 }
 export const all = (s) => [...s.g.hs, s.g.car];
-export const knownTo = (s, h) => s.m.spot || s.aheadT > 0 || Math.abs(h.x - s.g.me[0]) + Math.abs(h.y - s.g.me[1]) <= D.known;
+export const knownTo = (s, h) => s.m.spot || s.aheadT > 0 || Math.abs(h.x - s.g.me[0]) + Math.abs(h.y - s.g.me[1]) <= (h.car ? D.knownCar : D.known);
 // how far she can go: every square within reach with its way there
 export function reach(s) {
   const { me } = s.g, blocked = new Set(all(s).filter((h) => !h.down).map((h) => key(h.x, h.y))), got = new Map([[key(...me), { c: 0, p: [] }]]), q = [me];
@@ -45,6 +45,9 @@ const heAfter = (s, p) => (p.length > 1 ? p[p.length - 2] : p.length ? s.g.me : 
 // what the lights cover now and after their next move, as far as she can know; then whether one move would be seen
 export function lights(s) { const now = new Set(), then = new Set(); for (const h of all(s)) { if (!knownTo(s, h) || h.down) continue; for (const [x, y] of sight(s, h)) now.add(key(x, y)); const o = s.g.free ? h : { ...h, ...next(s.g, h.mode === 'chase' && s.g.decoy ? { ...h, last: s.g.decoy.at } : h) }; for (const [x, y] of sight(s, o)) then.add(key(x, y)); } return { now, then }; }
 export function forecast(s, p, L = lights(s)) { const me = p.length ? p[p.length - 1] : s.g.me, he = heAfter(s, p), now = p.some((q) => L.now.has(key(...q))), then = L.then.has(key(...me)) || L.then.has(key(...he)); return { now, then, seen: now || then }; }
+// who it is that would see her on that way (what the picture points at when a way turns red)
+export function who(s, p) { const me = p.length ? p[p.length - 1] : s.g.me, he = heAfter(s, p), at = (l, [x, y]) => l.some(([a, b]) => a === x && b === y); return all(s).filter((h) => !h.down && knownTo(s, h) && (p.some((q) => at(sight(s, h), q)) || (() => { const o = s.g.free ? h : { ...h, ...next(s.g, h.mode === 'chase' && s.g.decoy ? { ...h, last: s.g.decoy.at } : h) }, l = sight(s, o); return at(l, me) || at(l, he); })())); }
+export const hears = (s, x, y) => s.g.hs.filter((h) => !h.down && h.mode !== 'chase' && Math.abs(h.x - x) + Math.abs(h.y - y) <= D.alarmEar);
 function spot(s, h) { for (const o of s.g.hs) if (!o.down && Math.abs(o.x - h.x) + Math.abs(o.y - h.y) < D.radio) { o.mode = 'chase'; o.last = [...s.g.me]; o.lost = 0; } } // one shout, and everyone near enough comes
 const say = (s, id, x = {}) => s.news.push({ id, ...x });
 // One turn. Returns what there is to show: her way, each hunter's way, who saw her, who holds her.
@@ -72,7 +75,7 @@ export const canBack = (s) => s.can.ten && !!s.back;
 export function back(s) { if (!canBack(s)) return false; s.can.ten = false; s.g = s.back; s.back = null; const d = s.n.exposure - s.backExposure; if (d > 0) expose(s.n, -d, 'ten'); s.over = null; note(s.n, 'ten', 'used'); return true; }
 // what else she can do before she moves
 export function cars(s) { const [x, y] = s.g.me, o = []; for (let b = 0; b < H; b++) for (let a = 0; a < W; a++) if (tile(a, b) === 'C' && Math.abs(a - x) + Math.abs(b - y) <= D.alarmReach) o.push([a, b]); return o; }
-export function alarm(s, x, y) { if (!s.can.alarm || !cars(s).some(([a, b]) => a === x && b === y)) return false; s.can.alarm--; s.g.alarms.push({ x, y, t: D.alarmFor + 1 }); for (const h of s.g.hs) if (!h.down && h.mode !== 'chase' && Math.abs(h.x - x) + Math.abs(h.y - y) <= D.alarmEar) { h.mode = 'alarm'; h.last = near([x, y]); h.lost = D.alarmFor; } return true; }
+export function alarm(s, x, y) { if (!s.can.alarm || !cars(s).some(([a, b]) => a === x && b === y)) return false; s.can.alarm--; s.g.alarms.push({ x, y, t: D.alarmFor + 1 }); for (const h of hears(s, x, y)) { h.mode = 'alarm'; h.last = near([x, y]); h.lost = D.alarmFor; } return true; }
 export function targets(s) { if (!s.can.shot) return []; const [x, y] = s.g.me; if (y >= 10) return []; const line = s.n.spy === 'mikage'; return s.g.hs.filter((h) => !h.down && (line ? (h.x === x || h.y === y) && clear(x, y, h.x, h.y) && Math.abs(h.x - x) + Math.abs(h.y - y) <= D.shotReach : Math.abs(h.x - x) + Math.abs(h.y - y) <= 2 && clear(x, y, h.x, h.y))); }
 export function shoot(s, i) { const t = targets(s).find((h) => h.i === i); if (!t) return false; s.can.shot--; const hit = s.n.spy === 'akane' ? targetsNear(s) : [t]; for (const h of [t, ...hit]) { h.down = s.n.spy === 'mikage' ? D.shotDown : 99; h.mode = 'patrol'; } if (s.n.spy === 'mikage') note(s.n, 'steady', 'yard'); if (s.n.spy === 'akane') { for (const h of s.g.hs) if (!h.down && Math.abs(h.x - t.x) + Math.abs(h.y - t.y) <= 5) { h.mode = 'alarm'; h.last = [t.x, t.y]; h.lost = 2; } } return true; }
 const targetsNear = (s) => s.g.hs.filter((h) => !h.down && Math.abs(h.x - s.g.me[0]) + Math.abs(h.y - s.g.me[1]) <= 2);

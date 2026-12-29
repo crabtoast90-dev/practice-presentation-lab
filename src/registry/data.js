@@ -52,9 +52,9 @@ export const REACH = {
   ],
   lamps: [[7.5, 1.6, 3], [15, 4.6, 3], [19, 1.8, 2.6], [8, 7.5, 3.2], [13.5, 10.4, 3], [18, 7.5, 3], [23.5, 5.6, 3], [25, 9.9, 2.6], [24, 2, 3.4], [3, 8.5, 2.6], [11.5, 12.2, 2.4], [23.5, 12.2, 2.4]],
   start: { unseen: [2.5, 14.4], face: [2.5, 8.5], straight: [2.5, 2.5] },
-  passes: { straight: [18.5, 1.6], face: [7, 10.4], unseen: [25.4, 14.4] }, passFor: 1.1, // where the crew pass may hang; never in the part she comes in by
+  passes: { straight: [18.5, 1.6], face: [7, 10.4], unseen: [25.4, 14.4], hall: [18.4, 10.4] }, passFar: 11, passFor: 1.1, // where the crew pass may hang; never near where she comes in
   walk: 2.1, run: 3.7, noise: 4.2, body: .3,
-  see: 6, half: .56, fill: 3.1, near: 1.5, fade: .4, dark: .5, // how fast an eye fills up; in the dark at this share
+  luckFor: .9, see: 6, half: .56, fill: 3.1, near: 1.5, fade: .4, dark: .5, // how fast an eye fills up; in the dark at this share
   fogPrep: .78, chase: 3.3, stroll: 1.25, lose: 3.2, strike: 1.25, coins: 2, coinEar: 6.5,
   notice: 12, grab: 14, loud: 5, found: 6, alarm: 2, // exposure for each; noticed this many times, the terminal is on alarm
   cover: { drain: .5, near: 1.6, rest: .3, run: 2.5 }, spots: [[10.5, 7.4], [18.8, 9.5], [6.6, 10.4], [25.6, 6.6], [14.5, 10.5]],
@@ -108,7 +108,7 @@ export const YARD = {
     '========.========..',
   ],
   gate: [[0, 10], [17, 10]], under: 2,
-  steps: 4, unwilling: 3, clock: 13, perExposure: 25, see: 5, fogSee: 4, walk: 2, chase: 5, carWalk: 4, carSee: 6, known: 7,
+  steps: 4, unwilling: 3, clock: 13, perExposure: 25, see: 5, fogSee: 4, walk: 2, chase: 5, carWalk: 4, carSee: 6, known: 11, knownCar: 14,
   radio: 12, grips: 2, seen: 8, seenClock: 1, shotReach: 7, shotDown: 3, grab: 10, alarms: 2, alarmReach: 4, alarmEar: 7, alarmFor: 2, down: 4, lost: 3, decoyFor: 3, aheadFor: 5,
   hunters: [
     { loop: [[7, 0], [7, 3], [3, 3], [3, 0]] },

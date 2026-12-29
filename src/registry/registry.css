@@ -84,3 +84,13 @@ body:is([data-screen=reach], [data-screen=yard], [data-screen=hollis]) { overflo
 }
 @media (max-height: 620px) and (min-aspect-ratio: 1) { :root { --topbar: 46px; } body { font-size: 15.5px; } .num { display: none; } .side { gap: 10px; padding-top: 14px; } .choose { grid-template-rows: auto minmax(250px, 1fr) 50px; padding: 12px var(--pad); gap: 8px; } .plate { padding: 40px 12px 10px; } .plate > b { font-size: 34px; } .plate .best { display: none; } .hand { min-height: 84px; } .tell { font-size: 17px; } .what { font-size: 30px; } .act { padding: 4px 12px; } .line { font-size: 21px; } .talk { gap: 7px; padding-top: 8px; } .say { padding: 5px 12px; min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { #bg img, .dot i { animation: none !important; } .screen { animation: none; } }
+
+/* after a fresh player's notes: bright buttons stay readable under the mouse, her bar is off her face, one line tells what a gift does all night */
+.b.ready:hover:not(:disabled), .b.act.on:hover:not(:disabled) { background: #ffe9c4; color: #1a1208; } .b.ready:hover small, .b.act.on:hover small { color: #59421f; }
+button.lend .all { display: none; } .lend .info { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; min-height: 28px; font-size: 16.5px; } .lend .info b { font: 600 22px/1.2 Antonio; } .lend .info u { color: var(--warm); } .lend .info em { color: var(--soft); }
+.eve em { font-size: 15px; color: var(--good); } .hp u + em { position: absolute; top: 15px; translate: -50% 0; font-size: 13px; color: var(--ink); text-shadow: 0 1px 4px #000; } .hearts .edge { color: var(--force); font-weight: 600; margin-right: 14px; }
+.gifts .ask { margin-left: auto; } .kept { position: sticky; bottom: 0; background: #070c12; margin: 0 calc(-1 * var(--pad)); padding: 10px var(--pad); border-top: 1px solid var(--line); }
+@media (min-width: 761px) { .hp { left: var(--pad); transform: none; width: min(330px, 28vw); } }
+@media (max-width: 760px) { button.lend.on .all { display: block; } .lend .info { display: none; } }
+.hollis.screen:not(.waiting) .circle { visibility: hidden; }
+@media (max-width: 760px) { .kept { position: static; background: none; border: 0; } }
