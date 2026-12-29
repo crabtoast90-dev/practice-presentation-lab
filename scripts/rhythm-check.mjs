@@ -77,5 +77,5 @@ export async function rhythmCheck({ browser, base, name, opts, touch, failures, 
     await page.evaluate(() => { localStorage.clear(); }); await open(''); await hit(`#pickFight [data-v=${id}]`); await page.waitForFunction((id) => window.__game.state().fightId === id && document.querySelector(`#pickFight [data-v=${id}][aria-pressed=true]`), id); const t1 = Date.now(); await hit('#skip'); await page.waitForFunction(() => window.__game.state().phase === 'play', null, { timeout: 60000 }); const wait = Date.now() - t1; if (wait > loadMs) fail(`fight ${id}'s song took ${wait} ms to load`);
   const r2 = await listen(), w2 = graded(r2, `fight ${id}`); summaries.push(`[${name}] fight ${id} starts ${(wait / 1000).toFixed(1)} s after Fight is pressed; its presses graded within ${Math.max(...r2.late.map(Math.abs)).toFixed(0)} ms, sound at most ${w2.toFixed(0)} ms after a press`);
   }
-  await open(''); if ((await S()).fightId !== 'three') fail('the page forgot which fight was picked'); await ctx.close();
+  await open(''); if ((await S()).fightId !== 'four') fail('the page forgot which fight was picked'); await ctx.close();
 }
