@@ -352,3 +352,10 @@ Kickoff 34 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-nightly-stats/`. N
 - [x] Section four, the callings, and the fair test (`--callings=200`).
 - [x] The night on GitHub's machines, started by a push to `nightly-request`; one full night on main.
 - [ ] Switch the scheduled task over to it (the design room).
+
+## Suno against our music generators (Brian, 2026-12-28)
+Record in KellyNToast1 `prototypes/2026-12-28-suno-music/`. SHARED: `scripts/check.mjs`.
+- [x] Three prompts for Suno; Brian ran each twice and downloaded twelve songs unheard
+- [x] Blind page `suno-listen.html`: seven battle and seven menu loops, same loudness, shuffled, key hidden
+- [x] Four Suno songs for the rhythm fight measured; the steady one charted as fight four
+- [ ] Brian's scores: every blind track, then fun for the rhythm fight on the new song

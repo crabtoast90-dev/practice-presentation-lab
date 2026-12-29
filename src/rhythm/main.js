@@ -1,15 +1,16 @@
 // Rhythm fight page: reads the presses, asks the rules what they did, and tells the sound and the picture. The song never waits for anyone.
-// Hooks: ?test (silent; the clock moves only on window.__game.advance(ms)), ?layout=split|under, ?stats=even|over, ?level=easy|medium|hard, ?auto=0.9 (a made-up player hits that share), ?seed=N, ?fight=one|two|three, ?party=striker,marksman,guardian,spark or ?party=none (no jobs, as first scored), ?debug (fps)
+// Hooks: ?test (silent; the clock moves only on window.__game.advance(ms)), ?layout=split|under, ?stats=even|over, ?level=easy|medium|hard, ?auto=0.9 (a made-up player hits that share), ?seed=N, ?fight=one|two|three|four, ?party=striker,marksman,guardian,spark or ?party=none (no jobs, as first scored), ?debug (fps)
 import { FIGHTS, LOOK, cast } from './data.js';
 import CHART1 from './chart.json';
 import CHART2 from './chart2.json';
 import CHART3 from './chart3.json';
+import CHART4 from './chart4.json';
 import { barsLeft, createFight, makeNotes, judge, note, stray, drop, resting, buildAcc, meter, tierOf, accuracy, player, rng } from './sim.js';
 import { createAudio } from './audio.js';
 import { createView } from './view.js';
 import { portrait } from './units.js';
 const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search), TEST = Q.has('test'), pick = (x, ok, d) => (ok.includes(x) ? x : d);
-const CHARTS = { one: CHART1, two: CHART2, three: CHART3 }, JOBS = FIGHTS.one.jobs, JOB_IDS = ['striker', 'marksman', 'guardian', 'spark'], store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { /* private window */ } return null; };
+const CHARTS = { one: CHART1, two: CHART2, three: CHART3, four: CHART4 }, JOBS = FIGHTS.one.jobs, JOB_IDS = ['striker', 'marksman', 'guardian', 'spark'], store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { /* private window */ } return null; };
 const readParty = (s) => { if (s === 'none') return null; const p = (s || '').split(','); return p.length === 4 && p.every((j) => JOB_IDS.includes(j)) ? p : undefined; };
 let fid = pick(Q.get('fight'), Object.keys(FIGHTS), pick(TEST ? null : store('rhythm-fight'), Object.keys(FIGHTS), 'one')), jobs = readParty(Q.get('party')) ?? (Q.get('party') === 'none' ? null : (TEST ? undefined : readParty(store('rhythm-party'))) ?? (!TEST && store('rhythm-party') === 'none' ? null : [...JOBS.list]));
 let D = cast(FIGHTS[fid], jobs), lastJobs = jobs || [...JOBS.list];

@@ -1,0 +1,76 @@
+{
+ "battle": [
+  {
+   "src": "audio/suno/raw/battle-1.mp3",
+   "from": 9.845,
+   "to": 67.033
+  },
+  {
+   "src": "audio/suno/lyria/battle-lyria35-1.mp3",
+   "from": 17.369,
+   "to": 77.369
+  },
+  {
+   "src": "audio/suno/raw/battle-2.mp3",
+   "from": 16.068,
+   "to": 76.071
+  },
+  {
+   "src": "audio/suno/lyria/battle-lyria35-2.mp3",
+   "from": 21.107,
+   "to": 79.395
+  },
+  {
+   "src": "audio/suno/raw/battle-3.mp3",
+   "from": 22.152,
+   "to": 82.169
+  },
+  {
+   "src": "audio/music-raw/battle-minimax-2.mp3",
+   "from": 26.355,
+   "to": 85.628
+  },
+  {
+   "src": "audio/suno/raw/battle-4.mp3",
+   "from": 18.112,
+   "to": 77.48
+  }
+ ],
+ "menu": [
+  {
+   "src": "audio/suno/lyria/menu-lyria35-1.mp3",
+   "from": 14.745,
+   "to": 38.754
+  },
+  {
+   "src": "audio/suno/raw/menu-1.mp3",
+   "from": 8.963,
+   "to": 33.02
+  },
+  {
+   "src": "audio/suno/lyria/menu-lyria35-2.mp3",
+   "from": 15.116,
+   "to": 39.115
+  },
+  {
+   "src": "audio/suno/raw/menu-2.mp3",
+   "from": 19.203,
+   "to": 43.195
+  },
+  {
+   "src": "audio/music-raw/menu-lyria-1.mp3",
+   "from": 3.39,
+   "to": 27.385
+  },
+  {
+   "src": "audio/suno/raw/menu-3.mp3",
+   "from": 6.594,
+   "to": 30.834
+  },
+  {
+   "src": "audio/suno/raw/menu-4.mp3",
+   "from": 19.249,
+   "to": 43.245
+  }
+ ]
+}

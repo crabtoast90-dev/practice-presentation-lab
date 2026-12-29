@@ -963,3 +963,13 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - **Measured, 200 games for each setting before and after** (`scripts/galaxy4-worlds.mjs`): year 78, the strongest system over the middle one, typical game: equals 21.5 to 22.2 times on Standard, 24.9 to 20.7 on Large; with the strong player against Fierce 45.4 to 31.3 and 26.6 to 33.1; no difference is larger than chance upwards. Different worlds met in ten Large games: rare 21 to 33, legendary 15 to 21. The first twenty years as before.
 - **What this does not promise:** put together by hand from all worlds, the strongest six planets are 11% stronger than before (`galaxy4-peak.mjs`: 5,512 to 6,127, with Celestine). From 26 worlds as a game offers them the usual best is not stronger. Before and after, about a third to half of the games end above his 30 times.
 - **Prestige:** systems with four or more Prestige worlds in year 60 win 15% to 23% on Standard and 18% to 23% on Large among equals. That is a hint, not proof (smaller than chance); their Prestige itself is up 15% on Large, which is more than chance.
+
+## Suno against our music generators (Brian's kickoff, 2026-12-28)
+
+- **All calls below are Claude's** *(my calls)*:
+  - Battle loops are 57 to 60 seconds, menu loops 24, each a whole number of bars, because the tempos differ. Menu is short because the Dec 21 winner is only 35 seconds long. Every loop is cut anew from its full file by the same tool, also the old winners.
+  - Loop ends were moved by up to 51 ms so that the beat carries on across the seam (within 6 ms, measured).
+  - No battle sounds under the music this time, unlike `battle.html?listen`, so that only the music is judged. Old scores were given with battle sounds.
+  - The rhythm fight's new song is Suno's fourth take: 143.0 beats a minute from start to end. The other three speed up by 2 to 5 beats a minute and were not charted.
+  - It has five drops, not the four asked for; all five are used. The first eight bars are its orchestral opening and carry few notes.
+  - Boss and backdrop cost nothing: the roguelike's Hollow King in cold colours, and its castle gate in blue moonlight. He is called Halvard.

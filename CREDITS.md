@@ -68,3 +68,4 @@ Every tool, model and asset, with source and license.
   - https://fal.ai/models/google/nano-banana-3/edit showed the labels "Inference", "Commercial use", "Partner", "Schema" (and `licenseType: "commercial"` in the page's own data).
   - https://fal.ai/models/minimax/h3-max-turbo/image-to-video showed the labels "Inference", "Commercial use", "Schema" (and `licenseType: "commercial"` in the page's own data).
 - 2026-12-28, open galaxy, nightly statistics: played on **GitHub Actions**, standard machines, free for a public repository. No model, no art.
+- 2026-12-28, blind music test (`suno-listen.html`) and the rhythm fight's fourth song: **Suno v6.1** (songs made by Brian on suno.com with a Pro plan), **Lyria 3.5** (Google, through fal), and the Dec 21 takes by **MiniMax Music 2.6** and **Lyria 3 Pro**. Fight four's boss and backdrop are recoloured from the roguelike's own pictures by our code.

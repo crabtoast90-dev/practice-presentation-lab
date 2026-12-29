@@ -99,6 +99,20 @@ const three = {
   rules: { bossBar: 1.2 }, jobs: { rules: { bossBar: 1.235, bossHit: 1.17, hits: 0.82, weak: 2.1 } },
   view: { bg: ['rhythm/shrine.webp'], heat: '255,90,60', ember: '#FFB36B', payIn: 440, bigBlows: [[462, [1, 3]], [923, [0, 2]], [1385, [1, 3]], [1846, [0, 1, 2, 3]]], backAt: [420, 620, 2040], bigWinMs: 4700 }, sound: { drumRate: 0.841 },
 };
+// ---- fight four (2026-12-28): the first song made with Suno. 143 beats a minute, five drops, a fallen hero at a castle gate in the snow
+const four = {
+  id: 'four', name: 'Fight four', title: 'Tragic and defiant', beatMs: 60000 / 143, barMs: 240000 / 143,
+  song: {
+    raw: 'audio/suno/raw/rhythm-4.mp3', notes: 'src/rhythm/notes4.json', chartFile: 'src/rhythm/chart4.json', key: [0, 3, 7, 2, 5, 8, 10, 11], kickHz: 49, notesFrom: 0, // C minor, with the raised seventh
+    file: 'rhythm/song4.mp3', firstBeat: 0.39, fromBar: 0, toBar: 81, endBars: 2,
+    stages: [{ from: 0, build: 4, drop: 8 }, { from: 10, build: 20, drop: 24 }, { from: 26, build: 38, drop: 42 }, { from: 44, build: 59, drop: 63 }, { from: 65, build: 68, drop: 72 }], lifts: [32, 54],
+    lead: 2700,
+  },
+  chart: { groove: [4, 5, 5.5, 5.5, 6], build: [[4, 5, 6, 5], [6, 7, 8, 7], [6, 8, 9, 8], [7, 8, 9, 8], [7, 9, 10, 9]], lastBeforeDrop: 1.5, sameLaneMs: 400, levels: [0.5, 0.75], sixteenths: true, fixedRest: true },
+  boss: { name: 'Halvard', tip: 'He was a hero once, and his sword still falls hard. Guardians do well here.', kind: 'knight', drawn: 'fallen', pronoun: 'He', zoom: 3.5, shot: { from: [-90, -170], color: '#9FDCFF', core: '#F4FCFF', sound: 'fire' }, body: [[-20, -170], [-50, -120], [20, -110], [-10, -225], [35, -165], [-35, -65]] },
+  rules: { bossBar: 1.205 }, jobs: { rules: { bossBar: 1.22, bossHit: 1.25, hits: 1.12 } },
+  view: { bg: ['rhythm/snowgate.webp'], heat: '120,175,255', ember: '#DDEEFF', payIn: 440, bigBlows: [[420, [1, 3]], [839, [0, 2]], [1259, [1, 3]], [1678, [0, 1, 2, 3]]], backAt: [420, 620, 1860], bigWinMs: 4500 },
+};
 const merge = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = v && typeof v === 'object' && !Array.isArray(v) && a[k] && !Array.isArray(a[k]) ? merge(a[k], v) : v; return o; };
 // each job's figure: the two drawn heroes in the four colourings of the first test, so one of each looks the way that fight did
 export const LOOK = {
@@ -106,5 +120,5 @@ export const LOOK = {
   marksman: { kind: 'mage', color: '#6FE59A', coat: 150, cape: 50, hair: null }, striker: { kind: 'sword', color: '#FFB347', coat: 24, cape: 178, hair: null },
 };
 export const cast = (fight, jobs) => (jobs ? { ...fight, party: jobs.map((job, i) => ({ name: `${fight.jobs[job].name} ${i + 1}`, job, ...LOOK[job] })) } : fight); // the same fight with this party in its lanes
-export const RHYTHM = BASE, FIGHTS = { one: BASE, two: merge(BASE, two), three: merge(BASE, three) };
+export const RHYTHM = BASE, FIGHTS = { one: BASE, two: merge(BASE, two), three: merge(BASE, three), four: merge(BASE, four) };
 export const barMsFrom = (D, bar) => (bar - D.song.fromBar) * D.barMs; // a bar of the song as ms on the fight's timeline
