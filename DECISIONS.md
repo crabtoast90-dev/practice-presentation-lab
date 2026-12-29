@@ -1183,3 +1183,8 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - *(my call)* Imani was given a body of her own after the first fresh player took her for "a man in a cap".
 - *(my call)* The second night has two more of Lantern's people whom nobody could thin out, because the second fresh player found it "far too easy".
 - *(my call)* "All together" never walks anybody into sight: it stops one step earlier. If it would use up nearly half of the time before a fallen watcher is missed, it says so and asks for a second click.
+
+## Debug panel in the open galaxy (Brian, 2026-12-29)
+- Brian: a debug hotkey for testing, to come out before the game ships. Brian: once the Heart is taken, the map no longer says the gate is open.
+- The key under Escape, on a laptop; `?debug` in the address on a phone *(my call)*. It opens over anything, does not stop the years, and writes down errors and slow moments also while it is shut *(my call)*.
+- `SHIPPING.md` is the list of what comes out before a release *(my call)*.

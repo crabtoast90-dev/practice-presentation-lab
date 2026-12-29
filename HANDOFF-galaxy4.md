@@ -191,4 +191,8 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **The list, `src/galaxy4/found.js`:** what was revealed is `stats.seen`, kept with the game. `openFound`, `showWorld` in `main.js`; the ring is that of Show on map (`rings.here`). Opened by Worlds or W. The planet you began with is never revealed, so it is not in the list but named above it.
 - **The library** opens in a page of its own beside the game (`?from=game`); "Back to your game" closes it. The game is saved first all the same.
 - **Check:** `--part=draw` and `--part=found`.
-- **Seen and left alone:** after the Heart is taken and another planet left in its place, the map goes on showing "Gate open to you" and the white ring there (years 74 and 87 of Kelly's game).
+
+## Debug panel, and the gate goes with the Heart (Dec 29, 2026)
+- **Panel:** `src/galaxy4/debug.js`, key ` or `?debug`. Its first line says where the trouble is: no graphics card, the game's own work, something outside the game, or a game that has stopped. It has a clock of its own, so it still speaks when the game's loop has died. **To be removed before shipping: `SHIPPING.md`.**
+- **Gate:** `view.js` shows it only while the Heart itself lies there (`n.world === R.HEART`). In the rules `n.gate` stays set after the Heart is taken, and rivals still read it (`wits.js`, `gate`): they are less ready to fly to the planet left there. Not changed, because it changes how rivals play and raises the number of the rules.
+- **Check:** `--part=debug`.
