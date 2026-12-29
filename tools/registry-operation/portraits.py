@@ -1,0 +1,24 @@
+# Words for the few new pictures of the operation: Imani, Teddy, the next ace.   python3 -I tools/registry-operation/portraits.py imani,teddy,voss > jobs.json ; then gen.py jobs.json
+# The style is the Registry night's own (tools/registry-night/prompts.py), so they sit beside Reyes and Hollis. Edits send our own earlier picture.
+import json, re, sys
+src = open('tools/registry-night/prompts.py').read(); ns = {}; exec(compile(src.split('T = {')[0], 'p', 'exec'), ns); STYLE, ONE = ns['STYLE'], ns['ONE']
+IMANI = "CHARACTER: Imani Okoro, a clearly adult woman of 31, a night medic: deep brown skin, black hair in short neat twists tied back, tired and very direct dark eyes, a strong calm face, dark teal medic's scrubs under an unzipped navy work fleece, a plain watch on the inside of her wrist, a stethoscope in the pocket. Capable, warm underneath, short of sleep, striking. "
+TEDDY = "CHARACTER: Teddy Marsh, a clearly adult man of 23: light brown skin, tousled dark hair, a day of stubble along a sharp jaw, quick amused hazel eyes, a dark green canvas work jacket with the sleeves pushed up over a faded black shirt, strong steady hands. Easy-going, a little cocky, good-looking. "
+VOSS = "CHARACTER: Katherine Voss, a clearly adult woman of about 45, once an army marksman: lean, upright, tall, pale olive skin, black hair with one grey streak pulled into a tight low knot, narrow very still dark eyes, a thin old scar across the chin, a plain dark grey field coat closed to the throat, black gloves. Cold, patient, exact. "
+T = {
+ 'imani': STYLE + ONE + IMANI + "MOMENT: ten past four in the morning in a small medical supply cupboard, seen from the waist up in the RIGHT HALF of the picture. She leans back against the shelves with her arms folded, looking straight at the viewer: guarded, tired, no smile. THE ROOM has three things that can be seen clearly, each apart from the others: on the wall at the upper LEFT a white board with rows of small unreadable marker strokes; pinned on the shelf edge at the far RIGHT a folded letter; on the counter at the bottom middle a small black two-way radio. White boxes and folded cloth on the shelves. One small amber lamp on the counter at the left, cold blue light through the crack of the door.",
+ 'teddy': STYLE + ONE + TEDDY + "MOMENT: after closing time in an empty old pool hall, seen from the waist up in the RIGHT HALF of the picture. He leans both hands on the edge of a pool table with a cue held loosely in one hand, looking up at the viewer from under his hair: doubtful, one eyebrow up. THE ROOM has three things that can be seen clearly, each apart from the others: a tall window at the LEFT with a parked dark car outside in the fog; a small slate board with a few chalk strokes on the wall at the far upper RIGHT; the dark blue-grey cloth of the table with one white ball and three dark balls at the bottom middle. One low amber lamp above the table.",
+ 'voss': STYLE + ONE + VOSS + "SETTING: the edge of a wooden ferry pier at night in thick fog, one amber lamp far behind, wet planks, black water. MOMENT: she stands from the waist up slightly right of the middle, turned three quarters, a long dark rifle held low and easy across her body, watching the viewer without any expression. Her face is clear and well lit.",
+}
+KEEP = "The attached picture is the picture to edit. Keep the very same person, clothes, room, objects, light, framing and art style. "
+E = {
+ 'imani-warm': ('imani', KEEP + "Redraw only her face, the tilt of her head and her arms. NEW EXPRESSION, clear enough to read in a small picture: she has unfolded her arms, one hand on the shelf; a small tired real smile she did not plan, eyes on the viewer, warm."),
+ 'imani-hurt': ('imani', KEEP + "Redraw only her face and the tilt of her head. NEW EXPRESSION, clear enough to read in a small picture: closed and cold, jaw set, chin up, eyes hard on the viewer, about to end the conversation."),
+ 'teddy-warm': ('teddy', KEEP + "Redraw only his face, the tilt of his head and his hands. NEW EXPRESSION, clear enough to read in a small picture: an open surprised grin, eyes bright on the viewer, the cue forgotten in his hand."),
+ 'teddy-hurt': ('teddy', KEEP + "Redraw only his face and the tilt of his head. NEW EXPRESSION, clear enough to read in a small picture: the smile is gone, jaw tight, he looks at the viewer sideways, wary and a little frightened."),
+}
+def job(n):
+    inp = dict(prompt=T[n] if n in T else E[n][1], image_size=dict(width=2560, height=1440), quality='xhigh', reasoning_effort='high', output_format='png')
+    if n in E: inp['image_urls'] = [f'file:hero/registry-operation/{E[n][0]}.png']
+    return dict(ep='openai/gpt-image-2.6/sunburst/' + ('edit' if n in E else 'text-to-image'), input=inp, out=f'hero/registry-operation/{n}', note=f'picture, {n}', max=.2)
+print(json.dumps([job(n) for n in sys.argv[1].split(',')]))

@@ -1727,6 +1727,15 @@ date | service | what | credits | running credits
 2026-12-29 | fal | The Registry, minigames, call 25: sound blade (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.15 · fal ~$182.09
 2026-12-29 | fal | The Registry, minigames, call 26: sound carhorn (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $2.15 · fal ~$182.09
 2026-12-29 | fal | The Registry, minigames, call 27: sound gift (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.15 · fal ~$182.09
+2026-12-29 | fal | Registry operation, call 1: kaya, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $0.65 of $20
+2026-12-29 | fal | Registry operation, call 2: kaya, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $1.30 of $20
+2026-12-29 | fal | Registry operation, call 3: picture, teddy (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this build $1.40 of $20
+2026-12-29 | fal | Registry operation, call 4: picture, voss (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this build $1.50 of $20
+2026-12-29 | fal | Registry operation, call 5: picture, imani (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this build $1.60 of $20
+2026-12-29 | fal | Registry operation, call 6: picture, imani-hurt (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $1.71 of $20
+2026-12-29 | fal | Registry operation, call 7: picture, teddy-hurt (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $1.82 of $20
+2026-12-29 | fal | Registry operation, call 8: picture, imani-warm (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $1.93 of $20
+2026-12-29 | fal | Registry operation, call 9: picture, teddy-warm (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $2.04 of $20
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 

@@ -53,7 +53,7 @@ export const VAN_EAST = [[21, 13], [22, 13], [23, 13], [24, 13], [22, 12], [23, 
 export const HOLLIS_AT = [[24, 12], [24, 2], [15, 12], [28, 6]];
 const FLOOR = ',._=D';
 // a yard full of cars, when the harbour clerk has held the ferry: more low cover, nothing taller
-export const CARS = [[15, 2], [16, 2], [19, 2], [20, 2], [14, 6], [15, 6], [20, 6], [21, 6], [19, 10], [20, 10], [15, 11], [16, 13]].slice(0, 11);
+export const CARS = [[15, 2], [16, 2], [19, 2], [20, 2], [14, 6], [15, 6], [20, 6], [21, 6], [19, 10], [20, 10]];
 let more = new Set(); export const park = (on) => { more = new Set(on ? CARS.map(([x, y]) => y * 64 + x) : []); };
 export const tile = (x, y) => (more.size && more.has(y * 64 + x) ? 'c' : ROWS[y]?.[x] ?? ' ');
 export const floor = (c) => FLOOR.includes(c);

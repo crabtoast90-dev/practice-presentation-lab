@@ -2,6 +2,11 @@
 
 **Started 2026-12-29 11:48 UTC; ten hours at most, so everything is in by 21:45 UTC.** Kickoff and design: KellyNToast1 `prototypes/2026-12-29-registry-operation/` (`KICKOFF.md`, `SHEET.md`). Re-read both after a memory compression, then this page, then carry on. Compression is not a reason to stop.
 
+## Where it stands
+- 2026-12-29 12:21 UTC: **step 2 is live**: the city plain, all three meetings, all four nights, the last page. Every kind of night plays to its end by itself on the page (`scripts/registry-operation-nights.mjs`). Figures are still the old ones; Kaya is being remade.
+- How to look: `node scripts/registry-operation-page.mjs steps.txt outdir` runs lines of script on the page and takes a picture after each (`W`, `H`, `PORT` in the environment); `node scripts/registry-operation-nights.mjs outdir extract:reyes:sneak back:sayo:loud:4:full` plays whole nights.
+- Check: `npm run check -- --only=registry-operation` (add `--no-build --part=city|night|whole`).
+
 ## The question (Brian)
 With clean figures, a loop that leads into the mission, and a fight that is less work to play: is this something he would play again?
 

@@ -14,7 +14,7 @@ function mesh(I, b) {
 }
 export function loadMade(name, from = null) {
   return (WAIT[name] ??= (async () => {
-    const L = from ? {} : await (list ??= json(NEW + 'list.json').catch(() => ({}))), mine = L[name], base = (from ?? (mine ? NEW : OLD)) + name; // `from`: another folder, for the workbench
+    const L = from ? {} : await (list ??= json(NEW + 'list.json').catch(() => ({}))), mine = L[name], base = (from ?? (mine ? NEW : OLD)) + name.split(':').at(-1); // `from`: another folder, for the workbench; there 'old:kaya' is kaya's file under another name
     const [I, b, map, nor, FI, fb] = await Promise.all([json(base + '.json'), bytes(base + '.bin'), tex(base + '.webp', true), mine ? tex(base + '-n.webp', false) : null, mine ? json(base + '-far.json') : null, mine ? bytes(base + '-far.bin') : null]);
     const near = mesh(I, b), far = FI && mesh(FI, fb), inv = I.bind.map((m) => new T.Matrix4().fromArray(m)), eye = new T.Vector3(), at = new T.Vector3();
     return (READY[name] = { rig: I.rig, tex: map, nor, fine: !!I.at.mat, spawn(material) {

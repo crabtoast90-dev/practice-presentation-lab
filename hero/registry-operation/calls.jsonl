@@ -1,0 +1,9 @@
+{"out": "hero/registry-operation/raw-kaya-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "kaya, 3D model of the body", "usd": 0.65, "units": "65", "secs": 222, "server": 220.4800000190735}
+{"out": "hero/registry-operation/raw-kaya-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "kaya, 3D model of the head", "usd": 0.65, "units": "65", "secs": 283, "server": 280.07999992370605}
+{"out": "hero/registry-operation/teddy", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "picture, teddy", "usd": 0.1003, "units": "0.1003", "secs": 61, "server": 58.14400005340576}
+{"out": "hero/registry-operation/voss", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "picture, voss", "usd": 0.1, "units": "0.1", "secs": 61, "server": 59.37999987602234}
+{"out": "hero/registry-operation/imani", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "picture, imani", "usd": 0.1004, "units": "0.1004", "secs": 61, "server": 59.9539999961853}
+{"out": "hero/registry-operation/imani-hurt", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, imani-hurt", "usd": 0.1109, "units": "0.1109", "secs": 49, "server": 44.65599989891052}
+{"out": "hero/registry-operation/teddy-hurt", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, teddy-hurt", "usd": 0.1108, "units": "0.1108", "secs": 49, "server": 45.853999853134155}
+{"out": "hero/registry-operation/imani-warm", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, imani-warm", "usd": 0.1109, "units": "0.1109", "secs": 53, "server": 51.18400001525879}
+{"out": "hero/registry-operation/teddy-warm", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, teddy-warm", "usd": 0.1108, "units": "0.1108", "secs": 57, "server": 54.11199998855591}
