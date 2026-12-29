@@ -26,6 +26,7 @@
     "registry-night-sim": "node scripts/registry-night-sim.mjs",
     "spy-sim": "node scripts/spy-sim.mjs",
     "registry-squad-sim": "node scripts/registry-squad-sim.mjs",
+    "registry-operation-sim": "node scripts/registry-operation-sim.mjs",
     "zoo-sim": "node scripts/zoo-sim.mjs",
     "log-time": "node scripts/log-time.mjs"
   },

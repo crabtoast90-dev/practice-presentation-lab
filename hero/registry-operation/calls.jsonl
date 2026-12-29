@@ -1,0 +1,26 @@
+{"out": "hero/registry-operation/raw-kaya-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "kaya, 3D model of the body", "usd": 0.65, "units": "65", "secs": 222, "server": 220.4800000190735}
+{"out": "hero/registry-operation/raw-kaya-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "kaya, 3D model of the head", "usd": 0.65, "units": "65", "secs": 283, "server": 280.07999992370605}
+{"out": "hero/registry-operation/teddy", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "picture, teddy", "usd": 0.1003, "units": "0.1003", "secs": 61, "server": 58.14400005340576}
+{"out": "hero/registry-operation/voss", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "picture, voss", "usd": 0.1, "units": "0.1", "secs": 61, "server": 59.37999987602234}
+{"out": "hero/registry-operation/imani", "ep": "openai/gpt-image-2.6/sunburst/text-to-image", "note": "picture, imani", "usd": 0.1004, "units": "0.1004", "secs": 61, "server": 59.9539999961853}
+{"out": "hero/registry-operation/imani-hurt", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, imani-hurt", "usd": 0.1109, "units": "0.1109", "secs": 49, "server": 44.65599989891052}
+{"out": "hero/registry-operation/teddy-hurt", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, teddy-hurt", "usd": 0.1108, "units": "0.1108", "secs": 49, "server": 45.853999853134155}
+{"out": "hero/registry-operation/imani-warm", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, imani-warm", "usd": 0.1109, "units": "0.1109", "secs": 53, "server": 51.18400001525879}
+{"out": "hero/registry-operation/teddy-warm", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, teddy-warm", "usd": 0.1108, "units": "0.1108", "secs": 57, "server": 54.11199998855591}
+{"out": "hero/registry-operation/teddy-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "teddy, head from three sides", "usd": 0.0809, "units": "0.0809", "secs": 41, "server": 36.41700005531311}
+{"out": "hero/registry-operation/imani-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "imani, head from three sides", "usd": 0.081, "units": "0.081", "secs": 41, "server": 39.293999910354614}
+{"out": "hero/registry-operation/raw-sayo-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "sayo, 3D model of the body", "usd": 0.65, "units": "65", "secs": 162, "server": 158.8180000782013}
+{"out": "hero/registry-operation/raw-akane-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "akane, 3D model of the body", "usd": 0.65, "units": "65", "secs": 170, "server": 167.9269998073578}
+{"out": "hero/registry-operation/raw-mikage-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "mikage, 3D model of the body", "usd": 0.65, "units": "65", "secs": 170, "server": 165.4649999141693}
+{"out": "hero/registry-operation/raw-hollis-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "hollis, 3D model of the body", "usd": 0.65, "units": "65", "secs": 170, "server": 167.9800000190735}
+{"out": "hero/registry-operation/raw-watcher-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "watcher, 3D model of the body", "usd": 0.65, "units": "65", "secs": 170, "server": 168.83000016212463}
+{"out": "hero/registry-operation/raw-soldier-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "soldier, 3D model of the body", "usd": 0.65, "units": "65", "secs": 170, "server": 166.08599996566772}
+{"out": "hero/registry-operation/raw-akane-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "akane, 3D model of the head", "usd": 0.65, "units": "65", "secs": 198, "server": 194.0220000743866}
+{"out": "hero/registry-operation/raw-soldier-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "soldier, 3D model of the head", "usd": 0.65, "units": "65", "secs": 198, "server": 193.25200009346008}
+{"out": "hero/registry-operation/raw-sayo-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "sayo, 3D model of the head", "usd": 0.65, "units": "65", "secs": 226, "server": 224.84999990463257}
+{"out": "hero/registry-operation/raw-hollis-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "hollis, 3D model of the head", "usd": 0.65, "units": "65", "secs": 230, "server": 226.95499992370605}
+{"out": "hero/registry-operation/raw-watcher-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "watcher, 3D model of the head", "usd": 0.65, "units": "65", "secs": 230, "server": 226.44799995422363}
+{"out": "hero/registry-operation/raw-mikage-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "mikage, 3D model of the head", "usd": 0.65, "units": "65", "secs": 254, "server": 250.28900003433228}
+{"out": "hero/registry-operation/raw-imani-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "imani, 3D model of the head", "usd": 0.65, "units": "65", "secs": 206, "server": 189.1119999885559}
+{"out": "hero/registry-operation/raw-reyes-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "reyes, 3D model of the body", "usd": 0.65, "units": "65", "secs": 166, "server": 162.60800004005432}
+{"out": "hero/registry-operation/raw-teddy-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "teddy, 3D model of the head", "usd": 0.65, "units": "65", "secs": 243, "server": 220.15400004386902}

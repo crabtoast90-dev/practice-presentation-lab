@@ -1,0 +1,18 @@
+// Films single moves of the night as strips of pictures: node scripts/registry-operation-shots.mjs <folder> [skill,skill,...]
+import { chromium } from 'playwright-core'; import { createServer } from 'vite'; import { mkdirSync, writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process';
+const dir = process.argv[2], want = (process.argv[3] ?? 'quietcut,rededge,cut,steady,windstep,borrowed,still,iron,sweet,faces,mend,pistol,heavy,bank').split(','); mkdirSync(dir, { recursive: true });
+const OWN = { quietcut: 'sayo', rededge: 'akane', steady: 'mikage', windstep: 'kaya', cut: 'sayo' }, s = await createServer({ server: { port: 5800, strictPort: false, hmr: false, watch: null }, logLevel: 'error' }); await s.listen(); const url = s.resolvedUrls.local[0], b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const half = Math.ceil(want.length / 2); await Promise.all([want.slice(0, half), want.slice(half)].map(async (list) => {
+  const p = await b.newPage({ viewport: { width: 960, height: 540 } }); p.on('pageerror', (e) => console.log('ERROR', e.message)); await p.goto(url + 'registry-operation.html?test'); await p.waitForFunction(() => window.__op);
+  for (const id of list) {
+    const ok = await p.evaluate(async ([id, own, dflt]) => { const was = __game.S, O = __op.Op.create(3), who = own ?? (id === 'mend' ? 'mikage' : dflt); O.leads.reyes.traced = true; O.leads.reyes.state = 'yes'; __op.set(O); void __op.go({ id: 'extract:reyes', kind: 'extract', lead: 'reyes' }, { spies: ['sayo', 'mikage', 'akane', 'kaya'], from: 'west' }); while (!__game.S || __game.S === was || !__game.state().ready) await new Promise((r) => setTimeout(r, 40)); for (let i = 0; i < 40 && __game.state().busy; i++) await __game.advance(100, false);
+      const g = __game, S = g.S, R = g.R, u = S.units.find((q) => q.kind === who), v = S.units.find((q) => q.kind === 'watcher'), f = S.units.find((q) => q.kind === 'kaya' && q !== u) ?? S.units.find((q) => q.kind === 'mikage'); const real = { sweet: 1, faces: 1 }; void real; if (!['cut'].includes(id) && !own && !['pistol'].includes(id)) u.gifts = [id, ...u.gifts.slice(0, 1)]; const at = (q, x, y, fx = 0, fy = -1) => { q.x = x; q.y = y; q.fx = fx; q.fy = fy; g.view.put(q.uid, x, y, fx, fy); };
+      const gun = ['steady', 'pistol', 'bank', 'windstep', 'sweet', 'faces'].includes(id); S.units.filter((q) => q.side === 'them' && q !== v).forEach((q, i) => { q.x = 30 + (i % 3); q.y = 5; }); at(u, 5, 10, 0, -1); at(v, 5, gun ? 6 : 9, 0, -1); v.hp = id === 'cut' ? 20 : v.hp; if (!g.view.body(v.uid)) g.view.add({ ...v }); at(f, 6, 10); if (id === 'mend') { f.hp = 30; v.x = 31; } S.actor = u.uid; S.ap = 100; u.rest = {}; g.view.look(5, 9, 16); await g.advance(700, false);
+      const L = R.listOf(u).includes(id) ? id : R.listOf(u).find((q) => R.thing(q).kind === 'blade'); const a = R.aims(S, u, L)[0]; if (!a) return 'no aim for ' + L + ' ' + R.listOf(u); const xy = L === 'windstep' ? [6, 7] : a.aim; g.give(['s', L, ...xy]); return ''; }, [id, OWN[id], process.argv[4] ?? 'sayo']); if (ok) { console.log(id, ok); continue; }
+    const F = []; for (let i = 0; i < 12; i++) { await p.evaluate(() => __game.advance(200)); const q = `${dir}/${id}-${String(i).padStart(2, '0')}.jpg`; await p.screenshot({ path: q, type: 'jpeg', quality: 80 }); F.push(q); } execFileSync('python3', ['-c', `
+import sys
+from PIL import Image
+f=sys.argv[2:];S=Image.new('RGB',(480*4,270*3))
+for i,q in enumerate(f): S.paste(Image.open(q).resize((480,270)),((i%4)*480,(i//4)*270))
+S.save(sys.argv[1])`, `${dir}/${id}.png`, ...F]);
+  } })); await b.close(); await s.close(); process.exit(0);

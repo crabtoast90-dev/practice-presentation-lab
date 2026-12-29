@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Registry workbench</title><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas><script type="module">
+import { createView } from './src/registry-operation/view.js';
+import { FIGURE } from './src/registry-operation/people.js';
+import { loadMade } from './src/registry-operation/figure/made.js';
+const q = new URLSearchParams(location.search), w = +(q.get('w') ?? 1400), h = +(q.get('h') ?? 780), v = createView(document.getElementById('c'), { still: true }); v.size(w, h, 1); window.V = v; window.FIGURE = FIGURE;
+const all = (q.get('who') ?? 'sayo,mikage,akane,kaya,reyes,hollis,watcher,soldier').split(',').filter(Boolean); await v.load(all);
+window.line = (x0 = 2, y = 8, step = 1) => { all.forEach((k, i) => v.add({ uid: i + 1, kind: k, side: i < 5 ? 'us' : 'them', x: x0 + i * step, y, fx: 0, fy: 1 })); };
+window.other = (name, folder) => loadMade(name, folder);                                    // a figure from somewhere else, under a name of its own
+window.stand = (uid, file, x, y, fx = 0, fy = 1, kind = 'kaya') => { const old = FIGURE[kind]; FIGURE[kind] = file; const p = v.add({ uid, kind, side: 'us', x, y, fx, fy }); FIGURE[kind] = old; p.act.t = 0; return p; };
+// the camera set by hand: turn, height angle, distance, what it looks at
+window.eye = (yaw, pitch, dist, x, y) => { Object.assign(v.goal, { yaw, pitch, dist: Math.max(9, dist), x: v.X(x), z: v.Z(y) }); Object.assign(v.now, v.goal); };
+window.run = (s, dt = 1 / 30) => { for (let i = 0; i < Math.round(s / dt); i++) v.step(dt); v.draw(); v.draw(); }; window.ready = true;
+</script>

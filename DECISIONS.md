@@ -909,6 +909,30 @@ Brian's calls: a chase he orders goes the shortest way to where they are now and
 - **What touches a Charge, with piles:** Chain of Light hands one Charge inward per charged strike, however many were spent; the Black Sun's echoes strike as with one Charge and spend none; First Light starts every planet with one, not three; Focus makes the whole charged strike 40% harder, not each Charge; a world beside all others gives all of them one. Nothing answers itself: one strike set off two others at most in 400 tries. Hitting every enemy planet is still only the Great Arsenal's.
 - **Varuna:** the third clip is in: curtains of rain against the light. In the first two the falling rain faded away. Its first clip was its own and showed what it shows, moss towers and waterfalls, so the new world is **Tourmaline**, common, Food and Water: "Moss Towers. Every ledge of them is a field, and the falls do the watering." (+5 Food) and "Standing Stone. The water has been at it for a million years." (Strike 8, +30% Health), after Merrow. *(name and lines my call)*
 
+### The page after watching Kelly play (kickoff 37, 2026-12-29)
+Brian's eleven notes (1 to 6, 8, 9, 10, 15 and 16 above), fixed on the page alone. No rule and no number changed: rules number 7. What was wrong, and what was done:
+- **A skipped fight said 0 damage.** Skipping threw away the record of who hit whom before the rest was played. The rest is now played with its record, only without picture and sound, and both ends count with the same lines. Tried on the same fight twice, watched and skipped, against raiders and against a rival: the same table to the last number.
+- **Mirador's guard where its fighting trait belongs.** The trait was on the card, but the guard stood directly under the traits as a red box of the same kind, and it was the traits that gave way when the card was too tall. Now the traits never give way, and the guard is a line without a box, under what the world adds and costs. Every legendary world and the Heart looked at under guard, at three laptop sizes and two of the phone. On the old page, in a low window (1280 by 600), the last trait was cut off on ten of the twenty-two, with the guard's box standing there. *(Kelly's own screen was not seen; Mirador's trait was visible at every size tried, with the guard's box right under it.)*
+- **Rings popping.** Two things. The light on a planet's ring was either bright or dark, so it turned over within one picture when the star crossed the plane of the ring; it now turns over smoothly (only here: the scored planet pages keep the old ring). And the thin circle round the light stayed behind when the view moved on and vanished at once; it now goes with the light and fades.
+- **The hiss.** Both worlds use the ambience of the barren worlds, an even hiss without any movement, which came back at full level once the music had ended. It plays at 30% now, on all four worlds that use it aloud: Ashlar, Hollowell, Dusken, Umbriel. *(my call)* The ice ambience (Crevane) hisses just as much by measurement and plays at 40%.
+- **The small marks** are explained the first time each is on the screen, under the mouse, on the card of the place, and in the help. The words: "White arrowhead: a probe can deal with this place." "Small gold ring: this place needs your system."
+- **Tab** brings the view to your system at the distance you are at, without an order. While a question waits for an answer, Tab still goes from button to button *(my call)*.
+- **The place the last clue told** has a golden ring with the world's name until somebody reveals it or takes it, at every distance.
+- **What a legendary world adds** was on its card, but below the button and out of sight, because a guard and a longer trait stand above it. "For you" is now above the button on the card of every world.
+- **Show on map:** the map glides to the world, ringed in white, with one button "Back to ...". Nobody gets an order. Letting the years run puts the card away *(my call)*. Also there when a reveal is watched again, also for a world that flies with a rival.
+- **The last clip goes round** on every world, behind the words of the last trait and behind the card. *(my call)* So rare and legendary worlds no longer show the turning globe behind their card; the globe is still there on the way in.
+- **The Chase button** stands on the left under the set bonuses; how long it would take stays under the planets. On the phone it is right under the name, there is no left side.
+- A fresh reader went through the change before the merge and found six more things, all put right: the button back to the card lay under the question where to go, a world captured meanwhile still had its old card, "nobody was sent there" while your system was on its way, who went dark first in a skipped fight, words and tips for the small marks that stayed behind or jumped.
+- The check has a new part for all of this, `--part=kelly`, about a minute and a half for each device. It runs with the whole check of this game from now on *(my call)*.
+
+### Kickoff 39, notes 18 and 7: the frame rate and the worlds found (2026-12-29)
+- What stands still on the map is painted once and kept; planets on the map come from small copies; a fight still uses the full pictures *(my call)*.
+- At the widest zoom only, the smallest things give way: tiny planets turn in steps, dust lies still, the glow of a comet does not breathe *(my call)*.
+- The check counts the work of a picture instead of timing it, because a count says the same on every machine; the limit is Brian's one and a half *(my call)*.
+- The list: a button Worlds and the key W; the rarest first, then the last one found; a planet you began with is named above the list but not in it, since it was never revealed *(my calls)*.
+- Every world shows its price, also one somebody has, less bright with a rival. A rival out of sight: its own board opens, the map does not say where it is *(my calls)*.
+- The planet library opens in a page of its own, so the game stays untouched behind it *(my call)*.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -1121,3 +1145,13 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - After a second fresh player's night, which found the escape too safe: Hollis and the tactical team go for Reyes once he has joined; whoever notices on Lantern's own turn always leaves one of yours a turn to stop them; Steady hits harder (76); a gift that would break Hollis's next move says so on its button; blade blows, Hollis's moves and shots that hit your people are shown close.
   - Watch Hollis now makes breaking Iron Skin or Hush cost her twice the time and 100 Health.
   - A keeps-low order for Reyes, and Keep watch for the spies, were kept from the castle's fight because an escort needs a way to wait.
+
+## Kaya made Kelly's way (2026-12-29)
+- Brian: one of our spies made by Kelly's free method, Kaya only, to see if she looks cleaner in the fight than the paid one. Mara and Tom are not used, only their methods.
+- *(my call)* The body comes from the free tool with only what is in its GitHub copy. Skin colour, eyes, brows, hair, clothes and gun are made by our own scripts.
+- *(my call)* About 79,000 triangles, as the castle's figures have 63,000 to 78,000; the paid Kaya had 27,000. The full-detail original has 611,000 and stays untouched.
+- *(my call)* Her trousers are a lighter grey than in her picture, so that she does not become one dark shape at night.
+- *(my call)* The castle figure on the page is the rogue: the one closest to her in build. It keeps its two blades, so its Fire button shows a shot without a gun.
+- *(my call)* Order A, B, C was fixed before the first look and does not change, so that scores can be written down by letter.
+- *(my call)* Clicking a letter shows that figure alone, from the same side and height for each.
+- *(my call)* The newly remade paid Kaya is not on the page: only her pictures were on main, not her model.
