@@ -139,3 +139,5 @@ footer { margin-top: 46px; padding-top: 16px; border-top: 1px solid var(--line);
   .card header, .card.legendary header { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
   .card h3 { font-size: 23px; } .card.legendary h3 { font-size: 25px; }
 }
+
+.back { display: inline-flex; align-items: center; margin-bottom: 14px; text-decoration: none; color: var(--ink); }

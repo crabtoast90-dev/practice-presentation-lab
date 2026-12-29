@@ -6,6 +6,7 @@ import { traitLine, listed, chip, icon, homeRings, keyTip, worth } from '../gala
 import { KINDS, RES, ZONES, PRICE, HULL, BUILDS } from '../galaxy4/data.js';
 
 const GAME = { name: 'The Open Galaxy', version: 'fourth version', play: './galaxy-4.html' };
+const fromGame = new URLSearchParams(location.search).get('from') === 'game'; // opened from the game's own menu, beside the game: the way back closes this page, and the game stands there as it was left
 const RARITIES = ['legendary', 'rare', 'common'], RARE_NAME = { legendary: 'Legendary', rare: 'Rare', common: 'Common' };
 const EK = Object.keys(KINDS), RK = Object.keys(RES), ZK = Object.keys(ZONES);
 const KEYWORD = { heat: 'Burn', cold: 'Armour', water: 'Mending', light: 'Charge', shadow: 'Echo' };
@@ -56,7 +57,7 @@ document.title = `Planet library of ${GAME.name}`;
 document.getElementById('app').innerHTML = `
 <header class="mast">
   <div>
-    <p class="eyebrow">${GAME.name}, ${GAME.version}</p>
+    ${fromGame ? `<a class="ghost back" id="back" href="${GAME.play}">Back to your game</a>` : ''}<p class="eyebrow">${GAME.name}, ${GAME.version}</p>
     <h1>Planet library</h1>
     <p class="lede">Every world in the game and what it does: <b>${worlds.length} worlds</b>, ${n.legendary} legendary, ${n.rare} rare and ${n.common} common. Each has one trait that earns and one that fights. A legendary world also has a unique trait that changes a rule.</p>
   </div>
@@ -152,6 +153,8 @@ document.addEventListener('focusin', (e) => { const k = e.target.closest?.('.kw'
 document.addEventListener('focusout', (e) => { if (e.target.closest?.('.kw')) hideTip(); });
 document.addEventListener('pointerdown', (e) => { const k = e.target.closest?.('.kw'); if (e.pointerType === 'mouse') return; if (k && tipFor !== k) { showTip(k); } else hideTip(); });
 addEventListener('scroll', hideTip, { passive: true });
+
+$('#back')?.addEventListener('click', (e) => { if (!window.opener || window.opener.closed) return; e.preventDefault(); window.opener.focus(); window.close(); }); // with no game beside it, the link opens the game, which is kept on the device
 
 draw();
 if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
