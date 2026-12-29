@@ -880,6 +880,14 @@ What the rules say and what was measured in the design room, on scratch copies (
 - **15:** only the part under it is acted on (legendary worlds show what they would add, as rare ones do). His doubt about showing more stands; nothing more is added.
 - Three kickoffs, all of sitting size (no whole-game measurements): 37 the page (1 to 6, 8, 9, 10, 15, 16), 38 rules and numbers (11, 13, 17, 19), 39 the compendium and the frame rate (7, 18). 12 waits for his choice.
 
+His answers the same night (2026-12-29, 03:13), to three ways six Light could go (a plain number, a build-around in which Charges pile up and a strike spends all it holds, or keeping the line and making it true):
+- "12. lets do the build around"
+- "14. Ok that's fine"
+- "17. Lets make a note about the Flashover case, definitely not ideal to be representing a raw power up as power down."
+- "Starting kickoffs 35,37,38,39 now"
+- **Six Light, as handed to the session of kickoff 38 by a block to paste:** with six Light, Charges pile up. A Light planet's strike adds a Charge to the planets beside it even when they hold one, and a strike spends every Charge it holds, each adding the Charge's bonus again (one Charge three times as hard, two five times, three seven times, with the bonus of four Light). The build it is for: fast Light planets beside one heavy hitter. A cap on how many a planet holds, and the size, chosen so that six Light adds about what six of another element adds over four, and no more than the strongest of them. Nothing that hits every enemy planet. The bonuses of two and four Light stay. *(the details are my call; the direction is his)*
+- **Flashover:** a note, no rule changed. The session of kickoff 38 was given his words, so that what it proposes for the card does not show something that only adds damage as a loss of Strength. Also in `IDEAS.md`.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
