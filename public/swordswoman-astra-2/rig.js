@@ -39,10 +39,12 @@ export function animate(m,move,f,breath=0){
  place(rig.bun,bun,at(chin,face,sub(bun,neck)),face.clone().multiply(rot((prev.c-p.c)*.31,(prev.b-p.b)*.82+breath*1.5,0)))
  m.sword.position.copy(grip);m.sword.quaternion.copy(blade)
  const axis=up.clone().applyQuaternion(blade)
- // Palm directions in sword space. Both hands stay fixed to the same
- // handle for the entire combination, including the change of edge.
+ // The guard hand sets the edge, then the pommel hand rotates and
+ // takes up the remaining space. Both grips are firm before push-off.
  const combo=move==='pair'
  const lock=combo?smooth(1,10,f)-smooth(61,78,f):smooth(24,31,f)-smooth(53,68,f)
+ const foreSet=combo?smooth(25,32,f)-smooth(60,69,f):0
+ const rearSet=combo?smooth(29,37,f)-smooth(60,69,f):0
  const feet=[]
  for(const s of [-1,1]){
   const {hip,knee,ankle,shoulder,elbow,wrist}=landmarks(s)
@@ -54,7 +56,7 @@ export function animate(m,move,f,breath=0){
   segment(rig['shin'+s],knee,ankle,bend,heel,v(1,0,0),across)
   place(rig['boot'+s],ankle,heel,q)
   feet.push(at(heel,q,v(0,-.092,.053)))
-  const hand=grip.clone().addScaledVector(axis,-(.062+(combo?.009:0)*lock)*s)
+  const hand=grip.clone().addScaledVector(axis,-(.062+(combo?.009:0)*lock+(s<0?.002*foreSet:.01*rearSet))*s)
   const anchor=at(belt,plate,sub(shoulder,waist))
   const high=smooth(.03,.48,hand.y-anchor.y)
   const reach=smooth(.46,.68,anchor.distanceTo(hand))
@@ -64,7 +66,7 @@ export function animate(m,move,f,breath=0){
   const along=unit(sub(guess,hand))
   const cross=along.clone().projectOnPlane(axis).normalize()
   if(lock>0){
-   const phi=(combo?(s<0?-102:72):(s<0?-67:67))*rad
+   const phi=(combo?(s<0?-102-36*foreSet:72-23*rearSet):(s<0?-67:67))*rad
    const fixed=v(Math.cos(phi),0,Math.sin(phi)).applyQuaternion(blade)
    cross.lerp(fixed,lock).normalize()
   }

@@ -15,7 +15,7 @@ export function wake(scene){
  mat.forceSinglePass=true
  const mesh=new T.Mesh(g,mat);mesh.frustumCulled=false;scene.add(mesh)
  return (move,f)=>{
-  const fade=smooth(13,15,f)-smooth(17,20,f)+smooth(38,41,f)-smooth(44,47,f)
+  const fade=smooth(13,15,f)-smooth(17,20,f)+smooth(41,44,f)-smooth(46,49,f)
   mesh.visible=move==='pair'&&fade>0
   if(!mesh.visible)return
   mat.opacity=.39*fade
