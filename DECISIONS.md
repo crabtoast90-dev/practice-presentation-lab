@@ -911,6 +911,14 @@ Brian's eleven notes (1 to 6, 8, 9, 10, 15 and 16 above), fixed on the page alon
 - A fresh reader went through the change before the merge and found six more things, all put right: the button back to the card lay under the question where to go, a world captured meanwhile still had its old card, "nobody was sent there" while your system was on its way, who went dark first in a skipped fight, words and tips for the small marks that stayed behind or jumped.
 - The check has a new part for all of this, `--part=kelly`, about a minute and a half for each device. It runs with the whole check of this game from now on *(my call)*.
 
+### Kickoff 39, notes 18 and 7: the frame rate and the worlds found (2026-12-29)
+- What stands still on the map is painted once and kept; planets on the map come from small copies; a fight still uses the full pictures *(my call)*.
+- At the widest zoom only, the smallest things give way: tiny planets turn in steps, dust lies still, the glow of a comet does not breathe *(my call)*.
+- The check counts the work of a picture instead of timing it, because a count says the same on every machine; the limit is Brian's one and a half *(my call)*.
+- The list: a button Worlds and the key W; the rarest first, then the last one found; a planet you began with is named above the list but not in it, since it was never revealed *(my calls)*.
+- Every world shows its price, also one somebody has, less bright with a rival. A rival out of sight: its own board opens, the map does not say where it is *(my calls)*.
+- The planet library opens in a page of its own, so the game stays untouched behind it *(my call)*.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

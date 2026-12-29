@@ -407,3 +407,9 @@ Kickoff 37 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-kelly-page-notes/`
 Kickoff in KellyNToast1 `prototypes/2026-12-29-kelly-way-spy/`. One figure, nothing paid.
 - [x] The tool in a cloud session, Kaya at full detail, her game copy, the page, the checks
 - [ ] Brian scores each figure 1 to 5 before showing the names
+
+## Open galaxy 4, the frame rate late in the game, and the worlds found in this game (Brian, 2026-12-29)
+Kickoff 39 in KellyNToast1 `prototypes/2026-12-29-open-galaxy-compendium-frame-rate/`. The page only, no rule changes.
+- [x] What a late picture costs, measured and mended, with a check that keeps it
+- [x] The list of this game's worlds, and the planet library beside the game
+- [ ] Brian or Kelly plays one game with it: look score for the list, and whether it is smooth after the Heart (`?debug` shows the frame rate)
