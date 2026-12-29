@@ -1634,6 +1634,11 @@ date | service | what | credits | running credits
 2026-12-28 | fal | Suno blind test, battle take 2 (Lyria 3.5) | $0.100 | this test $0.20 · fal ~$179.74
 2026-12-28 | fal | Suno blind test, menu take 1 (Lyria 3.5) | $0.100 | this test $0.30 · fal ~$179.84
 2026-12-28 | fal | Suno blind test, menu take 2 (Lyria 3.5) | $0.100 | this test $0.40 · fal ~$179.94
+2026-12-29 | fal | Registry card night, call 1: hollis-pier (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.10
+2026-12-29 | fal | Registry card night, call 2: reyes-crew (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.20
+2026-12-29 | fal | Registry card night, call 3: hollis-hush (openai/gpt-image-2.6/sunburst/edit) | $0.113 | this test $0.31
+2026-12-29 | fal | Registry card night, call 4: reyes-coming (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $0.43
+2026-12-29 | fal | Registry card night, call 5: hollis-breath (openai/gpt-image-2.6/sunburst/edit) | $0.113 | this test $0.54
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 

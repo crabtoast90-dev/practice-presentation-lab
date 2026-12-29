@@ -38,3 +38,7 @@ hero/spy/*.png
 hero/spy/*.json
 hero/spy/sfx/
 hero/spy/music/
+
+# Registry card night: masters stay out; full-quality copies in art-library/registry, web copies in public/registry
+hero/registry/*.png
+hero/registry/*.result.json
