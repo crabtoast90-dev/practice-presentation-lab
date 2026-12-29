@@ -1,0 +1,19 @@
+{
+ "note": "Suno prompts of 2026-12-28 (Los Angeles). Brian runs each twice by hand on suno.com, model v6.1, two songs a run. Styles box about 1,000 characters.",
+ "settings": {
+  "model": "v6.1",
+  "instrumental": "on",
+  "weirdness": 25,
+  "style influence": 85,
+  "magic wand": "not pressed",
+  "exclude": "vocals, singing, rap, spoken word, vocal chops, choir, fade-in, fade-out",
+  "duration": {
+   "battle": "1:30",
+   "menu": "1:00",
+   "rhythm": "2:20"
+  }
+ },
+ "battle": "Instrumental fantasy battle theme for a turn-based anime RPG, 140 BPM, minor key, 4/4. Driving orchestral rock: steady driving drums and taiko, staccato string ostinato, bold heroic brass melody, crunchy electric guitar under the orchestra. Energetic, determined, heroic. Seamless video game loop: full energy from the first beat, the same even energy all the way through, constant tempo, no slow intro, no quiet breakdown, no fade-out, no ending. Clean, punchy game soundtrack mix. No vocals.",
+ "menu": "Instrumental fantasy menu theme for an anime RPG title screen, 80 BPM, 4/4. Calm orchestral: gentle harp and piano arpeggios, soft string pad, warm flute melody, light bells. Peaceful, hopeful, a little wistful. Seamless video game loop: steady and even all the way through, constant tempo, no big build, no drop, no heavy drums, no fade-out, no ending. Clean, warm game soundtrack mix. No vocals.",
+ "rhythm": "Instrumental boss battle theme, tragic and defiant: a duel with a fallen hero in the snow. Symphonic melodic bass, exactly 140 BPM, 4/4, A minor, locked to a click, tempo and key never change. Grand piano, aching solo cello, sweeping strings, hard electronic drums, deep synth bass. Starts on the beat, no intro. Drums and bass play in every bar, no quiet breakdowns. Four build-ups and four drops, each build 4 bars of accelerating snare roll and riser, each drop 8 bars, bigger than the last, with its own new melody and rhythm. Structure: piano groove, build, drop 1: half-time drums, wide synth chords, soaring cello lead. Groove, build, drop 2: growling bass trading with piano stabs. Groove, build, drop 3: kick on every beat, racing piano arpeggios. Groove, longest build, final drop 4: the cello melody returns with full orchestra, brass and the heaviest drums. Ends on one ringing hit. Clean, wide, punchy game mix. No vocals."
+}
