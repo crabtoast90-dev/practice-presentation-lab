@@ -45,7 +45,7 @@ for (const e of entries(log)) {
     case 'send': say(e, `Sends the system to ${esc(e.world ? W(e.world) : e.place)}${e.more ? ', as a further stop' : ''}.`, 'small'); break;
     case 'stop': say(e, 'Stops the system where it is.', 'small'); break;
     case 'probe': say(e, `Sends probe ${e.probe} to ${esc(e.place)}.`, 'small'); break;
-    case 'chase': say(e, `Goes after ${esc(e.whom)}.`); break;
+    case 'chase': say(e, e.straight ? `Goes after ${esc(e.whom)} straight through whatever lies on the way.` : `Goes after ${esc(e.whom)}.`); break;
     case 'attack': say(e, `Attacks ${esc(e.place)}.`); break;
     case 'move': say(e, `Reorders the rings, inner to outer: ${e.to.map((x) => (x ? W(x) : 'free')).join(', ')}.`, 'small'); break;
     case 'build': say(e, `Builds ${/s$/.test(building(e.b)) ? '' : /^[AEIO]/.test(building(e.b)) ? 'an ' : 'a '}${building(e.b)} on ${W(e.on)} for ${big(e.cost)} Energy.`); break;

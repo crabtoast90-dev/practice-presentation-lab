@@ -1727,6 +1727,11 @@ date | service | what | credits | running credits
 2026-12-29 | fal | The Registry, minigames, call 25: sound blade (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.15 · fal ~$182.09
 2026-12-29 | fal | The Registry, minigames, call 26: sound carhorn (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $2.15 · fal ~$182.09
 2026-12-29 | fal | The Registry, minigames, call 27: sound gift (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.15 · fal ~$182.09
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 154: still varuna-0 (google/nano-banana-3/edit) | $0.080 | this test $25.37 · fal ~$182.17
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 155: clip varuna-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.57 · fal ~$182.37
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 156: clip varuna-0+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.77 · fal ~$182.57
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 157: still varuna-0+3 (google/nano-banana-3/edit) | $0.095 | this test $25.87 · fal ~$182.67
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 158: clip varuna-0+3, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.07 · fal ~$182.87
 2026-12-29 | fal | Registry operation, call 1: kaya, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $0.65 of $20
 2026-12-29 | fal | Registry operation, call 2: kaya, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $1.30 of $20
 2026-12-29 | fal | Registry operation, call 3: picture, teddy (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this build $1.40 of $20
@@ -1768,6 +1773,8 @@ date | service | what | credits | running credits
 **The spy game, one week (2026-12-27):** $3.28 of its own $12 cap, 51 calls, none over $0.12: people, places and objects $2.90, three pieces of music $0.30, twenty sounds $0.08.
 
 **Open galaxy 4, thirty more worlds (2026-12-28):** $17.91 of its own $25 cap, 112 calls, none over $0.35: 54 finished scenes, each a first picture (Nano Banana 3 Edit) and a clip of five seconds (MiniMax H3 Max Turbo). Drawn again once each: one picture and three clips.
+
+**Open galaxy 4, rain for Varuna (2026-12-29):** $0.78 of its own $3 cap, 5 calls, none over $0.20: two first pictures (Nano Banana 3 Edit) and three clips of five seconds (MiniMax H3 Max Turbo). In the first two clips the falling rain faded out; the third, from a new picture with the light behind the rain, is the one in the game.
 
 **Suno against our music generators (2026-12-28):** $0.40 of its own $2 cap on fal, 4 calls. The twelve Suno songs came from Brian's own Pro plan ($96 for a year, bought by him).
 

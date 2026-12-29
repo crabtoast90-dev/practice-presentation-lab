@@ -151,3 +151,8 @@
 {"out": "hero/galaxy4/clips/cyan-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cyan-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 12, "server": 8.327000141143799}
 {"out": "hero/galaxy4/stills/corvane-2", "ep": "google/nano-banana-3/edit", "note": "still corvane-2", "usd": 0.06862188, "units": "0.068621880", "secs": 17, "server": 13.483000040054321}
 {"out": "hero/galaxy4/clips/corvane-2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip corvane-2, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 4.766999959945679}
+{"out": "hero/galaxy4/stills/varuna-0", "ep": "google/nano-banana-3/edit", "note": "still varuna-0", "usd": 0.079954137, "units": "0.079954137", "secs": 29, "server": 25.328999996185303}
+{"out": "hero/galaxy4/clips/varuna-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip varuna-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.439000129699707}
+{"out": "hero/galaxy4/clips/varuna-0-try2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip varuna-0+2, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 4.236000061035156}
+{"out": "hero/galaxy4/stills/varuna-0-try3", "ep": "google/nano-banana-3/edit", "note": "still varuna-0+3", "usd": 0.094505019, "units": "0.094505019", "secs": 45, "server": 41.37100005149841}
+{"out": "hero/galaxy4/clips/varuna-0-try3", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip varuna-0+3, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 7.513999938964844}
