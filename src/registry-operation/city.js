@@ -58,7 +58,7 @@ export const OPENINGS = {
   crate: { name: 'An unlocked van', text: 'Lantern\'s own radio: hear their clocks, and one watcher fewer.', heat: 1 },
 };
 export const ACES = [
-  { id: 'hollis', name: 'Hollis', full: 'Evelyn Hollis', gifts: ['ear', 'iron', 'quick', 'hush', 'breath'], hp: 850 },
-  { id: 'voss', name: 'Voss', full: 'Katherine Voss', gifts: ['iron', 'quick', 'breath', 'ear', 'sightline'], hp: 950, note: 'Lantern\'s next ace. She carries most of what Hollis had, and Sightline: one shot as far as she can see.' },
+  { id: 'hollis', name: 'Hollis', full: 'Evelyn Hollis', gifts: ['ear', 'iron', 'quick', 'hush', 'breath'], hp: 1000 },
+  { id: 'voss', name: 'Voss', full: 'Katherine Voss', gifts: ['iron', 'quick', 'breath', 'ear', 'sightline'], hp: 1250, note: 'Lantern\'s next ace. She carries most of what Hollis had, and Sightline: one shot as far as she can see.' },
 ];
 export const KEEP = { ear: 'ear', iron: 'iron', quick: 'quick', hush: 'hush', breath: 'breath', sightline: 'still', ten: 'ten', mend: 'mend', bank: 'bank' }; // which gift of yours an ace's becomes

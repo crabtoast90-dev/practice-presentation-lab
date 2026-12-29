@@ -44,7 +44,7 @@ export function create(o, rec = false) {
   return S;
 }
 function post(u, w) { u.post = true; u.calm = true; u.route = w.route; u.leg = w.route.length > 1 ? 1 : 0; u.looks = w.looks ?? null; const d = w.route.length > 1 ? w.route[1] : [w.at[0] + w.looks[0][0], w.at[1] + w.looks[0][1]]; turnTo(u, d[0], d[1]); }
-function aceIn(S, u) { const A = S.o.ace; u.name = A.name; u.hp = u.max = A.hp; u.max = Math.max(A.hp, A.full ?? A.hp); u.ace = A.id; u.did = []; u.intent = null; }
+function aceIn(S, u) { const A = S.o.ace; u.name = A.name; u.hp = u.max = A.hp; u.max = Math.max(A.hp, A.top ?? A.hp); u.ace = A.id; u.did = []; u.intent = null; }
 function foe(S, kind, x, y, init) { const K = FOES[kind], u = { uid: S.next++, side: 'them', kind, name: K.name, x, y, fx: 0, fy: 1, hp: K.hp, max: K.hp, aim: K.aim, crit: 5, dodge: 0, init, calm: false, alert: null, known: 0, marked: 0, sweet: 0 }; S.units.push(u); return u; }
 export const clone = (S) => ({ ...S, avg: true, rec: false, ev: [], units: S.units.map((u) => ({ ...u, rest: { ...u.rest }, free: { ...u.free } })), marks: S.marks.map((m) => ({ ...m })), doors: S.doors.map((d) => ({ ...d })), caches: S.caches.map((d) => ({ ...d })), stats: { ...S.stats, uses: { ...S.stats.uses } }, bodies: S.bodies.map((b) => ({ ...b })) });
 const SHOWN = ['uid', 'x', 'y', 'fx', 'fy', 'hp', 'max', 'init', 'calm', 'alert', 'home', 'waits', 'edge', 'iron', 'slip', 'borrowed', 'known', 'marked', 'sweet', 'watch', 'hushed', 'intent', 'hard', 'ahead', 'down', 'gone', 'sure', 'hits', 'ghost', 'hold', 'risen', 'fallen', 'taken', 'carry', 'carried', 'aimed', 'free', 'rest'];

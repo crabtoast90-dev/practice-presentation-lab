@@ -16,8 +16,8 @@ await run(async ([who, castle]) => {
 }, [who, CASTLE]);
 const shot = async (n, f, a) => { if (only && !only.includes(n)) return; const t = Date.now(); await run(f, a); await p.screenshot({ path: `${out}/${n}.png`, timeout: 60000 }); console.log(n, Date.now() - t, 'ms'); };
 const W = who.length;
-await shot('normal', () => { row(1.5); V.step(1 / 60); hide(); cam(25, 0.86, 0.6); });
-await shot('near', () => { row(1.35); V.step(1 / 60); hide(); cam(11, 0.6, 1.0); });
+await shot('normal', () => { row(1.5, 0, 28.5, 6.4); V.step(1 / 60); hide(); cam(25, 0.86, 0.6, 0, 28.5, 6.4); });
+await shot('near', () => { row(1.4, 0, 28.5, 6.4); V.step(1 / 60); hide(); cam(11, 0.6, 1.0, 0, 28.5, 6.4); });
 await shot('close', () => { row(1.2); V.step(1 / 60); hide(); cam(5.9, 0.20, 1.18); });
 await shot('side', () => { row(1.25, Math.PI / 2); V.step(1 / 60); hide(); cam(6.4, 0.03, 1.16); });
 await shot('back', () => { row(1.2, Math.PI); V.step(1 / 60); hide(); cam(5.9, 0.20, 1.18); });
