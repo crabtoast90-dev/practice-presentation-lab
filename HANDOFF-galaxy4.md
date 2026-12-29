@@ -139,4 +139,6 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Giving up after nine years** still stands: then it weighs everything again, and goes on if the chase is still the best it can do.
 - **Still true:** a chase that cannot arrive before year 90 is not begun, so somebody 10 to 12 years away is left alone from about year 78 on.
 - **Check:** `--part=cross` (a minute and a half for laptop and phone side by side). The rules alone: `node scripts/galaxy4-cross.mjs` (12 seconds). Before and after: `scripts/galaxy4-late.mjs`. Proof that nothing else changed: `node scripts/galaxy4-same.mjs --old=<copy from before> --back=cross`.
+- **Result** of 40 maps a size: `RIVALS-answers.md`, part 8. The nightly run measures the balance under rules number 7.
+- **Seen, not changed:** the game's estimate of a chase can jump once the chaser has turned round (it set off on about one year, then reads ten), so `galaxy4-late.mjs` measures from just before the thought.
 - **State:** waiting for Brian's game (fun score).

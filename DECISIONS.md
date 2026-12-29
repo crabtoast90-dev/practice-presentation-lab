@@ -832,6 +832,17 @@ It's a really awesome feature of our game that we can have build around planets 
 - His fun score for this game, the first on rules number 6 (sets held through a fight, Strength measured, fights on meeting): "Fun is still 4.8".
 - Beside the nightly numbers: the computer players win seldom with four or more Prestige worlds, and none of them flies round the others or builds on one legendary world as he did. The tables say what a thing is worth to them.
 
+### Late in the game a rival crosses the map (2026-12-29, kickoff 36, rules number 7)
+- Brian's rule: from about year 65 a rival of Tough or Fierce may begin a chase however long it takes, if it expects to win and arrives before the game ends; Calm keeps the seven years for the whole game; the prize has to be worth the years; "not the same for every rival and every game", and nothing on the page tells the year.
+- The year is 61 to 69, worked out for each rival from the map's own number. It uses up none of the game's chance, so games are the same as before until a rival's year comes. *(my call)*
+- Worth its years: a chase of more than seven years has to bring at least 70% of the Prestige that the rival's own planets, or those of the average system if that is more, make on the way. The weighing it already did still comes on top. *(my call)*
+- It has to arrive half a year or more before the end. *(my call)*
+- The other fixed distances at which rivals stopped looking for a fight fall with the seven years, or they would be the next number to learn. *(my call)*
+- After nine years on a chase it weighs everything again, as before. Kept games pick the rule up when they are continued. *(my call)*
+- His game, with a Fierce rival in the Cael's place: from year 66 it takes nearer fights and the Heart first; from year 71 it waits for the Heart's gate, sets off after him in year 80.9 and beats him in 88.4 for 4,177 Prestige; in year 81 it stands 10.5 years away with 8.9 left and cannot arrive any more.
+- So 10 to 12 years away is still safe from about year 78 on. That follows from "can get there before the game ends".
+- 40 maps a size against Fierce, before and after: games with a chase of more than seven years begun after year 65 went from 3% to 25% on Standard and from 8% to 53% on Large. Who wins, the fights in a game and what the last system ends with did not move by more than chance. Nothing was tuned after it.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

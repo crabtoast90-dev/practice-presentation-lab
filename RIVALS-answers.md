@@ -200,3 +200,24 @@ Brian: "Yes let's test a harder Fierce on large, and don't be afraid to bump the
 - 30% makes Large about as hard as Standard (56%). Standard is proven unchanged. Tough stays without bonuses on both.
 - **Money does not make them strong.** The strongest rival's Strength in the middle one of 24 games on Large, by share of the old bonuses: year 48 1.1k at 20%, 1.3k at 30%, 1.5k at 45% and at 100%; year 78 40k, 42k, 29k and 38k. Brian had 9.6k in year 48 and 241k in year 78. The gap he saw is in what they build, not in what they earn.
 - Why a rival leaves a legendary world it knows alone (562 looks from year 60 on in 16 games): it cannot pay 31%, the guards are too strong 21%, it is hunting somebody 14%, its planets are dark 12%, the rest is on the way, saving for it or too far.
+
+## 8. Late in the game they cross the map *(2026-12-29)*
+
+Brian: "It shouldn't be a free win to stay X distance away. Trying to avoid combat should be a legitimate strategy, but not one that is guaranteed if you know the game's thresholds for AI decision making."
+
+- **The rule:** from a year between 61 and 69, another for each rival and each game, a rival of Tough or Fierce begins a chase however long it is, if a trial fight says it wins and it arrives half a year or more before the end. The prize has to be at least 70% of what its own planets, or the average system's, would make in Prestige on the way. Before that year, and for Calm always, the limit is seven years.
+- **Measured** on 40 maps a size against Fierce, a strong first player, the same maps before and after. In brackets, how much chance alone can move the difference:
+
+  | | Standard before | after | Large before | after |
+  |---|---|---|---|---|
+  | Chases of more than seven years begun after year 65, a game | 0.03 | 0.42 (0.28) | 0.07 | 0.75 (0.30) |
+  | Games with at least one | 3% | 25% (15) | 8% | 53% (19) |
+  | Those that end in their fight, a game | 0.03 | 0.07 (0.10) | 0.03 | 0.20 (0.17) |
+  | The system leading in year 65 wins | 55% | 57% (17) | 45% | 50% (16) |
+  | Fights between systems, a game | 14.4 | 15.3 (1.0) | 13.5 | 13.2 (0.8) |
+  | Prestige the last system ends with | 4,911 | 5,096 (766) | 6,688 | 6,900 (984) |
+  | The strong first player wins | 50% | 55% (17) | 50% | 50% (16) |
+
+- **Sure:** long chases happen now, mostly on Large. **Chance:** everything from the leader's wins down. On Large the long chases that end in a fight are only just beyond chance.
+- **Most long chases do not end in their fight** (3 of 17 on Standard, 8 of 30 on Large). Most often the prey goes dark after a fight with somebody else, or the chaser is beaten on the way.
+- **Still safe:** somebody 10 to 12 years away from about year 78 on, because a chase can no longer arrive.

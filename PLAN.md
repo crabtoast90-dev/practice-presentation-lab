@@ -387,3 +387,8 @@ Kickoff 30, record in KellyNToast1 `prototypes/2026-12-28-registry-team/`. SHARE
 - [x] Quick check in `BALANCE-registry-squad.md`; check by real clicks until Reyes joins
 - [x] A fresh player's night, twice, and what they found put right (nobody has played since the last changes)
 - [ ] Brian plays: fun score, both looks and the sheet's questions
+
+## Open galaxy 4, late in the game a rival crosses the map (Brian, 2026-12-29)
+Kickoff 36 in KellyNToast1 `prototypes/2026-12-28-open-galaxy-late-chase/`. Rules number 7.
+- [x] The rule, his own game as the test, 40 maps a size before and after
+- [ ] Brian plays one game with it: fun score
