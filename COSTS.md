@@ -1634,6 +1634,33 @@ date | service | what | credits | running credits
 2026-12-28 | fal | Suno blind test, battle take 2 (Lyria 3.5) | $0.100 | this test $0.20 · fal ~$179.74
 2026-12-28 | fal | Suno blind test, menu take 1 (Lyria 3.5) | $0.100 | this test $0.30 · fal ~$179.84
 2026-12-28 | fal | Suno blind test, menu take 2 (Lyria 3.5) | $0.100 | this test $0.40 · fal ~$179.94
+2026-12-29 | fal | The Registry, minigames, call 1: picture, terminal (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.10 · fal ~$180.04
+2026-12-29 | fal | The Registry, minigames, call 2: picture, room (openai/gpt-image-2.6/sunburst/text-to-image) | $0.099 | this test $0.20 · fal ~$180.14
+2026-12-29 | fal | The Registry, minigames, call 3: picture, pier (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.30 · fal ~$180.24
+2026-12-29 | fal | The Registry, minigames, call 4: picture, hollis (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.40 · fal ~$180.34
+2026-12-29 | fal | The Registry, minigames, call 5: picture, door (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.50 · fal ~$180.44
+2026-12-29 | fal | The Registry, minigames, call 6: picture, reyes (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this test $0.60 · fal ~$180.54
+2026-12-29 | fal | The Registry, minigames, call 7: picture, map-reach (openai/gpt-image-2.6/sunburst/edit) | $0.100 | this test $0.70 · fal ~$180.64
+2026-12-29 | fal | The Registry, minigames, call 8: picture, map-yard (openai/gpt-image-2.6/sunburst/edit) | $0.096 | this test $0.79 · fal ~$180.73
+2026-12-29 | fal | The Registry, minigames, call 9: picture, reyes-warm (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $0.91 · fal ~$180.85
+2026-12-29 | fal | The Registry, minigames, call 10: picture, reyes-yes (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $1.02 · fal ~$180.96
+2026-12-29 | fal | The Registry, minigames, call 11: picture, hollis-ear (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.13 · fal ~$181.07
+2026-12-29 | fal | The Registry, minigames, call 12: picture, reyes-hurt (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.24 · fal ~$181.18
+2026-12-29 | fal | The Registry, minigames, call 13: picture, reyes-waver (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.35 · fal ~$181.29
+2026-12-29 | fal | The Registry, minigames, call 14: picture, reyes-home (openai/gpt-image-2.6/sunburst/edit) | $0.112 | this test $1.46 · fal ~$181.40
+2026-12-29 | fal | The Registry, minigames, call 15: picture, reyes-listen (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.57 · fal ~$181.51
+2026-12-29 | fal | The Registry, minigames, call 16: picture, hollis-quick (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.68 · fal ~$181.62
+2026-12-29 | fal | The Registry, minigames, call 17: picture, hollis-hush (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.79 · fal ~$181.73
+2026-12-29 | fal | The Registry, minigames, call 18: picture, hollis-skin (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $1.91 · fal ~$181.85
+2026-12-29 | fal | The Registry, minigames, call 19: picture, hollis-breath (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.02 · fal ~$181.96
+2026-12-29 | fal | The Registry, minigames, call 20: picture, hollis-end (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this test $2.13 · fal ~$182.07
+2026-12-29 | fal | The Registry, minigames, call 21: sound coin (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.13 · fal ~$182.07
+2026-12-29 | fal | The Registry, minigames, call 22: sound clean (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.13 · fal ~$182.07
+2026-12-29 | fal | The Registry, minigames, call 23: sound hollis (fal-ai/elevenlabs/sound-effects/v3) | $0.004 | this test $2.14 · fal ~$182.08
+2026-12-29 | fal | The Registry, minigames, call 24: sound blow (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.14 · fal ~$182.08
+2026-12-29 | fal | The Registry, minigames, call 25: sound blade (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.15 · fal ~$182.09
+2026-12-29 | fal | The Registry, minigames, call 26: sound carhorn (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $2.15 · fal ~$182.09
+2026-12-29 | fal | The Registry, minigames, call 27: sound gift (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.15 · fal ~$182.09
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
