@@ -126,3 +126,17 @@ The flashy three. Brian: "too flashy and colorful".
 | [tsumugi-by-nano3](round-one/tsumugi-by-nano3.webp) | Tsumugi in the comparison of picture models |  |  | 2720 x 1530 | Nano Banana 3 | `x-nano3-t2` |
 | [kohaku-by-krea3](round-one/kohaku-by-krea3.webp) | Kohaku in the comparison of picture models |  |  | 2560 x 1440 | Krea 3 | `x-krea3-k1` |
 | [tsumugi-by-krea3](round-one/tsumugi-by-krea3.webp) | Tsumugi in the comparison of picture models |  |  | 2560 x 1440 | Krea 3 | `x-krea3-t2` |
+
+## Midjourney test (Dec 28, 2026)
+
+Sixteen pictures made by Brian by hand in Midjourney, one run of four for each of four moments, no rerolls, to compare with the GPT Image 2.6 pictures above. Folder: [`midjourney/`](midjourney/). 1456 x 816, as Midjourney first makes them (not enlarged). The words are in `KICKOFF.md` of `prototypes/2026-12-28-midjourney-concept-art/` in crabtoast90-dev/KellyNToast1. Not scored yet.
+
+| Moment | Pictures | Earlier picture of the same moment |
+|---|---|---|
+| Sayo, the lunge | `sayo-lunge-1` to `-4` | [moonlit-lunge](sayo/moonlit-lunge.webp) |
+| Sayo, on the beam | `sayo-beam-1` to `-4` | [beam-from-below](sayo/beam-from-below.webp) |
+| Mikage, in the armchair | `mikage-chair-1` to `-4` | [armchair](mikage/armchair.webp) |
+| Mikage, walking | `mikage-walk-1` to `-4` | [corridor-walk](mikage/corridor-walk.webp) |
+
+Side by side: [labelled sheet](midjourney/midjourney-vs-gpt-image-labelled.jpg). For someone who has not seen them: [blind sheet](midjourney/midjourney-vs-gpt-image-blind.jpg), with its key in `midjourney/blind-key.json`.
+
