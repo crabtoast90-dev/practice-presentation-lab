@@ -1,7 +1,7 @@
 // The meeting, no picture in it: ten stolen minutes. They say what holds them back, you answer in one of the ways open to you, and you decide when to ask. Nothing is rolled.
 //   M = begin(O, lead, spy, calm)   ways(M) what can be said now, and why not   say(M, way)   court(M) seduction, all or nothing   look(M, spot)   ask(M)
 import { LEADS } from './city.js'; import { TALK } from './meet-words.js';
-export const RULE = { need: { reyes: 10.2, imani: 8, teddy: 8 }, patience: 3, askFrom: 2, looks: 2, commit: 0.5, helped: 0.6, word: 0.7, exit: 0.4, believed: 2.5, calm: 0.7 };
+export const RULE = { need: { reyes: 11.5, imani: 10, teddy: 10 }, patience: 3, askFrom: 2, looks: 1, commit: 0.5, helped: 0.6, word: 0.7, exit: 0.4, believed: 2.5, calm: 0.7 };
 export const WAYS = { asylum: 'A safe way out', bargain: 'A promise', truth: 'The truth' };
 export const MOODS = ['Shut', 'Listening', 'Wavering', 'Ready'];
 // what each answer is worth to them at that moment, 0 to 3

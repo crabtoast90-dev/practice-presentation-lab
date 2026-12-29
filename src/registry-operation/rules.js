@@ -110,9 +110,9 @@ export const thud = (w, v) => dist(w, v) <= G.sight.thud && clear(w, v); // whoe
 function witness(S, by, l, loud) { // an attack: who sees it, and who hears it
   if (S.alarm) return; for (const w of watchers(S)) if (!w.alert && w.post && w.kind !== 'hollis') { if (l.some((v) => v !== w && (sees(S, w, v.x, v.y) || thud(w, v))) || (!by.borrowed && sees(S, w, by.x, by.y, by))) notice(S, w, by); else if (loud && dist(w, by) <= G.sight.loud) notice(S, w, by, 'heard'); }
 }
-export function alarm(S, by) {
-  if (S.alarm) return; S.alarm = true; S.alarmAt = S.clock; S.alarmBy = by?.uid ?? 0; for (const u of S.units) if (u.side === 'them') { u.calm = false; u.alert = null; u.lure = 0; }
-  if (!S.o.novans) G.vans.forEach(([t, n], i) => S.marks.push({ id: 'van' + i, kind: 'van', init: t + (S.o.van ?? 0), n })); const h = hollis(S); if (h) { if (!h.intent && by && by.side === 'us' && S.o.ace.gifts.includes('quick')) { h.intent = { id: 'quick', to: by.uid, at: [h.x, h.y] }; h.init = Math.min(h.init, 12); note(S, 'intent', { uid: h.uid, id: 'quick', to: by.uid }); } else if (!h.intent) { h.intent = { id: 'ear', at: [h.x, h.y] }; h.init = Math.max(h.init, 14); } } else if (S.o.ace) due(S, S.o.ace.near || S.kind === 'back' ? G.hollis.near : G.hollis.alarm); note(S, 'alarm', { uid: by?.uid ?? 0 });
+export function alarm(S, by, why = '') {
+  if (S.alarm) return; S.marks = S.marks.filter((m) => m.kind !== 'missed'); S.alarm = true; S.alarmAt = S.clock; S.alarmBy = by?.uid ?? 0; for (const u of S.units) if (u.side === 'them') { u.calm = false; u.alert = null; u.lure = 0; }
+  if (!S.o.novans) G.vans.forEach(([t, n], i) => S.marks.push({ id: 'van' + i, kind: 'van', init: t + (S.o.van ?? 0), n })); const h = hollis(S); if (h) { if (!h.intent && by && by.side === 'us' && S.o.ace.gifts.includes('quick')) { h.intent = { id: 'quick', to: by.uid, at: [h.x, h.y] }; h.init = 1; for (const u of spies(S)) if (u.uid !== S.actor) u.init = Math.max(u.init, 2); note(S, 'intent', { uid: h.uid, id: 'quick', to: by.uid }); } else if (!h.intent) { h.intent = { id: 'ear', at: [h.x, h.y] }; h.init = Math.max(h.init, 14); } } else if (S.o.ace) due(S, S.o.ace.near || S.kind === 'back' ? G.hollis.near : G.hollis.alarm); note(S, 'alarm', { uid: by?.uid ?? 0, why });
 }
 function due(S, t) { if (!S.o.ace || hollis(S) || S.marks.some((m) => m.kind === 'hollis')) return; S.marks.push({ id: 'hollis', kind: 'hollis', init: t }); note(S, 'due', { in: t }); }
 
@@ -126,7 +126,7 @@ export function forecast(S, by, to, id, pos = by) {
   let a = id === 'quietcut' ? 'back' : arc(pos, to); if (id === 'bank') a = 'back'; if (!us && has(to, 'ear')) a = 'front'; const moved = pos.x !== by.x || pos.y !== by.y, still = by.still && !moved, amb = us && (S.alarm && moved && !by.borrowed && !by.ghost ? !by.shown && !seers(S, pos.x, pos.y, by).length : ambushes(S, p, to));
   let n = k.hit * (a === 'back' ? G.arc.backX : a === 'side' ? G.arc.sideX : 1); const c = melee || id === 'bank' || k.round ? 0 : cover(pos, to), d = dist(pos, to); const brace = !melee && cover(to, pos) > 0; // she rests the gun on what she stands behind
   if (us) {
-    if (amb) n *= G.ambush; if (k.flank && a !== 'front') n *= k.flank; if (k.still && still) n *= k.still.x ?? k.still; if (melee && by.kind === 'akane') n *= 1 + G.edge.each * by.edge; if (k.blade || k.kind === 'blade') { if (has(by, 'heavy')) n *= 1.25; }
+    if (amb) n *= to.wary ? G.wary : G.ambush; if (k.flank && a !== 'front') n *= k.flank; if (k.still && still) n *= k.still.x ?? k.still; if (melee && by.kind === 'akane') n *= 1 + G.edge.each * by.edge; if (k.blade || k.kind === 'blade') { if (has(by, 'heavy')) n *= 1.25; }
     if (to.known) n *= 1 + GIFTS.faces.more / 100; const w = NAT(to); if (nat && w) n *= G.beats[nat] === w ? G.natureX : G.beats[w] === nat ? G.natureLow : 1; if (id === 'heavy' && to.kind !== 'hollis') n = 999; if (id === 'breath') n = (k.hit + k.more * (1 - by.hp / by.max)) * (amb ? 1.5 : 1); if (FOES[to.kind]?.shield && a === 'front' && id !== 'breath' && id !== 'heavy') n *= FOES[to.kind].shield; if (to.hard) n *= 1 - INTENTS.iron.less;
   } else if (to.marked && by.kind === 'hollis') n *= 1.5;
   const sure = melee || k.sure || id === 'steady' || amb || by.sure || (us && to.heard); let pc = 100; if (!sure) pc = by.aim + (brace ? G.cover.brace : 0) + (k.still?.aim && still ? k.still.aim : 0) - (c === 2 ? G.cover.high : c ? G.cover.low : 0) - Math.max(0, d - G.far.from) * G.far.each - (k.less ?? 0) - to.dodge - (to.low ? 35 : 0);
@@ -138,13 +138,13 @@ function hurt(S, by, to, id, f = forecast(S, by, to, id)) { // one attack on one
   const hits = []; let sum = 0; for (let i = 0; i < f.n && to.hp > 0; i++) {
     let v, miss = false, crit = false, why = ''; if (S.avg) v = f.pc * (f.each * (1 - f.crit) + f.critHit * f.crit); else { miss = roll(S) >= f.pc; crit = !miss && roll(S) < f.crit; v = miss ? 0 : crit ? f.critHit : f.each; }
     if (!miss && v > 0) { if (to.kind === 'image') { to.hits--; v = 0; why = 'image'; if (to.hits <= 0) to.hp = 0; } else if (to.ahead && to.ward) { to.ahead = false; v = 0; why = 'ahead'; } else if (to.hold) { v = 0; why = 'hold'; } else if (to.slip) { to.slip--; v = 0; why = 'slip'; } else if (to.iron > 0) { to.iron--; v = 0; why = 'iron'; } }
-    const was = to.hp; if (v) { to.hp -= v; if (to.hp < 0.5) to.hp = 0; if (to.kind === 'hollis' && !to.risen && to.hp <= to.max * HOLLIS.last) { to.hp = to.max * HOLLIS.last; to.hold = true; } } const took = to.kind === 'image' ? 0 : was - to.hp; sum += v; if (by.side === 'us') S.stats[thing(id)?.kind === 'gun' || thing(id)?.gun ? 'gun' : 'blade'] += took; else if (to.side === 'us') S.stats.taken += took; hits.push({ v: Math.round(v), miss, crit, why, hp: to.hp });
+    const was = to.hp; if (v) { if (to.kind === 'hollis') to.wary = true; to.hp -= v; if (to.hp < 0.5) to.hp = 0; if (to.kind === 'hollis' && !to.risen && to.hp <= to.max * HOLLIS.last) { to.hp = to.max * HOLLIS.last; to.hold = true; } } const took = to.kind === 'image' ? 0 : was - to.hp; sum += v; if (by.side === 'us') S.stats[thing(id)?.kind === 'gun' || thing(id)?.gun ? 'gun' : 'blade'] += took; else if (to.side === 'us') S.stats.taken += took; hits.push({ v: Math.round(v), miss, crit, why, hp: to.hp });
   }
   if (by.side === 'us') by.dealt = (by.dealt ?? 0) + sum; if (to.side === 'us' && by.kind === 'hollis' && to.marked) to.marked = 0; return { to: to.uid, arc: f.arc, ambush: f.ambush, cover: f.cover, hits, sum: Math.round(sum), dead: to.hp <= 0 };
 }
 function fell(S, by, v, quiet = false) {
   S.marks = S.marks.filter((m) => m.by !== v.uid); v.down = true; if (v.kind === 'image') { note(S, 'down', { uid: v.uid, by: by?.uid ?? 0 }); return; }
-  if (v.side === 'them') { S.stats.downed++; if (by) by.felled = (by.felled ?? 0) + 1; if (!S.alarm && !quiet) S.bodies.push({ x: v.x, y: v.y, uid: v.uid }); } if (v.side === 'us' && !v.ward) { v.fallen = true; if (v.carry) { const q = unit(S, v.carry); v.carry = 0; q.carried = 0; lie(S, q, v); } lie(S, v, v); }
+  if (v.side === 'them') { S.stats.downed++; if (by) by.felled = (by.felled ?? 0) + 1; if (!S.alarm && !quiet) S.bodies.push({ x: v.x, y: v.y, uid: v.uid }); if (!S.alarm && v.kind !== 'hollis' && !S.marks.some((m) => m.kind === 'missed')) { const t = G.missed + (S.o.listen ? G.missedHeard : 0); S.marks.push({ id: 'missed', kind: 'missed', init: t }); note(S, 'owed', { in: t }); } } if (v.side === 'us' && !v.ward) { v.fallen = true; if (v.carry) { const q = unit(S, v.carry); v.carry = 0; q.carried = 0; lie(S, q, v); } lie(S, v, v); }
   note(S, 'down', { uid: v.uid, by: by?.uid ?? 0 }); check(S);
 }
 function lie(S, v, at0) { v.x = at0.x; v.y = at0.y; S.marks.push({ id: 'take' + v.uid, kind: 'take', init: G.carry.time, of: v.uid }); }
@@ -163,6 +163,7 @@ export function advance(S) {
   while (!S.over && !S.actor) {
     let nx = null, bp = 9; const see = (o, p) => { if (!nx || o.init < nx.init - 1e-9 || (Math.abs(o.init - nx.init) < 1e-9 && p < bp)) { nx = o; bp = p; } }; for (const m of S.marks) see(m, 0); for (const u of S.units) if (up(u) && u.kind !== 'image') see(u, u.side === 'us' ? 1 : 2);
     if (!nx) return null; const dt = Math.max(0, nx.init); S.clock += dt; for (const m of S.marks) m.init -= dt; for (const u of S.units) if (up(u)) u.init = Math.max(0, u.init - dt);
+    if (nx.kind === 'missed') { S.marks = S.marks.filter((m) => m !== nx); alarm(S, null, 'missed'); continue; }
     if (nx.kind === 'take') { S.marks = S.marks.filter((m) => m !== nx); const v = unit(S, nx.of); v.taken = true; note(S, 'taken', { uid: v.uid }); check(S); continue; }
     if (nx.kind === 'van' || (nx.kind === 'hollis' && nx.id === 'hollis')) { S.marks = S.marks.filter((m) => m !== nx); if (nx.kind === 'van') van(S, nx); else arrive(S); continue; }
     S.actor = nx.uid; nx.watch = null; S.last = null;

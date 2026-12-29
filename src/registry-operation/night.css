@@ -50,3 +50,5 @@ em { font-style: normal; } i { font-style: normal; } s { text-decoration: none; 
 #hud::before, #hud::after { content: ''; position: absolute; left: 0; right: 0; height: 0; background: #04070b; transition: height .18s; z-index: 0; } #hud::before { top: 0; } #hud::after { bottom: 0; } #hud[data-close="1"]::before, #hud[data-close="1"]::after { height: 7vh; }
 #hud > * { transition: opacity .16s; } #hud[data-close="1"] > :is(#line, #goal, #corner, #tip, #panel, #boss) { opacity: 0; } #hud[data-close="1"] #say .hint { opacity: 0; }
 .g5, [data-five] { align-content: start; justify-content: start; }
+
+[data-five].on { outline: 2px solid #ffd27a; } .chip.mark.missed b { background: #b3261c; color: #fff; }

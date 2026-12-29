@@ -4,24 +4,24 @@
 
 | Player | Of the board done | Nights | People home | Said yes | Days | Heat at the end |
 |---|---|---|---|---|---|---|
-| planner | 33% | 1.9 | 1.8 | 2.4 | 5.4 | 2.9 |
-| planner, likes to fight them out | 42% | 1.9 | 1.9 | 2.9 | 6.7 | 2.9 |
-| loud, likes to fight them out | 42% | 1.6 | 0.8 | 2.3 | 6.3 | 5.8 |
-| loud, likes the hunt | 48% | 2.0 | 0.6 | 2.3 | 7.8 | 4.5 |
-| wanderer | 39% | 1.9 | 1.8 | 2.9 | 6.3 | 2.8 |
-| planner, likes taking them back | 55% | 2.0 | 1.8 | 0.0 | 7.7 | 2.1 |
+| planner | 33% | 1.9 | 1.8 | 2.4 | 5.4 | 3.1 |
+| planner, likes to fight them out | 43% | 1.9 | 1.8 | 2.9 | 6.7 | 3.8 |
+| loud, likes to fight them out | 42% | 1.5 | 0.8 | 2.1 | 6.1 | 5.9 |
+| loud, likes the hunt | 45% | 1.9 | 0.5 | 1.9 | 7.3 | 4.9 |
+| wanderer | 40% | 1.9 | 1.9 | 2.9 | 6.3 | 3.5 |
+| planner, likes taking them back | 55% | 2.0 | 1.8 | 0.0 | 7.8 | 2.6 |
 
 ## The four nights
 
 | Night | Reached | Fought | Won | Won with four or more jobs behind it | Won with fewer | Alarm | Captured each |
 |---|---|---|---|---|---|---|---|
-| Walk them out | 45 | 0 | - | - (0) | - (0) | - | - |
-| Extraction under fire, Reyes | 35 | 35 | 83% | 83% (35) | - (0) | 46% | 0.6 |
-| Extraction under fire, Imani | 37 | 37 | 73% | 75% (36) | 0% (1) | 68% | 1.6 |
-| Extraction under fire, Teddy | 11 | 11 | 91% | 91% (11) | - (0) | 18% | 0.3 |
-| Take them back | 30 | 30 | 97% | 97% (30) | - (0) | 23% | 0.3 |
-| Take one of yours back | 1 | 1 | 0% | 0% (1) | - (0) | 100% | 3.0 |
-| The hunt | 23 | 23 | 91% | 91% (23) | - (0) | 100% | 0.2 |
+| Walk them out | 46 | 0 | - | - (0) | - (0) | - | - |
+| Extraction under fire, Reyes | 30 | 30 | 90% | 90% (30) | - (0) | 63% | 0.8 |
+| Extraction under fire, Imani | 39 | 39 | 72% | 74% (38) | 0% (1) | 97% | 1.8 |
+| Extraction under fire, Teddy | 8 | 8 | 75% | 75% (8) | - (0) | 25% | 0.6 |
+| Take them back | 31 | 31 | 97% | 97% (31) | - (0) | 48% | 0.2 |
+| Take one of yours back | 0 | 0 | - | - (0) | - (0) | - | - |
+| The hunt | 24 | 24 | 71% | 71% (24) | - (0) | 100% | 0.8 |
 
 ## Every job changes something on the night
 

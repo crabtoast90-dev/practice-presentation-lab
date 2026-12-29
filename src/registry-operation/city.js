@@ -34,7 +34,7 @@ export const JOBS = {
   cache: { front: 'place', name: 'Plant a cache', steps: 2, heat: 1, pay: ['A marked spot: her own gift, ready again at once and free', 'A second marked spot'], night: 'A gold spot on the ground: step on it' },
   exit: { front: 'place', name: 'Lay the way out', steps: 2, heat: 0, pay: ['The door in the customs shed opens at once', 'A closer door, at the head of the pier'], night: ['The door is ready', 'A closer door'] },
   shadow: { front: 'rival', name: 'Shadow the ace', steps: 3, heat: 1, pay: ['Two of her gifts, and what breaks them', 'All of her gifts', 'Where she is alone: opens the hunt'], night: 'Breaking her moves costs her twice the time, and 100 Health' },
-  listen: { front: 'rival', name: 'Listen in', steps: 1, heat: 0, pay: ['Lantern\'s exact clocks, and what it is lying about. Opens "the truth" at every meeting'], night: 'The first time somebody notices, you hear it called in: 20 more to stop them' },
+  listen: { front: 'rival', name: 'Listen in', steps: 1, heat: 0, pay: ['Lantern\'s exact clocks, and what it is lying about. Opens "the truth" at every meeting'], night: 'The first time somebody notices, 20 more to stop them. A watcher who goes down is missed 60 later' },
   draw: { front: 'rival', of: 'lead', name: 'Draw them off', steps: 9, heat: 2, pay: ['Two more days, and no watch tomorrow'], night: 'No watch on them, if you go tomorrow' },
   thin: { front: 'rival', name: 'Thin the watch', steps: 4, heat: 2, pay: ['Two watchers fewer on every night'], night: 'Fewer people standing watch' },
   work: { front: 'people', of: 'contact', name: 'Work', steps: 3, heat: 0 },
@@ -58,7 +58,7 @@ export const OPENINGS = {
   crate: { name: 'An unlocked van', text: 'Lantern\'s own radio: hear their clocks, and one watcher fewer.', heat: 1 },
 };
 export const ACES = [
-  { id: 'hollis', name: 'Hollis', full: 'Evelyn Hollis', gifts: ['ear', 'iron', 'quick', 'hush', 'breath'], hp: 1000 },
-  { id: 'voss', name: 'Voss', full: 'Katherine Voss', gifts: ['iron', 'quick', 'breath', 'ear', 'sightline'], hp: 1250, note: 'Lantern\'s next ace. She carries most of what Hollis had, and Sightline: one shot as far as she can see.' },
+  { id: 'hollis', name: 'Hollis', full: 'Evelyn Hollis', gifts: ['ear', 'iron', 'quick', 'hush', 'breath'], hp: 1400 },
+  { id: 'voss', name: 'Voss', full: 'Katherine Voss', gifts: ['iron', 'quick', 'breath', 'ear', 'sightline'], hp: 1650, note: 'Lantern\'s next ace. She carries most of what Hollis had, and Sightline: one shot as far as she can see.' },
 ];
 export const KEEP = { ear: 'ear', iron: 'iron', quick: 'quick', hush: 'hush', breath: 'breath', sightline: 'still', ten: 'ten', mend: 'mend', bank: 'bank' }; // which gift of yours an ace's becomes

@@ -25,3 +25,4 @@
 {"out": "hero/registry-operation/raw-reyes-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "reyes, 3D model of the body", "usd": 0.65, "units": "65", "secs": 166, "server": 162.60800004005432}
 {"out": "hero/registry-operation/raw-teddy-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "teddy, 3D model of the head", "usd": 0.65, "units": "65", "secs": 243, "server": 220.15400004386902}
 {"out": "hero/registry-operation/raw-reyes-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "reyes, 3D model of the head", "usd": 0.65, "units": "65", "secs": 287, "server": 60.007999897003174}
+{"out": "hero/registry-operation/imani-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "imani, body from three sides", "usd": 0.0816, "units": "0.0816", "secs": 41, "server": 40.271000146865845}
