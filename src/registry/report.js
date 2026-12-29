@@ -12,8 +12,8 @@ export function report(N) {
   };
   const lost = N.done.flatMap((d) => d.log.filter((x) => !x.win).map((x) => {
     const a = natureOf(x.mine), b = natureOf(x.foe), c = circle(a, b), seen = x.first === 'foe' && x.foeShown.length === 1;
-    const why = x.foe === 'breath' && x.turned ? 'Last Breath beats anything once you have two points.' : x.odd ? `★ An exception: ${NATURES[a].name} normally beats ${NATURES[b].name}.` : c < 0 ? `${NATURES[b].name} beats ${NATURES[a].name}.` : 'Same nature: these two cards decide it.';
-    return { where: ENCOUNTERS.find((e) => e.id === d.id).title, what: `${name(x.mine)} against ${FOES[x.foe].name}`, line: x.tries.at(-1).line, why: `${why}${seen ? ' You saw it coming.' : x.first === 'me' ? ' You went first, so it was answered.' : ''}${x.points === 0 ? ' It did not cost you a point.' : x.points === 2 ? ' It cost two points.' : ''}` };
+    const why = x.mine === 'seduction' && SPIES[N.spy].charm === 'poor' && !N.lent.includes('sweet') ? 'Not something Akane can do.' : x.foe === 'breath' && x.turned ? 'Last Breath beats anything once Hollis is one point from losing.' : x.odd ? `★ An exception: ${NATURES[a].name} normally beats ${NATURES[b].name}.` : c < 0 ? `${NATURES[b].name} beats ${NATURES[a].name}.` : 'Same nature: these two cards decide it.';
+    return { where: ENCOUNTERS.find((e) => e.id === d.id).title, what: `${name(x.mine)} against ${FOES[x.foe].name}`, line: `${x.tries.length > 1 && x.tries[0].win ? `It beat ${FOES[x.tries[0].foe].name}, but Hollis was quick. ` : ''}${x.tries.at(-1).line}`, why: `${why}${seen ? ' Their card was already in view.' : x.first === 'me' ? ' You went first, so it was answered.' : ''}${x.points === 0 ? ' It did not cost you a point.' : x.points === 2 ? ' It cost two points.' : ''}` };
   }));
   return { preps: N.preps.map((id) => ({ id, text: preps[id]() })), lost };
 }

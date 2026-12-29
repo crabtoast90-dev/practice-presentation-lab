@@ -12,7 +12,7 @@ export const exception = (mine, foe) => { const c = circle(natureOf(mine), natur
 export function newNight({ spy, lent, preps, seed = 1, shows = 1 }) {
   const rnd = dice(seed), N = { spy, lent: [...lent], hand: [SPIES[spy].own, ...lent], preps: [...preps], seed, shows, rnd, at: -1, done: [], seen: new Set(), opened: [], known: new Set(), habits: new Set(), convinced: false, alarm: false, hurt: false, over: null, prize: null, holder: null, helped: { fog: [], yard: [], file: [], watch: [] } };
   N.deals = Object.fromEntries(ENCOUNTERS.map((e) => [e.id, [...(e.always ?? []), ...shuffle(e.pool, rnd)].slice(0, e.deal)]));
-  if (preps.includes('watch')) N.watched = shuffle(ENCOUNTERS[3].pool, rnd).slice(0, 2);
+  if (preps.includes('watch')) N.watched = shuffle(ENCOUNTERS[3].pool.filter((f) => f !== 'breath'), rnd).slice(0, 2);
   for (const id of [...(N.watched ?? []), ...(preps.includes('file') ? N.deals.reyes : []), ...(preps.includes('yard') ? N.deals.yard : [])]) N.known.add(id);
   if (preps.includes('file')) N.habits.add('angry');
   return N;
@@ -22,7 +22,7 @@ export function startEncounter(N) {
   const def = ENCOUNTERS[++N.at], E = N.E = { id: def.id, def, need: def.need, hand: [...N.hand], played: [], foes: [...N.deals[def.id]], spent: [], me: 0, foe: 0, first: null, exact: false, way: false, luck: false, hush: false, shut: false, ban: null, count: 0, log: [], end: null, pending: null, aheadLeft: false, back: false };
   if (def.id === 'reyes') { E.hand.push('asylum', 'seduction', 'bargain'); if (N.preps.includes('file') || N.lent.includes('ear')) E.hand.push('truth'); }
   if (def.id === 'yard') { E.aheadLeft = N.convinced; E.back = N.preps.includes('yard'); }
-  if (def.id === 'hollis') { if (N.hurt) E.foe = 1; if (N.alarm) N.hand.forEach((c) => N.seen.add(c)); }
+  if (def.id === 'hollis') { N.known.add('breath'); if (N.hurt) E.foe = 1; if (N.alarm) N.hand.forEach((c) => N.seen.add(c)); }
   commit(N); return E;
 }
 
@@ -36,6 +36,7 @@ export function outcome(N, mine, foe, first = N.E.first) {
   let win = base; if (mineAny && !foeAny) win = true; if (foeAny && !mineAny) win = false;
   if (mine === 'asylum' && foe === 'moved' && N.preps.includes('yard')) win = true;
   if (mine === 'seduction' && foe === 'ahead' && charm(N.spy, N.lent) === 'strong') win = true;
+  if (mine === 'seduction' && charm(N.spy, N.lent) === 'poor') win = false;
   const turned = win !== base; return { win, line: turned ? (r[2] ?? r[1]) : r[1], turned, odd: !turned && exception(mine, foe), hushed };
 }
 export const showsNeeded = (N, card) => { const E = N.E; if (E.first !== 'me') return 0; const rest = E.hand.length - 1; const fake = card === 'borrowed' && !E.hush; return Math.min(rest, (E.exact || N.shows === 1 ? 0 : 1) + (fake ? 1 : 0)); };
@@ -67,7 +68,7 @@ function settle(N) {
   else { if (F.two && its) { pts = 2; x.notes.push(`${F.name}: it counts as two.`); } if (m === 'skin' && on) { pts = 0; x.notes.push('Iron Skin: they do not score.'); } else if (E.luck) { pts = 0; x.notes.push('Small Luck: it goes right after all. They do not score.'); } else if (E.back) { pts = 0; E.back = false; N.helped.yard.push(f); x.notes.push('The second way across: this one does not count.'); } }
   x.points = pts; if (x.win) E.me = Math.min(E.need, E.me + pts); else E.foe = Math.min(E.need, E.foe + pts);
   const last = E.played.at(-1); spend(E, m); spendFoe(E, f); note(N, m); if (x.shown) x.shown.forEach((c) => note(N, c));
-  E.luck = false; E.ban = null; E.exact = false; E.hush = false; E.shut = false; if (!its && F.use) x.notes.push(`Kept Faces: the use on ${F.name} does nothing.`); let sees = false;
+  E.luck = false; E.ban = null; E.exact = false; E.hush = false; E.shut = false; if (!its && F.use) x.notes.push(`Kept Faces: the trick on ${F.name} does nothing.`); let sees = false;
   if (x.hushed && f === 'hush') x.notes.push(`Hush: ${name(m)} does nothing but strike.`);
   if (on) {
     if (m === 'ear') sees = true; if (m === 'way') { E.way = true; } if (m === 'luck') E.luck = true;

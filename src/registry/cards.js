@@ -7,10 +7,10 @@ export const GIFTS = {
   quiet: { name: 'Quiet Cut', nature: 'guile', own: 'sayo', by: 'Her own', use: 'If it wins, they go first next.' },
   steady: { name: 'Steady', nature: 'sight', own: 'mikage', by: 'Her own', use: 'If they went first, it beats anything.' },
   red: { name: 'Red Edge', nature: 'force', own: 'akane', by: 'Her own', use: 'Once you have a point here, it beats anything, even Last Breath.' },
-  ear: { name: 'True Ear', nature: 'sight', by: 'A court interpreter nobody has lied to in twenty years', use: 'Next exchange, you see their card before you choose.' },
+  ear: { name: 'True Ear', nature: 'sight', by: 'A court interpreter nobody has lied to in twenty years', use: 'Win or lose, you see their next card before you choose.' },
   hands: { name: 'Still Hands', nature: 'sight', by: 'A watch repairer whose hands have never shaken', use: 'It cannot miss: it also beats Sight.' },
-  way: { name: 'Wayfinder', nature: 'sight', by: 'A long-haul driver who has never been lost', use: 'For the rest of this encounter, you never have to go first.' },
-  faces: { name: 'Kept Faces', nature: 'sight', by: 'A retired schoolteacher who remembers every face', use: 'You see every card they hold, and the use on their next card does nothing.' },
+  way: { name: 'Wayfinder', nature: 'sight', by: 'A long-haul driver who has never been lost', use: 'For the rest of this encounter, when you win, both choose in secret.' },
+  faces: { name: 'Kept Faces', nature: 'sight', by: 'A retired schoolteacher who remembers every face', use: 'You see every card they hold, and the trick on their next card does nothing.' },
   borrowed: { name: 'Borrowed Face', nature: 'guile', by: 'A wedding singer everyone mistakes for someone they know', use: 'If you go first, they see another of your cards instead.' },
   second: { name: 'Second Self', nature: 'guile', by: 'A night nurse seen on two wards at once', use: 'If it loses, it comes back to your hand.' },
   sweet: { name: 'Sweet Word', nature: 'guile', by: 'A late-night radio host people simply believe', use: 'Name a nature. They will not play it next, if they can help it.' },
@@ -38,7 +38,7 @@ export const WAYS = {
 export const CHARM = {
   strong: { use: 'It also beats "He has seen how this ends".', note: 'He cannot look away' },
   fair: { use: 'If it wins, he goes first next.', note: 'She can do this' },
-  poor: { use: 'No use. Akane flirts like she is choosing a target.', note: 'Not her strength' },
+  poor: { use: 'It convinces nobody. Akane flirts like she is choosing a target.', note: 'Not her strength' },
 };
 export const cardOf = (id, spy, lent = []) => { const c = GIFTS[id] ?? WAYS[id] ?? FOES[id]; return id === 'seduction' ? { ...c, id, use: CHARM[charm(spy, lent)].use, by: CHARM[charm(spy, lent)].note } : { ...c, id }; };
 export const charm = (spy, lent) => (lent.includes('sweet') ? 'strong' : SPIES[spy].charm);
@@ -58,23 +58,23 @@ export const FOES = {
   hear: { name: 'True Ear', nature: 'sight', copied: true, what: 'Copied from someone Lantern holds', use: 'Next exchange, she sees your card before she chooses.', sees: true },
   hskin: { name: 'Iron Skin', nature: 'force', copied: true, what: 'Copied', use: 'If it loses, you do not score.', noScore: true },
   hquick: { name: 'Quick', nature: 'force', copied: true, what: 'Copied', use: 'If it loses, she plays another card at once against yours.' },
-  hush: { name: 'Hush', nature: 'guile', copied: true, what: 'Copied. You do not have this one', use: 'The use on your card does nothing, now and next exchange.' },
-  breath: { name: 'Last Breath', nature: 'force', copied: true, what: 'Copied. You do not have this one', use: 'Once you have two points, it beats anything.' },
+  hush: { name: 'Hush', nature: 'guile', copied: true, what: 'Copied. You do not have this one', use: 'The trick on your card does nothing, now and next exchange.' },
+  breath: { name: 'Last Breath', nature: 'force', copied: true, what: 'Copied. You do not have this one', use: 'Once Hollis is one point from losing, it beats anything.' },
 };
 
 export const PREPS = {
-  watch: { name: 'Watch Hollis', get: 'Learn two of her five gifts.' },
+  watch: { name: 'Watch Hollis', get: 'Learn two of the four gifts she hides.' },
   file: { name: 'Read his file', get: 'Learn why Reyes holds out, and that Lantern is lying about Ana. The truth becomes a card.' },
   yard: { name: 'Walk the yard', get: 'Know what is in the yard, and a second way across: your first lost exchange there does not count.' },
-  fog: { name: 'Wait for the fog', get: 'At the terminal you never have to go first, and nothing you play there is reported to Hollis.' },
+  fog: { name: 'Wait for the fog', get: 'At the terminal, when you win, both choose in secret. Nothing you play there is reported to Hollis.' },
 };
 
 export const ENCOUNTERS = [
-  { id: 'watchers', title: 'The watchers', goal: 'Get into the terminal', need: 2, lantern: true, pool: ['cam', 'dog', 'pair', 'gate'], deal: 3, lose: 'Hollis is told every gift you carry.', win: 'You are inside, unseen.' },
+  { id: 'watchers', title: 'The watchers', goal: 'Get into the terminal', need: 2, lantern: true, pool: ['cam', 'dog', 'pair', 'gate'], deal: 3, lose: 'Hollis is told every gift you carry.', win: 'You are inside. Hollis hears only of the gifts you used.' },
   { id: 'reyes', title: 'Daniel Reyes', goal: 'Convince him to come', need: 2, pool: ['ana', 'moved', 'ahead'], deal: 3, lose: 'He comes, but he will not help in the yard or lend his gift.', win: 'He is coming. His gift helps once in the yard.' },
   { id: 'yard', title: 'The yard', goal: 'Cross to the pier', need: 2, lantern: true, pool: ['search', 'dead', 'voice'], always: ['lights'], deal: 3, lose: 'You reach the pier hurt. Hollis starts with one point.', win: 'You reach the pier whole.' },
-  { id: 'hollis', title: 'Evelyn Hollis', goal: 'Reach the door in the customs shed', need: 3, lantern: true, pool: ['hear', 'hskin', 'hquick', 'hush', 'breath'], deal: 5, lose: 'She is captured. The night ends here.', win: 'You take one of her gifts.' },
+  { id: 'hollis', title: 'Evelyn Hollis', goal: 'Reach the door in the customs shed', need: 3, lantern: true, pool: ['hear', 'hskin', 'hquick', 'hush', 'breath'], deal: 5, lose: 'Your spy is captured. The night ends here.', win: 'You take one of her gifts.' },
 ];
 // How the other side chooses (brain.js). Bigger = stronger pull; `heat` is how much they wander from their best card.
-export const MIND = { heat: .28, looksFirst: 1.0, wary: .55, keepLast: .9, expect: .8, spend: .16, think: 14, nerve: .05, habit: .16 };
-export const HABITS = { look: 'Lantern looks first: it likes to open with Sight.', last: 'Hollis keeps Last Breath for the end.', angry: 'Reyes starts with his anger, and keeps Ana for last.' };
+export const MIND = { heat: .28, looksFirst: 1.0, wary: .55, keepLast: .9, expect: .8, spend: .16, think: 14, nerve: .05, habit: .16, looks: .5, hollisLooks: .3, warier: .1 };
+export const HABITS = { look: 'Lantern looks first: three times in four it opens with Sight.', hollisLook: 'Hollis looks first less often: about two times in five.', last: 'Hollis keeps Last Breath for the end.', angry: 'Reyes starts with "You moved me twice", and keeps Ana for last.' };

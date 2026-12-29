@@ -8,96 +8,96 @@ Written results: 252 pairings, 84 of them matching natures, 20 exceptions to the
 
 | Player | Watchers | Reyes | Yard | Hollis beaten |
 |---|---|---|---|---|
-| Uses what they have seen | 97% | 98% | 95% | 32% |
-| Uses it and thinks ahead | 100% | 100% | 98% | 60% |
-| Random cards | 61% | 46% | 65% | 20% |
+| Uses what they have seen | 97% | 97% | 96% | 29% |
+| Uses it and thinks ahead | 100% | 100% | 98% | 54% |
+| Random cards | 62% | 42% | 61% | 16% |
 
-Exchanges a night: 12.2. Both in secret: 41%. Their exact card already in view: 29%. You went first: 30%. Against Hollis the exchange goes to the other side from the one before 58% of the time.
+Exchanges a night: 12.2. Both in secret: 41%. Their exact card already in view: 28%. You went first: 31%. Against Hollis the exchange goes to the other side from the one before 63% of the time.
 
 | Spy | Hollis beaten |
 |---|---|
-| Sayo | 58% |
-| Mikage | 45% |
+| Sayo | 52% |
+| Mikage | 47% |
 | Akane | 61% |
 
 | Preparation | Hollis beaten |
 |---|---|
-| Watch Hollis | 55% |
-| Read his file | 53% |
-| Walk the yard | 55% |
-| Wait for the fog | 57% |
+| Watch Hollis | 53% |
+| Read his file | 51% |
+| Walk the yard | 56% |
+| Wait for the fog | 59% |
 
 | Gift | Hollis beaten with it | Encounters won of 4 |
 |---|---|---|
-| Kept Faces | 67% | 3.66 |
-| Tireless | 63% | 3.61 |
-| Second Self | 59% | 3.56 |
-| Quick | 59% | 3.57 |
-| Wayfinder | 58% | 3.57 |
-| Small Luck | 57% | 3.54 |
-| Iron Skin | 57% | 3.56 |
-| True Ear | 53% | 3.52 |
-| Still Hands | 51% | 3.51 |
-| Borrowed Face | 49% | 3.47 |
-| Heavy Hand | 49% | 3.49 |
-| Sweet Word | 46% | 3.43 |
+| Iron Skin | 70% | 3.69 |
+| Kept Faces | 60% | 3.59 |
+| Quick | 57% | 3.55 |
+| Still Hands | 56% | 3.56 |
+| Wayfinder | 56% | 3.56 |
+| Small Luck | 55% | 3.54 |
+| Borrowed Face | 54% | 3.53 |
+| Sweet Word | 54% | 3.52 |
+| Tireless | 54% | 3.51 |
+| Second Self | 52% | 3.48 |
+| Heavy Hand | 47% | 3.47 |
+| True Ear | 45% | 3.45 |
 
 Hollis alone: the best of all 120 fixed orders of a hand, against a player who thinks each exchange through, and random cards.
 
 | Hand | Best fixed order | It beats her | Thinking beats her | Random beats her |
 |---|---|---|---|---|
-| Sayo: True Ear, Sweet Word, Quick, Tireless | Tireless, True Ear, Sweet Word, Quick, Quiet Cut | 56% | 65% | 41% |
-| Akane: Heavy Hand, Iron Skin, Tireless, Still Hands | Heavy Hand, Tireless, Iron Skin, Red Edge, Still Hands | 70% | 71% | 27% |
-| Akane: Borrowed Face, Small Luck, Tireless, Heavy Hand | Small Luck, Tireless, Heavy Hand, Red Edge, Borrowed Face | 62% | 62% | 17% |
-| Sayo: Quick, Wayfinder, Heavy Hand, Small Luck | Wayfinder, Quick, Heavy Hand, Small Luck, Quiet Cut | 52% | 66% | 13% |
-| Akane: Kept Faces, Wayfinder, True Ear, Sweet Word | True Ear, Wayfinder, Sweet Word, Kept Faces, Red Edge | 62% | 63% | 20% |
-| Sayo: Small Luck, Sweet Word, Second Self, Kept Faces | Sweet Word, Second Self, Kept Faces, Small Luck, Quiet Cut | 84% | 72% | 18% |
+| Sayo: True Ear, Sweet Word, Quick, Tireless | Quick, Quiet Cut, True Ear, Tireless, Sweet Word | 59% | 62% | 30% |
+| Akane: Heavy Hand, Iron Skin, Tireless, Still Hands | Heavy Hand, Iron Skin, Tireless, Red Edge, Still Hands | 63% | 70% | 32% |
+| Akane: Borrowed Face, Small Luck, Tireless, Heavy Hand | Borrowed Face, Heavy Hand, Red Edge, Tireless, Small Luck | 41% | 63% | 23% |
+| Sayo: Quick, Wayfinder, Heavy Hand, Small Luck | Wayfinder, Quick, Quiet Cut, Small Luck, Heavy Hand | 65% | 50% | 19% |
+| Akane: Kept Faces, Wayfinder, True Ear, Sweet Word | Wayfinder, Kept Faces, Sweet Word, True Ear, Red Edge | 42% | 66% | 17% |
+| Sayo: Small Luck, Sweet Word, Second Self, Kept Faces | Small Luck, Sweet Word, Kept Faces, Quiet Cut, Second Self | 89% | 83% | 20% |
 
 ## The winner shows two cards and plays one of them
 
 | Player | Watchers | Reyes | Yard | Hollis beaten |
 |---|---|---|---|---|
-| Uses what they have seen | 93% | 98% | 96% | 25% |
-| Uses it and thinks ahead | 99% | 100% | 98% | 44% |
-| Random cards | 65% | 49% | 64% | 12% |
+| Uses what they have seen | 94% | 98% | 96% | 28% |
+| Uses it and thinks ahead | 98% | 100% | 98% | 50% |
+| Random cards | 62% | 45% | 67% | 19% |
 
-Exchanges a night: 12.2. Both in secret: 42%. Their exact card already in view: 10%. You went first: 30%. Against Hollis the exchange goes to the other side from the one before 57% of the time.
+Exchanges a night: 12.3. Both in secret: 41%. Their exact card already in view: 9%. You went first: 31%. Against Hollis the exchange goes to the other side from the one before 56% of the time.
 
 | Spy | Hollis beaten |
 |---|---|
-| Sayo | 51% |
-| Mikage | 37% |
-| Akane | 61% |
+| Sayo | 53% |
+| Mikage | 43% |
+| Akane | 53% |
 
 | Preparation | Hollis beaten |
 |---|---|
-| Watch Hollis | 50% |
+| Watch Hollis | 54% |
 | Read his file | 51% |
-| Walk the yard | 46% |
-| Wait for the fog | 49% |
+| Walk the yard | 45% |
+| Wait for the fog | 50% |
 
 | Gift | Hollis beaten with it | Encounters won of 4 |
 |---|---|---|
-| Tireless | 57% | 3.54 |
-| Still Hands | 56% | 3.56 |
-| Iron Skin | 55% | 3.53 |
-| Kept Faces | 54% | 3.50 |
-| Small Luck | 52% | 3.49 |
-| Wayfinder | 50% | 3.50 |
-| Second Self | 48% | 3.43 |
-| True Ear | 46% | 3.46 |
-| Sweet Word | 46% | 3.44 |
-| Quick | 46% | 3.44 |
-| Borrowed Face | 42% | 3.37 |
-| Heavy Hand | 40% | 3.40 |
+| Still Hands | 58% | 3.58 |
+| Second Self | 56% | 3.53 |
+| Kept Faces | 54% | 3.51 |
+| Quick | 53% | 3.51 |
+| Tireless | 53% | 3.49 |
+| Borrowed Face | 49% | 3.45 |
+| Iron Skin | 49% | 3.48 |
+| Small Luck | 47% | 3.47 |
+| True Ear | 45% | 3.45 |
+| Heavy Hand | 42% | 3.40 |
+| Wayfinder | 39% | 3.39 |
+| Sweet Word | 33% | 3.29 |
 
 Hollis alone: the best of all 120 fixed orders of a hand, against a player who thinks each exchange through, and random cards.
 
 | Hand | Best fixed order | It beats her | Thinking beats her | Random beats her |
 |---|---|---|---|---|
-| Sayo: True Ear, Sweet Word, Quick, Tireless | Tireless, True Ear, Sweet Word, Quick, Quiet Cut | 69% | 57% | 37% |
-| Akane: Heavy Hand, Iron Skin, Tireless, Still Hands | Iron Skin, Still Hands, Tireless, Red Edge, Heavy Hand | 85% | 47% | 23% |
-| Akane: Borrowed Face, Small Luck, Tireless, Heavy Hand | Heavy Hand, Small Luck, Tireless, Red Edge, Borrowed Face | 40% | 46% | 24% |
-| Sayo: Quick, Wayfinder, Heavy Hand, Small Luck | Wayfinder, Quick, Quiet Cut, Small Luck, Heavy Hand | 71% | 40% | 25% |
-| Akane: Kept Faces, Wayfinder, True Ear, Sweet Word | True Ear, Wayfinder, Sweet Word, Kept Faces, Red Edge | 58% | 64% | 13% |
-| Sayo: Small Luck, Sweet Word, Second Self, Kept Faces | Sweet Word, Second Self, Kept Faces, Small Luck, Quiet Cut | 89% | 52% | 28% |
+| Sayo: True Ear, Sweet Word, Quick, Tireless | Tireless, True Ear, Sweet Word, Quick, Quiet Cut | 74% | 59% | 33% |
+| Akane: Heavy Hand, Iron Skin, Tireless, Still Hands | Iron Skin, Still Hands, Tireless, Red Edge, Heavy Hand | 83% | 52% | 31% |
+| Akane: Borrowed Face, Small Luck, Tireless, Heavy Hand | Small Luck, Red Edge, Tireless, Borrowed Face, Heavy Hand | 39% | 51% | 22% |
+| Sayo: Quick, Wayfinder, Heavy Hand, Small Luck | Wayfinder, Quick, Quiet Cut, Small Luck, Heavy Hand | 62% | 48% | 28% |
+| Akane: Kept Faces, Wayfinder, True Ear, Sweet Word | True Ear, Wayfinder, Sweet Word, Kept Faces, Red Edge | 69% | 60% | 13% |
+| Sayo: Small Luck, Sweet Word, Second Self, Kept Faces | Small Luck, Sweet Word, Kept Faces, Quiet Cut, Second Self | 83% | 60% | 25% |

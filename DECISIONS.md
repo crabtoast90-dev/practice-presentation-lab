@@ -982,8 +982,10 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - Cards out: more points wins; if level, whoever won the last exchange. No draws. Leftover cards count for nothing, because counting them made one order nearly always best.
   - Watchers and yard draw three cards from four, so nights differ. Reyes's reasons and the yard's dangers have small uses of their own; without them every reader won those encounters.
   - Losing to the watchers: Hollis hears every gift you carry. Losing to Reyes: he comes, but does not help in the yard or lend his gift. Losing the yard: Hollis starts with one point.
-  - Lantern opens with Sight more often, Reyes starts angry and keeps Ana, Hollis keeps Last Breath. They remember how you opened.
-  - The truth about Ana is a card if you read his file or lend True Ear. Seduction beats "He has seen how this ends" when Mikage goes or Sweet Word is lent, less for Sayo, not for Akane.
+  - Habits are true and their odds are said on the table: Lantern opens with Sight three times in four, Hollis about two in five, both less after you open with Force; Reyes starts with "You moved me twice". Stronger habits were tried for Hollis and one fixed order of cards then beat her nine times in ten.
+  - Last Breath is face up from the start of Hollis's fight: the fresh player walked into it with no warning. Watch Hollis shows two of the other four.
+  - The truth about Ana is a card if you read his file or lend True Ear. Seduction beats "He has seen how this ends" when Mikage goes or Sweet Word is lent; for Sayo a win only makes him go first next; Akane's never works, and her card says so.
   - Gifts can be changed after the preparations are read. The sheet's small standing bonuses are left out: one use a gift is enough to read.
   - The rule stays as Brian wrote it (the winner goes first, face up). A variant where the winner shows two and plays one is behind `?shows=2`: it hides more, but fixed orders did better in it.
   - No portraits of the people who lent gifts: each gift has a drawn mark, and the money went to Hollis and Reyes.
+  - Not changed after the fresh player's night: Heavy Hand counts two, so with it a first-to-two encounter can end in one press; the three easy encounters are won nearly always by anyone who uses what they see.

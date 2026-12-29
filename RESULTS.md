@@ -644,3 +644,6 @@ Page `spy.html`. Questions: does the week visibly change the night, and which of
 
 ## Suno against our music generators (2026-12-28)
 Pages `suno-listen.html` (blind) and `rhythm.html?fight=four`. Question: does Suno make better game music than Lyria and MiniMax on the same briefs? **Yes, by a little.** Brian, 2026-12-28: best battle 4.7 (Suno; Lyria 3.5 4.5; MiniMax 4.2), best menu 4.4 (Suno; Lyria 3 Pro 4.3; Lyria 3.5 3.9). Rhythm fight on a Suno song: fun 4.7, the song "a little better" than the other three. Paid: $0.40. One agent session. Report: KellyNToast1, `prototypes/2026-12-28-suno-music/REPORT.md`.
+
+## The Registry, the night as a card game (2026-12-29)
+Page `registry-cards.html`. Question: is a duel of reads fun enough to be the whole mission? Not yet scored. Paid: $0.54. One agent session. Scripted players (`BALANCE-registry.md`): random cards beat Hollis 16 in 100, using what was seen 29, thinking ahead 54; no one order always best; no gift never or always worth it. A fresh player (another Claude session) felt one real read against Hollis and called her "more like arithmetic"; the yard "felt like reading someone". Report: KellyNToast1, `prototypes/2026-12-28-registry-cards/REPORT.md`.

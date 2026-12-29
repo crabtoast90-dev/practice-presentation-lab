@@ -31,8 +31,10 @@ const best = (N, list, v) => { const top = Math.max(...v); return draw(list, v.m
 export function commit(N) {
   const E = N.E; if (N.sim) return E.first === 'foe' ? lead(N) : { card: secret(N) };
   const list = able(N), n = N.depth ?? MIND.think, times = N.opened.filter((o) => o === 'force').length, open = E.count === 0;
+  // Lantern looks first: true two times in three, less for each time you have opened with Force.
+  const eyes = list.filter((f) => natureOf(f) === 'sight'); if (open && E.first === null && E.def.lantern && eyes.length && N.rnd() < (E.id === 'hollis' ? MIND.hollisLooks : MIND.looks) - MIND.warier * times) return { card: eyes[Math.floor(N.rnd() * eyes.length)] };
   // Habits: held on to, but less each time you have been seen to punish them.
-  const habit = (f) => (open && E.def.lantern && natureOf(f) === 'sight' ? Math.max(0, MIND.habit * (1 - .4 * times)) : 0) + (f === 'breath' && E.me < 2 && list.length > 1 ? -MIND.habit : 0) + (E.id === 'reyes' ? (f === 'moved' && open ? MIND.habit : f === 'ana' && E.foes.length > 1 ? -MIND.habit / 2 : 0) : 0);
+  const habit = (f) => (f === 'breath' && E.me < 2 && list.length > 1 ? -MIND.habit : 0) + (E.id === 'reyes' ? (f === 'moved' && open ? MIND.habit : f === 'ana' && E.foes.length > 1 ? -MIND.habit / 2 : 0) : 0);
   if (E.first !== 'foe') { if (list.length === 1) return { card: list[0] }; const M = table(N, list, (S, f, j) => { S.E.foeCard = f; play(S, S.E.hand[j], []); }, n).map((row, i) => row.map((x) => x + habit(list[i]))); return { card: draw(list, mixed(M).rows, N.rnd()) }; }
   const M = table(N, list, (S, f, j) => { S.E.foeCard = f; S.E.foeShown = [f]; play(S, S.E.hand[j], []); }, n).map((row, i) => row.map((x) => x + habit(list[i])));
   if (N.shows === 1 || E.exact || E.foes.length < 2) return { card: best(N, list, M.map((row) => Math.min(...row))), shown: [E.foes[0]] };
