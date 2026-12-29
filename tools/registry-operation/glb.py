@@ -6,10 +6,11 @@ from PIL import Image
 
 def load(path, turn=True):
     import os
-    if not os.path.exists(path):                                                     # the small copy made by archive.py
-        q = np.load(path[:-4] + '.npz'); P, N = q['P'].astype(float), q['N'] / 127.
+    if not os.path.exists(path):                                                     # the packed original made by archive.py: same triangles and picture; the shading directions worked out anew, no relief picture
+        from archive import back
+        b = path[:-4].replace('raw-', 'master-'); q = back(b + '.npz'); P, F = q['P'], q['F']; n = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); w = weld(P); N = np.stack([np.bincount(w[F].ravel(), np.repeat(n[:, i], 3), w.max() + 1) for i in range(3)], 1)[w]; N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
         if turn: P, N = [np.stack([-a[:, 2], a[:, 1], a[:, 0]], 1) for a in (P, N)]
-        return dict(P=P, N=N, UV=q['UV'].astype(float), F=q['F'].astype(int), color=Image.open(path[:-4] + '.webp').convert('RGB'))
+        return dict(P=P, N=N, UV=q['UV'], F=F, color=Image.open(b + '.webp').convert('RGB'), normal=Image.new('RGB', (64, 64), (128, 128, 255)))
     f = open(path, 'rb').read(); n = struct.unpack('<I', f[12:16])[0]; j = json.loads(f[20:20 + n]); b = f[28 + n:]
     def acc(i):
         a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; t = {5120: 'i1', 5121: 'u1', 5123: 'u2', 5125: 'u4', 5126: 'f4'}[a['componentType']]; k = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]

@@ -25,17 +25,17 @@ export const CONTACTS = {
 // steps: how often it can still pay. heat: how loud. pay: what it gives today. night: what will be seen on the night
 export const JOBS = {
   trace: { front: 'person', of: 'lead', name: 'Trace', steps: 1, heat: 0, pay: ['Who they are, the gift, how closely watched, and about when Lantern takes them'], night: 'You know who you are going for' },
-  read: { front: 'person', of: 'lead', name: 'Read their life', steps: 2, heat: 0, pay: ['Why they hold out. Opens "a bargain" at the meeting', 'Which ways in can work, and who could win them by charm alone'], night: 'More ways in at the meeting' },
+  read: { front: 'person', of: 'lead', name: 'Read their life', steps: 2, heat: 0, pay: ['Why they hold out. Opens "a promise"', 'What can move them, and who could charm them'], night: 'More ways in at the meeting' },
   word: { front: 'person', of: 'lead', name: 'Leave word', steps: 3, heat: 0, pay: ['A little trust before you meet', 'A little more trust', 'As much trust as a note can bring'], night: 'A warmer meeting' },
-  meet: { front: 'person', of: 'lead', name: 'The meeting', steps: 1, heat: 1, pay: ['Ten stolen minutes: their yes, or their no'], night: 'Whether they help you on the night' },
+  meet: { front: 'person', of: 'lead', name: 'The meeting', steps: 1, heat: 1, pay: ['Ten minutes: their yes, or their no'], night: 'Whether they help you on the night' },
   standin: { front: 'person', of: 'lead', name: 'Stand in', steps: 1, heat: 0, gift: 'borrowed', pay: ['She takes their place at work tomorrow: they can walk out unseen'], night: 'No watch on them, if you go tomorrow' },
   walk: { front: 'place', name: 'Walk it', steps: 2, heat: 0, pay: ['Every patrol\'s route', 'Every watch post, and what each can see'], night: ['Routes drawn on the ground', 'Every watcher and their sight shown from the start'] },
   entry: { front: 'place', name: 'Find a way in', steps: 1, heat: 1, pay: ['Three more places to start from'], night: 'You choose where the squad starts' },
   cache: { front: 'place', name: 'Plant a cache', steps: 2, heat: 1, pay: ['A marked spot: her own gift, ready again at once and free', 'A second marked spot'], night: 'A gold spot on the ground: step on it' },
   exit: { front: 'place', name: 'Lay the way out', steps: 2, heat: 0, pay: ['The door in the customs shed opens at once', 'A closer door, at the head of the pier'], night: ['The door is ready', 'A closer door'] },
   shadow: { front: 'rival', name: 'Shadow the ace', steps: 3, heat: 1, pay: ['Two of her gifts, and what breaks them', 'All of her gifts', 'Where she is alone: opens the hunt'], night: 'Breaking her moves costs her twice the time, and 100 Health' },
-  listen: { front: 'rival', name: 'Listen in', steps: 1, heat: 0, pay: ['Lantern\'s exact clocks, and what it is lying about. Opens "the truth" at every meeting'], night: 'The first time somebody notices, you hear it called in: 20 more to stop them' },
-  draw: { front: 'rival', of: 'lead', name: 'Draw them off', steps: 9, heat: 2, pay: ['Two more days before Lantern takes them. Nobody watches them tomorrow'], night: 'No watch on them, if you go tomorrow' },
+  listen: { front: 'rival', name: 'Listen in', steps: 1, heat: 0, pay: ['Lantern\'s exact clocks, and what it is lying about. Opens "the truth" at every meeting'], night: 'The first time somebody notices, 20 more to stop them. A watcher who goes down is missed 60 later' },
+  draw: { front: 'rival', of: 'lead', name: 'Draw them off', steps: 9, heat: 2, pay: ['Two more days, and no watch tomorrow'], night: 'No watch on them, if you go tomorrow' },
   thin: { front: 'rival', name: 'Thin the watch', steps: 4, heat: 2, pay: ['Two watchers fewer on every night'], night: 'Fewer people standing watch' },
   work: { front: 'people', of: 'contact', name: 'Work', steps: 3, heat: 0 },
   favour: { front: 'people', of: 'contact', name: 'Do their favour', steps: 1, heat: 0 },
@@ -58,7 +58,7 @@ export const OPENINGS = {
   crate: { name: 'An unlocked van', text: 'Lantern\'s own radio: hear their clocks, and one watcher fewer.', heat: 1 },
 };
 export const ACES = [
-  { id: 'hollis', name: 'Hollis', full: 'Evelyn Hollis', gifts: ['ear', 'iron', 'quick', 'hush', 'breath'], hp: 850 },
-  { id: 'voss', name: 'Voss', full: 'Katherine Voss', gifts: ['iron', 'quick', 'breath', 'ear', 'sightline'], hp: 950, note: 'Lantern\'s next ace. She carries most of what Hollis had, and Sightline: one shot as far as she can see.' },
+  { id: 'hollis', name: 'Hollis', full: 'Evelyn Hollis', gifts: ['ear', 'iron', 'quick', 'hush', 'breath'], hp: 1400 },
+  { id: 'voss', name: 'Voss', full: 'Katherine Voss', gifts: ['iron', 'quick', 'breath', 'ear', 'sightline'], hp: 1650, note: 'Lantern\'s next ace. She carries most of what Hollis had, and Sightline: one shot as far as she can see.' },
 ];
 export const KEEP = { ear: 'ear', iron: 'iron', quick: 'quick', hush: 'hush', breath: 'breath', sightline: 'still', ten: 'ten', mend: 'mend', bank: 'bank' }; // which gift of yours an ace's becomes

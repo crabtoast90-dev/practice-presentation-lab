@@ -118,7 +118,7 @@ const length = (G, p) => { let d = 0; for (let i = 1; i < p.length; i++) d += G.
 export const detour = (G, u, to) => { const a = route(G, u, to), b = route(G, u, to, -1); return a && b ? (a.d - b.d) / speedOf(G, u) : 0; }; // years lost by going round raiders
 export const years = (G, u, to) => { const r = route(G, u, to); return r ? r.d / speedOf(G, u) : null; };
 // An order to the system. more: it goes on the end of the list instead of replacing it. Flying to a place under guard means that you want that fight.
-export function send(G, i, to, { more = false, keep = false } = {}) { const s = G.sys[i]; if (G.fight || G.over) return false; if (more && (s.path.length || s.leg)) { if ((s.queue.at(-1) ?? s.path.at(-1) ?? s.leg?.b) !== to) s.queue.push(to); return true; } if (!keep) { s.queue = []; s.goal = null; } s.hunt = null; if (!steer(G, s, to)) return false; s.dare = to != null && guarded(G, to) ? to : null; return true; }
+export function send(G, i, to, { more = false, keep = false } = {}) { const s = G.sys[i]; if (G.fight || G.over) return false; if (more && (s.path.length || s.leg)) { if ((s.queue.at(-1) ?? s.path.at(-1) ?? s.leg?.b) !== to) s.queue.push(to); return true; } if (!keep) { s.queue = []; s.goal = null; } s.hunt = null; delete s.through; if (!steer(G, s, to)) return false; s.dare = to != null && guarded(G, to) ? to : null; return true; }
 export let engage = (G, i) => { const s = G.sys[i]; if (G.fight || s.at == null || !guarded(G, s.at) || out(s)) return false; s.dare = s.at; s.shun = null; return true; }; // standing among guards you once lost to: attack them now
 // As near as it can get to any spot on the map, seen or not. It looks again wherever it arrives, because it sees further from there.
 export const nearest = (G, i, x, y) => { let b = null; for (const n of G.nodes) if (n.seen[i]) { const d = Math.hypot(n.x - x, n.y - y); if (!b || d < b.d) b = { d, id: n.id }; } return b?.id; };
@@ -130,10 +130,34 @@ function take(G, s, r) { if (r.back) { if (FIGHT.meet && s.hunt != null) s.turne
 export const calm = (a, b) => (a.raider || b.raider ? (a.raider ? b : a).truce : Math.max(a.calm[b.side], b.calm[a.side]));
 // Why a chase cannot start, or null: 'calm' you two just fought, 'dark' they have no planet lit, 'self' you have none.
 export const noHunt = (G, i, j) => { const s = G.sys[i], f = prey(G, j); return !f || G.fight ? 'gone' : !f.raider && calm(s, f) > 0 ? 'calm' : out(f) ? 'dark' : out(s) ? 'self' : null; };
-export function hunt(G, i, j) { const s = G.sys[i]; if (noHunt(G, i, j)) return false; const was = s.hunt; s.hunt = j; s.queue = []; s.goal = null; s.dare = null; s.plot = 0; if (!follow(G, s)) { s.hunt = null; return false; } if (was !== j) tell(G, 'hunt', { side: i, on: j }); return true; }
-// Where to meet it: along the lane it is on, else the first place on its way that the hunter reaches no later, else right behind it. Near its prey it is the faster one; from farther off it may never catch somebody who keeps moving.
+export function hunt(G, i, j) { const s = G.sys[i]; if (noHunt(G, i, j)) return false; const was = s.hunt; s.hunt = j; s.queue = []; s.goal = null; s.dare = null; s.plot = 0; delete s.through; if (!follow(G, s)) { s.hunt = null; return false; } if (was !== j) tell(G, 'hunt', { side: i, on: j }); return true; }
+// ---- The straight chase (Brian, 2026-12-29): the shortest way to where its prey is now. It leaves the way it is on only when another has become clearly shorter (CLEAR), so it does not swing to and fro. Until then a chase aimed at where its prey was going to be, and flew away from somebody one lane off (year 78 of Kelly's game).
+const CLEAR = { share: .12, least: 3 };
+// blunt: past everybody, guards and systems alike. Gives the way on and the way back or round, each with its length (d) and what it is weighed at (w: what is to be gone round makes it dear).
+function straight(G, s, f, blunt = false) {
+  const i = blunt || s.blind || s.through ? -1 : s.side, bad = danger(G, i), F = i >= 0 && FIGHT.meet ? scare(G, s) : null, L = G.map.lane, ends = f.leg ? [[f.leg.a, f.leg.d, f.leg.b], [f.leg.b, L(f.leg.a, f.leg.b) - f.leg.d, f.leg.a]] : [[f.at, 0, null]], goal = new Set(ends.map((e) => e[0])), shy = F ? (id) => bad(id) || F.nodes.has(id) : bad;
+  const from = (n) => { let b = null; for (const [to, d, next] of ends) { const w = calmly(G, i, n, to, shy, F?.lanes), p = w.path(to); if (p && (!b || w.d[to] + d < b.w)) b = { w: w.d[to] + d, d: length(G, p) + d, path: next == null ? p : [...p, next] }; } return b; };
+  const toll = (a, b) => (!goal.has(b) && shy(b) ? 300 : 0) + (F?.lanes.has(a + ',' + b) ? 300 : 0), via = (n, d, x, o) => { const b = from(n); return b && { ...o, w: b.w + d + x, d: b.d + d, path: b.path }; };
+  if (s.at != null) { const best = via(s.at, 0, 0, {}), n = s.path[0], on = n == null ? null : via(n, L(s.at, n), toll(s.at, n), {}); return { best: best && { ...best, path: best.path.slice(1) }, on }; }
+  const { a, b, d } = s.leg, graze = (id) => (F?.on.length && grazes(F.on, s, G.nodes[id]) ? 300 : 0) + (!goal.has(id) && shy(id) ? 300 : 0), on = via(b, L(a, b) - d, graze(b), {}), back = via(a, d, graze(a), { back: true }); return { on, best: !on || (back && back.w < on.w) ? back : on };
+}
+function after(G, s, f) {
+  if (f.leg && s.leg && ((s.leg.a === f.leg.a && s.leg.b === f.leg.b) || (s.leg.a === f.leg.b && s.leg.b === f.leg.a))) { const mine = s.leg.d, L = G.map.lane(s.leg.a, s.leg.b), his = s.leg.a === f.leg.a ? f.leg.d : L - f.leg.d; if (his < mine) s.leg = { a: s.leg.b, b: s.leg.a, d: L - mine }; s.path = []; return true; }
+  if (f.at != null && s.at === f.at) { s.path = []; return true; }
+  if (s.leg && G.t < (s.plot ?? 0)) return true; const first = !s.plot; s.plot = G.t + .1; const { best, on } = straight(G, s, f); if (!best) return false;
+  return take(G, s, !first && on && !(best.w < on.w * (1 - CLEAR.share) && best.w < on.w - CLEAR.least) ? on : best);
+}
+// What a chase goes round on purpose, for the page: the raiders and systems on the straight way that it would lose to, and how much longer its way is, in years. Null when it goes straight.
+export function around(G, i = 0) {
+  const s = G.sys[i], f = s.hunt == null || G.fight ? null : prey(G, s.hunt); if (!f || !FIGHT.direct || noHunt(G, i, s.hunt) || s.through) return null; const a = straight(G, s, f), b = straight(G, s, f, true).best, way = a.on ?? a.best; if (!way || !b || way.d < b.d + .5) return null;
+  const F = FIGHT.meet ? scare(G, s) : null, bad = danger(G, i), P = [{ x: s.x, y: s.y }, ...b.path.map((id) => G.nodes[id])], by = b.path.filter((id) => bad(id)).map((id) => ({ node: id })); if (F) for (const o of G.sys) if (o !== s && calm(s, o) < 3 && fears(G, s, o)) { const c = [{ x: o.x, y: o.y, r: FIGHT.near + .5 }, ...(o.path.length ? [{ ...G.nodes[o.path.at(-1)], r: FIGHT.near + .5 }] : [])]; if (P.some((p, k) => k && grazes(c, P[k - 1], p))) by.push({ side: o.side }); }
+  return by.length ? { by, years: (way.d - b.d) / speedOf(G, s) } : null;
+}
+export let straightOn = (G, i = 0) => { const s = G.sys[i]; if (s.hunt == null) return false; s.through = true; s.plot = 0; return follow(G, s); }; // through whatever lies on the way
+// The older chase, kept for FIGHT.direct: 0. Where to meet it: along the lane it is on, else the first place on its way that the hunter reaches no later, else right behind it. Near its prey it is the faster one; from farther off it may never catch somebody who keeps moving.
 function follow(G, s) {
   const f = prey(G, s.hunt), no = noHunt(G, s.side, s.hunt); if (no) { const on = s.hunt; s.hunt = null; s.path = []; tell(G, 'lost', { side: s.side, on, why: no }); return false; }
+  if (FIGHT.direct > (G.auto || s.side ? 1 : 0)) return after(G, s, f);
   if (f.at != null && !f.path.length) { if (s.at === f.at) { s.path = []; return true; } if (s.path.at(-1) === f.at || (!s.path.length && s.leg?.b === f.at)) return true; return steer(G, s, f.at); }
   if (f.leg && s.leg && ((s.leg.a === f.leg.a && s.leg.b === f.leg.b) || (s.leg.a === f.leg.b && s.leg.b === f.leg.a))) { const mine = s.leg.d, L = G.map.lane(s.leg.a, s.leg.b), his = s.leg.a === f.leg.a ? f.leg.d : L - f.leg.d; if (his < mine) { s.leg = { a: s.leg.b, b: s.leg.a, d: L - mine }; } s.path = []; return true; }
   if (f.leg && s.at != null && (s.at === f.leg.a || s.at === f.leg.b)) return steer(G, s, s.at === f.leg.a ? f.leg.b : f.leg.a);
@@ -327,6 +351,6 @@ export function unpack(text) { const o = JSON.parse(text), G = newGame({ seed: o
 // ---- The log (log.js) may listen to one game: it hears the decisions of the first player as they are made, not what the rules then do with them (deep). It never changes anything, and scripts/galaxy4-same.mjs proves it.
 let ear = null, deep = 0; export const listen = (l) => { ear = l; };
 const alone = (f) => { deep++; try { return f(); } finally { deep--; } }, heard = (k, f) => (G, i, ...a) => (ear?.G !== G || i !== 0 || deep ? f(G, i, ...a) : alone(() => ear.act(k, a, () => f(G, i, ...a))));
-send = heard('send', send); sendProbe = heard('sendProbe', sendProbe); seek = heard('seek', seek); hunt = heard('hunt', hunt); engage = heard('engage', engage); survey = heard('survey', survey); capture = heard('capture', capture); build = heard('build', build); makeGreat = heard('makeGreat', makeGreat); raze = heard('raze', raze); setMoon = heard('setMoon', setMoon); order = heard('order', order); setCall = heard('setCall', setCall); raiseCall = heard('raiseCall', raiseCall); favour = heard('favour', favour); learn = heard('learn', learn);
+send = heard('send', send); sendProbe = heard('sendProbe', sendProbe); seek = heard('seek', seek); hunt = heard('hunt', hunt); engage = heard('engage', engage); straightOn = heard('straightOn', straightOn); survey = heard('survey', survey); capture = heard('capture', capture); build = heard('build', build); makeGreat = heard('makeGreat', makeGreat); raze = heard('raze', raze); setMoon = heard('setMoon', setMoon); order = heard('order', order); setCall = heard('setCall', setCall); raiseCall = heard('raiseCall', raiseCall); favour = heard('favour', favour); learn = heard('learn', learn);
 { const f = wish; wish = (G, id) => (ear?.G !== G || deep ? f(G, id) : alone(() => { let r; ear.act('wish', [id], () => { r = f(G, id); return true; }); return r; })); }
 { const f = tick; tick = (G, dt) => { if (ear?.G !== G) return f(G, dt); alone(() => f(G, dt)); ear.year(); }; }

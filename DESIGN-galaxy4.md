@@ -153,7 +153,7 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 
 ## 7. Planets, rarity and traits
 
-There are **141 worlds**: 86 common, 33 rare, 22 legendary. Each has a name, a kind of place, a look of its own, a home climate and its traits. The same world never appears twice in one game.
+There are **142 worlds**: 87 common, 33 rare, 22 legendary. Each has a name, a kind of place, a look of its own, a home climate and its traits. The same world never appears twice in one game.
 
 | Rarity | Traits | Price before it grows | Health |
 |---|---|---|---|
@@ -186,7 +186,7 @@ There are **141 worlds**: 86 common, 33 rare, 22 legendary. Each has a name, a k
 | **Fire** | Its strikes leave Burn: it keeps hurting, and armour does not stop it. | 107% | Goes through armour. Hit hard and fast before it adds up. |
 | **Ice** | Each strike puts Armour on your outermost planet, and hits harder for all the Armour you have. | 83% | Harder to hurt the longer it lasts. Burn goes straight through it. |
 | **Water** | Each strike mends your most hurt planet. Mending nobody needs goes into its next strike. | 100% | It outlasts you. A few big blows beat it, small ones do not. |
-| **Light** | Each strike charges the planets beside it: their next strike hits twice as hard. | 75% | One charged planet does most of the work. Put that one out. |
+| **Light** | Each strike puts a Charge on the planets beside it: their next strike hits twice as hard. | 75% | One charged planet does most of the work. Put that one out. |
 | **Shadow** | Each strike makes the next planet inward strike again at once. | 106% | Many strikes, each of them small. Armour holds against it. |
 
 The numbers behind them:
@@ -194,7 +194,7 @@ The numbers behind them:
 - **Burn:** 55% of a Fire hit stays as Burn. Every second 17% of the Burn hurts, through Armour, and 11% of it fades.
 - **Armour:** each strike puts up 1.25 times its strength on your outermost planet. Every Ice strike also hits harder by 5% of all Armour you have.
 - **Mending:** each strike mends your most hurt planet by 1.7 times its strength. 70% of what nobody needs goes into its next strike.
-- **Charge:** a charged planet's next strike hits twice as hard, then the Charge is gone.
+- **Charge:** a charged planet's next strike hits twice as hard, then the Charge is gone. With six Light a planet holds up to 3 Charges, and its next strike spends them all: each adds the Charge's bonus again.
 - **Echo:** the next planet inward strikes at once, at 67% of its strength, with everything its own element does.
 - A planet with two elements does both, and its Strike is the average of the two.
 
@@ -207,7 +207,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Fire** | Burn is 75% stronger | All your planets leave Burn | Burn you leave on one enemy planet spreads to all the others, at 50% |
 | **Ice** | 75% more Armour | Armour counts double in your strikes | The Armour you put up goes on every one of your planets, at 50% |
 | **Water** | Mending is 75% stronger | Mending reaches all your planets | All your Mending also hits the enemy, at 35% |
-| **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | A Charge lasts for two strikes instead of one |
+| **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times |
 | **Shadow** | Shadow planets strike 30% harder | Echoes reach two planets inward | Echoes reach every planet inward |
 | **Energy** | 40% more Energy | Everything costs 15% less | Everything costs 35% less |
 | **Food** | 40% more Food | Each person adds 16% instead of 10% | Each person adds 20% |
@@ -231,10 +231,10 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | **Observatory** | +6 Science a year | +16 Science a year |
 | **Arsenal** | This planet strikes 70% harder | It strikes 125% harder, and hits every enemy planet |
 | **Bastion** | It has two and a half times as much Health | It has four times as much Health, and the planets beside it 40% more |
-| **Relay** | The planets beside it lend it 30% of their Strength | All your other planets lend it 18% of their Strength |
+| **Relay** | The planets beside it lend it 30% of their Strength | The planets beside it still lend it 30%, and all your other planets 12% |
 
 - A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend 30% of their own Strength, or all others 18% to a Great one. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend 30% of their own Strength, and to a Great one all the others lend 12% as well. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
 
 ## 12. The capital and its calling
 
@@ -487,7 +487,7 @@ The heart of the game's appeal, and the most worked on part.
 - Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
 - **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
 
-There are 215 films; only the Heart has none of its own and borrows four. Rare and unique traits have one of their own; common traits may share (Brian: "I think common traits sharing art is totally fine").
+There are 216 films; only the Heart has none of its own and borrows four. Rare and unique traits have one of their own; common traits may share (Brian: "I think common traits sharing art is totally fine").
 
 ## 24. Screens and controls
 
@@ -511,7 +511,7 @@ There are 215 films; only the Heart has none of its own and borrows four. Rare a
 
 ## 26. Replays: what differs from game to game
 
-- **71 worlds lie on the Standard map** and 76 on the Large one, and five more are where the systems start, out of 141. The browser remembers what you saw in earlier games and puts those worlds last.
+- **71 worlds lie on the Standard map** and 76 on the Large one, and five more are where the systems start, out of 142. The browser remembers what you saw in earlier games and puts those worlds last.
 - On Standard about 4 of the 18 rare and legendary worlds were also in the game before; on Large 24 of 30 (19 of its 20 rare and 5 of its 10 legendary ones), because the library holds only 21 and 15. Large pays for its supply with variety until there are more worlds.
 - A strong computer player wins more often on Large: 79% of 240 games against Tough, 73% of 480 on Standard. Against Fierce it is about the same on both, 58% and 56%, because Fierce has larger bonuses on Large.
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.
@@ -603,29 +603,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80), rules number 6. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 400 games on 80 maps (numbers 1 to 80), rules number 8. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 20% (1105) | 19% (785) | 25% (110) | +0.02 ±0.06 | no |
-| Energy | 60 | 20% (1024) | 20% (820) | 17% (156) | -0.04 ±0.06 | no |
-| Food | 30 | 18% (1037) | 21% (858) | 30% (105) | +0.09 ±0.05 | yes |
-| Food | 60 | 17% (953) | 17% (688) | 33% (359) | +0.12 ±0.06 | yes |
-| Science | 30 | 19% (1010) | 21% (852) | 22% (138) | +0.03 ±0.05 | no |
-| Science | 60 | 22% (1007) | 19% (842) | 15% (151) | -0.05 ±0.05 | no |
-| Prestige | 30 | 20% (1522) | 19% (459) | 37% (19, too few) | +0.03 ±0.05 | no |
-| Prestige | 60 | 19% (1075) | 19% (732) | 26% (193) | +0.06 ±0.06 | yes |
+| Energy | 30 | 23% (1053) | 17% (829) | 17% (118) | -0.07 ±0.06 | yes |
+| Energy | 60 | 24% (977) | 17% (856) | 16% (167) | -0.09 ±0.06 | yes |
+| Food | 30 | 14% (1017) | 24% (864) | 40% (119) | +0.19 ±0.07 | yes |
+| Food | 60 | 14% (902) | 20% (700) | 34% (398) | +0.21 ±0.07 | yes |
+| Science | 30 | 18% (1049) | 22% (847) | 19% (104) | +0.03 ±0.07 | no |
+| Science | 60 | 19% (1018) | 22% (850) | 16% (132) | +0.02 ±0.07 | no |
+| Prestige | 30 | 22% (1559) | 13% (425) | 6% (16, too few) | -0.07 ±0.05 | yes |
+| Prestige | 60 | 23% (1120) | 19% (680) | 9% (200) | -0.11 ±0.05 | yes |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 51 | 48 | +0.2 ±0.8 points | 29 | +1 ±2 points | no |
-| Energy | 60 | 155 | 128 | +0.1 ±0.2 points | 103 | +1 ±2 points | no |
-| Food | 30 | 64 | 57 | +1.2 ±0.5 points | 38 | +5 ±2 points | yes |
-| Food | 60 | 179 | 136 | +0.4 ±0.2 points | 120 | +5 ±2 points | yes |
-| Science | 30 | 61 | 58 | +0.7 ±0.4 points | 43 | +3 ±2 points | yes |
-| Science | 60 | 146 | 134 | +0.2 ±0.2 points | 85 | +1 ±2 points | no |
-| Prestige | 30 | 31 | 27 | +1.6 ±0.9 points | 23 | +4 ±2 points | yes |
-| Prestige | 60 | 134 | 101 | +0.6 ±0.2 points | 89 | +5 ±2 points | yes |
+| Energy | 30 | 54 | 50 | +0.4 ±0.8 points | 29 | +1 ±2 points | no |
+| Energy | 60 | 163 | 135 | +0.2 ±0.2 points | 105 | +2 ±2 points | no |
+| Food | 30 | 75 | 59 | +1.6 ±0.4 points | 38 | +6 ±2 points | yes |
+| Food | 60 | 204 | 146 | +0.5 ±0.2 points | 122 | +7 ±3 points | yes |
+| Science | 30 | 58 | 58 | +0.3 ±0.6 points | 41 | +1 ±3 points | no |
+| Science | 60 | 148 | 141 | 0.0 ±0.3 points | 90 | 0 ±2 points | no |
+| Prestige | 30 | 25 | 29 | -0.7 ±1.0 points | 23 | -2 ±2 points | no |
+| Prestige | 60 | 107 | 114 | -0.2 ±0.3 points | 85 | -2 ±2 points | no |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -718,29 +718,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80), rules number 6. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 400 games on 80 maps (numbers 1 to 80), rules number 8. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 23% (982) | 17% (876) | 22% (142) | -0.05 ±0.05 | yes |
-| Energy | 60 | 23% (854) | 19% (934) | 16% (212) | -0.05 ±0.05 | no |
-| Food | 30 | 17% (1116) | 22% (792) | 43% (92) | +0.14 ±0.07 | yes |
-| Food | 60 | 17% (1042) | 19% (626) | 30% (332) | +0.13 ±0.06 | yes |
-| Science | 30 | 19% (992) | 21% (821) | 20% (187) | +0.03 ±0.06 | no |
-| Science | 60 | 20% (1017) | 20% (833) | 16% (150) | -0.03 ±0.05 | no |
-| Prestige | 30 | 21% (1426) | 19% (542) | 16% (32) | -0.01 ±0.05 | no |
-| Prestige | 60 | 18% (886) | 22% (877) | 20% (237) | +0.05 ±0.05 | yes |
+| Energy | 30 | 22% (1037) | 17% (855) | 21% (108) | -0.06 ±0.06 | yes |
+| Energy | 60 | 23% (900) | 18% (914) | 15% (186) | -0.08 ±0.05 | yes |
+| Food | 30 | 15% (962) | 21% (898) | 47% (140) | +0.21 ±0.08 | yes |
+| Food | 60 | 16% (921) | 18% (688) | 33% (391) | +0.18 ±0.07 | yes |
+| Science | 30 | 20% (1047) | 20% (893) | 23% (60) | +0.03 ±0.07 | no |
+| Science | 60 | 19% (1013) | 20% (872) | 25% (115) | +0.03 ±0.06 | no |
+| Prestige | 30 | 22% (1531) | 14% (446) | 4% (23, too few) | -0.11 ±0.05 | yes |
+| Prestige | 60 | 23% (975) | 18% (806) | 12% (219) | -0.10 ±0.06 | yes |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 54 | 50 | +0.5 ±0.8 points | 28 | +1 ±2 points | no |
-| Energy | 60 | 154 | 121 | +0.3 ±0.2 points | 91 | +3 ±2 points | yes |
-| Food | 30 | 67 | 54 | +1.5 ±0.6 points | 38 | +6 ±2 points | yes |
-| Food | 60 | 187 | 137 | +0.3 ±0.1 points | 125 | +4 ±2 points | yes |
-| Science | 30 | 62 | 62 | +0.5 ±0.4 points | 44 | +2 ±2 points | yes |
-| Science | 60 | 145 | 139 | 0.0 ±0.2 points | 89 | 0 ±2 points | no |
-| Prestige | 30 | 32 | 32 | +0.6 ±1.0 points | 24 | +1 ±2 points | no |
-| Prestige | 60 | 149 | 116 | +0.5 ±0.2 points | 95 | +5 ±2 points | yes |
+| Energy | 30 | 52 | 49 | +0.3 ±0.8 points | 27 | +1 ±2 points | no |
+| Energy | 60 | 153 | 126 | +0.2 ±0.3 points | 93 | +2 ±2 points | no |
+| Food | 30 | 79 | 61 | +1.5 ±0.4 points | 43 | +7 ±2 points | yes |
+| Food | 60 | 204 | 147 | +0.4 ±0.1 points | 129 | +6 ±2 points | yes |
+| Science | 30 | 61 | 57 | +0.8 ±0.5 points | 42 | +3 ±2 points | yes |
+| Science | 60 | 152 | 137 | +0.1 ±0.2 points | 91 | +1 ±2 points | no |
+| Prestige | 30 | 24 | 29 | -1.0 ±1.0 points | 21 | -2 ±2 points | no |
+| Prestige | 60 | 113 | 118 | -0.1 ±0.2 points | 89 | -1 ±2 points | no |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.

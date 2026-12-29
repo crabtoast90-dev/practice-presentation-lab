@@ -1727,6 +1727,11 @@ date | service | what | credits | running credits
 2026-12-29 | fal | The Registry, minigames, call 25: sound blade (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.15 · fal ~$182.09
 2026-12-29 | fal | The Registry, minigames, call 26: sound carhorn (fal-ai/elevenlabs/sound-effects/v3) | $0.005 | this test $2.15 · fal ~$182.09
 2026-12-29 | fal | The Registry, minigames, call 27: sound gift (fal-ai/elevenlabs/sound-effects/v3) | $0.003 | this test $2.15 · fal ~$182.09
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 154: still varuna-0 (google/nano-banana-3/edit) | $0.080 | this test $25.37 · fal ~$182.17
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 155: clip varuna-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.57 · fal ~$182.37
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 156: clip varuna-0+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $25.77 · fal ~$182.57
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 157: still varuna-0+3 (google/nano-banana-3/edit) | $0.095 | this test $25.87 · fal ~$182.67
+2026-12-29 | fal | Open galaxy 4, Varuna's rain, call 158: clip varuna-0+3, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.07 · fal ~$182.87
 2026-12-29 | fal | Registry operation, call 1: kaya, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $0.65 of $20
 2026-12-29 | fal | Registry operation, call 2: kaya, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $1.30 of $20
 2026-12-29 | fal | Registry operation, call 3: picture, teddy (openai/gpt-image-2.6/sunburst/text-to-image) | $0.100 | this build $1.40 of $20
@@ -1736,6 +1741,26 @@ date | service | what | credits | running credits
 2026-12-29 | fal | Registry operation, call 7: picture, teddy-hurt (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $1.82 of $20
 2026-12-29 | fal | Registry operation, call 8: picture, imani-warm (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $1.93 of $20
 2026-12-29 | fal | Registry operation, call 9: picture, teddy-warm (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $2.04 of $20
+2026-12-29 | fal | Registry operation, call 10: teddy, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $2.12 of $20
+2026-12-29 | fal | Registry operation, call 11: imani, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $2.21 of $20
+2026-12-29 | fal | Registry operation, call 12: sayo, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $2.86 of $20
+2026-12-29 | fal | Registry operation, call 13: akane, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $3.51 of $20
+2026-12-29 | fal | Registry operation, call 14: mikage, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $4.16 of $20
+2026-12-29 | fal | Registry operation, call 15: hollis, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $4.81 of $20
+2026-12-29 | fal | Registry operation, call 16: watcher, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $5.46 of $20
+2026-12-29 | fal | Registry operation, call 17: soldier, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $6.11 of $20
+2026-12-29 | fal | Registry operation, call 18: akane, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $6.76 of $20
+2026-12-29 | fal | Registry operation, call 19: soldier, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $7.41 of $20
+2026-12-29 | fal | Registry operation, call 20: sayo, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $8.06 of $20
+2026-12-29 | fal | Registry operation, call 21: hollis, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $8.71 of $20
+2026-12-29 | fal | Registry operation, call 22: watcher, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $9.36 of $20
+2026-12-29 | fal | Registry operation, call 23: mikage, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $10.01 of $20
+2026-12-29 | fal | Registry operation, call 24: imani, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $10.66 of $20
+2026-12-29 | fal | Registry operation, call 25: reyes, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $11.31 of $20
+2026-12-29 | fal | Registry operation, call 26: teddy, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $11.96 of $20
+2026-12-29 | fal | Registry operation, call 27: reyes, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $12.61 of $20
+2026-12-29 | fal | Registry operation, call 28: imani, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.082 | this build $12.69 of $20
+2026-12-29 | fal | Registry operation, call 29: imani, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $13.34 of $20
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
@@ -1751,6 +1776,8 @@ date | service | what | credits | running credits
 
 **Open galaxy 4, thirty more worlds (2026-12-28):** $17.91 of its own $25 cap, 112 calls, none over $0.35: 54 finished scenes, each a first picture (Nano Banana 3 Edit) and a clip of five seconds (MiniMax H3 Max Turbo). Drawn again once each: one picture and three clips.
 
+**Open galaxy 4, rain for Varuna (2026-12-29):** $0.78 of its own $3 cap, 5 calls, none over $0.20: two first pictures (Nano Banana 3 Edit) and three clips of five seconds (MiniMax H3 Max Turbo). In the first two clips the falling rain faded out; the third, from a new picture with the light behind the rain, is the one in the game.
+
 **Suno against our music generators (2026-12-28):** $0.40 of its own $2 cap on fal, 4 calls. The twelve Suno songs came from Brian's own Pro plan ($96 for a year, bought by him).
 
 **The Registry as a card game (2026-12-29):** $0.54 of its own $5 cap, 5 calls: Hollis three times, Reyes twice.
@@ -1758,3 +1785,5 @@ date | service | what | credits | running credits
 **The Registry, one night as four games (2026-12-29):** $2.15 of its own $5 cap on fal, 27 calls, none over $0.12: 20 pictures (GPT Image 2.6) and 7 sounds (ElevenLabs Sound Effects v3).
 
 **Kaya made Kelly's way (2026-12-29):** $0. No paid calls.
+
+**The Registry, an operation in Seattle, 2026-12-29: $13.34 of its own $20, all fal, 29 calls.** 3D models $12.35 (nineteen, $0.65 each), three portraits $0.30, four more expressions $0.44, three three-sided pictures $0.24. No sounds bought.

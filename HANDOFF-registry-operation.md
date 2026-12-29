@@ -4,6 +4,7 @@
 
 ## Where it stands
 - 2026-12-29 12:21 UTC: **step 2 is live**: the city plain, all three meetings, all four nights, the last page. Every kind of night plays to its end by itself on the page (`scripts/registry-operation-nights.mjs`). Figures are still the old ones; Kaya is being remade.
+- 12:45 UTC: moving and enemy turns done. The group order plans each spy's whole crossing against the patrols' exact timetable (`plan`, `timetable` in `rules.js`), and when there is no way further it stops at the furthest good point with no time lost. `node scripts/registry-operation-measure.mjs both 1,2`: terminal crossed until Reyes joins, in fog, 27 clicks and 51 s before, 1 click (middle of five) and 12 s now; an enemy turn with shots 3.1 s before, about 2 s now; nothing fired: 1 to 2.4 s a wait, longest under 5.
 - How to look: `node scripts/registry-operation-page.mjs steps.txt outdir` runs lines of script on the page and takes a picture after each (`W`, `H`, `PORT` in the environment); `node scripts/registry-operation-nights.mjs outdir extract:reyes:sneak back:sayo:loud:4:full` plays whole nights.
 - Check: `npm run check -- --only=registry-operation` (add `--no-build --part=city|night|whole`).
 
@@ -27,13 +28,9 @@ With clean figures, a loop that leads into the mission, and a fight that is less
 | Held back for parts that come out wrong | | | up to $5 |
 
 ## Where each step stands
-1. Figures: Kaya in work (`tools/registry-operation/`, `hero/registry-operation/`).
-2. The city, plain, into the extraction night: in work.
-3. Moving, enemy turns, sneaking that pays: not started.
-4. Meetings, other three nights: not started.
-5. Second operation: not started.
-6. Close shots, carrying, more opponents, sound: not started.
-7. Two fresh players, fixes, report: not started.
+1. Figures: done, fourteen (Imani's own body last). 2. City, meetings, four nights, last page: done. 3. Moving, enemy turns, sneaking that pays: done. 4. Carrying, more opponents, close shots, sound: done. 5. First fresh player: done, answers in the report, fixes made. 6. Second fresh player, report: see the end of `LOG.md`.
+
+**After the first fresh player:** `G.missed`, `G.missedHeard`, `G.wary` in `data.js`; the mark `missed` and the ace's answer to an ambush in `rules.js`; Health of the aces in `city.js`; how much trust a meeting needs in `RULE` in `meet.js`.
 
 If time runs short, cut in this order: the third lead, burning a contact, the openings, more kinds of opponent.
 
@@ -64,3 +61,5 @@ If time runs short, cut in this order: the third lead, burning a contact, the op
 **More opponents:** Caller (watcher in other colours, calls it in at once), Marksman (soldier, long reach, shows his line first), Shield (soldier, hard from the front).
 **Measuring:** before = `registry-squad.html` played by its sneaking script on the test clock; after = the new page the same way. Clicks and seconds until the squad and Reyes are out of the terminal; seconds waited in an enemy turn with and without shots.
 **The meeting:** five things that hold them back, four ways in. Truth needs Listen in, or True Ear on the spy sent. A bargain needs Read their life. Asylum is worth more with the way out laid. Seduction lands or not by who was sent (known beforehand from Read 2): landing wins at once, failing closes that way.
+**After the second fresh player:** `SECOND` in `map.js` holds two people who stand only on the second night, whatever was thinned out. A group order never walks into sight (`why = 'closing'`), and asks for a second click when it would use nearly half of the "missed" mark. "Show the ways out" is `showWay` in `main.js`. No fresh player has seen these.
+**Next session starts here:** Brian plays and scores; his words go to KellyNToast1 `prototypes/2026-12-29-registry-operation/`, where `REPORT.md` is.
