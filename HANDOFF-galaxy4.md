@@ -198,3 +198,9 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Panel:** `src/galaxy4/debug.js`, key ` or `?debug`. Its first line says where the trouble is: no graphics card, the game's own work, something outside the game, or a game that has stopped. It has a clock of its own, so it still speaks when the game's loop has died. **To be removed before shipping: `SHIPPING.md`.**
 - **Gate:** `view.js` shows it only while the Heart itself lies there (`n.world === R.HEART`). In the rules `n.gate` stays set after the Heart is taken, and rivals still read it (`wits.js`, `gate`): they are less ready to fly to the planet left there. Not changed, because it changes how rivals play and raises the number of the rules.
 - **Check:** `--part=debug`.
+
+## Set bonuses counted, Ice 6 halved, Valdris raised (Dec 29, 2026)
+- **Set bonuses:** `scripts/galaxy4-sets.mjs` makes the fifth section of worth, "How often each set bonus wins", from the games of one run (not piled). A game writes them down as `s` in its record (`levels` in `galaxy4-record.mjs`: the bonus of each element and resource, 0 to 3, and planets held, in years 30 and 60). The check does not ask for the section, so older balance files pass.
+- **Elements carry resources:** `pairs()` there counts which resource each element's worlds carry most; it is the library's "Which pairs exist". Brian reads element numbers against it (Light carries Prestige, Fire Energy, Water Food).
+- **Ice 6:** `SIX.plate` .25 (was .5). **Valdris:** Energy 7.5 (was 6.5), `ONES.trophy` .09 (was .06). The ladder was fitted again (91.6%). Rules number 9.
+- **Seen in the fit, not acted on:** on paper four Ice ("Armour counts double") is misjudged more than six: a system with it fights like 1.27 times its number, with the ram technology 1.36.

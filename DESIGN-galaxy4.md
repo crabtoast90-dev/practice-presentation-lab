@@ -205,7 +205,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | Trait | Two | Four | Six |
 |---|---|---|---|
 | **Fire** | Burn is 75% stronger | All your planets leave Burn | Burn you leave on one enemy planet spreads to all the others, at 50% |
-| **Ice** | 75% more Armour | Armour counts double in your strikes | The Armour you put up goes on every one of your planets, at 50% |
+| **Ice** | 75% more Armour | Armour counts double in your strikes | The Armour you put up goes on every one of your planets, at 25% |
 | **Water** | Mending is 75% stronger | Mending reaches all your planets | All your Mending also hits the enemy, at 35% |
 | **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times |
 | **Shadow** | Shadow planets strike 30% harder | Echoes reach two planets inward | Echoes reach every planet inward |

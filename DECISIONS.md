@@ -1190,3 +1190,11 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - Brian: a debug hotkey for testing, to come out before the game ships. Brian: once the Heart is taken, the map no longer says the gate is open.
 - The key under Escape, on a laptop; `?debug` in the address on a phone *(my call)*. It opens over anything, does not stop the years, and writes down errors and slow moments also while it is shut *(my call)*.
 - `SHIPPING.md` is the list of what comes out before a release *(my call)*.
+
+## Set bonuses counted, Ice 6 weaker, Valdris stronger (Brian, 2026-12-29)
+- Brian: "When you give me the lists of most and least winning planets, give them by rarity as well". The morning message now lists the five that win most and least within each rarity.
+- Brian: "I want to know the winrates for each set bonus as well (2/4/6 of every type)". A fifth section, "How often each set bonus wins", in every balance run and every night. It counts the highest bonus a system has in years 30 and 60, and holds it against systems with as many planets *(my call)*.
+- Brian: "Shatter is the best technology and Ice 6 is the best set bonus from what I've seen in other reports. Lets nerf Ice 6 pretty meaningfully for now." The Armour that six Ice put on every other planet is 25% instead of 50% *(my call: half)*. Shatter itself is not touched: he asked for Ice 6 only.
+- Brian: "Lets buff Valdris". +7.5 Energy a year instead of +6.5, and every fight won makes all planets strike 9% harder instead of 6% *(my call on both numbers)*.
+- Brian: "We should also keep this chart in mind when assessing tuning. For example, Its long been reported that Light is the weakest combat type, but I see now that part of that is that it has the most Prestige planets, which are the weakest resource (somewhat by design)." The chart is "Which pairs exist" in the planet library. The set-bonus section now says for each element which resource its worlds carry most and least often, and the morning message names it whenever it calls an element weak or strong.
+- Rules number 9. The pile of planets, technologies and callings begins again with it.

@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'; import { basename, join } from 'node:path'; import { fileURLToPath } from 'node:url';
 import { CALLINGS, FOES, RES, SIZES } from '../src/galaxy4/data.js'; import { TECHS } from '../src/galaxy4/tech.js'; import { byId, HEART, WORLDS } from '../src/galaxy4/worlds.js'; import { VERSION } from '../src/galaxy4/version.js';
 import { learnt, places, RK, snap, standing, YEARS } from './galaxy4-record.mjs';
-import { cell, FEW, has, many, mark, mean, pc, pts, sign } from './galaxy4-tables.mjs'; import { callings, countCalls, countDeal, countTech, HEAD_CALL, HEAD_TECH, newCalls, newDeal, newTech, technologies } from './galaxy4-learned.mjs'; export { dealt } from './galaxy4-learned.mjs';
+import { cell, FEW, has, many, mark, mean, pc, pts, sign } from './galaxy4-tables.mjs'; import { callings, countCalls, countDeal, countTech, HEAD_CALL, HEAD_TECH, newCalls, newDeal, newTech, technologies } from './galaxy4-learned.mjs'; export { dealt } from './galaxy4-learned.mjs'; import { levels } from './galaxy4-record.mjs'; import { sets } from './galaxy4-sets.mjs'; export { sets, HEAD_SETS } from './galaxy4-sets.mjs';
 export const PILE = 'hero/galaxy4/planet-wins.json', HEAD = ['### What each resource is worth', '### What each planet is worth', HEAD_TECH, HEAD_CALL];
 // ---- Resources
 // rows of one year: for each game its systems, each { n: worlds earning each, e: earned a year, win, odd: which special first player, or null }
@@ -66,8 +66,8 @@ export function planets(part, { who = 'the computer players', pile = true } = {}
   L.push('', 'How the numbers were reached:', '- **Its holder at the end won:** of the games in which some system took the world and still held it in year 90, the share that this system won, with its average place and the average year it took the world. "Games behind it" counts those games; the other column also counts games in which it was given up again.', '- **Allowing for who took it:** a strong system takes more and better worlds, so the plain number flatters some. This one takes everybody who ever took the world, kept or not, and holds them against all systems that took any world at a like moment: in the same part of the game (split at years 10, 20, 30, 45, 60 and 75), at the same place in Strength, and first, second or further back in Prestige. +5 means that those who took it won 5 games in a hundred more than such systems do. It cannot allow for everything: who can pay for a legendary world has saved more.', `- **How sure:** the margin (±) is what chance alone does in 95 of 100 cases, a little wider where several games share a map. With ${WORLDS.length} worlds, about ${Math.round(WORLDS.length / 20)} fall outside their margin by luck. A world is marked "too few" below ${FEW.world} games.`);
   return { text: L.join('\n'), rows: R };
 }
-// The four sections of a run, in their order. recs: the games of this run, without those with a dealt calling (null: without the resources, when they are worked out already).
-export const sections = (part, recs, o) => [...(recs ? [resources(recs, o).text] : []), planets(part, o).text, technologies(part, o), callings(part, o)];
+// The five sections of a run, in their order. recs: the games of this run, without those with a dealt calling (null: without the resources, when they are worked out already).
+export const sections = (part, recs, o) => [...(recs ? [resources(recs, o).text] : []), planets(part, o).text, technologies(part, o), callings(part, o), ...(recs ? [sets(recs, o)] : [])]; // the set bonuses come last, from the games of this run like the resources
 // Puts the sections at the end of a part of a file: whatever stood there of them before goes.
 export const withWorth = (text, two) => `${text.split('\n' + HEAD[0])[0].trimEnd()}\n\n${two.join('\n\n')}\n`;
 
@@ -88,7 +88,7 @@ export async function fromLog(text) {
     if ((e.k === 'technology' || e.k === 'calling') && mine) { const [a, b] = standing(year.map((x) => x[1]), year.map((x) => x[0])), sys = Array(5).fill({ rings: [] }); sys[0] = { rings: mine.rings, tech: e.k === 'technology' ? [...mine.tech, e.id, ...(e.also ?? [])] : mine.tech, call: e.k === 'calling' ? { k: e.call, lv: e.lv } : mine.call }; learnt(r, sys, e.t, [a, b], had); } // his own, the moment he decides
     const who = e.k === 'capture' ? 0 : e.k === 'rival took' ? side(e.who) : null; if (who != null) { const [a, b] = standing(year.map((x) => x[1]), year.map((x) => x[0])); r.takes.push([e.world, who, e.t, a[who], b[who]]); if (last && !last[who].includes(e.world)) last[who].push(e.world); }
   }
-  if (!final) return { why: 'the game was not finished' }; const f = final.map(([n, score]) => ({ side: side(n), score })); r.win = f[0].side; r.place = places(f); r.end = last; r.years = {}; for (const y of YEARS) { r.y[y] = snap(gameAt(near[y].at).G.sys); r.years[y] = +near[y].t.toFixed(1); }
+  if (!final) return { why: 'the game was not finished' }; const f = final.map(([n, score]) => ({ side: side(n), score })); r.win = f[0].side; r.place = places(f); r.end = last; r.years = {}; r.s = {}; for (const y of YEARS) { const sys = gameAt(near[y].at).G.sys; r.y[y] = snap(sys); r.s[y] = sys.map(levels); r.years[y] = +near[y].t.toFixed(1); }
   return { r, rules, head };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

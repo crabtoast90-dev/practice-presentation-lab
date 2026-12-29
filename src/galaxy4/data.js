@@ -25,7 +25,7 @@ export const MEND = { put: 1.7, over: .7 };                // mending for each p
 export const PILE = { most: 3, each: 1 };       // six Light: Charges pile up, a planet holds at most so many, and each one adds this much of a Charge's bonus (Brian, 2026-12-29). most: 0 plays the older rule, a Charge that lasts for two strikes
 export const CHARGE = 2, ECHO = .67;
 export const TWO = { eco: .4, el: .75, light: .6, shadow: .3, four: 1.5, fold: .16 };  // what the second planet of a trait adds: resources, Fire/Ice/Water, Light, Shadow; then the fourth of Prestige and what each person adds with four Food
-export const SIX = { spread: .5, plate: .5, drown: .35, cost: [.85, .65], fold: .2, fame: 1 };  // what the sixth planet of a trait adds
+export const SIX = { spread: .5, plate: .25, drown: .35, cost: [.85, .65], fold: .2, fame: 1 };  // what the sixth planet of a trait adds. plate: .5 until 2026-12-29 (Brian: "Lets nerf Ice 6 pretty meaningfully for now")
 const p = (x) => `${Math.round(x * 100)}%`;
 // Two, four and six planets of the same trait. Elements first, then resources.
 export const SETS = {
@@ -87,7 +87,7 @@ export const BUILDS = {
   heat: 'Goes through armour. Hit hard and fast before it adds up.', cold: 'Harder to hurt the longer it lasts. Burn goes straight through it.', water: 'It outlasts you. A few big blows beat it, small ones do not.', light: 'One charged planet does most of the work. Put that one out.', shadow: 'Many strikes, each of them small. Armour holds against it.',
 };
 
-export const ONES = { trophy: .06, crown: .3, thorn: .3, phoenix: .6, bloom: 8,
+export const ONES = { trophy: .09, crown: .3, thorn: .3, phoenix: .6, bloom: 8,
   temper: .06, haven: 2, renown: .05, swell: .03, winters: [.02, .8], tribute: .35 };   // the unique traits of the worlds added for variety: Strike for every fight won, the share of the others' Strike your outermost planet gets, the share of damage thrown back, the Health a planet returns with, and what every birth brings. Of 2026-12-28, each of which adds to the others and never multiplies: Strike for each Fire and each Ice planet, how many times each person counts for Health, Strike for each Prestige planet, earnings for each technology, Strike for each year a planet is yours and the most of it, and the share of a planet's Prestige it also earns in Energy and Science
 
 // How the rivals of Tough and Fierce think (wits.js).
