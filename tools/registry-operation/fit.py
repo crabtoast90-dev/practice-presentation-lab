@@ -26,7 +26,8 @@ def collar(pairs, back, hairback=None):
 
 
 FIT['kaya'] = dict(shoulder=(.102, .800, -.010), elbow=(.168, .672, -.008), wrist=(.224, .568, .0), fist=(.243, .522, .005), hip=(.055, .540, .008), knee=(.090, .300, -.010), ankle=(.108, .080, -.022), armpit=.082, crotch=.51, fold=.03, lean=.33, cut=collar([(.8325, .062), (.840, .048), (.847, .040), (.852, .0385), (.862, .036)], -.008, (.822, -.047)), rig=dict(shw=.215),
-    seat=(.205, .0, .7985, -.012, 0, 0), bust=(.25, .13), chin=.30, mouth=.395, eyes=.585, hairline=.76, tris=dict(body=41000, head=31000, far=13500),
+    seat=(.193, .0, .8018, -.012, 0, 0), bust=(.25, .13), chin=.30, mouth=.395, eyes=.585, hairline=.76, tris=dict(body=41000, head=31000, far=13500),
+    bare=lambda P: (P[..., 1] < .838) & (np.abs(P[..., 0]) > np.where(P[..., 1] > .79, .064, .078)) & ((np.abs(P[..., 0]) - .102) * .458 + (.8 - P[..., 1]) * .889 < .112),      # her naked arms: from the armhole to the glove
     gloss=lambda P: np.clip((.165 - P[:, 1]) / .01, 0, 1) + ((np.abs(P[:, 0]) > .15) & (P[:, 1] < .68)))      # boots and gloves: leather
 FIT['hollis'] = dict(shoulder=(.105, .805, -.018), elbow=(.170, .672, -.016), wrist=(.222, .555, -.012), fist=(.236, .500, -.014), hip=(.055, .540, .0), knee=(.088, .300, -.008), ankle=(.102, .080, -.024), armpit=.092, crotch=.50, fold=.03, lean=.30, cut=lambda g: (g[:, 1] > .868) & (np.abs(g[:, 0]) < .1) & (np.hypot(g[:, 0], g[:, 2] - .02) < .1) & ~((g[:, 1] < .885) & (np.hypot(g[:, 0], g[:, 2] - .01) > .042)), rig=dict(shw=.220),
     parts=dict(head=dict(bone='head', pivot=(0, .20, 0), size=.56, px=1024, turn=[('y', 180)], keep=NECK(.26, .15))))

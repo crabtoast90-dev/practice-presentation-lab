@@ -80,8 +80,8 @@ def write(out, m, B, J):
 
 def game(c):
     """The new way: forge.py has made one mesh with one picture; here it gets its weights, and a light copy for far away."""
-    J = FIT[c]; q = np.load(f'hero/registry-operation/game-{c}.npz'); t = np.load(f'hero/registry-operation/mat-{c}.npz'); m = {k: q[k].astype(float) for k in ('P', 'N', 'UV')}; m['F'] = q['F'].astype(int); head = q['part'] == 1
-    dark = 1 - np.clip(t['skin'] + t['hair'], 0, 1); glove = J.get('gloss', lambda P: P[:, 1] * 0)(m['P']) * dark; rough = .56 * t['skin'] + .60 * t['hair'] + dark * (.92 - .42 * glove); m['mat'] = np.stack([rough, t['skin'], q['ao'], t['hair']], 1)
+    J = FIT[c]; q = np.load(f'hero/registry-operation/game-{c}.npz'); t = np.load(f'hero/registry-operation/mat-{c}.npz'); m = {k: q[k].astype(float) for k in ('P', 'N', 'UV')}; m['F'] = q['F'].astype(int); head = q['part'] > 0
+    dark = 1 - np.clip(t['skin'] + t['hair'], 0, 1); glove = J.get('gloss', lambda P: P[:, 1] * 0)(m['P']) * dark; rough = .56 * t['skin'] + .74 * t['hair'] + dark * (.94 - .30 * glove); m['mat'] = np.stack([rough, t['skin'], q['ao'] + (1 - q['ao']) * t['front'], np.maximum(t['hair'], t['eyes'])], 1)
     F0 = m['F']; nb = int(q['nb']); u, i = np.unique(F0[:nb], return_inverse=True); b = {k: m[k][u].copy() for k in ('P', 'N', 'UV')}; b['F'] = i.reshape(-1, 3); b, B = dress(c, J, b); W = np.zeros((len(m['P']), len(BONES))); W[u] = b['W']; m['P'][u] = b['P']; W[head] = 0; W[head, ix['head']] = 1
     y0, y1 = J.get('collar', (.832, .862)); P = m['P']; k = np.where(head | (np.hypot(P[:, 0], P[:, 2]) > .07), 0, smooth((P[:, 1] - y0) / (y1 - y0))) * .85; W *= (1 - k)[:, None]; W[:, ix['head']] += k; st = B['chest'][1, 1] / B['chest'][0, 0]; m['N'][:, 1] /= 1 + (st * st - 1) * W[:, [ix[n] for n in ('hips', 'spine', 'chest', 'head')]].sum(1); m['N'] /= np.linalg.norm(m['N'], axis=1, keepdims=True)      # the collar's upper edge goes along with the head
     # the head's own frame: where the neck leaves the collar it lies as the chest carries it; its size is even in all directions (forge.py has taken the trunk's stretch off it)

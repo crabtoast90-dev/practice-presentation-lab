@@ -4,6 +4,7 @@
 
 ## Where it stands
 - 2026-12-29 12:21 UTC: **step 2 is live**: the city plain, all three meetings, all four nights, the last page. Every kind of night plays to its end by itself on the page (`scripts/registry-operation-nights.mjs`). Figures are still the old ones; Kaya is being remade.
+- 12:45 UTC: moving and enemy turns done. The group order plans each spy's whole crossing against the patrols' exact timetable (`plan`, `timetable` in `rules.js`), and when there is no way further it stops at the furthest good point with no time lost. `node scripts/registry-operation-measure.mjs both 1,2`: terminal crossed until Reyes joins, in fog, 27 clicks and 51 s before, 1 click (middle of five) and 12 s now; an enemy turn with shots 3.1 s before, about 2 s now; nothing fired: 1 to 2.4 s a wait, longest under 5.
 - How to look: `node scripts/registry-operation-page.mjs steps.txt outdir` runs lines of script on the page and takes a picture after each (`W`, `H`, `PORT` in the environment); `node scripts/registry-operation-nights.mjs outdir extract:reyes:sneak back:sayo:loud:4:full` plays whole nights.
 - Check: `npm run check -- --only=registry-operation` (add `--no-build --part=city|night|whole`).
 
