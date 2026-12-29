@@ -1,0 +1,12 @@
+// The night's sound. Three takes of most effects; one bed of water and fog under it. Silent in ?test, where it only keeps a log.
+const SETS = { cock: 3, step: 3, fall: 3, whoosh: 3, cleave: 3, knife: 3, thrust: 3, shot: 3, zap: 3, spell: 3, arrive: 3, bell: 3, turn: 1, pick: 1, warn: 1, win: 1, lose: 1, silenced: 3, smg: 2, rifle: 3, sight: 1, guile: 1, force: 1, alarm: 1, van: 1, hollis: 1, breath: 1, hush: 1, calm: 1, tense: 1 };
+export function createAudio(silent) {
+  const buf = {}, last = {}, log = []; let ac, master, muted = false, bed = null, want = null;
+  if (!silent) { ac = new (window.AudioContext || window.webkitAudioContext)(); const lim = ac.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 10; lim.attack.value = 0.002; lim.release.value = 0.15; master = ac.createGain(); master.gain.value = 0.9; master.connect(lim); lim.connect(ac.destination); }
+  const load = () => silent ? null : Promise.all(Object.entries(SETS).flatMap(([n, k]) => Array.from({ length: k }, async (_, i) => { try { const r = await fetch(`${import.meta.env.BASE_URL}registry-squad/sound/${n}-${i + 1}.mp3`); if (r.ok) (buf[n] ??= []).push(await ac.decodeAudioData(await r.arrayBuffer())); if (n === want) under(want); } catch { /* one sound missing never stops the night */ } })));
+  function under(n) { // the bed: calm before the alarm, tense after it
+    want = n; if (silent || ac.state !== 'running' || !buf[n] || bed?.n === n) return; const t = ac.currentTime; if (bed) { bed.g.gain.setTargetAtTime(0, t, 0.8); bed.s.stop(t + 4); } const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf[n][0]; s.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(n === 'calm' ? 0.34 : 0.30, t, 1.2); s.connect(g); g.connect(master); s.start(); bed = { n, s, g };
+  }
+  function play(n, gain = 1, rate = 1) { log.push(n); if (log.length > 400) log.shift(); const l = buf[n]; if (silent || ac.state !== 'running' || !l?.length) return; let i = Math.floor(Math.random() * l.length); if (i === last[n] && l.length > 1) i = (i + 1) % l.length; last[n] = i; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = l[i]; s.playbackRate.value = rate * (l.length > 1 ? 0.96 + Math.random() * 0.08 : 1); g.gain.value = gain; s.connect(g); g.connect(master); s.start(); }
+  return { load, play, under, log, unlock() { if (!silent) ac.resume().then(() => want && under(want)); }, get muted() { return muted; }, mute(m) { muted = m; if (!silent) master.gain.setTargetAtTime(m ? 0 : 0.9, ac.currentTime, 0.02); } };
+}

@@ -812,6 +812,14 @@ The all or nothing outcomes is also something I want to look at. I'm definitely 
 - The everyday check, all parts, two at a time: about 33 minutes before, 31 after.
 - The quick balance run of this session was played with 20 games for each way of playing instead of 40, to stay inside the sitting; planets are counted on, so nothing is lost there, and the resource tables between equals rest on 200 games instead of 400 until the next run.
 
+### The nightly stats moved to GitHub's machines (2026-12-28, in the design room)
+- The session of Kickoff 34 reported: 12,400 games in 80 minutes on 20 free machines, nothing to click on GitHub's site. As agreed, the design room switched the scheduled task "Open galaxy nightly stats" over the same evening: from the night of Dec 29 it pushes to `nightly-request` at 1:37, waits up to two and a quarter hours for the night's file, and writes Brian the morning message; it no longer plays games in its own session and commits nothing. If the night does not arrive it says so and points to the run's page; it does not play in its place.
+
+### When what you were going for is gone (Brian, 2026-12-28, in the design room)
+- Brian: "If you are pathing to a node and the thing that was there gets taken by something else (comet gone, moon gone, planet purchased etc.), then the game should pause and tell you so you can give a new command"
+- As the game stands: a rival taking a world shows a passing notice, and nothing is said about a comet or a moon that goes; your system travels on and the game stops only when it arrives at the empty place (`arrived` in `src/galaxy4/main.js`).
+- His call: the years stop and the game says what went, the moment you could know it. Kickoff 35, a sitting of about an hour. Where he did not say *(my calls, his to change)*: it holds for your system, for a stop further along a queue of orders, and for a probe you sent by hand, but a probe exploring by itself just looks for something else without stopping the years; "the moment you could know it" follows what the game already lets you see, so nothing out of sight is given away; it is a stop of the page that can be switched off with the others, and no rule of the game changes.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -974,6 +982,21 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - It has five drops, not the four asked for; all five are used. The first eight bars are its orchestral opening and carry few notes.
   - Boss and backdrop cost nothing: the roguelike's Hollow King in cold colours, and its castle gate in blue moonlight. He is called Halvard.
 - **Brian, 2026-12-28, blind:** battle A 4.7, B 4.5, C 4.7, D 4.1, E 4.5, F 4.2, G 4.3; menu A 4.2, B 3.7, C 4.3, D 3.9, E 4.4, F 4.0, G 3.9. Suno made battle A, C, E, G and menu A, E, F, G. Fight four: fun 4.7; its song "I think it was a little better" than the three we had; "Nothing felt off".
+
+## The Registry, the night as a card game (Brian's kickoff, 2026-12-28)
+
+**All calls below are Claude's** *(my calls)*:
+  - Your hand is five cards at every encounter; a card comes back only at the next one. Their unseen cards show their nature on the back. They know the nature of yours, and by name only what Lantern has seen played.
+  - Cards out: more points wins; if level, whoever won the last exchange. No draws. Leftover cards count for nothing, because counting them made one order nearly always best.
+  - Watchers and yard draw three cards from four, so nights differ. Reyes's reasons and the yard's dangers have small uses of their own; without them every reader won those encounters.
+  - Losing to the watchers: Hollis hears every gift you carry. Losing to Reyes: he comes, but does not help in the yard or lend his gift. Losing the yard: Hollis starts with one point.
+  - Habits are true and their odds are said on the table: Lantern opens with Sight three times in four, Hollis about two in five, both less after you open with Force; Reyes starts with "You moved me twice". Stronger habits were tried for Hollis and one fixed order of cards then beat her nine times in ten.
+  - Last Breath is face up from the start of Hollis's fight: the fresh player walked into it with no warning. Watch Hollis shows two of the other four.
+  - The truth about Ana is a card if you read his file or lend True Ear. Seduction beats "He has seen how this ends" when Mikage goes or Sweet Word is lent; for Sayo a win only makes him go first next; Akane's never works, and her card says so.
+  - Gifts can be changed after the preparations are read. The sheet's small standing bonuses are left out: one use a gift is enough to read.
+  - The rule stays as Brian wrote it (the winner goes first, face up). A variant where the winner shows two and plays one is behind `?shows=2`: it hides more, but fixed orders did better in it.
+  - No portraits of the people who lent gifts: each gift has a drawn mark, and the money went to Hollis and Reyes.
+  - Not changed after the fresh player's night: Heavy Hand counts two, so with it a first-to-two encounter can end in one press; the three easy encounters are won nearly always by anyone who uses what they see.
 - 2026-12-29, the Registry, the night as four games. What the sheet and the kickoff left open, all *(my calls)*:
   - Order at the start: who goes, then the two preparations, then the four gifts. The sheet lends the gifts first; this way what you learned can change what you lend.
   - Losing a game never ends the night. An alarm in the terminal means high exposure; an unconvinced Reyes comes anyway, slower, and keeps his gift to himself; a lost yard means the spy meets Hollis one wound down and Reyes goes with her if she falls. Win the yard and he is home whatever Hollis does.

@@ -367,3 +367,11 @@ Record in KellyNToast1 `prototypes/2026-12-28-suno-music/`. SHARED: `scripts/che
 - [x] Blind page `suno-listen.html`: seven battle and seven menu loops, same loudness, shuffled, key hidden
 - [x] Four Suno songs for the rhythm fight measured; the steady one charted as fight four
 - [x] Brian's scores: every blind track, then fun for the rhythm fight on the new song (best battle 4.7 and best menu 4.4, both Suno; fun 4.7)
+
+## The Registry, the night as a card game (`registry-cards.html`, Brian 2026-12-28)
+Kickoff 28, record in KellyNToast1 `prototypes/2026-12-28-registry-cards/`. SHARED: `scripts/check.mjs`, `vite.config.js`.
+- [x] Rules, 252 written results, a fresh reviewer read every line
+- [x] Opponent that mixes its choice; quick check in `BALANCE-registry.md`
+- [x] Page, pictures of Hollis and Reyes ($0.54), check by real clicks on laptop and phone
+- [x] A fresh player's night: reading or guessing
+- [ ] Brian plays: fun score and the sheet's questions

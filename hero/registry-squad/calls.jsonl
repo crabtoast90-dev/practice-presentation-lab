@@ -1,0 +1,61 @@
+{"out": "hero/registry/reyes-concept", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "reyes, concept picture", "usd": 0.0683, "units": "0.0683", "secs": 45, "server": 43.82299995422363}
+{"out": "hero/registry/kaya-concept", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "kaya, concept picture", "usd": 0.0766, "units": "0.0766", "secs": 49, "server": 45.7979998588562}
+{"out": "hero/registry/hollis-concept", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "hollis, concept picture", "usd": 0.0685, "units": "0.0685", "secs": 53, "server": 48.992000102996826}
+{"out": "hero/registry/akane-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "akane, head from three sides", "usd": 0.073, "units": "0.073", "secs": 37, "server": 35.46300005912781}
+{"out": "hero/registry/watcher-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "watcher, head from three sides", "usd": 0.0688, "units": "0.0688", "secs": 37, "server": 35.98399996757507}
+{"out": "hero/registry/mikage-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "mikage, body from three sides", "usd": 0.0814, "units": "0.0814", "secs": 41, "server": 36.97199988365173}
+{"out": "hero/registry/soldier-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "soldier, head from three sides", "usd": 0.0689, "units": "0.0689", "secs": 41, "server": 39.88300013542175}
+{"out": "hero/registry/watcher-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "watcher, body from three sides", "usd": 0.0693, "units": "0.0693", "secs": 41, "server": 37.41799998283386}
+{"out": "hero/registry/mikage-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "mikage, head from three sides", "usd": 0.081, "units": "0.081", "secs": 41, "server": 36.51800012588501}
+{"out": "hero/registry/soldier-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "soldier, body from three sides", "usd": 0.0694, "units": "0.0694", "secs": 41, "server": 39.27800011634827}
+{"out": "hero/registry/sayo-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "sayo, head from three sides", "usd": 0.0808, "units": "0.0808", "secs": 41, "server": 38.293999910354614}
+{"out": "hero/registry/akane-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "akane, body from three sides", "usd": 0.0734, "units": "0.0734", "secs": 41, "server": 36.764999866485596}
+{"out": "hero/registry/sayo-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "sayo, body from three sides", "usd": 0.0813, "units": "0.0813", "secs": 45, "server": 44.02799987792969}
+{"out": "hero/registry/kaya-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "kaya, head from three sides", "usd": 0.0808, "units": "0.0808", "secs": 37, "server": 35.980000019073486}
+{"out": "hero/registry/hollis-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "hollis, body from three sides", "usd": 0.0693, "units": "0.0693", "secs": 41, "server": 39.42400002479553}
+{"out": "hero/registry/kaya-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "kaya, body from three sides", "usd": 0.0813, "units": "0.0813", "secs": 41, "server": 39.35599994659424}
+{"out": "hero/registry/reyes-concept", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "reyes, concept picture", "usd": 0.0684, "units": "0.0684", "secs": 44, "server": 43.986000061035156}
+{"out": "hero/registry/hollis-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "hollis, head from three sides", "usd": 0.0688, "units": "0.0688", "secs": 45, "server": 41.01699995994568}
+{"out": "hero/registry/reyes-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "reyes, head from three sides", "usd": 0.0687, "units": "0.0687", "secs": 41, "server": 38.4539999961853}
+{"out": "hero/registry/reyes-body", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "reyes, body from three sides", "usd": 0.0692, "units": "0.0692", "secs": 45, "server": 40.687999963760376}
+{"out": "hero/registry/raw-mikage-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "mikage, 3D model of the body", "usd": 0.4, "units": "40", "secs": 69, "server": 65.61999988555908}
+{"out": "hero/registry/raw-watcher-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "watcher, 3D model of the body", "usd": 0.4, "units": "40", "secs": 69, "server": 65.14100003242493}
+{"out": "hero/registry/raw-sayo-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "sayo, 3D model of the body", "usd": 0.4, "units": "40", "secs": 69, "server": 65.41199994087219}
+{"out": "hero/registry/raw-soldier-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "soldier, 3D model of the body", "usd": 0.4, "units": "40", "secs": 69, "server": 64.39400005340576}
+{"out": "hero/registry/raw-akane-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "akane, 3D model of the body", "usd": 0.4, "units": "40", "secs": 73, "server": 69.03699994087219}
+{"out": "hero/registry/raw-watcher-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "watcher, 3D model of the head", "usd": 0.4, "units": "40", "secs": 97, "server": 96.19799995422363}
+{"out": "hero/registry/raw-akane-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "akane, 3D model of the head", "usd": 0.4, "units": "40", "secs": 101, "server": 95.00999999046326}
+{"out": "hero/registry/raw-soldier-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "soldier, 3D model of the head", "usd": 0.4, "units": "40", "secs": 101, "server": 96.0460000038147}
+{"out": "hero/registry/raw-sayo-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "sayo, 3D model of the head", "usd": 0.4, "units": "40", "secs": 101, "server": 97.3289999961853}
+{"out": "hero/registry/raw-mikage-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "mikage, 3D model of the head", "usd": 0.4, "units": "40", "secs": 102, "server": 97.01999998092651}
+{"out": "hero/registry/raw-kaya-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "kaya, 3D model of the body", "usd": 0.4, "units": "40", "secs": 73, "server": 69.56900000572205}
+{"out": "hero/registry/raw-reyes-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "reyes, 3D model of the body", "usd": 0.4, "units": "40", "secs": 101, "server": 98.8289999961853}
+{"out": "hero/registry/raw-hollis-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "hollis, 3D model of the body", "usd": 0.4, "units": "40", "secs": 101, "server": 98.60699987411499}
+{"out": "hero/registry/raw-hollis-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "hollis, 3D model of the head", "usd": 0.4, "units": "40", "secs": 134, "server": 130.2170000076294}
+{"out": "hero/registry/raw-reyes-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "reyes, 3D model of the head", "usd": 0.4, "units": "40", "secs": 134, "server": 129.25300002098083}
+{"out": "hero/registry/raw-kaya-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "kaya, 3D model of the head", "usd": 0.4, "units": "40", "secs": 134, "server": 129.38700008392334}
+{"out": "hero/registry/raw-sayo-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "sayo, 3D model of the body", "usd": 0.4, "units": "40", "secs": 65, "server": 63.57699990272522}
+{"out": "hero/registry/raw-sayo-head", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "sayo, 3D model of the head", "usd": 0.4, "units": "40", "secs": 97, "server": 94.89300012588501}
+{"out": "hero/registry/raw-kaya-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "kaya, 3D model of the body", "usd": 0.4, "units": "40", "secs": 89, "server": 64.7279999256134}
+{"out": "hero/registry/raw-watcher-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "watcher, 3D model of the body", "usd": 0.4, "units": "40", "secs": 109, "server": 95.72699999809265}
+{"out": "hero/registry/raw-hollis-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "hollis, 3D model of the body", "usd": 0.4, "units": "40", "secs": 109, "server": 97.47500014305115}
+{"out": "hero/registry/raw-reyes-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "reyes, 3D model of the body", "usd": 0.4, "units": "40", "secs": 110, "server": 94.29399991035461}
+{"out": "hero/registry/raw-soldier-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "soldier, 3D model of the body", "usd": 0.4, "units": "40", "secs": 114, "server": 95.05800008773804}
+{"out": "hero/registry-squad/sound/silenced-3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound silenced-3", "usd": 0.003, "units": "1", "secs": 4, "server": 1.7339999675750732}
+{"out": "hero/registry-squad/sound/rifle-3", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound rifle-3", "usd": 0.0034, "units": "2", "secs": 4, "server": 1.4930000305175781}
+{"out": "hero/registry-squad/sound/smg-2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound smg-2", "usd": 0.003, "units": "1", "secs": 4, "server": 1.436999797821045}
+{"out": "hero/registry-squad/sound/sight-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound sight-1", "usd": 0.004200000000000001, "units": "2", "secs": 4, "server": 1.8889999389648438}
+{"out": "hero/registry-squad/sound/silenced-2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound silenced-2", "usd": 0.003, "units": "1", "secs": 4, "server": 1.6050000190734863}
+{"out": "hero/registry-squad/sound/alarm-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound alarm-1", "usd": 0.007, "units": "3", "secs": 4, "server": 1.685999870300293}
+{"out": "hero/registry-squad/sound/rifle-2", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound rifle-2", "usd": 0.0034, "units": "2", "secs": 4, "server": 1.0820000171661377}
+{"out": "hero/registry-squad/sound/silenced-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound silenced-1", "usd": 0.003, "units": "1", "secs": 4, "server": 1.684000015258789}
+{"out": "hero/registry-squad/sound/smg-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound smg-1", "usd": 0.003, "units": "1", "secs": 4, "server": 1.8100001811981201}
+{"out": "hero/registry-squad/sound/force-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound force-1", "usd": 0.004200000000000001, "units": "2", "secs": 4, "server": 1.61899995803833}
+{"out": "hero/registry-squad/sound/rifle-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound rifle-1", "usd": 0.0034, "units": "2", "secs": 4, "server": 1.4700000286102295}
+{"out": "hero/registry-squad/sound/guile-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound guile-1", "usd": 0.004200000000000001, "units": "2", "secs": 5, "server": 1.496000051498413}
+{"out": "hero/registry-squad/sound/van-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound van-1", "usd": 0.006, "units": "3", "secs": 4, "server": 1.2620000839233398}
+{"out": "hero/registry-squad/sound/hollis-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound hollis-1", "usd": 0.007, "units": "3", "secs": 4, "server": 1.7529997825622559}
+{"out": "hero/registry-squad/sound/breath-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound breath-1", "usd": 0.006, "units": "3", "secs": 4, "server": 2.200000047683716}
+{"out": "hero/registry-squad/sound/hush-1", "ep": "fal-ai/elevenlabs/sound-effects/v3", "note": "sound hush-1", "usd": 0.004200000000000001, "units": "2", "secs": 4, "server": 1.4530000686645508}
+{"out": "hero/registry-squad/sound/tense-1", "ep": "google/lyria-3.5", "note": "music tense", "usd": 0.1, "units": "1", "secs": 40, "server": 33.90499997138977}
+{"out": "hero/registry-squad/sound/calm-1", "ep": "google/lyria-3.5", "note": "music calm", "usd": 0.1, "units": "1", "secs": 44, "server": 35.998000144958496}
