@@ -1,11 +1,11 @@
 """Cuts the three-in-one pictures apart and writes the jobs for the 3D models.   python3 tools/registry-operation/cut.py sayo,mikage > jobs.json"""
-import json, sys
+import json, os, sys
 import numpy as np
 from PIL import Image, ImageOps
 OUT, FACES = [], dict(body=2000000, head=2000000)
 for c in sys.argv[1].split(','):
     for p in (sys.argv[2].split(',') if len(sys.argv) > 2 else ('body', 'head')):
-        im = Image.open(f'hero/registry-squad/{c}-{p}.webp').convert('RGB')      # the sheets were drawn and paid for in the squad build
+        f = f'hero/registry-squad/{c}-{p}.webp'; im = Image.open(f if os.path.exists(f) else f'hero/registry-operation/{c}-{p}.png').convert('RGB')      # the sheets were drawn and paid for in the squad build
         if (c, p) == ('akane', 'head'): im = im.crop((1210, 250, 2560, 1000))      # she was drawn whole beside her head once more
         a = np.asarray(im).astype(int); bg = np.median(np.concatenate([a[:12].reshape(-1, 3), a[-12:].reshape(-1, 3)]), 0); m = np.abs(a - bg).sum(2) > 45; col = m.sum(0) > 3
         runs, s = [], None

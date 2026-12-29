@@ -7,3 +7,6 @@
 {"out": "hero/registry-operation/teddy-hurt", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, teddy-hurt", "usd": 0.1108, "units": "0.1108", "secs": 49, "server": 45.853999853134155}
 {"out": "hero/registry-operation/imani-warm", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, imani-warm", "usd": 0.1109, "units": "0.1109", "secs": 53, "server": 51.18400001525879}
 {"out": "hero/registry-operation/teddy-warm", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "picture, teddy-warm", "usd": 0.1108, "units": "0.1108", "secs": 57, "server": 54.11199998855591}
+{"out": "hero/registry-operation/teddy-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "teddy, head from three sides", "usd": 0.0809, "units": "0.0809", "secs": 41, "server": 36.41700005531311}
+{"out": "hero/registry-operation/imani-head", "ep": "openai/gpt-image-2.6/sunburst/edit", "note": "imani, head from three sides", "usd": 0.081, "units": "0.081", "secs": 41, "server": 39.293999910354614}
+{"out": "hero/registry-operation/raw-sayo-body", "ep": "tripo3d/h3.5/multiview-to-3d", "note": "sayo, 3D model of the body", "usd": 0.65, "units": "65", "secs": 162, "server": 158.8180000782013}

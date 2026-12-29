@@ -35,7 +35,7 @@ export const JOBS = {
   exit: { front: 'place', name: 'Lay the way out', steps: 2, heat: 0, pay: ['The door in the customs shed opens at once', 'A closer door, at the head of the pier'], night: ['The door is ready', 'A closer door'] },
   shadow: { front: 'rival', name: 'Shadow the ace', steps: 3, heat: 1, pay: ['Two of her gifts, and what breaks them', 'All of her gifts', 'Where she is alone: opens the hunt'], night: 'Breaking her moves costs her twice the time, and 100 Health' },
   listen: { front: 'rival', name: 'Listen in', steps: 1, heat: 0, pay: ['Lantern\'s exact clocks, and what it is lying about. Opens "the truth" at every meeting'], night: 'The first time somebody notices, you hear it called in: 20 more to stop them' },
-  draw: { front: 'rival', of: 'lead', name: 'Draw them off', steps: 9, heat: 2, pay: ['Two more days before Lantern takes them. Nobody watches them tomorrow'], night: 'No watch on them, if you go tomorrow' },
+  draw: { front: 'rival', of: 'lead', name: 'Draw them off', steps: 9, heat: 2, pay: ['Two more days for them, and no watch on them tomorrow'], night: 'No watch on them, if you go tomorrow' },
   thin: { front: 'rival', name: 'Thin the watch', steps: 4, heat: 2, pay: ['Two watchers fewer on every night'], night: 'Fewer people standing watch' },
   work: { front: 'people', of: 'contact', name: 'Work', steps: 3, heat: 0 },
   favour: { front: 'people', of: 'contact', name: 'Do their favour', steps: 1, heat: 0 },

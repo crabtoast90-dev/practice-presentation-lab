@@ -1736,6 +1736,9 @@ date | service | what | credits | running credits
 2026-12-29 | fal | Registry operation, call 7: picture, teddy-hurt (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $1.82 of $20
 2026-12-29 | fal | Registry operation, call 8: picture, imani-warm (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $1.93 of $20
 2026-12-29 | fal | Registry operation, call 9: picture, teddy-warm (openai/gpt-image-2.6/sunburst/edit) | $0.111 | this build $2.04 of $20
+2026-12-29 | fal | Registry operation, call 10: teddy, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $2.12 of $20
+2026-12-29 | fal | Registry operation, call 11: imani, head from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.081 | this build $2.21 of $20
+2026-12-29 | fal | Registry operation, call 12: sayo, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $2.86 of $20
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
