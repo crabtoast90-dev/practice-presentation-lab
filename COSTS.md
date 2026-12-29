@@ -1745,3 +1745,5 @@ date | service | what | credits | running credits
 **Suno against our music generators (2026-12-28):** $0.40 of its own $2 cap on fal, 4 calls. The twelve Suno songs came from Brian's own Pro plan ($96 for a year, bought by him).
 
 **The Registry as a card game (2026-12-29):** $0.54 of its own $5 cap, 5 calls: Hollis three times, Reyes twice.
+
+**The Registry, one night as four games (2026-12-29):** $2.15 of its own $5 cap on fal, 27 calls, none over $0.12: 20 pictures (GPT Image 2.6) and 7 sounds (ElevenLabs Sound Effects v3).

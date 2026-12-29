@@ -1005,3 +1005,5 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - The yard is turn by turn and shows where every light is and will be. Each spy has her own strike there. Ten Ahead takes one move back, once.
   - Hollis: True Ear opens, Last Breath ends it. Two of Quick's blows need two presses, True Ear hears the ring, Hush closes the gift she reaches for, Iron Skin takes some of the blow. Your own weapon always works, weakly, never twice running. In the last phase she loses strength every beat, so the fight cannot drag.
   - Each of Sayo, Mikage and Akane keeps to pictures Brian has already scored.
+  - After a fresh player's night: the conversation no longer names each line's way of convincing, nor marks the one her search helped (she says so afterwards); Hollis's cards no longer say which gift beats hers; in the yard every light that could reach her next turn is shown, and a red way shows who would see her.
+  - Everything of this version is called `registry-night`: the card game already uses `registry`, the squad version `registry-squad`.
