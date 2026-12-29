@@ -1026,13 +1026,16 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
   - Weapons: Sayo and Akane a silenced pistol and a blade; Mikage one silenced pistol that reaches further and hits a third harder if she has not moved; Kaya a pistol for quiet work and a submachine gun that is loud and much harder from the side.
   - An ambush is any attack on somebody who has not noticed: twice the harm and it cannot miss. Whoever notices calls it in on their next turn, so there is a moment to stop them. A body found or a loud gun does the same.
   - Lantern's sight is painted on the floor all the time while the alarm is quiet, 7 tiles indoors and 6 in the fog. A move through it needs a second click and says who would notice.
-  - The natures circle counts: the nature that beats the target's does 40% more. The same circle breaks what Hollis is about to do; with nothing prepared you see what she will do, not what breaks it, until you have broken it once.
-  - Hollis arrives 70 after the alarm or 30 after you reach Reyes. She has 1,000 Health and acts about every 26 to 50 on the line. Below 40% Last Breath comes into her choice and grows as she weakens.
-  - Three vans after the alarm (4, 3 and 3 people, never more than nine at once), always at the south-west corner of the yard and shown on the line before they come.
-  - Reyes comes on your turns and is moved by you. Reading his file makes him faster and saves the first turn. Once he is through you may close the door behind him and win at once, or bring the others out too; whoever is left behind got away on her own.
+  - The natures circle counts: the nature that beats the target's does 40% more. The same circle breaks what Hollis is about to do, and her card always names what breaks it.
+  - Hollis arrives 70 after the alarm or 30 after you reach Reyes. She has 900 Health and acts about every 26 to 50 on the line. At 40% nothing hurts her any more until she has breathed out: her second wind, always a Last Breath, shown early enough that somebody can leave the marked tiles or break it. No turn can take her from healthy to dead.
+  - Three vans after the alarm (3 people each, never more than nine at once), always at the south-west corner of the yard and shown on the line before they come.
+  - Reyes comes on your turns and is moved by you. Reading his file makes him faster and saves the first turn. Once he is through you may close the door behind him and win at once, or bring the others out too. Closing it: whoever has one of Lantern's people within 8 tiles is captured, the others slip away, and the page names both before it asks a second time. With nobody of Lantern's left, everybody walks out.
   - Ordinary spies are not healed during the night. A spy at nothing is taken by Lantern and shown as captured on the last page.
   - Heavy Hand takes down anybody ordinary in one blow; Hollis takes 120. Red Edge cuts everyone beside Akane. Both made cheaper or harder after the quick check, because the scripted squad rarely chose them.
   - Kept Faces also stops that person from raising the alarm. Borrowed Face ends when she attacks, and that attack is an ambush.
   - The door's tiles are for Reyes until he is through: a spy standing there once locked him in.
   - All eight figures are ours; none is a stand-in. Kaya got one new picture with the gun, as the design room asked; Reyes was drawn again because he first looked too young.
+  - After a fresh player's night, which found blades too strong and cover pointless: the tactical team and Hollis fire once at whoever walks up to them; a shot from behind cover is 15% likelier to hit, and cover takes off 30 or 45%; Steady rests until the next turn; the katana costs 30 and Red Edge adds 20% for each blow, up to five; an eighth watcher in the terminal, and a fall within 3 tiles in the open is heard.
+  - One rule for every attack: the first click aims, the second does it.
+  - Watch Hollis now makes breaking Iron Skin or Hush cost her twice the time and 100 Health.
   - A keeps-low order for Reyes, and Keep watch for the spies, were kept from the castle's fight because an escort needs a way to wait.
