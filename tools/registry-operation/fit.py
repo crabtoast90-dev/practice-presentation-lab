@@ -70,7 +70,7 @@ FIT['soldier'] = dict(shoulder=(0.106, 0.8, -0.016), elbow=(0.156, 0.66, -0.023)
     cut=lambda g: g[:, 1] > np.interp(g[:, 2], [-.05, .02], [.862, .848]), seat=(.206, .0, .7990, -.010, 0, 0), facex=.0, bust=(.13, .0), bustfloor=.14, nape=-.02, chin=.29, mouth=.40, eyes=.60, hairline=.9, skinfrom=(9, 9), hairshine=.30, hairlift=.30, clothlift=.04, handlight=.05, clothkeep=.25, collar=(.830, .858), tris=dict(body=45000, head=27000, far=13500),
     gloss=lambda P: np.clip((.13 - P[:, 1]) / .01, 0, 1) * .6)
 FIT['watcher'] = dict(shoulder=(0.108, 0.805, -0.02), elbow=(0.174, 0.65, -0.017), wrist=(0.236, 0.525, -0.006), fist=(0.25, 0.478, 0.0), hip=(.060, .520, -.004), knee=(.090, .290, -.012), ankle=(.094, .080, -.036), armpit=0.100, crotch=.355, fold=.05, foldsoft=.16, half=.16, lean=0.15, soft=.026, bodyskin=lambda P: (np.abs(P[:, 0]) > .20) & (P[:, 1] < .56), rig=dict(shw=0.222),
-    cut=lambda g: (g[:, 1] > .876) | (g[:, 1] > .846) & (np.hypot(g[:, 0], g[:, 2] - .004) < .0345) | (g[:, 1] > .856) & (g[:, 2] > .036),
+    cut=lambda g: (g[:, 1] > .876) | (g[:, 1] > .846) & (np.hypot(g[:, 0], g[:, 2] - .004) < np.interp(g[:, 1], [.846, .856], [.0345, .0415])) | (g[:, 1] > .856) & (g[:, 2] > .036),
     seat=(.187, .0, .8115, -.016, 0, 0), facex=.0, bust=(.17, .20), bustfloor=-1, nape=-.02, chin=.26, mouth=.39, eyes=.61, hairline=.82, skinfrom=(.36, .06, .35), hairshine=.40, hairlift=.10, skinshine=.62, collar=(.845, .872), tris=dict(body=42000, head=28000, far=13000))
 FIT['reyes'] = dict(shoulder=(0.104, 0.8, -0.006), elbow=(0.16, 0.672, -0.009), wrist=(0.231, 0.555, 0.01), fist=(0.253, 0.505, 0.019), hip=(.055, .530, .006), knee=(.086, .300, .0), ankle=(.100, .085, -.030), armpit=0.082, crotch=.48, fold=.04, lean=0.24, soft=.026, rig=dict(shw=0.212),
     cut=lambda g: (g[:, 1] > .890) | (g[:, 1] > .846) & (np.hypot(g[:, 0], g[:, 2] - .006) < .0345) | (g[:, 1] > .872) & (g[:, 2] > .030),
@@ -91,12 +91,16 @@ def suit(colour, k=1.0): return lambda y, M, H, hair, skin: (lambda L, s: cloth(
 FIT['voss'] = dict(FIT['hollis'], of='hollis', recolour=voss)
 def rollneck(y, M, H, hair, skin):
     """A clean edge where his neck goes into the dark rollneck."""
-    f = (np.clip((.150 + .55 * np.maximum(0, -H[..., 2]) - H[..., 1]) / .012, 0, 1) * (np.hypot(M[..., 0], M[..., 2] + .01) < .062) * (H[..., 1] > -.15))[..., None]; y = y + (np.array([.10, .10, .125]) - y) * f
+    f = (np.clip((.095 + .55 * np.maximum(0, -H[..., 2]) - H[..., 1]) / .012, 0, 1) * (np.hypot(M[..., 0], M[..., 2] + .01) < .062) * (H[..., 1] > -.15))[..., None]; y = y + (np.array([.10, .10, .125]) - y) * f
     back = (M[..., 2] < -.045) & (M[..., 1] > .70) & (M[..., 1] < .80); coat = np.median(y[back], 0); warm = (y[..., 0] - y[..., 2]) / ((y @ LUM) + .05); g = ((M[..., 2] < -.028) & (M[..., 1] > .815) & (M[..., 1] < .868) & ((y @ LUM > coat @ LUM + .03) | (warm > .12)))[..., None]; return y + (coat - y) * g
 
 
-FIT['watcher']['recolour'] = rollneck
-FIT['caller'] = dict(FIT['watcher'], of='watcher', recolour=lambda *a: caller(rollneck(*a), *a[1:]))
+def tailor(P):
+    """His coat closer to the body, most at the waist: the arms and all above the armpits stay as they are."""
+    S = lambda t: (lambda t: t * t * (3 - 2 * t))(np.clip(t, 0, 1)); y = P[:, 1]; k = S((.775 - y) / .13) * S((y - .30) / .05) * (.13 - .05 * S((.52 - y) / .12)); trunk = S((.106 + .15 * np.maximum(0, .805 - y) + .008 - np.abs(P[:, 0])) / .012); P = P.copy(); P[:, 0] *= 1 - k * trunk; P[:, 2] = -.004 + (P[:, 2] + .004) * (1 - .9 * k * trunk); return P
+def lit(y, M, H, hair, skin): return rollneck(y * (1 + .16 * skin[..., None]), M, H, hair, skin)
+FIT['watcher'].update(tailor=tailor, recolour=lit, seat=(.187, .0, .8190, -.016, 0, 0))
+FIT['caller'] = dict(FIT['watcher'], of='watcher', recolour=lambda *a: caller(lit(*a), *a[1:]))
 FIT['marksman'] = dict(FIT['soldier'], of='soldier', recolour=suit([.150, .150, .122]))
 FIT['shield'] = dict(FIT['soldier'], of='soldier', recolour=suit([.235, .220, .215], .9))
 
@@ -109,13 +113,14 @@ def darkhair(y, H, hair, skin, colour):
     h = (hair * (1 - skin) * (H[..., 1] > .2))[..., None]; L = (y @ LUM)[..., None]; m = np.median(L[(h > .9)]); return y + (np.array(colour) * np.clip(L / m, .55, 1.9) - y) * h
 def imani(y, M, H, hair, skin):
     """Her skin a little lighter, so that the face is there in the night; her braids in a neutral brown-black."""
-    y = y * (1 + .22 * skin[..., None]); return darkhair(y, H + [0, .4, 0], hair, skin, [.090, .078, .075])
+    x, h, z = H[..., 0], H[..., 1], H[..., 2]; L = y @ LUM; eye = (np.abs(x) < .15) & (np.abs(h - .585) < .06) & (z > .1); tone = np.median(y[(skin > .95) & (h > .3) & (h < .75) & (z > .1)], 0); rim = np.clip((y[..., 2] - y[..., 0] - .02) / .05, 0, 1) * np.clip((L - .28) / .06, 0, 1) * (h > -.1) * (h < .74) * (z > -.12) * (np.hypot(x, z + .02) < .30) * ~eye * (1 - hair * (z < .05) * (h > .33)); y = y + (tone * 1.12 - y) * rim[..., None]; skin = np.maximum(skin, rim)      # the drawing's lilac edge light becomes skin
+    cloth = (M[..., 2] < -.018) & (M[..., 1] > .838) & (M[..., 1] < .868) & (h < .30) & (np.hypot(x, z) < .20); skin = skin * ~cloth; y = y * (1 + np.array([.16, .30, .34]) * skin[..., None]); return darkhair(y, H + [0, .4, 0], hair, skin, [.090, .078, .075])
 def teddy(y, M, H, hair, skin):
     L = (y @ LUM)[..., None]; w = (y[..., 0] - y[..., 2]) / (L[..., 0] + .05); s = np.maximum(hair, skin)[..., None]; up = ramp(M[..., 1], .535, .545); jacket = ramp(w, .15, .30) * up; olive = np.array([.205, .205, .150]) * (np.minimum(L, .6) / .36); dark = np.array([.15, .14, .15]) * (np.minimum(L, .6) / .24); boots = ramp(-M[..., 1], -.12, -.11); band = ramp(L[..., 0], .5, .6) * up; o = dark + (olive - dark) * np.maximum(jacket, band); o = o + (y - o) * boots; return darkhair(o * (1 - s) + y * s, H, hair, skin, [.115, .088, .075])
 FIT['reyes']['recolour'] = lambda y, M, H, hair, skin: darkhair(y, H, hair, skin, [.098, .082, .075])
 from braids import imani as hanging
 FIT['imani'] = dict(shoulder=(.086, .797, -.013), elbow=(.148, .672, -.019), wrist=(.221, .552, -.002), fist=(.243, .503, .007), hip=(.053, .530, .004), knee=(.076, .300, -.011), ankle=(.098, .075, -.020), armpit=.062, crotch=.49, fold=.03, lean=.24, soft=.026, rig=dict(shw=.188),
     cut=lambda g: (g[:, 1] > .866) | (g[:, 1] > .832) & (np.hypot(g[:, 0], g[:, 2] + .004) < np.interp(g[:, 1], [.832, .845, .86], [.0215, .0265, .0285])) | (g[:, 1] > .850) & ((g[:, 2] > .022) | (np.abs(g[:, 0]) > .0365)) | (g[:, 1] > .855) & (g[:, 2] < -.0365),
-    seat=(.190, .0, .8100, -.004, 0, 0), facex=.005, bust=(.13, .16), bustfloor=-1, nape=-.01, chin=.275, mouth=.40, eyes=.585, hairline=.80, skinfrom=(.20, .45, .95), onbody=dict(skinfrom=(.12, .45, 1.0)), bodyskin=lambda P: ((P[:, 1] > .813) & (np.hypot(P[:, 0], P[:, 2] + .004) < .028)) | ((np.abs(P[:, 0]) > .205) & (P[:, 1] < .56)), ropes=hanging(),
+    seat=(.190, .0, .8100, -.004, 0, 0), facex=.005, bust=(.13, .16), bustfloor=-1, bustall=(.27, .165), nape=-.01, chin=.275, mouth=.40, eyes=.585, hairline=.80, skinfrom=(.20, .45, .95), onbody=dict(skinfrom=(.12, .45, 1.0)), bodyskin=lambda P: ((P[:, 1] > .813) & (np.hypot(P[:, 0], P[:, 2] + .004) < .0265) & (P[:, 2] > -.016)) | ((np.abs(P[:, 0]) > .205) & (P[:, 1] < .56)), ropes=hanging(), never=lambda P: (P[..., 2] < -.016) & (P[..., 1] > .815) & (P[..., 1] < .8605) & (P[..., 2] > -.047),
     hairshine=.22, hairlift=.45, skinshine=.60, clothshine=.62, clothkeep=.45, handlight=0, collar=(.835, .866), recolour=imani, tris=dict(body=40000, head=32000, far=13500))
 FIT['teddy'] = dict(FIT['reyes'], body='reyes', seat=(.185, .0, .8320, -.004, 0, 0), facex=.0, bust=(.17, .19), nape=-.02, chin=.25, mouth=.375, eyes=.57, hairline=.72, recolour=teddy, skinfrom=(.32, .50, .95), hairshine=.26, hairlift=.30, skinshine=.60)
