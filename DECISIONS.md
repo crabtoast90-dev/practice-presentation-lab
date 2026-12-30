@@ -1173,6 +1173,18 @@ Brian: "Another thing I forgot to mention, we have not done a pass on the UI and
 
 **Next** *(my calls on the order)*: a lettering test on a page of its own, kickoff 45 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-lettering-test/`): the game's real moments in today's typefaces and four or five other sets, each with a Chinese partner and a licence that allows a sold game, and the lettering over the films in today's treatment and two or three others. Typefaces first; the pass on the interface's layout after they are chosen, since a new face changes what fits. Both have to be settled by March 15 in the release plan.
 
+### What bothers him in the interface: too much in a small box (Brian, 2026-12-30, in the design room)
+Brian: "For the interface, the only thing I'd say that bothers me today is that there's a lot of information cluttered in very tight spaces, especially when you're clicking on a planet and trying to read everything it does, like a legendary planet. We have to list the economic trait, the combat trait, the legendary effect, sometimes what raiders are guarding it, other bonuses, like what will change. If you put it into your system, how will that affect your resources and your strength? It's a lot of information to convey in a small box, and it's a hard solve. Currently, there can be a lot of information and text on your screen at once, and not a lot of free space. I am not at all a UI expert. This is a hard thing to solve that I'd appreciate your help with. We'll do the best we can."
+
+**The design room's view, asked for** *(Claude; nothing decided)*: a world's card answers four questions at the same loudness: what is this world, should I want it, can I get it, and how are its numbers made. Proposed for a test on a page of its own, beside today's card:
+- **One fixed shape for "what is it":** name, rarity, the Unique, what it earns, how it fights, each in the same place on every card, the same shape as the sheet after a reveal.
+- **"Should I want it" as a verdict in signed numbers,** not sentences: what my yearly income and my Strength become, which set it completes or breaks, and, with all six rings full, which planet it would replace and the difference.
+- **"Can I get it" inside the button:** years to fly, price, what I will have on arrival; a warning line only when something is wrong (cannot pay on arrival, guards I would lose to).
+- **Everything else one press away:** how each number is made, home rings, people, what a keyword means.
+- **Sentences become numbers with a sign; the traits' own names go small or stay with the reveal.**
+- **On a wide screen two columns** (the world on the left, what it does for me on the right), on a phone two tabs.
+Measured the same way for each layout: words on the first view, presses to reach each fact he listed, the smallest size of type.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
