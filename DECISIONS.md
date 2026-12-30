@@ -1444,10 +1444,12 @@ Page `fight-look.html`. Question: "Does the same fight, shown on a stage of its 
 - Nothing in `src/galaxy4/` changed; rules number 10 stays.
 
 ## Fight look test: a 3D stage (Brian's kickoff, 2026-12-30)
-Page `fight-look-3d.html`. Question: "Does the same fight on a 3D stage look enough better than today's fight to be worth building in, and does it stay smooth on a phone?" Not scored yet.
+Page `fight-look-3d.html`. Question: "Does the same fight on a 3D stage look enough better than today's fight to be worth building in, and does it stay smooth on a phone?" No number yet; his words are below.
 - The planets keep circling and a lap is their shot, from his words on the 2D test ("It is cool to see your planets spin around"). A first version had them in a standing formation; it was thrown out when his words arrived.
 - Every planet fires at the point of its ring that looks at the enemy. The flown part of the lap shines. *(my call)*
 - The outermost lit planet, which takes the blows, is a little larger and its ring brighter. *(my call)*
 - The clock waits for three big blows and for every planet that goes dark, so 15 seconds of fight take about 33. While it waits the planets glide on slowly. *(my call)*
 - Phones start on the middle step and never load the largest globes. *(my call)*
 - Nothing in `src/galaxy4/` or `src/planets/` changed; rules number 10 stays.
+- **Brian, 2026-12-30, after seeing it (no number, no frame rate, device not said):** "This is quite cool. I think this definitely has potential. It is definitely a fantasy upgrade up. And I think we could do a lot with VFX to sell your build. Things like a 6 fire and 6 ice build looking more unique." "It is a larger divergence from the core style of the game." "I'm a little worried actually about causing nausea with the current version, with all the movement and both of the planets and the cameras." "I would worry about a legendary inner planet being potentially underrepresented here." "I'd like to continue iterating on this direction and maybe put it in the game for a bit to see how it feels. And I'll get Kelly's opinion as well."
+- So: the direction goes on. Open for the next round: calmer motion, builds that look their own, legendary planets that stand out on any ring, the way from the map's look to the stage's.
