@@ -998,7 +998,7 @@ Brian, a little later: "Going back to call to in your response, I think how a fi
 
 **His answer to that view.** Brian: "For your view on call 2. I agree we can split the rivals into 2 rows. That's fine. I agree we should have a specific thing for interface and ease of use. I agree we should probably bump the first hour up to a 5. For the fight that reads at 3 beside builds at 5, I want the fight to clearly read high fantasy and high spectacle and like your build matters. I don't care that you understand exactly what is happening in the moment. I do highly prioritize a fire build clearly reading as fire in combat. I don't highly prioritize you understanding exactly how much burn your enemy has or how much damage they're taking or what's causing specific moments."
 
-The targets as they stand after it:
+The targets as they stand after it (four parts at 5, one over the studio's "two or three", by his choice):
 
 | Part | Target |
 |---|---|
@@ -1007,7 +1007,7 @@ The targets as they stand after it:
 | The first hour | 5 (was 4) |
 | Rivals: how they play | 4 *(the design room's number; he agreed to the two rows and named none)* |
 | Rivals: how clever they look | 3 |
-| Ease of use | a row of its own, no number yet |
+| Ease of use | 5. Brian: "Oh, for ease of use, let's just make it a 5. This is something I want to aspire to do the best we can on. I think it's incredibly important for mobile, especially." |
 | The map and the board | 4 |
 | How a fight looks | 4: high spectacle, and a Fire build reads as fire |
 | How a fight reads | 3: only a planet taking out another has to read |
