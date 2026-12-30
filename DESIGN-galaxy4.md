@@ -210,7 +210,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times |
 | **Shadow** | Shadow planets strike 30% harder | Echoes reach two planets inward | Echoes reach every planet inward |
 | **Energy** | 40% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | 40% more Food | Each person adds 16% instead of 10% | Each person adds 20% |
+| **Food** | 40% more Food | Each person adds 13% instead of 10% | Each person adds 20% |
 | **Science** | 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
 | **Prestige** | 40% more Prestige | 150% more on top | 100% more on top of that |
 
@@ -224,21 +224,37 @@ A moon carries one element. Hung on a planet, it lets that planet fight with tha
 
 One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
 
-| Building | What it does | Great |
+**What a building does and costs goes by the rarity of its world** (Brian, 2026-12-30: "Common world buildings are cheaper and less impactful. Legendary world buildings are more expensive and more impactful. The same goes for their greater buildings."). Nothing you own makes a building dearer.
+
+| World | Building | Making it Great |
 |---|---|---|
-| **Foundry** | This planet earns 35% more, on top of everything | It earns 55% more on top of everything, and the planets beside it 30% more |
-| **Gardens** | +5 Food a year | +14 Food a year |
-| **Observatory** | +6 Science a year | +16 Science a year |
-| **Arsenal** | This planet strikes 70% harder | It strikes 125% harder, and hits every enemy planet |
-| **Bastion** | It has two and a half times as much Health | It has four times as much Health, and the planets beside it 40% more |
-| **Relay** | The planets beside it lend it 30% of their Strength | The planets beside it still lend it 30%, and all your other planets 12% |
+| Common | 70 Energy | 250 Energy |
+| Rare | 100 Energy | 340 Energy |
+| Legendary | 140 Energy | 470 Energy |
+
+| Building | On a common world | On a rare world | On a legendary world |
+|---|---|---|---|
+| **Foundry** | This planet earns 25% more, on top of everything | This planet earns 35% more, on top of everything | This planet earns 45% more, on top of everything |
+| **Great Foundry** | It earns 40% more on top of everything, and the planets beside it earn 20% more | It earns 55% more on top of everything, and the planets beside it earn 30% more | It earns 75% more on top of everything, and the planets beside it earn 40% more |
+| **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
+| **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
+| **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
+| **Great Observatory** | +12 Science a year | +16 Science a year | +21 Science a year |
+| **Arsenal** | This planet strikes 50% harder | This planet strikes 70% harder | This planet strikes 95% harder |
+| **Great Arsenal** | It strikes 95% harder, and hits every enemy planet | It strikes 125% harder, and hits every enemy planet | It strikes 165% harder, and hits every enemy planet |
+| **Bastion** | It has 2.1 times as much Health | It has two and a half times as much Health | It has three times as much Health |
+| **Great Bastion** | It has 3.25 times as much Health, and the planets beside it 30% more | It has four times as much Health, and the planets beside it 40% more | It has five times as much Health, and the planets beside it 55% more |
+| **Relay** | The planets beside it lend it 22% of their Strength | The planets beside it lend it 30% of their Strength | The planets beside it lend it 40% of their Strength |
+| **Great Relay** | The planets beside it still lend it 22% of their Strength, and all your other planets 9% | The planets beside it still lend it 30% of their Strength, and all your other planets 12% | The planets beside it still lend it 40% of their Strength, and all your other planets 16% |
+
+- **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend 30% of their own Strength, and to a Great one all the others lend 12% as well. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strength (on a rare world 30%), and to a Great one all the others lend some as well (12%). Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
 
 ## 12. The capital and its calling
 
-The capital is your star. It cannot be attacked, does not fight, and makes a little of everything each year: 4 Energy, 3 Food, 2.5 Science, 2 Prestige. It has people like a planet.
+The capital is your star. It cannot be attacked, does not fight, and makes the same of everything each year: 3 Energy, Food, Science and Prestige in years 0 to 9, 1 more of each every 10 years, 11 from year 80 on (Brian, 2026-12-30: "This is the baseline output of your capital."). It has people like a planet, and they raise this as they raise a planet.
 
 **In year 22** it takes one calling, for good. It can then be raised four times, for 130, 300, 600, 1100 Energy. Every calling pays by the people living in the capital.
 
@@ -302,9 +318,10 @@ The capital is your star. It cannot be attacked, does not fight, and makes a lit
 
 ## 14. Prices
 
-- Common world 34, rare 84, legendary 182, building 48, making it Great 115.
-- **Everything you own makes the next thing dearer:** each planet, building and Great building raises all these prices by 12%, on top of each other. With six planets, six buildings and three Great ones, a common world costs 166 Energy and a Great building 562.
-- The capital's calling does not grow dearer with what you own.
+- Common world 34, rare 84, legendary 182. Buildings: section 11.
+- **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs 30% of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
+- **Common ones are the cheap way:** after four common worlds a rare one costs 118 Energy, after four legendary ones 267.
+- Buildings and the capital's calling grow dearer with nothing.
 - Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
 - If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
 
