@@ -1761,6 +1761,8 @@ date | service | what | credits | running credits
 2026-12-29 | fal | Registry operation, call 27: reyes, 3D model of the head (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $12.61 of $20
 2026-12-29 | fal | Registry operation, call 28: imani, body from three sides (openai/gpt-image-2.6/sunburst/edit) | $0.082 | this build $12.69 of $20
 2026-12-29 | fal | Registry operation, call 29: imani, 3D model of the body (tripo3d/h3.5/multiview-to-3d) | $0.650 | this build $13.34 of $20
+2026-12-30 | fal | Fight look 2D stage, call 1: backdrop wide (google/nano-banana-3/edit) | $0.073 | this test $0.07
+2026-12-30 | fal | Fight look 2D stage, call 2: backdrop tall (google/nano-banana-3/edit) | $0.078 | this test $0.15
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
@@ -1787,3 +1789,5 @@ date | service | what | credits | running credits
 **Kaya made Kelly's way (2026-12-29):** $0. No paid calls.
 
 **The Registry, an operation in Seattle, 2026-12-29: $13.34 of its own $20, all fal, 29 calls.** 3D models $12.35 (nineteen, $0.65 each), three portraits $0.30, four more expressions $0.44, three three-sided pictures $0.24. No sounds bought.
+
+**Fight look test, the 2D stage, 2026-12-30: $0.15 of its own $2, all fal, two calls.** Two backdrops. No sounds bought.

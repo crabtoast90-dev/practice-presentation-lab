@@ -429,3 +429,7 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Moving together with one click, short enemy turns, sneaking that pays
 - [x] Carrying the fallen, three more kinds of opponent, close shots
 - [ ] Brian plays two operations: fun, look of the fight, look of the figures
+
+## Fight look test, 2D stage (`fight-look.html`, 2026-12-30)
+- [x] Today and Staged, the same fight to the same result, laptop and phone
+- [ ] Brian scores the look of each, phone first, then laptop

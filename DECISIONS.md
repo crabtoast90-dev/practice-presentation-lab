@@ -1260,3 +1260,13 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 
 ## Rivals know that the Heart is gone (Brian, 2026-12-29)
 - Brian: "Fix the rivals too". Once the Heart is taken, rivals treat the planet left in its place like any other world, and the gate that was open no longer changes whom they hunt or when they flee. Rules number 10.
+
+## Fight look test: the 2D picture on a stage of its own (Brian's kickoff, 2026-12-30)
+Page `fight-look.html`. Question: "Does the same fight, shown on a stage of its own with the 2D picture we have, look enough better than today's fight to be worth building in?" Not scored yet.
+- Brian: "I rank phones very high for this game." "I don't want to go back and forth between combat and clips. That feels like it will be too jarring."
+- The planet that takes the blows stands big at the front; when it goes dark it sinks to the back and the next one moves up. Faint lines keep the idea of orbits. *(my call)*
+- The fight clock waits about a second for each planet that goes dark, two for the last. The staged fight takes about 25 seconds instead of 15. *(my call)*
+- "Today" is the game's own page in a frame, walled off from kept games, not a copy that could differ. *(my call)*
+- Drawn by the graphics chip, still flat, and it lowers its own sharpness when a device cannot keep up. *(my call)*
+- One painted backdrop for upright and one for wide screens, warm on your side and cold on theirs. *(my call)*
+- Nothing in `src/galaxy4/` changed; rules number 10 stays.
