@@ -1161,6 +1161,11 @@ On the release plan of the week of March 29: "On the release plan, I think this 
 
 **The plan put to him in its place** *(Claude's proposal; in the working doc, "Release plan and schedule")*: release in the week of May 17, 2027, with two spare weeks behind it. Gameplay ready by April 12, six weeks later than his own guess. Every review handed in four weeks ahead. No date is public before the Steam page is posted in the week of April 19, and that page is posted only when the game is ready.
 
+### Reminders ahead of time (Brian, 2026-12-30, in the design room)
+Brian, on the plan for a release in the week of May 17: "Okay, yeah, this schedule feels a lot more doable. Make sure you're... keeping reminded of the things I need to be doing ahead of time so that I can prepare and anticipate, especially for things like the Google Play tests where I will need to recruit people. I need to know about that a couple weeks ahead of time so I can start getting people ready."
+
+**Done** *(my calls on how)*: the working doc's release plan has a table "Reminders: what to start, and when": each thing he has to do, its date, the date to start preparing and what preparing means. The friends for Google Play's test are to be asked from March 15, three weeks before it starts. A scheduled task, "Open galaxy: release look-ahead" (`trig_019uwpod3bnq231X6ye8GzVt`), reads that table every Sunday at 5:36 in the evening, Los Angeles time, and tells him what to start that week and what comes in the three weeks after; first run January 3, 2027. It changes nothing but a row of that table, and only on his word. When a date moves, the design room changes the table and the reminders follow.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
