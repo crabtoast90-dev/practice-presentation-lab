@@ -1130,6 +1130,17 @@ Brian *(his first sentence, about his employer, is left out of this public repos
 - A paid game on phones: what one player can ever pay is the price of the unlock, so bought installs rarely pay for themselves; a place in the stores' own features is what small paid games live on.
 - Translation into Simplified Chinese by a games agency: about 9 to 12 cents a word, a check of a finished text about 7 to 9 cents. The game holds roughly 10,000 words *(a rough count of the fourth version's files)*.
 
+### Ship calls, third round: getting seen (Brian, 2026-12-30, in the design room)
+Brian: "Good notes on the next fest. We won't rely on it then. The releasing without it sounds kind of tough. The creator's things make sense, but it's not something I'm excited about doing. It seems like a lot of extra work and effort, and I'm worried about the payment aspect of sponsoring the streamers, both for cost and for making sure it goes off without any issues. I'm guessing you could help with that. I'm also a little wary of the store page being up early, as we've said, because Others could copy the game pretty quickly with AI themselves. We can plan the paid agency check for the Chinese language. And drop the Daily Galaxy."
+
+**Decided:** the date does not rely on Steam's Next Fest. The Chinese text gets a paid check by an agency. No daily galaxy. The store page does not go up early.
+
+**Open:** how the game gets seen. He is not keen on work with creators and worried about paying them.
+
+**Facts given to him** (Steam's own pages, looked up 2026-12-30): a first game needs its "Coming Soon" page public for at least two weeks before release, and 30 days between paying Steam's fee and releasing; the page is reviewed first, to be handed in at least seven working days ahead. Steam gives keys free of charge and names giving them to press and creators as a use; a first game waits three weeks after its app is made before it can ask for keys.
+
+**Put to him** *(Claude's proposal, nothing decided)*: no paid sponsorship at all, free keys only; the page public three to four weeks before release, not months; the design room makes the list of creators, the letters and the press page, and nothing is sent without his yes.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
