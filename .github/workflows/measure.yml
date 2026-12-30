@@ -1,0 +1,46 @@
+# For the session on prices and buildings only (2026-12-30), on its own branch, never on main: plays the games of scripts/galaxy4-buying.mjs on GitHub's free standard machines. Starts when .github/measure.json changes.
+name: Measure prices (branch only)
+on:
+  push:
+    branches: [claude/practical-cerf-jzgm6t]
+    paths: ['.github/measure.json']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github }
+      - id: p
+        run: echo "parts=$(node -e "const p=require('./.github/measure.json');console.log(JSON.stringify([...Array(p.parts).keys()]))")" >> "$GITHUB_OUTPUT"
+  play:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts
+            hero/galaxy4
+            .github
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          node -e "
+          const p=require('./.github/measure.json'),i=${{ matrix.part }},n=Math.ceil(p.n/p.parts),{execFileSync}=require('child_process');
+          for(const off of p.off?[0,1]:[0]) execFileSync('node',['scripts/galaxy4-buying.mjs','--out=games','--n='+n,'--from='+((p.from||1)+i*n),'--sizes='+p.sizes,'--foes='+(p.foes||'fierce'),'--states='+p.states.join(','),...(off?['--off']:[])],{stdio:'inherit'});"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: games-${{ matrix.part }}
+          path: games
+          retention-days: 1

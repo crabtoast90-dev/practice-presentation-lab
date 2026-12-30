@@ -1,5 +1,5 @@
 // How the rivals of Tough and Fierce think: today's thinking (brain.js) with Brian's rules of play laid over it (RIVALS-answers.md: the rules in part 3, what each was worth in parts 5 and 6). commons: rare and legendary worlds before a second common; swap: whatever raises Strength most; early: an economy first; heart: the weighted chance; late: fighting first from year WITS.late on (Fierce only); awake: a repair, see there; cross: late in the game no chase is too long (crossFrom). Each is a switch in st.rules; with all of them off this plays exactly like brain.js. The rules that did not win are not in here. Numbers in data.js, WITS.
-import { CALL, CALLINGS, TIME, WITS } from './data.js';
+import { CALL, CALLINGS, SITE, TIME, WITS } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, read, trial } from './core.js';
 import { guess, might } from './strength.js';
@@ -37,8 +37,8 @@ const better = (s, g) => { const a = fresh(copy(as(s, g.rings))), b = fresh(copy
 
 // Late: every building that only earns can give way to one that fights, when the Energy is there for it.
 function arm(G, i, s, keep) {
-  const c1 = R.buildPrice(s), c2 = c1 + R.buildPrice(s, true) * 1.15, purse = s.energy - keep; if (purse < c1) return false; const m0 = guess(s); let best = null;
-  for (const { p, r } of live(s)) { if (p.dark || !p.b || ['arsenal', 'relay', 'bastion'].includes(p.b)) continue; for (const b of ['arsenal', 'relay', 'bastion']) { const m = s.rings.slice(), great = purse >= c2; m[r] = { ...p, b, great }; const t = as(s, m), up = guess(t) / Math.max(1, m0); if (!best || up > best.up) best = { r, b, up, great, rings: m }; } }
+  const purse = s.energy - keep, m0 = guess(s); let best = null;
+  for (const { p, r } of live(s)) { if (p.dark || !p.b || ['arsenal', 'relay', 'bastion'].includes(p.b)) continue; const c1 = R.buildPrice(s, p), c2 = c1 + R.buildPrice(s, p, true) * (SITE.on ? 1 : 1.15); if (purse < c1) continue; for (const b of ['arsenal', 'relay', 'bastion']) { const m = s.rings.slice(), great = purse >= c2; m[r] = { ...p, b, great }; const t = as(s, m), up = guess(t) / Math.max(1, m0); if (!best || up > best.up) best = { r, b, up, great, rings: m }; } }
   if (!best || best.up < WITS.arm || !better(s, best)) return false; R.raze(G, i, best.r); if (!R.build(G, i, best.r, best.b)) return false; if (best.great) R.makeGreat(G, i, best.r); return true;
 }
 
