@@ -36,3 +36,4 @@ Budget, set before drawing (`BUDGET`), against what the check counts:
 
 ## Check
 `npm run check -- --only=fight-look-3d` (add `--no-build --device=laptop|phone --part=low|mid|high|live` to run pieces side by side).
+Run nothing heavy beside it: it times the thinking per picture, and a busy machine makes that fail.
