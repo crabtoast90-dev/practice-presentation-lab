@@ -1,11 +1,11 @@
-// The one fight of both look tests, played with the game's own rules, read only.
+// The one fight of both look tests, played with the game's own rules, read only. The 3D page also gives it a second one.
 import FIGHT_FILE from '../../hero/galaxy4/fight-look/fight.json';
 import { copy, fight1, leftOf, out, read, ready, square } from '../galaxy4/core.js';
 import { FIGHT } from '../galaxy4/data.js';
 
 export const FILE = FIGHT_FILE, RIVAL = 'The Ninefold';
 export class Bout {
-  constructor() { this.sys = [copy(FIGHT_FILE.you), copy(FIGHT_FILE.rival)]; const [a, b] = this.sys; square(a, b); ready(a); ready(b); this.t = this.rest = 0; this.over = null; this.first = this.sys.map((s) => read(s).L.slice()); }
+  constructor(file = FIGHT_FILE) { this.sys = [copy(file.you), copy(file.rival)]; const [a, b] = this.sys; square(a, b); ready(a); ready(b); this.t = this.rest = 0; this.over = null; this.first = this.sys.map((s) => read(s).L.slice()); }
   // One whole step of the game's fight. Returns what happened, in order: { i: 0 you or 1 them, e: the act as the rules tell it }.
   step() {
     if (this.over) return []; const [a, b] = this.sys, la = [], lb = [], dt = FIGHT.step; fight1(a, dt, b, la, this.t); fight1(b, dt, a, lb, this.t); this.t += dt; const A = out(a), B = out(b);

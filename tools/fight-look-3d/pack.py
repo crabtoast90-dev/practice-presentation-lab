@@ -30,7 +30,7 @@ def sky():
     im = Image.open(p).convert('L')
     for s in (1024, 2048): im.resize((s, s), Image.LANCZOS).save(f'{OUT}/sky-{s}.webp', quality=82, method=5); print('sky', s, os.path.getsize(f'{OUT}/sky-{s}.webp') // 1024, 'K')
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); F = json.load(open('hero/galaxy4/fight-look/fight.json')); ids = [p['id'] for k in ('you', 'rival') for p in F[k]['rings']]; pick = [i for i in ids if not sys.argv[1:] or i in sys.argv[1:]]; tot = {}
+    os.makedirs(OUT, exist_ok=True); ids = list(dict.fromkeys(p['id'] for f in ('fight-look/fight', 'fight-look-3d/fight-ice') for k in ('you', 'rival') for p in json.load(open(f'hero/galaxy4/{f}.json'))[k]['rings'])); pick = [i for i in ids if not sys.argv[1:] or i in sys.argv[1:]]; tot = {}
     with ProcessPoolExecutor(4) as ex:
         for id, s, n, m in ex.map(one, [(i, s) for i in pick for s in SIZES]): tot[s] = tot.get(s, 0) + n; print(id, s, n // 1024, 'K', f'{m:.3f}')
     print({s: f'{n / 1e6:.2f} MB' for s, n in tot.items()})
