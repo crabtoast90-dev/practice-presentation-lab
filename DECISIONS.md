@@ -1141,6 +1141,15 @@ Brian: "Good notes on the next fest. We won't rely on it then. The releasing wit
 
 **Put to him** *(Claude's proposal, nothing decided)*: no paid sponsorship at all, free keys only; the page public three to four weeks before release, not months; the design room makes the list of creators, the letters and the press page, and nothing is sent without his yes.
 
+### A release plan is asked for (Brian, 2026-12-30, in the design room)
+Brian: "Looking through the rest of the doc, and things look good through the open questions section. I think we're ready to come up with a plan and schedule for release. Let's assume I could get the gameplay and actual state of the game ready to ship in 2 months, which I think is doable. How should we plan and time everything else around the release? Once we have that and it makes sense, I can come up with a plan for how I'll approach the 2 months of getting the gameplay in the right spot as well."
+
+**His assumption:** the game itself ready to ship in two months, about March 1, 2027.
+
+**The plan put to him** *(Claude's proposal, nothing decided; in the working doc, "Release plan and schedule")*: release in the week of March 29, 2027 on Steam and Google Play, Apple's store the same week if its review is through. In short: his employer's answer and the name in the first half of January; the store accounts and their fees in the week of January 18; the wrappers for Steam, Android and iPhone and the text made ready for translation in late January; what the camera sees settled by February 1; words frozen on February 15, when the Steam page goes to review and the words to the agency; Google Play's closed test from February 22; the Steam page posted and this repository made private in the week of March 8; keys to creators a week later.
+
+**What it asks of his two months:** looks first (by February 1), words next (by February 15), numbers last (until March 1, and in small steps until the build is handed in).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
