@@ -38,7 +38,7 @@ jobs:
       - run: |
           node -e "
           const p=require('./.github/measure.json'),i=${{ matrix.part }},n=Math.ceil(p.n/p.parts),{execFileSync}=require('child_process');
-          for(const off of p.off?[0,1]:[0]) execFileSync('node',['scripts/galaxy4-buying.mjs','--out=games','--n='+n,'--from='+((p.from||1)+i*n),'--sizes='+p.sizes,'--foes='+(p.foes||'fierce'),'--states='+p.states.join(','),...(off?['--off']:[])],{stdio:'inherit'});"
+          for(const x of [[],...(p.off?[['--off']]:[]),...(p.deals?[['--deals']]:[])]) execFileSync('node',['scripts/galaxy4-buying.mjs','--out=games','--n='+n,'--from='+((p.from||1)+i*n),'--sizes='+p.sizes,'--foes='+(p.foes||'fierce'),'--states='+p.states.join(','),...x],{stdio:'inherit'});"
       - uses: actions/upload-artifact@v4
         with:
           name: games-${{ matrix.part }}

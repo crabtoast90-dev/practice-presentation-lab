@@ -11,7 +11,9 @@ export const RINGS = [{ zone: 'hot', laps: 1.5, strike: .6 }, { zone: 'hot', lap
 export const ZONES = { hot: { name: 'Hot', color: '#ff7a4a' }, mild: { name: 'Mild', color: '#5fd6b0' }, cold: { name: 'Cold', color: '#74b4ff' } };
 export const HOME = .5;            // a planet on a ring of its own climate earns this much more
 export const POP = { each: .1, cost: [3.5, 1.4, 1.65], wild: 9, fav: .5 };   // what one person adds; food for the next person: first number plus second times the people there to the power of the third; a world nobody took gains a person every this many years; this share of all Food goes to the place you favour, and the others share the rest
-export const HUB = { energy: 4, food: 3, science: 2.5, prestige: 2 };  // what the capital makes in a year
+// What the capital makes in a year, whatever else you have: this much at the start, and `more` of each every `every` years, `most` times (Brian, 2026-12-30: "start everything at 3 per year and increase it by 1 per year every 10 years. This is the baseline output of your capital."). Until then 4 Energy, 3 Food, 2.5 Science and 2 Prestige for the whole game (more: 0).
+export const HUB = { energy: 3, food: 3, science: 3, prestige: 3, more: 1, every: 10, most: 8 };
+export const decade = (year) => Math.max(0, Math.min(HUB.most, Math.floor((year ?? 0) / HUB.every + 1e-9))), hubOf = (k, year) => HUB[k] + HUB.more * decade(year);
 export const KINDS = {
   heat: { name: 'Fire', color: '#ff6a3d', word: 'Burn', strike: 1.07, short: 'Leaves Burn', line: 'Its strikes leave Burn: it keeps hurting, and armour does not stop it.' },
   cold: { name: 'Ice', color: '#5aaeff', word: 'Armour', strike: .83, short: 'Puts up Armour', line: 'Each strike puts Armour on your outermost planet, and hits harder for all the Armour you have.' },
@@ -103,6 +105,7 @@ export const ONES = { trophy: .09, crown: .3, thorn: .3, phoenix: .6, bloom: 8,
 
 // How the rivals of Tough and Fierce think (wits.js).
 export const WITS = {
+  bill: 1,   // a world taken while it saves for a better one has to bring at least this share of what that one brings for each Energy, counting what it adds to that one's price
   mid: 20, from: 10, save: 8, legendary: [2, 1.5], rare: [1.2, .9], few: .12, hold: .6,   // no sitting on commons: from which year; years it is ready to save for such a world; what a legendary and a rare one count at least, if they fit and if they do not; how much of everything a swap of a common may cost; how much less another common counts
   up: 1.1, pull: .5, lose: .15,                    // the swap rule: least gain in Strength, how much it counts, and how much of everything else it may cost
   early: 20, ahead: 10, prestige: .3,              // the early game: until when, how many years ahead it judges, and what Prestige counts

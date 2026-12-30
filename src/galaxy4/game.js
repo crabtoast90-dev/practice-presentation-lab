@@ -196,12 +196,15 @@ export const wildPop = (G) => 1 + Math.floor(G.t / POP.wild);   // how many peop
 export const planets = (s) => live(s).length;
 export const free = (s) => planets(s) < 6;
 export const owned = (s) => live(s).reduce((a, x) => a + 1 + (x.p.b ? 1 : 0) + (x.p.great ? 1 : 0), 0);
-const thrift = (s) => { const n = read(s).sets.energy; return n > 2 ? SIX.cost[1] : n > 1 ? SIX.cost[0] : 1; };
+export const thrift = (s) => { const n = read(s).sets.energy; return n > 2 ? SIX.cost[1] : n > 1 ? SIX.cost[0] : 1; };
 const cost = (s, base, times) => Math.round(base * (s.ease ?? 1) * times * thrift(s)), older = (s) => Math.pow(PRICE.more, Math.max(0, owned(s) - 1));
 // Worlds grow dearer with the worlds you have taken, buildings with nothing (Brian, 2026-12-30). s.spent: what every world taken in this game costs in the price list, added up.
 export const climbOf = (s, more = 0) => (PRICE.climb ? 1 + PRICE.climb * ((s.spent ?? 0) + more) / 100 : older(s));   // how many times the list price a world costs. more: as if that much more had been taken
 export const priceOf = (id, s, more = 0) => cost(s, PRICE[byId[id].rarity], climbOf(s, more));
-export const buildPrice = (s, p, great = false) => cost(s, (SITE.on ? SITE[worldOf(p).rarity][+great] : great ? PRICE.great : PRICE.build) * (1 - (read(s).T.cheap ?? 0)), SITE.on ? 1 : older(s)); // p: the planet it stands on
+export const listPrice = (s, rarity) => cost(s, PRICE[rarity], climbOf(s));
+// p: the planet it stands on
+export const buildPrice = (s, p, great = false) => sitePrice(s, worldOf(p).rarity, great);
+export const sitePrice = (s, rarity, great = false) => cost(s, (SITE.on ? SITE[rarity][+great] : great ? PRICE.great : PRICE.build) * (1 - (read(s).T.cheap ?? 0)), SITE.on ? 1 : older(s));
 export function survey(G, i, id) { const n = G.nodes[id], s = G.sys[i]; if (n.known[i] || !n.world || !(n.found?.[i] || s.at === id || s.probes.some((p) => p.at === id))) return {}; return reveal(G, i, n); }
 function reveal(G, i, n) { const s = G.sys[i], pay = PROBES[s.probe].pay, got = {}; n.known[i] = true; if (read(s).T.survey) { got.science = Math.round(6 + G.t * .5); s.science += got.science; } if (pay && s.at !== n.id) { got.energy = Math.round(pay[0] + pay[1] * G.t); s.energy += got.energy; } return got; }
 export const canSurvey = (G, i, id) => { const n = G.nodes[id]; return !!n.world && n.taken < 0 && !n.known[i] && (!n.heart || G.heart) && (G.sys[i].at === id || G.sys[i].probes.some((p) => p.at === id) || !!n.found?.[i]); };
