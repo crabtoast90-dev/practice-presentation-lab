@@ -2,6 +2,10 @@
 
 **Code sessions give Brian their opinion** (Brian, 2026-12-30: "I want the code sessions to give me their opinion."). Only the main design room holds its view on a design area back until he has given his own; that is not a rule for sessions. His words: `DECISIONS.md`, "The open galaxy is the first game to ship".
 
+**Brian leads and owns this game; Kelly's decisions count too** (Brian, 2026-12-30: "Kelly will be playtesting, helping with QA, giving feedback, and he is able to make decisions that Claude should listen to. But I will be the owner and the one responsible at a high level here."). If the two disagree, ask Brian.
+
+**A quality target is not a score** (Brian, 2026-12-30: "If I say a system is targeted for 4 level of quality, that does not mean that since I have previously rated it at 4, it is now good enough to ship and we are not going to prioritize it any further."). He says when a part is good enough. The targets are in `DECISIONS.md`, "Quality targets of the open galaxy".
+
 Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and Brian's, adds 30 worlds and lets the start move. Their words and every call: `DECISIONS.md`, "The open galaxy, fourth version". `galaxy-3.html` and `src/galaxy3/` are scored and stay as they are. Spent $19.12 of $20, then $6.17 for 22 clips he asked for; no more paid calls.
 
 ## Where things are
