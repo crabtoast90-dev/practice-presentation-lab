@@ -1042,6 +1042,19 @@ Brian, in full: "For the areas to assess, I'm going to skip the planet outputs f
 
 **By "uncommons" he means the rare worlds, and "Voltris" is Valdris** *(my reading)*.
 
+**The design room's thoughts on it, asked for** *(Claude; nothing here is decided)*:
+- **How a fight picks its target.** Waiting for the sheet of the elements is right. Who can reach past the front planet could be a property of an element (Fire's spreading Burn already is) and not a rule of every fight. If the rule itself changes: a fixed split of every strike (two thirds on the outermost, a third on the next) keeps fights free of luck, which his one Strength number and clear forecast rest on; a 67% chance turns every forecast into odds; aiming by where a planet stands on its ring looks best but plays as hidden luck, since nobody steers that. A split would also part Ice from Water: Ice guards the planet under fire, Water keeps several alive.
+- **Food.** Per unit it already leans early: the second person costs 5 Food and the tenth 56, for the same 10%. What makes it strong late is its own set: four Food worlds raise every person to 16%, six to 20%. Two ways to lean it earlier without touching "each person adds 10%": give the Food sets at four and six something else to pay, and make the first people cheaper and the later ones dearer.
+- **The capital and a growing passive income.** The direction is close to "The Seventh Planet" in `DESIGN-capital-callings.md`. The capital makes 4 Energy a year where winners earn 53 in year 30 and 168 in year 60, so an income "enough to function" has to grow a great deal, and every point of it makes worlds that earn matter less and adds to unspent Energy late. Worth fixing as a floor in plain terms (what can be bought by which year with no world of that resource).
+- **Planet prices by Energy spent on planets.** It does what he wants: common worlds hardly move the price, legendary ones do. Today nine things owned make everything 2.8 times as dear; 10% for each 100 would make a late world far cheaper than now, so the number has to be found by night runs. To settle: whether the price paid or the base price counts, whether a world later given up still counts, and whether buildings still make each other dearer.
+- **The Heart.** Taking the speed away is right for whoever keeps clear, but most of the holder's 88% is the world itself and who is strong enough to take it. A target for that number would help.
+- **Probes and comets.** One kind of probe also takes a choice away before a first game. Comets for systems give the system reasons to move.
+- **Strong raiders late** answer the point that the last third of a game holds least for a player who came to discover: let them guard late finds.
+- **Raising a world's rarity** needs no Unique for every world if the raised world takes the next rarity's numbers and, at the top, one of a handful of Uniques shared by element.
+- **Up to nine rivals** is the dear one: the map is built on five equal sectors, ten systems would deal most of the 142 worlds into every game, and each system costs frames on a phone. Fewer rivals on a small map is cheap.
+- **A scripted first game:** its legendary world is guarded and costs 182, so the opening needs a guard a beginner beats and the Energy by year 25.
+- **Across all of it:** people, sets and technologies multiply each other, which is where the hundredfold spread of power comes from; Food, the passive income and prices all move it. Order proposed: the sheet of the elements, then targeting, then prices, Food and the capital measured together.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
