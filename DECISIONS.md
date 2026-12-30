@@ -996,6 +996,26 @@ Brian, a little later: "Going back to call to in your response, I think how a fi
 - Between games: a record of worlds found is cheap and fits the secondary audience. "Progression" that unlocks worlds or power is a new system, and would thin the "large wealth of planets" in a player's first games.
 - Six parts at 4 inside three to six months is the real load, and nobody has scored the fourth version's board, interface or fights yet. Scores for today's state would show how far each is from its target.
 
+**His answer to that view.** Brian: "For your view on call 2. I agree we can split the rivals into 2 rows. That's fine. I agree we should have a specific thing for interface and ease of use. I agree we should probably bump the first hour up to a 5. For the fight that reads at 3 beside builds at 5, I want the fight to clearly read high fantasy and high spectacle and like your build matters. I don't care that you understand exactly what is happening in the moment. I do highly prioritize a fire build clearly reading as fire in combat. I don't highly prioritize you understanding exactly how much burn your enemy has or how much damage they're taking or what's causing specific moments."
+
+The targets as they stand after it:
+
+| Part | Target |
+|---|---|
+| Builds, systems and balance | 5 |
+| Planet reveals | 5 |
+| The first hour | 5 (was 4) |
+| Rivals: how they play | 4 *(the design room's number; he agreed to the two rows and named none)* |
+| Rivals: how clever they look | 3 |
+| Ease of use | a row of its own, no number yet |
+| The map and the board | 4 |
+| How a fight looks | 4: high spectacle, and a Fire build reads as fire |
+| How a fight reads | 3: only a planet taking out another has to read |
+| Interface style | 4 |
+| Sound and music | 3 |
+| Words on cards | 4 |
+| Anything between games | 4 |
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
