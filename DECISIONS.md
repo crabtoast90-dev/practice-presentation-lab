@@ -1166,6 +1166,13 @@ Brian, on the plan for a release in the week of May 17: "Okay, yeah, this schedu
 
 **Done** *(my calls on how)*: the working doc's release plan has a table "Reminders: what to start, and when": each thing he has to do, its date, the date to start preparing and what preparing means. The friends for Google Play's test are to be asked from March 15, three weeks before it starts. A scheduled task, "Open galaxy: release look-ahead" (`trig_019uwpod3bnq231X6ye8GzVt`), reads that table every Sunday at 5:36 in the evening, Los Angeles time, and tells him what to start that week and what comes in the three weeks after; first run January 3, 2027. It changes nothing but a row of that table, and only on his word. When a date moves, the design room changes the table and the reminders follow.
 
+### The interface and the lettering have had no pass (Brian, 2026-12-30, in the design room)
+Brian: "Another thing I forgot to mention, we have not done a pass on the UI and text font at all. I think the UI looks fine, but it's a first pass. We should definitely see if we can improve it. Similarly for the text and the font, we should be very intentional in picking font that we think looks good. I think the current one is fine, but there's probably better out there. Especially on the clip reveals, the text looks a little bit blocky and low focus to me. We could pick text that fits better there."
+
+**What is there today** *(Claude, from the code)*: two typefaces from Google Fonts. Marcellus, which has a single weight, sets names, titles and the reveal's lettering; Figtree sets everything else and what is drawn on the map. Over the films the lettering stands on dark glows. Neither face has Chinese letters, so the Chinese version needs a partner face whatever is chosen.
+
+**Next** *(my calls on the order)*: a lettering test on a page of its own, kickoff 45 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-lettering-test/`): the game's real moments in today's typefaces and four or five other sets, each with a Chinese partner and a licence that allows a sold game, and the lettering over the films in today's treatment and two or three others. Typefaces first; the pass on the interface's layout after they are chosen, since a new face changes what fits. Both have to be settled by March 15 in the release plan.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
