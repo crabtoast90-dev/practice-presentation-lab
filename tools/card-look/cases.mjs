@@ -1,0 +1,8 @@
+// Cuts the moments of the card test (CASES in src/card-look/data.js) out of the logs of played games, as the kept games the page opens: public/card-look/<id>.json. Run again after a change of the rules: node tools/card-look/cases.mjs
+import { readFileSync, writeFileSync } from 'node:fs'; import { entries, gameAt } from '../../src/galaxy4/log.js'; import { pack } from '../../src/galaxy4/game.js'; import { CASES } from '../../src/card-look/data.js';
+const HERE = new URL('../../', import.meta.url), logs = {};
+for (const c of CASES) {
+  const log = (logs[c.log] ??= JSON.parse(readFileSync(new URL(`hero/galaxy4/logs/open-galaxy-4_${c.log}.txt`, HERE), 'utf8')).log); let m = null; for (const e of entries(log)) if (e.at && e.t >= c.at[0] - .06 && e.k === c.at[1]) { m = structuredClone(e.at); break; }
+  const { G, brains } = gameAt(m); G.sys[0].offer = null; /* no question over the map */ const node = c.mine ? null : G.nodes.find((n) => n.world === c.world && n.taken < 0).id, ring = c.mine ? G.sys[0].rings.findIndex((p) => p?.id === c.world) : null; if (node != null) G.nodes[node].known[0] = true; /* its reveal has been seen: the card comes after it */ if (ring === -1) throw new Error(c.id);
+  const text = JSON.stringify({ node, ring, game: { G: pack(G), brains, stats: { took: [], seen: [], tech: [], fights: 0, big: 0, won: 0, moves: 0, great: 0, built: {}, clues: 0, line: [] }, year: Math.floor(G.t), score: G.sys[0].score } }); writeFileSync(new URL(`public/card-look/${c.id}.json`, HERE), text); console.log(c.id, 'year', G.t.toFixed(1), node ?? `ring ${ring}`, `${Math.round(text.length / 1024)} KB`);
+}
