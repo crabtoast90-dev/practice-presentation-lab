@@ -1326,7 +1326,9 @@ Brian's words: "every Large game offers nearly the same good worlds"; Prestige i
 - Brian: "Fix the rivals too". Once the Heart is taken, rivals treat the planet left in its place like any other world, and the gate that was open no longer changes whom they hunt or when they flee. Rules number 10.
 
 ## Fight look test: the 2D picture on a stage of its own (Brian's kickoff, 2026-12-30)
-Page `fight-look.html`. Question: "Does the same fight, shown on a stage of its own with the 2D picture we have, look enough better than today's fight to be worth building in?" Not scored yet.
+Page `fight-look.html`. Question: "Does the same fight, shown on a stage of its own with the 2D picture we have, look enough better than today's fight to be worth building in?"
+- **Brian's scores, 2026-12-30: Today about 4.3, Staged about 4.5.** (He did not say on which device.) "I still don't think it's the right direction." "I think a really, really positive thing of the current version is the metaphor of planets' cooldowns for firing being a rotation a year around the system. It is cool to see your planets spin around, and that is just lost with this prototype. As a result, even though I think the visual quality is higher, I think the thematic and visual appeal is a little lower because it loses that intuitive sense and the kinetic sense of just watching your planets spin around. I'd be interested in trying a 3D prototype that maintains that. Let's do that next."
+- So the 2D stage is not built into the game, and the 3D stage keeps the planets circling, a lap being a shot. Passed on to the session building `fight-look-3d.html`.
 - Brian: "I rank phones very high for this game." "I don't want to go back and forth between combat and clips. That feels like it will be too jarring."
 - The planet that takes the blows stands big at the front; when it goes dark it sinks to the back and the next one moves up. Faint lines keep the idea of orbits. *(my call)*
 - The fight clock waits about a second for each planet that goes dark, two for the last. The staged fight takes about 25 seconds instead of 15. *(my call)*

@@ -432,4 +432,4 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 
 ## Fight look test, 2D stage (`fight-look.html`, 2026-12-30)
 - [x] Today and Staged, the same fight to the same result, laptop and phone
-- [ ] Brian scores the look of each, phone first, then laptop
+- [x] Brian scores the look of each: Today about 4.3, Staged about 4.5; not built in, next is 3D with circling planets

@@ -1,6 +1,6 @@
 # Handoff: fight look test, the 2D picture on a stage of its own (`fight-look.html`)
 
-**Question (Brian, 2026-12-30):** does the same fight, on a stage of its own with the 2D picture we have, look enough better than today's to be worth building into the open galaxy? Not scored yet. The other test is `fight-look-3d.html`.
+**Question (Brian, 2026-12-30):** does the same fight, on a stage of its own with the 2D picture we have, look enough better than today's to be worth building into the open galaxy? **Answer: no.** Today about 4.3, Staged about 4.5, but the standing formation loses the planets circling as their firing clock, which he likes most in today's fight. Next is 3D that keeps it: `fight-look-3d.html`.
 
 ## What is there
 - Two versions of one fight (`hero/galaxy4/fight-look/fight.json`, never changed): Today and Staged. Both end after 14.85 s of fight time, Brian wins with 25% left and three planets dark.
