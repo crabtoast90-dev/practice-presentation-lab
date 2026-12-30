@@ -952,6 +952,13 @@ Brian: "Kelly and I have made the call that we want to ship this game as our fir
 - So: no films inside a fight (his ruling). Two look tests on pages of their own, kickoffs 40 (2D stage, `fight-look.html`, with today's fight beside it) and 41 (3D stage, `fight-look-3d.html`), in KellyNToast1 `prototypes/2026-12-30-open-galaxy-fight-stage-2d/` and `-3d/`. The game is not touched by either. Both are designed for a phone held upright first and scored there first *(my call, from his words on phones)*.
 - Both play the same fight: `hero/galaxy4/fight-look/fight.json`, the two systems of his game of 2026-12-27 (Large, Fierce) in year 80.7 against the Ninefold. Chosen from 37 fights in the saved logs as the closest that shows all five elements: 14.85 seconds by rules number 10, and he wins with a quarter of his Health left *(my call)*.
 
+### The audience call of the open galaxy, Brian's first answer (2026-12-30, in the design room)
+The four lines of the studio's audience call (KellyNToast1 `recipes/audience-call.md`), in his words. Kelly has not given his yet, and the design room has given no reading of it: Brian has not asked for one.
+- **Who it is for.** Brian: "I think it's for 3 groups of people. 1, it's for people who like space and the awesomeness of nature in the universe, where the clips and the excitement of discovering planets hooks them. 2, it's for people who like strategy games and 4X games, but want a shorter session, a more bite-sized experience. This is Stellaris Lite. 3, it's similarly for auto battler players who want a shorter and more accessible and less tedious experience. This is also the Bazaar or Hearthstone Battlegrounds Lite."
+- **Served first, and not served.** Brian: "For the motivations, the two primary motivations we are serving here are discovery and strategy. Third is immersion, fantasy We are not serving story. And we are not serving competition. And we are not serving excitement."
+- **Is the action you repeat most pleasant with nothing at stake?** Brian: "To the question of the action you repeat most being pleasant with nothing at stake, I think absolutely going around and just finding planets is fun, even without the combat portion."
+- The same answers stand in the working document, https://claude.ai/artifact/B6dZFfvvCwWUEt7xVJC6yE, "Call 1: who the game is for".
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
