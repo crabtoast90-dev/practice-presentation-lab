@@ -1016,6 +1016,8 @@ The targets as they stand after it (four parts at 5, one over the studio's "two 
 | Words on cards | 4 |
 | Anything between games | 4 |
 
+**One row for the first hour and ease of use.** Brian: "How about this, since we have 4 5s? Let's just combine ease of use and the first hour into one category, which is approachability." So the 5s are three: builds, planet reveals, approachability. Approachability keeps both halves: a first hour that teaches by letting people find planets, and a game that is never tedious to handle, in year 80 as in year 5 *(the second clause is my reading of "ease of use"; his to change)*. The table above reads with that row in place of the two.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
