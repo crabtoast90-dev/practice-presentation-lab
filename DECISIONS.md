@@ -1055,6 +1055,11 @@ Brian, in full: "For the areas to assess, I'm going to skip the planet outputs f
 - **A scripted first game:** its legendary world is guarded and costs 182, so the opening needs a guard a beginner beats and the Energy by year 25.
 - **Across all of it:** people, sets and technologies multiply each other, which is where the hundredfold spread of power comes from; Food, the passive income and prices all move it. Order proposed: the sheet of the elements, then targeting, then prices, Food and the capital measured together.
 
+### A name for the open galaxy (Brian, 2026-12-30, in the design room)
+Brian: "One more note we haven't covered. We need to come up with an actual name for the game. I think the name is pretty important. Principle I have for names is that I think they should be pretty short and straight to the point. They should communicate what's cool about the game, what the fantasy is of the game, in 3 words or less. Bonus if it's less than 3. As noted, this game to me is about discovery of planets and about your star system of planets. I'd love for some brainstorming on how we can communicate this and what good names would be. If we could come up with a list of our 3 to 5 favorite names, and I could take that to Kelly and we could talk about them, that'd be great."
+
+**Names put to him to take to Kelly** *(Claude's list; nothing chosen)*: Star Shepherd, Worldfinder, Six Worlds, Star Caravan, Wandering Star. One web search each on 2026-12-30, which is not a trademark search: no game found called Star Shepherd (a small tabletop game "Star Shepherds" on itch.io), Worldfinder, Six Worlds or Star Caravan; "Wandering Star" is a small 2018 game on Steam and "Wander Stars" a 2025 one, so that name is crowded. Also taken or crowded: Star Nomad (Steam, 2014), Rogue Star (Rogue Star Rescue, Rogue Planet), anything on "Orbit" (Out of Orbit, Orbit). Before one is chosen: Steam, both phone stores and the trademark registers.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
