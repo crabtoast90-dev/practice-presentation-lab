@@ -1111,6 +1111,45 @@ Brian, in full: "For the capital and passive income. I think we should have a ba
 
 **Starting calls in the kickoffs** *(mine, his to change)*: people in the capital raise the base income as today and the callings stay as they are; one strong raider at the outer edge of each sector, one appearing every four years from year 50 in an order drawn for each game, announced to everybody; their Strength fixed when they appear at about that of the middle system of that game; the world is drawn from the legendary worlds not dealt in that game (16 on the Standard map) and is bought at a legendary's price like any guarded legendary world.
 
+### Ship calls, second round: Brian's decisions (2026-12-30, in the design room)
+Brian *(his first sentence, about his employer, is left out of this public repository)*: "Also on the game being public, that's a great point. I'm not super worried about it right now before we've announced the game or anything. Put up a store page, there's no reason for people to look for it or care. But once we do, we will need to move to a private repository. Let's make sure we note that and have that as a check. Great context on Apple, thank you. Let's definitely target an Apple release as well, an iPhone release. For how it's sold, I agree with all your suggestions. That sounds great to me. Great context on Steam's next fest. I also know or understand that their most recent one was canceled because they had too many AI submissions, and I assume that's only going to get worse. Hopefully they will have a solve, but I'm a little wary of planning around that specifically. Does this seem risky to you the same way it does to me? Maybe I'm worrying when I don't need to. I definitely consider myself uninformed or a layman in terms of understanding the marketing exposure and mechanisms needed for a new game company releasing their first game to actually get the eyeballs they need. How viable does it seem to you to release without Next Fest? And what about on phone? Is there some amount of advertising that would be worth doing? For the Google Play test, that requires 12 testers for 14 days. Are there any restrictions around how those testers are found and how much they have to play? Could I just ask my friends to do this? Would they actually have to play every day for 14 days? On what's in the box, I don't want to have world cost be a consideration for us. We're talking about, at max, hundreds of dollars. That is a very small cost compared to what I'm hoping this game could make. I've spent hundreds of dollars on asset packs for a game I didn't even ship in Homecoming. I'm perfectly happy to spend hundreds or even thousands of dollars on world art if needed. This is the second time you've brought up the Daily Galaxy. Do you really think this would be a big deal? I personally have never been a fan of these modes. And don't quite see the appeal without a leaderboard, but maybe I'm missing something. If this is a proven retention mechanism, I'm definitely open to it. I definitely want the collection, and yes, we can hold off on multiplayer for ship, unless we have a lot of extra time. We do not have someone who reads Chinese natively to check that translation, no."
+
+**Decided:**
+- **Stores at launch:** Steam, Google Play and Apple's store ("Let's definitely target an Apple release as well").
+- **How it is sold:** as proposed. One build: on phones free to try with one purchase that unlocks the game; on Steam one price with a demo that is the free part of the phone game. Free: whole games on the smallest map against the easiest rivals with a starter set of about 60 worlds. The purchase: every world, size and difficulty. Price later.
+- **The repository goes private when a store page goes up**, not before. In `SHIPPING.md`.
+- **The cost of pictures and films is not what limits the number of worlds** ("I'm perfectly happy to spend hundreds or even thousands of dollars on world art if needed"). The money rules of `CLAUDE.md` still hold call by call: a kickoff names what it may spend.
+- **A collection of the worlds found across all games:** wanted.
+- **A daily galaxy:** dropped *(the design room withdrew it: no evidence found that it holds players in a paid game for one player, and Brian does not like such modes without a leaderboard)*.
+- **Several players:** not for ship, "unless we have a lot of extra time".
+- **Chinese:** nobody on the team reads it natively; a paid check by a native reader is needed before it ships.
+
+**Facts given to him** (looked up 2026-12-30):
+- **Correction to the entry above:** Steam's Next Fest of February 2027 was cancelled by Valve about December 1, 2026, over a flood of submissions that delayed its reviews; games registered for it were moved to June. October 2026 had 7,240 demos, about two thirds more than June 2026. Valve also raised the bar for its "Popular Upcoming" list in June 2026 from about 7,000 wishlists to about 100,000.
+- Google Play's closed test: Google's page does not say who the testers may be and names friends, family and colleagues as the usual way; it sets no amount of play; the twelve have to stay opted in for fourteen days in a row; the application asks how the testers used the game and what they said, and Google can ask for more testing if they did too little.
+- A paid game on phones: what one player can ever pay is the price of the unlock, so bought installs rarely pay for themselves; a place in the stores' own features is what small paid games live on.
+- Translation into Simplified Chinese by a games agency: about 9 to 12 cents a word, a check of a finished text about 7 to 9 cents. The game holds roughly 10,000 words *(a rough count of the fourth version's files)*.
+
+### Ship calls, third round: getting seen (Brian, 2026-12-30, in the design room)
+Brian: "Good notes on the next fest. We won't rely on it then. The releasing without it sounds kind of tough. The creator's things make sense, but it's not something I'm excited about doing. It seems like a lot of extra work and effort, and I'm worried about the payment aspect of sponsoring the streamers, both for cost and for making sure it goes off without any issues. I'm guessing you could help with that. I'm also a little wary of the store page being up early, as we've said, because Others could copy the game pretty quickly with AI themselves. We can plan the paid agency check for the Chinese language. And drop the Daily Galaxy."
+
+**Decided:** the date does not rely on Steam's Next Fest. The Chinese text gets a paid check by an agency. No daily galaxy. The store page does not go up early.
+
+**Open:** how the game gets seen. He is not keen on work with creators and worried about paying them.
+
+**Facts given to him** (Steam's own pages, looked up 2026-12-30): a first game needs its "Coming Soon" page public for at least two weeks before release, and 30 days between paying Steam's fee and releasing; the page is reviewed first, to be handed in at least seven working days ahead. Steam gives keys free of charge and names giving them to press and creators as a use; a first game waits three weeks after its app is made before it can ask for keys.
+
+**Put to him** *(Claude's proposal, nothing decided)*: no paid sponsorship at all, free keys only; the page public three to four weeks before release, not months; the design room makes the list of creators, the letters and the press page, and nothing is sent without his yes.
+
+### A release plan is asked for (Brian, 2026-12-30, in the design room)
+Brian: "Looking through the rest of the doc, and things look good through the open questions section. I think we're ready to come up with a plan and schedule for release. Let's assume I could get the gameplay and actual state of the game ready to ship in 2 months, which I think is doable. How should we plan and time everything else around the release? Once we have that and it makes sense, I can come up with a plan for how I'll approach the 2 months of getting the gameplay in the right spot as well."
+
+**His assumption:** the game itself ready to ship in two months, about March 1, 2027.
+
+**The plan put to him** *(Claude's proposal, nothing decided; in the working doc, "Release plan and schedule")*: release in the week of March 29, 2027 on Steam and Google Play, Apple's store the same week if its review is through. In short: his employer's answer and the name in the first half of January; the store accounts and their fees in the week of January 18; the wrappers for Steam, Android and iPhone and the text made ready for translation in late January; what the camera sees settled by February 1; words frozen on February 15, when the Steam page goes to review and the words to the agency; Google Play's closed test from February 22; the Steam page posted and this repository made private in the week of March 8; keys to creators a week later.
+
+**What it asks of his two months:** looks first (by February 1), words next (by February 15), numbers last (until March 1, and in small steps until the build is handed in).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -1387,3 +1426,12 @@ Page `fight-look.html`. Question: "Does the same fight, shown on a stage of its 
 - Drawn by the graphics chip, still flat, and it lowers its own sharpness when a device cannot keep up. *(my call)*
 - One painted backdrop for upright and one for wide screens, warm on your side and cold on theirs. *(my call)*
 - Nothing in `src/galaxy4/` changed; rules number 10 stays.
+
+## Fight look test: a 3D stage (Brian's kickoff, 2026-12-30)
+Page `fight-look-3d.html`. Question: "Does the same fight on a 3D stage look enough better than today's fight to be worth building in, and does it stay smooth on a phone?" Not scored yet.
+- The planets keep circling and a lap is their shot, from his words on the 2D test ("It is cool to see your planets spin around"). A first version had them in a standing formation; it was thrown out when his words arrived.
+- Every planet fires at the point of its ring that looks at the enemy. The flown part of the lap shines. *(my call)*
+- The outermost lit planet, which takes the blows, is a little larger and its ring brighter. *(my call)*
+- The clock waits for three big blows and for every planet that goes dark, so 15 seconds of fight take about 33. While it waits the planets glide on slowly. *(my call)*
+- Phones start on the middle step and never load the largest globes. *(my call)*
+- Nothing in `src/galaxy4/` or `src/planets/` changed; rules number 10 stays.
