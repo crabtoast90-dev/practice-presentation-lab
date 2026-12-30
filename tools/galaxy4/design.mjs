@@ -147,7 +147,7 @@ ${RINGS.map((r, i) => row(i + 1 + (i === 0 ? ' (innermost)' : i === 5 ? ' (outer
 
 **People.** Every planet and the capital have people. **Each person after the first adds ${pc(POP.each)}** to what the place earns, how hard it strikes and how much Health it has.
 
-- All Food of a year is shared evenly between the planets and the capital. You can favour one place: it gets half of everything and the others share the rest.
+- All Food of a year is shared evenly between the planets and the capital. Nobody can send it anywhere else.
 - Every next person costs more Food:
 
 ${head('Person number', 'Food for that one', 'What the place now has')}

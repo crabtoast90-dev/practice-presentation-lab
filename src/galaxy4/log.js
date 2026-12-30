@@ -53,7 +53,6 @@ const KINDS = {
   order: (G, me) => { const ids = () => me.rings.map((p) => p?.id ?? null), from = ids(); return () => { const to = ids(); return from.join() === to.join() ? null : { k: 'move', from, to }; }; },
   setCall: (G, me, call) => () => ({ k: 'calling', call, lv: 1, cost: 0 }),
   raiseCall: (G, me) => { const e = me.energy; return () => ({ k: 'calling', call: me.call.k, lv: me.call.lv, cost: Math.round(e - me.energy) }); },
-  favour: (G, me, who) => { const was = me.fav; return () => ((was ?? null) === (who ?? null) ? null : { k: 'food', to: who ?? 'everybody evenly' }); },
   learn: (G, me, id) => { const offer = me.offer?.slice(), n = me.tech.length; return () => { const more = me.tech.slice(n + 1); return { k: 'technology', id, offer, ...(more.length ? { also: more } : {}) }; }; },
   wish: (G, me, id) => { const was = me.wish; return () => ({ k: 'save up', for: G.nodes[id].world, on: me.wish === id && was !== id }); },
 };

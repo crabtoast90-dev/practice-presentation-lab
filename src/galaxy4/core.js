@@ -1,5 +1,5 @@
 // What a system earns in a year and how it fights. No picture in here. Everything adds up in one list, so the page can always say why a number is what it is.
-// A system: { side, rings: [planet or null] x 6, hub: { pop, food }, tech: [ids], fav, call: { k, lv } or null }. A planet: { id, b: building or null, great, moon, pop, food, took, hp, armour, burn, charge, over, dark, lap, n: strikes made in this fight, fast: how much faster than usual it turns just now }.
+// A system: { side, rings: [planet or null] x 6, hub: { pop, food }, tech: [ids], call: { k, lv } or null }. A planet: { id, b: building or null, great, moon, pop, food, took, hp, armour, burn, charge, over, dark, lap, n: strikes made in this fight, fast: how much faster than usual it turns just now }.
 import { CALLINGS, SIX, RINGS, HOME, KINDS, RES, BURN, ARMOUR, MEND, CHARGE, ECHO, worksOf, ADDS, BUILD, HULL, FIGHT, POP, HUB, hubOf, decade, TWO, ONES, PILE } from './data.js';
 import { byId } from './worlds.js';
 import { techBy } from './tech.js';
@@ -60,15 +60,15 @@ export function sources(sys, k) {
   return { rows: rows.sort((a, b) => b.v - a.v), total: I.tot[k], dark: I.L.filter((x) => x.p.dark && (x.base[k] || ADDS[x.p.b] === k)).map((x) => x.w.name) };
 }
 
-// How much Food a place gets in a year: an even share, or, when one is favoured, half of it all there and the rest shared by the others.
-export const foodFor = (I, places, fav) => { const n = places.length, F = I.tot.food; return (q) => (!fav || !places.includes(fav) || n < 2 ? F / n : q === fav ? F * Math.max(POP.fav, 1 / n) : F * (1 - Math.max(POP.fav, 1 / n)) / (n - 1)); };
+// How much Food each place gets in a year: always an even share. Until 2026-12-30 half of it all could be sent to one place (Brian: "We don't need that level of nuance").
+export const foodEach = (I) => I.tot.food / (I.on.length + 1);
 
 // ---- A year passing: earning, growing, mending. born(where): somebody was born.
 export const nextPop = (pop) => POP.cost[0] + POP.cost[1] * Math.pow(pop, POP.cost[2]);
 export function live1(sys, dt, year, bank, born) {
   const grown = HUB.more && decade(year) !== decade(sys.year); sys.year = year; if (grown || year - (sys.aged ?? 0) > 1) { sys.aged = year; sys.dirty = true; } const I = read(sys); bank(I.tot, dt);
-  const places = [sys.hub, ...I.on.map((x) => x.p)], fav = sys.fav == null ? null : sys.fav === 'hub' ? sys.hub : sys.rings.find((p) => p?.id === sys.fav), given = foodFor(I, places, fav);
-  for (const q of places) { q.food += given(q) * dt; while (q.food >= nextPop(q.pop)) { q.food -= nextPop(q.pop); q.pop++; sys.dirty = true; born?.(q); } }
+  const places = [sys.hub, ...I.on.map((x) => x.p)], given = foodEach(I);
+  for (const q of places) { q.food += given * dt; while (q.food >= nextPop(q.pop)) { q.food -= nextPop(q.pop); q.pop++; sys.dirty = true; born?.(q); } }
   for (const x of I.L) { const p = x.p; if (p.dark) { p.dark = Math.max(0, p.dark - dt); if (!p.dark) { sys.dirty = true; p.hp = Math.max(p.hp, x.wall * FIGHT.back); } continue; } if (p.hp < x.wall) p.hp = Math.min(x.wall, p.hp + x.wall * HULL.mend * dt); p.lap = (p.lap + RINGS[x.r].laps * dt) % 1; }
 }
 
