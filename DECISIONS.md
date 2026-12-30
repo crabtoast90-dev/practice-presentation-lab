@@ -1460,3 +1460,15 @@ Page `fight-look-3d.html`. Question: "Does the same fight on a 3D stage look eno
 - Nothing in `src/galaxy4/` or `src/planets/` changed; rules number 10 stays.
 - **Brian, 2026-12-30, after seeing it (no number, no frame rate, device not said):** "This is quite cool. I think this definitely has potential. It is definitely a fantasy upgrade up. And I think we could do a lot with VFX to sell your build. Things like a 6 fire and 6 ice build looking more unique." "It is a larger divergence from the core style of the game." "I'm a little worried actually about causing nausea with the current version, with all the movement and both of the planets and the cameras." "I would worry about a legendary inner planet being potentially underrepresented here." "I'd like to continue iterating on this direction and maybe put it in the game for a bit to see how it feels. And I'll get Kelly's opinion as well."
 - So: the direction goes on. Open for the next round: calmer motion, builds that look their own, legendary planets that stand out on any ring, the way from the map's look to the stage's.
+
+## Open galaxy 4: base income, prices, buildings, Food (Brian's kickoff 43, built 2026-12-30, rules number 11)
+His words are in full above ("Prices, buildings, Food four, the Heart's target and the names", "The capital's base income and the strong raiders", "Food shared evenly, and a release in May").
+- **The capital** makes 3 of each resource a year, one more every ten years, 11 from year 80. People raise it as before.
+- **Worlds** grow 5% dearer for every 10 Energy of worlds taken, at the list price (common 34, rare 84, legendary 182, the Heart as a legendary world). His example, 10% for each 100, made worlds far cheaper than today and is not used; 50% for each 100 keeps the pace *(my call)*.
+- **Buildings** cost 80, 115 and 160 on a common, rare and legendary world, Great ones 290, 390 and 540 more, and nothing makes them dearer *(my call)*. His starting point was 36, 48, 64: with it a winner would have spent much less on buildings than today.
+- **What they do** on a common, rare, legendary world *(my call)*: Foundry 25, 35, 45%; Gardens 4, 5, 7 Food; Observatory 5, 6, 8 Science; Arsenal 50, 70, 95% Strike; Bastion 110, 150, 200% Health; Relay 22, 30, 40%. Great: Foundry 40, 55, 75%; Gardens 10, 14, 19; Observatory 12, 16, 21; Arsenal 95, 125, 165%; Bastion 225, 300, 400%.
+- **A replaced planet's building is lost,** its moon and people stay; the page names what is lost before the swap is confirmed.
+- **Four Food worlds** 13%, six 20%.
+- **Food is always shared evenly.** Built here though it was also added to kickoff 42, because Brian asked for it in this session. No rival ever used the option.
+- **The Heart:** what Cynosure earns is left as it is *(my call)*. Its holder wins 88% while it still has its speed and 79% without the speed, which kickoff 42 takes away. Lowering both would leave about 75%.
+- **Strength** was fitted anew. One of the seven fights of Brian's that the check looks at now stands 2324 to 2299, which the page itself calls too close to call; the check accepts that *(my call)*.
