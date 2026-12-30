@@ -39,7 +39,7 @@ jobs:
           node -e "
           const p=require('./.github/measure.json'),i=${{ matrix.part }},n=Math.ceil(p.n/p.parts),{execFileSync}=require('child_process'); require('fs').mkdirSync('games',{recursive:true});
           if(p.states) for(const x of [[p.states],...(p.off?[[p.off,'--off']]:[]),...(p.deals?[[p.deals,'--deals']]:[])]) execFileSync('node',['scripts/galaxy4-buying.mjs','--out=games','--n='+n,'--from='+((p.from||1)+i*n),'--sizes='+p.sizes,'--foes='+(p.foes||'fierce'),'--states='+x[0].join(','),...x.slice(1)],{stdio:'inherit'});
-          if(p.sim) for(const size of ['standard','large']) execFileSync('node',['scripts/galaxy4-sim.mjs','--size='+size,'--n='+Math.ceil(p.sim/p.parts),'--from='+(1+i*Math.ceil(p.sim/p.parts)),'--keep=games/sim-'+size+'.jsonl'],{stdio:'inherit'});"
+          if(p.sim) for(const size of ['standard','large']) { const q=p.sim/p.parts,run=(kinds,n,from,...x)=>{ try { execFileSync('node',['scripts/galaxy4-sim.mjs','--size='+size,'--kinds='+kinds,'--n='+n,'--from='+from,'--keep=games/sim-'+size+(x.length?'-fierce':'')+'.jsonl',...x],{stdio:'inherit'}); } catch (e) { console.log(String(e)); } }; run('std',q,1+i*2*q); run(p.kinds,q,1+i*q); run('std',p.fierce/p.parts/2,1+i*p.fierce/p.parts,'--foes=fierce'); }"
       - uses: actions/upload-artifact@v4
         with:
           name: games-${{ matrix.part }}
