@@ -665,3 +665,4 @@ Page `fight-look.html`. Question: does the same fight on a stage of its own look
 
 ## Fight look test, 3D stage (2026-12-30)
 Page `fight-look-3d.html`. Question: does the same fight on a 3D stage look enough better than today's to be worth building in, and does it stay smooth on a phone? Not scored by Brian yet; frame rate on a real phone not yet read. $0.15, one agent session.
+Round two, 2026-12-30: calm camera (13 camera moves in the first fight before, 2 now), six Fire and six Ice with looks of their own, from the map and back with 0 ms of waiting once ready (cloud). Look score, nausea and frame rate on a phone: not yet from Brian. $0, one agent session.
