@@ -1185,6 +1185,8 @@ Brian: "For the interface, the only thing I'd say that bothers me today is that 
 - **On a wide screen two columns** (the world on the left, what it does for me on the right), on a phone two tabs.
 Measured the same way for each layout: words on the first view, presses to reach each fact he listed, the smallest size of type.
 
+**His answer** (2026-12-30): "I like all your UI suggestions to test, and I think it would be fine to not show the trait name in the UI. We only need it on the reveal. Go ahead and write the kickoff for this card test now, yes." **Decided: a trait's own name is not on the card; it belongs to the reveal.** The test is kickoff 46 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-card-layout-test/`), on a page of its own.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
