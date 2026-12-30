@@ -966,7 +966,7 @@ The four lines of the studio's audience call (KellyNToast1 `recipes/audience-cal
 - The same answers stand in the working document, https://claude.ai/artifact/B6dZFfvvCwWUEt7xVJC6yE, "Call 1: who the game is for".
 
 ### Quality targets of the open galaxy, Brian's first answer (2026-12-30, in the design room)
-The studio's quality targets (KellyNToast1 `recipes/quality-targets.md`: 3 acceptable, 4 good enough for Steam, 5 a reason to buy). Kelly has not given his. The design room has given no reading of them: Brian has not asked for one.
+The studio's quality targets (KellyNToast1 `recipes/quality-targets.md`: 3 acceptable, 4 good enough for Steam, 5 a reason to buy). Kelly has not given his. The design room gave its reading only after Brian asked for it; it is at the end of this section.
 
 | Part | Target |
 |---|---|
@@ -974,7 +974,8 @@ The studio's quality targets (KellyNToast1 `recipes/quality-targets.md`: 3 accep
 | Planet reveals | 5 |
 | Rivals | 3 |
 | The map and the board | 4 |
-| How a fight looks and reads | not given yet (two look tests are running, kickoffs 40 and 41) |
+| How a fight looks | 4 |
+| How a fight reads | 3 |
 | Interface style | 4 |
 | The first hour | 4 |
 | Sound and music | 3 |
@@ -982,6 +983,17 @@ The studio's quality targets (KellyNToast1 `recipes/quality-targets.md`: 3 accep
 | Anything between games | 4 |
 
 Brian, in full: "For call 2, the gameplay priorities. To go through each one. Builds, systems, and balance is a 5. I want the game to feel like there's a lot of different builds you can go, that every planet you see has a use case and is viable. Balance, as I mentioned, isn't the highest priority, but it is important. And it's something I'm highly confident I can get in a good spot, even with constraints from other systems. What I really care about here, though, are that there are cool builds and that they all feel like they have a place. This should be a 5. For planet reveals, this should also be a 5. This is the core hook that gets people excited, pulls people in. We saw it immediately when we came up with the concept. It's what this was all based around. And immediately, people thought it was cool. Kelly, me, my wife. Rivals, this is a 3. I care that these feel like real enemies, that they feel like they make somewhat reasonable decisions, and that they don't overly annoy and frustrate the player. They do not need to have or even want to have extremely intelligent AI in terms of what's visible to the player. What is important about their AI is that it is good enough that it can contest strong players without large bonuses, large artificial bonuses being given to the AI. To that end, I will continue. I want us to continue to try and make the AI better at decision-making and builds. The map and the board is a 4. This is where the game is played. It's very important that it be understandable and easy to interact with. It does not need to reach some industry-defining level of visual appeal. Interface style is the same, a 4. This is important, but it's not where our money is made. The interface needs to be easy to interact with, understandable, and fit the aesthetic of the game. The first hour is a 4. This is very important. We need to hook them, but I think the planet reveals will go a long way in doing this. We need to keep it simple, let them get into the fun of just going around and finding planets, and they'll discover the depth afterwards. Sound and music is a 3. It's a supporting aspect of this game. We should explore music further. I think the first pass current music we have in-game is actually very good. Kelly and I both like it as peaceful and relaxing and feeling like you're exploring space. Sound effects, I'm interested in spending a little more effort and resources on to make the planets feel like they come alive, especially in combat. Words on cards is a 4. It's very important that we are able to communicate the gameplay depth in as little text and as possible and as resonant concepts as possible. Keywords are extremely important here to let players understand what's going on and to identify synergies. We want synergies to be easily understood here and easily discoverable. While taking up as little text space and screen space as possible, especially on mobile. Anything between games I think for now is a 3, but could become a 4. I think there's a real opportunity for progression that we should consider. Actually, let's change this to a 4. I think we definitely want a compendium of planets that you discover as you play, and a collection aspect there. There will be some players who are excited to fill out every planet, to see every planet the game has to offer, and offering a compendium of that will be a good, simple motivation for them."
+
+Brian, a little later: "Going back to call to in your response, I think how a fight looks is a 4 and how it reads is a 3. I want to prioritize spectacle here, and players should be able to understand at a high level what's going on. I don't care that much that they can understand the individual moments outside of when one planet takes out another. Also, feel free to give me your view on call to now. I'd appreciate it. Also, let's not be too beholden to your written studio's rule for a 3. I guess it's a bit unclear what accepting it means here. But we should still keep music and sound in mind."
+
+**The design room's view, asked for** *(Claude; his targets stand until he changes them)*:
+- The two 5s are the right two and match the audience call. His 5 for builds is defined as "every planet you see has a use case and is viable", which is a claim about balance, though of a particular kind: not that every world wins as often, but that every world has a build in which it is the right one to take. The nightly games can measure that (each world at its best, not on average).
+- Rivals: his own words ask for more than a 3 in how they play (contesting a strong player without large bonuses) and a 3 in how clever they look. Worth splitting the way he split fights. A point of play is cheap here: it is measured at night.
+- "We cannot have that", said of an interface one has to fight, is the language of a floor and is on no row. Ease of use, and smoothness on a phone, may deserve rows of their own, apart from how the board and interface look at 4.
+- The first hour is the part with no evidence at all, and the one where a miss costs most. A 4 may be right; it is the first thing to put before strangers.
+- A fight read at 3 sits beside builds at 5: the fight is where a build pays off. The moment-to-moment can stay loose if the end of a fight says which of your worlds and sets did the work.
+- Between games: a record of worlds found is cheap and fits the secondary audience. "Progression" that unlocks worlds or power is a new system, and would thin the "large wealth of planets" in a player's first games.
+- Six parts at 4 inside three to six months is the real load, and nobody has scored the fourth version's board, interface or fights yet. Scores for today's state would show how far each is from its target.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
