@@ -1150,6 +1150,17 @@ Brian: "Looking through the rest of the doc, and things look good through the op
 
 **What it asks of his two months:** looks first (by February 1), words next (by February 15), numbers last (until March 1, and in small steps until the build is handed in).
 
+### Food shared evenly, and a release in May (Brian, 2026-12-30, in the design room)
+Brian: "Oh yes, as a one-off, let's remove that option to funnel half of your food to a single planet. We don't need that level of nuance."
+
+On the release plan of the week of March 29: "On the release plan, I think this is too fast. It's making me feel nervous about it. [...] While I do want to get this out fast, I don't want to have frequent and tenuous release date moments with little room for error. Let's relax this and aim for more like a May release." *(What he said in between, about his job, is left out of this public repository.)*
+
+**Decided:**
+- **Food is always shared evenly.** The option to send half of it to one place goes. Added to kickoff 42 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-probes-heart-comets/`).
+- **Release in May 2027, with room for error.** The March plan above is withdrawn. He has little time beside his job in these months, so the plan may not hang on tight dates.
+
+**The plan put to him in its place** *(Claude's proposal; in the working doc, "Release plan and schedule")*: release in the week of May 17, 2027, with two spare weeks behind it. Gameplay ready by April 12, six weeks later than his own guess. Every review handed in four weeks ahead. No date is public before the Steam page is posted in the week of April 19, and that page is posted only when the game is ready.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
