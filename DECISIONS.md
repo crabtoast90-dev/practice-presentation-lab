@@ -1387,3 +1387,12 @@ Page `fight-look.html`. Question: "Does the same fight, shown on a stage of its 
 - Drawn by the graphics chip, still flat, and it lowers its own sharpness when a device cannot keep up. *(my call)*
 - One painted backdrop for upright and one for wide screens, warm on your side and cold on theirs. *(my call)*
 - Nothing in `src/galaxy4/` changed; rules number 10 stays.
+
+## Fight look test: a 3D stage (Brian's kickoff, 2026-12-30)
+Page `fight-look-3d.html`. Question: "Does the same fight on a 3D stage look enough better than today's fight to be worth building in, and does it stay smooth on a phone?" Not scored yet.
+- The planets keep circling and a lap is their shot, from his words on the 2D test ("It is cool to see your planets spin around"). A first version had them in a standing formation; it was thrown out when his words arrived.
+- Every planet fires at the point of its ring that looks at the enemy. The flown part of the lap shines. *(my call)*
+- The outermost lit planet, which takes the blows, is a little larger and its ring brighter. *(my call)*
+- The clock waits for three big blows and for every planet that goes dark, so 15 seconds of fight take about 33. While it waits the planets glide on slowly. *(my call)*
+- Phones start on the middle step and never load the largest globes. *(my call)*
+- Nothing in `src/galaxy4/` or `src/planets/` changed; rules number 10 stays.

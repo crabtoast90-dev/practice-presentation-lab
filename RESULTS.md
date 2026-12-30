@@ -662,3 +662,6 @@ Page `registry-operation.html`, laptop only. Question: with clean figures, a loo
 
 ## Fight look test, 2D stage (2026-12-30)
 Page `fight-look.html`. Question: does the same fight on a stage of its own look enough better than today's to be worth building in? **Look (Brian, 2026-12-30): Today about 4.3, Staged about 4.5**, device not said. Not the right direction: the planets no longer circle, and the lap as a planet's cooldown is lost. $0.15, one agent session.
+
+## Fight look test, 3D stage (2026-12-30)
+Page `fight-look-3d.html`. Question: does the same fight on a 3D stage look enough better than today's to be worth building in, and does it stay smooth on a phone? Not scored by Brian yet; frame rate on a real phone not yet read. $0.15, one agent session.

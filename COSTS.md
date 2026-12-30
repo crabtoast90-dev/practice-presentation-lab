@@ -1792,3 +1792,5 @@ date | service | what | credits | running credits
 **The Registry, an operation in Seattle, 2026-12-29: $13.34 of its own $20, all fal, 29 calls.** 3D models $12.35 (nineteen, $0.65 each), three portraits $0.30, four more expressions $0.44, three three-sided pictures $0.24. No sounds bought.
 
 **Fight look test, the 2D stage, 2026-12-30: $0.15 of its own $2, all fal, two calls.** Two backdrops. No sounds bought.
+
+**Fight look test, the 3D stage, 2026-12-30: $0.15 of its own $2, all fal, one call.** The deep space round the stage. No sounds bought.
