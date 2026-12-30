@@ -45,7 +45,7 @@ export const WORKS = {
   legendary: { foundry: [.45, .75, .4], gardens: [7, 19], observatory: [8, 21], arsenal: [.95, 1.65], bastion: [2, 4, .55], relay: [.4, .4, .16] },
 };
 // SITE: what a building and making it Great cost by the rarity of the world, whatever else you own. on: 0 plays the older rule: every building as on a rare world, 48 and 115, and dearer with everything you own. lost: a planet you give up takes its building with it (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on"); 0: it moved to the new planet, as its moon still does.
-export const SITE = { on: 1, lost: 1, common: [70, 250], rare: [100, 340], legendary: [140, 470] };
+export const SITE = { on: 1, lost: 1, common: [80, 290], rare: [115, 390], legendary: [160, 540] };
 export const siteOf = (w) => (SITE.on ? w.rarity : 'rare');
 export const worksOf = (b, w) => WORKS[siteOf(w)][b];
 export const ADDS = { gardens: 'food', observatory: 'science' };   // the resource such a building makes
@@ -68,7 +68,7 @@ export const CALLINGS = {
 };
 // Rare and legendary worlds were 70 and 130 until 2026-12-27 (Brian: good worlds cost too little for Energy to matter). The Heart is priced as a legendary world.
 // climb: for every 100 Energy of worlds you have taken in this game, counted at the price here and not at what you paid, the next world costs this share more (Brian, 2026-12-30: "planet prices increase by 10% per 100 gold you spend on planets", his example to start from). A world you give up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing. 0 plays the older rule: everything you own, buildings too, makes the next world 12% dearer (more).
-export const PRICE = { common: 34, rare: 84, legendary: 182, build: 48, great: 115, more: 1.12, start: 36, climb: .3 };
+export const PRICE = { common: 34, rare: 84, legendary: 182, build: 48, great: 115, more: 1.12, start: 36, climb: .5 };
 export const FOES = { calm: { name: 'Calm', line: 'Room to look around', ease: 1.1, boost: [0, .1] }, even: { name: 'Tough', line: 'They keep up with you', ease: 1, boost: [0, 0], was: { ease: .9, boost: [.15, .6] } }, fierce: { name: 'Fierce', line: 'They mean to win', ease: .95, boost: [.07, .22], was: { ease: .75, boost: [.35, 1.1] } } };  // how hard the rivals play: what they pay beside you, and how much more they earn at the start and from year 60 on (even between); Tough plays on equal terms with you; was: the same for the rivals of the game as Brian scored it (?rivals=old)
 export const HULL = { common: 150, rare: 185, legendary: 235, mend: .25 };  // Health; share mended by itself in a year
 export const TECH = { first: 18, more: 1.35, tier: 3 };      // Science for the first technology, how much more each time, and after how many the strong ones appear
