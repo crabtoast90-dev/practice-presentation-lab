@@ -264,6 +264,13 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Left out on purpose: the names of the traits.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
 
+## What a building's line says (Dec 31, 2026, kickoff 55)
+- **State:** in the game. No rule or number changed; whole games play out the same.
+- **With a planet:** `workLine(sys, ring, building, how)` in `works.js` reads the system with and without the building and says the difference: `new` (free planet), `great` (what Great adds to the plain one), `has` (what the one standing there does). Used on the card before and after buying, under Details, on a rival's planet and in the notice of a Great one.
+- **Without a planet:** `buildLine` in `data.js`, for the help page, `DESIGN-galaxy4.md` and the card look test. A share names what it is a share of. The planet library shows no buildings.
+- **Proof:** `scripts/galaxy4-lines.mjs` (six seconds; `--print` shows lines), and on the page `--part=paid`, which presses Bastion and Arsenal on a planet with one person and on a late one. A new building, or a new wording, needs its reading there (`against`).
+- **Other lines that promise a share the page does not bear out** (traits, callings, sets, Uniques): list in `DECISIONS.md`, "What a building says is what the planet then does". None changed; Brian decides.
+
 ## Strong raiders before a hidden legendary world (session of Dec 30, 2026, kickoff 44)
 - **State:** built, rules number 12 (11 is kickoff 43), waiting for a game by Brian (fun score). Brian has not decided whether the world should be free or kept for the victor; today it costs a legendary's price and anybody may take it (`ELITE.free`, `ELITE.keep` try the others).
 - **Numbers:** `ELITE` in `data.js` (a size may say otherwise with `elite` in `SIZES`), what they are worth to a rival `WITS.elite`, `.behind`, `.away`. `ELITE.on: false` turns all of it off: `node scripts/galaxy4-same.mjs --old=<copy from before> --here=ELITE.on:0` (add `--size=large`).

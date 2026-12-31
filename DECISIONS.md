@@ -1514,6 +1514,23 @@ His Great Bastions at year 81: on Corvane (legendary) +93% where the line says f
 
 **Order:** kickoff 55, `prototypes/2026-12-31-open-galaxy-bastion-line/`. A sitting, about 45 minutes, $0.
 
+### What a building says is what the planet then does (2026-12-31, kickoff 55)
+- **The old line was never true** on a planet with more than one person. The adding rule and "two and a half times" stand together already in the second version of the game; the line went on into the fourth on 2026-12-25. The change of 2026-12-30 (buildings by rarity) only made it louder: "three times" on a legendary world.
+- **On a planet the line is in numbers of that planet** *(my call)*: before buying "+611 Health (1,637 → 2,248)", after it "611 of its 2,248 Health come from it", for Great "+611 more Health (2,248 → 2,859); beside it Hollin gains 107". The gain hardly ever changes later (only a technology changes it), so it needs no "today".
+- **On the help page and in the documents it is a share, and says of what** *(my call)*: "+150% of its world's own Health". The library shows no buildings, so nothing changed there.
+- **All six buildings go through the same rule, not only the Bastion and the Arsenal** *(my call)*: Gardens and Observatory left out what technologies add, and the Relay said Strength where it lends Strike. The Foundry's own line stays word for word; what a Great one gives its neighbours is said in numbers.
+- `scripts/galaxy4-lines.mjs` holds every line against the rules: 21,024 lines on 876 planets from the seven played logs. Six seconds more in part `paid` of the check.
+
+**Other lines that promise a share which the page does not bear out** (none changed; late examples from the played games, year 78 on; each share goes into one sum with people and the rest):
+- *Traits that earn:* at home +50%: Kharon earned 17% more. Two of a resource +40%: 13%. Beside a kind +50%: 14%. From so many people +50%: 9 to 19%. Outermost +40%: 13%. For each other planet of a kind, 60% in all: 17%. Years with you +100%: 17%. A neighbour's 10%: 1%.
+- *Traits that fight:* own Health +30%: 6 to 14%. Beside a kind +50% Strike: 17 to 20%. Outermost +50%: 22%. From so many people +70%: 18%. For each other planet of a kind, 25%: 6%. A neighbour's 30%: 3 to 6%.
+- *Uniques:* Strike for each fight won, 108% in all: 22 to 37%. Strike for each year with you (Perenna), 6%: 1%. The other Uniques that raise all your Strike (Celestine, Eldrane) or all you earn (Thetis, Nereid): about a third or less of what they say.
+- *Callings:* Citadel 9% for each person in the capital, 153% in all: Kharon had 59% more Health. The War Council works the same way by the code; no such planet was in the late logs.
+- *Sets:* two Light +60% Strike: 10 to 23%. Four Prestige "150% more on top": 28 to 37%. Six "100% more on top of that": 17 to 22%.
+- *People:* "+10% to all it does" for each: the 17 people of Kharon said +160% and gave 84% of its earnings, 63% of its Health.
+- *Technologies:* true, they count last on everything. Except Terraforming, which raises the share for being at home and so works like it.
+- *Not a share, but in the same spirit:* a Great Arsenal "hits every enemy planet", and does not say that each is then hit for less (half each at four planets); only the word Barrage explains it, on worlds that have it.
+
 ### Systems fly faster as the game goes on, from year 50 (2026-12-31, in the design room)
 Brian: "One more thing. I think we need to increase planet move speed over game time. In a game I just played, I took the heart, and then I wanted to go to the outer edge to go fight some strong raiders or get a legendary planet near the outer edge. This took 9 years to travel, even with the heart still having the 50% increased move speed. By the time I got the planet and came back, I barely had time to search out one enemy for a fight. With the new strong raiders at the edge of the planet, at the edge of the the galaxy, players are going to need move speed in order to be able to take these without losing all their agency to find time to fight. Let's increase planet move speed by 20% every 10 years, starting from year 50. Let's make sure the warp drive technology that increases your move speed by 40% is multiplicative on top of this, so it's not losing value over time."
 
