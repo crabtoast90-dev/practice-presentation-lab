@@ -48,7 +48,7 @@ export const WORKS = {
   rare: { foundry: [.35, .55, .3], gardens: [5, 14], observatory: [6, 16], arsenal: [.7, 1.25], bastion: [1.5, 3, .4], relay: [.3, .3, .12] },
   legendary: { foundry: [.45, .75, .4], gardens: [7, 19], observatory: [8, 21], arsenal: [.95, 1.65], bastion: [2, 4, .55], relay: [.4, .4, .16] },
 };
-// SITE: what a building and making it Great cost by the rarity of the world, whatever else you own. on: 0 plays the older rule: every building as on a rare world, 48 and 115, and dearer with everything you own. lost: a planet you give up takes its building with it (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on"); 0: it moved to the new planet, as its moon still does.
+// SITE: what a building and making it Great cost by the rarity of the world, whatever else you own. on: 0 plays the older rule: every building as on a rare world, 48 and 115, and dearer with everything you own. lost: a planet you give up takes its building with it (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on"); 0: it moved to the new planet, as its moon still does (unless the new one has that element itself, takesMoon in game.js).
 export const SITE = { on: 1, lost: 1, ...(EARN.all ? { common: [100, 420], rare: [145, 565], legendary: [200, 780] } : { common: [80, 290], rare: [115, 390], legendary: [160, 540] }) /* dearer since everything raises Energy, so that buildings come as fast as before (scripts/galaxy4-earn.mjs --pace) */ };
 export const siteOf = (w) => (SITE.on ? w.rarity : 'rare');
 export const worksOf = (b, w) => WORKS[siteOf(w)][b];
