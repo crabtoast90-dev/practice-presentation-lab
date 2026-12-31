@@ -1378,6 +1378,15 @@ Brian: "Apparently there's a rule that when the game ends you get 1/4 of your un
 - **From the sixteenth second of a fight every hit grows harder,** by 10% a second.
 - Known to him since that evening: every planet's Health is multiplied before a fight so that it lasts.
 
+### Kickoff 42 never ran (2026-12-31, in the design room)
+Brian: "We previously made the call to remove the probe modes besides Auto Explorer. All our sessions are done, and this seems to still be in the game. Was this lost? Let's remove it."
+
+**It was lost.** Kickoff 42 of 2026-12-30 (probes, Cynosure's speed, comets, the wording of traits, Food shared evenly) left no report, no row in `LOG.md` and no branch. In the game at rules 15 *(Claude, from the code)*: the start page still offers three kinds of probe (`PROBES` in `data.js`), Cynosure's system still travels 50% faster (`storm` in `game.js`), and probes still take comets. Only its fifth part is in, Food shared evenly, built by the session of kickoff 43 because he asked for it there.
+
+**How it went unseen** *(my mistake)*: the design room marked kickoff 42 as running on his word that he starts every kickoff at once, without looking for a branch or a report, and did not follow up when no session for it showed in his list on 2026-12-30. The sessions that merged afterwards each wrote "before 42" in their records.
+
+**Decided:** the probe kinds besides the self-exploring one go, as decided on 2026-12-30. The design room puts all four lost parts into kickoff 51 (KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/`), in his words of that day *(my call that all four go in, not the probes alone; they were decided together)*. For Cynosure: kickoff 43 measured that the Heart's holder wins 88% with the speed and 79% without, on the old fights, against his target of about 80%; kickoff 51 measures both again on today's game.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
