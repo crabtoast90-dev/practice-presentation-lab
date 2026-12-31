@@ -1,4 +1,5 @@
 // Plays a side: the four rivals, and the automatic players of the balance runs. One plan at a time, thought over a few times a year.
+import { NEW } from './elements.js';
 import { BUILD, CALL, CALLINGS, TIME } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { live, planet, read, trial } from './core.js';
@@ -27,7 +28,7 @@ export function gainOf(G, s, id, w, st) { // what taking a world would add, and 
   const base = value(s, w); let best = null; const full = !R.free(s);
   for (let r = 0; r < 6; r++) { const there = s.rings[r]; if (!full && there) continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const v = value(as(s, m), w) - base; if (!best || v > best.v) best = { v, at: r, swap: full }; } if (!best) return { v: 0 }; best.v *= liking(st, s.build, id); return best;
 }
-export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
+export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: NEW.heat ? .04 : .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
 // By Brian's rules a thought is spread over a few steps of the clock, one trial fight or so in each, so that the picture never waits for it (st.whole: in one go). A fight in between ends it: nothing it was weighing up is true any more.
 const open = new WeakMap(); export const trials = { n: 0 };
 export function think(G, B) {

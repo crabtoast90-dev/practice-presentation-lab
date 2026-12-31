@@ -3,7 +3,7 @@
 import { fileOf, headOf } from './log.js';
 import * as R from './game.js';
 
-const LAST = 'galaxy4.finished', NAME = 'galaxy4.name', HOOKS = ['go', 'seed', 'first', 'year', 'bot', 'notips', 'test', 'q', 'debug', 'foes', 'size', 'rivals', 'probe']; // only hooks of the game are written down, never the rest of an address
+const LAST = 'galaxy4.finished', NAME = 'galaxy4.name', HOOKS = ['go', 'seed', 'first', 'year', 'bot', 'notips', 'test', 'q', 'debug', 'foes', 'size', 'rivals', 'probe', 'elements', 'freeze']; // only hooks of the game are written down, never the rest of an address
 const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] ?? 'th'), cap = (t) => t[0].toUpperCase() + t.slice(1), clean = (t) => t.replace(/[^\p{L}\p{N} '-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 24), esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 // The storage. A phone may close it behind the page's back, so it is opened again when it is found shut; where there is none, everything stays in memory and with the kept game.
 let db = null; const open = () => (db ??= new Promise((ok) => { try { const o = indexedDB.open('galaxy4.log', 1); o.onupgradeneeded = () => o.result.createObjectStore('rows'); o.onsuccess = () => { o.result.onclose = o.result.onversionchange = () => { db = null; }; ok(o.result); }; o.onerror = o.onblocked = () => ok(null); } catch { ok(null); } }));
