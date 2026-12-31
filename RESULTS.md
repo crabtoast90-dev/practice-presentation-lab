@@ -666,6 +666,7 @@ Page `fight-look.html`. Question: does the same fight on a stage of its own look
 ## Fight look test, 3D stage (2026-12-30)
 Page `fight-look-3d.html`. Question: does the same fight on a 3D stage look enough better than today's to be worth building in, and does it stay smooth on a phone? Not scored by Brian yet; frame rate on a real phone not yet read. $0.15, one agent session.
 Round two, 2026-12-30: calm camera (13 camera moves in the first fight before, 2 now), six Fire and six Ice with looks of their own, from the map and back with 0 ms of waiting once ready (cloud). **Brian, 2026-12-30, laptop only: look 4.5**, 165 frames a second, in and out smooth, "very, very minor discomfort / nausea feeling". Phone: not yet. $0, one agent session.
+Brian on his phone, 2026-12-30: 60 frames a second, "slightly worse, but an acceptable concession for phone screen size"; no number.
 In the open galaxy since 2026-12-30 as a switch (`galaxy-4.html?fight3d`): not scored yet. Seven kinds of fight end as they do flat, on laptop and phone; $0, one agent session.
 
 ## Card look test (2026-12-30)

@@ -227,4 +227,4 @@ Brian: "Build it into the game". Switch "How fights look" on the start page and 
 - Globes `public/galaxy4-fight3d/<id>-256.webp`, 24 MB for all 142, made by `tools/fight-look-3d/pack.py game`; **a new world needs its globe there too**. Raiders use the burnt world Cinder in their element's colour (`lump`).
 - The debug report has a line "3D fights": pictures a second in the last fight, longest wait, quality, how long it took to open.
 - Check `--part=fight3d` (pieces `fight3d-one`, `-two`, `-three`, `-hands`, `-real`): every kind of fight twice, flat and in 3D, to the same end; pause, speeds, skip, two in a row, pictures missing. Pictures of any fight: `scripts/galaxy4-fight3d-look.mjs`.
-- Not measured: frame rate on a real phone. Not built: full looks for six Water, Light and Shadow.
+- Brian's phone, on the test page: 60 frames a second (2026-12-30); inside the game not read yet. Not built: full looks for six Water, Light and Shadow.
