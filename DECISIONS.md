@@ -1253,6 +1253,11 @@ Brian, in full: "For Fire 4 and 6 set bonuses, let's just have 4 be all your fir
 
 **Order**: this is kickoff 47 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/`), overnight. The design room wrote it as if kickoffs 42, 43 and 44 had not been started, and to run alone. That was wrong. Brian (2026-12-30): "I just started kickoff 47. To be clear, all the previous kickoffs we have mentioned have already been running in the background. I started them instantly when we have them." All four run beside each other; none had merged when 47 started (main at rules 10). Corrections for the running sessions were given to him to paste *(my call)*: with the four elements switched back a fight is the fight of rules 10 and a whole game is the game main plays at the moment of merging; each session rebases and measures again before it merges; how often the Heart's holder wins (43) and who beats the strong raiders (44) are measured on the new fights by whichever of them and 47 merges later.
 
+### The elements: two supportive buffs, Light and Water, to be watched (2026-12-30, in the design room)
+Brian: "Note: I'm a little worried with the change to water that we have two supportive buff types in light and water. Let's keep an eye on this."
+
+**To be watched, nothing changed.** The session of kickoff 47 is asked to report on it *(my call)*: how often a Charge and Water's speed land on the same planet and what that planet then deals; how a system with Light and Water does against every other pair of elements; and whether the two feel like one job or two when played. How they differ on paper *(Claude)*: a Charge goes to the planets beside a Light planet, so it is earned by where planets sit, lasts the whole fight and makes single strikes bigger; Water's speed goes to whichever planet was just healed, usually the outermost, lasts a second or two and makes strikes more frequent. Where both fall on one planet they multiply, which is where to look first.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
