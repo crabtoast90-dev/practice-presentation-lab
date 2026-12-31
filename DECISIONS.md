@@ -1442,6 +1442,33 @@ Brian, with a picture of Helion's card in the new layout (Two sides): "This new 
 
 **Asked of the session besides** *(my calls)*: to say which ring the numbers under "If you take it" assume, and to list everything else the old card told that the new one does not, changing none of it.
 
+### Which worlds share their films: an audit (2026-12-31, in the design room)
+Brian: "Let's do an audit of all planets that are reusing the same art assets. For example, Skadi, the rare Skyfire Poles trait, I'm quite certain is being reused elsewhere. Certainly on Cynosure the Heart, but I think maybe somewhere else as well."
+
+**How it was done** *(Claude)*: the game's 142 worlds show 220 films from 216 files (`worlds.js`). Every file used twice was listed, and the still picture of every film in the films' own repository (crabtoast90-dev/planet-clips, 220 stills) was compared with every other, by shape and by colour, and the closest pairs looked at by eye. Sounds were counted; the globes were not compared.
+
+**Ten of the 220 films are not a world's own. All the others are pictures found nowhere else.**
+
+The same film on two worlds, four times, and each time the second world is Cynosure, the Heart, which has no film of its own:
+- Skadi (rare), "Skyfire Poles" = Cynosure, "The Undying River" (file `boreas-2`).
+- Pyrrha (rare), "Molten Core" = Cynosure, "Rivers of Fire" (`cinder-1`).
+- Thalor (rare), "The Launching Storm" = Cynosure, "The Storm at the Middle" (`thalor-2`).
+- Aurelune (legendary), "The Drowned Gate" = Cynosure, "The First Gate" (`vesper-3`).
+
+The same picture as a second take, a film of its own made from the same first picture, on six common worlds (the spare clips of the second planet map of 2026-12-24):
+- Vigil, "Skyfire Canyon": Skadi's Skyfire Poles again (`two-light`). With Cynosure that aurora canyon stands on three worlds, as he suspected.
+- Threshold, "The Old Gate": Aurelune's Drowned Gate (`two-gate`); three worlds with Cynosure.
+- Kiln, "Volcano Chain": Pyrrha's Molten Core (`two-chain`); three worlds with Cynosure.
+- Sunder, "Parted Sea": Aurelune's Breathing Tide (`two-split`).
+- Cindral, "Lightning Lake": Pyrrha's Dirty Thunder, with lightning added (`two-ash`).
+- Lumen, "Lamplit Sea": Aurelune's Lantern Sea, framed a little differently (`two-lamp`).
+
+So all three films of the legendary Aurelune and both films of Pyrrha have a twin on another world. The seventh spare clip, Scoria's "Open Rift" (`two-rift`), is a picture of its own.
+
+**Also found:** the sounds under the films are shared far more widely, 35 sounds for the 220 films (the most used under 29 of them); that was known and is noted in the handoff. Four films lie in the films' repository unused: `gate-2`, `light-2`, `varuna-1` (now Tourmaline's first) and `hibernia-2`, a second film made for Hibernia and never shown (glowing plants under ice), which the session of kickoff 52 is told to look at before it pays for a new one.
+
+**Nothing is decided.** New films of their own for all ten would be a paid step of roughly $3 to $5 with the two cleared models, more with tries.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
