@@ -2,7 +2,8 @@
 // Each of the four can be put back alone, with its old sets, technologies and rules of single worlds, to how it was at rules number 10. On the page: ?elements=old (all four), ?elements=old:fire or old:ice,water (only these); ?freeze=off leaves out the freeze alone. In a script: the same words in the environment, ELEMENTS=old:fire FREEZE=off node scripts/...
 // It is decided once, when the page or the script starts. Everything new is in this file; the old numbers and words stand where they always stood (data.js, tech.js, words.js) and are what is played for an element that is put back.
 const page = new URLSearchParams(globalThis.location?.search ?? ''), env = globalThis.process?.env ?? {};
-const told = page.get('elements') ?? env.ELEMENTS ?? '', NAMES = { fire: 'heat', ice: 'cold', water: 'water', shadow: 'shadow' };
+// The two fight look tests replay fights as Brian scored them, so on their pages all four are put back (src/fight-look/rules-then.js does the same for the numbers).
+const scored = /\/fight-look/.test(globalThis.location?.pathname ?? '') ? 'old' : null, told = scored ?? page.get('elements') ?? env.ELEMENTS ?? '', NAMES = { fire: 'heat', ice: 'cold', water: 'water', shadow: 'shadow' };
 const back = /^old/.test(told) ? (told.split(':')[1] ? told.split(':')[1].split(/[,+ ]/) : Object.keys(NAMES)) : [];
 export const NEW = Object.fromEntries(Object.entries(NAMES).map(([n, k]) => [k, !back.includes(n)])); // which of the four play by the new rules
 export const BACK = back.filter((n) => NAMES[n]), OLD = BACK.length === 4; // the ones put back, by name; all four: the game of rules 10

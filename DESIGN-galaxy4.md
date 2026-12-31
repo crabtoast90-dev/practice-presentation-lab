@@ -138,7 +138,7 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 
 **People.** Every planet and the capital have people. **Each person after the first adds 10%** to what the place earns, how hard it strikes and how much Health it has.
 
-- All Food of a year is shared evenly between the planets and the capital. You can favour one place: it gets half of everything and the others share the rest.
+- All Food of a year is shared evenly between the planets and the capital. Nobody can send it anywhere else.
 - Every next person costs more Food:
 
 | Person number | Food for that one | What the place now has |
@@ -210,7 +210,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times |
 | **Shadow** | Shadow planets strike 30% harder | Echoes reach two planets inward | Echoes reach every planet inward |
 | **Energy** | 40% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | 40% more Food | Each person adds 16% instead of 10% | Each person adds 20% |
+| **Food** | 40% more Food | Each person adds 13% instead of 10% | Each person adds 20% |
 | **Science** | 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
 | **Prestige** | 40% more Prestige | 150% more on top | 100% more on top of that |
 
@@ -224,21 +224,37 @@ A moon carries one element. Hung on a planet, it lets that planet fight with tha
 
 One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
 
-| Building | What it does | Great |
+**What a building does and costs goes by the rarity of its world** (Brian, 2026-12-30: "Common world buildings are cheaper and less impactful. Legendary world buildings are more expensive and more impactful. The same goes for their greater buildings."). Nothing you own makes a building dearer.
+
+| World | Building | Making it Great |
 |---|---|---|
-| **Foundry** | This planet earns 35% more, on top of everything | It earns 55% more on top of everything, and the planets beside it 30% more |
-| **Gardens** | +5 Food a year | +14 Food a year |
-| **Observatory** | +6 Science a year | +16 Science a year |
-| **Arsenal** | This planet strikes 70% harder | It strikes 125% harder, and hits every enemy planet |
-| **Bastion** | It has two and a half times as much Health | It has four times as much Health, and the planets beside it 40% more |
-| **Relay** | The planets beside it lend it 30% of their Strength | The planets beside it still lend it 30%, and all your other planets 12% |
+| Common | 80 Energy | 290 Energy |
+| Rare | 115 Energy | 390 Energy |
+| Legendary | 160 Energy | 540 Energy |
+
+| Building | On a common world | On a rare world | On a legendary world |
+|---|---|---|---|
+| **Foundry** | This planet earns 25% more, on top of everything | This planet earns 35% more, on top of everything | This planet earns 45% more, on top of everything |
+| **Great Foundry** | It earns 40% more on top of everything, and the planets beside it earn 20% more | It earns 55% more on top of everything, and the planets beside it earn 30% more | It earns 75% more on top of everything, and the planets beside it earn 40% more |
+| **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
+| **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
+| **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
+| **Great Observatory** | +12 Science a year | +16 Science a year | +21 Science a year |
+| **Arsenal** | This planet strikes 50% harder | This planet strikes 70% harder | This planet strikes 95% harder |
+| **Great Arsenal** | It strikes 95% harder, and hits every enemy planet | It strikes 125% harder, and hits every enemy planet | It strikes 165% harder, and hits every enemy planet |
+| **Bastion** | It has 2.1 times as much Health | It has two and a half times as much Health | It has three times as much Health |
+| **Great Bastion** | It has 3.25 times as much Health, and the planets beside it 30% more | It has four times as much Health, and the planets beside it 40% more | It has five times as much Health, and the planets beside it 55% more |
+| **Relay** | The planets beside it lend it 22% of their Strength | The planets beside it lend it 30% of their Strength | The planets beside it lend it 40% of their Strength |
+| **Great Relay** | The planets beside it still lend it 22% of their Strength, and all your other planets 9% | The planets beside it still lend it 30% of their Strength, and all your other planets 12% | The planets beside it still lend it 40% of their Strength, and all your other planets 16% |
+
+- **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend 30% of their own Strength, and to a Great one all the others lend 12% as well. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strength (on a rare world 30%), and to a Great one all the others lend some as well (12%). Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
 
 ## 12. The capital and its calling
 
-The capital is your star. It cannot be attacked, does not fight, and makes a little of everything each year: 4 Energy, 3 Food, 2.5 Science, 2 Prestige. It has people like a planet.
+The capital is your star. It cannot be attacked, does not fight, and makes the same of everything each year: 3 Energy, Food, Science and Prestige in years 0 to 9, 1 more of each every 10 years, 11 from year 80 on (Brian, 2026-12-30: "This is the baseline output of your capital."). It has people like a planet, and they raise this as they raise a planet.
 
 **In year 22** it takes one calling, for good. It can then be raised four times, for 130, 300, 600, 1100 Energy. Every calling pays by the people living in the capital.
 
@@ -302,9 +318,10 @@ The capital is your star. It cannot be attacked, does not fight, and makes a lit
 
 ## 14. Prices
 
-- Common world 34, rare 84, legendary 182, building 48, making it Great 115.
-- **Everything you own makes the next thing dearer:** each planet, building and Great building raises all these prices by 12%, on top of each other. With six planets, six buildings and three Great ones, a common world costs 166 Energy and a Great building 562.
-- The capital's calling does not grow dearer with what you own.
+- Common world 34, rare 84, legendary 182. Buildings: section 11.
+- **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs 50% of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
+- **Common ones are the cheap way:** after four common worlds a rare one costs 141 Energy, after four legendary ones 390.
+- Buildings and the capital's calling grow dearer with nothing.
 - Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
 - If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
 
@@ -522,110 +539,110 @@ There are 216 films; only the Heart has none of its own and borrows four. Rare a
 
 Whole games between five automatic players. Nobody among them plays as well as a person, so this shows the shape, not the fun.
 
-Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+Made by `npm run galaxy4-sim`. 432 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 216 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Fire | 21% | 7246 |
-| Ice | 16% | 8140 |
-| Water | 18% | 7420 |
-| Light | 24% | 8201 |
-| Shadow | 21% | 7479 |
+| Fire | 14% | 12450 |
+| Ice | 33% | 16274 |
+| Water | 18% | 12995 |
+| Light | 16% | 12822 |
+| Shadow | 20% | 13329 |
 
 | Resource | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Energy | 17% | 7581 |
-| Food | 25% | 8593 |
-| Science | 20% | 6940 |
-| Prestige | 19% | 7694 |
+| Energy | 18% | 13420 |
+| Food | 20% | 13528 |
+| Science | 18% | 12940 |
+| Prestige | 25% | 14433 |
 
 | Fights between systems: row beats column | Fire | Ice | Water | Light | Shadow |
 |---|---|---|---|---|---|
-| Fire | - | 47% | 49% | 50% | 38% |
-| Ice | 53% | - | 48% | 51% | 56% |
-| Water | 51% | 52% | - | 48% | 46% |
-| Light | 50% | 49% | 52% | - | 61% |
-| Shadow | 62% | 44% | 54% | 39% | - |
+| Fire | - | 34% | 44% | 44% | 45% |
+| Ice | 66% | - | 59% | 57% | 57% |
+| Water | 56% | 41% | - | 49% | 48% |
+| Light | 56% | 43% | 51% | - | 51% |
+| Shadow | 55% | 43% | 52% | 49% | - |
 
 | Way of playing (first player) | Wins |
 |---|---|
-| Brian's rules, like the four rivals | 28% |
-| The thinking before them (still that of Calm): prefers its own two traits | 20% |
-| The thinking before them, taking the best of everything | 23% |
-| The rules, with every planet on its own climate whatever else it costs | 23% |
-| The rules, but never moves a planet | 23% |
-| The rules, hardly caring for strength | 20% |
-| The rules, living for fights | 23% |
-| The rules, with Leapers | 28% |
-| The rules, with Prospectors | 38% |
+| Brian's rules, like the four rivals | 29% |
+| The thinking before them (still that of Calm): prefers its own two traits | 10% |
+| The thinking before them, taking the best of everything | 10% |
+| The rules, with every planet on its own climate whatever else it costs | 21% |
+| The rules, but never moves a planet | 24% |
+| The rules, hardly caring for strength | 15% |
+| The rules, living for fights | 39% |
+| The rules, with Leapers | 29% |
+| The rules, with Prospectors | 28% |
 
 | Measure | Now |
 |---|---|
 | First fight of the first player, middle game | year 12 |
-| First fight between two systems, middle game | year 23 |
-| Fights of the first player in a game | 15.9 |
-| Of those, lost to raiders | 3% |
-| Fights between systems in a game | 13.7 |
-| Seconds a fight lasts, before year 30, to 60, after | 16, 13, 9 |
-| Map unseen at the end | 2% |
+| First fight between two systems, middle game | year 24 |
+| Fights of the first player in a game | 16.2 |
+| Of those, lost to raiders | 2% |
+| Fights between systems in a game | 14.8 |
+| Seconds a fight lasts, before year 30, to 60, after | 16, 13, 8 |
+| Map unseen at the end | 1% |
 | Worlds the first player knows at the end | 56 |
-| Leader at year 60 wins | 46% |
-| First beats second by (middle game) | 1.6 times |
-| Loser of the first big fight wins (a fifth is even) | 4% |
-| Orbit full (six planets) | year 34 |
-| Worlds taken, and after year 60 | 9.6, 3.2 |
-| Leader at year 45 wins (a fifth is even) | 35% |
-| Places seen by the first player at years 30, 45, 60, 75 | 70%, 81%, 88%, 93% |
+| Leader at year 60 wins | 31% |
+| First beats second by (middle game) | 1.9 times |
+| Loser of the first big fight wins (a fifth is even) | 10% |
+| Orbit full (six planets) | year 36 |
+| Worlds taken, and after year 60 | 9.1, 2.8 |
+| Leader at year 45 wins (a fifth is even) | 26% |
+| Places seen by the first player at years 30, 45, 60, 75 | 73%, 83%, 89%, 94% |
 | Health the winner of a fight between systems keeps, and how many of these fights end with it above 90% | 93%, 81% |
-| Worlds the first player knows at years 30, 45, 60, 75 | 25%, 43%, 57%, 73% |
-| Worlds its probes and system find after year 45 | 24.8 |
-| Comets the first player catches | 11.3 |
-| Its fights after year 60 | 6.0 |
-| Share of all Prestige earned after year 60 | 69% |
+| Worlds the first player knows at years 30, 45, 60, 75 | 26%, 44%, 59%, 74% |
+| Worlds its probes and system find after year 45 | 24.7 |
+| Comets the first player catches | 11.4 |
+| Its fights after year 60 | 6.2 |
+| Share of all Prestige earned after year 60 | 72% |
 | The Heart is taken | in 100% of games, year 64 in the middle game |
-| Callings of the capitals | Exchange 179, Academy 150, Granary 71 |
-| Times a capital is raised, all five together | 16.4 |
-| What raider camps gave, in a game | prestige 0.9, science 0.8, moon 0.9, energy 0.8, maps 0.8, people 0.7 |
-| Buildings standing | Observatory 32%, Gardens 32%, Foundry 26%, Arsenal 6%, Relay 5%, Bastion 0% |
-| Technologies most chosen | Flashover 4.2, Applied Theory 4.1, Bulk Orders 3.6, Settlers 3.5, Arcologies 3.4, Metropolis 3.4 |
-| Least chosen | Hardened Crust 0.5, Siege Craft 0.6, Slingshot 1.0, Wildfire 1.4, Kindling 1.4, Resonance 1.5 |
-| Energy left over, a system | 3536 |
+| Callings of the capitals | Exchange 992, Granary 695, Academy 473 |
+| Times a capital is raised, all five together | 19.4 |
+| What raider camps gave, in a game | moon 0.8, people 0.9, prestige 0.9, energy 0.9, maps 0.8, science 0.9 |
+| Buildings standing | Foundry 44%, Observatory 27%, Gardens 10%, Relay 10%, Bastion 5%, Arsenal 4% |
+| Technologies most chosen | Applied Theory 4.3, Flashover 4.3, Shining Capital 4.0, Arcologies 3.9, Metropolis 3.8, Bulk Orders 3.7 |
+| Least chosen | Siege Craft 0.2, Slingshot 0.5, Hardened Crust 0.6, Resonance 1.4, Great Lenses 1.5, Wildfire 1.7 |
+| Energy left over, a system | 8486 |
 
 | Year | Energy | Food | Science | Prestige | Strength | Planets | Buildings | Technologies | People in a place | Energy in hand |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10 | 17 | 17 | 13 | 6 | 26 | 2.9 | 1 | 2 | 3 | 47 |
-| 20 | 32 | 33 | 27 | 14 | 65 | 4.1 | 2 | 6 | 6 | 184 |
-| 30 | 54 | 64 | 49 | 28 | 178 | 5.0 | 4 | 9 | 8 | 327 |
-| 45 | 94 | 120 | 88 | 63 | 510 | 5.7 | 7 | 12 | 10 | 488 |
-| 60 | 132 | 160 | 127 | 85 | 833 | 5.8 | 9 | 14 | 13 | 965 |
-| 75 | 206 | 245 | 224 | 228 | 4203 | 5.9 | 11 | 16 | 16 | 1846 |
-| 89 | 249 | 290 | 276 | 255 | 6829 | 6.0 | 12 | 17 | 19 | 4204 |
+| 10 | 18 | 15 | 18 | 9 | 26 | 2.8 | 0 | 3 | 3 | 53 |
+| 20 | 35 | 33 | 40 | 19 | 67 | 4.0 | 2 | 7 | 5 | 193 |
+| 30 | 67 | 66 | 75 | 42 | 151 | 4.8 | 4 | 10 | 8 | 310 |
+| 45 | 136 | 146 | 137 | 100 | 450 | 5.6 | 8 | 13 | 11 | 502 |
+| 60 | 240 | 259 | 224 | 198 | 867 | 5.9 | 11 | 15 | 15 | 1648 |
+| 75 | 374 | 409 | 335 | 381 | 3471 | 6.0 | 12 | 17 | 19 | 4826 |
+| 89 | 473 | 539 | 403 | 499 | 5294 | 6.0 | 12 | 19 | 23 | 10280 |
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80), rules number 8. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 2160 games on 432 maps (numbers 1 to 432), rules number 11. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 23% (1053) | 17% (829) | 17% (118) | -0.07 ±0.06 | yes |
-| Energy | 60 | 24% (977) | 17% (856) | 16% (167) | -0.09 ±0.06 | yes |
-| Food | 30 | 14% (1017) | 24% (864) | 40% (119) | +0.19 ±0.07 | yes |
-| Food | 60 | 14% (902) | 20% (700) | 34% (398) | +0.21 ±0.07 | yes |
-| Science | 30 | 18% (1049) | 22% (847) | 19% (104) | +0.03 ±0.07 | no |
-| Science | 60 | 19% (1018) | 22% (850) | 16% (132) | +0.02 ±0.07 | no |
-| Prestige | 30 | 22% (1559) | 13% (425) | 6% (16, too few) | -0.07 ±0.05 | yes |
-| Prestige | 60 | 23% (1120) | 19% (680) | 9% (200) | -0.11 ±0.05 | yes |
+| Energy | 30 | 20% (5895) | 19% (4254) | 21% (651) | 0.00 ±0.03 | no |
+| Energy | 60 | 21% (5215) | 20% (4708) | 17% (877) | -0.03 ±0.03 | yes |
+| Food | 30 | 17% (5567) | 22% (4599) | 31% (634) | +0.09 ±0.03 | yes |
+| Food | 60 | 17% (5093) | 20% (3886) | 27% (1821) | +0.10 ±0.03 | yes |
+| Science | 30 | 17% (5587) | 23% (4631) | 20% (582) | +0.07 ±0.03 | yes |
+| Science | 60 | 18% (5330) | 22% (4642) | 21% (828) | +0.06 ±0.02 | yes |
+| Prestige | 30 | 22% (8421) | 14% (2280) | 4% (99) | -0.11 ±0.03 | yes |
+| Prestige | 60 | 23% (6029) | 17% (3729) | 10% (1042) | -0.13 ±0.02 | yes |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 54 | 50 | +0.4 ±0.8 points | 29 | +1 ±2 points | no |
-| Energy | 60 | 163 | 135 | +0.2 ±0.2 points | 105 | +2 ±2 points | no |
-| Food | 30 | 75 | 59 | +1.6 ±0.4 points | 38 | +6 ±2 points | yes |
-| Food | 60 | 204 | 146 | +0.5 ±0.2 points | 122 | +7 ±3 points | yes |
-| Science | 30 | 58 | 58 | +0.3 ±0.6 points | 41 | +1 ±3 points | no |
-| Science | 60 | 148 | 141 | 0.0 ±0.3 points | 90 | 0 ±2 points | no |
-| Prestige | 30 | 25 | 29 | -0.7 ±1.0 points | 23 | -2 ±2 points | no |
-| Prestige | 60 | 107 | 114 | -0.2 ±0.3 points | 85 | -2 ±2 points | no |
+| Energy | 30 | 62 | 59 | +0.3 ±0.3 points | 30 | +1 ±1 points | yes |
+| Energy | 60 | 228 | 217 | 0.0 ±0.1 points | 144 | +1 ±1 points | no |
+| Food | 30 | 77 | 66 | +1.0 ±0.2 points | 43 | +4 ±1 points | yes |
+| Food | 60 | 256 | 219 | +0.2 ±0.1 points | 163 | +4 ±1 points | yes |
+| Science | 30 | 85 | 79 | +0.6 ±0.2 points | 46 | +3 ±1 points | yes |
+| Science | 60 | 235 | 218 | +0.1 ±0.1 points | 119 | +2 ±1 points | yes |
+| Prestige | 30 | 40 | 44 | -1.1 ±0.4 points | 24 | -2 ±1 points | yes |
+| Prestige | 60 | 183 | 203 | -0.3 ±0.1 points | 117 | -3 ±1 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -637,110 +654,110 @@ How often each planet wins: the same place in `BALANCE-galaxy4.md`.
 
 ### The Large map
 
-Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 40 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
+Made by `npm run galaxy4-sim -- --size=large`. 432 whole games between five automatic players, all thinking like the rivals of Tough and earning the same, and 216 for each other way of playing. Nobody is perfect here: these show the shape, not the fun.
 
 | Element | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Fire | 18% | 9371 |
-| Ice | 25% | 10133 |
-| Water | 15% | 8492 |
-| Light | 15% | 9049 |
-| Shadow | 28% | 9501 |
+| Fire | 19% | 13831 |
+| Ice | 26% | 16331 |
+| Water | 17% | 14043 |
+| Light | 18% | 13995 |
+| Shadow | 20% | 14684 |
 
 | Resource | Wins its game (a fifth is even) | Prestige at the end |
 |---|---|---|
-| Energy | 14% | 8669 |
-| Food | 18% | 9054 |
-| Science | 25% | 10237 |
-| Prestige | 24% | 9384 |
+| Energy | 19% | 14218 |
+| Food | 20% | 14809 |
+| Science | 20% | 14477 |
+| Prestige | 20% | 14862 |
 
 | Fights between systems: row beats column | Fire | Ice | Water | Light | Shadow |
 |---|---|---|---|---|---|
-| Fire | - | 49% | 56% | 58% | 33% |
-| Ice | 51% | - | 60% | 57% | 49% |
-| Water | 44% | 40% | - | 63% | 34% |
-| Light | 42% | 43% | 37% | - | 52% |
-| Shadow | 67% | 51% | 66% | 48% | - |
+| Fire | - | 39% | 46% | 42% | 39% |
+| Ice | 61% | - | 55% | 53% | 56% |
+| Water | 54% | 45% | - | 50% | 49% |
+| Light | 58% | 47% | 50% | - | 46% |
+| Shadow | 61% | 44% | 51% | 54% | - |
 
 | Way of playing (first player) | Wins |
 |---|---|
 | Brian's rules, like the four rivals | 30% |
-| The thinking before them (still that of Calm): prefers its own two traits | 13% |
-| The thinking before them, taking the best of everything | 18% |
-| The rules, with every planet on its own climate whatever else it costs | 28% |
-| The rules, but never moves a planet | 28% |
-| The rules, hardly caring for strength | 10% |
+| The thinking before them (still that of Calm): prefers its own two traits | 16% |
+| The thinking before them, taking the best of everything | 19% |
+| The rules, with every planet on its own climate whatever else it costs | 21% |
+| The rules, but never moves a planet | 25% |
+| The rules, hardly caring for strength | 19% |
 | The rules, living for fights | 33% |
 | The rules, with Leapers | 28% |
-| The rules, with Prospectors | 33% |
+| The rules, with Prospectors | 32% |
 
 | Measure | Now |
 |---|---|
 | First fight of the first player, middle game | year 13 |
 | First fight between two systems, middle game | year 28 |
-| Fights of the first player in a game | 15.6 |
-| Of those, lost to raiders | 4% |
-| Fights between systems in a game | 10.5 |
-| Seconds a fight lasts, before year 30, to 60, after | 15, 13, 10 |
-| Map unseen at the end | 6% |
+| Fights of the first player in a game | 15.9 |
+| Of those, lost to raiders | 3% |
+| Fights between systems in a game | 12.1 |
+| Seconds a fight lasts, before year 30, to 60, after | 15, 13, 9 |
+| Map unseen at the end | 5% |
 | Worlds the first player knows at the end | 58 |
-| Leader at year 60 wins | 40% |
-| First beats second by (middle game) | 1.7 times |
-| Loser of the first big fight wins (a fifth is even) | 11% |
-| Orbit full (six planets) | year 38 |
-| Worlds taken, and after year 60 | 9.6, 3.3 |
+| Leader at year 60 wins | 34% |
+| First beats second by (middle game) | 1.6 times |
+| Loser of the first big fight wins (a fifth is even) | 9% |
+| Orbit full (six planets) | year 37 |
+| Worlds taken, and after year 60 | 9.1, 3.0 |
 | Leader at year 45 wins (a fifth is even) | 25% |
-| Places seen by the first player at years 30, 45, 60, 75 | 62%, 73%, 80%, 86% |
+| Places seen by the first player at years 30, 45, 60, 75 | 63%, 74%, 81%, 87% |
 | Health the winner of a fight between systems keeps, and how many of these fights end with it above 90% | 93%, 80% |
-| Worlds the first player knows at years 30, 45, 60, 75 | 21%, 37%, 53%, 69% |
-| Worlds its probes and system find after year 45 | 29.6 |
-| Comets the first player catches | 13.1 |
-| Its fights after year 60 | 5.9 |
-| Share of all Prestige earned after year 60 | 68% |
+| Worlds the first player knows at years 30, 45, 60, 75 | 21%, 37%, 54%, 70% |
+| Worlds its probes and system find after year 45 | 30.0 |
+| Comets the first player catches | 12.6 |
+| Its fights after year 60 | 6.2 |
+| Share of all Prestige earned after year 60 | 71% |
 | The Heart is taken | in 100% of games, year 64 in the middle game |
-| Callings of the capitals | Academy 166, Exchange 153, Granary 81 |
-| Times a capital is raised, all five together | 16.1 |
-| What raider camps gave, in a game | moon 0.8, science 1.1, maps 1.1, prestige 1.0, energy 0.7, people 0.9 |
-| Buildings standing | Observatory 31%, Gardens 30%, Foundry 30%, Arsenal 5%, Relay 4%, Bastion 0% |
-| Technologies most chosen | Flashover 4.1, Applied Theory 4.1, Arcologies 3.5, Bulk Orders 3.5, Survey Corps 3.3, The Long Loan 3.3 |
-| Least chosen | Hardened Crust 0.5, Siege Craft 0.5, Slingshot 0.9, Resonance 1.4, Great Lenses 1.4, Wildfire 1.5 |
-| Energy left over, a system | 3121 |
+| Callings of the capitals | Exchange 932, Granary 690, Academy 538 |
+| Times a capital is raised, all five together | 19.2 |
+| What raider camps gave, in a game | moon 0.9, maps 0.9, science 0.9, prestige 0.9, energy 0.9, people 0.8 |
+| Buildings standing | Foundry 49%, Observatory 21%, Relay 13%, Gardens 9%, Arsenal 5%, Bastion 4% |
+| Technologies most chosen | Flashover 4.3, Applied Theory 4.2, Shining Capital 3.9, Bulk Orders 3.8, Arcologies 3.8, The Long Loan 3.7 |
+| Least chosen | Siege Craft 0.2, Slingshot 0.5, Hardened Crust 0.5, Resonance 1.3, Great Lenses 1.6, Nightfall 1.8 |
+| Energy left over, a system | 8038 |
 
 | Year | Energy | Food | Science | Prestige | Strength | Planets | Buildings | Technologies | People in a place | Energy in hand |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10 | 18 | 14 | 16 | 5 | 25 | 2.9 | 1 | 3 | 3 | 49 |
-| 20 | 33 | 30 | 29 | 11 | 63 | 4.0 | 2 | 6 | 5 | 171 |
-| 30 | 58 | 58 | 61 | 27 | 174 | 4.8 | 4 | 9 | 7 | 302 |
-| 45 | 99 | 117 | 92 | 63 | 508 | 5.7 | 7 | 12 | 10 | 454 |
-| 60 | 150 | 173 | 151 | 125 | 1034 | 5.9 | 10 | 14 | 13 | 1095 |
-| 75 | 232 | 248 | 206 | 233 | 4379 | 6.0 | 11 | 16 | 16 | 2276 |
-| 89 | 286 | 309 | 275 | 295 | 7968 | 6.0 | 12 | 17 | 19 | 4921 |
+| 10 | 17 | 15 | 17 | 9 | 25 | 2.7 | 0 | 3 | 3 | 54 |
+| 20 | 35 | 34 | 39 | 20 | 69 | 3.9 | 1 | 7 | 5 | 180 |
+| 30 | 69 | 69 | 73 | 44 | 163 | 4.7 | 4 | 10 | 8 | 318 |
+| 45 | 140 | 146 | 140 | 109 | 482 | 5.6 | 8 | 13 | 11 | 529 |
+| 60 | 245 | 256 | 223 | 216 | 957 | 5.9 | 11 | 15 | 15 | 1749 |
+| 75 | 390 | 396 | 330 | 391 | 3804 | 6.0 | 12 | 17 | 19 | 4884 |
+| 89 | 490 | 519 | 403 | 524 | 6278 | 6.0 | 12 | 19 | 23 | 10333 |
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80), rules number 8. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 2160 games on 432 maps (numbers 1 to 432), rules number 11. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 22% (1037) | 17% (855) | 21% (108) | -0.06 ±0.06 | yes |
-| Energy | 60 | 23% (900) | 18% (914) | 15% (186) | -0.08 ±0.05 | yes |
-| Food | 30 | 15% (962) | 21% (898) | 47% (140) | +0.21 ±0.08 | yes |
-| Food | 60 | 16% (921) | 18% (688) | 33% (391) | +0.18 ±0.07 | yes |
-| Science | 30 | 20% (1047) | 20% (893) | 23% (60) | +0.03 ±0.07 | no |
-| Science | 60 | 19% (1013) | 20% (872) | 25% (115) | +0.03 ±0.06 | no |
-| Prestige | 30 | 22% (1531) | 14% (446) | 4% (23, too few) | -0.11 ±0.05 | yes |
-| Prestige | 60 | 23% (975) | 18% (806) | 12% (219) | -0.10 ±0.06 | yes |
+| Energy | 30 | 21% (5473) | 19% (4492) | 21% (835) | -0.02 ±0.03 | no |
+| Energy | 60 | 21% (4673) | 19% (5096) | 19% (1031) | -0.03 ±0.03 | yes |
+| Food | 30 | 17% (5553) | 21% (4689) | 40% (558) | +0.13 ±0.03 | yes |
+| Food | 60 | 17% (5107) | 20% (4037) | 29% (1656) | +0.12 ±0.03 | yes |
+| Science | 30 | 19% (5785) | 21% (4462) | 23% (553) | +0.05 ±0.03 | yes |
+| Science | 60 | 18% (5343) | 22% (4666) | 23% (791) | +0.05 ±0.03 | yes |
+| Prestige | 30 | 22% (8097) | 13% (2568) | 7% (135) | -0.13 ±0.03 | yes |
+| Prestige | 60 | 24% (5399) | 18% (4200) | 10% (1201) | -0.13 ±0.02 | yes |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 52 | 49 | +0.3 ±0.8 points | 27 | +1 ±2 points | no |
-| Energy | 60 | 153 | 126 | +0.2 ±0.3 points | 93 | +2 ±2 points | no |
-| Food | 30 | 79 | 61 | +1.5 ±0.4 points | 43 | +7 ±2 points | yes |
-| Food | 60 | 204 | 147 | +0.4 ±0.1 points | 129 | +6 ±2 points | yes |
-| Science | 30 | 61 | 57 | +0.8 ±0.5 points | 42 | +3 ±2 points | yes |
-| Science | 60 | 152 | 137 | +0.1 ±0.2 points | 91 | +1 ±2 points | no |
-| Prestige | 30 | 24 | 29 | -1.0 ±1.0 points | 21 | -2 ±2 points | no |
-| Prestige | 60 | 113 | 118 | -0.1 ±0.2 points | 89 | -1 ±2 points | no |
+| Energy | 30 | 64 | 60 | +0.4 ±0.3 points | 31 | +1 ±1 points | yes |
+| Energy | 60 | 234 | 207 | +0.1 ±0.1 points | 141 | +2 ±1 points | yes |
+| Food | 30 | 80 | 65 | +1.3 ±0.2 points | 41 | +6 ±1 points | yes |
+| Food | 60 | 265 | 212 | +0.3 ±0.1 points | 161 | +5 ±1 points | yes |
+| Science | 30 | 82 | 77 | +0.6 ±0.2 points | 45 | +3 ±1 points | yes |
+| Science | 60 | 237 | 212 | +0.1 ±0.1 points | 120 | +2 ±1 points | yes |
+| Prestige | 30 | 42 | 46 | -0.9 ±0.4 points | 25 | -2 ±1 points | yes |
+| Prestige | 60 | 197 | 208 | -0.2 ±0.1 points | 125 | -3 ±1 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
