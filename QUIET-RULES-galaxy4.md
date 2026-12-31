@@ -61,7 +61,7 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 | 23 | New bands set out, one from each side of the map that still has a camp. Clearing camps stops them | From year 4, every 6 years (Large 5); at most 10 (Large 12) | No | No record | Tilts |
 | 24 | The first wave comes for you from any distance; later bands only if you are near. They go for the nearest system and never enter the Heart | 42 units, about two lanes | No | No record | Small |
 | 25 | A band that has beaten a system rests before it attacks again | 8 years | No | No record | Small |
-| 26 | What beating raiders pays, and what a camp holds, grows with the years | 14 and .7 a year, guards 10 more; bands also 8 and .5 a year of one resource | The camp's own prize before, the rest afterwards | Six kinds of prize: session, V4 | Small |
+| 26 | What beating raiders pays, and what a camp holds, grows with the years | 14 and .7 a year, guards 10 more; bands also 8 and .5 a year of one resource | Both prizes of a camp before, raised by what raises yours; those of bands on the move afterwards | Six kinds of prize: session, V4. Food in the place of people, and all of it raised: Brian, 2026-12-31. How much Food (as much as a camp of Energy holds Energy): session | Small |
 | 27 | Raiders have more planets as the years go by; guards of legendary worlds one more, and never fewer than in year 34 | One more every 24 years, at most 6 | No | No record | Small |
 | 28 | Strong raiders: "as strong as the middle system" counts that system with all its planets lit | 100% of its Strength | No; their Strength is shown | Brian; the way of counting a session, 2026-12-30 | Small |
 
@@ -76,7 +76,8 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 | 33 | A world that replaces another keeps the larger number of people of the two | - | The new number, before you take it | Session, first version | Small |
 | 34 | A world you give up keeps one person, and you cannot take it back for a while. Others can at once | 3 years | Its card | No record | Small |
 | 35 | Each person costs more Food than the last | 3.5 + 1.4 × people to the power of 1.65 | When the next one comes | No record; Brian saw it on 2026-12-30 and called it "a powerful tuning lever" | Tilts |
-| 36 | Wrecks are worth more with the years; so is a beacon with nothing to tell | Doubled by year 30, tripled by 60; 10 Science and 1 a year | Afterwards | No record | Small |
+| 36 | Wrecks are worth more with the years; so is a beacon with nothing to tell | Doubled by year 30, tripled by 60; 10 Science and 1 a year; both raised by what raises your Energy and Science | A wreck's worth before, a beacon's afterwards | No record | Small |
+| 44 | The Prestige The Long Loan makes of Energy is raised by no line of Prestige, whether the Energy came by the year or at once. The Energy was raised already | A quarter | "A quarter of all the Energy you earn"; not that nothing raises it again | As before; for Energy that comes at once: Brian, 2026-12-31 | Small |
 
 ## The map
 
@@ -93,7 +94,7 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 
 No record shows Brian or Kelly deciding these, though a player can read them.
 
-- **Decide or tilt games:** worlds grow dearer by 50% for every 100 Energy of worlds taken (the rule is Brian's, the 50% a session's, reported to him); what buildings cost and do on each rarity (the same); each person adds 10%; one building to a planet, made Great once; the capital cannot be attacked; the capital's calling in year 22, its six kinds and the prices of its levels (130, 300, 600, 1,100); what two and six of a kind do; the numbers of the reworked elements (the ideas are Brian's; how strong, and that a shatter freezes the front planet for a second, a session's, kickoff 47, waiting for his game); the Heart opens in year 58 and takes 5 years (that it takes time: Brian).
+- **Decide or tilt games:** worlds grow dearer by 60% for every 100 Energy of worlds taken (the rule is Brian's; the 60%, 50% until 2026-12-31, a session's, reported to him); lines that say "You earn more" multiply each other instead of adding up, and so do sets with people (Brian, 2026-12-31, asked for lines that are true everywhere; that they multiply is a session's); what buildings cost and do on each rarity (the same); each person adds 10%; one building to a planet, made Great once; the capital cannot be attacked; the capital's calling in year 22, its six kinds and the prices of its levels (160, 430, 850, 1,600; 130, 300, 600, 1,100 until 2026-12-31); what two and six of a kind do; the numbers of the reworked elements (the ideas are Brian's; how strong, and that a shatter freezes the front planet for a second, a session's, kickoff 47, waiting for his game); the Heart opens in year 58 and takes 5 years (that it takes time: Brian).
 - **Small:** 36 Energy to start with; at most three Charges on a planet with six Light.
 
 ## Left out, because Brian has ruled on them

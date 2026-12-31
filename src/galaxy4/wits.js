@@ -63,7 +63,7 @@ const first = (s, B, id, g) => { const d = B.dream; if (!B.st.rules.bill || !PRI
 // Late in the game standing far away is no longer safe (Brian, 2026-12-28): from this year on a rival goes after anybody it expects to beat, however long the chase, if it gets there before the end and the fight is worth the years. Another year for each rival and each game, so that there is no number to learn. It hangs on the map's own number and draws from no other chance, so nothing else in a game moves because of it; it is told nowhere.
 export function crossFrom(G, i) { let h = Math.imul(G.seed ^ Math.imul(i + 1, 0x9e3779b1), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); h = Math.imul(h ^ (h >>> 16), 0x27d4eb2f); return WITS.cross[0] + ((h ^ (h >>> 15)) >>> 0) / 2 ** 32 * WITS.cross[1]; }
 // What a long chase has to win: the Prestige that the years on the way would make, in its own system or in the average one.
-export function worthIt(G, s, o, y) { const a = G.sys.map((q) => read(q).tot.prestige * (1 + R.boost(G, q))); return o.score * R.stake(G, o) >= y * WITS.worth * Math.max(a[s.side], a.reduce((x, q) => x + q, 0) / a.length); }
+export function worthIt(G, s, o, y) { const a = G.sys.map((q) => read(q).tot.prestige * (1 + R.boost(G, q))); return o.score * R.stake(G, o) * R.lift(s, 'prestige') >= y * WITS.worth * Math.max(a[s.side], a.reduce((x, q) => x + q, 0) / a.length); }
 
 export function* ponder(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, L = st.rules, own = s.build, inc = () => read(s).tot.energy * (1 + R.boost(G, s)), young = L.early && G.t < WITS.early, ahead = young ? WITS.ahead : 0;
@@ -109,8 +109,8 @@ export function* ponder(G, B) {
       if (x.known[i]) { const g = gainOf(G, s, x.world, w, st, ahead, B.no); gn = g; const c = billOf(s, B, x.world); if (g.v <= base * (g.swap ? (L.commons && s.energy > c * 2 ? .01 : .05) : .01)) continue; if (!first(s, B, x.world, g)) continue; const wait = Math.max(0, (c - s.energy) / Math.max(1, inc())); v = g.v * Math.min(1, (left - y) / 12) * 9 / (4 + Math.max(y, wait)); if (L.commons && G.t > WITS.mid && R.free(s) && rarity(x.world) === 'common') v *= WITS.hold; } else v = base * .2 * (R.free(s) ? 2 : 1) / (1.5 + y);
       if (x.heart && here) { if (!L.heart) { pull = B.heart ??= G.rnd() < .7 ? 6 : 1.5; keen = pull > 2; } if (!pull) continue; v = Math.max(v, base * .1 / (1 + y * .2)) * pull; }
       if (x.guardK && !x.done && !beats(G, s, x, x.heart && here && pull > 2 ? -.08 : .1)) continue;
-    } else if ((x.type === 'moon' || x.type === 'wreck') && !x.done) { y = R.years(G, s, x.id); if (y == null || y > 9) continue; v = (x.type === 'moon' ? base * .08 * (live(s).some((q) => !q.p.moon) ? 1 : 0) : x.gift * .3) * 3 / (1.5 + y); }
-    else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * Math.min(1.5, st.war) / (2 + y); if (end) v *= .5; }
+    } else if ((x.type === 'moon' || x.type === 'wreck') && !x.done) { y = R.years(G, s, x.id); if (y == null || y > 9) continue; v = (x.type === 'moon' ? base * .08 * (live(s).some((q) => !q.p.moon) ? 1 : 0) : x.gift * .3 * R.lift(s, 'energy')) * 3 / (1.5 + y); }
+    else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * R.campLift(G, s, x) * Math.min(1.5, st.war) / (2 + y); if (end) v *= .5; }
     else if (x.type === 'elite') { y = R.years(G, s, x.id); if (y == null) continue; v = hoped(G, s, x, base, inc(), y, L.commons); if (!v || !beats(G, s, x)) continue; }
     else if (x.type === 'empty' || x.type === 'beacon' || x.done) { y = R.years(G, s, x.id); if (y == null || x.to.every((q) => G.nodes[q].seen[i])) continue; v = .5 / (1 + y); }
     if (v > 0) opts.push({ x, v: v * (.9 + G.rnd() * .2), y, g: gn });
@@ -120,8 +120,8 @@ export function* ponder(G, B) {
   if (G.t > 12 && hurt > (war ? WITS.rest : .85)) for (const o of G.sys) if (o !== s && R.calm(s, o) <= 0 && live(o).some((q) => !q.p.dark)) {
     const d = R.between(s, o), opens = gate?.side === o.side && keen; if (d > (opens && !cross ? 160 : far)) continue; /* whoever opens the gate is worth stopping */ if (trials.n++ > 0) { yield; trials.n = 1; }
     const late = G.t > LATE && o.score === lead ? 1 : 0, m = trial(s, o).margin + late * .1, dare = war ? WITS.dare : st.dare; if (!(m > (o.score === lead ? dare - .06 : dare) - (opens ? .12 : 0))) continue; if (cross) yield; const y = R.reach(G, i, o.side, d, cross); if (y == null || (y > R.LONG && !worthIt(G, s, o, y))) continue;
-    let v = (o.score * .1 * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) / (1 + y * .5);
-    if (war) v = Math.max(v, o.score * R.stake(G, o) * w.prestige * (.7 + .3 * Math.min(1, m * 2)) * 9 / Math.max(5, left) / (3 + y));
+    let v = (o.score * .1 * R.lift(s, 'prestige') * w.prestige / 3 + 10 + base * .22) * (.6 + m) * st.war * (o.score === lead ? 1.4 + late * .8 : 1) / (1 + y * .5);
+    if (war) v = Math.max(v, o.score * R.stake(G, o) * R.lift(s, 'prestige') * w.prestige * (.7 + .3 * Math.min(1, m * 2)) * 9 / Math.max(5, left) / (3 + y));
     if (G.heart && here && keen && (o.at === 0 || o.path.at(-1) === 0)) v *= opens ? 5 : 1.8; opts.push({ hunt: o.side, v, y });
   }
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { if (o.g?.sure === false && B.passed !== o.x.world) { yield; if (better(s, o.g)) B.passed = o.x.world; else { (B.no ??= {})[o.x.world] = G.t + 6; B.next = G.t + .1; return; } } B.goal = { id: o.x.id, ...(o.comet ? { comet: true } : {}) }; R.send(G, i, o.x.id); }

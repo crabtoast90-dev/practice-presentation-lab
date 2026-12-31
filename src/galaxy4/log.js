@@ -2,7 +2,7 @@
 // A log is one JSON file, a line for each entry. An entry: n (its number), t (the year), k (what it is), the details in plain words and ids, and for decisions and fights the moment: f (in full) or d (only what has changed since the moment before). A moment is { G: the game as pack() keeps it, B: the rivals' minds, P: plain numbers that need no rules to be read }.
 // How a change is written: a plain value replaces the old one, [value] puts in something bigger, [] takes it out, {...} goes one level deeper, "#" is the new length of a list.
 import { BACK } from './elements.js';
-import { BUILD, CALL, FASTER, RIVALS, SIDES, TIME } from './data.js';
+import { BUILD, CALL, EARN, FASTER, RIVALS, SIDES, TIME } from './data.js';
 import { byId } from './worlds.js';
 import { leftOf, read } from './core.js';
 import { might } from './strength.js';
@@ -71,7 +71,7 @@ export function makeLog(G, { brains = [], write = () => {}, n = 0 } = {}) {
     keep({ k: 'fight', foe: foe.raider ? 'raiders' : foe.name, side: foe.side, ...(foe.raider ? { kind: foe.kind, worlds: foe.rings.filter(Boolean).length, guard: foe.guard != null, ...(foe.elite ? { strong: 1 } : {}) } : {}), by: how === MET ? 'neither' : how.startsWith('you ') ? 'you' : 'they', how, you: side(me), them: side(foe) }, look()); };
   L.news = (e) => {
     const nm = (s) => (s.raider ? 'raiders' : s.side ? s.name : 'you');
-    if (e.k === 'fightEnd') { const { f, win, how, pays } = e, W = win ? f.b : f.a, l = win ? f.a : f.b; if (W.raider && l.side || (l.raider && W.side)) return; put({ k: 'fight over', won: nm(W), lost: nm(l), prestige: W.raider || l.raider ? 0 : pays.prestige, seconds: +f.t.toFixed(1), ...(how === 'time' ? { how: 'time ran out' } : {}), ...(before && (W.side === 0 || l.side === 0) ? { yours: { prestige: Math.round(me.score - before[0]), energy: Math.round(me.energy - before[1]) }, pays: plain(pays) } : {}) }); }
+    if (e.k === 'fightEnd') { const { f, win, how, pays } = e, W = win ? f.b : f.a, l = win ? f.a : f.b; if (W.raider && l.side || (l.raider && W.side)) return; put({ k: 'fight over', won: nm(W), lost: nm(l), prestige: W.raider || l.raider ? 0 : pays.prestige, ...(W.raider || l.raider || pays.lost === pays.prestige ? {} : { loses: pays.lost }), seconds: +f.t.toFixed(1), ...(how === 'time' ? { how: 'time ran out' } : {}), ...(before && (W.side === 0 || l.side === 0) ? { yours: { prestige: Math.round(me.score - before[0]), energy: Math.round(me.energy - before[1]) }, pays: plain(pays) } : {}) }); }
     else if (e.k === 'took' && e.side) put({ k: 'rival took', who: G.sys[e.side].name, world: e.id }); else if (e.k === 'tech' && e.side === 0) put({ k: 'offer', offer: me.offer.slice() }); else if ((e.k === 'comet' || e.k === 'moon' || e.k === 'wreck') && e.side === 0) put({ k: 'found', what: e.k, gives: e.moon ?? e.res ?? 'energy', ...(e.n ? { much: Math.round(e.n) } : {}) }); else if (['gate', 'gateOpen', 'gateLost'].includes(e.k)) put({ k: { gate: 'gate opening', gateOpen: 'gate open', gateLost: 'gate shut' }[e.k], who: nm(G.sys[e.side]) }); else if (e.k === 'dust' && e.n) put({ k: 'dust clears', lights: e.n });
     else if (e.k === 'faster') put({ k: 'systems faster', step: e.step }); else if (e.k === 'elite') put({ k: 'strong raiders', node: e.node }); else if (e.k === 'freed') put({ k: 'strong raiders beaten', who: nm(G.sys[e.side]), node: e.node, world: G.nodes[e.node].world });
     else if (e.k === 'over') { L.year(); put({ k: 'end', final: R.final(G).map((x) => [nm(G.sys[x.side]), x.score]) }); }
@@ -83,7 +83,7 @@ export function makeLog(G, { brains = [], write = () => {}, n = 0 } = {}) {
   return L;
 }
 // The top of a file. hooks: what stood in the address and changes the game. from: the year the log begins, when that is not the first.
-export const headOf = (G, o = {}) => ({ game: 'open-galaxy-4', version: VERSION, ...(BACK.length ? { elementsBack: BACK } : {}), ...(FASTER.on ? {} : { fasterOff: 1 }), map: { seed: G.seed, size: G.size ?? 'standard' }, rivals: G.foes, oldRivals: !!G.old, probes: G.sys[0].probes.length, years: TIME.years, sides: SIDES, buildings: Object.fromEntries(Object.entries(BUILD).map(([k, b]) => [k, b.name])), ...o });
+export const headOf = (G, o = {}) => ({ game: 'open-galaxy-4', version: VERSION, ...(BACK.length ? { elementsBack: BACK } : {}), ...(FASTER.on ? {} : { fasterOff: 1 }), ...(EARN.all ? {} : { earnOld: 1 }), map: { seed: G.seed, size: G.size ?? 'standard' }, rivals: G.foes, oldRivals: !!G.old, probes: G.sys[0].probes.length, years: TIME.years, sides: SIDES, buildings: Object.fromEntries(Object.entries(BUILD).map(([k, b]) => [k, b.name])), ...o });
 export const fileOf = (head, lines) => `{"head":${JSON.stringify(head)},\n"log":[\n${lines.join(',\n')}\n]}\n`;
 
 // ---- Reading

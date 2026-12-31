@@ -10,6 +10,8 @@ export const RES = {
 // Six rings, inside to outside. laps: rounds a year (only for the eye: a planet earns the same wherever it is); strike: strikes a second in a fight.
 export const RINGS = [{ zone: 'hot', laps: 1.5, strike: .6 }, { zone: 'hot', laps: 1.4, strike: .54 }, { zone: 'mild', laps: 1.2, strike: .47 }, { zone: 'mild', laps: 1.1, strike: .42 }, { zone: 'cold', laps: 1, strike: .37 }, { zone: 'cold', laps: .9, strike: .33 }];
 export const ZONES = { hot: { name: 'Hot', color: '#ff7a4a' }, mild: { name: 'Mild', color: '#5fd6b0' }, cold: { name: 'Cold', color: '#74b4ff' } };
+// "You earn more of X" (Brian, 2026-12-31: "Let's just simplify this to say you gain more of X and have it apply to things like comets and combat"). all: the technologies that raise a resource and the sets of a resource raise everything a system gets of it, by the year or at once: planets, capital, comets, wrecks, camps, fights. They multiply each other, and each thing is raised once, by the lines of its own resource (lift in core.js, get in game.js). false (?earn=old on the page, EARN=old before a script) plays the game before it, with its words, its camps and its prices.
+export const EARN = { all: (new URLSearchParams(globalThis.location?.search ?? '').get('earn') ?? globalThis.process?.env?.EARN) !== 'old' };
 export const HOME = .5;            // a planet on a ring of its own climate earns this much more
 export const POP = { each: .1, cost: [3.5, 1.4, 1.65], wild: 9 };   // what one person adds; food for the next person: first number plus second times the people there to the power of the third; a world nobody took gains a person every this many years; Food is always shared evenly
 // What the capital makes in a year, whatever else you have: this much at the start, and `more` of each every `every` years, `most` times (Brian, 2026-12-30: "start everything at 3 per year and increase it by 1 per year every 10 years. This is the baseline output of your capital."). Until then 4 Energy, 3 Food, 2.5 Science and 2 Prestige for the whole game (more: 0).
@@ -29,12 +31,13 @@ export const PILE = { most: 3, each: 1 };       // six Light: Charges pile up, a
 export const CHARGE = 2, ECHO = .67;
 export const TWO = { eco: .4, el: .75, light: .6, shadow: .3, four: 1.5, fold: .13 };  // what the second planet of a trait adds: resources, Fire/Ice/Water, Light, Shadow; then the fourth of Prestige and what each person adds with four Food (.16 until 2026-12-30, Brian: "the at least 4-piece food bonus is too powerful. Let's simply nerf it.")
 export const SIX = { spread: .5, plate: .25, drown: .35, cost: [.85, .65], fold: .2, fame: 1 };  // what the sixth planet of a trait adds. plate: .5 until 2026-12-29 (Brian: "Lets nerf Ice 6 pretty meaningfully for now")
-const p = (x) => `${Math.round(x * 100)}%`;
+const p = (x) => `${Math.round(x * 100)}%`, MORE = EARN.all ? 'You earn' : 'The traits of your planets earn';
+export const moreOf = (k, set) => (set ? TWO.eco : 0) + (k === 'prestige' && set > 1 ? TWO.four + (set > 2 ? SIX.fame : 0) : 0); // how much more of a resource its set brings: 1 two planets, 2 four, 3 six
 // Two, four and six planets of the same trait. Elements first, then resources.
 export const SETS = {
   heat: [`Burn is ${p(TWO.el)} stronger`, 'All your planets leave Burn', `Burn you leave on one enemy planet spreads to all the others, at ${p(SIX.spread)}`], cold: [`${p(TWO.el)} more Armour`, 'Armour counts double in your strikes', `The Armour you put up goes on every one of your planets, at ${p(SIX.plate)}`], water: [`Mending is ${p(TWO.el)} stronger`, 'Mending reaches all your planets', `All your Mending also hits the enemy, at ${p(SIX.drown)}`],
   light: [`Light planets strike ${p(TWO.light)} harder`, 'Charged strikes hit three times as hard', 'Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times'], shadow: [`Shadow planets strike ${p(TWO.shadow)} harder`, 'Echoes reach two planets inward', 'Echoes reach every planet inward'],
-  energy: [`The traits of your planets earn ${p(TWO.eco)} more Energy`, `Everything costs ${p(1 - SIX.cost[0])} less`, `Everything costs ${p(1 - SIX.cost[1])} less`], food: [`The traits of your planets earn ${p(TWO.eco)} more Food`, `Each person adds ${p(TWO.fold)} to earnings, Strike and Health, not 10%`, `Each person adds ${p(SIX.fold)} to earnings, Strike and Health`], science: [`The traits of your planets earn ${p(TWO.eco)} more Science`, 'Choose from four technologies', 'Every technology you choose brings a second one from the same choice'], prestige: [`The traits of your planets earn ${p(TWO.eco)} more Prestige`, `The traits of your planets earn ${p(TWO.four)} more Prestige on top`, `The traits of your planets earn ${p(SIX.fame)} more Prestige on top of that`],
+  energy: [`${MORE} ${p(TWO.eco)} more Energy`, `Everything costs ${p(1 - SIX.cost[0])} less`, `Everything costs ${p(1 - SIX.cost[1])} less`], food: [`${MORE} ${p(TWO.eco)} more Food`, `Each person adds ${p(TWO.fold)} to earnings, Strike and Health, not 10%`, `Each person adds ${p(SIX.fold)} to earnings, Strike and Health`], science: [`${MORE} ${p(TWO.eco)} more Science`, 'Choose from four technologies', 'Every technology you choose brings a second one from the same choice'], prestige: EARN.all ? [`You earn ${p(moreOf('prestige', 1))} more Prestige`, `You earn ${p(moreOf('prestige', 2))} more Prestige, not ${p(moreOf('prestige', 1))}`, `You earn ${p(moreOf('prestige', 3))} more Prestige, not ${p(moreOf('prestige', 2))}`] : [`${MORE} ${p(TWO.eco)} more Prestige`, `${MORE} ${p(TWO.four)} more Prestige on top`, `${MORE} ${p(SIX.fame)} more Prestige on top of that`],
 };
 // One building to a planet. It can be made Great once, for much more Energy.
 export const BUILD = { foundry: { name: 'Foundry', side: 'eco' }, gardens: { name: 'Gardens', side: 'eco' }, observatory: { name: 'Observatory', side: 'eco' }, arsenal: { name: 'Arsenal', side: 'war' }, bastion: { name: 'Bastion', side: 'war' }, relay: { name: 'Relay', side: 'war' } };
@@ -46,7 +49,7 @@ export const WORKS = {
   legendary: { foundry: [.45, .75, .4], gardens: [7, 19], observatory: [8, 21], arsenal: [.95, 1.65], bastion: [2, 4, .55], relay: [.4, .4, .16] },
 };
 // SITE: what a building and making it Great cost by the rarity of the world, whatever else you own. on: 0 plays the older rule: every building as on a rare world, 48 and 115, and dearer with everything you own. lost: a planet you give up takes its building with it (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on"); 0: it moved to the new planet, as its moon still does.
-export const SITE = { on: 1, lost: 1, common: [80, 290], rare: [115, 390], legendary: [160, 540] };
+export const SITE = { on: 1, lost: 1, ...(EARN.all ? { common: [100, 420], rare: [145, 565], legendary: [200, 780] } : { common: [80, 290], rare: [115, 390], legendary: [160, 540] }) /* dearer since everything raises Energy, so that buildings come as fast as before (scripts/galaxy4-earn.mjs --pace) */ };
 export const siteOf = (w) => (SITE.on ? w.rarity : 'rare');
 export const worksOf = (b, w) => WORKS[siteOf(w)][b];
 export const ADDS = { gardens: 'food', observatory: 'science' };   // the resource such a building makes
@@ -58,7 +61,7 @@ export function buildLine(b, w, great = false) {
   if (b === 'bastion') return `+${v} of its world's own Health${great ? `, and the planets beside it gain ${p(o)} of theirs` : ''}`; return great ? `The planets beside it still lend it ${v} of their Strike, and all your other planets ${p(o)}` : `The planets beside it lend it ${v} of their Strike`;
 }
 // The calling of your capital: chosen once, in year `from`, then raised four times for Energy. Everything it does grows with the people living in the capital. per: how much for each person, level by level.
-export const CALL = { from: 22, cost: [0, 130, 300, 600, 1100] };
+export const CALL = { from: 22, cost: EARN.all ? [0, 160, 430, 850, 1600] : [0, 130, 300, 600, 1100] };
 export const CALLINGS = {
   market: { name: 'Exchange', res: 'energy', side: 'eco', per: [.8, 1.5, 2.4, 3.6, 5.2], line: (v) => `${v} Energy a year for each person in your capital` },
   granary: { name: 'Granary', res: 'food', side: 'eco', per: [.8, 1.5, 2.4, 3.6, 5.2], line: (v) => `${v} Food a year for each person in your capital` },
@@ -69,7 +72,7 @@ export const CALLINGS = {
 };
 // Rare and legendary worlds were 70 and 130 until 2026-12-27 (Brian: good worlds cost too little for Energy to matter). The Heart is priced as a legendary world.
 // climb: for every 100 Energy of worlds you have taken in this game, counted at the price here and not at what you paid, the next world costs this share more (Brian, 2026-12-30: "planet prices increase by 10% per 100 gold you spend on planets", his example to start from). A world you give up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing. 0 plays the older rule: everything you own, buildings too, makes the next world 12% dearer (more).
-export const PRICE = { common: 34, rare: 84, legendary: 182, build: 48, great: 115, more: 1.12, start: 36, climb: .5 };
+export const PRICE = { common: 34, rare: 84, legendary: 182, build: 48, great: 115, more: 1.12, start: 36, climb: EARN.all ? .6 : .5 };
 export const FOES = { calm: { name: 'Calm', line: 'Room to look around', ease: 1.1, boost: [0, .1] }, even: { name: 'Tough', line: 'They keep up with you', ease: 1, boost: [0, 0], was: { ease: .9, boost: [.15, .6] } }, fierce: { name: 'Fierce', line: 'They mean to win', ease: .95, boost: [.07, .22], was: { ease: .75, boost: [.35, 1.1] } } };  // how hard the rivals play: what they pay beside you, and how much more they earn at the start and from year 60 on (even between); Tough plays on equal terms with you; was: the same for the rivals of the game as Brian scored it (?rivals=old)
 export const HULL = { common: 150, rare: 185, legendary: 235, mend: .25 };  // Health; share mended by itself in a year
 export const TECH = { first: 18, more: 1.35, tier: 3 };      // Science for the first technology, how much more each time, and after how many the strong ones appear
@@ -84,7 +87,7 @@ export const RAID = { from: 4, every: 6, speed: 9, eyes: 42, match: { keep: .93,
 // Strong raiders at the edge of the map, each in front of a legendary world nobody has seen (Brian, 2026-12-30). on: false turns all of it off, and nothing else in a game changes (scripts/galaxy4-same.mjs). from, every: the year the first appear, and years between two; count: how many in a game (one place in each sector, so five at most for each row of places; a size of the map may say otherwise); share: how strong they are when they appear, as a share of the Strength of the middle one of the five systems, never changed afterwards; planets: how many more than a camp of that year; free: the world costs whoever beats them nothing; keep: years in which only the winner can take it.
 export const ELITE = { on: true, from: 50, every: 4, count: 5, share: 1, planets: 2, free: false, keep: 0 };
 // What a raider camp holds, seen on its card before you attack. Each sector gets five different ones. [at first, more for each year]
-export const LOOT = { moon: null, energy: [26, 1.5], science: [14, 1.1], prestige: [12, 1.3], people: [2, .035], maps: [3, 0] };
+export const LOOT = { moon: null, energy: [26, 1.5], science: [14, 1.1], prestige: [12, 1.3], ...(EARN.all ? { food: [26, 1.5] } : { people: [2, .035] }), maps: [3, 0] };
 export const ROAMERS = ['energy', 'science', 'prestige', 'food'];   // what a band of raiders on the move carries besides its Energy, one of these at random
 export const LOOSE = [8, .5];        // how much of that
 export const MAP = { size: 153, home: 125, sector: 42, gap: 14.2, planets: { common: 10, rare: 2 }, camps: 5, moons: 4, wrecks: 4, beacons: 3, wreck: [12, 24], hidden: ['legendary', 'rare', 'rare', 'common', 'common'] };   // five equal sectors; per sector: how many of each, plus one legendary world with rumours and one more place, which holds one of these in each sector
