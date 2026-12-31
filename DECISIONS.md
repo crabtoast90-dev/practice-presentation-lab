@@ -2175,3 +2175,10 @@ Page `end-look.html`, the game is not touched. What Brian did not say and I deci
 - Endings: no log has a close second place, so the closest finish is one he won; the hardest case is made up from his fourth place of December 30.
 - Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
 - To build into the game I would take version 1, with the trails of version 3 in place of its chart.
+
+## The end page of the open galaxy is "Your worlds" (2026-12-31)
+Brian, after seeing `end-look.html`: "I think your system and your worlds both look really awesome. These are huge upgrades on what we had before. I'm going to ask Kelly for his opinion, but let's tentatively put in your worlds as what we have in game."
+- Built into `galaxy-4.html` as he saw it. The page before stays behind `?end=old` until the choice is final. *(my call)*
+- The line under the log button, and the first name it asks for once, come up in a small box when the button is pressed. *(my call)*
+- Your Strength on it is always the measured one; the page before could show the quick estimate. *(my call)*
+- A game that ends without planets or finds has a sentence in their place. *(my call)*
