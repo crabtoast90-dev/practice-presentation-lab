@@ -104,7 +104,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 | about 35 | Six planets: from now on a new one replaces an old one |
 | ${D.ELITE.from}, then every ${D.ELITE.every} years | Strong raiders appear at the edge of the map, ${D.ELITE.count} times in all, each in front of a legendary world nobody has seen |
 | ${TIME.heart} | The Heart opens. If you lead, everybody now turns on you |
-| ${TIME.years} | The end. Every 4 Energy left over count as 1 Prestige |
+| ${TIME.years} | The end. The most Prestige wins, and nothing else counts |
 
 The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, Great buildings, the calling, to year 60), **contesting** (the Heart and the leader, to the end). More than half of all Prestige is earned after year 60.
 

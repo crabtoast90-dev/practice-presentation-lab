@@ -359,7 +359,8 @@ export function tick(G, dt = TIME.tick) {
   if (G.t >= TIME.years && !G.fight) { G.over = true; tell(G, 'over'); }
 }
 const dist = (G, id, u) => Math.hypot(G.nodes[id].x - u.x, G.nodes[id].y - u.y);
-export const final = (G) => G.sys.map((s) => ({ side: s.side, score: Math.floor(s.score) + Math.floor(s.energy / 4) })).sort((a, b) => b.score - a.score);
+// The final standing: Prestige and nothing else. Until 2026-12-30 every 4 Energy left counted as 1 Prestige (Brian: "Let's remove that"); what that did: scripts/galaxy4-leftover.mjs.
+export const final = (G) => G.sys.map((s) => ({ side: s.side, score: Math.floor(s.score) })).sort((a, b) => b.score - a.score);
 // How a fight would go, in words. Tried three times: as things stand, and with either side hitting a third harder, because both keep changing until they meet. Only a fight that comes out the same each time is called certain.
 const met = (a, b, [x, y] = [1, 1]) => { if (b.hunt == null || b.hunt !== a.side || a.hunt === b.side) return trial(a, b, { edge: [x, y] }); const t = trial(b, a, { edge: [y, x] }); return { ...t, win: 1 - t.win, left: [t.left[1], t.left[0]], margin: -t.margin }; }; // whoever is after the other starts the fight, and moves first in every step of it
 export function forecast(a, b) {
