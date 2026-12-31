@@ -250,6 +250,12 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - The card at the end of a reveal (`#plate`), the capital, a rival's panel and the technologies still have the old shape; the worst first list is in `HANDOFF-card-look.md`.
 - `card-look.html` keeps the old card: `src/card-look/today/` is a frozen copy of the page and its sheet, to be deleted together with the test.
 - The 23 short Unique lines wait for a look by Brian and Kelly.
+- **Home rings (kickoff 53):** `homeOf` in `words.js` writes the line for every card; `homeGives` in `main.js` is what home gives in that system; "Counted on ring ..." in `worldCard` where the ring of `bestRing` is not a home ring. Part `cards` fails if a card does not name and draw the home rings, or if its numbers count on another ring and it does not say so.
+- **What the old card told and the new one does not (compared line by line, for Brian to decide):**
+  - Nowhere any more: the word "rare" on a rare trait (only the colour of Earns or Fights says it now); "enough now" beside the price (only the red of a price you cannot pay); the small play mark on the globe that said its reveal can be watched again; "Your system is here".
+  - Only under Details now: why it costs what it costs; what a completed set does (the card only says "Completes 2 Fire"); the people living there; the guards' number and element, and raiders on the way, when you should beat them; the years of a detour; that only your system can take it; what Energy you have now (the button says what you have on arrival); the note on the small mark; "Stop my system at the next place"; the long sentence of a Unique.
+  - A rival's planet, only under Details now: its people, its moon, its building, and that the numbers are the world's own.
+  - Left out on purpose: the names of the traits.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
 
 ## Strong raiders before a hidden legendary world (session of Dec 30, 2026, kickoff 44)
