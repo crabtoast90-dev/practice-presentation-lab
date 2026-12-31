@@ -1474,6 +1474,34 @@ So all three films of the legendary Aurelune and both films of Pyrrha have a twi
 
 **Nothing is decided.** New films of their own for all ten would be a paid step of roughly $3 to $5 with the two cleared models, more with tries.
 
+### New films for all ten shared ones (2026-12-31, in the design room)
+Brian, after the audit above: "Let's make new clips for all 10 of these cases."
+
+**How it is read** *(my calls, his to change)*: the world that came second gets the new film. Cynosure gets four of its own and Skadi, Pyrrha, Thalor and Aurelune keep theirs; the six common worlds (Vigil, Threshold, Kiln, Sunder, Cindral, Lumen) get a new film for the trait that shows a second take, and Skadi, Aurelune and Pyrrha keep theirs. A new film gets a new file name and no old film is overwritten or deleted, because the scored planet pages and the frozen look tests still play them. Where a trait's name can only mean the old picture, the session may give the trait a new name and line, changes no rule, and lists old and new for him.
+
+**Found while preparing it** *(Claude)*: the four films Cynosure borrows were made with Muse Video 2 (`hero/planets/calls.jsonl`), the model whose answer from fal is still open (`SHIPPING.md`). The new ones are made with the two cleared models only. A finished film of the thirty cost $0.33 with its picture and tries ($17.91 for 54), so ten are about $3.30; the kickoff's stop is $6.
+
+**Order:** kickoff 54 in the studio repository, `prototypes/2026-12-31-open-galaxy-ten-films-of-their-own/`. A sitting, about two hours, up to $6.
+
+### The Bastion's line says more than the Bastion does (2026-12-31, in the design room)
+Brian: "Separately, the Bastion building now lies after our recent health change. It says increases health by 3 times, but when I actually buy it, it only increases health by less than 100%. Let's fix the tooltip."
+
+**What the game does** *(Claude, read from `core.js` and `data.js`)*: the line multiplies and the rule adds. The line (`buildLine`, written on 2026-12-30 when buildings began to go by the rarity of their world) says "It has three times as much Health" on a legendary world, "two and a half times" on a rare one, "2.1 times" on a common one; a Great one says five times, four times and 3.25 times. The rule adds the Bastion's share of the world's own Health (2, 1.5, 1.1; Great 4, 3, 2.25) to the same sum as everything else that adds Health: each person after the first 10%, the world's trait, the Citadel of the capital, a Great Bastion next door. The more of those a planet has, the less the Bastion changes.
+
+**On his own game of 2026-12-30** (the log in `hero/galaxy4/logs/`), what a Bastion on Kharon, a legendary world, would have done where its line says three times as much (+200%):
+- year 20 (4 people): +154%
+- year 41 (10 people, Citadel +60%): +80%
+- year 61 (14 people, Citadel +128%): +56%
+- year 81 (18 people, Citadel +162%): +46%
+
+His Great Bastions at year 81: on Corvane (legendary) +93% where the line says five times as much; on Anvil (rare) +69% where it says four times.
+
+**The same in other lines:** the Arsenal ("This planet strikes 70% harder" on a rare world) adds to one sum with people, traits and the War Council in the same way, and so do what a Great Bastion and a Great Foundry give the planets beside them. The Foundry's own line ("on top of everything") is true: it multiplies.
+
+**His call:** the tooltip is fixed; the rule stays. *(My call, his to strike:)* the session corrects the other buildings' lines that are untrue in the same way, and lists, without changing them, every other line of that kind (traits, callings, technologies).
+
+**Order:** kickoff 55, `prototypes/2026-12-31-open-galaxy-bastion-line/`. A sitting, about 45 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
