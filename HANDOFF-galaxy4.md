@@ -1,6 +1,6 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
-## The elements reworked (kickoff 47, 2026-12-31, rules number 13)
+## The elements reworked (kickoff 47, 2026-12-31, rules number 14)
 Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, every fourth Ice strike shatters, Water quickens what it mends. Light is untouched. Waiting for a game by Brian (fun score). Words `DECISIONS.md` ("The five elements, Brian's review" to "The elements reworked, built and measured"), numbers and opinions KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`.
 - **Where:** every number and switch `elements.js`; words of elements and sets at the end of `data.js`; what a strike does `core.js`; technologies `tech.js`; keywords and rules of worlds `words.js`; flat picture `view.js`, 3D stage `fight3d-elements.js`.
 - **Put back:** `?elements=old`, or only some, `?elements=old:fire,ice`; `?freeze=off`; in a script `ELEMENTS=old:fire FREEZE=off`. Decided once, when the page or script starts. A game kept with elements put back is kept apart from the others, and its log says so. To take one back for good, change what is assumed when nothing is asked for (`told` in `elements.js`), then fit Strength, raise the rules' number and play the balance again. **One alone is not balanced by itself:** the numbers were tuned together (four Ice alone among old elements wins 5 points less than its share).
