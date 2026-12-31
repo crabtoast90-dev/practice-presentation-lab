@@ -1410,6 +1410,13 @@ Brian: "One more thing we should change. The planet Hibernia looks cool, but is 
 
 **What follows from it** *(my calls, his to change)*: a rare world's reveal has two films, so the pillars of light become the second one, the one the dark and the flash lead up to, and the other trait needs one new film. That is a paid step: up to $2, with the two models already cleared for a sold game (Nano Banana 3 Edit and H3 Max Turbo; `CREDITS.md`, 2026-12-28), and nothing from Muse Video 2 while fal's answer is open. What the rare trait does is the session's to propose by what he said of Halgrim (the rule does what the picture shows); it builds its choice and names two others. The session also lists every other world whose name promises something its traits do not have.
 
+### The set bonus tooltip no longer explains that a bonus is kept through a fight (2026-12-31, in the design room)
+Brian, with a picture of the tooltip's first lines ("You have 2 planets. In a fight you keep the bonus you went in with, whichever planets fall:"): "We can remove this text from the Set Bonus tooltip. We don't need to tell the player this."
+
+**Decided:** the lines go; the tooltip shows the bonuses for two, four and six with the ones reached marked. The rule itself stays (his, of 2026-12-28: set bonuses hold through a fight). Given to the session of kickoff 51, which is changing words anyway.
+
+**How the note reads it** *(my calls, his to change)*: both sentences of the picture go, for the player's own sets and a rival's alike, since the chip already shows the count. Only while a fight is on and planets have gone dark does one short line stay, saying how many went in and how many still shine, because the chip then shows more planets than are lit. The rule is entered in `QUIET-RULES-galaxy4.md` as one the page no longer tells, by his choice.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
