@@ -43,7 +43,7 @@ No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.
 - **Where:** its line in `worlds.js` (under the thirty-five of the fourth galaxy) and in `hybrids.js` (moved to the rare ones, two clips). `hibernia-1` is the pillars (the rare trait, shown last), `hibernia-2` the garden under the ice (Long Night). The older games keep it common, with their own files.
 - **Film:** words in `shots-5.py` (`hibernia-1`; `hibernia-1b` is the framing not used), sent with `gen-7.py`, own stop at $2.
 - **To change the rule:** the share for each other Light planet is `many: ['light', .25]`; then the version stamp, `content.mjs`, `design.mjs`.
-- **Other worlds named after something they lack:** listed in KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/REPORT.md`, none changed. Waiting for Brian and a look score for the new film.
+- **Other worlds named after something they lack:** settled the same day (rules number 22, `DECISIONS.md`): five got other traits, eleven other words, Solfa stays. A new world's kind line names no element or resource that its traits lack. Kind lines of worlds that come from the older pages are changed in `KIND` in `worlds.js`, so that those pages keep theirs. The look score for Hibernia's new film is still open.
 
 ## The elements reworked (kickoff 47, 2026-12-31, rules number 14)
 Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, every fourth Ice strike shatters, Water quickens what it mends. Light is untouched. Waiting for a game by Brian (fun score). Words `DECISIONS.md` ("The five elements, Brian's review" to "The elements reworked, built and measured"), numbers and opinions KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`.
@@ -306,6 +306,12 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - A rival's planet, only under Details now: its people, its moon, its building, and that the numbers are the world's own.
   - Left out on purpose: the names of the traits.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
+
+## People multiply everything else (Dec 31, 2026, rules number 21)
+- **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
+- **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`.
+- **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs --back=fit` finds no difference then (`fit` because Strength was fitted anew).
+- **Open:** bonuses still add up with each other, so a line of +50% gives 36% on a usual late planet (`scripts/galaxy4-shares.mjs`).
 
 ## What a building's line says (Dec 31, 2026, kickoff 55)
 - **State:** in the game. No rule or number changed; whole games play out the same.

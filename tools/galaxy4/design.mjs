@@ -129,7 +129,7 @@ ${row('**Prestige**', RES.prestige.line, 'Only grows, except when you lose a fig
 **How a planet's yearly output is worked out:**
 
 1. Take the number in its trait.
-2. Add up all percentages: people, at home, neighbours, conditions of its trait, sets. They are **added**, never multiplied with each other.
+2. Add up all percentages: at home, neighbours, conditions of its trait, sets. They are **added**, never multiplied with each other. Then multiply by its people (${pc(POP.each)} for each after the first), on their own (Brian, 2026-12-31).
 3. A Foundry multiplies the result. Gardens and Observatories add their amount.
 4. **Technologies come last** and count on everything the place puts out, from whatever source. Two technologies also count on each other. (Brian: "It should apply to all output, all technologies with % bonuses should work this way".)
 
@@ -220,7 +220,7 @@ ${['common', 'rare', 'legendary'].map((k) => row(k[0].toUpperCase() + k.slice(1)
 ${head('Building', 'On a common world', 'On a rare world', 'On a legendary world')}
 ${Object.entries(BUILD).flatMap(([k, b]) => [false, true].map((g) => row(`**${g ? 'Great ' : ''}${b.name}**`, ...['common', 'rare', 'legendary'].map((rarity) => buildLine(k, { rarity }, g))))).join('\n')}
 
-- **A world's own Health and Strike** are what it has before people, traits and callings add to it. The Bastion's and the Arsenal's share goes into the same sum as all of these, so the more a planet has already, the less they change it; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
+- **A world's own Health and Strike** are what it has before traits, sets, buildings and callings add to it. These go into one sum, and its people then multiply that sum (Brian, 2026-12-31), so a Bastion is worth as much on a planet of twenty as on one of two; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.

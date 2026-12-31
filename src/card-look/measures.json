@@ -519,9 +519,9 @@
     "pieces": 36,
     "small": 14,
     "scroll": false,
-    "tall": 440,
+    "tall": 469,
     "wide": 378,
-    "room": 0.51,
+    "room": 0.54,
     "where": {
      "earns": 0,
      "fights": 0,
@@ -817,7 +817,7 @@
     "world": "gemina"
    },
    "rows": {
-    "tall": 608,
+    "tall": 637,
     "world": "gemina"
    }
   }

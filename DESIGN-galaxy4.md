@@ -106,14 +106,14 @@ The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, G
 | Resource | What it does | How it is used |
 |---|---|---|
 | **Energy** | Energy buys planets and buildings. | Piles up; you spend it |
-| **Food** | Food grows the population of your planets and your capital. Each person adds 10% to what their planet earns, its Strike and its Health. | Shared out at once; it never piles up |
+| **Food** | Food grows the population of your planets and your capital. Each person adds 6% to what their planet earns, its Strike and its Health. | Shared out at once; it never piles up |
 | **Science** | Science piles up. Each time it reaches the next mark, you choose one of three technologies. | Piles up to the next mark |
 | **Prestige** | Prestige is the score. The most after 90 years wins. | Only grows, except when you lose a fight |
 
 **How a planet's yearly output is worked out:**
 
 1. Take the number in its trait.
-2. Add up all percentages: people, at home, neighbours, conditions of its trait, sets. They are **added**, never multiplied with each other.
+2. Add up all percentages: at home, neighbours, conditions of its trait, sets. They are **added**, never multiplied with each other. Then multiply by its people (6% for each after the first), on their own (Brian, 2026-12-31).
 3. A Foundry multiplies the result. Gardens and Observatories add their amount.
 4. **Technologies come last** and count on everything the place puts out, from whatever source. Two technologies also count on each other. (Brian: "It should apply to all output, all technologies with % bonuses should work this way".)
 
@@ -137,18 +137,18 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 - **Beside** means the next planet inward and the next one outward. Free rings in between do not matter.
 - Planets can be rearranged at any time outside a fight, free, by dragging. Before you let go, the page shows what you gain and lose, in numbers and in words: who helps whom now, who no longer does.
 
-**People.** Every planet and the capital have people. **Each person after the first adds 10%** to what the place earns, how hard it strikes and how much Health it has.
+**People.** Every planet and the capital have people. **Each person after the first adds 6%** to what the place earns, how hard it strikes and how much Health it has.
 
 - All Food of a year is shared evenly between the planets and the capital. Nobody can send it anywhere else.
 - Every next person costs more Food:
 
 | Person number | Food for that one | What the place now has |
 |---|---|---|
-| 2 | 5 | +10% |
-| 5 | 17 | +40% |
-| 10 | 56 | +90% |
-| 15 | 112 | +140% |
-| 20 | 184 | +190% |
+| 2 | 5 | +6% |
+| 5 | 17 | +24% |
+| 10 | 56 | +54% |
+| 15 | 112 | +84% |
+| 20 | 184 | +114% |
 
 - A world nobody has taken gains a person every 9 years by itself, so late worlds arrive already settled.
 
@@ -212,7 +212,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Light** | Light planets strike 60% harder | Charged strikes hit 2.5 times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit three times as hard, three 3.5 times |
 | **Shadow** | Echoes bounce on to the next two enemy planets, at three quarters strength | Echoes bounce on to the next four enemy planets | Echoes bounce on to every enemy planet |
 | **Energy** | The traits of your planets earn 40% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | The traits of your planets earn 40% more Food | Each person adds 13% to earnings, Strike and Health, not 10% | Each person adds 20% to earnings, Strike and Health |
+| **Food** | The traits of your planets earn 40% more Food | Each person adds 7% to earnings, Strike and Health, not 6% | Each person adds 10% to earnings, Strike and Health |
 | **Science** | The traits of your planets earn 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
 | **Prestige** | The traits of your planets earn 40% more Prestige | The traits of your planets earn 150% more Prestige on top | The traits of your planets earn 100% more Prestige on top of that |
 
@@ -237,19 +237,19 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
 | **Foundry** | The trait of this planet earns 25% more, on top of everything else | The trait of this planet earns 35% more, on top of everything else | The trait of this planet earns 45% more, on top of everything else |
-| **Great Foundry** | Its trait earns 40% more on top of everything else, and the planets beside it gain 20% of what their own traits earn | Its trait earns 55% more on top of everything else, and the planets beside it gain 30% of what their own traits earn | Its trait earns 75% more on top of everything else, and the planets beside it gain 40% of what their own traits earn |
+| **Great Foundry** | Its trait earns 40% more on top of everything else, and the planets beside it gain 20% of what their traits and people earn | Its trait earns 55% more on top of everything else, and the planets beside it gain 30% of what their traits and people earn | Its trait earns 75% more on top of everything else, and the planets beside it gain 40% of what their traits and people earn |
 | **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
 | **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
 | **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
 | **Great Observatory** | +12 Science a year | +16 Science a year | +21 Science a year |
-| **Arsenal** | +50% of its world's own Strike | +70% of its world's own Strike | +95% of its world's own Strike |
-| **Great Arsenal** | +95% of its world's own Strike, and it hits every enemy planet | +125% of its world's own Strike, and it hits every enemy planet | +165% of its world's own Strike, and it hits every enemy planet |
-| **Bastion** | +110% of its world's own Health | +150% of its world's own Health | +200% of its world's own Health |
-| **Great Bastion** | +225% of its world's own Health, and the planets beside it gain 30% of theirs | +300% of its world's own Health, and the planets beside it gain 40% of theirs | +400% of its world's own Health, and the planets beside it gain 55% of theirs |
+| **Arsenal** | +50% of the Strike its world and people have | +70% of the Strike its world and people have | +95% of the Strike its world and people have |
+| **Great Arsenal** | +95% of the Strike its world and people have, and it hits every enemy planet | +125% of the Strike its world and people have, and it hits every enemy planet | +165% of the Strike its world and people have, and it hits every enemy planet |
+| **Bastion** | +110% of the Health its world and people have | +150% of the Health its world and people have | +200% of the Health its world and people have |
+| **Great Bastion** | +225% of the Health its world and people have, and the planets beside it gain 30% of theirs | +300% of the Health its world and people have, and the planets beside it gain 40% of theirs | +400% of the Health its world and people have, and the planets beside it gain 55% of theirs |
 | **Relay** | The planets beside it lend it 22% of their Strike | The planets beside it lend it 30% of their Strike | The planets beside it lend it 40% of their Strike |
 | **Great Relay** | The planets beside it still lend it 22% of their Strike, and all your other planets 9% | The planets beside it still lend it 30% of their Strike, and all your other planets 12% | The planets beside it still lend it 40% of their Strike, and all your other planets 16% |
 
-- **A world's own Health and Strike** are what it has before people, traits and callings add to it. The Bastion's and the Arsenal's share goes into the same sum as all of these, so the more a planet has already, the less they change it; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
+- **A world's own Health and Strike** are what it has before traits, sets, buildings and callings add to it. These go into one sum, and its people then multiply that sum (Brian, 2026-12-31), so a Bastion is worth as much on a planet of twenty as on one of two; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
@@ -626,29 +626,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 80 games on 80 maps (numbers 1 to 80), rules number 19. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 80 games on 80 maps (numbers 1 to 80), rules number 21. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 18% (219) | 22% (156) | 28% (25, too few) | +0.10 ±0.11 | no |
-| Energy | 60 | 20% (183) | 21% (178) | 15% (39) | +0.01 ±0.12 | no |
-| Food | 30 | 18% (211) | 17% (172) | 65% (17, too few) | +0.11 ±0.13 | no |
-| Food | 60 | 19% (179) | 18% (160) | 28% (61) | +0.11 ±0.11 | yes |
-| Science | 30 | 19% (203) | 22% (176) | 14% (21, too few) | +0.01 ±0.09 | no |
-| Science | 60 | 19% (207) | 21% (168) | 20% (25, too few) | +0.04 ±0.11 | no |
-| Prestige | 30 | 21% (312) | 17% (87) | 0% (1, too few) | -0.08 ±0.10 | no |
-| Prestige | 60 | 21% (219) | 22% (147) | 9% (34) | -0.10 ±0.09 | yes |
+| Energy | 30 | 17% (219) | 25% (155) | 15% (26, too few) | +0.06 ±0.12 | no |
+| Energy | 60 | 21% (178) | 20% (180) | 17% (42) | -0.02 ±0.12 | no |
+| Food | 30 | 19% (225) | 20% (158) | 35% (17, too few) | +0.06 ±0.15 | no |
+| Food | 60 | 18% (176) | 19% (164) | 30% (60) | +0.09 ±0.12 | no |
+| Science | 30 | 23% (215) | 15% (173) | 33% (12, too few) | +0.01 ±0.11 | no |
+| Science | 60 | 22% (220) | 17% (161) | 26% (19, too few) | -0.03 ±0.11 | no |
+| Prestige | 30 | 22% (325) | 11% (73) | 50% (2, too few) | -0.06 ±0.10 | no |
+| Prestige | 60 | 19% (242) | 22% (116) | 17% (42) | 0.00 ±0.11 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 60 | 56 | +1.1 ±1.5 points | 27 | +3 ±4 points | no |
-| Energy | 60 | 196 | 210 | -0.2 ±0.4 points | 126 | -2 ±4 points | no |
-| Food | 30 | 70 | 61 | +0.8 ±1.0 points | 39 | +3 ±4 points | no |
-| Food | 60 | 225 | 204 | +0.3 ±0.3 points | 132 | +4 ±5 points | no |
-| Science | 30 | 80 | 81 | 0.0 ±0.7 points | 47 | 0 ±3 points | no |
-| Science | 60 | 218 | 211 | +0.1 ±0.3 points | 114 | +1 ±4 points | no |
-| Prestige | 30 | 41 | 43 | -1.1 ±2.1 points | 24 | -3 ±5 points | no |
-| Prestige | 60 | 177 | 198 | -0.3 ±0.4 points | 114 | -3 ±4 points | no |
+| Energy | 30 | 57 | 55 | +0.2 ±1.5 points | 30 | +1 ±4 points | no |
+| Energy | 60 | 192 | 196 | -0.1 ±0.3 points | 136 | -2 ±4 points | no |
+| Food | 30 | 66 | 60 | +0.6 ±1.2 points | 38 | +3 ±5 points | no |
+| Food | 60 | 226 | 193 | +0.3 ±0.3 points | 135 | +5 ±4 points | yes |
+| Science | 30 | 73 | 75 | 0.0 ±1.0 points | 46 | 0 ±4 points | no |
+| Science | 60 | 177 | 183 | -0.1 ±0.4 points | 110 | -2 ±4 points | no |
+| Prestige | 30 | 38 | 37 | +0.4 ±1.7 points | 24 | +1 ±4 points | no |
+| Prestige | 60 | 201 | 175 | +0.2 ±0.3 points | 135 | +2 ±4 points | no |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -741,29 +741,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 
 #### What each resource is worth
 
-From 80 games on 80 maps (numbers 1 to 80), rules number 19. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 80 games on 80 maps (numbers 1 to 80), rules number 21. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 18% (212) | 22% (155) | 21% (33) | 0.00 ±0.13 | no |
-| Energy | 60 | 20% (173) | 21% (184) | 16% (43) | 0.00 ±0.12 | no |
-| Food | 30 | 17% (206) | 20% (171) | 39% (23, too few) | +0.10 ±0.12 | no |
-| Food | 60 | 21% (182) | 12% (147) | 34% (71) | +0.05 ±0.13 | no |
-| Science | 30 | 20% (202) | 20% (184) | 14% (14, too few) | +0.02 ±0.10 | no |
-| Science | 60 | 21% (205) | 18% (167) | 21% (28, too few) | +0.01 ±0.10 | no |
-| Prestige | 30 | 22% (319) | 14% (78) | 0% (3, too few) | -0.08 ±0.11 | no |
-| Prestige | 60 | 21% (217) | 19% (145) | 18% (38) | -0.04 ±0.12 | no |
+| Energy | 30 | 18% (216) | 21% (155) | 34% (29, too few) | +0.08 ±0.12 | no |
+| Energy | 60 | 17% (169) | 24% (195) | 11% (36) | +0.02 ±0.10 | no |
+| Food | 30 | 22% (200) | 16% (185) | 40% (15, too few) | 0.00 ±0.11 | no |
+| Food | 60 | 20% (166) | 20% (180) | 20% (54) | +0.01 ±0.11 | no |
+| Science | 30 | 22% (204) | 17% (178) | 28% (18, too few) | -0.02 ±0.11 | no |
+| Science | 60 | 22% (203) | 16% (177) | 30% (20, too few) | -0.05 ±0.11 | no |
+| Prestige | 30 | 20% (320) | 22% (79) | 0% (1, too few) | +0.03 ±0.10 | no |
+| Prestige | 60 | 18% (195) | 20% (163) | 31% (42) | +0.10 ±0.11 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 63 | 59 | +0.3 ±1.5 points | 31 | +1 ±5 points | no |
-| Energy | 60 | 225 | 201 | 0.0 ±0.3 points | 136 | 0 ±4 points | no |
-| Food | 30 | 78 | 61 | +1.8 ±1.1 points | 38 | +7 ±5 points | yes |
-| Food | 60 | 258 | 211 | +0.3 ±0.3 points | 142 | +4 ±4 points | yes |
-| Science | 30 | 75 | 80 | -0.1 ±0.8 points | 43 | -1 ±4 points | no |
-| Science | 60 | 217 | 200 | +0.1 ±0.3 points | 116 | +1 ±4 points | no |
-| Prestige | 30 | 45 | 43 | +1.0 ±2.0 points | 23 | +2 ±5 points | no |
-| Prestige | 60 | 220 | 185 | +0.3 ±0.4 points | 111 | +4 ±5 points | no |
+| Energy | 30 | 61 | 55 | +0.5 ±1.4 points | 31 | +2 ±4 points | no |
+| Energy | 60 | 204 | 194 | -0.2 ±0.3 points | 136 | -2 ±4 points | no |
+| Food | 30 | 64 | 63 | +0.1 ±1.0 points | 39 | 0 ±4 points | no |
+| Food | 60 | 216 | 192 | +0.3 ±0.3 points | 127 | +3 ±4 points | no |
+| Science | 30 | 76 | 72 | +0.1 ±0.8 points | 47 | 0 ±4 points | no |
+| Science | 60 | 181 | 173 | 0.0 ±0.4 points | 112 | 0 ±4 points | no |
+| Prestige | 30 | 43 | 37 | +1.3 ±1.7 points | 23 | +3 ±4 points | no |
+| Prestige | 60 | 232 | 184 | +0.4 ±0.3 points | 148 | +6 ±5 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
