@@ -1593,4 +1593,4 @@ Page `type-look.html`. Question: which typefaces, and which treatment of the let
 - Nothing in `src/galaxy4/` changed; rules number 10 stays.
 
 ## Open galaxy: the check of raiders on the way (2026-12-31)
-- The game goes round raiders it would lose to, as Brian ordered on 2026-12-25; only the check was out of date. The check was rewritten, nothing in the game changed, rules number 10 stays *(my call)*.
+- The game goes round raiders it would lose to, as Brian ordered on 2026-12-25; only the check was out of date. The check was rewritten, nothing in the game changed *(my call)*.
