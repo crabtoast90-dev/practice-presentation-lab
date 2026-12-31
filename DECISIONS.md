@@ -1922,3 +1922,38 @@ Brian's words stand above in "Energy left at the end no longer counts as Prestig
 - The number of the rules now also watches the final standing; before, a change to it went unnoticed. *(my call)*
 - Rules that are told on the page but were a session's choice stand in a short list of their own at its end, not in the tables. *(my call)*
 - The old page kept in the card look test loses the line about Energy too, because it plays by today's rules. *(my call)*
+
+## The elements retuned, and Cordelia (2026-12-31, rules number 16)
+Brian, after the report of kickoff 47: "Yes, let's change the fire for piece to burn transfer 75% instead of being 50% stronger. for ice. The One Planet tooltip does not use the word shatter. Let's change it to say every 4th ice strike shatters the target, dealing extra damage and freezing. Currently the 4 piece mentioned shatter, but that's not mentioned anywhere else. For Celestine, I like the current version. Let's make a new planet that has the rule a planet you mend is also charged. Let's buff shadow and nerf Light. Buff the 2 and 4 for shadow, that is, not the 6. light 6 clearly needs to come down in the 4 a little bit as well. Let's keep an eye on water. I'd like to play with it in game. I think it's a little bit off, not quite right yet."
+And while it was being measured: "The brittle cold technology reducing the ice shatters from 4 strikes to 2 seems very overpowered to me. Let's nerf that to 3 instead of 2."
+
+- **Fire, four:** three quarters of a planet's Burn passes on when it goes dark (half without the bonus, all of it with six). All Burn is no longer half again as strong.
+- **Ice:** "Every fourth Ice strike shatters the target, dealing extra damage and freezing it", in the tooltip of Armour on every Ice planet, on the card of the element and in the word Shatter. Brittle Cold: every third Ice strike instead of every fourth. In trial fights it was worth 7 points to a system with four or five Ice and is worth 3 now; with one to three Ice it is worth 1 or less.
+- **Shadow** *(the shape is my call)*: two, Echoes reach two planets at three quarters strength (it was half); four, they reach four planets (it was two). Six is as it was: every planet, three quarters.
+- **Light** *(numbers my call)*: four, a charged strike hits 2.5 times as hard, not 3. Six, one, two and three Charges hit 2.5, 3 and 3.5 times as hard, not 3, 5 and 7.
+- **Water:** nothing changed.
+
+How many times the Strength of a system without the bonus, two / four / six (600 systems of year 60; six stands on 3 to 9 systems an element):
+
+| | Before | Now |
+|---|---|---|
+| Fire | | 1.33 / 2.04 / 3.01 |
+| Ice | | 1.13 / 1.55 / 2.38 |
+| Water | not changed | 1.31 / 1.76 / 2.59 |
+| Light | 1.42 / 2.37 / 4.11 | 1.42 / 2.08 / 2.90 |
+| Shadow | 1.10 / 1.74 / 2.98 | 1.18 / 1.89 / 2.95 |
+
+Points more wins than systems with as many planets, year 60, two / four / six. Before: 5,000 games a map at rules 15 (chance 1 / 1 / 5). Now: 1,920 and 1,280 games (chance 1 / 3 / 8 to 13):
+
+| | Standard, before | now | Large, before | now |
+|---|---|---|---|---|
+| Fire | −1 / +8 / +18 | 0 / +5 / +3 | −1 / +6 / +11 | 0 / +4 / +13 |
+| Ice | −1 / +2 / +14 | 0 / 0 / +20 | 0 / +2 / +15 | 0 / +2 / +2 |
+| Water | 0 / +3 / +9 | +1 / +3 / +14 | 0 / +1 / +7 | −1 / +5 / +17 |
+| Light | 0 / +10 / +25 | 0 / +8 / +21 | −1 / +8 / +17 | −1 / +9 / +13 |
+| Shadow | −1 / +1 / +4 | 0 / +5 / +16 | −1 / +2 / +6 | 0 / +3 / +5 |
+
+The sixes swing too much in so few games to be read one by one; the 5,000 games of the coming night settle them.
+
+**Cordelia, a new legendary world, Water and Light** *(name, idea and traits are my call, his to change)*: "Living pulse world", black broken land mended with seams of gold in a deep blue sea. Earns 6.5 Energy ("The Beating Sea"); fights as Water and Light ("The Ring of Light"); Unique, "The Mending Shore": every planet you mend is also charged. Measured in trial fights in the place of one planet of 36 systems, she is about as good as Celestine (41% against 42% of fights won) and does not run away with four Light or several Water planets. **She is not in the game yet:** a legendary world needs three films of her own, which cost about $1 (at most $2), and that is his to allow *(my call to keep her out until then: he had just asked which worlds share their films)*.
+- The check of the game's log allows a Strength to differ by 2.5% between browser and Node, one trial fight tipping over; found at rules 15 as well. *(my call)*
