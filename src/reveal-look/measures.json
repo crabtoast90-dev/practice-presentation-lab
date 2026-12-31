@@ -1,1 +1,121 @@
-{"rows":[["Seconds to the card","","","",""]],"note":""}
+{
+ "rows": [
+  [
+   "Common world, light to card",
+   "7.2 s",
+   "7.2 s",
+   "7.2 s",
+   "7.2 s"
+  ],
+  [
+   "Rare world",
+   "19.2 s, on a press",
+   "14.4 s, on a press",
+   "14.4 s, on a press",
+   "14.4 s, on a press"
+  ],
+  [
+   "Legendary world",
+   "26.4 s, on a press",
+   "21.6 s, on a press",
+   "24 s, on a press",
+   "24 s, on a press"
+  ],
+  [
+   "Earliest moment a watcher can tell that it is not common",
+   "0 s for the 22 rare and legendary worlds of two elements, by their own music. 7.2 s for the rest: the first film runs on where a common card would come",
+   "7.2 s: the second film begins where a common card would come",
+   "7.2 s, the same",
+   "7.2 s, the same"
+  ],
+  [
+   "Earliest moment a watcher can tell rare from legendary",
+   "16.3 s: only the last trait gets the held breath and the dark",
+   "12 s, at the second landing: the sound goes on differently, and the element starts to creep in",
+   "12 s by the sound, 14.4 s by the picture: the camera leaves the planet again",
+   "12 s by the sound, 14.4 s by the picture: the screen goes black"
+  ],
+  [
+   "How the picture changes",
+   "1 way, one film melting into the next, and one flash",
+   "5 elements, each in a small and a large form: 10",
+   "1 journey at 3 depths",
+   "2 ways (a cut, a rise), and the way through the name"
+  ],
+  [
+   "Sounds of its own",
+   "Music for 16 combinations of elements",
+   "5 elements with 3 parts each: 15",
+   "5 keys with 3 parts each: 15",
+   "15 parts and 10 single sounds: 25"
+  ],
+  [
+   "What decides which one plays",
+   "The elements, for the music alone",
+   "The element of the world",
+   "How rare the world is",
+   "What the trait does: fights or earns, and which resource"
+  ],
+  [
+   "Heaviest moment on a phone",
+   "Two films, no canvas",
+   "1 thing drawn, next to no triangles, screen painted 1.0 times. Limits: 60 things, 140 thousand, 8 times",
+   "30 things drawn, 49 thousand triangles, screen painted 5.8 times. Limits: 60 things, 140 thousand, 8 times",
+   "1 thing drawn, next to no triangles, screen painted 1.0 times. Limits: 60 things, 140 thousand, 8 times"
+  ],
+  [
+   "Added sound, if the game had it for every world",
+   "18.0 MB there now",
+   "+3.1 MB, and 15.1 MB of today’s no longer needed",
+   "+3.3 MB, and 15.1 MB of today’s no longer needed",
+   "+3.8 MB, and 15.1 MB of today’s no longer needed"
+  ],
+  [
+   "Added pictures",
+   "None",
+   "None, all drawn as it runs",
+   "None, the planet is already there",
+   "None"
+  ]
+ ],
+ "note": "Seconds from the moment the light arrives. After the last trait the picture stays until you press. Pictures a second cannot be measured here without a graphics card: add ?debug to the address on a real phone.",
+ "card": {
+  "common": {
+   "today": 7.2,
+   "element": 7.2,
+   "descent": 7.2,
+   "rule": 7.2
+  },
+  "rare": {
+   "today": 19.2,
+   "element": 14.4,
+   "descent": 14.4,
+   "rule": 14.4
+  },
+  "legendary": {
+   "today": 26.4,
+   "element": 21.6,
+   "descent": 24,
+   "rule": 24
+  }
+ },
+ "budget": {
+  "phone": {
+   "element": {
+    "calls": 1,
+    "tris": 1,
+    "area": 1
+   },
+   "descent": {
+    "calls": 30,
+    "tris": 48912,
+    "area": 5.793620123951877
+   },
+   "rule": {
+    "calls": 1,
+    "tris": 1,
+    "area": 1
+   }
+  }
+ }
+}

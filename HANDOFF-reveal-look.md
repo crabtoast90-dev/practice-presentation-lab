@@ -14,4 +14,4 @@ Kickoff 48, 2026-12-31. Four ways to reveal the same real planets on the open ga
 Up to 7.2 s, the end of the first film and the moment a common world's card comes, nothing but the element may differ from a common world: same music piece (of the first element alone), same loading wait, same picture. The check plays every world and a common twin of it and compares picture, words and sounds.
 
 ## Hooks
-`?seq=today|element|descent|rule`, `&world=phaedra|...|ten`, `?debug` (pictures a second), `?test` with `__reveal.advance(ms)`; pictures of any moments `node scripts/reveal-look-shots.mjs <out.jpg> laptop|phone <sequence> <world> 7.3,8,c0`; `npm run check -- --only=reveal-look` (add `--no-build --device=laptop|phone --part=twin|play|live`).
+`?seq=today|element|descent|rule`, `&world=phaedra|...|ten`, `?debug` (pictures a second), `?test` with `__reveal.advance(ms)`; pictures of any moments `node scripts/reveal-look-shots.mjs <out.jpg> laptop|phone <sequence> <world> 7.3,8,c0`; `npm run check -- --only=reveal-look` (add `--no-build --device=laptop|phone --part=twin|today|element|descent|rule|live`).

@@ -8,7 +8,7 @@ function base(o) {
   const { R, P, film, still, $, stamp, roll2, loopMake, ss } = o, c = R.clips, n = c.length, tall = innerWidth < innerHeight, last = c[n - 1], did = {}; let pair = null, turn = 0, back = 0;
   const once = (k, f) => { if (!did[k]) { did[k] = 1; f(); } };
   const got = (i, late = 0) => once('got' + i, () => { const S = R.w.stamps[i], d = document.createElement('div'); d.innerHTML = S.html; const p = document.createElement('p'), pow = d.querySelector('.pow strong'); pow?.querySelectorAll('u').forEach((u) => { if (u.dataset.to) u.textContent = u.dataset.to; }); p.style.setProperty('--k', S.k); p.style.animationDelay = late + 's'; p.append(Object.assign(document.createElement('b'), { textContent: R.w.traits[i].name })); if (pow) { const s = document.createElement('span'); s.innerHTML = pow.innerHTML; p.append(s); } $('#got').append(p); $('#got').className = 'on'; });
-  const land = (i, big) => once('land' + i, () => { if (R.zero != null) R.dropErr = Math.max(R.dropErr ?? 0, Math.abs(o.sound.ctx.currentTime - R.zero - (i > 1 ? P.hit3 : P.hit2))); stamp(c[i].c.trait, big); if (navigator.vibrate) navigator.vibrate(i > 1 ? [60, 40, 90] : 30); });
+  const land = (i, big, late = 0 /* the words may come a moment after the picture lands */) => once('land' + i, () => { if (R.zero != null) R.dropErr = Math.max(R.dropErr ?? 0, Math.abs(o.sound.ctx.currentTime - R.zero - (i > 1 ? P.hit3 : P.hit2) - late)); stamp(c[i].c.trait, big); if (navigator.vibrate) navigator.vibrate(i > 1 ? [60, 40, 90] : 30); });
   const off = () => { $('#stamp').className = ''; };
   const rank = (on) => { const r = $('#rank'); if (on) { r.innerHTML = '<b>Legendary world</b><span>No other world has this</span>'; r.className = `on ${R.w.kinds[0]}`; } else if (r.className) r.classList.replace('on', 'off'); };
   // The last film goes on for as long as somebody looks.
@@ -34,7 +34,7 @@ function element(o) {
     if (!P.third) return t < P.told ? o.film.draw('element', B, B, { uKind: K, uT: t, uHit: hitAt(t, P.hit2, 2.6), uZa: zoom(t, P.hit2) }) : b.rest(t, dt, { uZa: zoom(t, P.hit2), uZb: zoom(t, P.hit2) });
     if (t < 14.4) return o.film.draw('element', B, B, { uKind: K, uT: t, uHit: hitAt(t, P.hit2, 2.6), uC: .16 * ss(12.6, 14.4, t), uPulse: pulse * .5, uMid: 1, uZa: zoom(t, P.hit2) });
     b.once('off', b.off); b.got(1, .15); if (t >= 16.6) b.once('rank', () => b.rank(true)); if (t >= 18.75) b.once('rankoff', () => b.rank(false)); if (t >= 18.9) b.once('roll', () => roll2(2));
-    if (t >= P.hit3 + .15) { $got(0); b.land(2, true); }
+    if (t >= P.hit3 + .15) { $got(0); b.land(2, true, .15); }
     if (t < P.hit3 + 1.7) { const hush = ss(18.7, 19, t) * (1 - ss(P.hit3, P.hit3 + .1, t)); return o.film.draw('element', B, C, { uKind: K, uT: t, uC: .16 + .84 * Math.pow(ss(14.4, 18.4, t), .85), uO: t < P.hit3 ? 0 : Math.max(.012, 1 - Math.pow(1 - Math.min(1, (t - P.hit3) / 1.5), 2.1)), uMid: 1, uPulse: pulse * (1 - hush), uHit: hitAt(t, P.hit3, 2), uFa: ss(14.4, 16.8, t), uFb: 1, uZb: 1.16 - .16 * ss(P.hit3, P.hit3 + 3, t), uZa: 1.04, uFade: (1 - .5 * hush) * (K ? 1 : 1 - .42 * ss(16.4, 17.2, t) * (1 - ss(P.hit3 - .05, P.hit3, t))) }); }
     if (t < P.told) return o.film.draw('element', C, C, { uKind: K, uT: t, uHit: hitAt(t, P.hit3, 1.1), uFa: 1, uFb: 1, uZa: 1.16 - .16 * ss(P.hit3, P.hit3 + 3, t) });
     b.rest(t, dt, { uFa: 1, uFb: 1 });
@@ -67,7 +67,7 @@ function descent(o) {
       b.once('off', b.off); b.got(1, .15); if (t >= 16.9) b.once('rank', () => b.rank(true)); if (t >= 18.8) b.once('rankoff', () => b.rank(false));
       if (t < 15.7) { const k = ss(14.4, 15.6, t); iris(1, B, lerp(cover, 0, 1 - Math.pow(1 - k, 1.7))); film.c.style.opacity = t > 15.55 ? 0 : ''; spots(t, t < 15.3 ? 1 : -1); return; }
       if (t < 18.9) { film.c.style.opacity = 0; spots(t); return; }
-      b.once('roll', () => roll2(2, .7)); if (t < P.hit3 + .9) { const burst = 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - P.hit3) / .7)), 2.4), grow = Math.pow(ss(18.9, P.hit3, t), 1.9), r = lerp(lerp(.02, .24, grow), cover, burst); $got(t < P.hit3 + .1); iris(2, C, r, { uRush: Math.sin(Math.PI * Math.min(1, burst * .98)) * .9, uGold: 1, uFb: 1, uHit: .7 * hitAt(t, P.hit3, 1.6) }); if (t > P.hit3 + .45) whole = true; spots(t, t > 19.6 ? 2 : -1); if (t >= P.hit3 + .3) b.land(2, true); return; }
+      b.once('roll', () => roll2(2, .7)); if (t < P.hit3 + .9) { const burst = 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - P.hit3) / .7)), 2.4), grow = Math.pow(ss(18.9, P.hit3, t), 1.9), r = lerp(lerp(.02, .24, grow), cover, burst); $got(t < P.hit3 + .1); iris(2, C, r, { uRush: Math.sin(Math.PI * Math.min(1, burst * .98)) * .9, uGold: 1, uFb: 1, uHit: .7 * hitAt(t, P.hit3, 1.6) }); if (t > P.hit3 + .45) whole = true; spots(t, t > 19.6 ? 2 : -1); if (t >= P.hit3 + .3) b.land(2, true, .3); return; }
       whole = true; spots(t); b.land(2, true); if (t < P.told) return film.draw('mix', C, C, { uO: 0, uFa: 1, uFb: 1, uHit: hitAt(t, P.hit3, 1.6) }); b.rest(t, dt, { uFa: 1, uFb: 1 });
     },
     // The film goes back into the place it came from, and the planet hangs beside its card.
@@ -96,7 +96,7 @@ function rule(o) {
     b.once('off', b.off); b.got(1, .2); if (t >= 14.7) b.once('rank', () => b.rank(true)); spoken(t);
     if (t < NAMED) { const f = 1 - ss(14.4, 14.75, t); return film.draw('cut', B, B, { uStrike: 1, uT: t, uP: 0, uFade: f, uCol: col }); }
     if (t < P.hit3 + .4) { letters(); b.once('roll', () => roll2(2, .7)); b.once('rankoff', () => { b.rank(false); $got(0); }); const go = Math.min(1, Math.max(0, (t - 20.55) / (P.hit3 - 20.55))), z = Math.exp(go * go * Math.log(44)) * (1 + .035 * ss(NAMED, 20.6, t)); return film.draw('cut', C, C, { uT: t, uMask: ss(NAMED, NAMED + .16, t), uZoom: z, uFo: focus, uCol: COLOUR[el], uFb: 1, uFa: 1, uZb: 1.12 - .12 * ss(NAMED, P.hit3 + 2, t), uFade: t > P.hit3 ? 1 + .3 * hitAt(t, P.hit3, 6) : 1 }); }
-    b.land(2, true); if (t < P.told) return film.draw('cut', C, C, { uStrike: 1, uT: t, uP: 0, uFa: 1, uFb: 1, uHit: hitAt(t, P.hit3, 1.5), uZa: 1.12 - .12 * ss(NAMED, P.hit3 + 2, t), uCol: col }); b.rest(t, dt, { uFa: 1, uFb: 1 });
+    b.land(2, true, .4); if (t < P.told) return film.draw('cut', C, C, { uStrike: 1, uT: t, uP: 0, uFa: 1, uFb: 1, uHit: hitAt(t, P.hit3, 1.5), uZa: 1.12 - .12 * ss(NAMED, P.hit3 + 2, t), uCol: col }); b.rest(t, dt, { uFa: 1, uFb: 1 });
   } };
   function spoken(t) { const box = o.$('#words'), L = PHRASES[w.id]; if (t < P.turn || t < 14.4) return; b.once('words', () => { box.replaceChildren(...L.map((s) => { const p = document.createElement('p'); p.innerHTML = s.replace(/\*(.+?)\*/g, '<b>$1</b>'); return p; })); box.className = 'on'; });
     SAID.forEach((at, i) => { if (t >= at) b.once('say' + i, () => { box.children[i].className = 'in'; tone('../../reveal-look/sound/word', { gain: .75, rate: 2 ** ((semi + [0, 5, 7, 12][i]) / 12), exact: true }); if (navigator.vibrate) navigator.vibrate(12); }); }); if (t >= NAMED - .12) box.className = 'on off'; if (b.still && t >= P.hit3 - .1) b.land(2, true); }
