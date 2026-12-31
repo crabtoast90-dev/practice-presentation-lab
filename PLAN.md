@@ -438,7 +438,13 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] The same fight on a 3D stage to the same result, planets circling, laptop and phone, three steps of quality
 - [x] Round two: calm camera, legendary planets large on any ring, full looks for six Fire and six Ice, a second fight, from the map into the fight and back without a wait
 - [x] Brian scores the look on his laptop: 4.5, 165 frames a second (2026-12-30)
-- [ ] Brian plays it on his phone (`?debug`): frame rate, smoothness, nausea
+- [x] Brian opens it on his phone: 60 frames a second, looks slightly worse than on the laptop, acceptable; the other angle threw him off a little (2026-12-30)
+- [x] In the open galaxy as a switch, off by default ("Build it into the game", 2026-12-30): any fight, raiders, speeds, pause, skip
+- [ ] Brian plays a whole game with it: nausea fight after fight, whether it clashes with the map, laptop and phone
+- [x] Orpheon, Ondine, Phaedra, Mirador and Argent show what they do in 3D fights; `fight-legends.html` plays each by itself (Brian: "let's build those first 5", 2026-12-30)
+- [ ] Brian scores the five effects
+- [ ] Full looks for six Water, Light and Shadow, if it stays
+- [ ] Corvane and Morrow, once the Shadow rework is done
 
 ## Card look test (`card-look.html`, 2026-12-30)
 - [x] Today's card and three layouts on six real moments, laptop and phone, with the table of measures

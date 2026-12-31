@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { BUDGET } from '../src/fight-look-3d/data.js';
 const SAME = { fire: { t: 14.85, left: .25, lost: 3, out: 9 }, ice: { t: 14, left: .315, lost: 2, out: 8 } };
 // How many times over the screen one picture is painted, everything counted as if nothing hid anything: a little too much rather than too little.
-const COUNT = () => { const S = __look3d.stage, d = S.d, C = d.cam, m = C.matrixWorldInverse.elements, th = Math.tan(C.fov * Math.PI / 360), asp = d.w / d.h, shift = (S.shift + S.lift) * 2; let by = {};
+export const COUNT = () => { const S = __look3d.stage, d = S.d, C = d.cam, m = C.matrixWorldInverse.elements, th = Math.tan(C.fov * Math.PI / 360), asp = d.w / d.h, shift = (S.shift + S.lift) * 2; let by = {};
   const part = (c, r, w) => Math.max(0, Math.min(c + r, w) - Math.max(c - r, -w)), add = (n, x, y, z, hw, hh, k) => { const X = m[0] * x + m[4] * y + m[8] * z + m[12], Y = m[1] * x + m[5] * y + m[9] * z + m[13], Z = -(m[2] * x + m[6] * y + m[10] * z + m[14]); if (Z < .5) return; const s = 1 / (Z * th), W = hw * s, H = hh * s; by[n] = (by[n] ?? 0) + part(X * s, W, asp) * part(Y * s + shift, H, 1) * k / (4 * asp); };
   by.sky = 1; for (const o of S.all) { const p = o.at, r = o.b.ball.w, f = Math.PI / 4; add('globes', p.x, p.y, p.z, r, r, f); add('air and fire', p.x, p.y, p.z, r * 1.62, r * 1.62, f); if (o.b.ring) add('planet rings', p.x, p.y, p.z, r * 2.05, r * 2.05, f * .6); if (o.b.iceM?.visible) add('ice', p.x, p.y, p.z, r * 1.2, r * 1.2, f); }
   for (const [n, q] of [['effects', d.sprites], ['stars', d.sunsQ]]) for (let i = 0; i < q.n; i++) { const P = q.a.iPos.array, Z = q.a.iS.array; add(n, P[i * 3], P[i * 3 + 1], P[i * 3 + 2], Z[i * 4], Z[i * 4 + 1], Math.round(Z[i * 4 + 3]) === 5 ? .4 : 1); }

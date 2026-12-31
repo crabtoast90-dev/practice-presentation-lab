@@ -1,4 +1,5 @@
 // The page of the look test (fight-look.html): choose a version, watch the fight, see that it ended the same, watch again. ?debug shows the frame rate, ?v=today|staged opens on one, ?q=0..2 holds the quality, ?test moves the clock only by hand.
+import './rules-then.js'; // first, and only on this page: the galaxy game uses the stage too and must keep its own numbers
 import { Sound } from '../orbit/sound.js';
 import { FILE, RIVAL } from './bout.js';
 import { Stage } from './stage.js';

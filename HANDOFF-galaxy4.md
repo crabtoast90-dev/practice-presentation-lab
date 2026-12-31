@@ -247,3 +247,16 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - The 23 short Unique lines wait for a look by Brian and Kelly.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
 - **Found, not fixed, worth fixing first:** since rules number 11 `billOf` in `wits.js` reads `B.dream.world`, but the rivals of a game kept before those rules have a `dream` without `world`. Continuing such a game against Tough or Fierce can stop the page (`priceOf` of nothing), and part `cross` of the check stops for the same reason (it plays on from Brian's log of 2026-12-28). Clean-up: drop a `dream` without `world` when a game or a log is taken up again.
+
+## Fights on the 3D stage (2026-12-30, off by default)
+**Legendary planets with a picture of their own** (2026-12-30): Orpheon, Ondine, Phaedra, Mirador, Argent, all in `src/fight-look-3d/legends.js` (numbers `LEGEND` at its top), laid over the stage by `withLegends`, only for the game: the scored test page stays as it was. It reads what the rules report and changes nothing. To add one: notice its moment in `act`, `land`, `fall` or `builds`, draw it in `extra`, give it a fight in `tools/fight-look-3d/legends.mjs` and a line in `scripts/fight-legends-check.mjs`. Each can be watched on `fight-legends.html` (`?show=orpheon`). Next, once the Shadow rework is done: Corvane and Morrow; the whole list is in `IDEAS.md`.
+
+Brian: "Build it into the game". Switch "How fights look" on the start page and the help page; `?fight3d` or `?fight3d=0` for one visit. Off, nothing of it is loaded.
+- `fight3d-switch.js` (the switch, loads the rest when it is on), `fight3d.js` (the stage inside the game, numbers `F3`), `fight3d.css`. The drawing is the look test's own, `src/fight-look-3d/`.
+- **The game's fight stays the real one.** The stage plays an exact copy, step by step beside it (`Again`); if the two ever part, it says so as an error in the console.
+- **The test pages' old numbers** (`src/fight-look/rules-then.js`) belong to those pages alone. The game loads the same stage: if `bout.js` or `stage.js` ever imported them, switching the 3D fight on would change the rules of a running game. The check looks.
+- **No wait:** `ahead3` in `main.js` names the most likely foes about every second (whom you hunt, who hunts you, who is near, raiders) and their globes are fetched while the years run. Not ready within `F3.late`: that fight is shown flat.
+- Globes `public/galaxy4-fight3d/<id>-256.webp`, 24 MB for all 142, made by `tools/fight-look-3d/pack.py game`; **a new world needs its globe there too**. Raiders use the burnt world Cinder in their element's colour (`lump`).
+- The debug report has a line "3D fights": pictures a second in the last fight, longest wait, quality, how long it took to open.
+- Check `--part=fight3d` (pieces `fight3d-one`, `-two`, `-three`, `-hands`, `-real`): every kind of fight twice, flat and in 3D, to the same end; pause, speeds, skip, two in a row, pictures missing. Pictures of any fight: `scripts/galaxy4-fight3d-look.mjs`.
+- Brian's phone, on the test page: 60 frames a second (2026-12-30); inside the game not read yet. Not built: full looks for six Water, Light and Shadow.
