@@ -670,7 +670,7 @@ Brian on his phone, 2026-12-30: 60 frames a second, "slightly worse, but an acce
 In the open galaxy since 2026-12-30 as a switch (`galaxy-4.html?fight3d`): not scored yet. Seven kinds of fight end as they do flat, on laptop and phone; $0, one agent session.
 
 ## Card look test (2026-12-30)
-Page `card-look.html`. Question: can a world's card answer what it is, whether to want it and whether you can get it, each in its own place? Not scored yet (Brian, Kelly). $0, one agent session. On a phone the guarded legendary goes from 100 words that scroll to 71 that do not (One strip); the number of separate pieces stays about the same (28 and 31). 129 worlds tried on a phone 360 wide: today's card scrolls on all, the new ones on none.
+Page `card-look.html`. Question: can a world's card answer what it is, whether to want it and whether you can get it, each in its own place? **Brian chose Two sides** (2026-12-31: "2 sides is a clear winner to me"), and it is in the game; no number given yet, Kelly not asked yet. $0, two agent sessions' worth of work in one. On a phone the guarded legendary goes from 100 words that scroll to 71 that do not (One strip); the number of separate pieces stays about the same (28 and 31). 129 worlds tried on a phone 360 wide: today's card scrolls on all, the new ones on none.
 
 ## Lettering test of the open galaxy (2026-12-31)
 Page `type-look.html`. Question: which typefaces, and which lettering over the films, should the game ship with? Brian chose Nature film (Newsreader with Source Sans 3), 2026-12-30, no number; Kelly not yet asked. $0, one agent session.

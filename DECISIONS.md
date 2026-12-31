@@ -1564,6 +1564,8 @@ His words are in full above ("Prices, buildings, Food four, the Heart's target a
 - **The two fight look tests stay on rules number 10** *(my call)*: they replay fixed fights Brian scored, and the new building strengths ended one of them otherwise.
 - **Kickoff 47 (the elements) was not in main when this merged** (2026-12-31, 00:45 UTC): every number here is from the old fights. It measures the Heart again on its own; how is in `HANDOFF-galaxy4.md`.
 - **The card look test** follows these rules too: same six moments, building prices, texts and measures made again, its Food button gone *(my call)*.
+- **Brian on the report, 2026-12-30:** "Let's note the late game Energy surplus problem for now. Rest looks good". So the numbers of rules number 11 stand.
+- **Open problem, noted and not to be solved yet: too much Energy late.** A winner has about 2,200 Energy unspent in year 60 and about 14,000 in year 90 (before: 1,300 and 7,900; 252 Standard maps against Fierce). Nearly all of the growth comes from the capital's base income. Dearer buildings hardly take it up, because every ring has its Great building by then.
 
 ## Card look test: a world's card that is not cluttered (Brian's kickoff, 2026-12-30)
 Page `card-look.html`. Question: can a world's card answer "what is it", "should I want it" and "can I get it" each in its own place, so that a legendary world reads at a glance on a phone? Not scored yet.
@@ -1591,6 +1593,19 @@ Page `type-look.html`. Question: which typefaces, and which treatment of the let
 - What no longer fits on a phone, forty years into a game: sets 2 and 4 nothing; 3 cuts "59 people", "272/660" and "Granary 2", and the longest card runs a line longer than today; 5 and 6 cut "59 people" by 2 points. The smallest numbers stand at 11 points in all.
 - The game's page itself runs in a frame, so what is shown is the game and not a copy. The films are stills of themselves. *(my call)*
 - Nothing in `src/galaxy4/` changed; rules number 10 stays.
+
+## Open galaxy: the check of raiders on the way (2026-12-31)
+- The game goes round raiders it would lose to, as Brian ordered on 2026-12-25; only the check was out of date. The check was rewritten, nothing in the game changed *(my call)*.
+
+## Two sides goes into the open galaxy (Brian, 2026-12-31)
+- Brian: "2 sides is a clear winner to me. Let's put that in the game." On a laptop two columns, upright tabs, as he saw it. I had picked One strip for a phone; his call stands.
+- It is the card of a world on the map, of a planet of yours and of a rival's planet *(my call)*. The card after a reveal, the capital, a rival's panel and the technologies stay as they are.
+- A planet of yours: the second side is its building, and its people have a tab of their own upright. With a rival: the second side is the chase *(my call)*.
+- A rival you would meet on the way is always named under the button, also one you should beat: pressing the button counts as having been told, and the fight would come as a surprise *(my call)*. Guards you should beat are only in the button ("Fly there and fight").
+- Upright, the tabs stay where they are when the side is changed, so a card for a world on the map can have a little empty room *(my call)*.
+- "Worth to you now" for a Unique is not in the game and is gone from the test page: it said "nothing yet" for Uniques that only count in fights, which was wrong.
+- The old card lives on only in the test page, frozen *(my call)*.
+- Under rules number 11 a replaced planet loses its building: the second side says "Lost with it" and names it *(my call)*. Why a world costs what it costs stands under Details, not on the card *(my call)*.
 
 ## Fights on the 3D stage inside the open galaxy (2026-12-30)
 - **Brian, 2026-12-30:** asked whether the 3D fight should go into the galaxy game as an option, off by default: "Build it into the game".
