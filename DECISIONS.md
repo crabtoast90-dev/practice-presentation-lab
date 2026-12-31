@@ -2349,3 +2349,11 @@ Brian, on the list of lines that promise more than the page shows: "These are gr
 - **Who gains:** whoever has many bonuses. On the planets of Brian's game of 2026-12-31 (year 81, first) the same system would earn 1,464 Prestige a year instead of 860; his of 2026-12-30 (fourth), with few bonuses, 83 instead of 112.
 - **Strength** was fitted anew. The higher number wins 89.6% of test fights; with the retuned elements alone it was 90.1% on games played anew. The check asks for 89% now, not 90% *(my call)*: what is lost lies in fights that are nearly even.
 - **The fight look tests** keep the old rule, because Brian scored those fights.
+
+## No world is named after something it lacks (2026-12-31, rules number 22)
+Brian on the list of kickoff 52: "I'd like us to take a pass at fixing all of these ones that you listed that promise something they lack." He was given a suggestion for each and said "Build all 16".
+- **Other traits, because the film shows it:** Aurelune's Breathing Tide fights as Water and Light (13, as Celestine's); Tarantelle's Dancing Lights as Light and Shadow (11, and 50% beside a Light planet instead of 60%); Coralie's Bright Shallows is Water and strikes 50% harder beside a Light planet; Damson's Night Orchards earns 4 Food, not Science; Dewlight's Soft Morning 5 Food, not 4.5 Energy.
+- **Other words:** Vigil "Polar crown world", Candela "Candle lily world" with Candle Lilies, Solenne "Giant sun world", Auric "Golden plain world", Kelda "Iceberg world", Floe "Ice plate world", Lumen "Deep swell world", Hollowell "Cave garden world", Mirador's trait The Sky Mirror, Aubade "First sun world", Embry "Ember plain world".
+- **Solfa stays as it is** (he said it could): no common world has two elements, and as a rare one it would repeat Cascada.
+- What it costs: Light with Energy goes from 7 worlds to 6 (with Cordelia counted).
+- The older games keep their words and traits *(my call)*. The two fight look tests keep the Aurelune they were scored with (`src/fight-look/rules-then.js`) *(my call)*.
