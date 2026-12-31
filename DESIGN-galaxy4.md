@@ -207,7 +207,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | Trait | Two | Four | Six |
 |---|---|---|---|
 | **Fire** | Burn is 75% stronger | All your Burn is another 50% stronger | When a planet goes dark, all of its Burn passes on |
-| **Ice** | 75% more Armour | Shatters hit 3.5 times as hard | Ice strikes add 2.5% of the Armour on all your planets |
+| **Ice** | 75% more Armour | Shatters hit 3.5 times as hard | Ice strikes add 1.25% of the Armour on all your planets |
 | **Water** | Mending is 75% stronger | Planets you mend turn 40% faster | Mending is another 75% stronger, and planets you mend turn 60% faster |
 | **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times |
 | **Shadow** | Echoes bounce on to the next two enemy planets | Echoes hit at three quarters strength | Echoes bounce on to every enemy planet |
