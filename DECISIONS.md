@@ -2043,6 +2043,18 @@ Brian: "I'm going to go through every single one of these quiet rules here and g
 - **39, every sector the same:** "I think let's remove this. I don't want everything to be the same in every sector." Every sector now has places and lanes of its own. What stays the same for all, so that nobody starts much better *(my call)*: as many places of every kind, the homes evenly round the Heart, the distances of rule 43 and of rare, legendary, camp and beacon places, and a way to the Heart at most about an eighth longer than anybody else's; a map that misses this is drawn again. Strong raiders still come one to a sector. **Measured** (14 maps, each played four times by five equal rivals with other builds): where a home lies explains 2% of the differences in score on the new maps, 13% on the old ones, where every sector was the same. The 2% cannot be told from chance, so no better start shows with the new layouts; it is a small sample, and a small advantage could hide in it.
 - **40, worlds you have met come last:** "useful when the player is first starting out in the game, but I don't think we need to maintain this going forward. [...] Players will have favorite planets and builds that they want to go towards, and making it so that they cannot run into that same one early game 2 times in a row seems detrimental." It now ends for good once you have met 90 of the 142 worlds, about two games *(the 90 is my call)*. Anyone who has met that many already is past it.
 
+**What it did to Fierce** (`scripts/galaxy4-foes.mjs`, a strong computer player, hand 1.4; 120 games on Standard, 60 on Large; shares of 1):
+
+| | Standard, rules 15 | first changes | with the new maps | Large, rules 15 | first changes | with the new maps |
+|---|---|---|---|---|---|---|
+| The strong player wins | 0.35 | 0.38 | 0.47 | 0.40 | 0.43 | 0.50 |
+| Mean place | 1.85 | 1.78 | 1.66 | 1.77 | 1.77 | 1.68 |
+| Fights | 7.02 | 6.72 | 6.37 | 5.30 | 5.28 | 5.52 |
+| Fights lost | 2.95 | 2.77 | 2.58 | 2.90 | 2.62 | 2.17 |
+| A rival takes the Heart | 0.80 | 0.83 | 0.82 | 0.92 | 0.92 | 0.77 |
+
+"First changes" is everything but 25, 39 and 40. The first changes moved nothing beyond chance. With the new maps the strong player wins more often on both sizes: 86 of 180 games together, 66 of 180 by the rules before. That is probably real (chance alone would do it about one time in thirty) and the size of it is uncertain. Nothing was tuned *(my call: he asked for the maps, not for another Fierce; his to decide)*. The nightly run plays 5,000 games on each map and will tell. Measured before Hibernia became rare (main, the same day).
+
 ## Ten films of their own (kickoff 54, 2026-12-31)
 Brian: "Let's make new clips for all 10 of these cases." Four for Cynosure, one for each of six common worlds. No rule, number, rarity, element or globe changed; the rules' number stayed as it was.
 
