@@ -324,8 +324,8 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 ## 14. Prices
 
 - Common world 34, rare 84, legendary 182. Buildings: section 11.
-- **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs 60% of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
-- **Common ones are the cheap way:** after four common worlds a rare one costs 153 Energy, after four legendary ones 451.
+- **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs 50% of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
+- **Common ones are the cheap way:** after four common worlds a rare one costs 141 Energy, after four legendary ones 390.
 - Buildings and the capital's calling grow dearer with nothing.
 - Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
 - If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
