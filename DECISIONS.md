@@ -1347,6 +1347,20 @@ Brian: "I've been meaning to address the rule multiplying health on planets anyw
 
 **Open, his to decide; nothing is proposed:** how long an even fight should last early and late; whether the gap closes from the side of Health (it would have to grow roughly 15 times more than today by the middle years and far more by the end) or from the side of what multiplies damage (which touches his target of thirty times the fighting power); what Food may be worth if people carry it, since people raise Strike as much as Health today; what happens to fights between unequal systems, which are over in a blink without the rule; the guards and raiders of fixed Strength; the Strength number, which the multiplying is what made unreliable. The elements of kickoff 47 change exactly the things that multiply damage, so the measuring for this is done on its result.
 
+### The Health rule stays for now; Ice's share of Armour is made smaller, and still grows with Health (2026-12-30, in the design room)
+Brian, five minutes after the entry above: "Okay, fine, let's just keep the health rule for now, and nerf the ice effect. It should still scale with health, let's just reduce how much. If we removed it entirely, then it would be lying to the player, essentially."
+
+**Decided, replacing the entry above and both notes given to the session of kickoff 47 that evening:**
+- **The multiplying of Health to pace a fight stays for now.** No session to remove it is planned. What it does, measured on his game, stands in the entry above for when he comes back to it.
+- **Armour from Glacier Plates goes on counting as Armour for everything.** Leaving it out of the damage (the design room's reading of "just nerf it") would be "lying to the player".
+- **The effect is made smaller by its numbers:** the share of Armour that goes into strikes.
+
+**What the session of kickoff 47 is told** *(my calls)*: in its new rules the share lives in the six Ice bonus; it starts well below today's (5% of all Armour held a strike, doubled by four Ice and doubled again by Shatter) and is tuned in whole games until six Ice is no better than the other sixes; Glacier Plates itself comes down too if that is needed. No rule, switch or check about the multiplying. It reports the numbers it ended with and how much more the bonus is worth late than early.
+
+**How far the share has to come down in the fight he lost** *(Claude; the same fight from his log, the Health rule as it is, only the share changed)*: at today's share The Ninefold win with 28% of their Health left. At three quarters of it Brian wins with all six planets lit and 35% of his Health left; at half, 65%; at a quarter, 93%; at a tenth he is not scratched. So that fight was a close race, and a plain cut is enough to turn it.
+
+**What a number cannot change, for the record:** as long as Health is multiplied, this share is worth more the later the fight (the multiplier was 1 in year 16 and 107 in year 87 of his game). A share that is right for the late game is small early.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
