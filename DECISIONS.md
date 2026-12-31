@@ -2042,3 +2042,12 @@ Brian: "Let's make new clips for all 10 of these cases." Four for Cynosure, one 
 **Drawn again:** the first heart looked like a volcano, the first door was small with a planet ring in its sky, Kiln's hills looked like brick huts, and Vigil's first crown filled the sky and would have outshone Skadi's rare trait. **Filmed again:** Sunder (its tide line shone like a lamp), Cindral (the storm died away), the river twice (the water stood still; it flowed once the camera did not move and every word was about the water).
 
 **Technical** *(my calls)*: last film of Cynosure eight seconds, like the last film of every rare and legendary world of the thirty, the others five. Sounds are the ones we had. The old films stay where they are: the scored pages and the frozen look tests play them. The audit is a script, `scripts/galaxy4-films.mjs`; a film played by two worlds, or a world without one, fails the check. Its measure was set on the six old second takes (0.80 to 0.93; the nearest strangers reach 0.75; the line is 0.78).
+
+## The map shows what a revealed world earns (kickoff 53, 2026-12-31)
+Brian's order: where the small gold ring stood beside a revealed world, the map shows the sign of what it earns; the ring stays wherever else your system has to go.
+- **Two resources (16 worlds):** both signs, one above the other along the lower right edge. **Cynosure:** all four, two by two, because it is the only world with four and the block itself tells it apart. *(my call)*
+- **At every distance.** A sign is never smaller than 11 points, so it is never left away, also with the whole map in the window and on an upright phone. *(my call)*
+- Each sign stands on a small dark plate, so that its shape reads on any world and any mist. *(my call)*
+- The first time such a sign comes near, the game says once what it means, as it does for the other two marks; the help page and the world's card say it too. *(my call)*
+- Not built, his to decide: buttons for the four resources in the Worlds list, and pressing a resource at the top of the screen to dim every world on the map that does not earn it. *(my suggestion)*
+- No rule changed, the number of the rules stays.

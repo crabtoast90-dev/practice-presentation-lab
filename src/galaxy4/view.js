@@ -18,6 +18,15 @@ export const SIDE = [{ color: '#eef1ff', star: ['#fffdf2', '#ffd98a', '#e08a2a']
 export const look = (s) => SIDE[s.side] ?? RAID, tint = (w) => KINDS[w.kinds[0]]?.color ?? '#b9c4d8';
 const RARE = { common: '#c9cede', rare: '#9fd0e6', legendary: '#f2c572' };
 
+const free0 = (n) => n.world && n.taken < 0 && n.known[0] && n.type !== 'dust', NUMBER = Object.fromEntries(Object.keys(byId).map((id, i) => [id, i]));
+// Where the signs of what a revealed world earns stand (Brian, 2026-12-31): on small dark plates at its lower right, clear of the ring of its element, of the name under it and of the sign of a guard over it. Two stand one above the other along the rim, the four of Cynosure two by two. x, y from the middle of the world; s: the size of a sign, q: the radius of its plate. A sign never gets smaller than 11 pixels, so it is there at every distance.
+const ROW = ['energy', 'food', 'science', 'prestige'];
+export function earnAt(w, u) {
+  const r = (w.rarity === 'legendary' ? 21 : w.rarity === 'rare' ? 17 : 14) * u, s = clamp(14 * u, 11, 18), q = s * .5 + clamp(2.4 * u, 1.8, 3), R = r + 4.2 * u + q * .72, low = Math.min(R * .8, r + 5 - q), L = ROW.filter((k) => w.res.includes(k)), at = (y) => Math.sqrt(R * R - y * y), step = q * 1.9;
+  if (L.length === 1) return { s, q, L: [{ k: L[0], x: at(low), y: low }] };
+  const up = low - step, x = Math.max(at(low), at(up)); return { s, q, L: L.map((k, i) => (L.length === 2 ? { k, x: at(i ? low : up), y: i ? low : up } : { k, x: x + (i % 2) * step, y: i > 1 ? low : up })) };
+}
+
 const HOP = .75; // how much later each bounce of a Shadow strike starts, in flights of a shot
 export class View {
   constructor(canvas) {
@@ -115,10 +124,10 @@ export class View {
     for (const n of N) {
       const seen = n.seen[0], free = n.world && n.taken < 0, known = n.known[0], can = m.aim != null && seen && this.can(n, m), live = seen && (m.pick === n.id || (n.type === 'dust' && z >= 4.2) || (n.heart && n.taken < 0 && (!!n.gate && R.heartHere(G) || !G.heart || !known)) || (n.type === 'beacon' && !n.read?.[0]) || (free && !known && R.canSurvey(G, 0, n.id)));
       if (live) alive.push(n); else if (seen) { if (free && !known) unknown.push(n); if (can) rings.push(n); }
-      const f = !seen ? 0 : live ? -1 - 2 * !!(free && !known) - 4 * !!G.heart : 2 + 4 * !!known + 8 * (n.taken >= 0) + 16 * !!n.done + 32 * on.has(n.id) + 64 * !!(free && known && this.disc(n.world)) + 128 * can + 256 * !!free + 512 * n.type.length + 16384 * (n.type === 'dust') + 32768 * (n.type === 'elite'); if (was[n.id] !== f) { was[n.id] = f; other = true; }
+      const f = !seen ? 0 : live ? -1 - 2 * !!(free && !known) - 4 * !!G.heart : 2 + 4 * !!known + 8 * (n.taken >= 0) + 16 * !!n.done + 32 * on.has(n.id) + 64 * !!(free && known && this.disc(n.world)) + 128 * can + 256 * !!free + 512 * n.type.length + 16384 * (n.type === 'dust') + 32768 * (n.type === 'elite') + 65536 * (free && known ? 1 + (NUMBER[n.world] ?? 0) : 0) /* which world: its picture, its name and the signs of what it earns */; if (was[n.id] !== f) { was[n.id] = f; other = true; }
     }
     if (other) this.others = (this.others ?? 0) + 1; for (const n of unknown.sort((a, b) => (byId[a.world].kinds[0] < byId[b.world].kinds[0] ? -1 : 1))) this.light(n, G); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const u = clamp(this.cam.z / 6.5, .62, 1.5), near = (x, y) => x > -60 && y > -60 && x < this.w + 60 && y < this.h + 60; { const L = N.filter((n) => n.comet && was[n.id] > 1).map((n) => [n, ...this.nodeSpot(n, G)]).filter(([, x, y]) => near(x, y)); if (L.length) this.comets(L, u, pulse); }
-    this.places.lay(`${G.seed}:${this.others}:${this.fonts}:${m.aim}:${m.aim == null ? 0 : Math.floor(G.t * 3)}`, () => { this.signs = new Map(); for (const n of N) if (was[n.id] > 1) { this.node(n, m, pulse, true); this.g.globalAlpha = 1; } else if (was[n.id] < 0) this.still(n, G, u); });
+    this.places.lay(`${G.seed}:${this.others}:${this.fonts}:${m.aim}:${m.aim == null ? 0 : Math.floor(G.t * 3)}`, () => { this.signs = new Map(); for (const n of N) if (was[n.id] > 1) { this.node(n, m, pulse, true); this.g.globalAlpha = 1; } else if (was[n.id] < 0) this.still(n, G, u); for (const n of N) if (was[n.id] > 1 && free0(n)) { const [x, y] = this.nodeSpot(n, G), E = 60 + this.edge; if (x < -E || y < -E || x > this.w + E || y > this.h + E) continue; this.g.globalAlpha = m.aim == null || this.can(n, m) ? 1 : .45; this.earns(n, x, y, u); } this.g.globalAlpha = 1; });
     for (const n of rings) { const [x, y] = this.nodeSpot(n, G); if (near(x, y)) this.may(x, y, u, pulse); } for (const n of alive) { this.node(n, m, pulse); g.globalAlpha = 1; }
   }
   // With the whole map in the window the words beside what pulses are kept with the places; closer by they are drawn with it.
@@ -126,6 +135,9 @@ export class View {
   heartWords(x, y, u, G) { this.label('The Heart', x, y + 32 * u, 15, '#fff', 700); if (!G.heart) this.label(`opens in year ${TIME.heart}`, x, y + 32 * u + 16, 12.5, '#c9cde6', 500); }
   // Which small mark stands beside which place: the page says in words what it means. It goes along with its place, because the place itself is seldom painted again.
   sign(n, who, dx, dy, far) { const v = this; (this.signs ??= new Map()).set(n.id, { who, far, get x() { return v.nodeSpot(n, v.m.G)[0] + dx; }, get y() { return v.nodeSpot(n, v.m.G)[1] + dy; } }); }
+  earns(n, x, y, u) {
+    const { g } = this, { s, q, L } = earnAt(byId[n.world], u); this.sign(n, 'res', L[0].x, L[0].y, false); g.fillStyle = '#0b0d18'; g.strokeStyle = 'rgba(214,222,250,.5)'; g.lineWidth = 1; for (const o of L) { g.beginPath(); g.arc(x + o.x, y + o.y, q, 0, TAU); g.fill(); g.stroke(); this.names?.push([x + o.x - q, y + o.y - q, x + o.x + q, y + o.y + q]); } for (const o of L) drawIcon(g, o.k, x + o.x, y + o.y, s, RES[o.k].color);
+  }
   // The glow of a light nobody has looked at: it adds itself to what lies under it, so it cannot be kept with the rest.
   light(n, G) { const { g } = this, [x, y] = this.nodeSpot(n, G), d = 26 * clamp(this.cam.z / 6.5, .62, 1.5); if (x < -60 || y < -60 || x > this.w + 60 || y > this.h + 60) return; g.globalCompositeOperation = 'lighter'; g.globalAlpha = .9; g.drawImage(this.glow(KINDS[byId[n.world].kinds[0]].color), x - d, y - d, d * 2, d * 2); }
   // Whether what is in hand can do something at a place, and the ring that says so.
@@ -144,7 +156,7 @@ export class View {
       const w = byId[n.world], hot = R.canSurvey(G, 0, n.id);
       if (!n.known[0]) { if (!keeps) { const d = (hot ? 34 + pulse * 10 : 26) * u; g.globalCompositeOperation = 'lighter'; g.globalAlpha = .9; g.drawImage(this.glow(KINDS[w.kinds[0]].color), x - d, y - d, d * 2, d * 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; } if (!far) { g.fillStyle = KINDS[w.kinds[0]].color; g.beginPath(); g.arc(x, y, 10.5 * u, 0, TAU); g.fill(); drawIcon(g, w.kinds[0], x, y, 13 * u, '#0c0e18'); } // only its first element shows: two would tell you it is rare
       else dot('#fff', 2.5); if (hot) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, (20 + pulse * 6) * u, 0, TAU); g.stroke(); if (!far) this.label('Press to reveal', x, y + 38 * u, 14, '#fff', 700); } else mark('probe'); }
-      else { const i = this.disc(w.id), r = (w.rarity === 'legendary' ? 21 : w.rarity === 'rare' ? 17 : 14) * u; if (w.rarity !== 'common') { const d = r * 2.4; g.globalAlpha = .55; g.drawImage(this.glow(RARE[w.rarity]), x - d, y - d, d * 2, d * 2); g.globalAlpha = 1; } if (i) g.drawImage(i, x - r, y - r, r * 2, r * 2); else dot(tint(w), r); const cs = w.kinds.map((k) => KINDS[k].color), a = TAU / cs.length; g.lineWidth = 2.4 * u; cs.forEach((c, j) => { g.strokeStyle = c; g.beginPath(); g.arc(x, y, r + 3 * u, Math.PI / 2 + j * a, Math.PI / 2 + (j + 1) * a); g.stroke(); }); if (!far || w.rarity !== 'common') this.label(w.name, x, y + r + 15, w.rarity === 'common' ? 13 : 16, RARE[w.rarity], 700); if (!far && w.rarity !== 'common') this.label(w.rarity === 'rare' ? 'Rare' : 'Legendary', x, y + r + 31, 12, RARE[w.rarity], 600); mark('sys', r / u + 6, r / u); }
+      else { const i = this.disc(w.id), r = (w.rarity === 'legendary' ? 21 : w.rarity === 'rare' ? 17 : 14) * u; if (w.rarity !== 'common') { const d = r * 2.4; g.globalAlpha = .55; g.drawImage(this.glow(RARE[w.rarity]), x - d, y - d, d * 2, d * 2); g.globalAlpha = 1; } if (i) g.drawImage(i, x - r, y - r, r * 2, r * 2); else dot(tint(w), r); const cs = w.kinds.map((k) => KINDS[k].color), a = TAU / cs.length; g.lineWidth = 2.4 * u; cs.forEach((c, j) => { g.strokeStyle = c; g.beginPath(); g.arc(x, y, r + 3 * u, Math.PI / 2 + j * a, Math.PI / 2 + (j + 1) * a); g.stroke(); }); if (!far || w.rarity !== 'common') this.label(w.name, x, y + r + 15, w.rarity === 'common' ? 13 : 16, RARE[w.rarity], 700); if (!far && w.rarity !== 'common') this.label(w.rarity === 'rare' ? 'Rare' : 'Legendary', x, y + r + 31, 12, RARE[w.rarity], 600); if (!keeps) this.earns(n, x, y, u); /* what is kept gets its signs last, over the worlds beside it */ }
       if (n.guardK && !n.done && (n.known[0] || n.heart)) this.skull(x + 20 * u, y - 16 * u, 6 * u); return; // only legendary worlds are guarded, so on an unknown one the sign would give it away
     }
     if (n.type === 'elite') { this.crownedSkull(x, y, clamp(z / 6.5, .8, 1.5)); if (!far) this.label('Strong raiders', x, y + 38 * u, 14, RARE.legendary, 700); mark('sys', 24, 20); return; }
