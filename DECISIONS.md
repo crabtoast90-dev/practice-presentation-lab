@@ -2318,9 +2318,7 @@ Brian, on the list of lines that promise more than the page shows: "These are gr
 - **Strength** was fitted anew. The higher number wins 89.6% of test fights; with the retuned elements alone it was 90.1% on games played anew. The check asks for 89% now, not 90% *(my call)*: what is lost lies in fights that are nearly even.
 - **The fight look tests** keep the old rule, because Brian scored those fights.
 
-- **Idea, not built, for Brian to decide:** with two Fire planets, every bounce leaves Burn. 3 Fire 3 Shadow would go to 38%, 2 Fire 4 Shadow to 50%, Bellona, Kharon, 4 Shadow to 83%; systems without both elements stay the same.
-
-### No world is named after something it lacks (2026-12-31, rules number 22)
+## No world is named after something it lacks (2026-12-31, rules number 22)
 Brian on the list of kickoff 52: "I'd like us to take a pass at fixing all of these ones that you listed that promise something they lack." He was given a suggestion for each and said "Build all 16".
 - **Other traits, because the film shows it:** Aurelune's Breathing Tide fights as Water and Light (13, as Celestine's); Tarantelle's Dancing Lights as Light and Shadow (11, and 50% beside a Light planet instead of 60%); Coralie's Bright Shallows is Water and strikes 50% harder beside a Light planet; Damson's Night Orchards earns 4 Food, not Science; Dewlight's Soft Morning 5 Food, not 4.5 Energy.
 - **Other words:** Vigil "Polar crown world", Candela "Candle lily world" with Candle Lilies, Solenne "Giant sun world", Auric "Golden plain world", Kelda "Iceberg world", Floe "Ice plate world", Lumen "Deep swell world", Hollowell "Cave garden world", Mirador's trait The Sky Mirror, Aubade "First sun world", Embry "Ember plain world".
