@@ -11,7 +11,7 @@ Kickoff 48, 2026-12-31. Four ways to reveal the same real planets on the open ga
 - Table on the page: `measures.json`, written by `node scripts/reveal-look-check.mjs --write`.
 
 ## The rule that must hold
-Up to 7.2 s, the end of the first film and the moment a common world's card comes, nothing but the element may differ from a common world: same music piece (of the first element alone), same loading wait, same picture. The check plays every world and a common twin of it and compares picture, words and sounds.
+Up to 7.2 s, the end of the first film and the moment a common world's card comes, nothing but the element may differ from a common world: same music piece (of the first element alone), same loading wait, same picture. The check plays a rare and five legendary worlds in each new sequence (three on the laptop, three on the phone) beside a common twin and compares picture, words, sounds and the film's place. A browser without a graphics card sometimes shows a film a frame late, so a difference in the picture alone is played again and counts if it comes back at the same moment, three times out of three.
 
 ## Hooks
 `?seq=today|element|descent|rule`, `&world=phaedra|...|ten`, `?debug` (pictures a second), `?test` with `__reveal.advance(ms)`; pictures of any moments `node scripts/reveal-look-shots.mjs <out.jpg> laptop|phone <sequence> <world> 7.3,8,c0`; `npm run check -- --only=reveal-look` (add `--no-build --device=laptop|phone --part=twin|today|element|descent|rule|live`).
