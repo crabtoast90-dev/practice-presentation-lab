@@ -1,5 +1,16 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## "You earn more" counts for everything you get (kickoff 58, 2026-12-31, rules number 25)
+Built and measured; waiting for Brian's numbers (Prestige runs away, see `DECISIONS.md`, same title) and for a game by him.
+- **Switch:** `EARN` in `data.js`, `?earn=old`, `EARN=old` before a script. Off, the game is the one of rules 24: rule, words, camps of people, prices of buildings and of the capital's levels. Whole games then play out alike (`galaxy4-same.mjs`, both maps).
+- **By the year:** `x.M` (planets) and `hub.M` (capital) in `core.js`: technologies, Arcologies, Applied Theory, the set of the resource (`moreOf`) and the two worlds that raise everything, each multiplied with the others.
+- **At once:** `lift(system, resource)` is the same product; whatever hands something over goes through `get` in `game.js`, never `give`. A new prize that calls `give` breaks the promise of every such line.
+- **The Long Loan** is a quarter of the raised Energy (`loanOf`), and no Prestige line raises it again, as before.
+- **The page** promises with `R.gets` through `paid` and `raisedBy` (`main.js`). A fight tells what the winner got and the loser lost: `pays.lost`, in the log `loses`.
+- **Food at once** is shared evenly by the capital and the planets that shine, as the Food of a year is.
+- **Check:** `scripts/galaxy4-earn-check.mjs`, part `earn` (half a minute a device). **Whole games:** `scripts/galaxy4-earn.mjs`; `--pace` shows how fast worlds and buildings are bought. Prices to turn when the numbers of the lines change: `SITE`, `CALL.cost`.
+- **Every game of `galaxy4-play.mjs`** now also carries `earn` (what that script counts), so a balance run kept with `--keep` can be read with `--files=`.
+
 ## The Heart's reveal waits for its gate, and no moon where it does nothing (kickoff 60, 2026-12-31, rules number 23)
 - **Page only:** `met`, `sealed`, `prospects` in `main.js`. `stats.heart` is `'waits'` from the moment you know the world until its reveal begins, then `'shown'`; missing in a game kept from before, which counts as seen. The news `gateOpen` carries `run`: a question that needs no answer but does something (`nextAsk`). Questions now wait while the map goes quiet before a reveal (`beam`) and during the ceremony (`crown`).
 - **In the rules:** `takesMoon(world, moon)` in `game.js`: not of an element the world has itself, so none on Cynosure (asked by `arrival`, `setMoon`, `unpack` and the page), the news `moonOff`.
