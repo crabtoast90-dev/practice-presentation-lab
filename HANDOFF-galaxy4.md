@@ -11,6 +11,16 @@ Built and measured; waiting for a game by Brian. Words and numbers `DECISIONS.md
 - **Failing on main before this session, not touched:** parts `gone` (three trips), `elite` (the test's own system is too weak for the strong raiders it is meant to beat) and `meet` (trips said to have no safe way round).
 - **Brian's to decide:** the Heart's holder wins about 88% on Standard since this rule.
 
+## The end page is "Your worlds" (2026-12-31, tentative)
+Brian chose version 2 of `end-look.html` for the game until Kelly has said what he thinks. No rule changed.
+- **Where:** `end.js` (`tell` gathers what it says from the finished game, `open` draws it) and `end.css`, opened by `ending` and `result` in `main.js`. All its classes start with `w-`. The look test stays as it was scored.
+- **The page before** is still there: `?end=old`, or `__galaxy.over(true)`. Once the choice is final, take out everything in `result` below the line that names it, `oldEnd`, `over`, the look of `.fin`, `.podium`, `.fsec` and so on in `style.css`, and the comparison in the check.
+- **If version 1 is chosen instead:** `tell` holds every fact it needs; `src/end-look/system.js` and its `stage/` are the drawing.
+- **Portraits** of all worlds: `public/galaxy4/portraits`, by `tools/galaxy4/portraits.mjs`; a new world needs one (without it the small globe of the map stands in, and the check fails if it is on a tested page).
+- **Strength** is measured by the end page itself (`might` in `ending`): the game's own measuring rests while such a page is open.
+- **Check:** `--part=ending` (`scripts/galaxy4-end.mjs`): every fact on three endings, one made up to be as hard on the layout as any, one empty, compared with the page before; five windows; tabs, keys, swipe, turning the phone, the log, Play again.
+- **State:** waiting for Kelly's opinion.
+
 ## Probes, the Heart, comets, clues and words (kickoff 51, 2026-12-31, rules number 17)
 Built and measured; waiting for a game by Brian (fun score). Words `DECISIONS.md` ("One kind of probe, Cynosure without its speed..."), numbers, every changed word and opinions KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/REPORT.md`.
 - **Where:** `PROBE`, `COMET`, `HINT`, `ONES.rush` (the Heart's speed, 0) and `WITS.comet` in `data.js`; what a comet gives `cometGives`, how far a clue may point `inReach`, `spanOf`, `fromHome` in `game.js`; how much rivals want a comet `comet` in `brain.js` (used by `wits.js` too).

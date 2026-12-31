@@ -2190,3 +2190,10 @@ Brian's words and the flights measured before stand above in "Systems fly faster
 - **Years of flight** told anywhere count the years in which systems get faster during that flight. *(my call: everywhere, also in what rivals reckon and for whom you meet on the way)*
 - **What follows for the rivals:** a chase of more than seven years is only begun late, and only for a prize that is worth it (kickoff 36). Fewer chases are that long now: across the map in year 71 is 7 years instead of 11. The rule itself is unchanged. *(my call to leave it)*
 - **A game begun before this** goes on with the speeds of its year.
+
+## The end page of the open galaxy is "Your worlds" (2026-12-31)
+Brian, after seeing `end-look.html`: "I think your system and your worlds both look really awesome. These are huge upgrades on what we had before. I'm going to ask Kelly for his opinion, but let's tentatively put in your worlds as what we have in game."
+- Built into `galaxy-4.html` as he saw it. The page before stays behind `?end=old` until the choice is final. *(my call)*
+- The line under the log button, and the first name it asks for once, come up in a small box when the button is pressed. *(my call)*
+- Your Strength on it is always the measured one; the page before could show the quick estimate. *(my call)*
+- A game that ends without planets or finds has a sentence in their place. *(my call)*
