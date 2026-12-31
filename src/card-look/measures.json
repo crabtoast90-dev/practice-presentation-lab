@@ -2,8 +2,8 @@
  "laptop": {
   "guarded": {
    "today": {
-    "words": 107,
-    "pieces": 30,
+    "words": 113,
+    "pieces": 29,
     "small": 12,
     "scroll": true,
     "tall": 448,
@@ -19,8 +19,8 @@
     }
    },
    "halves": {
-    "words": 80,
-    "pieces": 40,
+    "words": 85,
+    "pieces": 38,
     "small": 14,
     "scroll": false,
     "tall": 437,
@@ -36,13 +36,13 @@
     }
    },
    "strip": {
-    "words": 72,
-    "pieces": 32,
+    "words": 78,
+    "pieces": 31,
     "small": 14,
     "scroll": false,
-    "tall": 493,
+    "tall": 513,
     "wide": 520,
-    "room": 0.28,
+    "room": 0.29,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -53,8 +53,8 @@
     }
    },
    "rows": {
-    "words": 73,
-    "pieces": 30,
+    "words": 74,
+    "pieces": 26,
     "small": 14,
     "scroll": false,
     "tall": 469,
@@ -72,8 +72,8 @@
   },
   "replace": {
    "today": {
-    "words": 111,
-    "pieces": 32,
+    "words": 112,
+    "pieces": 33,
     "small": 12,
     "scroll": true,
     "tall": 448,
@@ -87,8 +87,8 @@
     }
    },
    "halves": {
-    "words": 60,
-    "pieces": 44,
+    "words": 62,
+    "pieces": 46,
     "small": 14,
     "scroll": false,
     "tall": 412,
@@ -102,8 +102,8 @@
     }
    },
    "strip": {
-    "words": 51,
-    "pieces": 35,
+    "words": 52,
+    "pieces": 36,
     "small": 14,
     "scroll": false,
     "tall": 420,
@@ -117,11 +117,11 @@
     }
    },
    "rows": {
-    "words": 56,
-    "pieces": 35,
+    "words": 55,
+    "pieces": 36,
     "small": 14,
     "scroll": false,
-    "tall": 420,
+    "tall": 424,
     "wide": 520,
     "room": 0.24,
     "where": {
@@ -400,8 +400,8 @@
  "phone": {
   "guarded": {
    "today": {
-    "words": 92,
-    "pieces": 28,
+    "words": 98,
+    "pieces": 27,
     "small": 12,
     "scroll": true,
     "tall": 604,
@@ -417,13 +417,13 @@
     }
    },
    "halves": {
-    "words": 61,
+    "words": 68,
     "pieces": 25,
     "small": 14,
     "scroll": false,
-    "tall": 451,
+    "tall": 471,
     "wide": 378,
-    "room": 0.52,
+    "room": 0.54,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -434,13 +434,13 @@
     }
    },
    "strip": {
-    "words": 72,
-    "pieces": 32,
+    "words": 78,
+    "pieces": 31,
     "small": 14,
     "scroll": false,
-    "tall": 510,
+    "tall": 530,
     "wide": 378,
-    "room": 0.59,
+    "room": 0.61,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -451,8 +451,8 @@
     }
    },
    "rows": {
-    "words": 73,
-    "pieces": 30,
+    "words": 74,
+    "pieces": 26,
     "small": 14,
     "scroll": false,
     "tall": 488,
@@ -470,8 +470,8 @@
   },
   "replace": {
    "today": {
-    "words": 120,
-    "pieces": 34,
+    "words": 121,
+    "pieces": 35,
     "small": 12,
     "scroll": true,
     "tall": 604,
@@ -500,8 +500,8 @@
     }
    },
    "strip": {
-    "words": 51,
-    "pieces": 35,
+    "words": 52,
+    "pieces": 36,
     "small": 14,
     "scroll": false,
     "tall": 438,
@@ -515,13 +515,13 @@
     }
    },
    "rows": {
-    "words": 56,
-    "pieces": 35,
+    "words": 55,
+    "pieces": 36,
     "small": 14,
     "scroll": false,
-    "tall": 436,
+    "tall": 440,
     "wide": 378,
-    "room": 0.5,
+    "room": 0.51,
     "where": {
      "earns": 0,
      "fights": 0,
@@ -726,8 +726,8 @@
   },
   "long": {
    "today": {
-    "words": 114,
-    "pieces": 34,
+    "words": 133,
+    "pieces": 37,
     "small": 12,
     "scroll": true,
     "tall": 604,
