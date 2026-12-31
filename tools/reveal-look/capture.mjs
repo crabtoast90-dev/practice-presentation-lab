@@ -1,0 +1,20 @@
+// Takes from the real game, once, everything the reveal look test shows of it: the lettering of each trait, the card after a reveal, and the empty map behind it (laptop and phone). The result is frozen in src/reveal-look/worlds.json, so the test page does not change when the game does.
+//   npx vite --port 5191 &   node tools/reveal-look/capture.mjs http://localhost:5191/ [phone: only the phone's map again]
+import { chromium } from 'playwright-core'; import { writeFileSync } from 'node:fs'; import { execSync } from 'node:child_process';
+import { CAST } from '../../src/reveal-look/data.js';
+const base = process.argv[2] ?? 'http://localhost:5191/', b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), OUT = {};
+for (const [size, opts] of [['laptop', { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 }], ['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
+  if (process.argv[3] && process.argv[3] !== size) continue; const c = await b.newContext(opts), p = await c.newPage(); p.on('pageerror', (e) => console.log('error', e.message)); await p.goto(base + 'galaxy-4.html?test&q=low&go&notips&seed=5&year=20'); await p.waitForFunction(() => window.__galaxy?.ready, null, { timeout: 90000 }); await p.waitForTimeout(1500);
+  if (size === 'laptop') for (const id of CAST) {
+    OUT[id] = await p.evaluate(async (id) => {
+      const g = window.__galaxy, { G, R } = g, me = G.sys[0], $ = (s) => document.querySelector(s), w = g.byId[id]; for (let i = 0; i < 20 && g.state().asking; i++) $('#ask .acts button:last-child').click();
+      window.__spot ??= G.nodes.find((n) => n.world && n.taken < 0 && !n.heart && !n.dust && n.id !== me.at && R.years(G, me, n.id) > 3).id; const n = G.nodes[window.__spot]; for (const m of G.nodes) if (m.world === id) m.world = null; for (const s of G.sys) if (s.rings.some((q) => q?.id === id)) { s.rings = s.rings.map((q) => (q?.id === id ? null : q)); s.dirty = true; }
+      Object.assign(n, { world: id, taken: -1, guardK: 0, done: true }); n.seen[0] = n.known[0] = true; me.energy = 210; g.fresh(me); g.goto(n.id); g.advance(40, 20); g.reveal1(n.id); g.advance(20, 20); $('#skip').click(); g.advance(100, 50); const plate = $('#plate'); const card = [...plate.children].map((e) => e.outerHTML).join(''); const cls = plate.className; $('#plate [data-do=back]').click(); g.advance(60, 20);
+      const stamps = w.traits.map((t, i) => { g.peek(id, i); const s = $('#stamp'); s.querySelectorAll('u[data-to]').forEach((u) => { u.textContent = u.dataset.to; }); return { html: s.innerHTML, r: s.dataset.r, k: s.style.getPropertyValue('--k') }; }); g.reveal(id); $('#skip').click(); $('#plate [data-do=back]')?.click();
+      return JSON.parse(JSON.stringify({ id, name: w.name, rarity: w.rarity, type: w.type, amb: w.amb, lightAt: w.lightAt, map: w.map, globe: w.globe, climate: w.climate, kinds: w.kinds, res: w.res, clips: w.clips, traits: w.traits.map(([a, , t]) => ({ name: a, kind: t.type, rare: !!t.rare })), stamps, card, cls }));
+    }, id); console.log(id, OUT[id].name, OUT[id].card.length);
+  }
+  await p.evaluate((cast) => { const g = window.__galaxy, { G } = g; for (const m of G.nodes) if (cast.includes(m.world) && m.taken < 0) m.world = null; for (let i = 0; i < 20 && g.state().asking; i++) document.querySelector('#ask .acts button:last-child').click(); dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); const me = G.sys[0]; g.view.cam.x = me.x; g.view.cam.y = me.y; g.advance(120, 40); const s = document.createElement('style'); s.textContent = '#ui, #cv { visibility: hidden !important; }'; document.head.append(s); }, CAST); await p.waitForTimeout(500);
+  const f = `/tmp/map-${size}.png`; await p.screenshot({ path: f }); execSync(`ffmpeg -v error -y -i ${f} -quality 82 public/reveal-look/map-${size}.webp`); await c.close();
+}
+if (!process.argv[3]) writeFileSync('src/reveal-look/worlds.json', JSON.stringify(OUT)); await b.close();

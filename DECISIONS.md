@@ -1693,6 +1693,20 @@ Brian's words and his rules stand above in "The capital's base income and the st
 - **Games kept from before** go on without them. *(my call)*
 - **Measured again after kickoff 43's prices, before kickoff 47's fights:** 69% (Standard) and 77% (Large) are beaten by systems that are not leading, so nothing was retuned. Kickoff 47 measures them on its fights.
 
+## Reveal look test: the sequence around the films (kickoff 48, 2026-12-31)
+Page `reveal-look.html`. Question: is there a better sequence around the reveal films than the first pass (one drum, one fade, for every world and every trait), without giving a world's rarity away before its first film ends? Not scored yet.
+- **Found: today's sequence breaks Brian's suspense rule in two ways.** ("I don't want players to know if it's a rare legendary planet until the first reveal continues going into the second one.")
+  - 22 of the 55 rare and legendary worlds have two elements, and no common world has. A world of two elements has opening music of its own, so its first note says that it is not common.
+  - For every rare and legendary world the first film runs on past 7.2 s, where a common world's card comes, and the second film starts only at 12.0 s. For those 4.8 s the player already knows.
+  - Smaller: the start waits until all films of a world have loaded, so a rare world can take longer to begin.
+- **The three new ones** open with the music of the first element alone, wait only for the first film, and start the second film at 7.2 s, exactly where a common card would come. Up to there they are today's sequence, and a common world is today's in all of them. *(my call)*
+- **The element** (the world itself does the revealing): fire burns the picture through, ice frosts it over and shatters, water floods it, light glares, shadow closes. What decides: the element. **The descent** (one journey without a break): the film shrinks to an opening on the planet and the camera dives into the next place. What decides: how rare, which is how deep. **The rule** (what a unique planet does is the shock): black, its rule in four phrases, then through its name into the film. What decides: what the trait does. *(my call)*
+- **Rare worlds are told in 14.4 s instead of 19.2, legendary ones in 21.6 or 24 instead of 26.4.** The time comes out of the wait between films, not out of the films' landings. *(my call)*
+- **The picture follows the music's clock in all of them**, as today. *(my call)*
+- **Lettering:** Newsreader with Source Sans 3 throughout; Lit by the world for the element, Title card for the descent, Clean edge for the rule. *(my call)* Brian has since put Clean edge in the game, with Lit by the world for legendary worlds; whichever sequence goes in follows that.
+- **The session's pick: The element for every world, with the third film of a legendary taken from The rule.** *(my call, theirs to decide)*
+- **Bought sound:** not bought. Worth it for one thing, the landing of a legendary's third film, one for each element. *(my call)*
+
 ## The elements reworked, built and measured (kickoff 47, 2026-12-31)
 Brian's words and his rules stand above ("The five elements, Brian's review", "The elements, second round", "The elements, third round"). Built as rules number 13; the numbers and a full report: KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`. **Open for Brian:** a fun score, whether the freeze stays, what to do about Light and Water, and whether Fire four should ramp more.
 
@@ -1700,7 +1714,7 @@ Brian while it was built, all on Light and Water: "I'm a little worried with the
 
 - **What a bounce carries:** it is the same strike, only weaker. A Charge, its Burn and a shatter go along. It counts as no strike of its own: it uses up no second Charge, does not move the count to the next shatter and does not make a growing planet grow. *(my call)*
 - **Strikes that hit every planet** bounce as well when the planet is a Shadow planet. *(my call)*
-- **Share of a Fire hit left as Burn: 110%,** up from 55% and not down. Three quarters of all Burn used to be left on by the old four, which gave Burn to every planet; without it Fire had to carry its own. *(my call)*
+- **Share of a Fire hit left as Burn: 110%,** up from 55% and not down. The old four gave Burn to every planet; without it Fire's own planets have to leave more. *(my call)*
 - **Four Ice shatters 3.5 times as hard,** not three; **six Ice** adds 2.5% of the Armour, not 5: at 5% six Ice won 42 points more often than its share. *(my call)*
 - **Mending is 1.1 times a strike, not 1.7,** because the speed that comes with it is worth as much as the healing taken away; **Armour 0.85 times, not 1.25.** *(my call)*
 - **Basic strikes** of Fire, Ice, Water and Shadow are higher (125, 135, 120, 160%); Light's is untouched. *(my call)*

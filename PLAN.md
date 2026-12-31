@@ -467,6 +467,13 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] The chosen lettering is in the game
 - [ ] Brian looks at it in the game, on his phone too
 
+## Reveal look test of the open galaxy (`reveal-look.html`, 2026-12-31)
+- [x] Today's reveal and three new sequences on the same seven worlds and ten commons in a row, laptop and phone, with sound and a table of measures
+- [x] The check fails if a sequence gives the rarity away before the end of the first film
+- [ ] Brian and Kelly score the look of each sequence, sound on
+- [ ] Pictures a second on a real phone (`?debug`), above all The descent
+- [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
+
 ## Open galaxy 4, the elements reworked (Brian's kickoff 47, 2026-12-31)
 - [x] Fire's Burn passes on, Shadow's strikes bounce on, every fourth Ice strike shatters and freezes, Water quickens what it mends; Light untouched; each of the four and the freeze behind a switch of its own (rules number 13)
 - [x] Sets, technologies, legendary rules, words, Strength, rivals, documents; each new thing to be seen on the map and on the 3D stage
