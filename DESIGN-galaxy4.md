@@ -524,7 +524,7 @@ There are 220 films, and no two worlds play the same one (Brian, 2026-12-31: "Le
 - **Keys:** Space stops and starts, F changes the speed, 1 and 2 show a probe, 3 picks up your system, Shift queues, L opens the log, Escape puts things down. A right click sends the system.
 - **On a phone:** taps and drags do everything; the board fits the width, set counters have a row of their own, and long panels scroll.
 
-**The ending:** who won and by how much, a podium, a graph of everybody's Prestige with up to six numbered turning points, where your own Prestige came from, your final system, your greatest finds and a few totals.
+**The ending:** five chapters side by side over the films of your own worlds: who won and by how much, your six planets and the standing; a graph of everybody's Prestige with up to six numbered turning points; your final system; your greatest finds and what they earned; a few totals.
 
 ## 25. Sound and music
 
