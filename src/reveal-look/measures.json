@@ -7,10 +7,16 @@
    "7.2 s",
    "7.2 s",
    "7.2 s",
+   "7.2 s",
+   "7.2 s",
+   "7.2 s",
    "7.2 s"
   ],
   [
    "Rare world",
+   "19.2 s, on a press",
+   "19.2 s, on a press",
+   "19.2 s, on a press",
    "19.2 s, on a press",
    "20.4 s, on a press",
    "25.2 s, on a press",
@@ -21,6 +27,9 @@
   [
    "Legendary world",
    "26.4 s, on a press",
+   "31.2 s, on a press",
+   "31.2 s, on a press",
+   "31.2 s, on a press",
    "32.4 s, on a press",
    "40.8 s, on a press",
    "21.6 s, on a press",
@@ -30,6 +39,9 @@
   [
    "Earliest moment a watcher can tell that it is not common",
    "0 s for the 22 rare and legendary worlds of two elements, by their own music. 7.2 s for the rest: the first film runs on where a common card would come",
+   "7.2 s: the first trait is named and the film runs on",
+   "7.2 s, the same",
+   "7.2 s, the same",
    "7.2 s: the first film simply runs on",
    "7.2 s, the same",
    "7.2 s: the second film begins where a common card would come",
@@ -39,6 +51,9 @@
   [
    "Earliest moment a watcher can tell rare from legendary",
    "16.3 s: only the last trait gets the held breath and the dark",
+   "20.4 s: the camera leaves for a third place",
+   "20.4 s, the same",
+   "20.4 s, the same",
    "21.6 s: the camera leaves for a third place",
    "27.6 s: the camera leaves for a third place",
    "12 s, at the second landing: the sound goes on differently, and the element starts to creep in",
@@ -48,6 +63,9 @@
   [
    "A film alone on the screen before its words",
    "4.8 s, the last 4.3 s and half a second of dark",
+   "2.4 s, 3.6 s and 4.8 s, not counting the 1.8 s in which the second and third open",
+   "The same",
+   "The same",
    "3.6 s, 3.6 s and 4.8 s, not counting the 1.6 s in which the second and third open",
    "4.8 s, 4.8 s and 6 s, not counting the 2.3 s in which the second and third open",
    "2.4 s and 1.8 s; the third none, picture and words come together",
@@ -57,6 +75,9 @@
   [
    "How the picture changes",
    "1 way, one film melting into the next, and one flash",
+   "1 journey, the second time through the night; darker under the drums",
+   "The same journey; the picture brightens with the music",
+   "The same journey; the picture goes dark and returns",
    "1 journey, the second time through the night, and light at the landing in 2 strengths",
    "1 journey, the second time through the night",
    "5 elements, each in a small and a large form: 10",
@@ -66,6 +87,9 @@
   [
    "Sounds of its own",
    "Music for 16 combinations of elements",
+   "5 keys with 3 parts each: 15",
+   "5 keys with 3 parts each: 15",
+   "5 keys with 3 parts each: 15",
    "5 elements with 3 parts each: 15",
    "5 keys with 3 parts each: 15",
    "5 elements with 3 parts each: 15",
@@ -75,6 +99,9 @@
   [
    "What decides which one plays",
    "The elements, for the music alone",
+   "How rare the world is",
+   "How rare the world is",
+   "How rare the world is",
    "How rare the world is; the landing sounds like its element",
    "How rare the world is",
    "The element of the world",
@@ -86,6 +113,9 @@
    "Two films, no canvas",
    "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
    "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
+   "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
+   "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
+   "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
    "1 thing drawn, next to no triangles, screen painted 1.0 times. Limits: 60 things, 140 thousand, 8 times",
    "30 things drawn, 49 thousand triangles, screen painted 5.8 times. Limits: 60 things, 140 thousand, 8 times",
    "1 thing drawn, next to no triangles, screen painted 1.0 times. Limits: 60 things, 140 thousand, 8 times"
@@ -93,6 +123,9 @@
   [
    "Added sound, if the game had it for every world",
    "18.0 MB there now",
+   "+4.0 MB, and 15.1 MB of today’s no longer needed",
+   "+4.0 MB, and 15.1 MB of today’s no longer needed",
+   "+4.0 MB, and 15.1 MB of today’s no longer needed",
    "+4.0 MB, and 15.1 MB of today’s no longer needed",
    "+4.8 MB, and 15.1 MB of today’s no longer needed",
    "+3.1 MB, and 15.1 MB of today’s no longer needed",
@@ -104,6 +137,9 @@
    "None",
    "None, the planet is already there",
    "None, the planet is already there",
+   "None, the planet is already there",
+   "None, the planet is already there",
+   "None, the planet is already there",
    "None, all drawn as it runs",
    "None, the planet is already there",
    "None"
@@ -113,6 +149,9 @@
  "card": {
   "common": {
    "today": 7.2,
+   "roll": 7.2,
+   "swell": 7.2,
+   "hush": 7.2,
    "grand": 7.2,
    "calm": 7.2,
    "element": 7.2,
@@ -121,6 +160,9 @@
   },
   "rare": {
    "today": 19.2,
+   "roll": 19.2,
+   "swell": 19.2,
+   "hush": 19.2,
    "grand": 20.4,
    "calm": 25.2,
    "element": 14.4,
@@ -129,6 +171,9 @@
   },
   "legendary": {
    "today": 26.4,
+   "roll": 31.2,
+   "swell": 31.2,
+   "hush": 31.2,
    "grand": 32.4,
    "calm": 40.8,
    "element": 21.6,
@@ -138,6 +183,21 @@
  },
  "budget": {
   "phone": {
+   "roll": {
+    "calls": 32,
+    "tris": 53009,
+    "area": 6.793620123951877
+   },
+   "swell": {
+    "calls": 32,
+    "tris": 53009,
+    "area": 6.793620123951877
+   },
+   "hush": {
+    "calls": 32,
+    "tris": 53009,
+    "area": 6.793620123951877
+   },
    "grand": {
     "calls": 32,
     "tris": 53009,

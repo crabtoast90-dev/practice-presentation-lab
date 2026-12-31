@@ -27,7 +27,12 @@ export function calm(o) {
   const start = (i) => { F[i] ??= lasting(o, i, WORDS[i]); return F[i]; };
   // The moment of a rare or unique trait (only with P.lift): the picture darkens and draws closer while the music climbs, then its own bright places throw their light outwards and it settles back. How it stands at t.
   const lift = (t) => { const s = {}; if (!P.lift || still) return s; for (let j = 1; j < n; j++) { const k = P.lift[j], h = WORDS[j], d = t - h; if (d < -2.4 || (j < n - 1 && t > THERE[j])) continue; const wait = d < 0 ? ss(-2.2, -.15, d) : 0, go = d < 0 ? 0 : Math.min(1, d / .1) * Math.exp(-Math.max(0, d - .1) * 1.15); s.uDim = 1 - .62 * k * (d < 0 ? wait : Math.max(0, 1 - d / .1)); s.uZa = s.uZb = 1 + .07 * k * (d < 0 ? wait : Math.exp(-d * 1.1)); s.uPow = k * go; s.uWave = d < 0 ? -1 : d * .85; s.uTint = j > 1 ? [1, .86, .58] : [.84, .93, 1]; } return s; };
-  const say = (i) => once('say' + i, () => { if (R.zero != null) R.dropErr = Math.max(R.dropErr ?? 0, Math.abs(o.sound.ctx.currentTime - R.zero - WORDS[i])); o.stamp(c[i].c.trait, !!P.lift && i > 1); if (P.lift && i && navigator.vibrate) navigator.vibrate(i > 1 ? [60, 40, 120] : 40); });
+  // The quieter ways (P.mood): nothing bursts, the picture only breathes with the music. roll: it darkens a little under the drums and clears as the name fades in. swell: it brightens with the strings and settles again. hush: it goes dark, the name comes first, then the picture returns round it.
+  const breathe = (t) => { const s = {}; if (!P.mood || still) return s; for (let j = 1; j < n; j++) { const k = P.soft[j], d = t - WORDS[j]; if (d < -3.4 || (j < n - 1 && t > THERE[j])) continue; const in_ = (a) => ss(-a, 0, d), out_ = (a, b) => 1 - ss(a, b, d);
+    if (P.mood === 'roll') { s.uDim = 1 - .34 * k * (d < 0 ? in_(2.8) : out_(0, 1.8)); s.uZa = s.uZb = 1 + .035 * k * (d < 0 ? in_(3.2) : out_(0, 4)); }
+    if (P.mood === 'swell') { s.uPow = .3 * k * (d < 0 ? in_(2.6) : out_(.2, 3.2)); s.uWave = -9; s.uTint = j > 1 ? [1, .9, .7] : [.9, .96, 1]; s.uZa = s.uZb = 1 + .03 * k * (d < 0 ? in_(3.2) : out_(0, 4)); }
+    if (P.mood === 'hush') s.uDim = 1 - .8 * k * (d < 0 ? in_(2.4) : out_(1.1, 3.4)); } return s; };
+  const say = (i) => once('say' + i, () => { if (R.zero != null) R.dropErr = Math.max(R.dropErr ?? 0, Math.abs(o.sound.ctx.currentTime - R.zero - WORDS[i])); o.stamp(c[i].c.trait, !!(P.lift || P.mood) && i > 1); if (P.lift && i && navigator.vibrate) navigator.vibrate(i > 1 ? [60, 40, 120] : 40); });
   // k: 0 the place is a soft patch on the planet, 1 we are in it.
   const view = (i, k, set = {}) => { const [x, y] = seen(i), w = Math.min(1, k * 1.15); start(i).draw({ uCe: [lerp(x, .5, w * w), lerp(y, .5, w * w)], uR: lerp(0, cover, k), uSc: lerp(1.14, 1, ss(0, 1, k)), uFade: ss(0, .22, k), uFa: 1, uT: R.t, ...set }); };
   const full = (j, t) => (j ? 1 : ss(P.turn, P.turn + 3, t)); // on an upright phone the first film grows from the page's layout to the whole screen
@@ -42,12 +47,12 @@ export function calm(o) {
     },
     step(t) {
       const i = P.third && t >= LEAVE[1] ? (t < THERE[1] - OPEN ? 1.5 : 2) : t >= LEAVE[0] ? (t < THERE[0] - OPEN ? .5 : 1) : 0; whole = true; film.c.style.opacity = '';
-      for (let j = 0; j < n; j++) { if (t >= WORDS[j]) say(j); if (j < n - 1 && t >= LEAVE[j] - .7) once('off' + j, () => { $('#stamp').className = ''; }); if (j && t >= THERE[j - 1] - OPEN) once('nature' + j, () => { F[j - 1].stop(); start(j); o.nature(j); }); }
+      for (let j = 0; j < n; j++) { if (t >= WORDS[j]) say(j); if (j < n - 1 && t >= LEAVE[j] - (P.mood ? .3 : .7)) once('off' + j, () => { $('#stamp').className = ''; }); if (j && t >= THERE[j - 1] - OPEN) once('nature' + j, () => { F[j - 1].stop(); start(j); o.nature(j); }); }
       // With less movement asked for, a film melts into the next and the camera stays where it is.
       if (still) { const j = Math.ceil(i), a = j ? ss(THERE[j - 1] - 1.6, THERE[j - 1], t) : 1; if (j && a < 1) { if (F[j - 1]) { whole = true; start(i % 1 ? j - 1 : j).draw({ uR: 9, uCe: [.5, .5], uSc: 1, uFa: 1, uFade: i % 1 ? 1 : 1, uDim: i % 1 ? 1 - ss(LEAVE[j - 1], LEAVE[j - 1] + 1, t) : a }); } return; } return start(j).draw({ uR: 9, uCe: [.5, .5], uSc: 1, uFa: full(j, t) }); }
       const j = Math.floor(i), leaving = i % 1 > 0, k = leaving ? 1 - ss(LEAVE[j], LEAVE[j] + CLOSE, t) : j ? ss(THERE[j - 1] - OPEN, THERE[j - 1], t) : 1;
       if (k <= .001) { whole = false; film.c.style.opacity = 0; return; } if (k < .999) { whole = false; return view(j, k); }
-      start(j).draw({ uR: 9, uCe: [.5, .5], uSc: 1, uFa: full(j, t), ...lift(t) });
+      start(j).draw({ uR: 9, uCe: [.5, .5], uSc: 1, uFa: full(j, t), ...lift(t), ...breathe(t) });
     },
     // The film goes back into the planet, which hangs beside its card.
     end(skipped) { whole = false; $('#film').className = 'on own'; if (skipped || still) { film.c.hidden = true; $('#film').className = ''; F.forEach((f) => f?.stop()); return; } out = 0; },
