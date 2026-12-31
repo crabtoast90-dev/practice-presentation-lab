@@ -1,0 +1,16 @@
+/* What the three new versions share: the game's typefaces (Nature film), its colours, and the two buttons. */
+@font-face { font-family: Names; src: url('/end-look/fonts/names.woff2') format('woff2'); font-weight: 500 600; size-adjust: 110%; font-display: block; }
+@font-face { font-family: Text; src: url('/end-look/fonts/text.woff2') format('woff2'); font-weight: 400 800; size-adjust: 107%; font-display: block; }
+:root { --ink: #f1ecdf; --soft: #b6bccb; --line: #f1ecdf2e; --gold: #f4cf84; --rare: #a9e0f2; --legend: #f8cd78; --deep: #04060d; --pad: clamp(18px, 5vw, 64px); color-scheme: dark; }
+* { box-sizing: border-box; } body { margin: 0; color: var(--ink); font: 400 17px/1.4 Text, system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; font-variant-numeric: lining-nums; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; } ol, ul { list-style: none; } h1, h2, h3 { font-family: Names, Georgia, serif; font-weight: 500; letter-spacing: -.012em; line-height: 1.04; text-wrap: balance; }
+em { font-style: normal; } button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.sg { display: inline-flex; width: 1em; height: 1em; vertical-align: -.12em; } .sg svg { width: 100%; height: 100%; } .num { font-family: Names, Georgia, serif; letter-spacing: -.01em; }
+.legendary { --r: var(--legend); } .rare { --r: var(--rare); } .common { --r: #c9cfdb; }
+/* Play again: an engraved plate with cut corners that light passes over; the log beside it, quieter. */
+.acts { display: flex; gap: 12px; align-items: stretch; } .acts button { min-height: 52px; white-space: nowrap; }
+.go { --cut: 11px; position: relative; padding: 0 26px; font: 600 18px/1 Text, sans-serif; color: #17120a; background: linear-gradient(180deg, #fff3d3, #f0cc84 52%, #d9a850); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); overflow: hidden; }
+.go::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, #fff0 40%, #ffffffb0 50%, #fff0 60%) 120% 0 / 260% 100% no-repeat; animation: pass 7s 1.5s ease-in-out infinite; } @keyframes pass { 0% { background-position: 120% 0; } 22%, 100% { background-position: -60% 0; } } .go:hover { filter: brightness(1.08); } .go:active { transform: translateY(1px); }
+.log { padding: 0 18px; font-weight: 500; font-size: 16px; color: var(--ink); background: linear-gradient(180deg, #ffffff14, #ffffff08); box-shadow: inset 0 0 0 1px #f1ecdf40; clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); } .log:hover { background: #ffffff22; }
+#say { position: fixed; z-index: 50; left: 50%; bottom: 22px; translate: -50% 20px; max-width: min(480px, 90vw); width: max-content; padding: 12px 18px; background: #0b0f1af5; box-shadow: 0 0 0 1px var(--line), 0 10px 40px #000a; opacity: 0; pointer-events: none; transition: .25s; } #say.on { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; } }

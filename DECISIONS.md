@@ -2164,3 +2164,14 @@ The sixes swing too much in so few games to be read one by one; the 5,000 games 
 
 **Cordelia, a new legendary world, Water and Light** *(name, idea and traits are my call, his to change)*: "Living pulse world", black broken land mended with seams of gold in a deep blue sea. Earns 6.5 Energy ("The Beating Sea"); fights as Water and Light ("The Ring of Light"); Unique, "The Mending Shore": every planet you mend is also charged. Measured in trial fights in the place of one planet of 36 systems, she is about as good as Celestine (41% against 42% of fights won) and does not run away with four Light or several Water planets. **She is not in the game yet:** a legendary world needs three films of her own, which cost about $1 (at most $2), and that is his to allow *(my call to keep her out until then: he had just asked which worlds share their films)*.
 - The check of the game's log allows a Strength to differ by 2.5% between browser and Node, one trial fight tipping over; found at rules 15 as well. *(my call)*
+
+## End screen look test of the open galaxy: three new screens beside today's (2026-12-31, kickoff 57)
+Page `end-look.html`, the game is not touched. What Brian did not say and I decided, all *(my call)*:
+- **The planets on the first screen are always yours**, also when a rival won. Today's screen then shows the winner's, without names. He asked for "the score and your planets".
+- **Three versions that differ in kind:** the 3D stage in one scroll; the worlds' films in five chapters without scrolling; the ninety years as light with the rest folded.
+- **Merged:** What you carried, Where your Prestige came from and Your greatest finds list the same worlds up to three times. Version 1 says each world once with all of it; version 2 joins finds and what they earned; version 3 keeps today's sections.
+- **All three keep the game's typefaces**; none uses the Two sides card: six cards with their traits would be more than today's screen says.
+- **The phone shows what the laptop shows** (set counts, home, front, rarity), which today's phone screen hides.
+- Endings: no log has a close second place, so the closest finish is one he won; the hardest case is made up from his fourth place of December 30.
+- Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
+- To build into the game I would take version 1, with the trails of version 3 in place of its chart.
