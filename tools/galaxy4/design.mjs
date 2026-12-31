@@ -5,7 +5,7 @@ import { TECHS } from '../../src/galaxy4/tech.js';
 import { FIRE, ICE, LIGHT, SHADOW, WATER } from '../../src/galaxy4/elements.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
-const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HEAR, HULL, TECH, TRAVEL, PROBE, HINT, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HEAR, HULL, TECH, TRAVEL, FASTER, PROBE, HINT, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
@@ -295,6 +295,7 @@ Probes are fast, free and cannot be lost. They look; they take nothing, catch no
 
 - All five systems can be seen on the map at all times.
 - Your system flies along the lanes, at once when told, several stops in a row if you like. Passing a moon, a wreck or a comet is enough to take it.
+- **Every system flies faster as the game goes on,** yours and the rivals' alike: ${pc(FASTER.more)} faster from year ${FASTER.from}, and another ${pc(FASTER.more)} of the plain speed from each of the years ${Array.from({ length: FASTER.most - 1 }, (_, k) => FASTER.from + (k + 1) * FASTER.every).join(', ')}. Star Drive multiplies on top. Raiders (${RAID.speed} units a year) and probes keep their speed. The page says so at each step.
 - It flies **straight through raiders it would beat** in a trial fight and goes round those it would lose to. A detour of more than a year is announced.
 - **Chasing** a rival or a band of raiders: your system works out where to meet them and follows every change of their way. Within ${FIGHT.gain} places of them, counted along the lanes, it flies ${pc(FIGHT.chase - 1)} faster than the quicker of the two; farther off it flies at its ordinary speed. Whoever is between two places counts as standing at the end of its lane that is nearer to the other. Before you begin, the card says when you gain and how long it should take if they hold their course.
 - **A chase ends** when you catch them, call it off or fly elsewhere, when they may no longer be fought, or when you lose a fight. Beating somebody else on the way does not end it. Whenever it ends without the fight, the game says why.
@@ -430,7 +431,7 @@ There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} film
 - **Keys:** Space stops and starts, F changes the speed, 1 and 2 show a probe, 3 picks up your system, Shift queues, L opens the log, Escape puts things down. A right click sends the system.
 - **On a phone:** taps and drags do everything; the board fits the width, set counters have a row of their own, and long panels scroll.
 
-**The ending:** who won and by how much, a podium, a graph of everybody's Prestige with up to six numbered turning points, where your own Prestige came from, your final system, your greatest finds and a few totals.
+**The ending:** five chapters side by side over the films of your own worlds: who won and by how much, your six planets and the standing; a graph of everybody's Prestige with up to six numbered turning points; your final system; your greatest finds and what they earned; a few totals.
 
 ## 25. Sound and music
 

@@ -2146,7 +2146,12 @@ Brian's order: where the small gold ring stood beside a revealed world, the map 
 - **At every distance.** A sign is never smaller than 11 points, so it is never left away, also with the whole map in the window and on an upright phone. *(my call)*
 - Each sign stands on a small dark plate, so that its shape reads on any world and any mist. *(my call)*
 - The first time such a sign comes near, the game says once what it means, as it does for the other two marks; the help page and the world's card say it too. *(my call)*
-- Not built, his to decide: buttons for the four resources in the Worlds list, and pressing a resource at the top of the screen to dim every world on the map that does not earn it. *(my suggestion)*
+- Suggested by the session: buttons for the four resources in the Worlds list, and pressing a resource at the top of the screen to dim every world on the map that does not earn it. Brian: "Build both". Both are in, the same day:
+  - The Worlds list has four resource buttons beside the elements; what is pressed counts together (Science and Ice).
+  - A press on a resource at the top dims the revealed free worlds that do not earn it, to a fifth. A second press, Escape or the cross in the bar ends it. The years do not stop. *(my call)*
+  - The bar that opens with it says how many of the free worlds fit, and adds a second resource or an element. *(my call)*
+  - That press used to open the page about the resource; the page is now behind Details in the bar, and a mouse resting on the resource still shows where it comes from. While a new technology waits, a press on Science chooses the technology, as before. *(my call)*
+  - Lights nobody has revealed stay bright, because what they earn is not known. Systems, raiders and other places stay bright too. *(my call)*
 - No rule changed, the number of the rules stays.
 
 ## One kind of probe, Cynosure without its speed, comets for systems, clues within 70%, words that say what is raised (kickoff 51, 2026-12-31, rules number 17)
@@ -2207,3 +2212,20 @@ Page `end-look.html`, the game is not touched. What Brian did not say and I deci
 - Endings: no log has a close second place, so the closest finish is one he won; the hardest case is made up from his fourth place of December 30.
 - Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
 - To build into the game I would take version 1, with the trails of version 3 in place of its chart.
+
+## Systems fly faster from year 50 (kickoff 56, 2026-12-31, rules number 19)
+Brian's words and the flights measured before stand above in "Systems fly faster as the game goes on, from year 50". Tables: KellyNToast1 `prototypes/2026-12-31-open-galaxy-faster-with-the-years/REPORT.md`.
+- **The rule as he gave it:** every system, his and the rivals', flies 1.2, 1.4, 1.6 and 1.8 times its plain speed from years 50, 60, 70 and 80, on both maps. Star Drive multiplies on top. Raiders and probes keep their speed.
+- **What it does** (220 maps, each played with and without it, against Fierce): three of five strong raiders are beaten instead of two and a half (Standard 3.4, before 2.8; Large 3.1, before 2.4); a system that comes back from a corner has 1.2 fights in the next ten years on Standard (0.8) and 0.9 on Large (0.5); about a fifth more fights between systems after year 50, nearly all of the gain after year 80.
+- **What it does besides:** whoever holds the Heart wins 88% on Standard (55% before; his target is about 80%) and 76% on Large (57%). The leader of year 60 wins 28% and 36%, before 36% and 39% (target about 50%; the change is within chance). Found on 70 maps, then found again on 50 others. Measured before the elements were retuned; the balance run on the final rules says the same.
+- **The page says it** *(my wording)*: "Every system now flies 20% faster.", then "Every system now flies 40% (60%, 80%) faster than at the start." How to play: "Systems get faster. From year 50 every system, yours and the rivals', flies 20% faster, and another 20% in each of the years 60, 70 and 80. Raiders and probes keep their speed." The line waits until nothing else asks for him. *(my call)*
+- **Years of flight** told anywhere count the years in which systems get faster during that flight. *(my call: everywhere, also in what rivals reckon and for whom you meet on the way)*
+- **What follows for the rivals:** a chase of more than seven years is only begun late, and only for a prize that is worth it (kickoff 36). Fewer chases are that long now: across the map in year 71 is 7 years instead of 11. The rule itself is unchanged. *(my call to leave it)*
+- **A game begun before this** goes on with the speeds of its year.
+
+## The end page of the open galaxy is "Your worlds" (2026-12-31)
+Brian, after seeing `end-look.html`: "I think your system and your worlds both look really awesome. These are huge upgrades on what we had before. I'm going to ask Kelly for his opinion, but let's tentatively put in your worlds as what we have in game."
+- Built into `galaxy-4.html` as he saw it. The page before stays behind `?end=old` until the choice is final. *(my call)*
+- The line under the log button, and the first name it asks for once, come up in a small box when the button is pressed. *(my call)*
+- Your Strength on it is always the measured one; the page before could show the quick estimate. *(my call)*
+- A game that ends without planets or finds has a sentence in their place. *(my call)*
