@@ -80,7 +80,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 |---|---|
 | Before the start | Choose how hard the rivals are, and the first of your planets out of three common worlds of different elements and resources |
 | 0 | One planet, one person in it and one in the capital, 36 Energy, 2 probes that explore by themselves. You see everything within two jumps |
-| 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
+| 2 to 4, 14 to 18, 28 to 33 | A rumour of a legendary world, if one is left that you know nothing of |
 | 4, then every 6 years | One band of raiders leaves a camp in each sector (these times are Standard's; Large in section 15) |
 | 9 on | Comets, a new one every 1.7 years |
 | 22 | Your capital can take its calling |
@@ -353,14 +353,14 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | Units across | 306 | 338 |
 | How far a system flies in a year | 14 | 14 |
 
-What makes the map fair holds on both: five equal sectors, two different common worlds beside each home, rare worlds at least two jumps from a home, the legendary worlds of a sector at least four. On Large that also goes for the second legendary world of a sector, which on Standard may lie three jumps away. On Large six or seven of the ten legendary worlds are spoken of, on Standard three or four of the six.
+What makes the map fair holds on both: every sector has places and lanes of its own but as many of every kind, two common worlds beside each home, rare worlds at least two jumps from a home, the legendary worlds of a sector at least four. On Large that also goes for the second legendary world of a sector, which on Standard may lie three jumps away. On Large six or seven of the ten legendary worlds are spoken of, on Standard three or four of the six.
 
-**Standard in detail.** A round map of **211 places** joined by lanes that never cross: the Heart in the middle and five equal sectors of 42, one for each system, so nobody starts better.
+**Standard in detail.** A round map of **211 places** joined by lanes that never cross: the Heart in the middle and five sectors of 42 places, one for each system. Each is laid out differently, with as many places of every kind, and the homes stand evenly round the Heart.
 
 | In each sector | How many | What it is |
 |---|---|---|
 | Home | 1 | Where that system starts |
-| Common worlds | 10 | Two of them lie next to the home and differ in element and resource |
+| Common worlds | 10 | Two of them lie next to every home, which two is chance |
 | Rare worlds | 2 | At least two jumps from any home |
 | Legendary world | 1 | At least four jumps away, guarded. In three or four sectors there are rumours of it |
 | One more world | 1 | Of the five on the map one is legendary, two are rare, two common. Nobody ever speaks of it |
@@ -373,7 +373,7 @@ What makes the map fair holds on both: five equal sectors, two different common 
 - **What you see:** places within 2 jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides 7 worlds of each sector until year 30, 46, 62, never the two beside a home. The map says when a cloud clears.
 - **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. Only systems catch them, by passing (Brian, 2026-12-31: "comets can only be picked up by your system and are highly valuable"). The first one there takes: Energy (96 + 9 for each year of the game), Science (72 + 7.2 for each year of the game) or Prestige (60 + 9.6 for each year of the game).
-- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons, which speak of the nearest legendary world still open. No clue is about a world further from your home than 70% of the way across the map (Brian, 2026-12-31). No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves three times, between years 2 and 4, between years 14 and 18, between years 28 and 33, another year in each game, and from beacons, which speak of the nearest legendary world still open. No clue is about a world further from your home than 70% of the way across the map (Brian, 2026-12-31). No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
 ## 16. Probes
@@ -419,7 +419,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 - **They never move and never attack.** Flying past them is safe.
 - **The rivals** go when a trial fight says they win and it is worth the way. One of Tough or Fierce that is not leading wants it more, and more the farther it lies from the leader.
 
-**Bands** go for the nearest system within 42 units. If they win they steal 20% of your Energy, and raiders then leave you alone for about four years. You can attack any raiders at any time. After losing to guards you can stay beside them without being attacked again until you say so.
+**Bands** go for the nearest system within 42 units. If they win they steal 20% of your Energy, and raiders then leave you alone for 4 years. You can attack any raiders at any time. After losing to guards you can stay beside them without being attacked again until you say so.
 
 ## 19. Fights
 
@@ -432,7 +432,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 5. Whoever has no planet left loses. After 16 seconds every hit grows harder by 10% a second; after 40 seconds whoever has more of their Health left wins.
 
 - **Health counts several times over in late fights,** the same for both sides, so that a fight still lasts about 15 seconds when strikes have outgrown Health. The page says how many times.
-- **Afterwards:** the winner's dark planets return after 0.8 years, the loser's after 3.5, both with half their Health. Planets mend 25% of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
+- **Afterwards:** dark planets return after 3 years, the winner's like the loser's, with half their Health. Planets mend 25% of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
 - **The winner gets** 14 Energy, 6 more for each planet put out, and part of the loser's Prestige, all of it raised by what says "You earn more". The loser loses the plain amount.
 - **The forecast.** Before any fight a trial is run three times: as things stand, and with either side hitting a third harder. Only what comes out the same three times is called certain; otherwise "It could go either way". It also says what hurts you most and what would answer it.
 - **After it,** you see who did how much damage, what else each planet put up, what fell first and why.
@@ -486,13 +486,13 @@ Three more of his rules were tried and dropped, because rivals with them won no 
 
 Tough plays on equal terms with you: no extra earnings, the same prices. A strong computer player (it earns more than its planets make) wins 83% of 480 games on Calm, 73% on Tough and 56% on Fierce.
 
-| Difficulty | They pay | They earn more than you would, from the start to year 60 |
+| Difficulty | They earn more than you would, from the start to year 60 | Of Energy |
 |---|---|---|
-| **Calm**, "Room to look around" | 110% of your prices | 0% to 10% |
-| **Tough**, "They keep up with you" | 100% of your prices | 0% to 0% |
-| **Fierce**, "They mean to win" | 95% of your prices | 7% to 22% |
+| **Calm**, "Room to look around" | 0% to 10% | 0% to 10% |
+| **Tough**, "They keep up with you" | 0% to 0% | 0% to 0% |
+| **Fierce**, "They mean to win" | 7% to 22% | 13% to 28% |
 
-On the Large map Fierce earns 10.5% to 33% more and pays 92.5%, because Large gives a good player more to take.
+On the Large map Fierce earns 10.5% to 33% more, and of Energy 19.5% to 44%, because Large gives a good player more to take. Everybody pays the same prices.
 
 Before the rivals learned Brian's rules, Tough earned 15% to 60% more and paid 90%, Fierce 35% to 110% and 75%. That game is still there: add `?rivals=old` to the address.
 

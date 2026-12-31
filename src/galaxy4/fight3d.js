@@ -4,7 +4,7 @@ import { withLegends } from '../fight-look-3d/legends.js';
 import { bitmap, Maps } from '../fight-look-3d/maps.js';
 import { DIVE, STEPS, TIME } from '../fight-look-3d/data.js';
 import ICE from '../../hero/galaxy4/fight-look-3d/fight-ice.json';
-import { copy, fight1, leftOf, out, read } from './core.js';
+import { copy, leftOf, moment, out, read, settled } from './core.js';
 import { FIGHT, KINDS } from './data.js';
 import { BASE } from '../planets/worlds.js';
 import { byId } from './worlds.js';
@@ -21,13 +21,12 @@ const dup = (s) => Object.assign(copy(s), { held: s.held && { ...s.held }, risen
 class Again {
   constructor(file, beside = null) { this.sys = [dup(file.you), dup(file.rival)]; this.t = file.t; this.rest = 0; this.over = null; this.beside = beside; this.first = this.sys.map((s) => read(s).L.slice()); }
   step() {
-    if (this.over) return []; const [a, b] = this.sys, la = [], lb = [], one = () => fight1(a, FIGHT.step, b, la, this.t), two = () => fight1(b, FIGHT.step, a, lb, this.t); if (this.sys.second) { two(); one(); } else { one(); two(); } this.t += FIGHT.step; const A = out(a), B = out(b);
-    const no = this.sys.second, more = (x, y) => (no ? x > y : x >= y); /* level goes to who struck first */ if (A || B) this.over = { win: A && B ? (more(a.took, b.took) ? 0 : 1) : A ? 1 : 0 }; else if (this.t >= FIGHT.longest) this.over = { win: more(leftOf(a), leftOf(b)) ? 0 : 1 }; this.beside?.(this); return [...la.map((e) => ({ i: 0, e })), ...lb.map((e) => ({ i: 1, e }))];
+    if (this.over) return []; const [a, b] = this.sys, la = [], lb = []; moment(a, b, FIGHT.step, this.t, la, lb); this.t += FIGHT.step;
+    if (out(a) || out(b)) this.over = { win: settled(a, b) }; else if (this.t >= FIGHT.longest) this.over = { win: leftOf(a) >= leftOf(b) ? 0 : 1 }; this.beside?.(this); return [...la.map((e) => ({ i: 0, e })), ...lb.map((e) => ({ i: 1, e }))];
   }
   left(i) { return leftOf(this.sys[i]); } info(i) { return read(this.sys[i]); }
 }
-// The one who opened the fight strikes first (game.js). The page's player always stands on side 0 here, so it is noted who that was.
-export const again = (file, beside) => { const b = new Again(file, beside); b.sys.second = file.second; return b; };
+export const again = (file, beside) => new Again(file, beside);
 export class Mine extends Maps {
   constructor(R) { super(R); this.near = new Set(); this.making = {}; }
   fetch(id) { if (this.kept.has(id)) return null; if (!this.coming[id]) { const p = (this.coming[id] = bitmap(`../galaxy4-fight3d/${id}-${F3.size}`)); p.catch(() => { delete this.coming[id]; }); /* whoever waits for it hears of it; asked for again next time */ } return this.coming[id]; }
@@ -64,7 +63,7 @@ export class Fight3d {
   begin(me, foe, { f, step, fail }) {
     if (out(me) || out(foe)) return false; /* over before it begins */ if (this.state !== 'out') this.home(); const s = this.stage, v = this.view, L = look(foe); this.busy = true; this.done = false; this.state = 'coming'; this.fail = fail; this.two = [me, foe]; this.owed = 0; const mid = this.mid = { x: (me.x + foe.x) / 2, y: (me.y + foe.y) / 2 }, [x, y] = v.spot(mid);
     this.base = { ...v.cam }; delete this.base.goal; v.cam = { ...this.base }; const seen = x > v.w * .12 && x < v.w * .88 && y > v.h * .16 && y < v.h * .8; this.wait = seen ? 0 : F3.off; if (!seen) { this.base = { ...mid, z: this.base.z }; v.cam.goal = { ...this.base }; }
-    const file = { you: dup(me), rival: dup(foe), t: f.t, second: f.b === me, color: L.color, name: foe.raider ? 'Raiders' : foe.name }; file.you.side = 0; file.rival.side = 1; this.name = file.name; s.beside = (b) => { step(); if (!!b.over !== !this.live()) console.error(`3D fight: the stage and the rules part at ${b.t.toFixed(2)} s`); }; this.live = () => f.a.fight === f; const run = (this.run = {}), t0 = performance.now(); this.set = false;
+    const file = { you: dup(me), rival: dup(foe), t: f.t, color: L.color, name: foe.raider ? 'Raiders' : foe.name }; file.you.side = 0; file.rival.side = 1; this.name = file.name; s.beside = (b) => { step(); if (!!b.over !== !this.live()) console.error(`3D fight: the stage and the rules part at ${b.t.toFixed(2)} s`); }; this.live = () => f.a.fight === f; const run = (this.run = {}), t0 = performance.now(); this.set = false;
     this.loaded = s.load(file).then(() => { s.now = null; if (this.run === run) this.set = true; }).catch((e) => { if (this.run === run) this.give(e); }); if (!this.test) setTimeout(() => { if (this.run === run && this.state === 'coming' && !this.set) this.give(new Error(`not ready after ${F3.late} ms`)); }, F3.late); this.t0 = t0; return true;
   }
   give(e) { this.flat = e?.message ?? String(e); console.warn('3D fight shown flat:', this.flat); const f = this.fail; this.home(); f?.(); }

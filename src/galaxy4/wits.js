@@ -66,7 +66,7 @@ export function crossFrom(G, i) { let h = Math.imul(G.seed ^ Math.imul(i + 1, 0x
 export function worthIt(G, s, o, y) { const a = G.sys.map((q) => read(q).tot.prestige * (1 + R.boost(G, q))); return o.score * R.stake(G, o) * R.lift(s, 'prestige') >= y * WITS.worth * Math.max(a[s.side], a.reduce((x, q) => x + q, 0) / a.length); }
 
 export function* ponder(G, B) {
-  B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, L = st.rules, own = s.build, inc = () => read(s).tot.energy * (1 + R.boost(G, s)), young = L.early && G.t < WITS.early, ahead = young ? WITS.ahead : 0;
+  B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, L = st.rules, own = s.build, inc = () => read(s).tot.energy * (1 + R.boost(G, s, 'energy')), young = L.early && G.t < WITS.early, ahead = young ? WITS.ahead : 0;
   if (L.heart && !(G.suitors ??= []).includes(i)) G.suitors.push(i);
   const w = want(G, st); if (young) w.prestige *= WITS.prestige; const lead = Math.max(...G.sys.map((q) => q.score)), left = TIME.years - G.t, war = L.late && G.t >= WITS.late, end = L.late && left <= WITS.end;
   s.nerve = war ? WITS.dare : st.dare; if (war) w.might *= WITS.war;
