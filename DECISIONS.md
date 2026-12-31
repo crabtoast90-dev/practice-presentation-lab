@@ -1279,6 +1279,18 @@ Brian: "Note, we should take a look at the planet reveal sequence, the actual VF
 - Sound: the music is one piece per element, with endings by the number of landings (`tools/galaxy4/music.py`); the landing sound and the way a film fades in are the same for every world and every trait.
 - The lettering over the films is being changed separately: he chose the typefaces of "Nature film" on 2026-12-30 (not yet in the game).
 
+### The reveal sequence: what holds and what is open, and a look test (2026-12-30, in the design room)
+Brian: "Yeah, let's do that look test now. For the suspense rule, yes, it holds. I don't want players to know if it's a rare legendary planet until the first reveal continues going into the second one. However, everything else is up for grabs in terms of being different. We could have different sound animations depending on element or rarity for the rare and legendary clip reveals. We could use different screen effects instead of always the shade into light reveal. The 70th common reveal should still be the same as the first common reveal, maybe slightly faster. The holy shit OP for the legendary, we should aim to carry through as many things as possible. This should be a really exciting reveal moment, and you know when it's coming, because it's always the third."
+
+**Decided:**
+- **The suspense rule holds.** Nobody may know that a world is rare or legendary until its first reveal goes on into a second one.
+- **Everything else may differ:** sound and animation by element or by rarity for the films of rare and legendary worlds; other screen effects than the shade into light.
+- **A common world's reveal is the same the seventieth time as the first,** perhaps slightly faster.
+- **The third film of a legendary world is the moment.** As much as possible should carry it, and the player knows it is coming, because it is always the third.
+- **A look test now:** kickoff 48 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-reveal-look-test/`), on a page of its own, the game untouched, $0.
+
+**Calls in the kickoff that are his to change** *(my calls)*: three new sequences beside today's, each with its bet in a line; the same real worlds in each (a common, a rare, two legendary worlds of different elements, and ten commons in a row); the films, the music's bar and the rule that any reveal can be skipped stay; sounds are made in code as today's are, and the session says what bought sound would add and cost without buying it; the typefaces he chose today (Nature film) are used; phones first.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
