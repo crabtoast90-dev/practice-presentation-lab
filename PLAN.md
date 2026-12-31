@@ -453,6 +453,13 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [ ] Brian and Kelly score the look of the new card in the game
 - [ ] Brian and Kelly read the 23 short Unique lines
 
+## Open galaxy 4, strong raiders before a hidden legendary world (Brian's kickoff 44, 2026-12-30)
+- [x] Five at the edge of the map from year 50, behind one switch; rivals, stop, log and card know them (rules number 12)
+- [x] Whole games before and after on both maps, on the prices before and after kickoff 43
+- [x] A check that loses to them, comes back, wins, sees the reveal and takes the world, on laptop and phone
+- [ ] Brian plays a game with them: fun score, and whether the world should be free or kept for the victor
+- [ ] Measured on the new fights (kickoff 47 does it)
+
 ## Lettering test of the open galaxy (`type-look.html`, 2026-12-31)
 - [x] Six sets of typefaces and four treatments of the lettering over the films, on the game's own screens, laptop and phone
 - [x] Brian chooses the typefaces: Nature film, Newsreader with Source Sans 3 (2026-12-30)

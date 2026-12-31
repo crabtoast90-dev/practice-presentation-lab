@@ -1291,6 +1291,11 @@ Brian: "Yeah, let's do that look test now. For the suspense rule, yes, it holds.
 
 **Calls in the kickoff that are his to change** *(my calls)*: three new sequences beside today's, each with its bet in a line; the same real worlds in each (a common, a rare, two legendary worlds of different elements, and ten commons in a row); the films, the music's bar and the rule that any reveal can be skipped stay; sounds are made in code as today's are, and the session says what bought sound would add and cost without buying it; the typefaces he chose today (Nature film) are used; phones first.
 
+### Show on map only leaves the reveal and centres on the world (2026-12-30, in the design room)
+Brian: "Note, the Show on Map button after Planet Reveal takes you to the planet and then has a button saying no one has been sent there, which then takes you back to the Planet Reveal. All I wanted to do is take you out of the Planet Reveal like if you had clicked Return to Map, but to center the screen on the planet when it does that. Let's fix this now."
+
+**Decided:** Show on map does what leaving the reveal for the map does, and puts the world in the middle of the screen. No button that waits to bring the card back. This replaces the session's own call of 2026-12-29 ("one button 'Back to ...'", "Letting the years run puts the card away"). To be fixed at once: kickoff 49 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-show-on-map/`), a short sitting.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -1661,3 +1666,15 @@ Page `type-look.html`. Question: which typefaces, and which treatment of the let
 - **Corvane and Morrow under the planned Shadow rework** (Brian, 2026-12-30): Corvane "is going to need a rework due to the shadow element rework that is planned". Morrow "should be the same. It'll just be bouncing from enemy planet to enemy planet instead of between your allied planets." So neither gets its effect before the rework.
 - *(my calls)* One big moment each, and while Orpheon, Mirador, Argent or Phaedra has it, all other beams go faint, so the picture does not turn to mush on a phone. Each says in a few words what it did, once a fight. Mirador answers strong blows with the whole mirror and only glints at weak ones; what it throws back is always white. For Phaedra the clock waits 2.4 seconds and the camera comes nearer in a straight line, the only new camera move. Nothing shakes or turns.
 - *(my call)* The five can be watched one by one on `fight-legends.html`, in made-up fights, also at half speed; in the game they come wherever the planets do, on a rival's side as well.
+
+## Strong raiders before a hidden legendary world, built and measured (kickoff 44, 2026-12-30)
+Brian's words and his rules stand above in "The capital's base income and the strong raiders". Built as he wrote them, rules number 12. **Open for Brian:** whether the world should be free or kept for whoever beat the raiders (today neither), and a fun score.
+- **None of his starting numbers changed:** five, from year 50, one every four years, as strong as the middle system, a legendary's price. Both maps have five: eight on Large put one more world into play and gave the leader no more, but filled the corners twice.
+- **"As strong as the middle system" means the Strength number everybody sees**, not a trial fight against that one system: such a fight is decided by whose elements suit whose, and systems twice as strong lost to raiders sized that way. *(my call)*
+- **The middle system is counted with all its planets lit**, so raiders that appear just after a lost fight are not weak for good. *(my call)*
+- **The world:** those of a player's last games come last in the draw, as elsewhere in the game. *(my call)*
+- **The places** are the empty places farthest from the Heart that lie three jumps or more from every home. They are settled when the game starts; comets keep off them. *(my call)*
+- **The first ones stop the years and say what they are, the later ones are a line that can be pressed.** *(my call)*
+- **A world that a rival opened** is called "Unknown legendary world" on its card until you reveal it. *(my call)*
+- **Games kept from before** go on without them. *(my call)*
+- **Measured again after kickoff 43's prices, before kickoff 47's fights:** 69% (Standard) and 77% (Large) are beaten by systems that are not leading, so nothing was retuned. Kickoff 47 measures them on its fights.

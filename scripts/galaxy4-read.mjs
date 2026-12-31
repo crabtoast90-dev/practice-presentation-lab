@@ -63,6 +63,8 @@ for (const e of entries(log)) {
     case 'gate opening': say(e, e.who === 'you' ? 'Begins to open the gate of the Heart.' : `${esc(e.who)} began to open the gate of the Heart.`, 'rival'); break;
     case 'gate open': say(e, `The gate of the Heart stood open to ${e.who === 'you' ? who : esc(e.who)}.`, 'rival'); break;
     case 'gate shut': say(e, `The gate of the Heart fell shut on ${e.who === 'you' ? who : esc(e.who)}.`, 'rival'); break;
+    case 'strong raiders': say(e, 'Strong raiders appeared at the edge of the map, with a legendary world behind them.', 'rival'); break;
+    case 'strong raiders beaten': say(e, `${e.who === 'you' ? who : esc(e.who)} beat the strong raiders. Behind them lay ${W(e.world)}.`, 'rival'); break;
     case 'dust clears': say(e, `Dust cleared: ${many(e.lights, 'new light')}.`, 'rival'); break;
     default: if (!['start', 'offer', 'end'].includes(e.k)) say(e, `Something this page does not know yet: ${esc(e.k)}.`, 'odd');
   }
