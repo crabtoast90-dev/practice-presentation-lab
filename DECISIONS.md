@@ -1424,6 +1424,15 @@ Brian: "Some tooltip clarity. When I have a set bonus that says, for example, th
 
 **To be done:** the words say so. Given to the session of kickoff 51, which is already making lines say what they raise: every set and every technology that says "more" of a resource names where it applies *(my call that technologies are looked at too)*.
 
+### The map shows what a revealed world earns (2026-12-31, in the design room)
+Brian, with a picture of a revealed world on the map and the small gold ring at its lower right: "Additionally, for planets, once they've been revealed on the map, can we replace this little gold circle at the bottom right with a symbol for the resource that they generate? I find on the map currently, I can easily find the element type I want, but not the resource type I want. For cases where they generate multiple resources, we might need to put both."
+
+**Decided:** on a revealed world the small gold ring gives way to the sign of the resource it earns; two signs where it earns two. Kickoff 53 (KellyNToast1 `prototypes/2026-12-31-open-galaxy-resource-signs-on-map/`).
+
+**What is there today** *(Claude, from `view.js` and `main.js`)*: the ring round a world shows its elements in their colours; nothing on the map shows its resource. The small gold ring is one of the two marks of Kelly's page notes of 2026-12-29 and means "this place needs your system". Of the 142 worlds, 125 earn one resource, 16 earn two, and Cynosure earns all four.
+
+**Calls in the kickoff, his to change** *(my calls)*: the sign must be told apart by shape and not only by colour, because the colours of Energy, Science and Food sit close to those of Light, Ice and Water; it shows wherever the element's ring shows, as far out as it can be read; the gold ring stays on everything that is not a world; the session says, without building it, whether the Worlds list should pick out one resource.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
