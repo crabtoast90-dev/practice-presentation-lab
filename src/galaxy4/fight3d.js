@@ -1,5 +1,6 @@
 // The fights of the game on the 3D stage of the look test (src/fight-look-3d/, which stays as scored). The rules never know: the stage plays a copy of the fight, step for step beside the real one, and the page counts what the real one tells it. Loaded only when the player has switched it on (fight3d-switch.js).
 import { Stage } from '../fight-look-3d/stage.js';
+import { withLegends } from '../fight-look-3d/legends.js';
 import { bitmap, Maps } from '../fight-look-3d/maps.js';
 import { DIVE, STEPS, TIME } from '../fight-look-3d/data.js';
 import ICE from '../../hero/galaxy4/fight-look-3d/fight-ice.json';
@@ -23,8 +24,8 @@ class Again {
   left(i) { return leftOf(this.sys[i]); } info(i) { return read(this.sys[i]); }
 }
 // The one who opened the fight strikes first (game.js). The page's player always stands on side 0 here, so it is noted who that was.
-const again = (file, beside) => { const b = new Again(file, beside); b.sys.second = file.second; return b; };
-class Mine extends Maps {
+export const again = (file, beside) => { const b = new Again(file, beside); b.sys.second = file.second; return b; };
+export class Mine extends Maps {
   constructor(R) { super(R); this.near = new Set(); this.making = {}; }
   fetch(id) { if (this.kept.has(id)) return null; if (!this.coming[id]) { const p = (this.coming[id] = bitmap(`../galaxy4-fight3d/${id}-${F3.size}`)); p.catch(() => { delete this.coming[id]; }); /* whoever waits for it hears of it; asked for again next time */ } return this.coming[id]; }
   globe(id) { return (this.making[id] ??= super.globe(id, F3.size).finally(() => { delete this.making[id]; })); }
@@ -32,7 +33,7 @@ class Mine extends Maps {
 }
 // A raider's world is on the map a broken lump with something burning in the cracks: here a burnt world whose cracks glow in its element's colour.
 const LUMP = 'cinder', known = (id) => (byId[id] ? id : LUMP), lump = (w) => { const c = KINDS[w.kinds[0]].color; return { ...BASE, ...byId[LUMP].globe, glow: c, glowDay: 1.5, glowNight: 2.4, cloudOn: 0, air: c }; };
-class GameStage extends Stage { team(b) { super.team(b); for (const o of this.all) if (!byId[o.id]) { o.id = LUMP; o.globe = lump(o.w); } } make(file, live = false) { return again(file, live ? this.beside : null); } pads(tall) { return F3.pads(tall); } show() { if (!this.mute) super.show(); } } // mute: for the check, which only wants to see some of the pictures
+export class GameStage extends withLegends(Stage) { team(b) { super.team(b); for (const o of this.all) if (!byId[o.id]) { o.id = LUMP; o.globe = lump(o.w); } } make(file, live = false) { return again(file, live ? this.beside : null); } pads(tall) { return F3.pads(tall); } show() { if (!this.mute) super.show(); } } // mute: for the check, which only wants to see some of the pictures
 
 export class Fight3d {
   constructor({ view, fx, test, q }) {
@@ -86,6 +87,8 @@ export class Fight3d {
       tick(s, dt) { bars.forEach((b, i) => { const L = s.all.filter((o) => o.i === i), h = L.reduce((a, o) => a + o.hp * o.wall, 0) / L.reduce((a, o) => a + o.wall, 0); b.w = s.intro < .1 ? h : Math.max(h, b.w + (h - b.w) * (1 - Math.exp(-dt * 1.6))); const n = Math.round(h * 500), m = Math.round(b.w * 500); if (n !== b.n || m !== b.m) { b.n = n; b.m = m; b.is.style.transform = `scaleX(${n / 500})`; b.was.style.transform = `scaleX(${m / 500})`; } const f = L.find((o) => o.front && !o.shown)?.r; if (f !== b.f) { b.f = f; for (const e of b.el.querySelectorAll('.rw span')) e.classList.toggle('front', +e.dataset.r === f); } }); if (till > 0 && (till -= dt) <= 0) T.say.classList.remove('on'); },
       dark(s, o, by, end) { const el = T.say; el.textContent = by ? `${by.w.name} puts out ${o.w.name}` : `${o.w.name} burns out`; el.className = `say on ${o.i ? '' : 'mine'}`; void el.offsetWidth; till = end ? 2.2 : 1.35; },
       out(s, o) { bars[o.i].el.querySelector(`[data-r="${o.r}"]`)?.classList.add('out'); }, end() {},
+      rise(s, o) { bars[o.i].el.querySelector(`[data-r="${o.r}"]`)?.classList.remove('out'); },
+      legend(s, o, text, now) { if (till > 0 && !now) return false; const el = T.say; el.textContent = text; el.className = 'say on legend'; void el.offsetWidth; till = 1.7; return true; }, // false: the strip is busy, another time
     };
   }
 }

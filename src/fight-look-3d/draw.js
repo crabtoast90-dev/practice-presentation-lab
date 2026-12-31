@@ -3,7 +3,7 @@ import * as T from 'three';
 import * as S from './glsl.js';
 import { Maps, noise } from './maps.js';
 import { QUALITY, SKY, STEPS, TOUCH_MAP } from './data.js';
-export const K = { glow: 0, fire: 1, smoke: 2, flare: 3, ring: 4, spark: 5, hollow: 6, frost: 7, splash: 8, sun: 9, halo: 10 }, B = { fire: 0, ice: 1, water: 2, light: 3, shadow: 4, link: 5 };
+export const K = { glow: 0, fire: 1, smoke: 2, flare: 3, ring: 4, spark: 5, hollow: 6, frost: 7, splash: 8, sun: 9, halo: 10, steam: 11, mirror: 12 }, B = { fire: 0, ice: 1, water: 2, light: 3, shadow: 4, link: 5 };
 const lin = (h) => { const c = new T.Color(h); return new T.Vector3(c.r, c.g, c.b); }, PRE = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendEquation: T.AddEquation };
 const MOST = { sprites: 440, shards: 380, beams: 60, rings: 12 }, SEG = 22;
 export class Draw {
@@ -60,10 +60,11 @@ export class Draw {
   }
   step(n) { this.level = Math.max(0, Math.min(2, n)); this.size(); }
   pass(m, to) { this.q.material = m; this.R.setRenderTarget(to); this.R.render(this.qs, this.qc); }
+  quiet = 1; // below 1 while one legendary planet has its moment: all other beams step back (legends.js)
   begin() { this.sprites.n = this.shards.n = this.rocks.n = this.beams.n = this.orbits.n = this.sunsQ.n = 0; }
   sprite(kind, p, w, h, rot, c, al = 1, age = 0, seed = 0, a = 0, b = 0, n = null, Q = this.sprites) { if (Q.n >= Q.most) return; const i = Q.n++, A = Q.a; A.iPos.setXYZ(i, p.x, p.y, p.z); if (n) A.iN.setXYZ(i, n.x, n.y, n.z); else A.iN.setXYZ(i, 0, 1, 0); A.iC.setXYZW(i, c[0], c[1], c[2], al); A.iS.setXYZW(i, w, h, rot, kind); A.iP.setXYZW(i, age, seed, a, b); }
   shard(p, s, q, c, ice, hot, Q = this.shards) { if (Q.n >= Q.most) return; const i = Q.n++, A = Q.a; A.iPos.setXYZ(i, p.x, p.y, p.z); A.iSize.setXYZ(i, s[0], s[1], s[2]); A.iRot.setXYZW(i, q[0], q[1], q[2], q[3]); A.iC.setXYZW(i, c[0], c[1], c[2], ice); A.iHot.setX(i, hot); }
-  beam(kind, a, m, b, c, width, k, tail, head, seed, len) { const Q = this.beams; if (Q.n >= Q.most) return; const i = Q.n++, A = Q.a; A.iA.setXYZ(i, a.x, a.y, a.z); A.iM.setXYZ(i, m.x, m.y, m.z); A.iB.setXYZ(i, b.x, b.y, b.z); A.iC.setXYZ(i, c[0], c[1], c[2]); A.iP.setXYZW(i, kind, seed, width, k); A.iQ.setXYZW(i, tail, head, len, 0); }
+  beam(kind, a, m, b, c, width, k, tail, head, seed, len) { const Q = this.beams; if (Q.n >= Q.most) return; const i = Q.n++, A = Q.a; A.iA.setXYZ(i, a.x, a.y, a.z); A.iM.setXYZ(i, m.x, m.y, m.z); A.iB.setXYZ(i, b.x, b.y, b.z); A.iC.setXYZ(i, c[0], c[1], c[2]); A.iP.setXYZW(i, kind, seed, width, k * this.quiet); A.iQ.setXYZW(i, tail, head, len, 0); }
   orbit(mid, u, v, r, c, al, w, lap, fire = 0, frost = 0) { const Q = this.orbits, i = Q.n++, A = Q.a; A.iMid.setXYZ(i, mid.x, mid.y, mid.z); A.iU.setXYZ(i, u.x, u.y, u.z); A.iV.setXYZ(i, v.x, v.y, v.z); A.iC.setXYZW(i, c[0], c[1], c[2], al); A.iR.setXYZ(i, r, w, lap); A.iE.setXY(i, fire, frost); }
   // True while the card still has two pictures to finish: drawing more would only pile work up, which is how a browser freezes.
   get behind() { const g = this.gl; this.fences = this.fences.filter((f) => { if (g.isContextLost()) return false; if (g.getSyncParameter(f, g.SYNC_STATUS) !== g.SIGNALED) return true; g.deleteSync(f); return false; }); return this.fences.length >= 2; }

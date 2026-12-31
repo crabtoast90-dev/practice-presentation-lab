@@ -233,6 +233,8 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
 
 ## Fights on the 3D stage (2026-12-30, off by default)
+**Legendary planets with a picture of their own** (2026-12-30): Orpheon, Ondine, Phaedra, Mirador, Argent, all in `src/fight-look-3d/legends.js` (numbers `LEGEND` at its top), laid over the stage by `withLegends`, only for the game: the scored test page stays as it was. It reads what the rules report and changes nothing. To add one: notice its moment in `act`, `land`, `fall` or `builds`, draw it in `extra`, give it a fight in `tools/fight-look-3d/legends.mjs` and a line in `scripts/fight-legends-check.mjs`. Each can be watched on `fight-legends.html` (`?show=orpheon`). Next, once the Shadow rework is done: Corvane and Morrow; the whole list is in `IDEAS.md`.
+
 Brian: "Build it into the game". Switch "How fights look" on the start page and the help page; `?fight3d` or `?fight3d=0` for one visit. Off, nothing of it is loaded.
 - `fight3d-switch.js` (the switch, loads the rest when it is on), `fight3d.js` (the stage inside the game, numbers `F3`), `fight3d.css`. The drawing is the look test's own, `src/fight-look-3d/`.
 - **The game's fight stays the real one.** The stage plays an exact copy, step by step beside it (`Again`); if the two ever part, it says so as an error in the console.
