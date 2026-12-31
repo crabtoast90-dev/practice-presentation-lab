@@ -34,3 +34,5 @@
   /* both sides keep their place, so the card stays as tall and the tabs under the finger; a planet of yours has a long list of buildings, there each side takes what it needs */
   #pop.two:not([data-tab='world']) .s1, #pop.two:not([data-tab='you']) .s2, #pop.two:not([data-tab='folk']) .s3 { visibility: hidden; } #pop.two.mine:not([data-tab='world']) .s1, #pop.two.mine:not([data-tab='you']) .s2, #pop.two.mine:not([data-tab='folk']) .s3 { display: none; } #pop.two.mine.free[data-tab='you'] .act, #pop.two.mine.great[data-tab='folk'] .act { display: none; } #pop.two .ppl { border: 0; margin: 0; }
 }
+/* A small upright window: closer lines, so that the longest card (the Heart behind raiders) still shows how it fights when a warning takes two lines. */
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) { #pop.two { padding-top: 6px; } #pop.two .row { padding: 4px 0 5px; } #pop.two .warns { gap: 2px; margin-top: 5px; } #pop.two .go + .note { margin-top: 4px; } #pop.two .warns p, #pop.two .note { line-height: 1.25; } }
