@@ -86,3 +86,5 @@ Every tool, model and asset, with source and license.
   - Nature film: **Newsreader**, **Source Sans 3**. Moon plaque: **Jost**. Ship's instruments: **Chakra Petch**, **IBM Plex Sans**. Epic poster: **Cinzel**, **Nunito Sans**. Big and round: **Unbounded**, **Onest**.
   - Simplified Chinese beside them: **Noto Serif SC** and **Noto Sans SC**, **IBM Plex Sans SC**, **ZCOOL XiaoWei**. Only the letters of one sample line are included. Cut files of Marcellus, Source Sans 3 and IBM Plex carry another name inside, as the licence asks.
   - Stills: single pictures from the open galaxy's own films.
+
+- 2026-12-31, reveal look test (`reveal-look.html`): films, music of the opening, worlds and map pictures from the open galaxy as it stood that day; new sounds and all effects made in code (Python with numpy, WebGL); typefaces Newsreader and Source Sans 3 (SIL Open Font License 1.1). Nothing bought.

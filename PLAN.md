@@ -466,3 +466,10 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Over the films: Clean edge, with Lit by the world for legendary worlds (Brian, 2026-12-30)
 - [x] The chosen lettering is in the game
 - [ ] Brian looks at it in the game, on his phone too
+
+## Reveal look test of the open galaxy (`reveal-look.html`, 2026-12-31)
+- [x] Today's reveal and three new sequences on the same seven worlds and ten commons in a row, laptop and phone, with sound and a table of measures
+- [x] The check fails if a sequence gives the rarity away before the end of the first film
+- [ ] Brian and Kelly score the look of each sequence, sound on
+- [ ] Pictures a second on a real phone (`?debug`), above all The descent
+- [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)

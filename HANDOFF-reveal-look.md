@@ -15,3 +15,10 @@ Up to 7.2 s, the end of the first film and the moment a common world's card come
 
 ## Hooks
 `?seq=today|element|descent|rule`, `&world=phaedra|...|ten`, `?debug` (pictures a second), `?test` with `__reveal.advance(ms)`; pictures of any moments `node scripts/reveal-look-shots.mjs <out.jpg> laptop|phone <sequence> <world> 7.3,8,c0`; `npm run check -- --only=reveal-look` (add `--no-build --device=laptop|phone --part=twin|today|element|descent|rule|live`).
+
+## Building one into the game
+- The pick of the session: The element for every world, with the third film of a legendary from The rule. Theirs to decide.
+- What moves over: `film.js`, `acts.js` with the lines of the chosen sequences, their sounds, and in the game's `reveal.js` the turn at 7.2 s, the opening music of the first element alone and the wait for the first film only. The last two mend the suspense rule and are worth doing whichever sequence wins.
+- The rule needs a unique rule split into four phrases for each legendary world. Here five are written (`PHRASES`); the rest are the game's own words to be cut, which Brian or Kelly should read.
+- 15.1 of the 18.0 MB of today's reveal music would no longer be used.
+- Not known: pictures a second on a real phone, and how any of it sounds to a person. No session can hear.

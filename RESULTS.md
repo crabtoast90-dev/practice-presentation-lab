@@ -675,3 +675,6 @@ Page `card-look.html`. Question: can a world's card answer what it is, whether t
 
 ## Lettering test of the open galaxy (2026-12-31)
 Page `type-look.html`. Question: which typefaces, and which lettering over the films, should the game ship with? Brian chose Nature film (Newsreader with Source Sans 3), 2026-12-30, no number, and it is in the game; Kelly not yet asked. $0, one agent session.
+
+## Reveal look test of the open galaxy (2026-12-31)
+Page `reveal-look.html`. Question: is there a better sequence around the reveal films than today's? Three new ones beside it. Not scored yet. $0, one agent session.
