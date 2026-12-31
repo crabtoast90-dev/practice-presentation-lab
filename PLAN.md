@@ -479,7 +479,7 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
 
 ## Open galaxy 4, the elements retuned (Brian, 2026-12-31, after kickoff 47)
-- [x] Four Fire 75%, Ice says "shatters" on one planet, Brittle Cold every third strike, Shadow two and four up, Light four and six down (rules number 16)
+- [x] Four Fire 75%, Ice says "shatters" on one planet, Brittle Cold every third strike, Shadow two and four up, Light four and six down (rules number 17)
 - [x] Cordelia, a legendary world with the rule "a planet you mend is also charged": rule, globe, traits, words, measured
 - [ ] Cordelia's three films (about $1, needs Brian's yes), then into the game
 - [ ] Brian plays with Water and says what is off

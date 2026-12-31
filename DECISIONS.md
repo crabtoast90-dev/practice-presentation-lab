@@ -1410,6 +1410,18 @@ Brian: "One more thing we should change. The planet Hibernia looks cool, but is 
 
 **What follows from it** *(my calls, his to change)*: a rare world's reveal has two films, so the pillars of light become the second one, the one the dark and the flash lead up to, and the other trait needs one new film. That is a paid step: up to $2, with the two models already cleared for a sold game (Nano Banana 3 Edit and H3 Max Turbo; `CREDITS.md`, 2026-12-28), and nothing from Muse Video 2 while fal's answer is open. What the rare trait does is the session's to propose by what he said of Halgrim (the rule does what the picture shows); it builds its choice and names two others. The session also lists every other world whose name promises something its traits do not have.
 
+### Hibernia, rebuilt as a rare world (kickoff 52, 2026-12-31, rules number 16)
+**Built** *(my calls, Brian's to change)*:
+- **The idea of the world:** a frozen lake with a garden under it. The plants glow all winter; the still air above stands their light on end. The first film shows where the light comes from, the second what it becomes.
+- **Rare trait, Pillars of Light**, name and line kept ("Still air, cold enough to stand the light on end."): fights as Ice and Light at once, 11 before the elements' own share (the card says 12 Strike, 9.8 Armour, Charge), and 25% more for each other Light planet you have. What the picture shows: one pillar for every light. The share is Halgrim's; no new rule was needed. Not taken: *a Charged strike of Hibernia always shatters* (the two elements in one blow, but a new rule for the elements' code to carry); *each planet beside it that holds a Charge makes it strike harder* (more to watch, and it changes with every second).
+- **The other trait, Long Night**, name kept, new line ("Under the ice the gardens glow until spring, and spring never comes."): 5 Food a year, the ordinary trait of a rare world. Food and not Prestige: only three rare worlds had an ordinary Food trait, against six for each of the others, and no world of Ice and Light earned Food alone. The old bonus as outermost planet and the extra Armour are gone.
+- "Frost light world" stays as its kind: now it is true.
+- Price 84, Health 185, dealt from the rare pool; pools now 86 common, 34 rare, 22 legendary. Every map of a given number is therefore dealt anew: the three sums in the check's part `sizes` were worked out again on purpose.
+- **Where it stands** (one quick run, 40 maps of each way of playing, Standard): its holder won 29%, the highest of the rare worlds; allowing for who took it +2 points, ±8, the middle. Taken in 115 of the 130 games it was in. The strongest system anybody could put together did not get stronger.
+- **Film:** `hibernia-2`, five seconds, one of two takes; $0.56 of $2 in four calls. The other framing (the garden seen through the ice from above) was drawn and not filmed: it showed less light. The pillars film is the shorter kind, five seconds where most rare worlds' second film has eight.
+
+**Worlds whose name promises something their traits do not have** *(part 3 of the kickoff; none changed)*: Solenne, Aurelune, Candela, Auric, Coralie, Kelda, Floe, Lumen, Hollowell, Vigil, Mirador, Damson, Dewlight, Solfa, Aubade, Embry; and Tarantelle by the name of a trait. What each one lacks: KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/REPORT.md`.
+
 ### The set bonus tooltip no longer explains that a bonus is kept through a fight (2026-12-31, in the design room)
 Brian, with a picture of the tooltip's first lines ("You have 2 planets. In a fight you keep the bonus you went in with, whichever planets fall:"): "We can remove this text from the Set Bonus tooltip. We don't need to tell the player this."
 
@@ -1470,7 +1482,7 @@ The same picture as a second take, a film of its own made from the same first pi
 
 So all three films of the legendary Aurelune and both films of Pyrrha have a twin on another world. The seventh spare clip, Scoria's "Open Rift" (`two-rift`), is a picture of its own.
 
-**Also found:** the sounds under the films are shared far more widely, 35 sounds for the 220 films (the most used under 29 of them); that was known and is noted in the handoff. Four films lie in the films' repository unused: `gate-2`, `light-2`, `varuna-1` (now Tourmaline's first) and `hibernia-2`, a second film made for Hibernia and never shown (glowing plants under ice), which Brian was handed a note about for the session of kickoff 52, to look at before it pays for a new one.
+**Also found:** the sounds under the films are shared far more widely, 35 sounds for the 220 films (the most used under 29 of them); that was known and is noted in the handoff. Four films lie in the films' repository unused: `gate-2`, `light-2`, `varuna-1` (now Tourmaline's first) and `hibernia-2`, a second film made for Hibernia and never shown (glowing plants under ice), which Brian was handed a note about for the session of kickoff 52, to look at before it pays for a new one. *(Corrected by the session of kickoff 52: `hibernia-2` is no older film. It is the new one that session had just made and put there, and the game shows it.)*
 
 **Nothing is decided.** New films of their own for all ten would be a paid step of roughly $3 to $5 with the two cleared models, more with tries.
 
@@ -1527,6 +1539,18 @@ On Large every figure is about an eighth longer. If each step multiplied the one
 **How it is read** *(my calls, his to change)*: the steps add (times 1.2, 1.4, 1.6, 1.8 in years 50, 60, 70, 80) and do not multiply each other; each comes at once on its year; every system gets it, the rivals as well as the player; raiders and probes keep their speed, and the session says what that does to catching raiders and gives its opinion; the page says so when it happens, because a rule the page does not tell goes on the list of quiet rules.
 
 **Order:** kickoff 56, `prototypes/2026-12-31-open-galaxy-faster-with-the-years/`. A sitting, about two hours, $0. It lands on top of kickoff 51.
+
+### The end of game screen reads like a browser game (2026-12-31, in the design room)
+Brian: "Another thing, I'd like to take a larger pass at visually improving the end of game screen. Right now it reads more like a browser game rather than an actual game."
+
+**What it is today** *(Claude, from a game played to its end on the page, seed 5, laptop and phone)*: one long page that is there at once when year 90 ends. Nothing on it moves and it has no sound of its own. It is about three and a half screens long on a laptop and four on a phone held upright. In order: the headline ("The Ninefold won the galaxy", "You came second, 7.2k Prestige behind"), the five standings as bars, "Play again in a new galaxy" and "Save this game's log", and beside them the player's six planets as still globes before a star; then "How it went" (a line chart with numbered marks), "What decided it" (six lines), "Where your Prestige came from", "What you carried at the end", "Your greatest finds", "Your ninety years". Winning and losing differ only in the headline. It was built with the third version (2026-12-25/26), before the lettering, the Two sides card, the 3D fight stage and the new reveal.
+
+**Nothing is decided.** The areas named to him for his own assessment: whether the end is a moment that plays or a page that is read; what must be on the first screen; whether winning, placing and losing look different; which of the six lower sections are for a player and which for him as the designer; what of the game's own pictures and sound it should carry; which games' endings he measures it against.
+
+### A thread of its own for his game logs (2026-12-31, in the design room)
+Brian: "Separately, I'd like to make a new thread that is where I post all my game logs so that it can have cleaner context and appropriately assess them. Give me a starting prompt for that thread."
+
+The starting prompt is in the studio repository, `game-logs/open-galaxy/LOG-ROOM-PROMPT.md`. *(My calls in it, his to change:)* the thread files each log here and makes the tables again; checks everything he noticed against the log by rebuilding the moment; changes nothing in the game, writes no kickoff and decides nothing; gives its read of what happened and proposes changes only when asked; hands what needs a decision to the design room as a block of facts; keeps one short entry for every log in `hero/galaxy4/logs/LOG-ROOM.md`, so that the thread can be started again.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
@@ -1982,7 +2006,7 @@ Brian's words stand above in "Energy left at the end no longer counts as Prestig
 - Rules that are told on the page but were a session's choice stand in a short list of their own at its end, not in the tables. *(my call)*
 - The old page kept in the card look test loses the line about Energy too, because it plays by today's rules. *(my call)*
 
-## The elements retuned, and Cordelia (2026-12-31, rules number 16)
+## The elements retuned, and Cordelia (2026-12-31, rules number 17)
 Brian, after the report of kickoff 47: "Yes, let's change the fire for piece to burn transfer 75% instead of being 50% stronger. for ice. The One Planet tooltip does not use the word shatter. Let's change it to say every 4th ice strike shatters the target, dealing extra damage and freezing. Currently the 4 piece mentioned shatter, but that's not mentioned anywhere else. For Celestine, I like the current version. Let's make a new planet that has the rule a planet you mend is also charged. Let's buff shadow and nerf Light. Buff the 2 and 4 for shadow, that is, not the 6. light 6 clearly needs to come down in the 4 a little bit as well. Let's keep an eye on water. I'd like to play with it in game. I think it's a little bit off, not quite right yet."
 And while it was being measured: "The brittle cold technology reducing the ice shatters from 4 strikes to 2 seems very overpowered to me. Let's nerf that to 3 instead of 2."
 

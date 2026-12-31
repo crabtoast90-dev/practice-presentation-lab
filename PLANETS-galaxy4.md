@@ -2,7 +2,7 @@
 
 Written from the game's own data by `node tools/galaxy4/content.mjs`; run it again after a change. The rules behind the words (Strike, Burn, home rings, people, sets) are in `DESIGN-galaxy4.md`.
 
-**142 worlds:** 87 common, 33 rare, 22 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 42 hot, 56 mild, 44 cold.
+**142 worlds:** 86 common, 34 rare, 22 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 42 hot, 56 mild, 44 cold.
 
 - Every world has one trait that **earns** and one that **fights**. A legendary world also has a **unique** trait that changes a rule and that no other world has.
 - Common worlds have two ordinary traits. A rare world has one trait of rare strength, a legendary world has a rare trait and its unique one.
@@ -28,9 +28,9 @@ How many worlds carry each resource together with each element (a world with two
 | | Fire | Ice | Water | Light | Shadow | Worlds |
 |---|---|---|---|---|---|---|
 | Energy | 14 | 9 | 8 | 6 | 7 | 39 |
-| Food | 9 | 6 | 15 | 8 | 6 | 38 |
+| Food | 9 | 7 | 15 | 9 | 6 | 39 |
 | Science | 5 | 11 | 10 | 8 | 12 | 39 |
-| Prestige | 9 | 9 | 8 | 13 | 7 | 41 |
+| Prestige | 9 | 8 | 8 | 13 | 7 | 40 |
 
 ## Legendary worlds (22)
 
@@ -59,7 +59,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Thetis**<br>Great wave world | Mild | **Inside the Wave**<br>*Everything you learn lifts everything you have.*<br>Every planet and the capital earn 3% more for each technology you have. | **The Woven Sea**<br>*Two oceans cross here, and neither gives way.*<br>+7 Science a year. | **The Great Wave** (rare trait)<br>*It has been round the planet a hundred times, and it is still growing.*<br>19 Strike, 12% Growth, 21 Mending |
 | **Valdris**<br>Iron world | Hot | **Field of Trophies**<br>*It remembers every victory, and stands on them.*<br>All your planets strike 9% harder for every fight you have won, before or after you found it. | **Iron Rain**<br>*It rains weapons, more or less.*<br>+7.5 Energy a year. | **The Red March** (rare trait)<br>*It only knows one direction.*<br>20 Strike, 80% Rage, 22 Burn |
 
-## Rare worlds (33)
+## Rare worlds (34)
 
 | World | Home | Earns | Fights |
 |---|---|---|---|
@@ -72,6 +72,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Chiara**<br>Striped light world | Mild | **Ring Shadows**<br>*The rings write a new line across the hills every day.*<br>+5.5 Prestige a year. | **Light and Shade** (rare trait)<br>*You are standing in one of them, and it strikes from the other.*<br>12 Strike, Charge, Echo. Fights as Light and Shadow at once. |
 | **Halgrim**<br>Ice legion world | Cold | **Walking Stones**<br>*They leave tracks. Nobody has ever seen one move.*<br>+5 Science a year. | **The White Legion** (rare trait)<br>*It stands there all winter, and it waits for the others.*<br>16 Strike, 14 Armour. +25% for each other Ice planet you have. |
 | **Helion**<br>Flare world | Hot | **Red Horizon** (rare trait)<br>*It burns, it pays, and nobody forgets it.*<br>+4.5 Energy +4.5 Prestige a year. | **Touch of the Star**<br>*The flare reaches out and touches the ground.*<br>11 Strike, 12 Burn. +50% beside a Fire planet. |
+| **Hibernia**<br>Frost light world | Cold | **Long Night**<br>*Under the ice the gardens glow until spring, and spring never comes.*<br>+5 Food a year. | **Pillars of Light** (rare trait)<br>*Still air, cold enough to stand the light on end.*<br>12 Strike, 9.8 Armour, Charge. Fights as Ice and Light at once, +25% for each other Light planet you have. |
 | **Iridane**<br>Rainbow metal world | Hot | **The Rainbow Stairs** (rare trait)<br>*Nobody cut them. Everybody wants to climb them, or to know why.*<br>+4.5 Prestige +4.5 Science a year. 15% more for each other Prestige planet you have. | **Metal Ribbons**<br>*They ring like bells, and flash like blades.*<br>6.8 Strike, Charge. +50% beside a Prestige planet. |
 | **Lazuline**<br>Blue fire world | Hot | **Yellow Chimneys**<br>*The gas comes up by itself. You only need to light it.*<br>+4.5 Energy a year. | **Blue Fire** (rare trait)<br>*One fire is a warning. All of them together are this.*<br>15 Strike, 17 Burn. +25% for each other Fire planet you have. |
 | **Lucerne**<br>Crystal aurora world | Cold | **Crystal Towers**<br>*They drink the skyfire down to their roots.*<br>+5.5 Prestige a year. | **The Great Lens** (rare trait)<br>*It lights whoever stands beside it.*<br>9 Strike, Charge. +40% for planets beside it. |
@@ -97,7 +98,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Violane**<br>Open geode world | Cold | **Agate Banks**<br>*Every band is a flood, and somebody has counted them.*<br>+5 Science a year. | **The Open Geode** (rare trait)<br>*The more famous your worlds, the darker it glitters.*<br>19 Strike, Echo. +25% for each other Prestige planet you have. |
 | **Zephyrine**<br>Floating island world | Mild | **The Floating Isles** (rare trait)<br>*They sail, they pay, and everybody wants to live on one.*<br>+4.5 Energy +4.5 Prestige a year. | **Quick Skies**<br>*Nothing up here holds still.*<br>6.8 Strike, 20% Haste, Charge |
 
-## Common worlds (87)
+## Common worlds (86)
 
 | World | Home | Earns | Fights |
 |---|---|---|---|
@@ -137,7 +138,6 @@ How many worlds carry each resource together with each element (a world with two
 | **Halcyon**<br>Hail garden world | Mild | **Hail Gardens**<br>*The plants here close like shutters, then open again.*<br>+5 Food a year. | **White Hail**<br>*As big as houses, and never late.*<br>11 Strike, 9.2 Armour. +50% beside an Ice planet. |
 | **Halden**<br>Temperate world | Mild | **Deep Topsoil**<br>*Things grow here that grow nowhere else.*<br>+4 Food a year. The planets beside it earn 15% more. | **Mild Seasons**<br>*Wounds close overnight.*<br>9.6 Strike, 15 Mending |
 | **Heliodor**<br>Sun crystal world | Hot | **Sun Pillars**<br>*They charge all day and hum all night.*<br>+4.5 Energy a year. | **Noon**<br>*There is no shade anywhere, and it is only getting brighter.*<br>6 Strike, 9% Growth, Charge |
-| **Hibernia**<br>Frost light world | Cold | **Pillars of Light**<br>*Still air, cold enough to stand the light on end.*<br>+5 Prestige a year. 50% more as your outermost planet. | **Long Night**<br>*The ice has nothing to do but grow.*<br>11 Strike, 13 Armour |
 | **Hoar**<br>Frost forest world | Cold | **Frost Forest**<br>*The trees froze standing, with every ring readable.*<br>+4 Science a year. 50% more beside a Food planet. | **Needle Frost**<br>*It grows inward.*<br>11 Strike, 9% Growth, 9.2 Armour |
 | **Hollin**<br>Half-dead world | Mild | **The Green Line**<br>*It moves a mile every year, and nobody knows why.*<br>+4 Science a year. 50% more beside a Food planet. | **Rainwall**<br>*It rains hardest where it hurts.*<br>11 Strike, 12 Mending |
 | **Hollowell**<br>Glowing cave world | Mild | **Under Sky**<br>*The gardens down here have never seen a sun.*<br>+5 Food a year. | **Hollow Ground**<br>*Every sound comes back, louder.*<br>13 Strike, 50% Revenge, Echo |
