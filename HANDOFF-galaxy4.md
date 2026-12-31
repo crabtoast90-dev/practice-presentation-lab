@@ -211,3 +211,13 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Elements carry resources:** `pairs()` there counts which resource each element's worlds carry most; it is the library's "Which pairs exist". Brian reads element numbers against it (Light carries Prestige, Fire Energy, Water Food).
 - **Ice 6:** `SIX.plate` .25 (was .5). **Valdris:** Energy 7.5 (was 6.5), `ONES.trophy` .09 (was .06). The ladder was fitted again (91.6%). Rules number 9.
 - **Seen in the fit, not acted on:** on paper four Ice ("Armour counts double") is misjudged more than six: a system with it fights like 1.27 times its number, with the ram technology 1.36.
+
+## Fights on the 3D stage (2026-12-30, off by default)
+Brian: "Build it into the game". Switch "How fights look" on the start page and the help page; `?fight3d` or `?fight3d=0` for one visit. Off, nothing of it is loaded.
+- `fight3d-switch.js` (the switch, loads the rest when it is on), `fight3d.js` (the stage inside the game, numbers `F3`), `fight3d.css`. The drawing is the look test's own, `src/fight-look-3d/`.
+- **The game's fight stays the real one.** The stage plays an exact copy, step by step beside it (`Again`); if the two ever part, it says so as an error in the console.
+- **No wait:** `ahead3` in `main.js` names the most likely foes about every second (whom you hunt, who hunts you, who is near, raiders) and their globes are fetched while the years run. Not ready within `F3.late`: that fight is shown flat.
+- Globes `public/galaxy4-fight3d/<id>-256.webp`, 24 MB for all 142, made by `tools/fight-look-3d/pack.py game`; **a new world needs its globe there too**. Raiders use the burnt world Cinder in their element's colour (`lump`).
+- The debug report has a line "3D fights": pictures a second in the last fight, longest wait, quality, how long it took to open.
+- Check `--part=fight3d` (pieces `fight3d-one`, `-two`, `-three`, `-hands`, `-real`): every kind of fight twice, flat and in 3D, to the same end; pause, speeds, skip, two in a row, pictures missing. Pictures of any fight: `scripts/galaxy4-fight3d-look.mjs`.
+- Not measured: frame rate on a real phone. Not built: full looks for six Water, Light and Shadow.
