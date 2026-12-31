@@ -1329,6 +1329,24 @@ Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-30_Large_Fie
 
 **Also seen:** The Vanth ended with 25,583 Energy unspent, worth 6,396 Prestige at the end (a quarter), which lifted it from fourth to third past Brian. The late Energy surplus is already noted as an open problem.
 
+### The multiplying of Health to pace a fight is to go; Ice is simply made weaker (2026-12-30, in the design room)
+Brian: "I've been meaning to address the rule multiplying health on planets anyway. We should get rid of this rule and simply have planets' health scale over time in some other fashion, whether it's from food or something else. It doesn't need to have a weird rule like this. For ice, we should just nerf it."
+
+**Decided:**
+- **The rule that multiplies every planet's Health before a fight goes.** Health is to grow over a game in some other way, "whether it's from food or something else". What that way is, he has not decided. Not in kickoff 47; a session of its own after it.
+- **Ice is nerfed, plainly.** No rule about the multiplying is built for it.
+
+**What the running session of kickoff 47 is told instead of the note of an hour before** *(my calls)*: the Armour that Glacier Plates gives at the start never counts towards damage, in the old share and in the new six Ice; only Armour put up by strikes does. That is a nerf in his sense and takes the multiplying out of Ice's blows, since Armour put up by strikes does not grow with it. If four or six Ice or its technologies still win too much, their numbers come down. The check on his lost fight stays. The switch of its own and the wider hunt are dropped.
+
+**What the multiplying does today, measured on his game of that day** *(Claude; his log, each moment rebuilt and played by the game's own rules)*:
+- **How far Health was multiplied in his fights with rivals:** by 1 in year 16; by 13 and 15 in years 56 and 57; by 35 to 40 in years 66 to 72; by 107 in year 87. It only ever multiplies up: a fight is never made shorter.
+- **How long an even fight would last with nothing multiplied** (his system against a copy of itself): 46 seconds in year 10, 21 in year 20, 8 in year 30, 6.5 in year 40, 4.6 in year 50, 4.7 in year 61, 2.6 in year 70, 1.3 in year 81.
+- **Health does not fall behind the basic Strike.** From year 10 to year 81 his Health grew 16 times (605 to 9,617) and his basic strikes a second 18 times (12.5 to 220). People already raise both alike: each person adds 10% to what a planet earns, to its Strike and to its Health.
+- **What outgrows Health is everything that multiplies a strike after it is thrown:** Echoes, Charges, Burn, the sets and the technologies. Over the same years the even fight became 35 times shorter. Nothing on the side of Health grows with them.
+- So without the rule and with nothing else changed, an even fight of the middle years lasts 5 to 8 seconds and a late one 1 to 3.
+
+**Open, his to decide; nothing is proposed:** how long an even fight should last early and late; whether the gap closes from the side of Health (it would have to grow roughly 15 times more than today by the middle years and far more by the end) or from the side of what multiplies damage (which touches his target of thirty times the fighting power); what Food may be worth if people carry it, since people raise Strike as much as Health today; what happens to fights between unequal systems, which are over in a blink without the rule; the guards and raiders of fixed Strength; the Strength number, which the multiplying is what made unreliable. The elements of kickoff 47 change exactly the things that multiply damage, so the measuring for this is done on its result.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
