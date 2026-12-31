@@ -1540,6 +1540,18 @@ On Large every figure is about an eighth longer. If each step multiplied the one
 
 **Order:** kickoff 56, `prototypes/2026-12-31-open-galaxy-faster-with-the-years/`. A sitting, about two hours, $0. It lands on top of kickoff 51.
 
+### The end of game screen reads like a browser game (2026-12-31, in the design room)
+Brian: "Another thing, I'd like to take a larger pass at visually improving the end of game screen. Right now it reads more like a browser game rather than an actual game."
+
+**What it is today** *(Claude, from a game played to its end on the page, seed 5, laptop and phone)*: one long page that is there at once when year 90 ends. Nothing on it moves and it has no sound of its own. It is about three and a half screens long on a laptop and four on a phone held upright. In order: the headline ("The Ninefold won the galaxy", "You came second, 7.2k Prestige behind"), the five standings as bars, "Play again in a new galaxy" and "Save this game's log", and beside them the player's six planets as still globes before a star; then "How it went" (a line chart with numbered marks), "What decided it" (six lines), "Where your Prestige came from", "What you carried at the end", "Your greatest finds", "Your ninety years". Winning and losing differ only in the headline. It was built with the third version (2026-12-25/26), before the lettering, the Two sides card, the 3D fight stage and the new reveal.
+
+**Nothing is decided.** The areas named to him for his own assessment: whether the end is a moment that plays or a page that is read; what must be on the first screen; whether winning, placing and losing look different; which of the six lower sections are for a player and which for him as the designer; what of the game's own pictures and sound it should carry; which games' endings he measures it against.
+
+### A thread of its own for his game logs (2026-12-31, in the design room)
+Brian: "Separately, I'd like to make a new thread that is where I post all my game logs so that it can have cleaner context and appropriately assess them. Give me a starting prompt for that thread."
+
+The starting prompt is in the studio repository, `game-logs/open-galaxy/LOG-ROOM-PROMPT.md`. *(My calls in it, his to change:)* the thread files each log here and makes the tables again; checks everything he noticed against the log by rebuilding the moment; changes nothing in the game, writes no kickoff and decides nothing; gives its read of what happened and proposes changes only when asked; hands what needs a decision to the design room as a block of facts; keeps one short entry for every log in `hero/galaxy4/logs/LOG-ROOM.md`, so that the thread can be started again.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
