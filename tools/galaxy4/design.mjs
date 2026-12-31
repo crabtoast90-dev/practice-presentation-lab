@@ -5,7 +5,7 @@ import { TECHS } from '../../src/galaxy4/tech.js';
 import { FIRE, ICE, SHADOW, WATER } from '../../src/galaxy4/elements.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
-const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HEAR, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
@@ -97,7 +97,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 |---|---|
 | Before the start | Choose how hard the rivals are, one of three kinds of probe, and the first of your planets out of three common worlds of different elements and resources |
 | 0 | One planet, one person in it and one in the capital, ${PRICE.start} Energy, ${TRAVEL.probes} probes (three with Pathfinders). You see everything within two jumps |
-| 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
+| ${HEAR.map(([a, b]) => `${a} to ${b}`).join(', ')} | A rumour of a legendary world, if one is left that you know nothing of |
 | ${RAID.from}, then every ${RAID.every} years | One band of raiders leaves a camp in each sector (these times are Standard's; Large in section 15) |
 | ${COMET.from} on | Comets, a new one every ${COMET.every} years |
 | ${CALL.from} | Your capital can take its calling |
@@ -280,7 +280,7 @@ ${row('Empty places', per - 1 - S.common - S.rare - 2 - MAP.camps - MAP.moons - 
 - **What you see:** places within ${TRAVEL.see} jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides ${DUST.reduce((a, d) => a + (d.common ?? 0) + (d.rare ?? 0) + (d.hidden ?? 0), 0)} worlds of each sector until year ${DUST.map((d) => d.year).join(', ')}, never the two beside a home. The map says when a cloud clears.
 - **Comets,** on Standard, come from year ${COMET.from} on, one every ${COMET.every} years, at most ${COMET.most} at a time, and stay ${COMET.life} years. The first probe or system to get there takes what they carry: Energy (${up(COMET.gives.energy)}), Science (${up(COMET.gives.science)}) or Prestige (${up(COMET.gives.prestige)}).
-- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves three times, ${HEAR.map(([a, b]) => `between years ${a} and ${b}`).join(', ')}, another year in each game, and from beacons. No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
 ## 16. Probes
@@ -342,7 +342,7 @@ ${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, '
 5. Whoever has no planet left loses. After ${FIGHT.tireFrom} seconds every hit grows harder by ${pc(FIGHT.tire)} a second; after ${FIGHT.longest} seconds whoever has more of their Health left wins.
 
 - **Health counts several times over in late fights,** the same for both sides, so that a fight still lasts about ${FIGHT.pace} seconds when strikes have outgrown Health. The page says how many times.
-- **Afterwards:** the winner's dark planets return after ${FIGHT.won} years, the loser's after ${FIGHT.dark}, both with half their Health. Planets mend ${pc(HULL.mend)} of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
+- **Afterwards:** dark planets return after ${FIGHT.dark} years, the winner's like the loser's, with half their Health. Planets mend ${pc(HULL.mend)} of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
 - **The winner gets** ${FIGHT.spoils} Energy, ${FIGHT.each} more for each planet put out, and part of the loser's Prestige.
 - **The forecast.** Before any fight a trial is run three times: as things stand, and with either side hitting a third harder. Only what comes out the same three times is called certain; otherwise "It could go either way". It also says what hurts you most and what would answer it.
 - **After it,** you see who did how much damage, what else each planet put up, what fell first and why.
@@ -396,10 +396,10 @@ Three more of his rules were tried and dropped, because rivals with them won no 
 
 Tough plays on equal terms with you: no extra earnings, the same prices. A strong computer player (it earns more than its planets make) wins 83% of 480 games on Calm, 73% on Tough and 56% on Fierce.
 
-${head('Difficulty', 'They pay', 'They earn more than you would, from the start to year 60')}
-${Object.values(FOES).map((f) => row(`**${f.name}**, "${f.line}"`, `${pc(f.ease)} of your prices`, `${pc(f.boost[0])} to ${pc(f.boost[1])}`)).join('\n')}
+${head('Difficulty', 'They earn more than you would, from the start to year 60', 'Of Energy')}
+${Object.values(FOES).map((f) => row(`**${f.name}**, "${f.line}"`, `${pc(f.boost[0])} to ${pc(f.boost[1])}`, `${pc((f.energy ?? f.boost)[0])} to ${pc((f.energy ?? f.boost)[1])}`)).join('\n')}
 
-On the Large map Fierce earns ${pc(SIZES.large.foes.fierce.boost[0])} to ${pc(SIZES.large.foes.fierce.boost[1])} more and pays ${pc(SIZES.large.foes.fierce.ease)}, because Large gives a good player more to take.
+On the Large map Fierce earns ${pc(SIZES.large.foes.fierce.boost[0])} to ${pc(SIZES.large.foes.fierce.boost[1])} more, and of Energy ${pc(SIZES.large.foes.fierce.energy[0])} to ${pc(SIZES.large.foes.fierce.energy[1])}, because Large gives a good player more to take. Everybody pays the same prices.
 
 Before the rivals learned Brian's rules, Tough earned ${pc(FOES.even.was.boost[0])} to ${pc(FOES.even.was.boost[1])} more and paid ${pc(FOES.even.was.ease)}, Fierce ${pc(FOES.fierce.was.boost[0])} to ${pc(FOES.fierce.was.boost[1])} and ${pc(FOES.fierce.was.ease)}. That game is still there: add \`?rivals=old\` to the address.
 

@@ -6,7 +6,7 @@ const arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k
 const foes = arg('foes', 'even'), rivals = arg('rivals', 'new'), n = +arg('n', 10), from = +arg('from', 0), Y = [30, 45, 60, 75, 90];
 if (!isMainThread) {
   const R = await import('../src/galaxy4/game.js'), B = await import('../src/galaxy4/brain.js'), C = await import('../src/galaxy4/core.js'), { byId } = await import('../src/galaxy4/worlds.js');
-  const real = D.SIZES[arg('size', 'standard')].foes?.[foes] ?? D.FOES[foes], old = rivals === 'old'; if (real && !old) { if (arg('boost')) real.boost = arg('boost').split(',').map(Number); if (arg('ease')) real.ease = +arg('ease'); }
+  const real = D.SIZES[arg('size', 'standard')].foes?.[foes] ?? D.FOES[foes], old = rivals === 'old'; if (real && !old) { if (arg('boost')) real.boost = arg('boost').split(',').map(Number); if (arg('ease')) real.ease = +arg('ease'); if (arg('energy')) real.energy = arg('energy').split(',').map(Number); }
   const rules = old || foes === 'calm' ? null : rivals === 'new' ? B.wits(foes) : Object.fromEntries(rivals.split('+').map((k) => [k, true])), common = (s) => C.live(s).filter((x) => byId[x.p.id].rarity === 'common').length;
   const play = ({ g, hand }) => {
     const G = R.newGame({ seed: g * 17 + 3, size: arg('size', 'standard'), fair: foes === 'none', foes: foes === 'none' ? 'even' : foes, old, keen: [0, 1, 2, 3, 4].map((i) => i > 0 && !!rules?.early), auto: true }); G.sys[0].hand = hand; const br = G.sys.map((s) => B.makeBrain(s.side, s.side ? (rules ? { rules, ...(arg('heart') ? { heart: arg('heart') } : {}) } : {}) : arg('mind', 'old') === 'new' ? { rules: B.wits() } : { mix: true })), o = {}, goers = new Set(); let y = 0, lead = null, turns = 0, at60 = null, S = null;

@@ -14,7 +14,7 @@ if (!isMainThread) {
     const br = G.sys.map((s) => B.makeBrain(s.side, eq || s.side ? { rules: B.wits(foes) } : { mix: true })), each = (f) => G.sys.map(f);
     const o = { kind, size, seed, homes: [...G.homes], map: G.nodes.map((n) => n.world ?? n.hid).filter((id) => id && id !== HEART && !G.homes.includes(id)), took: [], rare: each(() => null), res: each((s, i) => (builds ?? each((q) => q.build))[i]?.res ?? null), made: each(() => ({ energy: 0, food: 0, science: 0, prestige: 0 })), glory: each(() => 0) };
     while (!G.over) {
-      const T = each((s) => core.read(s).tot), t = G.t; R.tick(G, .05); const dt = G.t - t; each((s, i) => { const k = dt * (1 + R.boost(G, s)); o.glory[i] += T[i].prestige * k; if (G.t <= 20) for (const r in o.made[i]) o.made[i][r] += T[i][r] * (r === 'food' ? dt : k); });
+      const T = each((s) => core.read(s).tot), t = G.t; R.tick(G, .05); const dt = G.t - t; each((s, i) => { const k = dt * (1 + R.boost(G, s)); o.glory[i] += T[i].prestige * k; if (G.t <= 20) for (const r in o.made[i]) o.made[i][r] += T[i][r] * dt * (1 + R.boost(G, s, r)); });
       for (const b of br) B.think(G, b);
       for (const e of G.news) if (e.k === 'took' && e.id !== HEART) { o.took.push([e.id, e.side, +e.t.toFixed(1)]); if (byId[e.id].rarity === 'rare') o.rare[e.side] ??= +e.t.toFixed(1); } G.news.length = 0;
       for (const [y, k] of [[45, 'm45'], [60, 'm60'], [78, 'm78']]) if (!o[k] && G.t >= y) { o[k] = each((s) => Math.round(R.might(s))); o['f' + y] = each((s) => core.read(s).n.prestige); o['s' + y] = each((s) => Math.round(s.score)); o['h' + y] = each((s) => core.live(s).map((x) => x.p.id)); }

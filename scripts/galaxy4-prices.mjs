@@ -14,7 +14,7 @@ if (!isMainThread) {
     // hand scales Energy, Prestige and Science alike, and the computer reckons with it; Prestige and Science are given back, so that only the Energy is short.
     G.sys.forEach((s, i) => { if (share[i] < 1) s.hand = share[i] - 1; });
     while (!G.over) {
-      const T = G.sys.map((s) => core.read(s).tot), t = G.t; R.tick(G, .05); const dt = G.t - t; G.sys.forEach((s, i) => { o.made[i] += T[i].energy * dt * (1 + R.boost(G, s)); if (share[i] < 1) { s.score += T[i].prestige * dt * (1 - share[i]); s.science += T[i].science * dt * (1 - share[i]); } });
+      const T = G.sys.map((s) => core.read(s).tot), t = G.t; R.tick(G, .05); const dt = G.t - t; G.sys.forEach((s, i) => { o.made[i] += T[i].energy * dt * (1 + R.boost(G, s, 'energy')); if (share[i] < 1) { s.score += T[i].prestige * dt * (1 - share[i]); s.science += T[i].science * dt * (1 - share[i]); } });
       for (const b of br) B.think(G, b);
       for (const e of G.news) if (e.k === 'took') { if (e.id === HEART) o.heart ??= [e.side, +e.t.toFixed(1)]; else { const k = rar(e.id); if (k !== C) o.first[k][e.side] ??= +e.t.toFixed(1); o.took[k][e.side]++; } } G.news.length = 0;
       if (!o.at60 && G.t >= 60) { o.at60 = G.sys.map((s) => Math.round(s.score)); for (const k of [C, Q, L]) o[k + 60] = G.sys.map((s) => count(s, k)); o.might60 = G.sys.map((s) => Math.round(R.might(s))); }

@@ -1811,3 +1811,19 @@ Brian's words stand above in "Energy left at the end no longer counts as Prestig
 - The number of the rules now also watches the final standing; before, a change to it went unnoticed. *(my call)*
 - Rules that are told on the page but were a session's choice stand in a short list of their own at its end, not in the tables. *(my call)*
 - The old page kept in the card look test loses the line about Energy too, because it plays by today's rules. *(my call)*
+
+## Brian goes through the 42 quiet rules (2026-12-31, rules number 16)
+Brian: "I'm going to go through every single one of these quiet rules here and give a decision on whether or not we want to keep it or not so that we have it logged." His answer to each stands in the last column of `QUIET-RULES-galaxy4.md`. **29 stay as they are:** 1, 2, 3, 6 ("for now"), 7, 9 to 12, 14 to 17, 19, 21, 22, 26 to 33, 35 to 38, 42.
+
+**Changed, in his words:**
+- **4, what Fierce earns more:** "We should change this. It should be the same for each." Food now too.
+- **5, other prices for rivals:** "I think we should just remove this and roll it into the rivals getting more energy. They're doing the same thing. If we have to have the energy increase more than the others, that's fine." Everybody pays the same. Fierce earns 13 to 28% more Energy (Large 19.5 to 44%), which is what 5% (7.5%) off its prices was worth on top of its 7 to 22% (10.5 to 33%). Calm paid 10% more; that goes too and it gets no less Energy for it, because rule 6 is "fine for now". *(numbers and Calm: my call)*
+- **8, comets:** "Let's remove this." A rival's probe flies only to comets on places it has seen.
+- **13, dark planets:** "It should be the same time for any dark planet to come back, whether you won or lost. Let's just make it 3 years in general."
+- **20, who strikes first:** "Is it necessary that one side strikes first? I would prefer both sides just have the same cooldown, same start of the fight." It was not necessary. The cooldown and the start were the same already, but in each twentieth of a second the chaser's blows landed first, and a planet they put out did not strike any more. Now all blows of a moment land together. If the last planets of both sides go out at once, whoever put out more planets wins, then the bigger system. *(my call)* The two fight look tests go on playing the old way, because he scored those fights. *(my call)*
+- **34, a world you give up:** "Let's remove this. I don't think it needs to be close to you."
+- **41, rumours:** "we want some variance here. For example, rumors could come in years 2 to 4, 14 to 18, and 28 to 33." Built with exactly those years, drawn for each game.
+
+**His condition on 12** (Fierce fights half hurt): "Fine, as long as being hurt affecting their chance to win is calculated into whether or not they fight." It is: the chance is a trial fight with the Health both have at that moment.
+
+**Open:** 18, 23, 24 and 25 (he asked what they mean), 39 (every sector laid out the same: "Let's talk about this one"), 40 (worlds of your last games come last: "Elaborate on this, but my gut is to remove it"). None of them was touched.

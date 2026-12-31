@@ -237,7 +237,8 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - `final` in `game.js` is the one place; end page, top of the log and its last entry read it. Logs of games before number 15 hold standings with a quarter of the Energy left in them.
 - Checked by `scripts/galaxy4-paid.mjs` (part `paid`: Energy, Food or Science left may change nothing) and part `end` (page, file and Prestige agree). `scripts/galaxy4-version.mjs` now counts the final standing too.
 - What the old rule did, in whole games: `scripts/galaxy4-leftover.mjs`; numbers in `DECISIONS.md`.
-- **`QUIET-RULES-galaxy4.md`** lists every rule the page does not tell or that Brian never decided. He goes through it and decides; until he has, change none of them. Whoever adds or changes such a rule corrects the list.
+- **`QUIET-RULES-galaxy4.md`** lists every rule the page does not tell or that Brian never decided, with his answer to each (2026-12-31). Open: 18, 23, 24, 25, 39, 40; change none of those before he has decided.
+- **Rules number 16 is what he changed there:** `FOES` has no `ease` any more (only the rivals of `?rivals=old`), `boost(G, s, resource)` differs for Energy; `FIGHT.won` is gone, `FIGHT.dark` is 3 for both; `moment` in `core.js` is one moment of a fight for both sides at once and `settled` says who wins (`fight1`, one side after the other, is only for the two fight look tests and their tools); `HEAR` and `G.hear` are the years of the rumours. Each is played by `scripts/galaxy4-quiet.mjs` (in part `paid`). Whoever adds or changes such a rule corrects the list.
 - `BALANCE-galaxy4.md` and `WORTH-galaxy4.md` were made before this and count winners with the old rule; the next nightly run brings new ones.
 
 ## The check of raiders on the way no longer hangs on one game (Dec 31, 2026)

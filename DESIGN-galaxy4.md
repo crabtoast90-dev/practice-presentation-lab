@@ -80,7 +80,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 |---|---|
 | Before the start | Choose how hard the rivals are, one of three kinds of probe, and the first of your planets out of three common worlds of different elements and resources |
 | 0 | One planet, one person in it and one in the capital, 36 Energy, 2 probes (three with Pathfinders). You see everything within two jumps |
-| 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
+| 2 to 4, 14 to 18, 28 to 33 | A rumour of a legendary world, if one is left that you know nothing of |
 | 4, then every 6 years | One band of raiders leaves a camp in each sector (these times are Standard's; Large in section 15) |
 | 9 on | Comets, a new one every 1.7 years |
 | 22 | Your capital can take its calling |
@@ -370,7 +370,7 @@ What makes the map fair holds on both: five equal sectors, two different common 
 - **What you see:** places within 2 jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides 7 worlds of each sector until year 30, 46, 62, never the two beside a home. The map says when a cloud clears.
 - **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. The first probe or system to get there takes what they carry: Energy (48 + 4.5 for each year of the game), Science (36 + 3.6 for each year of the game) or Prestige (30 + 4.8 for each year of the game).
-- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves three times, between years 2 and 4, between years 14 and 18, between years 28 and 33, another year in each game, and from beacons. No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
 ## 16. Probes
@@ -436,7 +436,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 5. Whoever has no planet left loses. After 16 seconds every hit grows harder by 10% a second; after 40 seconds whoever has more of their Health left wins.
 
 - **Health counts several times over in late fights,** the same for both sides, so that a fight still lasts about 15 seconds when strikes have outgrown Health. The page says how many times.
-- **Afterwards:** the winner's dark planets return after 0.8 years, the loser's after 3.5, both with half their Health. Planets mend 25% of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
+- **Afterwards:** dark planets return after 3 years, the winner's like the loser's, with half their Health. Planets mend 25% of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
 - **The winner gets** 14 Energy, 6 more for each planet put out, and part of the loser's Prestige.
 - **The forecast.** Before any fight a trial is run three times: as things stand, and with either side hitting a third harder. Only what comes out the same three times is called certain; otherwise "It could go either way". It also says what hurts you most and what would answer it.
 - **After it,** you see who did how much damage, what else each planet put up, what fell first and why.
@@ -490,13 +490,13 @@ Three more of his rules were tried and dropped, because rivals with them won no 
 
 Tough plays on equal terms with you: no extra earnings, the same prices. A strong computer player (it earns more than its planets make) wins 83% of 480 games on Calm, 73% on Tough and 56% on Fierce.
 
-| Difficulty | They pay | They earn more than you would, from the start to year 60 |
+| Difficulty | They earn more than you would, from the start to year 60 | Of Energy |
 |---|---|---|
-| **Calm**, "Room to look around" | 110% of your prices | 0% to 10% |
-| **Tough**, "They keep up with you" | 100% of your prices | 0% to 0% |
-| **Fierce**, "They mean to win" | 95% of your prices | 7% to 22% |
+| **Calm**, "Room to look around" | 0% to 10% | 0% to 10% |
+| **Tough**, "They keep up with you" | 0% to 0% | 0% to 0% |
+| **Fierce**, "They mean to win" | 7% to 22% | 13% to 28% |
 
-On the Large map Fierce earns 10.5% to 33% more and pays 92.5%, because Large gives a good player more to take.
+On the Large map Fierce earns 10.5% to 33% more, and of Energy 19.5% to 44%, because Large gives a good player more to take. Everybody pays the same prices.
 
 Before the rivals learned Brian's rules, Tough earned 15% to 60% more and paid 90%, Fierce 35% to 110% and 75%. That game is still there: add `?rivals=old` to the address.
 
