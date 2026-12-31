@@ -1,5 +1,16 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Systems fly faster from year 50 (kickoff 56, 2026-12-31, rules number 19)
+Built and measured; waiting for a game by Brian. Words and numbers `DECISIONS.md` (same title), tables KellyNToast1 `prototypes/2026-12-31-open-galaxy-faster-with-the-years/REPORT.md`.
+- **Where:** `FASTER`, `fasterStep`, `swift` beside `TRAVEL` in `data.js`; `paceOf` in `game.js`. Off with `?faster=off` or `FASTER=off`: whole games then play out as at rules 18 (`galaxy4-same.mjs`, both maps).
+- **Never divide a distance by a speed to get years:** `lasts` turns years at today's speed into years that pass, `flown` the other way round. Whoever adds something that tells or plans a flight goes through them (or through `years`, `trip`, `chaseTime`).
+- **The page:** `fasterLine` and the event `faster` in `main.js`; it waits until nothing asks. A log has `systems faster`, and `fasterOff` at its top when switched off; a game kept with the switch off is kept apart.
+- **Checks:** `--part=faster`. **Measuring:** `scripts/galaxy4-faster.mjs --flights` (seconds) and `--games --keep=file` (about 15 games a minute on four cores).
+- **`--part=cross`** asks about the long chase at plain speed now, and drops what an old saved game says a rival was saving for (the script stopped on it). Two of its lines about Brian's game of 2026-12-28 still fail, with and without this rule: under today's rules the Cael never set off after him there.
+- **`--part=end` on the laptop fails on one game's log** since this rule changed how its test game goes: Strength at the last three moments, 2,206 written and 2,311 built again. The browser builds exactly what was written; only Node, in which the check builds it, tips two trial fights the other way, and the check allows for one. Nothing in the game is wrong.
+- **Failing on main before this session, not touched:** parts `gone` (three trips), `elite` (the test's own system is too weak for the strong raiders it is meant to beat) and `meet` (trips said to have no safe way round).
+- **Brian's to decide:** the Heart's holder wins about 88% on Standard since this rule.
+
 ## The end page is "Your worlds" (2026-12-31, tentative)
 Brian chose version 2 of `end-look.html` for the game until Kelly has said what he thinks. No rule changed.
 - **Where:** `end.js` (`tell` gathers what it says from the finished game, `open` draws it) and `end.css`, opened by `ending` and `result` in `main.js`. All its classes start with `w-`. The look test stays as it was scored.
@@ -45,7 +56,7 @@ Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, 
 - **Checks:** `--part=elements` plays each new thing in the rules, on the map and on the 3D stage, and fails if one does not happen. In `meet` the limit for trips wrongly said to have no safe way round stands at 6 in 10 until that old fault is mended (next line). Strong raiders: the check's weak system is weaker now.
 - **Found, not mended:** "There is no safe way round" is wrong in about 4 of 10 cases, before the rework as well (25 of 62 trips in 16 games).
 - **Second round (2026-12-31, rules number 18, words in `DECISIONS.md`, "The elements retuned, and Cordelia"):** four Fire passes on 75% of the Burn; Brittle Cold makes every third strike shatter; two Shadow reach two planets at 75%, four reach four; charged strikes hit 2.5 times as hard with four Light, 2.5, 3 and 3.5 times with one, two and three Charges with six. Light has its own switch now (`?elements=old:light`), so `old` alone puts back five.
-- **Cordelia** (legendary, Water and Light, "Every planet you mend is also charged", rule `pulse`) is in the game since rules number 19 with three films of her own (words `tools/galaxy4/shots-7.py`, sent with `gen-9.py`, $1.33 of $2; the clips are in planet-clips). Near your start with `galaxy-4.html?go&seed=156`. The mark `soon` in `hybrids-5.js` is free for the next world that waits for films.
+- **Cordelia** (legendary, Water and Light, "Every planet you mend is also charged", rule `pulse`) is in the game since rules number 20 with three films of her own (words `tools/galaxy4/shots-7.py`, sent with `gen-9.py`, $1.33 of $2; the clips are in planet-clips). Near your start with `galaxy-4.html?go&seed=156`. The mark `soon` in `hybrids-5.js` is free for the next world that waits for films.
 - **Comparing sets:** `scripts/galaxy4-elements.mjs sets` (how many times the Strength) tells changes of a set apart in 20 seconds; whole games need thousands for a six.
 - **Open for Brian:** a look score for Cordelia, whether the freeze stays, Water (he wants to play with it first).
 

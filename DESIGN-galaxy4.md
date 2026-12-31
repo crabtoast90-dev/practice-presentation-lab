@@ -385,6 +385,7 @@ Probes are fast, free and cannot be lost. They look; they take nothing, catch no
 
 - All five systems can be seen on the map at all times.
 - Your system flies along the lanes, at once when told, several stops in a row if you like. Passing a moon, a wreck or a comet is enough to take it.
+- **Every system flies faster as the game goes on,** yours and the rivals' alike: 20% faster from year 50, and another 20% of the plain speed from each of the years 60, 70, 80. Star Drive multiplies on top. Raiders (9 units a year) and probes keep their speed. The page says so at each step.
 - It flies **straight through raiders it would beat** in a trial fight and goes round those it would lose to. A detour of more than a year is announced.
 - **Chasing** a rival or a band of raiders: your system works out where to meet them and follows every change of their way. Within 2 places of them, counted along the lanes, it flies 30% faster than the quicker of the two; farther off it flies at its ordinary speed. Whoever is between two places counts as standing at the end of its lane that is nearer to the other. Before you begin, the card says when you gain and how long it should take if they hold their course.
 - **A chase ends** when you catch them, call it off or fly elsewhere, when they may no longer be fought, or when you lose a fight. Beating somebody else on the way does not end it. Whenever it ends without the fight, the game says why.
@@ -625,29 +626,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 128 games on 32 maps (numbers 1 to 32), rules number 18. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 80 games on 80 maps (numbers 1 to 80), rules number 19. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 20% (349) | 19% (247) | 20% (44) | -0.03 ±0.06 | no |
-| Energy | 60 | 21% (307) | 19% (272) | 20% (61) | -0.04 ±0.06 | no |
-| Food | 30 | 17% (330) | 21% (290) | 60% (20, too few) | +0.13 ±0.09 | yes |
-| Food | 60 | 16% (294) | 19% (252) | 34% (94) | +0.12 ±0.08 | yes |
-| Science | 30 | 19% (349) | 21% (248) | 23% (43) | +0.02 ±0.06 | no |
-| Science | 60 | 21% (320) | 19% (263) | 19% (57) | -0.03 ±0.07 | no |
-| Prestige | 30 | 20% (493) | 21% (140) | 0% (7, too few) | -0.05 ±0.10 | no |
-| Prestige | 60 | 21% (367) | 17% (227) | 26% (46) | 0.00 ±0.09 | no |
+| Energy | 30 | 18% (219) | 22% (156) | 28% (25, too few) | +0.10 ±0.11 | no |
+| Energy | 60 | 20% (183) | 21% (178) | 15% (39) | +0.01 ±0.12 | no |
+| Food | 30 | 18% (211) | 17% (172) | 65% (17, too few) | +0.11 ±0.13 | no |
+| Food | 60 | 19% (179) | 18% (160) | 28% (61) | +0.11 ±0.11 | yes |
+| Science | 30 | 19% (203) | 22% (176) | 14% (21, too few) | +0.01 ±0.09 | no |
+| Science | 60 | 19% (207) | 21% (168) | 20% (25, too few) | +0.04 ±0.11 | no |
+| Prestige | 30 | 21% (312) | 17% (87) | 0% (1, too few) | -0.08 ±0.10 | no |
+| Prestige | 60 | 21% (219) | 22% (147) | 9% (34) | -0.10 ±0.09 | yes |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 60 | 57 | +0.1 ±1.0 points | 28 | 0 ±3 points | no |
-| Energy | 60 | 224 | 198 | +0.1 ±0.3 points | 126 | +1 ±4 points | no |
-| Food | 30 | 74 | 60 | +1.6 ±0.7 points | 37 | +7 ±3 points | yes |
-| Food | 60 | 245 | 197 | +0.4 ±0.2 points | 129 | +5 ±3 points | yes |
-| Science | 30 | 80 | 79 | +0.3 ±0.6 points | 48 | +2 ±3 points | no |
-| Science | 60 | 212 | 208 | -0.1 ±0.3 points | 117 | -1 ±3 points | no |
-| Prestige | 30 | 45 | 44 | +0.4 ±1.5 points | 25 | +1 ±4 points | no |
-| Prestige | 60 | 213 | 179 | +0.3 ±0.3 points | 108 | +4 ±4 points | yes |
+| Energy | 30 | 60 | 56 | +1.1 ±1.5 points | 27 | +3 ±4 points | no |
+| Energy | 60 | 196 | 210 | -0.2 ±0.4 points | 126 | -2 ±4 points | no |
+| Food | 30 | 70 | 61 | +0.8 ±1.0 points | 39 | +3 ±4 points | no |
+| Food | 60 | 225 | 204 | +0.3 ±0.3 points | 132 | +4 ±5 points | no |
+| Science | 30 | 80 | 81 | 0.0 ±0.7 points | 47 | 0 ±3 points | no |
+| Science | 60 | 218 | 211 | +0.1 ±0.3 points | 114 | +1 ±4 points | no |
+| Prestige | 30 | 41 | 43 | -1.1 ±2.1 points | 24 | -3 ±5 points | no |
+| Prestige | 60 | 177 | 198 | -0.3 ±0.4 points | 114 | -3 ±4 points | no |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -740,29 +741,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 
 #### What each resource is worth
 
-From 96 games on 24 maps (numbers 1 to 24), rules number 18. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 80 games on 80 maps (numbers 1 to 80), rules number 19. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 19% (253) | 22% (185) | 21% (42) | +0.02 ±0.11 | no |
-| Energy | 60 | 22% (194) | 18% (234) | 21% (52) | -0.02 ±0.13 | no |
-| Food | 30 | 18% (222) | 20% (239) | 37% (19, too few) | +0.05 ±0.12 | no |
-| Food | 60 | 18% (204) | 20% (201) | 24% (75) | +0.09 ±0.12 | no |
-| Science | 30 | 15% (239) | 22% (210) | 39% (31) | +0.15 ±0.12 | yes |
-| Science | 60 | 17% (253) | 23% (193) | 24% (34) | +0.04 ±0.14 | no |
-| Prestige | 30 | 22% (366) | 12% (113) | 0% (1, too few) | -0.09 ±0.09 | no |
-| Prestige | 60 | 23% (251) | 16% (188) | 20% (41) | -0.04 ±0.14 | no |
+| Energy | 30 | 18% (212) | 22% (155) | 21% (33) | 0.00 ±0.13 | no |
+| Energy | 60 | 20% (173) | 21% (184) | 16% (43) | 0.00 ±0.12 | no |
+| Food | 30 | 17% (206) | 20% (171) | 39% (23, too few) | +0.10 ±0.12 | no |
+| Food | 60 | 21% (182) | 12% (147) | 34% (71) | +0.05 ±0.13 | no |
+| Science | 30 | 20% (202) | 20% (184) | 14% (14, too few) | +0.02 ±0.10 | no |
+| Science | 60 | 21% (205) | 18% (167) | 21% (28, too few) | +0.01 ±0.10 | no |
+| Prestige | 30 | 22% (319) | 14% (78) | 0% (3, too few) | -0.08 ±0.11 | no |
+| Prestige | 60 | 21% (217) | 19% (145) | 18% (38) | -0.04 ±0.12 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 67 | 60 | +0.6 ±1.4 points | 33 | +2 ±5 points | no |
-| Energy | 60 | 231 | 221 | -0.2 ±0.2 points | 152 | -3 ±4 points | no |
-| Food | 30 | 76 | 61 | +2.2 ±1.1 points | 36 | +8 ±4 points | yes |
-| Food | 60 | 280 | 197 | +0.5 ±0.3 points | 147 | +9 ±5 points | yes |
-| Science | 30 | 93 | 78 | +1.3 ±0.6 points | 46 | +6 ±3 points | yes |
-| Science | 60 | 220 | 193 | +0.4 ±0.4 points | 105 | +4 ±5 points | no |
-| Prestige | 30 | 45 | 43 | +0.5 ±1.6 points | 24 | +1 ±4 points | no |
-| Prestige | 60 | 218 | 192 | +0.2 ±0.3 points | 124 | +3 ±4 points | no |
+| Energy | 30 | 63 | 59 | +0.3 ±1.5 points | 31 | +1 ±5 points | no |
+| Energy | 60 | 225 | 201 | 0.0 ±0.3 points | 136 | 0 ±4 points | no |
+| Food | 30 | 78 | 61 | +1.8 ±1.1 points | 38 | +7 ±5 points | yes |
+| Food | 60 | 258 | 211 | +0.3 ±0.3 points | 142 | +4 ±4 points | yes |
+| Science | 30 | 75 | 80 | -0.1 ±0.8 points | 43 | -1 ±4 points | no |
+| Science | 60 | 217 | 200 | +0.1 ±0.3 points | 116 | +1 ±4 points | no |
+| Prestige | 30 | 45 | 43 | +1.0 ±2.0 points | 23 | +2 ±5 points | no |
+| Prestige | 60 | 220 | 185 | +0.3 ±0.4 points | 111 | +4 ±5 points | no |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.

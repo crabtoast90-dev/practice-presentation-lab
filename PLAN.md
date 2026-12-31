@@ -483,7 +483,7 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 ## Open galaxy 4, the elements retuned (Brian, 2026-12-31, after kickoff 47)
 - [x] Four Fire 75%, Ice says "shatters" on one planet, Brittle Cold every third strike, Shadow two and four up, Light four and six down (rules number 18)
 - [x] Cordelia, a legendary world with the rule "a planet you mend is also charged": rule, globe, traits, words, measured
-- [x] Cordelia's three films ($1.33, Brian: up to $2), in the game (rules number 19)
+- [x] Cordelia's three films ($1.33, Brian: up to $2), in the game (rules number 20)
 - [ ] Brian gives Cordelia a look score
 - [ ] Brian plays with Water and says what is off
 

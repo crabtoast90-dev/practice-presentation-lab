@@ -1,6 +1,6 @@
 # Quiet rules of the open galaxy
 
-Rules of the current game (`galaxy-4.html`, rules number 17, 2026-12-31, with the elements as reworked and one kind of probe) that change how a game goes and that **the page never tells the player**, or that **no record shows Brian or Kelly deciding**. Written for Brian (2026-12-30: "tell me if there's any other unsaid rules like this that have been put in"). Nothing here was changed; the list is his to go through.
+Rules of the current game (`galaxy-4.html`, rules number 18, 2026-12-31, with the elements as reworked, one kind of probe and systems that fly faster from year 50) that change how a game goes and that **the page never tells the player**, or that **no record shows Brian or Kelly deciding**. Written for Brian (2026-12-30: "tell me if there's any other unsaid rules like this that have been put in"). Nothing here was changed; the list is his to go through.
 
 **How to read it.** *Told:* where a player can read it; "no" means nowhere. "Session" under *Who decided* means a Claude session's own call that the records mark as such; "no record" means nobody wrote down a decision. V2, V3 and V4 are the second to fourth version (2026-12-25). *Weight* is my judgment from the rules, not a measurement, unless a number is given: **decides** games, **tilts** them, **small**.
 
@@ -98,7 +98,7 @@ No record shows Brian or Kelly deciding these, though a player can read them.
 
 ## Left out, because Brian has ruled on them
 
-Every planet's Health is multiplied before a fight so that it lasts ("let's just keep the health rule for now", 2026-12-30). Guards of legendary worlds keep growing with the middle system (rule 1). Prices of rare and legendary worlds, the capital's base income, the strong raiders themselves, the 30% speed of a chase within two places. Gone: whoever trails pays less (Brian, 2026-12-25), and Energy left at the end counting as Prestige (Brian, 2026-12-30, rules number 15).
+Every system flies 20% faster from year 50 and another 20% from each of years 60, 70 and 80, and raiders and probes do not (Brian, 2026-12-31): the page tells all of it, each step when it comes and the whole in How to play. Every planet's Health is multiplied before a fight so that it lasts ("let's just keep the health rule for now", 2026-12-30). Guards of legendary worlds keep growing with the middle system (rule 1). Prices of rare and legendary worlds, the capital's base income, the strong raiders themselves, the 30% speed of a chase within two places. Gone: whoever trails pays less (Brian, 2026-12-25), and Energy left at the end counting as Prestige (Brian, 2026-12-30, rules number 15).
 
 ## Two lines in the first list that were wrong
 
