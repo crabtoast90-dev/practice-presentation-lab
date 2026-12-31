@@ -1378,6 +1378,45 @@ Brian: "Apparently there's a rule that when the game ends you get 1/4 of your un
 - **From the sixteenth second of a fight every hit grows harder,** by 10% a second.
 - Known to him since that evening: every planet's Health is multiplied before a fight so that it lasts.
 
+### Kickoff 42 never ran (2026-12-31, in the design room)
+Brian: "We previously made the call to remove the probe modes besides Auto Explorer. All our sessions are done, and this seems to still be in the game. Was this lost? Let's remove it."
+
+**It was lost.** Kickoff 42 of 2026-12-30 (probes, Cynosure's speed, comets, the wording of traits, Food shared evenly) left no report, no row in `LOG.md` and no branch. In the game at rules 15 *(Claude, from the code)*: the start page still offers three kinds of probe (`PROBES` in `data.js`), Cynosure's system still travels 50% faster (`storm` in `game.js`), and probes still take comets. Only its fifth part is in, Food shared evenly, built by the session of kickoff 43 because he asked for it there.
+
+**How it went unseen** *(my mistake)*: the design room marked kickoff 42 as running on his word that he starts every kickoff at once, without looking for a branch or a report, and did not follow up when no session for it showed in his list on 2026-12-30. The sessions that merged afterwards each wrote "before 42" in their records.
+
+**Decided:** the probe kinds besides the self-exploring one go, as decided on 2026-12-30. The design room puts all four lost parts into kickoff 51 (KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/`), in his words of that day *(my call that all four go in, not the probes alone; they were decided together)*. For Cynosure: kickoff 43 measured that the Heart's holder wins 88% with the speed and 79% without, on the old fights, against his target of about 80%; kickoff 51 measures both again on today's game.
+
+### No hint of a legendary world further away than 70% of the map (2026-12-31, in the design room)
+Brian: "An additional thing to change, sometimes early game I get hints for legendary planets that are very far away, all the way on the other side of the galaxy. Let's make it so you don't have to go more than halfway across the map to find a legendary planet hint."
+
+And a minute later: "Actually, halfway across the map might be too restrictive. Let's say 70%. The specific case I am running into right now is that I am at the bottom right sector to start, and I got a hint for Phaedra being at the very northwest location. I think it's reasonable to ask me to go to the northeast and the southwest, but to go all the way to the northwest seems like a stretch at the beginning of the game."
+
+**Decided:** a hint never points at a legendary world further from where you start than 70% of the way across the map. Added to kickoff 51.
+
+**Where the far hints come from** *(Claude; 300 maps of each size, measured from the player's home against the greatest distance between two places of the map)*:
+- **Not from the hints the game gives by itself.** Those of years 2, 16 and 30 go to the nearest legendary world that is spoken of and not behind dust: the first lies a median 26% of the map away, and beyond 70% in 1% of maps at most.
+- **From the beacons.** Every beacon is tied to one legendary world when the map is made, dealt round the beacons in turn, wherever it lies (`map.js`). Of the beacons 11% (Standard) and 14% (Large) point at a world beyond 70%, and the beacons close to your home (3.4 and 4.5 a map within 30% of its width) do so just as often. So in about a third of Standard games and half of Large ones, a beacon near where you start points across the galaxy.
+- Of all legendary worlds that are spoken of (3.2 a map on Standard, 6.2 on Large), 11% and 14% lie beyond 70% of your home. With five sectors that line falls between the two neighbouring sectors, which stay in reach, and the two far ones, as in his example.
+
+**How the kickoff reads it** *(my calls, his to change)*: measured from the player's home, in a straight line, for the whole game and not only early; a beacon's hint goes to the nearest legendary world still open within that distance, and if there is none the beacon gives what it gives today when nothing is left to tell; the rivals are left as they are. The session reports how many legendary worlds a game then never hints at.
+
+### Hibernia becomes a rare world of Ice and Light (2026-12-31, in the design room)
+Brian: "One more thing we should change. The planet Hibernia looks cool, but is called the Frost Light World. But it is literally just an ice planet and does not have the light element. I think we should change this to a rare planet and use the current art as the rare trait that gives it light and ice."
+
+**Decided:** Hibernia becomes rare; the art it has becomes its rare trait, and that trait makes it a world of Ice and Light. Kickoff 52 (KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/`).
+
+**What it is today** *(Claude, from `worlds.js` and `hybrids.js`)*: a common world, "Frost light world", Ice only. It earns Prestige ("Pillars of Light": 5 a year, half as much again as the outermost planet) and fights as plain Ice ("Long Night", 8 Strike, more Armour). It has one film, `hibernia-1`, the pillars of light, shown with the earning trait. Worlds that are both Ice and Light today: Aurelle (rare), Isolde and Cynosure (legendary).
+
+**What follows from it** *(my calls, his to change)*: a rare world's reveal has two films, so the pillars of light become the second one, the one the dark and the flash lead up to, and the other trait needs one new film. That is a paid step: up to $2, with the two models already cleared for a sold game (Nano Banana 3 Edit and H3 Max Turbo; `CREDITS.md`, 2026-12-28), and nothing from Muse Video 2 while fal's answer is open. What the rare trait does is the session's to propose by what he said of Halgrim (the rule does what the picture shows); it builds its choice and names two others. The session also lists every other world whose name promises something its traits do not have.
+
+### The set bonus tooltip no longer explains that a bonus is kept through a fight (2026-12-31, in the design room)
+Brian, with a picture of the tooltip's first lines ("You have 2 planets. In a fight you keep the bonus you went in with, whichever planets fall:"): "We can remove this text from the Set Bonus tooltip. We don't need to tell the player this."
+
+**Decided:** the lines go; the tooltip shows the bonuses for two, four and six with the ones reached marked. The rule itself stays (his, of 2026-12-28: set bonuses hold through a fight). Given to the session of kickoff 51, which is changing words anyway.
+
+**How the note reads it** *(my calls, his to change)*: both sentences of the picture go, for the player's own sets and a rival's alike, since the chip already shows the count. Only while a fight is on and planets have gone dark does one short line stay, saying how many went in and how many still shine, because the chip then shows more planets than are lit. The rule is entered in `QUIET-RULES-galaxy4.md` as one the page no longer tells, by his choice.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -1774,6 +1813,18 @@ Page `reveal-look.html`. Question: is there a better sequence around the reveal 
 - **Lettering:** Newsreader with Source Sans 3 throughout; Lit by the world for the element, Title card for the descent, Clean edge for the rule. *(my call)* Brian has since put Clean edge in the game, with Lit by the world for legendary worlds; whichever sequence goes in follows that.
 - **The session's pick: The element for every world, with the third film of a legendary taken from The rule.** *(my call, theirs to decide)*
 - **Bought sound:** not bought. Worth it for one thing, the landing of a legendary's third film, one for each element. *(my call)*
+
+### What Brian said, and the slow descent (2026-12-31)
+Brian, after watching them: "There was some very cool stuff here. I have some clear takeaways. Of the 3 prototypes, it's very clearly the descent is best, the element is second, and the rule is third. For the rule and the element, it felt like we were doing a little bit too much visually with effects, and that was detracting from the sanctity and the raw awe and splendor of the planet art. It just made the game feel more transparently a game and with AI rather than like you're watching an awesome nature video. I think the element was doing some cool stuff, and with polish it could be quite cool, but I worry it would do too much on this axis. The descent felt like it was much closer. It felt like it was taking me from location to location and still respecting the art. Even in the descent, however, I felt like the art was not getting enough time to really breathe. We were going a bit too quickly between locations. I needed a bit more time to process what each trait was. And especially on the legendary, but for all of them, I wanted a bit more time and lead in to watch the art before I saw what the effect was. To summarize my takeaways, the current reveal sequence is closer to optimal than I thought it was. We lose a lot by adding some effects and taking you out of the immersion of just looking at the art and appreciating it and having that be the mechanism for suspense. I think let's see if we can have a version of the descent that allows us to maintain that immersion and feeling of slower pacing and getting a chance to appreciate the art. That can be our next step."
+- **His ranking: The descent, then The element, then The rule.** No number given. The session's pick (The element with The rule's third film) is off the table.
+- **Built: The slow descent,** a fifth sequence on the same page; the first descent stays as he saw it. Fewer effects: no burning edge, no light points, no zoom, no flash, no heartbeats, no large "Legendary world" over the picture, no numbers counting up. *(my call)*
+- **Every film stands alone before its words:** 4.8 s, 4.8 s and 6 s for the legendary one, not counting the 2.3 s in which the second and third open. Then every trait gets its full words, the first one too, for 4.8 s before the camera leaves. *(my call)*
+- **The first film simply runs on at 7.2 s,** where a common card would come, as today and in his own words for the rule ("until the first reveal continues"). Nothing says "rare" but the card that does not come. *(my call)*
+- **The price is time:** a rare world 25.2 s (today 19.2, the first descent 14.4), a legendary one 40.8 s (today 26.4, the first descent 24). Skip works at any moment. *(my call)*
+- **On the way to the third place** the planet passes through its night, and the place opens in its first light. Kept from the first descent, without its darkness and heartbeats. *(my call)*
+- **Words** stand low on the left and fade in and out; the art is only darkened under them. *(my call)*
+- **Music:** slow chords, a harp and one voice, no drums; a trait gets a few quiet notes. Places keep their own sounds by today's rule. *(my call)*
+- **Films run at 66 to 80% of their speed,** so that most last until their words come, and melt into their own beginning after that. Between two of their pictures the canvas blends, so that slow does not look jerky. *(my call)*
 
 ## The elements reworked, built and measured (kickoff 47, 2026-12-31)
 Brian's words and his rules stand above ("The five elements, Brian's review", "The elements, second round", "The elements, third round"). Built as rules number 14; the numbers and a full report: KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`. **Open for Brian:** a fun score, whether the freeze stays, what to do about Light and Water, and whether Fire four should ramp more.

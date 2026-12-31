@@ -5,11 +5,13 @@
    "7.2 s",
    "7.2 s",
    "7.2 s",
+   "7.2 s",
    "7.2 s"
   ],
   [
    "Rare world",
    "19.2 s, on a press",
+   "25.2 s, on a press",
    "14.4 s, on a press",
    "14.4 s, on a press",
    "14.4 s, on a press"
@@ -17,6 +19,7 @@
   [
    "Legendary world",
    "26.4 s, on a press",
+   "40.8 s, on a press",
    "21.6 s, on a press",
    "24 s, on a press",
    "24 s, on a press"
@@ -24,6 +27,7 @@
   [
    "Earliest moment a watcher can tell that it is not common",
    "0 s for the 22 rare and legendary worlds of two elements, by their own music. 7.2 s for the rest: the first film runs on where a common card would come",
+   "7.2 s: the first film simply runs on",
    "7.2 s: the second film begins where a common card would come",
    "7.2 s, the same",
    "7.2 s, the same"
@@ -31,13 +35,23 @@
   [
    "Earliest moment a watcher can tell rare from legendary",
    "16.3 s: only the last trait gets the held breath and the dark",
+   "27.6 s: the camera leaves for a third place",
    "12 s, at the second landing: the sound goes on differently, and the element starts to creep in",
    "12 s by the sound, 14.4 s by the picture: the camera leaves the planet again",
    "12 s by the sound, 14.4 s by the picture: the screen goes black"
   ],
   [
+   "A film alone on the screen before its words",
+   "4.8 s, the last 4.3 s and half a second of dark",
+   "4.8 s, 4.8 s and 6 s, not counting the 2.3 s in which the second and third open",
+   "2.4 s and 1.8 s; the third none, picture and words come together",
+   "2.4 s and 2.4 s; the third none, picture and words come together",
+   "2.4 s and 2.6 s; the third none, its words come first"
+  ],
+  [
    "How the picture changes",
    "1 way, one film melting into the next, and one flash",
+   "1 journey, the second time through the night",
    "5 elements, each in a small and a large form: 10",
    "1 journey at 3 depths",
    "2 ways (a cut, a rise), and the way through the name"
@@ -45,6 +59,7 @@
   [
    "Sounds of its own",
    "Music for 16 combinations of elements",
+   "5 keys with 3 parts each: 15",
    "5 elements with 3 parts each: 15",
    "5 keys with 3 parts each: 15",
    "15 parts and 10 single sounds: 25"
@@ -52,6 +67,7 @@
   [
    "What decides which one plays",
    "The elements, for the music alone",
+   "How rare the world is",
    "The element of the world",
    "How rare the world is",
    "What the trait does: fights or earns, and which resource"
@@ -59,6 +75,7 @@
   [
    "Heaviest moment on a phone",
    "Two films, no canvas",
+   "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
    "1 thing drawn, next to no triangles, screen painted 1.0 times. Limits: 60 things, 140 thousand, 8 times",
    "30 things drawn, 49 thousand triangles, screen painted 5.8 times. Limits: 60 things, 140 thousand, 8 times",
    "1 thing drawn, next to no triangles, screen painted 1.0 times. Limits: 60 things, 140 thousand, 8 times"
@@ -66,6 +83,7 @@
   [
    "Added sound, if the game had it for every world",
    "18.0 MB there now",
+   "+4.8 MB, and 15.1 MB of today’s no longer needed",
    "+3.1 MB, and 15.1 MB of today’s no longer needed",
    "+3.3 MB, and 15.1 MB of today’s no longer needed",
    "+3.8 MB, and 15.1 MB of today’s no longer needed"
@@ -73,6 +91,7 @@
   [
    "Added pictures",
    "None",
+   "None, the planet is already there",
    "None, all drawn as it runs",
    "None, the planet is already there",
    "None"
@@ -82,18 +101,21 @@
  "card": {
   "common": {
    "today": 7.2,
+   "calm": 7.2,
    "element": 7.2,
    "descent": 7.2,
    "rule": 7.2
   },
   "rare": {
    "today": 19.2,
+   "calm": 25.2,
    "element": 14.4,
    "descent": 14.4,
    "rule": 14.4
   },
   "legendary": {
    "today": 26.4,
+   "calm": 40.8,
    "element": 21.6,
    "descent": 24,
    "rule": 24
@@ -101,6 +123,11 @@
  },
  "budget": {
   "phone": {
+   "calm": {
+    "calls": 32,
+    "tris": 53009,
+    "area": 6.793620123951877
+   },
    "element": {
     "calls": 1,
     "tris": 1,

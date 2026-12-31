@@ -79,13 +79,19 @@ void main(){ vec2 P=sq(v); vec3 col;
 // One film melting into another, and nothing else.
 const MIX = HEAD + /* glsl */ `
 uniform float uO; void main(){ vec3 c=film(uA,uUA,v,uAa,uFa,uZa); if(uO>.001) c=mix(c,film(uB,uUB,v,uAb,uFb,uZb),uO); c*=1.+uHit*.2; o=vec4(c*uFade,1.); }`;
-const VERT = '#version 300 es\nin vec2 p; out vec2 v; void main(){ v=p*.5+.5; gl_Position=vec4(p,0.,1.); }', PROGRAMS = { element: ELEMENT, iris: IRIS, cut: CUT, mix: MIX };
+// The slow descent: a film with an edge as soft as a cloud. uP is the picture before the newest one, uK how far the time between the two has passed.
+const CALM = HEAD + /* glsl */ `
+uniform sampler2D uP; uniform vec2 uCe; uniform float uR,uSc,uO,uK,uDim;
+void main(){ vec2 d=sq(v)-sq(uCe); float r=length(d), soft=min(.62,uR*.95), cl=(texture(uN,sq(v)*.35+uT*.004).r-.5)*min(.3,uR*.45); float a=1.-smoothstep(uR-soft,uR,r+cl); a=uR>8.?1.:a; vec2 q=(v-uCe)/uSc+uCe;
+  vec3 c=film(uA,uUA,q,uAa,uFa,uZa); if(uK<.995) c=mix(film(uP,uUA,q,uAa,uFa,uZa),c,uK); if(uO>.001) c=mix(c,film(uB,uUB,q,uAb,uFa,uZb),uO); a*=uFade; o=vec4(c*uDim*a,a); }`;
+const VERT = '#version 300 es\nin vec2 p; out vec2 v; void main(){ v=p*.5+.5; gl_Position=vec4(p,0.,1.); }', PROGRAMS = { element: ELEMENT, iris: IRIS, cut: CUT, mix: MIX, calm: CALM };
 function noise(gl) { // a small cloud picture that repeats without a seam: four different ones in its four channels
   const S = 256, d = new Uint8Array(S * S * 4); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let c = 0; c < 4; c++) { const f = new Float32Array(S * S); let amp = 1; for (let g = c < 2 ? 4 : 8, k = 0; k < 5; k++, g *= 2, amp *= .55) { const v = Array.from({ length: g * g }, rnd); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const X = x * g / S, Y = y * g / S, i = X | 0, j = Y | 0; let u = X - i, w = Y - j; u = u * u * (3 - 2 * u); w = w * w * (3 - 2 * w); const a = v[j * g + i], b = v[j * g + (i + 1) % g], e = v[((j + 1) % g) * g + i], h = v[((j + 1) % g) * g + (i + 1) % g]; f[y * S + x] += amp * ((a + (b - a) * u) * (1 - w) + (e + (h - e) * u) * w); } } let lo = 9, hi = -9; for (const q of f) { lo = Math.min(lo, q); hi = Math.max(hi, q); } for (let i = 0; i < f.length; i++) d[i * 4 + c] = 255 * (f[i] - lo) / (hi - lo); }
   const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, S, S, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return t;
 }
 
+const TEST = new URLSearchParams(location.search).has('test'), v0 = (c) => TEST || !c.v || c.v.paused;
 export class Film {
   constructor(canvas) {
     this.c = canvas; const gl = this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'high-performance', preserveDrawingBuffer: new URLSearchParams(location.search).has('test') }); if (!gl) return;
@@ -101,18 +107,18 @@ export class Film {
   of(clip) {
     const gl = this.gl, v = clip.v; let o = this.tex.get(clip); if (!o) { o = { t: this.blank(gl), at: -1, ar: 1.78, fresh: true }; this.tex.set(clip, o); if (v.requestVideoFrameCallback) { o.cb = true; const f = () => { o.fresh = true; if (this.tex.get(clip) === o) v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); } }
     const src = v.readyState >= 2 && v.videoWidth ? v : clip.pic?.complete && clip.pic.naturalWidth ? clip.pic : null; if (!src) return o; const now = src === v ? v.currentTime : -.5;
-    if (now !== o.at && (o.fresh || !o.cb || v.paused)) { gl.bindTexture(gl.TEXTURE_2D, o.t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); o.at = now; o.fresh = false; o.ar = (src.videoWidth || src.naturalWidth) / (src.videoHeight || src.naturalHeight); this.ups++; } return o;
+    if (now !== o.at && (o.fresh || !o.cb || v.paused)) { if (clip.blend && src === v) { const p = o.p ?? this.blank(gl); if (o.at >= 0) o.p = o.t, o.t = p; else o.p = p; o.step = (now - o.at) / (v.playbackRate || 1); o.when = performance.now(); } gl.bindTexture(gl.TEXTURE_2D, o.t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); o.at = now; o.fresh = false; o.ar = (src.videoWidth || src.naturalWidth) / (src.videoHeight || src.naturalHeight); this.ups++; } return o;
   }
   // The same film's still, so small that it is a soft wash of its colours.
   wash(clip) { const gl = this.gl; let t = this.small.get(clip); if (t) return t; const im = clip.pic; if (!im?.complete || !im.naturalWidth) return this.none ??= (() => { const e = this.blank(gl); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([20, 20, 28])); return e; })(); const c = document.createElement('canvas'); c.width = 14; c.height = 9; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, 14, 9); t = this.blank(gl); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); this.small.set(clip, t); return t; }
   mask(canvas) { const gl = this.gl; this.m ??= this.blank(gl); gl.bindTexture(gl.TEXTURE_2D, this.m); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
   // kind: element, iris or cut; a, b: the film that goes and the film that comes; the rest are the numbers named in the drawings above.
   draw(kind, a, b, set) {
-    const gl = this.gl; if (!gl || gl.isContextLost() || this.idle /* only in ?test: moments nobody looks at are not drawn */) return; this.warm(); this.size(); const q = this.P[kind], A = this.of(a), B = b === a ? A : this.of(b); gl.viewport(0, 0, this.c.width, this.c.height); gl.useProgram(q.p); const vals = { uA: A.t, uB: B.t, uN: this.n, uUA: this.wash(a), uUB: this.wash(b), uM: this.m ?? this.n, uRes: [this.c.width, this.c.height], uAa: A.ar, uAb: B.ar, uFa: 0, uFb: 0, uZa: 1, uZb: 1, uHit: 0, uFade: 1, ...set }; let unit = 0;
+    const gl = this.gl; if (!gl || gl.isContextLost() || this.idle /* only in ?test: moments nobody looks at are not drawn */) return; this.warm(); this.size(); const q = this.P[kind], A = this.of(a), B = b === a ? A : this.of(b); gl.viewport(0, 0, this.c.width, this.c.height); gl.useProgram(q.p); const vals = { uA: A.t, uB: B.t, uN: this.n, uUA: this.wash(a), uUB: this.wash(b), uM: this.m ?? this.n, uRes: [this.c.width, this.c.height], uAa: A.ar, uAb: B.ar, uFa: 0, uFb: 0, uZa: 1, uZb: 1, uHit: 0, uFade: 1, uDim: 1, uP: A.p ?? A.t, uK: a.blend && A.p && !v0(a) && A.step > 0 && A.step < .15 ? Math.min(1, (performance.now() - A.when) / 1000 / A.step) : 1, ...set }; let unit = 0;
     for (const [k, [l, type]] of Object.entries(q.u)) { const x = vals[k] ?? (type === gl.FLOAT_VEC2 ? [0, 0] : type === gl.FLOAT_VEC3 ? [0, 0, 0] : 0); if (type === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(l, unit++); } else if (type === gl.FLOAT_VEC2) gl.uniform2fv(l, x); else if (type === gl.FLOAT_VEC3) gl.uniform3fv(l, x); else if (type === gl.INT) gl.uniform1i(l, x); else gl.uniform1f(l, x); }
     gl.activeTexture(gl.TEXTURE0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); this.draws++;
   }
   // Megabytes on the graphics card, for the budget.
-  get bytes() { let n = this.c.width * this.c.height * 4 * 2 + 256 * 256 * 5.4 + (this.maskBytes ?? 0); for (const o of this.tex.values()) n += o.px ?? 1280 * 720 * 4; return n; }
-  drop() { const gl = this.gl; for (const o of this.tex.values()) gl.deleteTexture(o.t); for (const t of this.small.values()) gl.deleteTexture(t); this.tex.clear(); this.small.clear(); }
+  get bytes() { let n = this.c.width * this.c.height * 4 * 2 + 256 * 256 * 5.4 + (this.maskBytes ?? 0); for (const o of this.tex.values()) n += (o.px ?? 1280 * 720 * 4) * (o.p ? 2 : 1); return n; }
+  drop() { const gl = this.gl; for (const o of this.tex.values()) { gl.deleteTexture(o.t); if (o.p) gl.deleteTexture(o.p); } for (const t of this.small.values()) gl.deleteTexture(t); this.tex.clear(); this.small.clear(); }
 }

@@ -5,12 +5,14 @@ export const CAST = ['candela', 'thalor', 'phaedra', 'perenna', 'thetis', 'vespe
 export const WORLDS = [['candela', 'Common'], ['thalor', 'Rare, Water'], ['phaedra', 'Legendary, Fire'], ['perenna', 'Legendary, Ice'], ['thetis', 'Legendary, Water'], ['vesper', 'Legendary, Light'], ['proserpine', 'Legendary, Shadow'], ['ten', 'Ten commons in a row']];
 export const SEQS = [
   { id: 'today', name: 'Today', bet: 'The game as it is, in the new typefaces: the same film change for every trait, and the last one gets a held breath and a flash.' },
+  { id: 'calm', name: 'Slow descent', bet: 'The bet: the art is the suspense. The same journey without effects. Every film has the screen to itself first, then its words come up quietly, and only then you travel on.' },
   { id: 'element', name: 'The element', bet: 'The bet: the world itself does the revealing. Its element burns, freezes, floods, blinds or darkens the picture, and the next film comes out of it.' },
   { id: 'descent', name: 'The descent', bet: 'The bet: one unbroken journey. You never leave the planet, and the rarer it is, the deeper you fall.' },
   { id: 'rule', name: 'The rule', bet: 'The bet: what a unique planet does is the shock. The screen goes black, its rule is spoken, and you go through its name into the film.' },
 ];
 // hit2: the second trait lands; hit3: the third, unique one; stay and rare: how long after the last landing a press goes on. The second film starts at 7.2 in all three (three bars of 2.4), where a common world's card comes.
-export const TIMES = { element: { hit2: 12, hit3: 19.2, stay: 2.4, rare: 2.4 }, descent: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 }, rule: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 } };
+// The slow descent (calm) names every trait in full: words at hit1 to hit3, the camera leaves at leave1 and leave2, the next film fills the screen at there2 and there3.
+export const TIMES = { calm: { hit1: 9.6, leave1: 14.4, there2: 18, hit2: 22.8, leave2: 27.6, there3: 32.4, hit3: 38.4, stay: 2.4, rare: 2.4 }, element: { hit2: 12, hit3: 19.2, stay: 2.4, rare: 2.4 }, descent: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 }, rule: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 } };
 // A unique trait's rule in four breaths. Put together they are the game's own words, which the check compares.
 export const PHRASES = {
   phaedra: ['In every fight,', 'the first planet you lose', '*comes back at once*', 'with 60% of its Health.'],
