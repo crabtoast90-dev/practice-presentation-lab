@@ -1401,6 +1401,15 @@ And a minute later: "Actually, halfway across the map might be too restrictive. 
 
 **How the kickoff reads it** *(my calls, his to change)*: measured from the player's home, in a straight line, for the whole game and not only early; a beacon's hint goes to the nearest legendary world still open within that distance, and if there is none the beacon gives what it gives today when nothing is left to tell; the rivals are left as they are. The session reports how many legendary worlds a game then never hints at.
 
+### Hibernia becomes a rare world of Ice and Light (2026-12-31, in the design room)
+Brian: "One more thing we should change. The planet Hibernia looks cool, but is called the Frost Light World. But it is literally just an ice planet and does not have the light element. I think we should change this to a rare planet and use the current art as the rare trait that gives it light and ice."
+
+**Decided:** Hibernia becomes rare; the art it has becomes its rare trait, and that trait makes it a world of Ice and Light. Kickoff 52 (KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/`).
+
+**What it is today** *(Claude, from `worlds.js` and `hybrids.js`)*: a common world, "Frost light world", Ice only. It earns Prestige ("Pillars of Light": 5 a year, half as much again as the outermost planet) and fights as plain Ice ("Long Night", 8 Strike, more Armour). It has one film, `hibernia-1`, the pillars of light, shown with the earning trait. Worlds that are both Ice and Light today: Aurelle (rare), Isolde and Cynosure (legendary).
+
+**What follows from it** *(my calls, his to change)*: a rare world's reveal has two films, so the pillars of light become the second one, the one the dark and the flash lead up to, and the other trait needs one new film. That is a paid step: up to $2, with the two models already cleared for a sold game (Nano Banana 3 Edit and H3 Max Turbo; `CREDITS.md`, 2026-12-28), and nothing from Muse Video 2 while fal's answer is open. What the rare trait does is the session's to propose by what he said of Halgrim (the rule does what the picture shows); it builds its choice and names two others. The session also lists every other world whose name promises something its traits do not have.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
