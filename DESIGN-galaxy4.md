@@ -237,22 +237,23 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
 | **Foundry** | This planet earns 25% more, on top of everything | This planet earns 35% more, on top of everything | This planet earns 45% more, on top of everything |
-| **Great Foundry** | It earns 40% more on top of everything, and the planets beside it earn 20% more | It earns 55% more on top of everything, and the planets beside it earn 30% more | It earns 75% more on top of everything, and the planets beside it earn 40% more |
+| **Great Foundry** | It earns 40% more on top of everything, and the planets beside it gain 20% of what their own traits earn | It earns 55% more on top of everything, and the planets beside it gain 30% of what their own traits earn | It earns 75% more on top of everything, and the planets beside it gain 40% of what their own traits earn |
 | **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
 | **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
 | **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
 | **Great Observatory** | +12 Science a year | +16 Science a year | +21 Science a year |
-| **Arsenal** | This planet strikes 50% harder | This planet strikes 70% harder | This planet strikes 95% harder |
-| **Great Arsenal** | It strikes 95% harder, and hits every enemy planet | It strikes 125% harder, and hits every enemy planet | It strikes 165% harder, and hits every enemy planet |
-| **Bastion** | It has 2.1 times as much Health | It has two and a half times as much Health | It has three times as much Health |
-| **Great Bastion** | It has 3.25 times as much Health, and the planets beside it 30% more | It has four times as much Health, and the planets beside it 40% more | It has five times as much Health, and the planets beside it 55% more |
-| **Relay** | The planets beside it lend it 22% of their Strength | The planets beside it lend it 30% of their Strength | The planets beside it lend it 40% of their Strength |
-| **Great Relay** | The planets beside it still lend it 22% of their Strength, and all your other planets 9% | The planets beside it still lend it 30% of their Strength, and all your other planets 12% | The planets beside it still lend it 40% of their Strength, and all your other planets 16% |
+| **Arsenal** | +50% of its world's own Strike | +70% of its world's own Strike | +95% of its world's own Strike |
+| **Great Arsenal** | +95% of its world's own Strike, and it hits every enemy planet | +125% of its world's own Strike, and it hits every enemy planet | +165% of its world's own Strike, and it hits every enemy planet |
+| **Bastion** | +110% of its world's own Health | +150% of its world's own Health | +200% of its world's own Health |
+| **Great Bastion** | +225% of its world's own Health, and the planets beside it gain 30% of theirs | +300% of its world's own Health, and the planets beside it gain 40% of theirs | +400% of its world's own Health, and the planets beside it gain 55% of theirs |
+| **Relay** | The planets beside it lend it 22% of their Strike | The planets beside it lend it 30% of their Strike | The planets beside it lend it 40% of their Strike |
+| **Great Relay** | The planets beside it still lend it 22% of their Strike, and all your other planets 9% | The planets beside it still lend it 30% of their Strike, and all your other planets 12% | The planets beside it still lend it 40% of their Strike, and all your other planets 16% |
 
+- **A world's own Health and Strike** are what it has before people, traits and callings add to it. The Bastion's and the Arsenal's share goes into the same sum as all of these, so the more a planet has already, the less they change it; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strength (on a rare world 30%), and to a Great one all the others lend some as well (12%). Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strike (on a rare world 30%), and to a Great one all the others lend some as well (12%). Lent Strike is never lent again, and nobody loses what it lends. It suits a build round one great striker.
 
 ## 12. The capital and its calling
 
@@ -516,7 +517,7 @@ The heart of the game's appeal, and the most worked on part.
 - Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
 - **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
 
-There are 217 films; only the Heart has none of its own and borrows four. Rare and unique traits have one of their own; common traits may share (Brian: "I think common traits sharing art is totally fine").
+There are 221 films, and no two worlds play the same one (Brian, 2026-12-31: "Let's make new clips for all 10 of these cases").
 
 ## 24. Screens and controls
 

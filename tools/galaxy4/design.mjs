@@ -218,10 +218,11 @@ ${['common', 'rare', 'legendary'].map((k) => row(k[0].toUpperCase() + k.slice(1)
 ${head('Building', 'On a common world', 'On a rare world', 'On a legendary world')}
 ${Object.entries(BUILD).flatMap(([k, b]) => [false, true].map((g) => row(`**${g ? 'Great ' : ''}${b.name}**`, ...['common', 'rare', 'legendary'].map((rarity) => buildLine(k, { rarity }, g))))).join('\n')}
 
+- **A world's own Health and Strike** are what it has before people, traits and callings add to it. The Bastion's and the Arsenal's share goes into the same sum as all of these, so the more a planet has already, the less they change it; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strength (on a rare world ${pc(WORKS.rare.relay[0])}), and to a Great one all the others lend some as well (${pc(WORKS.rare.relay[2])}). Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strike (on a rare world ${pc(WORKS.rare.relay[0])}), and to a Great one all the others lend some as well (${pc(WORKS.rare.relay[2])}). Lent Strike is never lent again, and nobody loses what it lends. It suits a build round one great striker.
 
 ## 12. The capital and its calling
 
@@ -419,7 +420,7 @@ The heart of the game's appeal, and the most worked on part.
 - Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
 - **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
 
-There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} films; only the Heart has none of its own and borrows four. Rare and unique traits have one of their own; common traits may share (Brian: "I think common traits sharing art is totally fine").
+There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} films, and no two worlds play the same one (Brian, 2026-12-31: "Let's make new clips for all 10 of these cases").
 
 ## 24. Screens and controls
 

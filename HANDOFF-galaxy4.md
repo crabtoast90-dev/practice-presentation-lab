@@ -1,5 +1,13 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Ten films of their own (kickoff 54, 2026-12-31)
+No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.md`, "Ten films of their own".
+- **Where:** `FILM` in `worlds.js` (file, sound, trait as written there): `cynosure-1` to `-4`, `vigil-1`, `threshold-1`, `kiln-1`, `sunder-1`, `cindral-1`, `lumen-1` in planet-clips, each with its still and its narrow copy (Kiln's is cut further right, in `clips-tall.sh`). `two-light`, `two-gate`, `two-chain`, `two-split`, `two-ash`, `two-lamp`, `light-2`, `gate-2` are no longer played here, but by the older pages: never delete them.
+- **If The Storm at the Middle goes** (kickoff 51): take `cynosure-3` out of `FILM` and give `cynosure-4` the new number of its trait. The file may stay.
+- **Words and calls:** `tools/galaxy4/shots-8.py`, sent with `gen-8.py` (own stop, $6, $4.11 spent). A river that has to flow: camera locked off, and nothing but the water in the request (`WHOLE`).
+- **Audit:** `node scripts/galaxy4-films.mjs --sheet=pairs.jpg` (half a minute; needs planet-clips beside this repository) lists films played twice and stills nearly alike. Run it after any new film. The first half is in the check, `--part=words`.
+- **State:** waiting for a look score by Brian and Kelly.
+
 ## Hibernia, a rare world of Ice and Light (kickoff 52, 2026-12-31, rules number 16)
 - **Where:** its line in `worlds.js` (under the thirty-five of the fourth galaxy) and in `hybrids.js` (moved to the rare ones, two clips). `hibernia-1` is the pillars (the rare trait, shown last), `hibernia-2` the garden under the ice (Long Night). The older games keep it common, with their own files.
 - **Film:** words in `shots-5.py` (`hibernia-1`; `hibernia-1b` is the framing not used), sent with `gen-7.py`, own stop at $2.
@@ -266,6 +274,13 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - A rival's planet, only under Details now: its people, its moon, its building, and that the numbers are the world's own.
   - Left out on purpose: the names of the traits.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
+
+## What a building's line says (Dec 31, 2026, kickoff 55)
+- **State:** in the game. No rule or number changed; whole games play out the same.
+- **With a planet:** `workLine(sys, ring, building, how)` in `works.js` reads the system with and without the building and says the difference: `new` (free planet), `great` (what Great adds to the plain one), `has` (what the one standing there does). Used on the card before and after buying, under Details, on a rival's planet and in the notice of a Great one.
+- **Without a planet:** `buildLine` in `data.js`, for the help page, `DESIGN-galaxy4.md` and the card look test. A share names what it is a share of. The planet library shows no buildings.
+- **Proof:** `scripts/galaxy4-lines.mjs` (six seconds; `--print` shows lines), and on the page `--part=paid`, which presses Bastion and Arsenal on a planet with one person and on a late one. A new building, or a new wording, needs its reading there (`against`).
+- **Other lines that promise a share the page does not bear out** (traits, callings, sets, Uniques): list in `DECISIONS.md`, "What a building says is what the planet then does". None changed; Brian decides.
 
 ## Strong raiders before a hidden legendary world (session of Dec 30, 2026, kickoff 44)
 - **State:** built, rules number 12 (11 is kickoff 43), waiting for a game by Brian (fun score). Brian has not decided whether the world should be free or kept for the victor; today it costs a legendary's price and anybody may take it (`ELITE.free`, `ELITE.keep` try the others).

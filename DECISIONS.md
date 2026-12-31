@@ -1514,6 +1514,23 @@ His Great Bastions at year 81: on Corvane (legendary) +93% where the line says f
 
 **Order:** kickoff 55, `prototypes/2026-12-31-open-galaxy-bastion-line/`. A sitting, about 45 minutes, $0.
 
+### What a building says is what the planet then does (2026-12-31, kickoff 55)
+- **The old line was never true** on a planet with more than one person. The adding rule and "two and a half times" stand together already in the second version of the game; the line went on into the fourth on 2026-12-25. The change of 2026-12-30 (buildings by rarity) only made it louder: "three times" on a legendary world.
+- **On a planet the line is in numbers of that planet** *(my call)*: before buying "+611 Health (1,637 → 2,248)", after it "611 of its 2,248 Health come from it", for Great "+611 more Health (2,248 → 2,859); beside it Hollin gains 107". The gain hardly ever changes later (only a technology changes it), so it needs no "today".
+- **On the help page and in the documents it is a share, and says of what** *(my call)*: "+150% of its world's own Health". The library shows no buildings, so nothing changed there.
+- **All six buildings go through the same rule, not only the Bastion and the Arsenal** *(my call)*: Gardens and Observatory left out what technologies add, and the Relay said Strength where it lends Strike. The Foundry's own line stays word for word; what a Great one gives its neighbours is said in numbers.
+- `scripts/galaxy4-lines.mjs` holds every line against the rules: 21,024 lines on 876 planets from the seven played logs. Six seconds more in part `paid` of the check.
+
+**Other lines that promise a share which the page does not bear out** (none changed; late examples from the played games, year 78 on; each share goes into one sum with people and the rest):
+- *Traits that earn:* at home +50%: Kharon earned 17% more. Two of a resource +40%: 13%. Beside a kind +50%: 14%. From so many people +50%: 9 to 19%. Outermost +40%: 13%. For each other planet of a kind, 60% in all: 17%. Years with you +100%: 17%. A neighbour's 10%: 1%.
+- *Traits that fight:* own Health +30%: 6 to 14%. Beside a kind +50% Strike: 17 to 20%. Outermost +50%: 22%. From so many people +70%: 18%. For each other planet of a kind, 25%: 6%. A neighbour's 30%: 3 to 6%.
+- *Uniques:* Strike for each fight won, 108% in all: 22 to 37%. Strike for each year with you (Perenna), 6%: 1%. The other Uniques that raise all your Strike (Celestine, Eldrane) or all you earn (Thetis, Nereid): about a third or less of what they say.
+- *Callings:* Citadel 9% for each person in the capital, 153% in all: Kharon had 59% more Health. The War Council works the same way by the code; no such planet was in the late logs.
+- *Sets:* two Light +60% Strike: 10 to 23%. Four Prestige "150% more on top": 28 to 37%. Six "100% more on top of that": 17 to 22%.
+- *People:* "+10% to all it does" for each: the 17 people of Kharon said +160% and gave 84% of its earnings, 63% of its Health.
+- *Technologies:* true, they count last on everything. Except Terraforming, which raises the share for being at home and so works like it.
+- *Not a share, but in the same spirit:* a Great Arsenal "hits every enemy planet", and does not say that each is then hit for less (half each at four planets); only the word Barrage explains it, on worlds that have it.
+
 ### Systems fly faster as the game goes on, from year 50 (2026-12-31, in the design room)
 Brian: "One more thing. I think we need to increase planet move speed over game time. In a game I just played, I took the heart, and then I wanted to go to the outer edge to go fight some strong raiders or get a legendary planet near the outer edge. This took 9 years to travel, even with the heart still having the 50% increased move speed. By the time I got the planet and came back, I barely had time to search out one enemy for a fight. With the new strong raiders at the edge of the planet, at the edge of the the galaxy, players are going to need move speed in order to be able to take these without losing all their agency to find time to fight. Let's increase planet move speed by 20% every 10 years, starting from year 50. Let's make sure the warp drive technology that increases your move speed by 40% is multiplicative on top of this, so it's not losing value over time."
 
@@ -2005,6 +2022,26 @@ Brian's words stand above in "Energy left at the end no longer counts as Prestig
 - The number of the rules now also watches the final standing; before, a change to it went unnoticed. *(my call)*
 - Rules that are told on the page but were a session's choice stand in a short list of their own at its end, not in the tables. *(my call)*
 - The old page kept in the card look test loses the line about Energy too, because it plays by today's rules. *(my call)*
+
+## Ten films of their own (kickoff 54, 2026-12-31)
+Brian: "Let's make new clips for all 10 of these cases." Four for Cynosure, one for each of six common worlds. No rule, number, rarity, element or globe changed; the rules' number stayed as it was.
+
+**Cynosure: one thought for all its films** *(my call)*: it is called the Heart, so it is the place where everything was made the first time, and it still works like a heart.
+- **The Undying River:** four rivers in one bed, gold, green, blue and pearl, side by side and never mixing: the four resources the trait earns. Line, old: "Ice, and a river that never froze." New: "Four rivers in one bed, and none of them ever ran dry."
+- **Rivers of Fire:** seen from high above, rivers of lava branch over snow like blood vessels from one glowing lake, and it beats: the light runs out to the ends, twice. Line, old: "On the far side of the same mountains." New: "They all leave from one place, and it beats."
+- **The Storm at the Middle:** from inside the eye, a wall of cloud all round, one window of sky, snow falling through the sun. Name and line kept. The session of kickoff 51 had not merged; on its branch this trait is gone with its rule. The film (`cynosure-3`) was made for the trait as it stood, as the kickoff says; if the trait goes, its entry under `cynosure` in `FILM` goes with it.
+- **The First Gate:** a double door taller than mountains swings open, and white light falls through the gap as five bands of colour, the five elements, which is what the trait is about. Name and line kept. No round arch and no sea, so that nobody thinks of Aurelune.
+
+**The six common worlds: another place, the same kind of world** *(names my call, his to change; every rule as before)*:
+- Vigil: "Skyfire Canyon" is now **"The Polar Crown"**, a small crown of polar light over open snow. Line kept ("People cross the stars to stand under it.").
+- Threshold: "The Old Gate" is now **"The Written Plain"**, signs kilometres long cut into the ground, with rain standing in them. Line kept ("Someone was here first. They left notes.").
+- Kiln: "Volcano Chain" is now **"Furnace Row"**, hollow hills that light up one after another. Line kept ("One wakes the next.").
+- Sunder: "Parted Sea" is now **"Low Water"**, the sea floor open to the horizon with ore in it; its other trait is "High Water". Line kept ("Twice a day the sea floor lies open to mine.").
+- Cindral, "Lightning Lake": bolts standing in a black mirror. Lumen, "Lamplit Sea": lamps under calm water, seen from above. Names and lines kept.
+
+**Drawn again:** the first heart looked like a volcano, the first door was small with a planet ring in its sky, Kiln's hills looked like brick huts, and Vigil's first crown filled the sky and would have outshone Skadi's rare trait. **Filmed again:** Sunder (its tide line shone like a lamp), Cindral (the storm died away), the river twice (the water stood still; it flowed once the camera did not move and every word was about the water).
+
+**Technical** *(my calls)*: last film of Cynosure eight seconds, like the last film of every rare and legendary world of the thirty, the others five. Sounds are the ones we had. The old films stay where they are: the scored pages and the frozen look tests play them. The audit is a script, `scripts/galaxy4-films.mjs`; a film played by two worlds, or a world without one, fails the check. Its measure was set on the six old second takes (0.80 to 0.93; the nearest strangers reach 0.75; the line is 0.78).
 
 ## The elements retuned, and Cordelia (2026-12-31, rules number 17)
 Brian, after the report of kickoff 47: "Yes, let's change the fire for piece to burn transfer 75% instead of being 50% stronger. for ice. The One Planet tooltip does not use the word shatter. Let's change it to say every 4th ice strike shatters the target, dealing extra damage and freezing. Currently the 4 piece mentioned shatter, but that's not mentioned anywhere else. For Celestine, I like the current version. Let's make a new planet that has the rule a planet you mend is also charged. Let's buff shadow and nerf Light. Buff the 2 and 4 for shadow, that is, not the 6. light 6 clearly needs to come down in the 4 a little bit as well. Let's keep an eye on water. I'd like to play with it in game. I think it's a little bit off, not quite right yet."

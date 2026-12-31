@@ -50,12 +50,12 @@ export const SITE = { on: 1, lost: 1, common: [80, 290], rare: [115, 390], legen
 export const siteOf = (w) => (SITE.on ? w.rarity : 'rare');
 export const worksOf = (b, w) => WORKS[siteOf(w)][b];
 export const ADDS = { gardens: 'food', observatory: 'science' };   // the resource such a building makes
-// What a building does on a world of this rarity, in words.
+// What a building does on a world of this rarity, in words, without a planet to look at: for the help page and the documents. A share says what it is a share of, because all but the Foundry's own go into one sum with people, traits and callings (Brian, 2026-12-31: "the Bastion building now lies"). What it does for one planet in numbers: workLine in works.js.
 export function buildLine(b, w, great = false) {
-  const [a, g, o] = worksOf(b, w), x = 1 + (great ? g : a), more = x === 2 ? 'twice as much' : x === 3 ? 'three times as much' : x === 4 ? 'four times as much' : x === 5 ? 'five times as much' : x === 2.5 ? 'two and a half times as much' : `${+x.toFixed(2)} times as much`;
-  if (b === 'foundry') return great ? `It earns ${p(g)} more on top of everything, and the planets beside it earn ${p(o)} more` : `This planet earns ${p(a)} more, on top of everything`;
-  if (ADDS[b]) return `+${great ? g : a} ${RES[ADDS[b]].name} a year`; if (b === 'arsenal') return great ? `It strikes ${p(g)} harder, and hits every enemy planet` : `This planet strikes ${p(a)} harder`;
-  if (b === 'bastion') return great ? `It has ${more} Health, and the planets beside it ${p(o)} more` : `It has ${more} Health`; return great ? `The planets beside it still lend it ${p(g)} of their Strength, and all your other planets ${p(o)}` : `The planets beside it lend it ${p(a)} of their Strength`;
+  const [a, g, o] = worksOf(b, w), v = p(great ? g : a);
+  if (b === 'foundry') return great ? `It earns ${v} more on top of everything, and the planets beside it gain ${p(o)} of what their own traits earn` : `This planet earns ${v} more, on top of everything`;
+  if (ADDS[b]) return `+${great ? g : a} ${RES[ADDS[b]].name} a year`; if (b === 'arsenal') return `+${v} of its world's own Strike${great ? ', and it hits every enemy planet' : ''}`;
+  if (b === 'bastion') return `+${v} of its world's own Health${great ? `, and the planets beside it gain ${p(o)} of theirs` : ''}`; return great ? `The planets beside it still lend it ${v} of their Strike, and all your other planets ${p(o)}` : `The planets beside it lend it ${v} of their Strike`;
 }
 // The calling of your capital: chosen once, in year `from`, then raised four times for Energy. Everything it does grows with the people living in the capital. per: how much for each person, level by level.
 export const CALL = { from: 22, cost: [0, 130, 300, 600, 1100] };
