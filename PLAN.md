@@ -492,3 +492,11 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Whole games before and after on both maps, with kickoffs 43 and 44 in the game; 42 was not
 - [ ] Brian plays a game with it and gives a fun score
 - [ ] Brian decides: four Fire passes on more instead of burning harder; the freeze; a legendary rule for Light and Water
+
+## End screen look test of the open galaxy (2026-12-31)
+Page `end-look.html`. Question: which look makes the end of the game read like a game, with the same content, as a page?
+- [x] Today's screen and three new ones on five endings, laptop and phone; every number compared with today's screen by the check
+- [x] Measures on the page and in the report
+- [ ] Look score of each version, laptop and phone: Brian
+- [ ] Look score of each version, laptop and phone: Kelly
+- [ ] Brian picks what goes into the game
