@@ -1,5 +1,5 @@
-// The reveal look test: five ways to reveal the same real planets, on the open galaxy's map. The game is not touched and nothing here reads it: words, cards and map are frozen (worlds.json, tools/reveal-look/capture.mjs).
-// ?seq=today|calm|element|descent|rule &world=phaedra|...|ten: starts with these chosen. ?debug: pictures a second. ?test: the clock moves only on __reveal.advance(ms).
+// The reveal look test: six ways to reveal the same real planets, on the open galaxy's map. The game is not touched and nothing here reads it: words, cards and map are frozen (worlds.json, tools/reveal-look/capture.mjs).
+// ?seq=today|grand|calm|element|descent|rule &world=phaedra|...|ten: starts with these chosen. ?debug: pictures a second. ?test: the clock moves only on __reveal.advance(ms).
 import { Stage } from '../planets/stage.js';
 import { Sound } from '../planets/sound.js';
 import { SOUND } from '../planets/sounds.js';
@@ -13,15 +13,15 @@ const Q = new URLSearchParams(location.search), test = Q.has('test'), $ = (s) =>
 document.body.classList.toggle('framed', Q.has('framed')); const tall = () => innerWidth < innerHeight;
 const say = (id) => (id === 'ten' ? 'Ten in a row' : W[id].name);
 $('#ui').innerHTML = `<div id="sky" hidden></div>${HTML}<div id="ten" hidden><b></b><button class="main" id="next">Next light</button><button id="stop">Stop</button></div>
-<section id="panel"><h1>Five ways to reveal a planet</h1><p class="say">Choose a sequence and a world, then press the light on the map. Turn your sound on.</p>
+<section id="panel"><h1>Six ways to reveal a planet</h1><p class="say">Choose a sequence and a world, then press the light on the map. Turn your sound on.</p>
 <h2>Sequence</h2><div class="seqs">${SEQS.map((s) => `<button data-seq="${s.id}">${s.name}</button>`).join('')}</div><p class="bet"></p>
 <h2>World</h2><div class="worlds">${WORLDS.map(([id, t]) => `<button data-world="${id}"><span>${say(id)}</span><small>${id === 'ten' ? 'All common' : t}</small></button>`).join('')}</div>
 <div class="go"><button class="main" id="play">Reveal it</button><button id="mute"></button><button id="onphone" class="notframed">Phone</button></div>
-<details><summary>The five beside each other</summary><div class="wide"></div></details></section><div id="phone" hidden><button>Back to the laptop view</button></div>`;
+<details><summary>The six beside each other</summary><div class="wide"></div></details></section><div id="phone" hidden><button>Back to the laptop view</button></div>`;
 const table = () => { $('#panel .wide').innerHTML = `<table><thead><tr><th></th>${SEQS.map((s) => `<th data-col="${s.id}">${s.name}</th>`).join('')}</tr></thead><tbody>${M.rows.map(([a, ...r]) => `<tr><th>${a}</th>${r.map((x, i) => `<td data-col="${SEQS[i].id}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table><p>${M.note}</p>`; }; table();
 
 const stage = new Stage($('#cv')), sound = new Sound(SOUND); sound.on = true;
-let seq = SEQS.some((s) => s.id === Q.get('seq')) ? Q.get('seq') : 'calm', world = WORLDS.some(([id]) => id === Q.get('world')) ? Q.get('world') : 'phaedra', mode = 'page', run = null, found = [], cur = null, wake = 0;
+let seq = SEQS.some((s) => s.id === Q.get('seq')) ? Q.get('seq') : 'grand', world = WORLDS.some(([id]) => id === Q.get('world')) ? Q.get('world') : 'phaedra', mode = 'page', run = null, found = [], cur = null, wake = 0;
 const reveal = makeReveal({ stage, sound, test, onEnd: after, onLeave: () => { if (mode === 'reveal') $('#map').className = 'leaving'; } });
 
 // ---- The map
@@ -29,7 +29,7 @@ const spot = (i) => { const P = PLACES[tall() ? 'phone' : 'laptop'], [bw, bh] = 
 const chosen = () => (run ? run.left[0] : world === 'ten' ? TEN[0] : world);
 function drawMap(fresh) { const m = $('#map'); m.style.backgroundImage = `url(./reveal-look/map-${tall() ? 'phone' : 'laptop'}.webp)`; m.replaceChildren(); found.forEach((id, i) => { const [x, y] = spot(i), d = document.createElement('div'); d.className = `got${id === fresh ? ' new' : ''}`; d.style.cssText = `left:${x}px;top:${y}px`; d.innerHTML = `<img alt="" src="./space/discs/${id}.webp"><span>${W[id].name}</span>`; m.append(d); }); if (run && !run.left.length) return; const b = document.createElement('button'), [x, y] = spot(run ? found.length : 0); b.id = 'light'; b.setAttribute('aria-label', 'Reveal this light'); b.style.cssText = `left:${x}px;top:${y}px`; b.onclick = go; m.append(b); }
 const fetchAhead = () => { const id = chosen(); if (id && !test) { clipFiles(W[id]).slice(0, 1).forEach((u) => clipBlob(u)); } };
-function choose() { $$('[data-seq]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.seq === seq)); $$('[data-world]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.world === world)); const S = SEQS.find((s) => s.id === seq); $('.bet').textContent = S.bet; $$('#panel [data-col]').forEach((e) => e.classList.toggle('on', e.dataset.col === 'today' || e.dataset.col === (seq === 'today' ? 'calm' : seq))); /* a phone has room for today's and one more */ $('#play').textContent = world === 'ten' ? 'Reveal all ten' : `Reveal ${say(world)}`; $('#mute').textContent = sound.on ? 'Sound on' : 'Sound off'; if (!test) { const u = new URL(location); u.searchParams.set('seq', seq); u.searchParams.set('world', world); history.replaceState(0, '', u); } }
+function choose() { $$('[data-seq]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.seq === seq)); $$('[data-world]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.world === world)); const S = SEQS.find((s) => s.id === seq); $('.bet').textContent = S.bet; $$('#panel [data-col]').forEach((e) => e.classList.toggle('on', e.dataset.col === 'today' || e.dataset.col === (seq === 'today' ? 'grand' : seq))); /* a phone has room for today's and one more */ $('#play').textContent = world === 'ten' ? 'Reveal all ten' : `Reveal ${say(world)}`; $('#mute').textContent = sound.on ? 'Sound on' : 'Sound off'; if (!test) { const u = new URL(location); u.searchParams.set('seq', seq); u.searchParams.set('world', world); history.replaceState(0, '', u); } }
 function go() {
   if (mode === 'reveal' && reveal.now) return; sound.wake(); if (world === 'ten' && !run) { run = { left: [...TEN], n: 0 }; found = []; drawMap(); } if (!run) { found = []; drawMap(); } clearTimeout(wake);
   const id = chosen(), l = $('#light'), r = l.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; cur = id; mode = 'reveal'; $('#panel').hidden = true; if (run) $('#ten').hidden = true; l.hidden = true; $('#map').style.transformOrigin = `${x}px ${y}px`; reveal.seq = seq; reveal.play(W[id], x, y);

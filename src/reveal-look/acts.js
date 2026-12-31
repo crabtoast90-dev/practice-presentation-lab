@@ -108,4 +108,4 @@ function plain(b, o, t, dt, cuts) {
   const [A, B, C] = b.c, third = o.P.third; if (t < cuts[1]) { if (t >= o.P.hit2) b.land(1, !third); if (!third && t >= o.P.told) return b.rest(t, dt); return o.film.draw('mix', A, B, { uO: o.ss(cuts[0], cuts[0] + .8, t) }); }
   b.once('off', b.off); b.got(1); b.once('roll', () => o.roll2(2)); if (t >= o.P.hit3) b.land(2, true); if (t >= o.P.told) return b.rest(t, dt); o.film.draw('mix', B, C, { uO: o.ss(cuts[1], cuts[1] + .8, t) });
 }
-export const ACTS = { calm, element, descent, rule };
+export const ACTS = { grand: calm, calm, element, descent, rule };
