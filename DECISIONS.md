@@ -1329,6 +1329,55 @@ Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-30_Large_Fie
 
 **Also seen:** The Vanth ended with 25,583 Energy unspent, worth 6,396 Prestige at the end (a quarter), which lifted it from fourth to third past Brian. The late Energy surplus is already noted as an open problem.
 
+### The multiplying of Health to pace a fight is to go; Ice is simply made weaker (2026-12-30, in the design room)
+Brian: "I've been meaning to address the rule multiplying health on planets anyway. We should get rid of this rule and simply have planets' health scale over time in some other fashion, whether it's from food or something else. It doesn't need to have a weird rule like this. For ice, we should just nerf it."
+
+**Decided:**
+- **The rule that multiplies every planet's Health before a fight goes.** Health is to grow over a game in some other way, "whether it's from food or something else". What that way is, he has not decided. Not in kickoff 47; a session of its own after it.
+- **Ice is nerfed, plainly.** No rule about the multiplying is built for it.
+
+**What the running session of kickoff 47 is told instead of the note of an hour before** *(my calls)*: the Armour that Glacier Plates gives at the start never counts towards damage, in the old share and in the new six Ice; only Armour put up by strikes does. That is a nerf in his sense and takes the multiplying out of Ice's blows, since Armour put up by strikes does not grow with it. If four or six Ice or its technologies still win too much, their numbers come down. The check on his lost fight stays. The switch of its own and the wider hunt are dropped.
+
+**What the multiplying does today, measured on his game of that day** *(Claude; his log, each moment rebuilt and played by the game's own rules)*:
+- **How far Health was multiplied in his fights with rivals:** by 1 in year 16; by 13 and 15 in years 56 and 57; by 35 to 40 in years 66 to 72; by 107 in year 87. It only ever multiplies up: a fight is never made shorter.
+- **How long an even fight would last with nothing multiplied** (his system against a copy of itself): 46 seconds in year 10, 21 in year 20, 8 in year 30, 6.5 in year 40, 4.6 in year 50, 4.7 in year 61, 2.6 in year 70, 1.3 in year 81.
+- **Health does not fall behind the basic Strike.** From year 10 to year 81 his Health grew 16 times (605 to 9,617) and his basic strikes a second 18 times (12.5 to 220). People already raise both alike: each person adds 10% to what a planet earns, to its Strike and to its Health.
+- **What outgrows Health is everything that multiplies a strike after it is thrown:** Echoes, Charges, Burn, the sets and the technologies. Over the same years the even fight became 35 times shorter. Nothing on the side of Health grows with them.
+- So without the rule and with nothing else changed, an even fight of the middle years lasts 5 to 8 seconds and a late one 1 to 3.
+
+**Open, his to decide; nothing is proposed:** how long an even fight should last early and late; whether the gap closes from the side of Health (it would have to grow roughly 15 times more than today by the middle years and far more by the end) or from the side of what multiplies damage (which touches his target of thirty times the fighting power); what Food may be worth if people carry it, since people raise Strike as much as Health today; what happens to fights between unequal systems, which are over in a blink without the rule; the guards and raiders of fixed Strength; the Strength number, which the multiplying is what made unreliable. The elements of kickoff 47 change exactly the things that multiply damage, so the measuring for this is done on its result.
+
+### The Health rule stays for now; Ice's share of Armour is made smaller, and still grows with Health (2026-12-30, in the design room)
+Brian, five minutes after the entry above: "Okay, fine, let's just keep the health rule for now, and nerf the ice effect. It should still scale with health, let's just reduce how much. If we removed it entirely, then it would be lying to the player, essentially."
+
+**Decided, replacing the entry above and both notes given to the session of kickoff 47 that evening:**
+- **The multiplying of Health to pace a fight stays for now.** No session to remove it is planned. What it does, measured on his game, stands in the entry above for when he comes back to it.
+- **Armour from Glacier Plates goes on counting as Armour for everything.** Leaving it out of the damage (the design room's reading of "just nerf it") would be "lying to the player".
+- **The effect is made smaller by its numbers:** the share of Armour that goes into strikes.
+
+**What the session of kickoff 47 is told** *(my calls)*: in its new rules the share lives in the six Ice bonus; it starts well below today's (5% of all Armour held a strike, doubled by four Ice and doubled again by Shatter) and is tuned in whole games until six Ice is no better than the other sixes; Glacier Plates itself comes down too if that is needed. No rule, switch or check about the multiplying. It reports the numbers it ended with and how much more the bonus is worth late than early.
+
+**How far the share has to come down in the fight he lost** *(Claude; the same fight from his log, the Health rule as it is, only the share changed)*: at today's share The Ninefold win with 28% of their Health left. At three quarters of it Brian wins with all six planets lit and 35% of his Health left; at half, 65%; at a quarter, 93%; at a tenth he is not scratched. So that fight was a close race, and a plain cut is enough to turn it.
+
+**What a number cannot change, for the record:** as long as Health is multiplied, this share is worth more the later the fight (the multiplier was 1 in year 16 and 107 in year 87 of his game). A share that is right for the late game is small early.
+
+### Energy left at the end no longer counts as Prestige; and the rules nobody asked him about (2026-12-30, in the design room)
+Brian: "Apparently there's a rule that when the game ends you get 1/4 of your unspent energy as prestige. Let's remove that. And tell me if there's any other unsaid rules like this that have been put in."
+
+**Decided:** the rule goes. To be done by kickoff 50 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-end-energy-and-quiet-rules/`), which also writes the full list he asks for.
+
+**Where the rule came from** *(Claude, from the code and its history)*: `final` in `game.js` adds a quarter of the Energy left to the Prestige at the end. It has been there since the second open galaxy and was carried from version to version. The number stands in the code itself, not with the other numbers in `data.js`. The game says it in one place, the panel that opens when Energy is pressed ("At the end, every 4 Energy left count as 1 Prestige."), and `DESIGN-galaxy4.md` says it in its table of the years. No record shows that he was ever asked. In his game of that day it moved The Vanth past him into third place (25,583 Energy, 6,396 Prestige).
+
+**A first list of other rules that work in the background** *(Claude; read that evening from `data.js` and from the code of fights and raiders, so not complete; the session of kickoff 50 makes the complete one)*. For none of these does the record show his decision:
+- **Whoever is ahead loses more in a fight.** The loser gives up 20% of his Prestige, and 6 points more for each time he has as much as the others have on average, up to 35% (`stake` in `game.js`). A session's own call in the third version ("Losing a fight costs a fifth of your Prestige, up to a third the further ahead you are", *(my call)*). The card before a fight shows the share that applies.
+- **Raiders are sized to whoever they meet.** A band on the move is made as strong as 35% to 125% of an even fight against the system it goes for; the guards of a camp 55%, and those of a legendary world 72%, of an even fight against the first system that comes near, and they keep that (`toughen` in `game.js`: "Growing strong still pays, but never makes them harmless"). The player is not told.
+- **Raiders that beat you take a fifth of your Energy** (`RAID.theft`).
+- **Winning a fight pays Energy:** 14, and 6 for every planet put out.
+- **After a fight** a planet that was put out stays dark for 3.5 years (the winner's for four fifths of that), comes back with half its Health, and Health mends by a quarter a year by itself. The two who fought leave each other alone for 6 years.
+- **A world nobody has taken gains a person every 9 years.**
+- **From the sixteenth second of a fight every hit grows harder,** by 10% a second.
+- Known to him since that evening: every planet's Health is multiplied before a fight so that it lasts.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
