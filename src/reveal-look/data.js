@@ -1,0 +1,29 @@
+// The reveal look test (reveal-look.html): which worlds, which sequences, every moment in seconds after the light arrives. The game itself is not touched and nothing here reads it.
+export const ONE_COMMON = 'candela', TEN = ['tephra', 'hoar', 'lorelei', 'opaline', 'gloam', 'brasier', 'snowmere', 'marisol', 'tansy', 'umber'];
+export const CAST = ['candela', 'thalor', 'phaedra', 'perenna', 'thetis', 'vesper', 'proserpine', ...TEN];
+// What the page offers. The note says why a world is here.
+export const WORLDS = [['candela', 'Common'], ['thalor', 'Rare, Water'], ['phaedra', 'Legendary, Fire'], ['perenna', 'Legendary, Ice'], ['thetis', 'Legendary, Water'], ['vesper', 'Legendary, Light'], ['proserpine', 'Legendary, Shadow'], ['ten', 'Ten commons in a row']];
+export const SEQS = [
+  { id: 'today', name: 'Today', bet: 'The game as it is, in the new typefaces: the same film change for every trait, and the last one gets a held breath and a flash.' },
+  { id: 'element', name: 'The element', bet: 'The bet: the world itself does the revealing. Its element burns, freezes, floods, blinds or darkens the picture, and the next film comes out of it.' },
+  { id: 'descent', name: 'The descent', bet: 'The bet: one unbroken journey. You never leave the planet, and the rarer it is, the deeper you fall.' },
+  { id: 'rule', name: 'The rule', bet: 'The bet: what a unique planet does is the shock. The screen goes black, its rule is spoken, and you go through its name into the film.' },
+];
+// hit2: the second trait lands; hit3: the third, unique one; stay and rare: how long after the last landing a press goes on. The second film starts at 7.2 in all three (three bars of 2.4), where a common world's card comes.
+export const TIMES = { element: { hit2: 12, hit3: 19.2, stay: 2.4, rare: 2.4 }, descent: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 }, rule: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 } };
+// A unique trait's rule in four breaths. Put together they are the game's own words, which the check compares.
+export const PHRASES = {
+  phaedra: ['In every fight,', 'the first planet you lose', '*comes back at once*', 'with 60% of its Health.'],
+  perenna: ['Each of your planets', 'strikes *2% harder*', 'for every year since you took it,', 'up to *80%*.'],
+  thetis: ['Every planet and the capital', 'earn *3% more*', 'for each technology', 'you have.'],
+  vesper: ['All your planets count as', '*being beside each other,*', 'so whatever helps a neighbour', '*helps all of them.*'],
+  proserpine: ['Each Prestige planet you have', '*also earns Energy and Science,*', 'each worth 35%', "of its trait's Prestige."],
+};
+export const SAID = [15, 16.2, 17.4, 18.6], NAMED = 19.5;   // when each breath is spoken, and when the name stands there
+export const KIND = { heat: 0, cold: 1, water: 2, light: 3, shadow: 4 };
+export const ROOT = { heat: 50, cold: 52, water: 45, light: 57, shadow: 48 };
+export const COLOUR = { heat: [1, .42, .18], cold: [.45, .74, 1], water: [.25, .9, .7], light: [1, .83, .42], shadow: [.68, .5, 1], energy: [1, .77, .24], food: [.62, .86, .38], science: [.44, .83, 1], prestige: [1, .9, .66] };
+// Free places on the frozen map, in pixels of a 1280 x 720 and of a 390 x 844 screen. The first is for a single reveal.
+export const PLACES = { laptop: [[1003, 227], [887, 171], [1072, 133], [602, 139], [489, 128], [680, 458], [1007, 465], [1031, 577], [858, 40], [535, 297], [773, 242]], phone: [[332, 72], [161, 245], [101, 386], [60, 235], [231, 530], [313, 336], [65, 495], [166, 595], [278, 622], [214, 749], [296, 790]] };
+// A phone's limits, as set for the 3D fight test (BUDGET in src/fight-look-3d/data.js, middle step), copied so that this page depends on nothing.
+export const BUDGET = { calls: 60, tris: 140000, screens: 8, gpu: 210, load: 5.6, think: 3 };
