@@ -14,6 +14,7 @@ export const withElements = (Stage) => class extends Stage {
     for (const h of hops) { const to = this.who(1 - i, h.r); if (!to) continue; const s = { ...main, me: from, age: at, fly: SHOW3.hop, from: from.pos.clone(), pow: main.pow * .75, seed: Math.random(), dies: !!h.dead, big: false, hop: true, e: { ...e, kinds: ['shadow'], shatter: false, hits: [h], echo: [], put: [], mend: [], charge: [] }, hits: [{ h, to, bow: this.sides[to.i].up.clone().multiplyScalar(1.6) }] }; this.shots.push(s); if (h.dead) this.wait = s; from = to; at -= SHOW3.hop * .8; } this.shots.push(main);
     this.tell?.('hop', from, 'Echo: the strike bounces on');
   }
+  holds(dt) { super.holds(dt); const h = this.hold; if (h?.soon && !h.last && !h.rise && this.queue.length > 1) h.time = Math.min(h.time, .34); } // a bounce, or Burn that passes on, can put out several at once: they fall quickly one after the other
   jump(...a) { if (!NEW.heat) super.jump(...a); } // six Fire no longer set all planets alight at once: their Burn passes on
   land(s) {
     super.land(s); const t = s.hits[0]?.to; if (!s.e.shatter || !t) return; const n = this.toCam(t.pos), p = t.at.clone().addScaledVector(n, t.size * .9); this.splinters(p, n, 26, 1.5); this.light(p, SHOW3.ice, 4, .5, t.size * 3); for (const w of [2.6, 4]) this.bit({ kind: K.ring, p, n, w: t.size * .6, to: w * 1.5, life: .5, c: SHOW3.ice, p0: .1, p1: .5, must: true }); this.fx.play('block', { gain: .8, rate: .7, pan: this.pan(t.i) }); this.tell?.('shatter', t, s.e.froze != null ? 'Shatter: that planet stands frozen' : 'Shatter');
