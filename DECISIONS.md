@@ -2002,15 +2002,15 @@ How many times the Strength of a system without the bonus, two / four / six (600
 | Light | 1.42 / 2.37 / 4.11 | 1.42 / 2.08 / 2.90 |
 | Shadow | 1.10 / 1.74 / 2.98 | 1.18 / 1.89 / 2.95 |
 
-Points more wins than systems with as many planets, year 60, two / four / six. Before: 5,000 games a map at rules 15 (chance 1 / 1 / 5). Now: 1,920 and 1,280 games (chance 1 / 3 / 8 to 13):
+Points more wins than systems with as many planets, year 60, two / four / six. Before: 5,000 games a map at rules 15 (chance 1 / 1 / 5). Now: 2,400 and 1,600 games (chance 1 / 2 / 7 to 12):
 
 | | Standard, before | now | Large, before | now |
 |---|---|---|---|---|
-| Fire | −1 / +8 / +18 | 0 / +5 / +3 | −1 / +6 / +11 | 0 / +4 / +13 |
-| Ice | −1 / +2 / +14 | 0 / 0 / +20 | 0 / +2 / +15 | 0 / +2 / +2 |
-| Water | 0 / +3 / +9 | +1 / +3 / +14 | 0 / +1 / +7 | −1 / +5 / +17 |
-| Light | 0 / +10 / +25 | 0 / +8 / +21 | −1 / +8 / +17 | −1 / +9 / +13 |
-| Shadow | −1 / +1 / +4 | 0 / +5 / +16 | −1 / +2 / +6 | 0 / +3 / +5 |
+| Fire | −1 / +8 / +18 | 0 / +5 / +7 | −1 / +6 / +11 | 0 / +3 / +14 |
+| Ice | −1 / +2 / +14 | 0 / −1 / +13 | 0 / +2 / +15 | 0 / +1 / +2 |
+| Water | 0 / +3 / +9 | +1 / +4 / +15 | 0 / +1 / +7 | −1 / +5 / +14 |
+| Light | 0 / +10 / +25 | +1 / +8 / +18 | −1 / +8 / +17 | 0 / +9 / +14 |
+| Shadow | −1 / +1 / +4 | 0 / +5 / +13 | −1 / +2 / +6 | 0 / +5 / +4 |
 
 The sixes swing too much in so few games to be read one by one; the 5,000 games of the coming night settle them.
 
