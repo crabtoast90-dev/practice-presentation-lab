@@ -211,10 +211,12 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Water** | Mending is 75% stronger | Planets you mend turn 40% faster | Mending is another 75% stronger, and planets you mend turn 60% faster |
 | **Light** | Light planets strike 60% harder | Charged strikes hit 2.5 times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit three times as hard, three 3.5 times |
 | **Shadow** | Echoes bounce on to the next two enemy planets, at three quarters strength | Echoes bounce on to the next four enemy planets | Echoes bounce on to every enemy planet |
-| **Energy** | The traits of your planets earn 40% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | The traits of your planets earn 40% more Food | Each person adds 7% to earnings, Strike and Health, not 6% | Each person adds 10% to earnings, Strike and Health |
-| **Science** | The traits of your planets earn 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
-| **Prestige** | The traits of your planets earn 40% more Prestige | The traits of your planets earn 150% more Prestige on top | The traits of your planets earn 100% more Prestige on top of that |
+| **Energy** | You earn 40% more Energy | Everything costs 15% less | Everything costs 35% less |
+| **Food** | You earn 40% more Food | Each person adds 7% to earnings, Strike and Health, not 6% | Each person adds 10% to earnings, Strike and Health |
+| **Science** | You earn 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
+| **Prestige** | You earn 40% more Prestige | You earn 190% more Prestige, not 40% | You earn 290% more Prestige, not 190% |
+
+**"You earn more"** (Brian, 2026-12-31: "simplify this to say you gain more of X and have it apply to things like comets and combat"). Whatever says so, a technology, the set of a resource or one of the two worlds that raise everything, raises all you get of that resource: what planets, buildings and the capital earn, comets, wrecks, camps, won fights and Prestige taken from a rival. These lines multiply each other, and each thing is raised once, by the lines of its own resource. The capital's own Shining Capital, Metropolis, being at home and the Foundry raise only the place they name. The Prestige that The Long Loan makes of Energy is raised by nothing more.
 
 Planets that are dark do not count. **In a fight the bonuses hold:** each system, raiders included, keeps from the first second to the last the ones it went in with, whichever planets fall. A world's own Unique rule still ends when that world is knocked out (Brian, 2026-12-28).
 
@@ -230,9 +232,9 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 
 | World | Building | Making it Great |
 |---|---|---|
-| Common | 80 Energy | 290 Energy |
-| Rare | 115 Energy | 390 Energy |
-| Legendary | 160 Energy | 540 Energy |
+| Common | 100 Energy | 420 Energy |
+| Rare | 145 Energy | 565 Energy |
+| Legendary | 200 Energy | 780 Energy |
 
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
@@ -259,7 +261,7 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 
 The capital is your star. It cannot be attacked, does not fight, and makes the same of everything each year: 3 Energy, Food, Science and Prestige in years 0 to 9, 1 more of each every 10 years, 11 from year 80 on (Brian, 2026-12-30: "This is the baseline output of your capital."). It has people like a planet, and they raise this as they raise a planet.
 
-**In year 22** it takes one calling, for good. It can then be raised four times, for 130, 300, 600, 1100 Energy. Every calling pays by the people living in the capital.
+**In year 22** it takes one calling, for good. It can then be raised four times, for 160, 430, 850, 1600 Energy. Every calling pays by the people living in the capital.
 
 | Calling | For each person in the capital, level 1 to 5 |
 |---|---|
@@ -298,16 +300,16 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Resonance** | Shadow | early | Your Echoes hit 50% harder |
 | **Nightfall** | Shadow | early | Shadow planets strike 25% more often |
 | **Chorus** | Shadow | strong | Your Echoes come back, and hit the outermost enemy planet once more |
-| **Star Collectors** | Energy | early | Your planets and your capital earn 35% more Energy. What you win or find is not raised |
+| **Star Collectors** | Energy | early | You earn 35% more Energy |
 | **Bulk Orders** | Energy | early | Buildings cost 30% less |
-| **The Long Loan** | Energy | strong | A quarter of the Energy your planets and your capital earn comes as Prestige as well |
-| **Irrigation** | Food | early | Your planets and your capital earn 35% more Food |
+| **The Long Loan** | Energy | strong | A quarter of all the Energy you earn comes as Prestige as well |
+| **Irrigation** | Food | early | You earn 35% more Food |
 | **Settlers** | Food | early | Every world you take arrives with 4 more people |
 | **Metropolis** | Food | strong | A planet or capital with 10 people or more earns 20% more of everything, and such a planet strikes 20% harder |
-| **Shared Archives** | Science | early | Your planets and your capital earn 35% more Science. What you win or find is not raised |
+| **Shared Archives** | Science | early | You earn 35% more Science |
 | **Survey Corps** | Science | early | Each world you reveal brings Science, more every year |
-| **Applied Theory** | Science | strong | Your planets and your capital earn 2% more of everything for each technology you have |
-| **Famous Skies** | Prestige | early | Your planets and your capital earn 35% more Prestige. What you win or find is not raised |
+| **Applied Theory** | Science | strong | You earn 2% more of everything for each technology you have |
+| **Famous Skies** | Prestige | early | You earn 35% more Prestige |
 | **Heralds** | Prestige | early | Winning a fight brings Prestige, more every year |
 | **Monuments** | Prestige | strong | Every Great building brings 6 Prestige a year |
 | **Hardened Crust** | any system | early | All your planets have 30% more Health |
@@ -317,13 +319,13 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Star Drive** | any system | early | Your system travels 40% faster |
 | **Shining Capital** | any system | early | Your capital earns 60% more of everything |
 | **Terraforming** | any system | strong | The traits of planets at home earn 100% more instead of 50% |
-| **Arcologies** | any system | strong | Your planets and your capital earn 20% more of everything. What you win or find is not raised |
+| **Arcologies** | any system | strong | You earn 20% more of everything |
 
 ## 14. Prices
 
 - Common world 34, rare 84, legendary 182. Buildings: section 11.
-- **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs 50% of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
-- **Common ones are the cheap way:** after four common worlds a rare one costs 141 Energy, after four legendary ones 390.
+- **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs 60% of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
+- **Common ones are the cheap way:** after four common worlds a rare one costs 153 Energy, after four legendary ones 451.
 - Buildings and the capital's calling grow dearer with nothing.
 - Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
 - If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
@@ -406,7 +408,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 | Strong raiders at the edge of the map | by Strength instead: that of the middle system | a legendary world, revealed to whoever beat them |
 | Guards of the Heart | about 72%, one planet more | the way to the gate |
 
-**What the five camps of a sector hold,** a different one of six things each, shown before you attack: a moon; Energy (26 + 1.5 for each year of the game); Science (14 + 1.1 for each year of the game); Prestige (12 + 1.3 for each year of the game); people for your capital (2, later 5); the places of 3 unknown worlds.
+**What the five camps of a sector hold,** a different one of six things each, shown before you attack: a moon; Energy (26 + 1.5 for each year of the game); Science (14 + 1.1 for each year of the game); Prestige (12 + 1.3 for each year of the game); Food (26 + 1.5 for each year of the game, split evenly among your capital and your planets like the Food of every year); the places of 3 unknown worlds.
 
 **Strong raiders** (Brian, 2026-12-30: "A legendary that you cannot reveal until you can defeat the raiders."). They are there for whoever is not leading, and for whoever came to discover: a goal late in the game that lies far from the Heart and from the leader.
 - **Where:** one at the outer edge of each sector, at the empty place farthest from the Heart that is at least three jumps from every home. 5 in a game, on Large 5.
@@ -431,7 +433,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 
 - **Health counts several times over in late fights,** the same for both sides, so that a fight still lasts about 15 seconds when strikes have outgrown Health. The page says how many times.
 - **Afterwards:** the winner's dark planets return after 0.8 years, the loser's after 3.5, both with half their Health. Planets mend 25% of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
-- **The winner gets** 14 Energy, 6 more for each planet put out, and part of the loser's Prestige.
+- **The winner gets** 14 Energy, 6 more for each planet put out, and part of the loser's Prestige, all of it raised by what says "You earn more". The loser loses the plain amount.
 - **The forecast.** Before any fight a trial is run three times: as things stand, and with either side hitting a third harder. Only what comes out the same three times is called certain; otherwise "It could go either way". It also says what hurts you most and what would answer it.
 - **After it,** you see who did how much damage, what else each planet put up, what fell first and why.
 
@@ -439,7 +441,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 
 ## 20. Prestige at stake
 
-Losing to a rival costs 20% of all your Prestige, and the winner gets it. If you are ahead it costs more: 6% more for each time you have as much again as the others on average, up to 35%. Both amounts stand on a rival's card before you attack.
+Losing to a rival costs 20% of all your Prestige. The winner gets that much, raised by everything that says "You earn more Prestige". If you are ahead it costs more: 6% more for each time you have as much again as the others on average, up to 35%. Both amounts stand on a rival's card before you attack.
 
 This is the main way back for whoever trails, and the reason to be strong when you lead. Raiders never take Prestige.
 
