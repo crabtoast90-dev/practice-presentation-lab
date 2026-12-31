@@ -1538,7 +1538,8 @@ Page `card-look.html`. Question: can a world's card answer "what is it", "should
 - Smallest type 14 instead of 12. No first view scrolls: a card that needs more room goes over the rings, as today's does *(my call)*.
 
 ## Lettering test (Brian's kickoff, 2026-12-30)
-Page `type-look.html`. Question: which typefaces, and which treatment of the lettering over the films, should the open galaxy ship with? Scores of Brian and Kelly: awaited.
+Page `type-look.html`. Question: which typefaces, and which treatment of the lettering over the films, should the open galaxy ship with?
+- **Chosen by Brian, 2026-12-30: set 2, Nature film (Newsreader with Source Sans 3).** "Let's go with nature film here." No number given. He did not name a treatment for the lettering over the films; the session's pick for that is B, Clean edge. Not yet in the game. Kelly has not been heard.
 - Six sets on the game's own screens: 1 Marcellus with Figtree (today), 2 Newsreader with Source Sans 3, 3 Jost alone, 4 Chakra Petch with IBM Plex Sans, 5 Cinzel with Nunito Sans, 6 Unbounded with Onest. All SIL Open Font License 1.1. *(my call)*
 - Over the films: A today, B Clean edge (no smudge, the film darkens evenly downwards, a thin sharp edge, a heavier name, the rule in white), C Title card (the whole film steps back, a larger name), D Lit by the world (B, with the name shaded into the colour of its rarity). *(my call)*
 - **Pick of this session: set 2 with B; D for legendary worlds only, if liked.** *(my call, theirs to decide)*
