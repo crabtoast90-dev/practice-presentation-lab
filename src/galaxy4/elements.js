@@ -10,11 +10,13 @@ const freeze = (page.get('freeze') ?? env.FREEZE) !== 'off', p = (x) => `${Math.
 
 // ---- The numbers
 // Fire. leave: share of a hit that stays as Burn; pass: share of a planet's Burn that goes on to the next one when it goes dark; four: how much stronger all Burn is with four; six: the share that passes on with six; flash: what the technology Flashover adds to the share. How fast Burn hurts and fades is as before (BURN in data.js).
-export const FIRE = { leave: .3, pass: .5, four: .5, six: 1, flash: .4, strike: 1.07 };
+export const FIRE = { leave: 1.1, pass: .5, four: .5, six: 1, flash: .5, steam: .5, strike: 1.25 };
 // Shadow. bounce: strength of a bounce; reach: how many planets further in it goes; with two; four: strength with four; full: strength with Morrow; strike: how hard Shadow planets hit
-export const SHADOW = { bounce: .5, reach: 1, two: 2, four: .75, full: 1, strike: 1.06 };
-// Ice. every: which Ice strike of the whole system shatters; hit: how many times as hard; four: the same with four; freeze: seconds the planet it hits stands still (0: no freeze); share: with six, the share of all your Armour an Ice strike adds
-export const ICE = { every: 4, hit: 2, four: 3, freeze: freeze ? 1 : 0, share: .05, strike: .83 };
-// Water. fast: how much faster a mended planet turns and strikes; last: for how many seconds; next: what a second, third... Water planet on the same planet adds, as a share of the first; four and six: how much faster then; put: mending for each point of strike; six2: how much stronger Mending is with six, on top of two
-export const WATER = { fast: .25, last: 1.5, next: .5, four: .4, six: .6, more: .75, put: 1.7, flood: 2, strike: 1 };
+export const SHADOW = { bounce: .5, reach: 1, two: 2, four: .75, full: 1, echo: .5, strike: 1.6 };
+// Ice. every: which Ice strike of the whole system shatters; hit: how many times as hard; four: the same with four; freeze: seconds the planet it hits stands still (0: no freeze); share: with six, the share of all your Armour an Ice strike adds; put: Armour for each point of strike; crack, temper, plates: what the technologies Brittle Cold, Tempered Ice and Glacier Plates do
+export const ICE = { every: 4, hit: 2, four: 3.5, freeze: freeze ? 1 : 0, share: .05, crack: 2, temper: 1, plates: .5, strike: 1.35, put: .85 };
+// Water. fast: how much faster a mended planet turns and strikes; last: for how many seconds; next: what a second, third... Water planet on the same planet adds, as a share of the one before; four and six: how much faster then; put: mending for each point of strike; six2: how much stronger Mending is with six, on top of two
+export const WATER = { fast: .25, last: 1.5, next: .5, four: .4, six: .6, more: .75, put: 1.1, flood: .3, strike: 1.2 };
+// Strength is shown on the scale of rules 10: the same middling systems of years 25 to 72 show about the same number as before (core.js, paper; then scripts/galaxy4-strength.mjs --fit).
+export const LIFT = [-0.574, 1.145];
 for (const s of (env.ELEMENTS_SET ?? '').split(',').filter(Boolean)) { const [k, v] = s.split(':'), [a, b] = k.split('.'); ({ FIRE, SHADOW, ICE, WATER })[a][b] = +v; } // for tuning: ELEMENTS_SET=FIRE.leave:.2,ICE.hit:2.5
