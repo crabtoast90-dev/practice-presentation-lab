@@ -178,7 +178,7 @@ There are **143 worlds**: 86 common, 34 rare, 23 legendary. Each has a name, a k
 
 **Unique traits** each belong to one legendary world and change a rule: a planet that comes back in every fight, all planets counting as neighbours, Burn that never fades, births that pay. The Heart had a second, faster travel, until Brian took it out on 2026-12-31: "Let's remove the warp drive move speed aspect of the unique."
 
-**When a seventh world arrives** it takes the place of one you choose. It inherits that planet's building, its moon and its people if there were more. The old planet stays behind on the map with nothing on it, and anybody can take it.
+**When a seventh world arrives** it takes the place of one you choose. It inherits that planet's moon and its people if there were more; the building is lost. A moon of an element the new planet has itself would do nothing there, so it goes back to your spare ones (Brian, 2026-12-31); on Cynosure, which has every element, that is every moon. The old planet stays behind on the map with nothing on it, and anybody can take it.
 
 ## 8. The five elements
 
@@ -220,7 +220,7 @@ Planets that are dark do not count. **In a fight the bonuses hold:** each system
 
 ## 10. Moons
 
-A moon carries one element. Hung on a planet, it lets that planet fight with that element **as well**, and counts towards the sets. Once hung it stays there; hanging another one on the same planet gives you the first back. Moons lie loose on the map (4 in each sector), and one kind of raider camp holds one.
+A moon carries one element. Hung on a planet, it lets that planet fight with that element **as well**, and counts towards the sets. Once hung it stays there; hanging another one on the same planet gives you the first back. It cannot be hung on a planet that has its element already, so never on Cynosure. Moons lie loose on the map (4 in each sector), and one kind of raider camp holds one.
 
 ## 11. Buildings
 
@@ -250,7 +250,7 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | **Great Relay** | The planets beside it still lend it 22% of their Strike, and all your other planets 9% | The planets beside it still lend it 30% of their Strike, and all your other planets 12% | The planets beside it still lend it 40% of their Strike, and all your other planets 16% |
 
 - **A world's own Health and Strike** are what it has before traits, sets, buildings and callings add to it. These go into one sum, and its people then multiply that sum (Brian, 2026-12-31), so a Bastion is worth as much on a planet of twenty as on one of two; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
-- **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
+- **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its people move to the new planet, and so does its moon unless the new planet has that element already. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
 - **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strike (on a rare world 30%), and to a Great one all the others lend some as well (12%). Lent Strike is never lent again, and nobody loses what it lends. It suits a build round one great striker.
