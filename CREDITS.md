@@ -91,3 +91,6 @@ Every tool, model and asset, with source and license.
   - Stills: single pictures from the open galaxy's own films.
 
 - 2026-12-31, reveal look test (`reveal-look.html`): films, music of the opening, worlds and map pictures from the open galaxy as it stood that day; new sounds and all effects made in code (Python with numpy, WebGL); typefaces Newsreader and Source Sans 3 (SIL Open Font License 1.1). Nothing bought.
+- 2026-12-31, open galaxy, ten films of their own (four of Cynosure, one each of Vigil, Threshold, Kiln, Sunder, Cindral and Lumen): first pictures by **Nano Banana 3 Edit** (Google), clips by **H3 Max Turbo** (MiniMax), both through fal, and nothing else paid. Sounds are those credited above. Before the first paid call each model's own page was opened again, on 2026-12-31:
+  - https://fal.ai/models/google/nano-banana-3/edit showed the label "Commercial use" (and `licenseType: "commercial"` in the page's own data).
+  - https://fal.ai/models/minimax/h3-max-turbo/image-to-video showed the label "Commercial use" (and `licenseType: "commercial"` in the page's own data), $0.04 a second at 768p.

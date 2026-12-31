@@ -1,5 +1,13 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Ten films of their own (kickoff 54, 2026-12-31)
+No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.md`, "Ten films of their own".
+- **Where:** `FILM` in `worlds.js` (file, sound, trait as written there): `cynosure-1` to `-4`, `vigil-1`, `threshold-1`, `kiln-1`, `sunder-1`, `cindral-1`, `lumen-1` in planet-clips, each with its still and its narrow copy (Kiln's is cut further right, in `clips-tall.sh`). `two-light`, `two-gate`, `two-chain`, `two-split`, `two-ash`, `two-lamp`, `light-2`, `gate-2` are no longer played here, but by the older pages: never delete them.
+- **If The Storm at the Middle goes** (kickoff 51): take `cynosure-3` out of `FILM` and give `cynosure-4` the new number of its trait. The file may stay.
+- **Words and calls:** `tools/galaxy4/shots-8.py`, sent with `gen-8.py` (own stop, $6, $4.11 spent). A river that has to flow: camera locked off, and nothing but the water in the request (`WHOLE`).
+- **Audit:** `node scripts/galaxy4-films.mjs --sheet=pairs.jpg` (half a minute; needs planet-clips beside this repository) lists films played twice and stills nearly alike. Run it after any new film. The first half is in the check, `--part=words`.
+- **State:** waiting for a look score by Brian and Kelly.
+
 ## Hibernia, a rare world of Ice and Light (kickoff 52, 2026-12-31, rules number 16)
 - **Where:** its line in `worlds.js` (under the thirty-five of the fourth galaxy) and in `hybrids.js` (moved to the rare ones, two clips). `hibernia-1` is the pillars (the rare trait, shown last), `hibernia-2` the garden under the ice (Long Night). The older games keep it common, with their own files.
 - **Film:** words in `shots-5.py` (`hibernia-1`; `hibernia-1b` is the framing not used), sent with `gen-7.py`, own stop at $2.

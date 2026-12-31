@@ -2022,3 +2022,23 @@ Brian's words stand above in "Energy left at the end no longer counts as Prestig
 - The number of the rules now also watches the final standing; before, a change to it went unnoticed. *(my call)*
 - Rules that are told on the page but were a session's choice stand in a short list of their own at its end, not in the tables. *(my call)*
 - The old page kept in the card look test loses the line about Energy too, because it plays by today's rules. *(my call)*
+
+## Ten films of their own (kickoff 54, 2026-12-31)
+Brian: "Let's make new clips for all 10 of these cases." Four for Cynosure, one for each of six common worlds. No rule, number, rarity, element or globe changed; the rules' number stayed as it was.
+
+**Cynosure: one thought for all its films** *(my call)*: it is called the Heart, so it is the place where everything was made the first time, and it still works like a heart.
+- **The Undying River:** four rivers in one bed, gold, green, blue and pearl, side by side and never mixing: the four resources the trait earns. Line, old: "Ice, and a river that never froze." New: "Four rivers in one bed, and none of them ever ran dry."
+- **Rivers of Fire:** seen from high above, rivers of lava branch over snow like blood vessels from one glowing lake, and it beats: the light runs out to the ends, twice. Line, old: "On the far side of the same mountains." New: "They all leave from one place, and it beats."
+- **The Storm at the Middle:** from inside the eye, a wall of cloud all round, one window of sky, snow falling through the sun. Name and line kept. The session of kickoff 51 had not merged; on its branch this trait is gone with its rule. The film (`cynosure-3`) was made for the trait as it stood, as the kickoff says; if the trait goes, its entry under `cynosure` in `FILM` goes with it.
+- **The First Gate:** a double door taller than mountains swings open, and white light falls through the gap as five bands of colour, the five elements, which is what the trait is about. Name and line kept. No round arch and no sea, so that nobody thinks of Aurelune.
+
+**The six common worlds: another place, the same kind of world** *(names my call, his to change; every rule as before)*:
+- Vigil: "Skyfire Canyon" is now **"The Polar Crown"**, a small crown of polar light over open snow. Line kept ("People cross the stars to stand under it.").
+- Threshold: "The Old Gate" is now **"The Written Plain"**, signs kilometres long cut into the ground, with rain standing in them. Line kept ("Someone was here first. They left notes.").
+- Kiln: "Volcano Chain" is now **"Furnace Row"**, hollow hills that light up one after another. Line kept ("One wakes the next.").
+- Sunder: "Parted Sea" is now **"Low Water"**, the sea floor open to the horizon with ore in it; its other trait is "High Water". Line kept ("Twice a day the sea floor lies open to mine.").
+- Cindral, "Lightning Lake": bolts standing in a black mirror. Lumen, "Lamplit Sea": lamps under calm water, seen from above. Names and lines kept.
+
+**Drawn again:** the first heart looked like a volcano, the first door was small with a planet ring in its sky, Kiln's hills looked like brick huts, and Vigil's first crown filled the sky and would have outshone Skadi's rare trait. **Filmed again:** Sunder (its tide line shone like a lamp), Cindral (the storm died away), the river twice (the water stood still; it flowed once the camera did not move and every word was about the water).
+
+**Technical** *(my calls)*: last film of Cynosure eight seconds, like the last film of every rare and legendary world of the thirty, the others five. Sounds are the ones we had. The old films stay where they are: the scored pages and the frozen look tests play them. The audit is a script, `scripts/galaxy4-films.mjs`; a film played by two worlds, or a world without one, fails the check. Its measure was set on the six old second takes (0.80 to 0.93; the nearest strangers reach 0.75; the line is 0.78).
