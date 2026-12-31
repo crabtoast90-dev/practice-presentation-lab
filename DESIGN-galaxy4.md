@@ -106,7 +106,7 @@ The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, G
 | Resource | What it does | How it is used |
 |---|---|---|
 | **Energy** | Energy buys planets and buildings. | Piles up; you spend it |
-| **Food** | Food grows the population of your planets and your capital. Each person adds 10% to what their planet earns, its Strike and its Health. | Shared out at once; it never piles up |
+| **Food** | Food grows the population of your planets and your capital. Each person adds 6% to what their planet earns, its Strike and its Health. | Shared out at once; it never piles up |
 | **Science** | Science piles up. Each time it reaches the next mark, you choose one of three technologies. | Piles up to the next mark |
 | **Prestige** | Prestige is the score. The most after 90 years wins. | Only grows, except when you lose a fight |
 
