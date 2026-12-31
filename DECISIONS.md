@@ -1387,6 +1387,20 @@ Brian: "We previously made the call to remove the probe modes besides Auto Explo
 
 **Decided:** the probe kinds besides the self-exploring one go, as decided on 2026-12-30. The design room puts all four lost parts into kickoff 51 (KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/`), in his words of that day *(my call that all four go in, not the probes alone; they were decided together)*. For Cynosure: kickoff 43 measured that the Heart's holder wins 88% with the speed and 79% without, on the old fights, against his target of about 80%; kickoff 51 measures both again on today's game.
 
+### No hint of a legendary world further away than 70% of the map (2026-12-31, in the design room)
+Brian: "An additional thing to change, sometimes early game I get hints for legendary planets that are very far away, all the way on the other side of the galaxy. Let's make it so you don't have to go more than halfway across the map to find a legendary planet hint."
+
+And a minute later: "Actually, halfway across the map might be too restrictive. Let's say 70%. The specific case I am running into right now is that I am at the bottom right sector to start, and I got a hint for Phaedra being at the very northwest location. I think it's reasonable to ask me to go to the northeast and the southwest, but to go all the way to the northwest seems like a stretch at the beginning of the game."
+
+**Decided:** a hint never points at a legendary world further from where you start than 70% of the way across the map. Added to kickoff 51.
+
+**Where the far hints come from** *(Claude; 300 maps of each size, measured from the player's home against the greatest distance between two places of the map)*:
+- **Not from the hints the game gives by itself.** Those of years 2, 16 and 30 go to the nearest legendary world that is spoken of and not behind dust: the first lies a median 26% of the map away, and beyond 70% in 1% of maps at most.
+- **From the beacons.** Every beacon is tied to one legendary world when the map is made, dealt round the beacons in turn, wherever it lies (`map.js`). Of the beacons 11% (Standard) and 14% (Large) point at a world beyond 70%, and the beacons close to your home (3.4 and 4.5 a map within 30% of its width) do so just as often. So in about a third of Standard games and half of Large ones, a beacon near where you start points across the galaxy.
+- Of all legendary worlds that are spoken of (3.2 a map on Standard, 6.2 on Large), 11% and 14% lie beyond 70% of your home. With five sectors that line falls between the two neighbouring sectors, which stay in reach, and the two far ones, as in his example.
+
+**How the kickoff reads it** *(my calls, his to change)*: measured from the player's home, in a straight line, for the whole game and not only early; a beacon's hint goes to the nearest legendary world still open within that distance, and if there is none the beacon gives what it gives today when nothing is left to tell; the rivals are left as they are. The session reports how many legendary worlds a game then never hints at.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
