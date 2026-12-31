@@ -1538,6 +1538,8 @@ His words are in full above ("Prices, buildings, Food four, the Heart's target a
 - **Strength** was fitted anew. One of the seven fights of Brian's that the check looks at now stands 2324 to 2299, which the page itself calls too close to call; the check accepts that *(my call)*.
 - **The balance run** (6,120 games): the Heart's holder wins 88% on the Standard map and 83% on the Large one against Fierce. **Ice wins 28% there and 33% between equals**, more than any other element; it was the strongest before as well. Not touched: the elements are Brian's to decide first.
 - **Messages at the left edge** never reach up over the clock and the speeds any more; four long ones did, late in a game on a laptop *(my call)*.
+- **The two fight look tests stay on rules number 10** *(my call)*: they replay fixed fights Brian scored, and the new building strengths ended one of them otherwise.
+- **Kickoff 47 (the elements) was not in main when this merged** (2026-12-31, 00:45 UTC): every number here is from the old fights. It measures the Heart again on its own; how is in `HANDOFF-galaxy4.md`.
 - **The card look test** follows these rules too: same six moments, building prices, texts and measures made again, its Food button gone *(my call)*.
 
 ## Card look test: a world's card that is not cluttered (Brian's kickoff, 2026-12-30)

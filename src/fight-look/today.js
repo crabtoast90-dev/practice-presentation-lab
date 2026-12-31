@@ -1,4 +1,5 @@
 // The fight exactly as the game draws it today: this is the game's own page (src/galaxy4/main.js, untouched), given the two systems of the file and told to let them fight.
+import './rules-then.js';
 import FILE from '../../hero/galaxy4/fight-look/fight.json';
 const g = window.__galaxy, T = window.__today = { ready: false, over: null }, KEYS = ['tech', 'hub', 'call', 'won', 'rings'];
 const settle = () => { for (let i = 0; i < 12; i++) { const b = document.querySelector('#ask:not([hidden]) .acts button, #ask:not([hidden]) button'); if (!b) break; b.click(); } };
