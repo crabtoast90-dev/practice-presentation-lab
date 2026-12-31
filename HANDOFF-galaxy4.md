@@ -285,6 +285,12 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Left out on purpose: the names of the traits.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
 
+## People multiply everything else (Dec 31, 2026, rules number 19)
+- **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
+- **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`.
+- **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs` finds no difference then.
+- **Open:** bonuses still add up with each other, so a line of +50% gives 36% on a usual late planet (`scripts/galaxy4-shares.mjs`).
+
 ## What a building's line says (Dec 31, 2026, kickoff 55)
 - **State:** in the game. No rule or number changed; whole games play out the same.
 - **With a planet:** `workLine(sys, ring, building, how)` in `works.js` reads the system with and without the building and says the difference: `new` (free planet), `great` (what Great adds to the plain one), `has` (what the one standing there does). Used on the card before and after buying, under Details, on a rival's planet and in the notice of a Great one.
