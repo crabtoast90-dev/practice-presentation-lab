@@ -2129,3 +2129,49 @@ Built from Brian's decisions of 2026-12-30 and 2026-12-31 ("What he decided in i
 - **Words:** every trait, building, set and technology that helps other planets says whether it raises what they earn, their Strike, their Health or their Charge, in the full line and in the short one on the card.
 - **The old card in the card look test** keeps three kinds of probe of its own, because it is frozen. *(my call)*
 - **"More" of a resource says whose** (Brian, in the session: "When I have a set bonus that says, for example, the 2 prestige says you get plus 40% prestige, I assume that's only applying to planet generation, not prestige won from combat, but that is not clear."). In the rules: two of a resource (and four and six of Prestige) raise only what the traits of your planets earn, not buildings, the capital, fights or comets. Star Collectors, Irrigation, Shared Archives and Famous Skies raise all that planets, buildings and the capital, its calling included, earn in a year, and nothing won or found. The lines say so now; the same for Arcologies, Applied Theory, The Long Loan, Shining Capital, Metropolis, Terraforming and the Foundry. Words only.
+
+## The elements retuned, and Cordelia (2026-12-31, rules number 18)
+Brian, after the report of kickoff 47: "Yes, let's change the fire for piece to burn transfer 75% instead of being 50% stronger. for ice. The One Planet tooltip does not use the word shatter. Let's change it to say every 4th ice strike shatters the target, dealing extra damage and freezing. Currently the 4 piece mentioned shatter, but that's not mentioned anywhere else. For Celestine, I like the current version. Let's make a new planet that has the rule a planet you mend is also charged. Let's buff shadow and nerf Light. Buff the 2 and 4 for shadow, that is, not the 6. light 6 clearly needs to come down in the 4 a little bit as well. Let's keep an eye on water. I'd like to play with it in game. I think it's a little bit off, not quite right yet."
+And while it was being measured: "The brittle cold technology reducing the ice shatters from 4 strikes to 2 seems very overpowered to me. Let's nerf that to 3 instead of 2."
+
+- **Fire, four:** three quarters of a planet's Burn passes on when it goes dark (half without the bonus, all of it with six). All Burn is no longer half again as strong.
+- **Ice:** "Every fourth Ice strike shatters the target, dealing extra damage and freezing it", in the tooltip of Armour on every Ice planet, on the card of the element and in the word Shatter. Brittle Cold: every third Ice strike instead of every fourth. In trial fights it was worth 7 points to a system with four or five Ice and is worth 3 now; with one to three Ice it is worth 1 or less.
+- **Shadow** *(the shape is my call)*: two, Echoes reach two planets at three quarters strength (it was half); four, they reach four planets (it was two). Six is as it was: every planet, three quarters.
+- **Light** *(numbers my call)*: four, a charged strike hits 2.5 times as hard, not 3. Six, one, two and three Charges hit 2.5, 3 and 3.5 times as hard, not 3, 5 and 7.
+- **Water:** nothing changed.
+
+How many times the Strength of a system without the bonus, two / four / six (600 systems of year 60; six stands on 3 to 9 systems an element):
+
+| | Before | Now |
+|---|---|---|
+| Fire | | 1.33 / 2.04 / 3.01 |
+| Ice | | 1.13 / 1.55 / 2.38 |
+| Water | not changed | 1.31 / 1.76 / 2.59 |
+| Light | 1.42 / 2.37 / 4.11 | 1.42 / 2.08 / 2.90 |
+| Shadow | 1.10 / 1.74 / 2.98 | 1.18 / 1.89 / 2.95 |
+
+Points more wins than systems with as many planets, year 60, two / four / six. Before: 5,000 games a map at rules 15 (chance 1 / 1 / 5). Now: 2,400 and 1,600 games (chance 1 / 2 / 7 to 12):
+
+| | Standard, before | now | Large, before | now |
+|---|---|---|---|---|
+| Fire | −1 / +8 / +18 | 0 / +5 / +7 | −1 / +6 / +11 | 0 / +3 / +14 |
+| Ice | −1 / +2 / +14 | 0 / −1 / +13 | 0 / +2 / +15 | 0 / +1 / +2 |
+| Water | 0 / +3 / +9 | +1 / +4 / +15 | 0 / +1 / +7 | −1 / +5 / +14 |
+| Light | 0 / +10 / +25 | +1 / +8 / +18 | −1 / +8 / +17 | 0 / +9 / +14 |
+| Shadow | −1 / +1 / +4 | 0 / +5 / +13 | −1 / +2 / +6 | 0 / +5 / +4 |
+
+The sixes swing too much in so few games to be read one by one; the 5,000 games of the coming night settle them.
+
+**Cordelia, a new legendary world, Water and Light** *(name, idea and traits are my call, his to change)*: "Living pulse world", black broken land mended with seams of gold in a deep blue sea. Earns 6.5 Energy ("The Beating Sea"); fights as Water and Light ("The Ring of Light"); Unique, "The Mending Shore": every planet you mend is also charged. Measured in trial fights in the place of one planet of 36 systems, she is about as good as Celestine (41% against 42% of fights won) and does not run away with four Light or several Water planets. **She is not in the game yet:** a legendary world needs three films of her own, which cost about $1 (at most $2), and that is his to allow *(my call to keep her out until then: he had just asked which worlds share their films)*.
+- The check of the game's log allows a Strength to differ by 2.5% between browser and Node, one trial fight tipping over; found at rules 15 as well. *(my call)*
+
+## End screen look test of the open galaxy: three new screens beside today's (2026-12-31, kickoff 57)
+Page `end-look.html`, the game is not touched. What Brian did not say and I decided, all *(my call)*:
+- **The planets on the first screen are always yours**, also when a rival won. Today's screen then shows the winner's, without names. He asked for "the score and your planets".
+- **Three versions that differ in kind:** the 3D stage in one scroll; the worlds' films in five chapters without scrolling; the ninety years as light with the rest folded.
+- **Merged:** What you carried, Where your Prestige came from and Your greatest finds list the same worlds up to three times. Version 1 says each world once with all of it; version 2 joins finds and what they earned; version 3 keeps today's sections.
+- **All three keep the game's typefaces**; none uses the Two sides card: six cards with their traits would be more than today's screen says.
+- **The phone shows what the laptop shows** (set counts, home, front, rarity), which today's phone screen hides.
+- Endings: no log has a close second place, so the closest finish is one he won; the hardest case is made up from his fourth place of December 30.
+- Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
+- To build into the game I would take version 1, with the trails of version 3 in place of its chart.
