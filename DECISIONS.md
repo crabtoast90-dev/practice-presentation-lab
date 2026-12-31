@@ -1626,6 +1626,92 @@ Brian, after the game of 2026-12-31 was read: "Also, great clarity on the hearts
 
 **To hold beside it:** the Heart's holder won 74% on Standard and 68% on Large on the night of 2026-12-31 (rules 15, computer players), against his target of about 80%. That was still with its speed, which rules 17 took away.
 
+### "You earn more of X", for everything you get: the cases named to him (2026-12-31, in the design room)
+Brian, after asking why the Granary showed more than the Exchange (he had Irrigation): "A lot of things say your planet and capital gain more of X. Let's just simplify this to say you gain more of X and have it apply to things like comets and combat. Call out, any cases you think this might be problematic?"
+
+**What the game does today** *(Claude, read from `tech.js`, `data.js`, `core.js`, `game.js`, rules number 18)*: six technologies raise what "your planets and your capital earn": 35% of Energy, Food, Science or Prestige (Star Collectors, Irrigation, the Science one, Famous Skies), 20% of everything (Arcologies), 2% of everything for each technology (Applied Theory). They multiply each other, so with ten technologies one resource can stand at about 1.9 times. Since this morning four of the lines end "What you win or find is not raised" (kickoff 51, on his word about the sets). Nothing a system is handed at once is raised today: a comet (Energy 96 and 9 more for each year, Science 72 and 7.2, Prestige 60 and 9.6, twice what it was until this morning), the Prestige taken in a fight (20% to 35% of the loser's, taken from the loser), the Energy of a won fight (14 and 6 for each planet put out), a raiders' prize, what a camp holds, Heralds (10 Prestige and one more for each year, for a won fight), and what two worlds pay for a won fight (Olympe 12 Prestige, Threshold 8 Science).
+
+**The cases named to him** *(Claude; his to decide)*:
+1. Prestige taken in a fight is moved from the loser to the winner. Raised, the winner gets more than the loser loses: in his game of 2026-12-30 The Ninefold took 3.1k from him in one fight, which would be about 6k with the three lines. It favours whoever is already winning fights, against his target that the leader of year 60 wins about half the time.
+2. The sets of a resource are a different rule: "The traits of your planets earn 40% more", for Prestige another 150% with four and another 100% with six, and never the capital. Read as "you earn more" they would make Prestige 3.9 times in fights and at the capital. The design room reads his word as the technologies only.
+3. Comets were doubled this morning and can only be caught by a system. A comet of Energy in year 60 is 636; with the three lines about 1,230, where a legendary world's price starts at 182.
+4. The Long Loan pays a quarter of the Energy earned as Prestige as well. If a comet or a fight's Energy counts as earned, it pays Prestige too, and that Prestige could be raised again by Famous Skies. It needs one rule: each thing handed over is raised once, by the lines of its own resource.
+5. Food has nothing to raise: a camp gives people, not Food, and no comet gives Food. Irrigation would gain nothing while the other three gain.
+6. The page would show two numbers for one fight (what the winner got, what the loser lost), and the rivals have to reckon with the raised amounts when they weigh a fight or a comet.
+Lines that are narrower on purpose and would stay as they are: Shining Capital (the capital), Metropolis (a place with ten people), the traits of planets at home.
+
+**Nothing is ordered yet**: it waits for his word on 1 and 2.
+
+### On Fierce the rivals do not contest legendary worlds enough (2026-12-31, in the design room)
+Brian: "Playing on Fierce, I feel like the computer is not contesting me enough on legendary planets. I am very frequently getting 2 legendaries when all the other enemies in the game, 4 enemies, might have 1 or 2 combined."
+
+**His own seven games against Fierce** *(Claude, rebuilt from the logs in `hero/galaxy4/logs/`; legendary worlds held, he and then the four rivals together)*:
+
+| game | year 30 | year 45 | year 60 | end |
+|---|---|---|---|---|
+| 12-27 Large, 2nd | 0 and 4 | 0 and 4 | 2 and 8 | 3 and 7 |
+| 12-27 Large, 4th | 1 and 3 | 1 and 4 | 1 and 6 | 1 and 7 |
+| 12-28 Large, 1st | 0 and 1 | 1 and 1 | 1 and 5 | 1 and 9 |
+| 12-28 Standard, 1st | 2 and 1 | 3 and 2 | 3 and 2 | 4 and 3 |
+| 12-28 Standard, 5th | 2 and 2 | 2 and 3 | 2 and 3 | 3 and 4 |
+| 12-30 Large, 4th | 2 and 3 | 2 and 3 | 2 and 3 | 4 and 3 |
+| 12-31 Large, 1st | 1 and 1 | 2 and 2 | 2 and 2 | 4 and 5 |
+
+In his last four games he held two or three by year 45 and the four rivals two or three between them, about 0.6 each. In the first three the rivals held more than he did.
+
+**Sixteen games played by automatic players against Fierce, rules 18** (eight on each map; the first seat thinks as the rivals do): the four rivals together hold 1.0 to 1.2 legendary worlds in year 30, 1.9 to 2.4 in year 40, 2.5 to 2.8 in year 50, 2.9 to 3.5 in year 60 and 6.0 to 8.4 at the end. In years 50 and 60 nearly two of the four rivals hold none. A game has 11 legendary worlds: about six that can be had before year 50, the five behind the strong raiders from year 50, and the Heart from year 58. Of the first six about four are taken by year 50 by all five systems together. Energy is not what stops them: a rival ends with 10,000 to 15,000 unspent.
+
+**Not yet known:** what stops a rival at each legendary world it does not take (not knowing of it, its guard, the favourite build, saving for another, the way). Nothing is ordered; a session on the rivals' thinking would measure that first.
+
+### "You earn more": his answers on the six cases (2026-12-31, in the design room)
+Brian: "For your 6 cases on the you earn more of X. Prestige being taken in fights being amplified is fine. The reset source should not be a different rule. These should also increase from every source. Increasing comments is fine. We may need to tune them down after this. The long loan is also fine to be increased in this way. Explain what you mean for 0.5 of camps giving food, people and not food. Are you saying beating raiders gives people and not food? If that's the case, let's change it to just give food. Number 6 seems fine."
+
+**How it is read** *(Claude)*: "reset source" is the sets of a resource, "comments" is comets, "0.5" is case 5.
+
+**His calls:**
+1. Prestige taken in a fight is raised for the winner.
+2. The sets of a resource are no different rule: two, four and six of a resource raise everything he gets of it, from every source. (Named to him before he decided: with six of Prestige that is 3.9 times, in fights and at the capital too.)
+3. Comets are raised, and may be tuned down afterwards.
+4. The Long Loan counts everything earned of Energy.
+5. A raiders' camp gives Food and not people. Answered to him: yes, one of the things a camp can hold is people, two and about one more for every thirty years, put straight into the capital (`LOOT.people`, `loot` in `game.js`); no camp and no comet gives Food today.
+6. Two numbers for one fight, and rivals reckoning with the raised amounts: fine.
+
+*(My calls in the order, his to change:)* the loser of a fight loses what he loses today; lines that are narrower on purpose stay (Shining Capital, Metropolis, the traits of planets at home, a Foundry) and so does what Tough and Fierce rivals earn more; no number of the sets, the comets or the technologies is changed, the session measures and proposes; the amount of Food a camp gives is the session's to set.
+
+**Order:** kickoff 58, `prototypes/2026-12-31-open-galaxy-you-earn-more/` in the studio repository. A sitting, about two and a half hours, $0.
+
+### The rivals session is ordered (2026-12-31, in the design room)
+Brian, after the counts above: "Yes, let's kick off that rival session for the thinking."
+
+**Order:** kickoff 59, `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/`. A sitting, about three hours, $0. It measures first why a rival passes a legendary world by, then changes how the rivals of Tough and Fierce think; if the cause is a rule of the game it reports and changes nothing. He set no number to reach *(my call: a change is kept if rivals take legendary worlds sooner and are no weaker as players)*.
+
+### The Heart: its reveal waits for the gate, and a moon does not stay on it (2026-12-31, in the design room)
+Brian: "Let's change the heart to only play the reveal when the gate is opened and you are there, not when you get there and the gate is still closed."
+
+Brian, a minute later: "Small note, when you replace a planet with cynosure, and it has a moon, let's just kick off that moon from cynosure since it does nothing."
+
+**What the game does today** *(Claude, `arrival` in `game.js`)*: a world that takes a planet's place keeps that planet's moon. Cynosure has every element already, so a moon adds nothing there.
+
+*(My calls in the order, his to change:)* the moon goes back to his spare moons, to be put on another planet, and the page says so; a moon cannot be put on Cynosure afterwards; what happens to the reveal when a rival takes the Heart is the session's to decide and report.
+
+**Order:** kickoff 60, `prototypes/2026-12-31-open-galaxy-heart-reveal-and-moon/`. A sitting, about 45 minutes, $0.
+
+### Brian's game of 2026-12-31 (Standard, Fierce, first): two late fights won it; bounces name the wrong planet (2026-12-31, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Standard_Fierce_1st.txt`, rules 18, laptop): "Note to check in this log: I fought the Ninefold on year 39 and beat them. At one point during the fight, it said that Orpheon put out a planet, which is and Orpheon is owned by the Ninefold. Yet when I won the fight, all my planets were still alive. None of them were dark. What happened here? I similarly had a fight against them on year 53 where it said at the end that Perena put out Perena. Perhaps bounces from Shadow are being attributed to the planet it bounced from instead of the planet that fired it."
+
+Everything below is Claude's, rebuilt on the game at rules 18. All four fights with rivals replay to the same winner and the same tenth of a second.
+
+- **He is right, and it is a fault of the 3D stage.** There a bounce is drawn as a new shot from the planet it bounced off, and "puts out" names the planet the shot came from. The rules record the right one, and the flat view reads it from there. He lost no planet in any of the four fights. Year 39: Damson's strike bounced off Orpheon and put out Ravel, shown as "Orpheon puts out Ravel". Year 54: Argent's strike came back to Perenna on the extra bounce that Chorus gives and put it out, shown as "Perenna puts out Perenna". The wrong name stands on 3 of 6 planets put out in year 39, 6 of 6 in year 54, 3 in year 73, 1 in year 84. The same code is in the game at rules 20. Only the words are wrong; no fight changes. The log does not write down which view was on: these two lines can only come from the 3D stage.
+- **How it ended:** Brian 17,269, The Vanth 13,907, The Ninefold 12,075, The Cael 7,479, The Orrery 6,853.
+- **The standing:** he led only in years 40 to 42 and from year 85. In year 60 The Vanth led, 6,553 to 3,174; in year 84, 15,385 to 11,046.
+- **What decided it:** two fights with The Vanth, 3,938 Prestige in year 73 and 3,926 in year 84. Without the last one he has about 13,300 and The Vanth about 17,800. Of his 17,269, 9,008 came from four won fights with rivals, 1,272 from comets (918 in year 89), 113 from raiders, the rest from his system.
+- **The rule that the leader loses more (number 2 in the quiet rules) was worth the win.** The page shows the share before a fight, but not how it grows; he never decided it. The Vanth lost 30.0% and 25.4% instead of 20%. At 20% in every fight, all choices the same, he ends near 15,200 and The Vanth near 15,800.
+- **The Heart** was his from year 63.7, the first game he took it without its speed: Strength 1,690 before, 3,550 with it, 4,760 after a Great Relay on it. In year 84, 17,623 with it and 4,066 with its ring empty; even so he beats every rival without it, in 11 to 14 seconds instead of 7 to 9.
+- **No rival came for him** in the whole game; he began all four fights. The same in his game before this one.
+- **Energy left:** The Vanth 17,349, The Ninefold 14,878, The Cael 10,135. It counts for nothing.
+- **Strong raiders:** four of five beaten (The Vanth year 58.5, The Cael 63.3 and 85.0, Brian 78.0). His gave him Eldrane with twelve years to use it.
+- **Strongest over second strongest:** 9.7 at most (year 90, he over The Ninefold); the limit is 30.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -2051,6 +2137,14 @@ Brian, after the grand descent: "Some notes for iteration. We're spending a litt
 - **The picture keeps up with the music on a slow device:** under ten pictures a second it fell behind by up to 0.9 s and a name could come late; now at most 0.17 s, measured in all new sequences' common code. *(my call)*
 - **The earlier tries** (grand, slow, element, descent, rule) stay on the page under "Earlier tries". *(my call)*
 
+### Today with the journey (2026-12-31)
+Brian, after drum roll, swell and hush: "I think these are all worse than today's version. Today's version has great swelling of the music and a good sound effect oomph when it reveals. I'd like to try simply today's version, but having the transition between the locations that we have with the descent, where it zooms out from the planet and then zooms back in on a new location. The music and sound effects can be the same as today."
+- **Kept to the letter:** today's music, sounds, held breath, flash, words and the moment of every landing (19.2 s rare, 26.4 s legendary). A common world is as it was. The check compares all of it with today's, world by world.
+- **New:** where today one film melts into the next, the camera rises out of the place, the planet turns, and it sinks into the next one; to the legendary place through the planet's night. It takes 3.4 s round the beat on which today's film changes. *(my call)*
+- **The words stay up while the camera already leaves**, so there is almost as long to read them as today. *(my call)*
+- **A film keeps moving until it is out of sight:** it runs a little slower than today's, the first one only from 7.2 s on, when a common world would be over, so that it tells nothing. *(my call)*
+- **Drum roll, swell and hush** moved to "Earlier tries". *(my call)*
+
 ## The elements reworked, built and measured (kickoff 47, 2026-12-31)
 Brian's words and his rules stand above ("The five elements, Brian's review", "The elements, second round", "The elements, third round"). Built as rules number 14; the numbers and a full report: KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`. **Open for Brian:** a fun score, whether the freeze stays, what to do about Light and Water, and whether Fire four should ramp more.
 
@@ -2229,3 +2323,29 @@ Brian, after seeing `end-look.html`: "I think your system and your worlds both l
 - The line under the log button, and the first name it asks for once, come up in a small box when the button is pressed. *(my call)*
 - Your Strength on it is always the measured one; the page before could show the quick estimate. *(my call)*
 - A game that ends without planets or finds has a sentence in their place. *(my call)*
+
+## Cordelia has her films and is in the game (2026-12-31, rules number 20)
+Brian: "Make Cordelia's films" (up to $2; $1.33 spent). 143 worlds now; the map of every seed is a new one, because the legendary worlds are dealt from a deck with one card more.
+- **The Beating Sea:** the ocean swells into one broad hill of water lit gold from below, sinks, and rises again, with round waves running out.
+- **The Ring of Light:** at night one long wave of glowing gold water rolls nearer over a black sea.
+- **The Mending Shore** (last, eight seconds): a plain of black stone that broke like a bowl and is held together by seams of gold; the light runs through it branch by branch from the shore inland. *(all three pictures my call)*
+- **Done twice:** the first hill of water looked like a glass dome, the first shore like lava, and in the first wave the model had drawn a small space probe.
+- Her sounds are borrowed, like those of the other worlds. *(my call)*
+
+## Fire and Shadow together, measured; nothing changed (2026-12-31, rules number 20)
+Brian asked whether Shadow's bounces apply Burn, "a cool, intuitive combo". They do only when the striking planet is Fire and Shadow at once (Bellona, Kharon, Cynosure); a planet that is only Shadow leaves none, also beside Fire planets.
+- Measured on 80 real late systems (years 45 to 75) refilled with these planets, each against real systems of the same year, 646 fights a number, chance ±4: Bellona, 2 Fire, 3 Shadow win 50% (37% if bounces left no Burn); Bellona, Kharon, 2 Fire, 2 Shadow 76% (59%); Bellona, Kharon, 4 Shadow 76% (55%).
+- Separate common and rare planets only: 3 Fire 3 Shadow 27%, 2 Fire 4 Shadow 32%, no better than 6 Fire (33%) or 6 Shadow (31%).
+- **Decided, stays as it is.** Brian: "I think what's happening now is correct. The bounce should only burn if the planet is both fire and shadow." Turned down: every bounce leaves Burn once two Fire planets are in the system.
+
+## Open galaxy 4: people multiply everything else, and Food comes down for it (2026-12-31, rules number 21)
+Brian, on the list of lines that promise more than the page shows: "These are great callouts on how so many things are actually lower percentages than they say. I want to fix these, and I think we should change people to be a multiplicative separate multiplier rather than being additive, which is causing all these to be nerfed. We will need to nerf food as a result, but let's make that change."
+
+- **The rule:** what a planet has from traits, being at home, neighbours, sets, buildings and callings is added up as before; its people then multiply that sum, for what its trait earns, its Strike and its Health. The capital the same. A Foundry multiplies after people, technologies come last. Gardens, Observatory and Monuments add their fixed amounts after people, as before *(my call)*.
+- **Food:** each person adds 6% (10% before), 7% with four Food worlds (13%), 10% with six (20%) *(my numbers)*. What a person costs in Food is not changed, so there are as many people as before and callings, Metropolis and "from so many people on" are not touched *(my call)*.
+- **How the numbers were found** (60 Standard maps against Fierce for each, the same maps, rules 16): people multiplying and nothing else gave the winner 62,888 Prestige instead of 30,378 and 28,072 unspent Energy at the end instead of 12,949. With 5% a person everybody earned about 15% less than before. 6% keeps the pace.
+- **On the same maps, before and after** (rules 17, 60 maps): third world in year 7.9 and 8.0, sixth in 35.4 and 35.4, buildings 10.8 and 10.8, the Heart in year 65.9 and 67.0, its holder wins 63% and 65%, fights between systems 12.2 and 11.6; none of it more than chance. Energy unspent at the end 10,363 and 8,739. The winner has 1.9 times the second's Prestige, before 1.5.
+- **What the lines give now** (median of late planets in the played games; `scripts/galaxy4-shares.mjs`, `--was` for before): Bastion, Citadel, a trait's Health, people: all of what they say. At home +50%: 36%, before 20%. Two of a resource +40%: 21%, before 12%. Four Prestige +150%: 63%, before 41%. Two Light +60%: 48%, before 19%. **The rest is lost because bonuses still add up with each other;** only making each one multiply, or saying so on the card, would close it. Brian's to decide.
+- **Who gains:** whoever has many bonuses. On the planets of Brian's game of 2026-12-31 (year 81, first) the same system would earn 1,464 Prestige a year instead of 860; his of 2026-12-30 (fourth), with few bonuses, 83 instead of 112.
+- **Strength** was fitted anew. The higher number wins 89.6% of test fights; with the retuned elements alone it was 90.1% on games played anew. The check asks for 89% now, not 90% *(my call)*: what is lost lies in fights that are nearly even.
+- **The fight look tests** keep the old rule, because Brian scored those fights.

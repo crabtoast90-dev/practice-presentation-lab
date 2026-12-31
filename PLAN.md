@@ -476,14 +476,17 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] The grand descent: the middle pace, music that climbs, light at the landing
 - [x] Brian on the grand descent: the common art a little too long, the way to the rare one a little too fast, the sound effects at the names too much (2026-12-31)
 - [x] Three quieter ways on one timetable: drum roll, swell, hush
-- [ ] Brian and Kelly pick one of the three, sound on, and score its look
+- [x] Brian on drum roll, swell and hush: "all worse than today's version" (2026-12-31)
+- [x] Today's reveal, music and sounds, with the descent's journey between the places
+- [ ] Brian and Kelly score today with the journey, sound on, beside today's
 - [ ] Pictures a second on a real phone (`?debug`), above all the one that is picked
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
 
 ## Open galaxy 4, the elements retuned (Brian, 2026-12-31, after kickoff 47)
 - [x] Four Fire 75%, Ice says "shatters" on one planet, Brittle Cold every third strike, Shadow two and four up, Light four and six down (rules number 18)
 - [x] Cordelia, a legendary world with the rule "a planet you mend is also charged": rule, globe, traits, words, measured
-- [ ] Cordelia's three films (about $1, needs Brian's yes), then into the game
+- [x] Cordelia's three films ($1.33, Brian: up to $2), in the game (rules number 20)
+- [ ] Brian gives Cordelia a look score
 - [ ] Brian plays with Water and says what is off
 
 ## Open galaxy 4, the elements reworked (Brian's kickoff 47, 2026-12-31)

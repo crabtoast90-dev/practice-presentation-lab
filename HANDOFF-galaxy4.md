@@ -56,9 +56,9 @@ Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, 
 - **Checks:** `--part=elements` plays each new thing in the rules, on the map and on the 3D stage, and fails if one does not happen. In `meet` the limit for trips wrongly said to have no safe way round stands at 6 in 10 until that old fault is mended (next line). Strong raiders: the check's weak system is weaker now.
 - **Found, not mended:** "There is no safe way round" is wrong in about 4 of 10 cases, before the rework as well (25 of 62 trips in 16 games).
 - **Second round (2026-12-31, rules number 18, words in `DECISIONS.md`, "The elements retuned, and Cordelia"):** four Fire passes on 75% of the Burn; Brittle Cold makes every third strike shatter; two Shadow reach two planets at 75%, four reach four; charged strikes hit 2.5 times as hard with four Light, 2.5, 3 and 3.5 times with one, two and three Charges with six. Light has its own switch now (`?elements=old:light`), so `old` alone puts back five.
-- **Cordelia** (legendary, Water and Light, "Every planet you mend is also charged", rule `pulse`) is finished but for her films and marked `soon` in `hybrids-5.js`, so no game deals her; `galaxy-4.html?soon` puts her into the first places of the draw with borrowed films. Her three shots are written in `tools/galaxy4/shots-7.py`, about $1, at most $2, and wait for Brian's yes. Then: clips and stills into planet-clips (with `tall/`), sounds in `OWN` in place of her line in `FILM` (`worlds.js`), take the mark away, raise the rules' number, `content.mjs`, `scripts/galaxy4-new.mjs`, whole games with her in.
+- **Cordelia** (legendary, Water and Light, "Every planet you mend is also charged", rule `pulse`) is in the game since rules number 20 with three films of her own (words `tools/galaxy4/shots-7.py`, sent with `gen-9.py`, $1.33 of $2; the clips are in planet-clips). Near your start with `galaxy-4.html?go&seed=156`. The mark `soon` in `hybrids-5.js` is free for the next world that waits for films.
 - **Comparing sets:** `scripts/galaxy4-elements.mjs sets` (how many times the Strength) tells changes of a set apart in 20 seconds; whole games need thousands for a six.
-- **Open for Brian:** Cordelia's films, whether the freeze stays, Water (he wants to play with it first).
+- **Open for Brian:** a look score for Cordelia, whether the freeze stays, Water (he wants to play with it first).
 
 **Code sessions give Brian their opinion** (Brian, 2026-12-30: "I want the code sessions to give me their opinion."). Only the main design room holds its view on a design area back until he has given his own; that is not a rule for sessions. His words: `DECISIONS.md`, "The open galaxy is the first game to ship".
 
@@ -310,6 +310,12 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Left out on purpose: the names of the traits.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
 
+## People multiply everything else (Dec 31, 2026, rules number 21)
+- **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
+- **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`.
+- **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs --back=fit` finds no difference then (`fit` because Strength was fitted anew).
+- **Open:** bonuses still add up with each other, so a line of +50% gives 36% on a usual late planet (`scripts/galaxy4-shares.mjs`).
+
 ## What a building's line says (Dec 31, 2026, kickoff 55)
 - **State:** in the game. No rule or number changed; whole games play out the same.
 - **With a planet:** `workLine(sys, ring, building, how)` in `works.js` reads the system with and without the building and says the difference: `new` (free planet), `great` (what Great adds to the plain one), `has` (what the one standing there does). Used on the card before and after buying, under Details, on a rival's planet and in the notice of a Great one.
@@ -341,7 +347,7 @@ Brian: "Build it into the game". Switch "How fights look" on the start page and 
 - **The game's fight stays the real one.** The stage plays an exact copy, step by step beside it (`Again`); if the two ever part, it says so as an error in the console.
 - **The test pages' old numbers** (`src/fight-look/rules-then.js`) belong to those pages alone. The game loads the same stage: if `bout.js` or `stage.js` ever imported them, switching the 3D fight on would change the rules of a running game. The check looks.
 - **No wait:** `ahead3` in `main.js` names the most likely foes about every second (whom you hunt, who hunts you, who is near, raiders) and their globes are fetched while the years run. Not ready within `F3.late`: that fight is shown flat.
-- Globes `public/galaxy4-fight3d/<id>-256.webp`, 24 MB for all 142, made by `tools/fight-look-3d/pack.py game`; **a new world needs its globe there too**. Raiders use the burnt world Cinder in their element's colour (`lump`).
+- Globes `public/galaxy4-fight3d/<id>-256.webp`, 24 MB for all 143, made by `tools/fight-look-3d/pack.py game`; **a new world needs its globe there too**. Raiders use the burnt world Cinder in their element's colour (`lump`).
 - The debug report has a line "3D fights": pictures a second in the last fight, longest wait, quality, how long it took to open.
 - Check `--part=fight3d` (pieces `fight3d-one`, `-two`, `-three`, `-hands`, `-real`): every kind of fight twice, flat and in 3D, to the same end; pause, speeds, skip, two in a row, pictures missing. Pictures of any fight: `scripts/galaxy4-fight3d-look.mjs`.
 - Brian's phone, on the test page: 60 frames a second (2026-12-30); inside the game not read yet. Not built: full looks for six Water, Light and Shadow.
