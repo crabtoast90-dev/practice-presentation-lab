@@ -1417,6 +1417,13 @@ Brian, with a picture of the tooltip's first lines ("You have 2 planets. In a fi
 
 **How the note reads it** *(my calls, his to change)*: both sentences of the picture go, for the player's own sets and a rival's alike, since the chip already shows the count. Only while a fight is on and planets have gone dark does one short line stay, saying how many went in and how many still shine, because the chip then shows more planets than are lit. The rule is entered in `QUIET-RULES-galaxy4.md` as one the page no longer tells, by his choice.
 
+### A set bonus for a resource should say that it is the planets that earn more (2026-12-31, in the design room)
+Brian: "Some tooltip clarity. When I have a set bonus that says, for example, the 2 prestige says you get plus 40% prestige, I assume that's only applying to planet generation, not prestige won from combat, but that is not clear."
+
+**He assumes right** *(Claude, from `core.js`)*: the bonus is added to what each of your planets earns of that resource from its trait, beside the other percentages there (people, at home, neighbours). It does not touch what the capital makes, nor Prestige taken in a fight, nor what comets, raiders or wrecks give. The same holds for the four and the six of Prestige and for the sets of Energy, Food and Science.
+
+**To be done:** the words say so. Given to the session of kickoff 51, which is already making lines say what they raise: every set and every technology that says "more" of a resource names where it applies *(my call that technologies are looked at too)*.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
