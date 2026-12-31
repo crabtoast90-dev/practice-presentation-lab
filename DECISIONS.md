@@ -1614,3 +1614,8 @@ Page `type-look.html`. Question: which typefaces, and which treatment of the let
 - Only Fire and Ice have the full look of six; Water, Light and Shadow come after he has played with it.
 - **Brian, 2026-12-30, the 3D stage's test page on his phone** (the switch in the game was not live yet): "Opened on phone. Looked good, the angle being different threw me off a little. Think it looks slightly worse, but an acceptable concession for phone screen size. 60 fps"
 - So: the phone keeps its own angle, the two systems one above the other, and its lighter picture. The frame rate on a phone is no longer the open risk; one phone read. *(my reading)*
+
+## Legendary planets with effects of their own in the 3D fight (Brian, 2026-12-30)
+- Brian: "We could give legendary planets unique VFX in combat where applicable. [...] I'll want to keep refining and finding new ways to increase the visual spectacle in this 3D combat where we can."
+- The first five, his "let's build those first 5": Orpheon, Ondine, Phaedra, Mirador, Argent. The whole list: `IDEAS.md`.
+- **Corvane and Morrow under the planned Shadow rework** (Brian, 2026-12-30): Corvane "is going to need a rework due to the shadow element rework that is planned". Morrow "should be the same. It'll just be bouncing from enemy planet to enemy planet instead of between your allied planets." So neither gets its effect before the rework.
