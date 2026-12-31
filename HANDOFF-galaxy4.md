@@ -1,5 +1,15 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Systems fly faster from year 50 (kickoff 56, 2026-12-31, rules number 19)
+Built and measured; waiting for a game by Brian. Words and numbers `DECISIONS.md` (same title), tables KellyNToast1 `prototypes/2026-12-31-open-galaxy-faster-with-the-years/REPORT.md`.
+- **Where:** `FASTER`, `fasterStep`, `swift` beside `TRAVEL` in `data.js`; `paceOf` in `game.js`. Off with `?faster=off` or `FASTER=off`: whole games then play out as at rules 18 (`galaxy4-same.mjs`, both maps).
+- **Never divide a distance by a speed to get years:** `lasts` turns years at today's speed into years that pass, `flown` the other way round. Whoever adds something that tells or plans a flight goes through them (or through `years`, `trip`, `chaseTime`).
+- **The page:** `fasterLine` and the event `faster` in `main.js`; it waits until nothing asks. A log has `systems faster`, and `fasterOff` at its top when switched off; a game kept with the switch off is kept apart.
+- **Checks:** `--part=faster`. **Measuring:** `scripts/galaxy4-faster.mjs --flights` (seconds) and `--games --keep=file` (about 15 games a minute on four cores).
+- **`--part=cross`** asks about the long chase at plain speed now, and drops what an old saved game says a rival was saving for (the script stopped on it). Two of its lines about Brian's game of 2026-12-28 still fail, with and without this rule: under today's rules the Cael never set off after him there.
+- **Failing on main before this session, not touched:** parts `gone` (three trips), `elite` (the test's own system is too weak for the strong raiders it is meant to beat) and `meet` (trips said to have no safe way round).
+- **Brian's to decide:** the Heart's holder wins about 88% on Standard since this rule.
+
 ## Probes, the Heart, comets, clues and words (kickoff 51, 2026-12-31, rules number 17)
 Built and measured; waiting for a game by Brian (fun score). Words `DECISIONS.md` ("One kind of probe, Cynosure without its speed..."), numbers, every changed word and opinions KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/REPORT.md`.
 - **Where:** `PROBE`, `COMET`, `HINT`, `ONES.rush` (the Heart's speed, 0) and `WITS.comet` in `data.js`; what a comet gives `cometGives`, how far a clue may point `inReach`, `spanOf`, `fromHome` in `game.js`; how much rivals want a comet `comet` in `brain.js` (used by `wits.js` too).
