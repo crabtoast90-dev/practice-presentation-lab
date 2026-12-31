@@ -25,9 +25,10 @@ export function apply(a, d) { for (const k in d) { const v = d[k]; if (k === '#'
 // soft: the Strength the rules last measured of a rival (lately in strength.js), at most two years old. A decision or a new year is written down in one picture, and measuring all five in it would hold a phone up. Your own is always measured on the spot, and so are both sides at every fight.
 const shown = (s, soft) => { const c = { ...s, info: null, dirty: true }; return { strength: small(soft && s.known != null ? s.known : might(c)), health: small(read(c).on.reduce((a, x) => a + x.wall, 0)), left: small(leftOf(c)) }; };
 const planetsOf = (s) => s.rings.map((p) => p && { id: p.id, pop: p.pop, ...(p.b ? { b: p.b, great: !!p.great } : {}), ...(p.moon ? { moon: p.moon } : {}), ...(p.dark ? { dark: 1 } : {}) });
+const priced = (s, great) => Object.fromEntries(['common', 'rare', 'legendary'].map((k) => [k, R.sitePrice(s, k, great)])); // what a building costs now, by the rarity of its world
 export function plainOf(G) {
   const me = { ...G.sys[0], info: null, dirty: true }, worlds = {}; for (const n of G.nodes) if (n.world && n.taken < 0 && n.known[0]) worlds[n.world] = R.priceOf(n.world, me);
-  return { sys: G.sys.map((s) => ({ name: s.name, prestige: Math.floor(s.score), energy: Math.floor(s.energy), science: Math.floor(s.science), ...shown(s, s.side > 0), call: s.call ? `${s.call.k} ${s.call.lv}` : null, tech: s.tech.length, people: s.hub.pop, planets: planetsOf(s) })), worlds, build: R.buildPrice(me), great: R.buildPrice(me, true), raise: me.call && me.call.lv < CALL.cost.length ? R.callPrice(me) : null, tech: R.techPrice(me) };
+  return { sys: G.sys.map((s) => ({ name: s.name, prestige: Math.floor(s.score), energy: Math.floor(s.energy), science: Math.floor(s.science), ...shown(s, s.side > 0), call: s.call ? `${s.call.k} ${s.call.lv}` : null, tech: s.tech.length, people: s.hub.pop, planets: planetsOf(s) })), worlds, build: priced(me, false), great: priced(me, true), raise: me.call && me.call.lv < CALL.cost.length ? R.callPrice(me) : null, tech: R.techPrice(me) };
 }
 const rootOf = (G, brains) => { const g = {}; for (const k in G) if (!OUT.has(k)) g[k] = G[k]; g.raiders = Object.fromEntries(G.raiders.map((r) => [r.id, r])); return { G: g, B: brains?.filter((b) => b.side) ?? [], P: plainOf(G) }; }; // raiders by name, so that one of them leaving does not move all the others
 
@@ -52,7 +53,6 @@ const KINDS = {
   order: (G, me) => { const ids = () => me.rings.map((p) => p?.id ?? null), from = ids(); return () => { const to = ids(); return from.join() === to.join() ? null : { k: 'move', from, to }; }; },
   setCall: (G, me, call) => () => ({ k: 'calling', call, lv: 1, cost: 0 }),
   raiseCall: (G, me) => { const e = me.energy; return () => ({ k: 'calling', call: me.call.k, lv: me.call.lv, cost: Math.round(e - me.energy) }); },
-  favour: (G, me, who) => { const was = me.fav; return () => ((was ?? null) === (who ?? null) ? null : { k: 'food', to: who ?? 'everybody evenly' }); },
   learn: (G, me, id) => { const offer = me.offer?.slice(), n = me.tech.length; return () => { const more = me.tech.slice(n + 1); return { k: 'technology', id, offer, ...(more.length ? { also: more } : {}) }; }; },
   wish: (G, me, id) => { const was = me.wish; return () => ({ k: 'save up', for: G.nodes[id].world, on: me.wish === id && was !== id }); },
 };

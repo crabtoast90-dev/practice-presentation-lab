@@ -1251,7 +1251,7 @@ Brian, in full: "For Fire 4 and 6 set bonuses, let's just have 4 be all your fir
 - The freeze sits behind a switch of its own, so that it can be judged apart from the shatter.
 - Technologies and legendary worlds that lean on the old rules (Flashover, Shatter, Flood, Resonance, Chorus; the Unique rules about Echoes) get new effects in the same spirit, proposed by the session.
 
-**Order** *(my call)*: this is kickoff 47 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/`), overnight, alone. Kickoffs 42, 43 and 44 have not run; 43 and 44 tune against how fights go, so they come after it.
+**Order**: this is kickoff 47 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/`), overnight. The design room wrote it as if kickoffs 42, 43 and 44 had not been started, and to run alone. That was wrong. Brian (2026-12-30): "I just started kickoff 47. To be clear, all the previous kickoffs we have mentioned have already been running in the background. I started them instantly when we have them." All four run beside each other; none had merged when 47 started (main at rules 10). Corrections for the running sessions were given to him to paste *(my call)*: with the four elements switched back a fight is the fight of rules 10 and a whole game is the game main plays at the moment of merging; each session rebases and measures again before it merges; how often the Heart's holder wins (43) and who beats the strong raiders (44) are measured on the new fights by whichever of them and 47 merges later.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
@@ -1548,6 +1548,23 @@ Page `fight-look-3d.html`. Question: "Does the same fight on a 3D stage look eno
 - **Brian, 2026-12-30, round two, laptop only: look 4.5**, 165 frames a second. "I think it's cool. I especially liked the ice barrier watching from the ice side. Having the colored rings, I think, is also a nice touch. I think it looked a little monotone here, but this is the outlier extreme case of the 6 benefits, and I think it helps with the read of the build tremendously, so I like it. The ice shield barrier was the coolest VFX part for sure. I had very, very minor discomfort / nausea feeling. Don't want to react too hard off that at this moment. In and out was smooth."
 - So: the full look of six of a kind may take over the colours, because it makes the build readable. The camera stays as it is for now; his slight discomfort is watched, not acted on. Not played on a phone yet.
 
+## Open galaxy 4: base income, prices, buildings, Food (Brian's kickoff 43, built 2026-12-30, rules number 11)
+His words are in full above ("Prices, buildings, Food four, the Heart's target and the names", "The capital's base income and the strong raiders", "Food shared evenly, and a release in May").
+- **The capital** makes 3 of each resource a year, one more every ten years, 11 from year 80. People raise it as before.
+- **Worlds** grow 5% dearer for every 10 Energy of worlds taken, at the list price (common 34, rare 84, legendary 182, the Heart as a legendary world). His example, 10% for each 100, made worlds far cheaper than today and is not used; 50% for each 100 keeps the pace *(my call)*.
+- **Buildings** cost 80, 115 and 160 on a common, rare and legendary world, Great ones 290, 390 and 540 more, and nothing makes them dearer *(my call)*. His starting point was 36, 48, 64: with it a winner would have spent much less on buildings than today.
+- **What they do** on a common, rare, legendary world *(my call)*: Foundry 25, 35, 45%; Gardens 4, 5, 7 Food; Observatory 5, 6, 8 Science; Arsenal 50, 70, 95% Strike; Bastion 110, 150, 200% Health; Relay 22, 30, 40%. Great: Foundry 40, 55, 75%; Gardens 10, 14, 19; Observatory 12, 16, 21; Arsenal 95, 125, 165%; Bastion 225, 300, 400%.
+- **A replaced planet's building is lost,** its moon and people stay; the page names what is lost before the swap is confirmed.
+- **Four Food worlds** 13%, six 20%.
+- **Food is always shared evenly.** Built here though it was also added to kickoff 42, because Brian asked for it in this session. No rival ever used the option.
+- **The Heart:** what Cynosure earns is left as it is *(my call)*. Its holder wins 88% while it still has its speed and 79% without the speed, which kickoff 42 takes away. Lowering both would leave about 75%.
+- **Strength** was fitted anew. One of the seven fights of Brian's that the check looks at now stands 2324 to 2299, which the page itself calls too close to call; the check accepts that *(my call)*.
+- **The balance run** (6,120 games): the Heart's holder wins 88% on the Standard map and 83% on the Large one against Fierce. **Ice wins 28% there and 33% between equals**, more than any other element; it was the strongest before as well. Not touched: the elements are Brian's to decide first.
+- **Messages at the left edge** never reach up over the clock and the speeds any more; four long ones did, late in a game on a laptop *(my call)*.
+- **The two fight look tests stay on rules number 10** *(my call)*: they replay fixed fights Brian scored, and the new building strengths ended one of them otherwise.
+- **Kickoff 47 (the elements) was not in main when this merged** (2026-12-31, 00:45 UTC): every number here is from the old fights. It measures the Heart again on its own; how is in `HANDOFF-galaxy4.md`.
+- **The card look test** follows these rules too: same six moments, building prices, texts and measures made again, its Food button gone *(my call)*.
+
 ## Card look test: a world's card that is not cluttered (Brian's kickoff, 2026-12-30)
 Page `card-look.html`. Question: can a world's card answer "what is it", "should I want it" and "can I get it" each in its own place, so that a legendary world reads at a glance on a phone? Not scored yet.
 - Brian: "there's a lot of information cluttered in very tight spaces, especially when you're clicking on a planet". Decided by him: a trait's own name is not on the card, only in the reveal; order Unique, earns, fights; sentences become signed numbers where nothing is lost.
@@ -1575,6 +1592,9 @@ Page `type-look.html`. Question: which typefaces, and which treatment of the let
 - The game's page itself runs in a frame, so what is shown is the game and not a copy. The films are stills of themselves. *(my call)*
 - Nothing in `src/galaxy4/` changed; rules number 10 stays.
 
+## Open galaxy: the check of raiders on the way (2026-12-31)
+- The game goes round raiders it would lose to, as Brian ordered on 2026-12-25; only the check was out of date. The check was rewritten, nothing in the game changed *(my call)*.
+
 ## Two sides goes into the open galaxy (Brian, 2026-12-31)
 - Brian: "2 sides is a clear winner to me. Let's put that in the game." On a laptop two columns, upright tabs, as he saw it. I had picked One strip for a phone; his call stands.
 - It is the card of a world on the map, of a planet of yours and of a rival's planet *(my call)*. The card after a reveal, the capital, a rival's panel and the technologies stay as they are.
@@ -1583,3 +1603,4 @@ Page `type-look.html`. Question: which typefaces, and which treatment of the let
 - Upright, the tabs stay where they are when the side is changed, so a card for a world on the map can have a little empty room *(my call)*.
 - "Worth to you now" for a Unique is not in the game and is gone from the test page: it said "nothing yet" for Uniques that only count in fights, which was wrong.
 - The old card lives on only in the test page, frozen *(my call)*.
+- Under rules number 11 a replaced planet loses its building: the second side says "Lost with it" and names it *(my call)*. Why a world costs what it costs stands under Details, not on the card *(my call)*.

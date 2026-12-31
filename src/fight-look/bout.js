@@ -1,4 +1,5 @@
 // The one fight of both look tests, played with the game's own rules, read only. The 3D page also gives it a second one.
+import './rules-then.js';
 import FIGHT_FILE from '../../hero/galaxy4/fight-look/fight.json';
 import { copy, fight1, leftOf, out, read, ready, square } from '../galaxy4/core.js';
 import { FIGHT } from '../galaxy4/data.js';

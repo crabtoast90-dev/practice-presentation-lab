@@ -4,7 +4,7 @@ import * as D from '../../src/galaxy4/data.js';
 import { TECHS } from '../../src/galaxy4/tech.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
-const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, RELAY, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
@@ -147,7 +147,7 @@ ${RINGS.map((r, i) => row(i + 1 + (i === 0 ? ' (innermost)' : i === 5 ? ' (outer
 
 **People.** Every planet and the capital have people. **Each person after the first adds ${pc(POP.each)}** to what the place earns, how hard it strikes and how much Health it has.
 
-- All Food of a year is shared evenly between the planets and the capital. You can favour one place: it gets half of everything and the others share the rest.
+- All Food of a year is shared evenly between the planets and the capital. Nobody can send it anywhere else.
 - Every next person costs more Food:
 
 ${head('Person number', 'Food for that one', 'What the place now has')}
@@ -207,15 +207,22 @@ A moon carries one element. Hung on a planet, it lets that planet fight with tha
 
 One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
 
-${head('Building', 'What it does', 'Great')}
-${Object.values(BUILD).map((b) => row(`**${b.name}**`, b.short, b.great)).join('\n')}
+**What a building does and costs goes by the rarity of its world** (Brian, 2026-12-30: "Common world buildings are cheaper and less impactful. Legendary world buildings are more expensive and more impactful. The same goes for their greater buildings."). Nothing you own makes a building dearer.
+
+${head('World', 'Building', 'Making it Great')}
+${['common', 'rare', 'legendary'].map((k) => row(k[0].toUpperCase() + k.slice(1), `${SITE[k][0]} Energy`, `${SITE[k][1]} Energy`)).join('\n')}
+
+${head('Building', 'On a common world', 'On a rare world', 'On a legendary world')}
+${Object.entries(BUILD).flatMap(([k, b]) => [false, true].map((g) => row(`**${g ? 'Great ' : ''}${b.name}**`, ...['common', 'rare', 'legendary'].map((rarity) => buildLine(k, { rarity }, g))))).join('\n')}
+
+- **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend ${pc(RELAY[0])} of their own Strength, and to a Great one all the others lend ${pc(RELAY[1])} as well. Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strength (on a rare world ${pc(WORKS.rare.relay[0])}), and to a Great one all the others lend some as well (${pc(WORKS.rare.relay[2])}). Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
 
 ## 12. The capital and its calling
 
-The capital is your star. It cannot be attacked, does not fight, and makes a little of everything each year: ${Object.entries(HUB).map(([k, v]) => `${v} ${RES[k].name}`).join(', ')}. It has people like a planet.
+The capital is your star. It cannot be attacked, does not fight, and makes the same of everything each year: ${HUB.energy} Energy, Food, Science and Prestige in years 0 to ${HUB.every - 1}, ${HUB.more} more of each every ${HUB.every} years, ${HUB.energy + HUB.more * HUB.most} from year ${HUB.every * HUB.most} on (Brian, 2026-12-30: \"This is the baseline output of your capital.\"). It has people like a planet, and they raise this as they raise a planet.
 
 **In year ${CALL.from}** it takes one calling, for good. It can then be raised four times, for ${CALL.cost.slice(1).join(', ')} Energy. Every calling pays by the people living in the capital.
 
@@ -238,9 +245,10 @@ ${[...Object.keys(KINDS), ...Object.keys(RES), null].map(tech).join('\n')}
 
 ## 14. Prices
 
-- Common world ${PRICE.common}, rare ${PRICE.rare}, legendary ${PRICE.legendary}, building ${PRICE.build}, making it Great ${PRICE.great}.
-- **Everything you own makes the next thing dearer:** each planet, building and Great building raises all these prices by ${pc(PRICE.more - 1)}, on top of each other. With six planets, six buildings and three Great ones, a common world costs ${Math.round(PRICE.common * PRICE.more ** 14)} Energy and a Great building ${Math.round(PRICE.great * PRICE.more ** 14)}.
-- The capital's calling does not grow dearer with what you own.
+- Common world ${PRICE.common}, rare ${PRICE.rare}, legendary ${PRICE.legendary}. Buildings: section 11.
+- **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs ${pc(PRICE.climb)} of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
+- **Common ones are the cheap way:** after four common worlds a rare one costs ${Math.round(PRICE.rare * (1 + PRICE.climb * 4 * PRICE.common / 100))} Energy, after four legendary ones ${Math.round(PRICE.rare * (1 + PRICE.climb * 4 * PRICE.legendary / 100))}.
+- Buildings and the capital's calling grow dearer with nothing.
 - Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
 - If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
 

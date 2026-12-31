@@ -3,7 +3,7 @@
 //   Of 2026-12-29: relay: a Great Relay takes 18% of all the others and nothing more from the planets beside it   fit: the guess as an older copy (--old) has it. The straight chase and the piled Charges have switches: FIGHT.direct:0, PILE.most:0
 import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
 const BACK = {
-  relay: [['core.js', 'let lent = 0; for (const y of on) if (y !== x) lent += own[y.j] * (Math.abs(y.j - x.j) === 1 ? RELAY[0] : x.p.great ? RELAY[1] : 0)', 'const from = x.p.great ? on.filter((y) => y !== x) : [on[x.j - 1], on[x.j + 1]].filter(Boolean), lent = from.reduce((a, y) => a + own[y.j], 0) * [.3, .18][+!!x.p.great]']],
+  relay: [['core.js', 'let lent = 0; for (const y of on) if (y !== x) lent += own[y.j] * (Math.abs(y.j - x.j) === 1 ? lends[0] : x.p.great ? lends[2] : 0)', 'const from = x.p.great ? on.filter((y) => y !== x) : [on[x.j - 1], on[x.j + 1]].filter(Boolean), lent = from.reduce((a, y) => a + own[y.j], 0) * [.3, .18][+!!x.p.great]']],
   fit: [],
   cross: [['wits.js', '!!L.cross && G.t >= crossFrom(G, i)', 'false']],
   held: [['core.js', 'sys.held = { ...I.sets };', '']],
