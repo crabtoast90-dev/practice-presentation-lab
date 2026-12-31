@@ -92,7 +92,7 @@ export function makeReveal({ stage, sound, test, onEnd, onLeave }) {
   // Returns true while a clip fills the screen, when there is nothing to draw behind it.
   function tick(dt) {
     const { w, P, clips, planet } = R, n = P.act ? 1 : clips.length, me = R, before = R.t; let t = R.t + dt;
-    if (R.zero != null && !R.did.told && !R.finished && !test) { const e = sound.ctx.currentTime - R.zero - t; t += Math.abs(e) < .015 ? 0 : clamp(e, -dt * .5, dt * .5); } // the picture follows the music, so every landing is on its beat
+    if (R.zero != null && !R.did.told && !R.finished && !test) { const e = sound.ctx.currentTime - R.zero - t; t += Math.abs(e) < .015 ? 0 : clamp(e, -dt * .5, R.P.act ? Math.max(dt * .5, e * .5) : dt * .5); /* a device that draws under ten pictures a second falls behind; the new sequences catch up within a few pictures */ } // the picture follows the music, so every landing is on its beat
     if (before < -1.2 && t >= -1.2 && !R.finished && (!planet.ready || (R.wait < 20 && !(R.heard && (R.seq === 'today' ? clips.every((c) => c.ok) : clips[0].ok)) && !(R.wait > 5 && clips[0].ok)))) { R.wait += dt; t = Math.min(-1.201, before + dt * .001); } // the map stays, with a ring round the light, until the world is drawn and its film and music are here; after that nothing waits, and nobody looks at a black screen
     if (t >= -1.2) once('leave', () => onLeave?.());
     // The last trait stays, over the last picture of its clip, until somebody presses.

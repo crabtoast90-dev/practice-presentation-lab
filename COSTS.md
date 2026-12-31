@@ -1831,3 +1831,5 @@ date | service | what | credits | running credits
 **Open galaxy, Hibernia's second film, 2026-12-31: $0.56 of its own $2, all fal, four calls.** Two first pictures, two takes of one film. No sounds bought.
 
 **Open galaxy, ten films of their own, 2026-12-31: $4.11 of its own $6, all fal, 29 calls.** Fifteen first pictures ($1.19), fourteen takes ($2.92) for ten films. No sounds bought.
+
+**Open galaxy, end screen look test, 2026-12-31: $0.** No paid call.

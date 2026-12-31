@@ -1,0 +1,7 @@
+// Which films the test shows of each world: the first one (the place) and the last one (for a legendary world its Unique). Writes src/end-look/films.json and fetches the stills once, so the page does not change when the game's list does. node tools/end-look/films.mjs
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import * as W from '../../src/galaxy4/worlds.js';
+const CASES = JSON.parse(readFileSync('src/end-look/cases.json', 'utf8')), ids = [...new Set(Object.values(CASES).flatMap((F) => [...F.mine.filter(Boolean), ...F.best, ...F.earn].map((x) => x.id).filter(Boolean)))].sort(), all = W.WORLDS ?? W.worlds ?? Object.values(W).find((v) => typeof v === 'object' && (v.calypso || v.some?.((w) => w.id === 'calypso'))), get = (id) => all[id]?.clips ? all[id] : all.find((w) => w.id === id), dir = 'public/end-look/stills/'; mkdirSync(dir, { recursive: true });
+const out = {}; await Promise.all(ids.map(async (id) => { const c = get(id).clips.map((x) => x.src); out[id] = [...new Set([c[0], c.at(-1)])]; for (const s of out[id]) if (!existsSync(`${dir}${s}.webp`)) { const tmp = `/tmp/end-${s}.jpg`; execFileSync('curl', ['-sSf', '-o', tmp, `https://crabtoast90-dev.github.io/planet-clips/clips/${s}.jpg`]); execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}').convert('RGB').save('${dir}${s}.webp', quality=80)`]); } }));
+writeFileSync('src/end-look/films.json', JSON.stringify(Object.fromEntries(ids.map((i) => [i, out[i]])))); console.log(ids.length, 'worlds');

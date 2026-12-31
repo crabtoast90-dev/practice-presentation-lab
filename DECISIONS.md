@@ -1569,6 +1569,63 @@ Brian: "Separately, I'd like to make a new thread that is where I post all my ga
 
 The starting prompt is in the studio repository, `game-logs/open-galaxy/LOG-ROOM-PROMPT.md`. *(My calls in it, his to change:)* the thread files each log here and makes the tables again; checks everything he noticed against the log by rebuilding the moment; changes nothing in the game, writes no kickoff and decides nothing; gives its read of what happened and proposes changes only when asked; hands what needs a decision to the design room as a block of facts; keeps one short entry for every log in `hero/galaxy4/logs/LOG-ROOM.md`, so that the thread can be started again.
 
+### The end of game screen: a page, the same content, a far better look (2026-12-31, in the design room)
+Brian, on the six areas named to him: "I think the end should be a page, not a reveal. I think the first screen currently is fine in terms of content. Showing the score and your planets is great. It just could be a lot more stylized. The planets and the background look pretty low visually appeal compared to our in-game or 3D combat. I don't think winning, placing, and losing need to look different now. I think all the current lower sections are fine for the player. I don't have a strong opinion about which of the game's own pictures and sound should it carry. I just want the information to be easily digestible and well presented visually. I'm not measuring against any game's ending in particular. I guess if I had to pick some, Stellaris and Civilization would be good comparisons, although we don't need as much in-depth information as they might need."
+
+**His calls:** a page, not a ceremony; the first screen keeps the standing and his planets; all six lower sections stay; one look for winning, placing and losing; the look of all of it is open, the planets and the background first.
+
+**The design room's view, given after his** *(Claude)*: the lower sections are where the page is most like a web page (a plain line chart, rows of text, web buttons), so the look test covers them as well as the first screen; and the look that stands beside the 3D fight is the costly one on a phone, so every version is held to the phone budget of that test.
+
+**Order:** kickoff 57, a look test on a page of its own (`end-look.html`), today's screen beside three new ones on real endings from his and Kelly's logs; `prototypes/2026-12-31-open-galaxy-end-screen-look-test/` in the studio repository. A sitting, about three hours, $0.
+
+### Brian's game of 2026-12-31 (Large, Fierce, first): the Heart made most of his Strength (2026-12-31, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st.txt`, rules 15, laptop): "Here's the log of the game I just finished. Let me know what other information you need or permissions to get set up." He named nothing he had noticed. It is the game of his words in "Systems fly faster as the game goes on, from year 50" above *(Claude, from the log: the Heart, then nine years to a legendary world at the edge, then one fight)*.
+
+Everything below is Claude's, rebuilt on the game at rules 15. His four fights with rivals replay to the same winner and the same tenth of a second.
+
+- **How it ended:** Brian 30,662, The Cael 23,832, The Vanth 18,283, The Orrery 15,895, The Ninefold 14,551. He led in year 60 (7,279 against 5,537) and in every year after it, closest in year 86, by 123: The Cael had just taken 3,285 from The Ninefold. 7,712 came from four won fights, 875 from comets, 56 from raiders, the rest (about 22,000) from his planets, capital and technologies.
+- **The flight he described:** he left the Heart in year 66.8 and reached Nereid in year 76.3, with a short turn toward a comet on the way: 9.5 years. He then chased The Vanth for 12.0 years, as the page had forecast; at that moment The Cael was 7.3 years away, The Orrery 8.9. Between year 61.2 and 88.3 he had no fight with a rival, and none came for him. In that time The Cael won three and took 7,822 Prestige.
+- **The Heart:** Strength 3,978 before it and 10,528 after, in the same moment. In year 88 he stood at 25,791; with its ring empty 4,215; with Maren (the common world it replaced, 28 people, Great Bastion) in its place 5,271. In both cases The Cael (4,695) beats him, and with the Heart he beats The Cael with all six planets lit. Prestige a year from planets and capital: 855 with it, 628 with Maren. Its speed, which kickoff 51 takes out, has no part in these numbers: they come from its rule that every set counts one step higher, and from its own strikes.
+- **What its card does not say:** "each pair or four of a kind counts for more". In the rules a pair counts as four, four as six, and also a single planet as a pair.
+- **Smaller jumps:** the technology Ambush (3,719 with it, 2,622 without, year 59.6); a light moon on Calypso, his fourth Light planet (2,409 to 3,719). Making two Relays Great cost 476 Energy and gave 6% (3,521 to 3,719).
+- **The Bastion's line on this game:** on Cynosure "three times as much Health" gave 44% more, "five times" when Great 89% more; on Maren "2.1 times" gave 42%, "3.25 times" 87%. Mended since by kickoff 55; no fight hung on it.
+- **The Health rule** multiplied Health by 1, 3, 9 and 63 in his four fights. Played again at 1, 3, 10, 30 and 100 he wins every one: here it only set the length. Without it the last would have taken 0.8 seconds.
+- **Strong raiders:** all five came (years 50 to 66). The Cael beat one in year 76.6, The Ninefold one in 77.1, Brian one in 89.9, with a tenth of a year left to use the world behind it. Two were never fought.
+- **Energy left:** The Ninefold 28,205, which counts for nothing since rules 15.
+- **The last fight did not decide the game:** without it he has 25,840, The Cael 23,832, The Vanth about 23,100 and whatever its planets would have earned in the last two years.
+
+### What the thirty times measures: the strongest against the second strongest (2026-12-31, in the game logs room)
+Brian: "The 30-fold rule was about how much stronger you should be able to be than another player. It came from early games where I was, in some cases, 100 times stronger than opponents. This measurement is meant to say, if the strongest player is more than 30 times stronger than the second strongest player, then the game is too multiplicative."
+
+It settles the target of 2026-12-25 ("We can shoot for 30x for now"): the second strongest player is the one to compare with. The game logs room's prompt had it as one system's growth through a game; that reading is dropped.
+
+**The eight played games held against it** *(Claude, from the logs, every year from year 10; a system whose planets are dark counts with its last Strength while lit)*: over 30 in one, 45.5 times in year 90 on 2026-12-27 (rules 2, The Ninefold over The Cael). His game of 2026-12-31: 11.9 at most (year 78, he over The Cael), 5.5 at the end. The four games since Strength is measured by trial fights (rules 6 on): 5.3, 6.9, 5.2 and 11.9 at most. Older logs hold a Strength worked out on paper, so their ratios do not compare well with these. Four games prove little; the nightly file does not count this ratio.
+
+### The Heart's rule stays as it is; +1 count to every set was weighed and dropped (2026-12-31, in the game logs room)
+**Nothing changes.** Brian, minutes after the words below, once he had seen the numbers: "Okay, since the wording was already changed in Rule 17 and Gemini has the rule, let's just not change anything for now." (He means Gemina.) What follows is kept as the record of what was weighed.
+
+Brian, after the game of 2026-12-31 was read: "Also, great clarity on the hearts ability that increases set bonuses. I did not realize it worked that way. I had always wondered exactly how it worked. This seems incredibly powerful. Let's change it to simply say, +1 count to all set bonuses, or however we refer to set bonuses. This will functionally mean that it gives +2 to everything, since it also generates every resource and fights as every type."
+
+**The idea, dropped the same day:** the rule adds one to the count of every set, in place of lifting every set bonus by a whole step. Never built.
+
+**What it would have changed** *(Claude, from the rules)*. Cynosure itself already counts as one in every set. By how many of your other planets share an element or resource:
+
+| Other planets | Bonus today | Bonus with +1 count |
+|---|---|---|
+| 0 | two | two |
+| 1 | four | **two** |
+| 2 | four | four |
+| 3 | six | **four** |
+| 4 or 5 | six | six |
+
+**On his game of 2026-12-31** *(Claude, both rules played in a scratch copy at rules 15)*: Strength the moment he took it 8,829 instead of 10,528 (3,978 before); in year 88 19,061 instead of 25,791 (4,215 with its ring empty). Prestige a year 357 instead of 398 when taken, 855 either way in year 88. He still beats each rival of year 88 with all six planets lit; the fights take 11 to 14 seconds instead of 8 to 12. His choices are kept as they were, so this does not say how the game would have gone.
+
+**Gemina already does this** *(Claude, from the rules)*: its Unique, The Twin, adds one to the count of every set you have a planet for. With this change the set part of the Heart's rule and Gemina's rule would have been the same.
+
+**The wording today:** since rules 17 (kickoff 51) the Heart's line says "every set is one step ahead: one planet of a kind counts as two, two as four, four as six". The game he played (rules 15) still said "each pair or four of a kind counts for more".
+
+**To hold beside it:** the Heart's holder won 74% on Standard and 68% on Large on the night of 2026-12-31 (rules 15, computer players), against his target of about 80%. That was still with its speed, which rules 17 took away.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -1986,6 +2043,14 @@ Brian, after the slow descent: "This was good and more in the direction I'm look
 - **A unique name** stands large and golden in the middle, a rare one larger than a common one on the left. The dark behind a unique trait's words waits a third of a second, so that the light is seen first. *(my call)*
 - **Music that leads there:** calm while the art stands alone, quiet through the planet's night, then a climb of 3 seconds (rare) or 4.8 (unique), a third of a second of silence, and the landing. Each landing has the sound of the world's element (fire, ice, water, light, shadow). Measured on all five: the unique landing is the loudest moment, 4 to 9 dB above the climb and 11 or more above the calm. *(my call)*
 
+### Drum roll, swell, hush: three quieter ways to a name (2026-12-31)
+Brian, after the grand descent: "Some notes for iteration. We're spending a little too long on the common art when we're doing a legendary reveal. And the transition from the common to the rare is a little too fast. The sound effects when revealing the rare and legendary traits text are too much. Let's do away with that. It's taking away again from the awe and majesty of the art and the setting. I think the old drum roll and fade in were more appropriate. They felt like they were adding on to the art presentation, not dominating it." And then: "I'm not saying we should completely just bring back the drum roll and the fade in. I'm saying those types of things were more appropriate. I'd like you to try a couple different iterations in that direction."
+- **Same timetable for all three:** a rare world 19.2 s, a legendary one 31.2 s. The common art shows for 4.8 s instead of 7.2, and the way from the common to the rare place takes 3.6 s instead of 2.4, as long as the way to the legendary one. *(my call)*
+- **Gone from all three:** the hit of the element, the thud, the burst of light and the phone's buzz at a name. *(my call)*
+- **Drum roll:** soft low drums swell under the art while the picture darkens a little; they resolve into the music and the name fades in. **Swell:** no drums; strings and voices rise, the picture slowly brightens with them, light passes along the name. **Hush:** the music thins to two far drum strokes and silence; the name fades in on the dark picture, then the art and the music return round it. *(my call)*
+- **The picture keeps up with the music on a slow device:** under ten pictures a second it fell behind by up to 0.9 s and a name could come late; now at most 0.17 s, measured in all new sequences' common code. *(my call)*
+- **The earlier tries** (grand, slow, element, descent, rule) stay on the page under "Earlier tries". *(my call)*
+
 ## The elements reworked, built and measured (kickoff 47, 2026-12-31)
 Brian's words and his rules stand above ("The five elements, Brian's review", "The elements, second round", "The elements, third round"). Built as rules number 14; the numbers and a full report: KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`. **Open for Brian:** a fun score, whether the freeze stays, what to do about Light and Water, and whether Fire four should ramp more.
 
@@ -2053,7 +2118,7 @@ Brian: "I'm going to go through every single one of these quiet rules here and g
 | Fights lost | 2.95 | 2.77 | 2.58 | 2.90 | 2.62 | 2.17 |
 | A rival takes the Heart | 0.80 | 0.83 | 0.82 | 0.92 | 0.92 | 0.77 |
 
-"First changes" is everything but 25, 39 and 40. The first changes moved nothing beyond chance. With the new maps the strong player wins more often on both sizes: 86 of 180 games together, 66 of 180 by the rules before. That is probably real (chance alone would do it about one time in thirty) and the size of it is uncertain. Nothing was tuned *(my call: he asked for the maps, not for another Fierce; his to decide)*. The nightly run plays 5,000 games on each map and will tell. Measured before Hibernia became rare (main, the same day).
+"First changes" is everything but 25, 39 and 40. The first changes moved nothing beyond chance. With the new maps the strong player wins more often on both sizes: 86 of 180 games together, 66 of 180 by the rules before. That is probably real (chance alone would do it about one time in thirty) and the size of it is uncertain. Nothing was tuned *(my call: he asked for the maps, not for another Fierce; his to decide)*. The nightly run plays 5,000 games on each map and will tell. Measured before the changes of the same day by other sessions came in (Hibernia rare, one kind of probe, comets for systems alone, the retuned elements), so it says what these rules did, not how hard Fierce is today.
 
 ## Ten films of their own (kickoff 54, 2026-12-31)
 Brian: "Let's make new clips for all 10 of these cases." Four for Cynosure, one for each of six common worlds. No rule, number, rarity, element or globe changed; the rules' number stayed as it was.
@@ -2074,3 +2139,71 @@ Brian: "Let's make new clips for all 10 of these cases." Four for Cynosure, one 
 **Drawn again:** the first heart looked like a volcano, the first door was small with a planet ring in its sky, Kiln's hills looked like brick huts, and Vigil's first crown filled the sky and would have outshone Skadi's rare trait. **Filmed again:** Sunder (its tide line shone like a lamp), Cindral (the storm died away), the river twice (the water stood still; it flowed once the camera did not move and every word was about the water).
 
 **Technical** *(my calls)*: last film of Cynosure eight seconds, like the last film of every rare and legendary world of the thirty, the others five. Sounds are the ones we had. The old films stay where they are: the scored pages and the frozen look tests play them. The audit is a script, `scripts/galaxy4-films.mjs`; a film played by two worlds, or a world without one, fails the check. Its measure was set on the six old second takes (0.80 to 0.93; the nearest strangers reach 0.75; the line is 0.78).
+
+## The map shows what a revealed world earns (kickoff 53, 2026-12-31)
+Brian's order: where the small gold ring stood beside a revealed world, the map shows the sign of what it earns; the ring stays wherever else your system has to go.
+- **Two resources (16 worlds):** both signs, one above the other along the lower right edge. **Cynosure:** all four, two by two, because it is the only world with four and the block itself tells it apart. *(my call)*
+- **At every distance.** A sign is never smaller than 11 points, so it is never left away, also with the whole map in the window and on an upright phone. *(my call)*
+- Each sign stands on a small dark plate, so that its shape reads on any world and any mist. *(my call)*
+- The first time such a sign comes near, the game says once what it means, as it does for the other two marks; the help page and the world's card say it too. *(my call)*
+- Not built, his to decide: buttons for the four resources in the Worlds list, and pressing a resource at the top of the screen to dim every world on the map that does not earn it. *(my suggestion)*
+- No rule changed, the number of the rules stays.
+
+## One kind of probe, Cynosure without its speed, comets for systems, clues within 70%, words that say what is raised (kickoff 51, 2026-12-31, rules number 17)
+Built from Brian's decisions of 2026-12-30 and 2026-12-31 ("What he decided in it", "Kickoff 42 never ran", "No hint of a legendary world further away than 70% of the map", all above). Numbers and opinions: KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/REPORT.md`.
+
+- **Probes:** two, exploring by themselves, for everybody. The choice on the start page is gone with its words, help and code. A game kept with another kind goes on with these two.
+- **Cynosure:** no faster travel. *(my call)* Its trait "The Storm at the Middle" is gone with it, and so is the storm film in its reveal; three traits and three landings are left, with The First Gate, its Unique, last. The storm film that kickoff 54 drew for that trait the same day (`cynosure-3`) is kept in planet-clips and played by nobody.
+- **Comets:** only systems catch them, by passing. The size, and how much rivals want them, stand under "What comets give" below.
+- **What comets give** *(my call, waiting for Brian)*: twice what they gave, as he asked to start with (year 30: 366 Energy, or 288 Science, or 348 Prestige). Computer players now catch about 2 a game instead of 8 to 10, and comets bring them less than before in all. **I would go to four times the old amount**; a trial at that size showed no gain or loss that chance could not explain, so it would not upset the balance. The eight years stay: 16 comets a game lie where the first player can see and reach them in time. Rivals still want a comet as they did (`WITS.comet` 12): wanting it more brought more comets and no more Prestige.
+- **The tooltip of a set** (Brian, in the session): "We can remove this text from the Set Bonus tooltip. We don't need to tell the player this." It shows the bonuses for two, four and six and nothing above them; the same for a rival's sets. The rule stays and stands in `QUIET-RULES-galaxy4.md` (rule 43). While planets are dark in a fight one short line under the bonuses says how many went in and how many still shine. *(my call)* The line that says what the element does moved below the bonuses instead of going.
+- **Clues:** a beacon speaks of the legendary world nearest your home that is still open and within 70% of the way across the map. *(my call: nearest to your home, not to the beacon, so that it agrees with the clues of years 2, 16 and 30)* With none left it gives Science, as before. Rivals get nothing from beacons, as before.
+- **Words:** every trait, building, set and technology that helps other planets says whether it raises what they earn, their Strike, their Health or their Charge, in the full line and in the short one on the card.
+- **The old card in the card look test** keeps three kinds of probe of its own, because it is frozen. *(my call)*
+- **"More" of a resource says whose** (Brian, in the session: "When I have a set bonus that says, for example, the 2 prestige says you get plus 40% prestige, I assume that's only applying to planet generation, not prestige won from combat, but that is not clear."). In the rules: two of a resource (and four and six of Prestige) raise only what the traits of your planets earn, not buildings, the capital, fights or comets. Star Collectors, Irrigation, Shared Archives and Famous Skies raise all that planets, buildings and the capital, its calling included, earn in a year, and nothing won or found. The lines say so now; the same for Arcologies, Applied Theory, The Long Loan, Shining Capital, Metropolis, Terraforming and the Foundry. Words only.
+
+## The elements retuned, and Cordelia (2026-12-31, rules number 18)
+Brian, after the report of kickoff 47: "Yes, let's change the fire for piece to burn transfer 75% instead of being 50% stronger. for ice. The One Planet tooltip does not use the word shatter. Let's change it to say every 4th ice strike shatters the target, dealing extra damage and freezing. Currently the 4 piece mentioned shatter, but that's not mentioned anywhere else. For Celestine, I like the current version. Let's make a new planet that has the rule a planet you mend is also charged. Let's buff shadow and nerf Light. Buff the 2 and 4 for shadow, that is, not the 6. light 6 clearly needs to come down in the 4 a little bit as well. Let's keep an eye on water. I'd like to play with it in game. I think it's a little bit off, not quite right yet."
+And while it was being measured: "The brittle cold technology reducing the ice shatters from 4 strikes to 2 seems very overpowered to me. Let's nerf that to 3 instead of 2."
+
+- **Fire, four:** three quarters of a planet's Burn passes on when it goes dark (half without the bonus, all of it with six). All Burn is no longer half again as strong.
+- **Ice:** "Every fourth Ice strike shatters the target, dealing extra damage and freezing it", in the tooltip of Armour on every Ice planet, on the card of the element and in the word Shatter. Brittle Cold: every third Ice strike instead of every fourth. In trial fights it was worth 7 points to a system with four or five Ice and is worth 3 now; with one to three Ice it is worth 1 or less.
+- **Shadow** *(the shape is my call)*: two, Echoes reach two planets at three quarters strength (it was half); four, they reach four planets (it was two). Six is as it was: every planet, three quarters.
+- **Light** *(numbers my call)*: four, a charged strike hits 2.5 times as hard, not 3. Six, one, two and three Charges hit 2.5, 3 and 3.5 times as hard, not 3, 5 and 7.
+- **Water:** nothing changed.
+
+How many times the Strength of a system without the bonus, two / four / six (600 systems of year 60; six stands on 3 to 9 systems an element):
+
+| | Before | Now |
+|---|---|---|
+| Fire | | 1.33 / 2.04 / 3.01 |
+| Ice | | 1.13 / 1.55 / 2.38 |
+| Water | not changed | 1.31 / 1.76 / 2.59 |
+| Light | 1.42 / 2.37 / 4.11 | 1.42 / 2.08 / 2.90 |
+| Shadow | 1.10 / 1.74 / 2.98 | 1.18 / 1.89 / 2.95 |
+
+Points more wins than systems with as many planets, year 60, two / four / six. Before: 5,000 games a map at rules 15 (chance 1 / 1 / 5). Now: 2,400 and 1,600 games (chance 1 / 2 / 7 to 12):
+
+| | Standard, before | now | Large, before | now |
+|---|---|---|---|---|
+| Fire | −1 / +8 / +18 | 0 / +5 / +7 | −1 / +6 / +11 | 0 / +3 / +14 |
+| Ice | −1 / +2 / +14 | 0 / −1 / +13 | 0 / +2 / +15 | 0 / +1 / +2 |
+| Water | 0 / +3 / +9 | +1 / +4 / +15 | 0 / +1 / +7 | −1 / +5 / +14 |
+| Light | 0 / +10 / +25 | +1 / +8 / +18 | −1 / +8 / +17 | 0 / +9 / +14 |
+| Shadow | −1 / +1 / +4 | 0 / +5 / +13 | −1 / +2 / +6 | 0 / +5 / +4 |
+
+The sixes swing too much in so few games to be read one by one; the 5,000 games of the coming night settle them.
+
+**Cordelia, a new legendary world, Water and Light** *(name, idea and traits are my call, his to change)*: "Living pulse world", black broken land mended with seams of gold in a deep blue sea. Earns 6.5 Energy ("The Beating Sea"); fights as Water and Light ("The Ring of Light"); Unique, "The Mending Shore": every planet you mend is also charged. Measured in trial fights in the place of one planet of 36 systems, she is about as good as Celestine (41% against 42% of fights won) and does not run away with four Light or several Water planets. **She is not in the game yet:** a legendary world needs three films of her own, which cost about $1 (at most $2), and that is his to allow *(my call to keep her out until then: he had just asked which worlds share their films)*.
+- The check of the game's log allows a Strength to differ by 2.5% between browser and Node, one trial fight tipping over; found at rules 15 as well. *(my call)*
+
+## End screen look test of the open galaxy: three new screens beside today's (2026-12-31, kickoff 57)
+Page `end-look.html`, the game is not touched. What Brian did not say and I decided, all *(my call)*:
+- **The planets on the first screen are always yours**, also when a rival won. Today's screen then shows the winner's, without names. He asked for "the score and your planets".
+- **Three versions that differ in kind:** the 3D stage in one scroll; the worlds' films in five chapters without scrolling; the ninety years as light with the rest folded.
+- **Merged:** What you carried, Where your Prestige came from and Your greatest finds list the same worlds up to three times. Version 1 says each world once with all of it; version 2 joins finds and what they earned; version 3 keeps today's sections.
+- **All three keep the game's typefaces**; none uses the Two sides card: six cards with their traits would be more than today's screen says.
+- **The phone shows what the laptop shows** (set counts, home, front, rarity), which today's phone screen hides.
+- Endings: no log has a close second place, so the closest finish is one he won; the hardest case is made up from his fourth place of December 30.
+- Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
+- To build into the game I would take version 1, with the trails of version 3 in place of its chart.

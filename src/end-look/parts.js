@@ -1,0 +1,13 @@
+// Pieces of writing the new versions share.
+import { buildSigns, f, ICON, NAME, NUMS, numsOf, sign } from './facts.js';
+export const acts = () => '<nav class="acts"><button class="go" data-act="start">Play again in a new galaxy</button><button class="log" data-act="log">Save this game\'s log</button></nav>';
+export const star = () => sign('prestige', '#ffe3a1');
+export const title = (F, cls = '') => `<h1 class="${cls}" data-f="title">${F.title.replace(' the galaxy', ' <span class="nb">the galaxy</span>')}</h1>`;
+export const share = (s) => +s.replace(/,/g, '');
+export const stand = (F) => { const top = share(F.stand[0].score); return `<ol class="stand">${F.stand.map((x, i) => `<li class="${x.me ? 'me' : ''}" style="--c:${x.color};--h:${(share(x.score) / top).toFixed(4)}"><u aria-hidden="true"></u>${f(`stand.${i}.place`, x.place, 'em', 'num')}<span class="who">${f(`stand.${i}.name`, x.name, 'b')}<small>${buildSigns(x.build).map((k) => sign(k)).join('')}${f(`stand.${i}.build`, x.build)}</small></span><strong class="num">${star()}${f(`stand.${i}.score`, x.score)}</strong></li>`).join('')}</ol>`; };
+export const nums = (F, i, words = true) => { const s = F.board.slots[i]; return `<ul class="nums">${numsOf(F, i).map((n) => `<li class="${n.k}">${sign(n.k, { strike: '#ff9c86', wall: '#c6d0e4' }[n.k])}${f(`slot.${i}.${n.k}`, n.v, 'b')}${words ? `<small>${NUMS[n.k]}</small>` : ''}</li>`).join('')}<li class="people">${sign('people', '#dfe3ee')}${f(`slot.${i}.pop`, s.pop, 'b')}${words ? '<small>People</small>' : ''}</li></ul>`; };
+export const sets = (F) => `<ul class="sets">${F.board.sets.map((s) => { const [n, of] = s.text.split('/').map(Number), c = NAME[s.k].color; return `<li style="--c:${c}" title="${s.say}">${sign(s.k)}<span class="pips" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>${f(`set.${s.k}`, s.text, 'b')}</li>`; }).join('')}</ul>`;
+export const sums = (F) => `<p class="sums">${sign('might', '#ff8f7a')}<b class="num">${f('sum.might', F.board.sum[0].split(' ')[0])}</b> Strength ${sign('wall', '#c6d0e4')}<b class="num">${f('sum.wall', F.board.sum[1].split(' ')[0])}</b> Health</p>`;
+export const tallies = (F) => `<ul class="tallies">${F.tallies.map((t, i) => `<li>${f(`tally.${i}.v`, t.v.replace(/ of (\d+)/, '<small> of $1</small>'), 'b', 'num')}${f(`tally.${i}.say`, t.say)}</li>`).join('')}</ul>`;
+export const keysOf = (F, x, what) => [x.i != null ? `slot.${x.i}.${what}` : '', what === 'name' && x.e >= 0 ? `earn.${x.e}.name` : '', x.b >= 0 ? `best.${x.b}.${what}` : ''].filter(Boolean).join(' ');
+void ICON;

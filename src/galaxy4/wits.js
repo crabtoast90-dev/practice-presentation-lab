@@ -3,7 +3,7 @@ import { CALL, CALLINGS, PRICE, SITE, TIME, WITS } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, read, trial } from './core.js';
 import { guess, might } from './strength.js';
-import { as, beats, bestBuild, bestCall, bestTech, hoped, SOME, sort, SUITS, trials, value, want } from './brain.js';
+import { as, beats, bestBuild, bestCall, bestTech, comet, gone, hoped, SOME, sort, SUITS, trials, value, want } from './brain.js';
 import * as R from './game.js';
 
 const LATE = 58, rarity = (id) => byId[id].rarity, commons = (s) => live(s).filter((x) => rarity(x.p.id) === 'common').length;
@@ -94,7 +94,7 @@ export function* ponder(G, B) {
   const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w) : null; if (b && s.energy - b.c >= Math.max(hoard, B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal?.id ?? 0) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
   if (war && G.t > (B.armed ?? 0) && left > 3) { yield; if (!arm(G, i, s, Math.max(saving, hoard))) B.armed = G.t + 2; else B.sorted = 0; }
   if (B.goal?.wait && n?.id === B.goal.id) return;
-  if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (G.nodes[B.goal.id].taken >= 0 || (B.goal.id && G.nodes[B.goal.id].done) || (!B.goal.id && gate && gate.side !== i))) B.goal = null; else if (s.hunt == null && (mine && B.goal?.id === 0 || G.rnd() > .15)) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
+  if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (gone(G, B.goal) || G.nodes[B.goal.id].taken >= 0 || (B.goal.id && G.nodes[B.goal.id].done) || (!B.goal.id && gate && gate.side !== i))) B.goal = null; else if (s.hunt == null && (mine && B.goal?.id === 0 || G.rnd() > .15)) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
 
   yield; // the thought goes on in the next step of the clock (think in brain.js)
   // Where next?
@@ -102,6 +102,7 @@ export function* ponder(G, B) {
   let keen = L.heart ? !!mine : B.heart > 2, pull = L.heart ? (keen ? 6 : 0) : B.heart;
   for (const x of G.nodes) if (x.seen[i] && x.id !== s.at) {
     if (trials.n > 0) yield;
+    const cm = comet(G, s, x, w); if (cm) opts.push({ ...cm, v: cm.v * (.9 + G.rnd() * .2) });
     let v = 0, y = null, gn = null;
     if (x.world && x.taken < 0 && (!x.heart || G.heart)) {
       y = R.years(G, s, x.id); if (y == null) continue; if (x.world === HEART && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue;
@@ -123,5 +124,5 @@ export function* ponder(G, B) {
     if (war) v = Math.max(v, o.score * R.stake(G, o) * w.prestige * (.7 + .3 * Math.min(1, m * 2)) * 9 / Math.max(5, left) / (3 + y));
     if (G.heart && here && keen && (o.at === 0 || o.path.at(-1) === 0)) v *= opens ? 5 : 1.8; opts.push({ hunt: o.side, v, y });
   }
-  if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { if (o.g?.sure === false && B.passed !== o.x.world) { yield; if (better(s, o.g)) B.passed = o.x.world; else { (B.no ??= {})[o.x.world] = G.t + 6; B.next = G.t + .1; return; } } B.goal = { id: o.x.id }; R.send(G, i, o.x.id); }
+  if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { if (o.g?.sure === false && B.passed !== o.x.world) { yield; if (better(s, o.g)) B.passed = o.x.world; else { (B.no ??= {})[o.x.world] = G.t + 6; B.next = G.t + .1; return; } } B.goal = { id: o.x.id, ...(o.comet ? { comet: true } : {}) }; R.send(G, i, o.x.id); }
 }

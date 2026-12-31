@@ -1,0 +1,82 @@
+{
+ "today": {
+  "first": "Headline, standing, Play again, log; the winner's planets behind, without names, on a phone partly covered",
+  "presses": "none",
+  "added": "nothing",
+  "laptop": {
+   "long": "4.1 screens",
+   "read": "1.6",
+   "facts": 167,
+   "seen": 167,
+   "fetch": "0.6"
+  },
+  "phone": {
+   "long": "4.0 screens",
+   "read": "1.6",
+   "facts": 167,
+   "seen": 152,
+   "fetch": "0.6"
+  },
+  "heavy": "one still picture"
+ },
+ "system": {
+  "first": "Headline, standing, your six planets with names, Play again, log",
+  "presses": "none",
+  "added": "under 0.1 MB of code; stage, globes and sky are in the game already (3D fight)",
+  "laptop": {
+   "long": "3.5 screens",
+   "read": "0.2",
+   "facts": 167,
+   "seen": 167,
+   "fetch": "2.3"
+  },
+  "phone": {
+   "long": "5.0 screens",
+   "read": "0.2",
+   "facts": 167,
+   "seen": 167,
+   "fetch": "2.2"
+  },
+  "heavy": "32 things drawn (limit 60), 27k triangles (limit 140k), 78 MB of card memory (limit 210)"
+ },
+ "worlds": {
+  "first": "Headline, standing, your six planets with names, Play again, log, the film of your best world",
+  "presses": "4 (one tap or swipe a chapter)",
+  "added": "under 0.1 MB of code and a portrait for each of the 142 worlds, 10 MB on the server; a game fetches six of them, 0.4 MB. The films are there already",
+  "laptop": {
+   "long": "one screen, five of them side by side",
+   "read": "0.1",
+   "facts": 167,
+   "seen": 23,
+   "fetch": "3.7"
+  },
+  "phone": {
+   "long": "one screen, five of them side by side",
+   "read": "0.1",
+   "facts": 167,
+   "seen": 23,
+   "fetch": "2.0"
+  },
+  "heavy": "one film playing, nothing drawn"
+ },
+ "race": {
+  "first": "Headline, standing, your six planets with names, Play again, log, all ninety years with the numbered moments",
+  "presses": "5 (one a section)",
+  "added": "under 0.1 MB of code and the same portraits, 10 MB on the server, 0.4 to 0.7 MB a game",
+  "laptop": {
+   "long": "1.4 screens, folded",
+   "read": "0.1",
+   "facts": 167,
+   "seen": 35,
+   "fetch": "1.6"
+  },
+  "phone": {
+   "long": "1.6 screens, folded",
+   "read": "0.1",
+   "facts": 167,
+   "seen": 35,
+   "fetch": "1.6"
+  },
+  "heavy": "flat drawing: the trails once, then ten small lights, 0.1 ms a picture"
+ }
+}

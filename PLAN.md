@@ -474,9 +474,17 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] A slow descent: fewer effects, every film alone before its words, more time for each trait
 - [x] Brian on the slow descent: "more in the direction I'm looking for", a little too slow, and no oomph at the rare and legendary moment (2026-12-31)
 - [x] The grand descent: the middle pace, music that climbs, light at the landing
-- [ ] Brian and Kelly score the look of the grand descent, sound on
-- [ ] Pictures a second on a real phone (`?debug`), above all the grand descent
+- [x] Brian on the grand descent: the common art a little too long, the way to the rare one a little too fast, the sound effects at the names too much (2026-12-31)
+- [x] Three quieter ways on one timetable: drum roll, swell, hush
+- [ ] Brian and Kelly pick one of the three, sound on, and score its look
+- [ ] Pictures a second on a real phone (`?debug`), above all the one that is picked
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
+
+## Open galaxy 4, the elements retuned (Brian, 2026-12-31, after kickoff 47)
+- [x] Four Fire 75%, Ice says "shatters" on one planet, Brittle Cold every third strike, Shadow two and four up, Light four and six down (rules number 18)
+- [x] Cordelia, a legendary world with the rule "a planet you mend is also charged": rule, globe, traits, words, measured
+- [ ] Cordelia's three films (about $1, needs Brian's yes), then into the game
+- [ ] Brian plays with Water and says what is off
 
 ## Open galaxy 4, the elements reworked (Brian's kickoff 47, 2026-12-31)
 - [x] Fire's Burn passes on, Shadow's strikes bounce on, every fourth Ice strike shatters and freezes, Water quickens what it mends; Light untouched; each of the four and the freeze behind a switch of its own (rules number 14)
@@ -484,3 +492,11 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Whole games before and after on both maps, with kickoffs 43 and 44 in the game; 42 was not
 - [ ] Brian plays a game with it and gives a fun score
 - [ ] Brian decides: four Fire passes on more instead of burning harder; the freeze; a legendary rule for Light and Water
+
+## End screen look test of the open galaxy (2026-12-31)
+Page `end-look.html`. Question: which look makes the end of the game read like a game, with the same content, as a page?
+- [x] Today's screen and three new ones on five endings, laptop and phone; every number compared with today's screen by the check
+- [x] Measures on the page and in the report
+- [ ] Look score of each version, laptop and phone: Brian
+- [ ] Look score of each version, laptop and phone: Kelly
+- [ ] Brian picks what goes into the game
