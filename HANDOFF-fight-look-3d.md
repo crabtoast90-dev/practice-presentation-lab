@@ -1,6 +1,6 @@
 # Handoff: fight look test, the 3D stage (`fight-look-3d.html`)
 
-**Question (Brian, 2026-12-30):** does the same fight on a 3D stage look enough better than today's to be worth building into the open galaxy, and does it stay smooth on a phone? Not scored yet, and no frame rate read on a real phone yet. The other test is `fight-look.html` (it also shows today's fight).
+**Question (Brian, 2026-12-30):** does the same fight on a 3D stage look enough better than today's to be worth building into the open galaxy, and does it stay smooth on a phone? Not scored yet, and Brian's phone ran it at 60 frames a second (2026-12-30). The other test is `fight-look.html` (it also shows today's fight).
 
 ## Round two (2026-12-30, after "Start next round")
 Brian's worries after round one: nausea from the camera, small legendary planets on inner rings, builds that should look their own, and "no load time going into combat". What answers them:
@@ -31,12 +31,15 @@ Budget, set before drawing (`BUDGET`), against what the check counts:
 
 - The page tries one busy picture before the fight and picks the step (`TRY`). A phone starts from mid. During the fight, slow pictures lower the step; if that does not help it goes back up; a step the trial took away is tried once more (`SLOW`, `pacing`).
 - A new picture is never started while two are unfinished (`behind` in `draw.js`), so work cannot pile up.
-- Not measured: anything on a real graphics card. The cloud draws without one (12 to 14 frames a second on low).
+- Read by Brian: 165 frames a second on his laptop, 60 on his phone. Not measured: other phones. The cloud draws without one (12 to 14 frames a second on low).
 
 ## Hooks
 `?debug` (frames a second, step, what the trial measured), `?q=low|mid|high`, `?fight=fire|ice`, `?nomap`, `?go`, `?test` with `window.__look3d.advance(ms)`. Pictures: `node scripts/fight-look-3d-look.mjs <folder> <address> phone|laptop low|mid|high 3.3,6.2,10.5`.
 
-## If it is built into the game
+## It is built into the game (2026-12-30, "Build it into the game")
+As a switch in `galaxy-4.html`, off by default: `HANDOFF-galaxy4.md`, "Fights on the 3D stage". The game uses this page's `stage.js`, `draw.js`, `glsl.js` and `maps.js`: **after changing one of them run both checks** (`--only=fight-look-3d` and `--only=galaxy4 --part=fight3d`). Hooks for the game in `stage.js`: `make`, `speed`, `pads`. The list below was written before; done since: any planets, raiders, one against six, speeds, pause, globes fetched early. Still open: cards on a planet, trial fights, full looks for Water, Light and Shadow, the two systems at the map's own angle.
+
+## Written before it was built into the game
 - Only this one fight was tuned. One planet against nine, raiders, two of the same element, more than two strikes at once at triple speed: not seen.
 - Every world needs its globe packed for the stage (`pack.py`, about 0.4 MB each for a phone): some 60 MB for all 142, fetched as they are met.
 - Missing: speed buttons, pause, cards on a planet, trial fights, full looks for Water, Light and Shadow.

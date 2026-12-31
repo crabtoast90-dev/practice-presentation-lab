@@ -3,13 +3,13 @@ import * as T from 'three';
 import * as S from './glsl.js';
 import { Maps, noise } from './maps.js';
 import { QUALITY, SKY, STEPS, TOUCH_MAP } from './data.js';
-export const K = { glow: 0, fire: 1, smoke: 2, flare: 3, ring: 4, spark: 5, hollow: 6, frost: 7, splash: 8, sun: 9, halo: 10 }, B = { fire: 0, ice: 1, water: 2, light: 3, shadow: 4, link: 5 };
+export const K = { glow: 0, fire: 1, smoke: 2, flare: 3, ring: 4, spark: 5, hollow: 6, frost: 7, splash: 8, sun: 9, halo: 10, steam: 11, mirror: 12 }, B = { fire: 0, ice: 1, water: 2, light: 3, shadow: 4, link: 5 };
 const lin = (h) => { const c = new T.Color(h); return new T.Vector3(c.r, c.g, c.b); }, PRE = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendEquation: T.AddEquation };
 const MOST = { sprites: 440, shards: 380, beams: 60, rings: 12 }, SEG = 22;
 export class Draw {
-  constructor(canvas, { keep = false } = {}) {
+  constructor(canvas, { keep = false, maps = null } = {}) {
     const R = this.R = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, stencil: false, depth: false, powerPreference: 'high-performance', preserveDrawingBuffer: keep }); R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.autoClear = false; R.info.autoReset = false; R.setClearColor(0, 1); this.gl = R.getContext();
-    this.scene = new T.Scene(); this.scene.matrixWorldAutoUpdate = true; this.cam = new T.PerspectiveCamera(45, 1, .5, 400); this.maps = new Maps(R); this.bodies = []; this.level = 1; this.touch = matchMedia('(pointer: coarse)').matches; this.fences = [];
+    this.scene = new T.Scene(); this.scene.matrixWorldAutoUpdate = true; this.cam = new T.PerspectiveCamera(45, 1, .5, 400); this.maps = maps ? maps(R) : new Maps(R); this.bodies = []; this.level = 1; this.touch = matchMedia('(pointer: coarse)').matches; this.fences = [];
     this.L = Array.from({ length: 4 }, () => new T.Vector4(0, 0, 0, 1)); this.LC = Array.from({ length: 4 }, () => new T.Vector3()); this.time = { value: 0 }; this.share = { uCam: { value: this.cam.position }, uTime: this.time, tNoise: { value: noise() }, uL: { value: this.L }, uLC: { value: this.LC } };
     this.post();
   }
@@ -36,9 +36,9 @@ export class Draw {
   }
   // The globes of a fight. Those of the last one that are not needed again are given back first, so there are never more than two systems on the card. One globe after another, with a breath between them, so that the map this happens behind goes on moving.
   async swap(list, seen = () => {}) {
-    for (const b of this.bodies) { for (const m of [b.mesh, b.airM, b.ring, b.iceM]) if (m) { this.scene.remove(m); m.material.dispose(); } b.ring?.geometry.dispose(); } this.bodies = []; this.maps.drop(new Set(list.map((o) => o.id))); let n = 0; const wait = list.map((o) => this.maps.fetch(o.id, this.map));
+    const old = this.bodies; for (const b of old) for (const m of [b.mesh, b.airM, b.ring, b.iceM]) if (m) this.scene.remove(m); this.bodies = []; this.maps.drop(new Set(list.map((o) => o.id))); let n = 0; const wait = list.map((o) => this.maps.fetch(o.id, this.map));
     for (let i = 0; i < list.length; i++) { const o = list[i]; await wait[i]; const [a, c] = await this.maps.globe(o.id, this.map), b = this.globe(o); b.mat.uniforms.tA.value = a; b.mat.uniforms.tB.value = c; seen(++n / list.length); }
-    try { await this.R.compileAsync(this.scene, this.cam); } catch { /* it compiles at the first picture then */ }
+    try { await this.R.compileAsync(this.scene, this.cam); } catch { /* it compiles at the first picture then */ } for (const b of old) { for (const m of [b.mesh, b.airM, b.ring, b.iceM]) m?.material.dispose(); b.ring?.geometry.dispose(); } // only now: as long as the old ones stand, what the card has compiled for them serves the new ones too
   }
   globe(o) {
     const g = o.globe, sunP = (g.sunPow ?? 1.75), air = lin(g.air).multiplyScalar(.55 + .45 * Math.min(1.2, g.airDense ?? 1)), b = { o, mesh: null }, same = { uSun: new T.Vector3(), uSunC: lin(g.sun).multiplyScalar(sunP * .74), uFar: new T.Vector3(), uFarC: new T.Vector3(), uAir: air, uGlare: new T.Vector3(), uSeed: o.seed, uBurn: 0, uDark: 0 }; b.same = same; b.ball = new T.Vector4();
@@ -60,10 +60,11 @@ export class Draw {
   }
   step(n) { this.level = Math.max(0, Math.min(2, n)); this.size(); }
   pass(m, to) { this.q.material = m; this.R.setRenderTarget(to); this.R.render(this.qs, this.qc); }
+  quiet = 1; // below 1 while one legendary planet has its moment: all other beams step back (legends.js)
   begin() { this.sprites.n = this.shards.n = this.rocks.n = this.beams.n = this.orbits.n = this.sunsQ.n = 0; }
   sprite(kind, p, w, h, rot, c, al = 1, age = 0, seed = 0, a = 0, b = 0, n = null, Q = this.sprites) { if (Q.n >= Q.most) return; const i = Q.n++, A = Q.a; A.iPos.setXYZ(i, p.x, p.y, p.z); if (n) A.iN.setXYZ(i, n.x, n.y, n.z); else A.iN.setXYZ(i, 0, 1, 0); A.iC.setXYZW(i, c[0], c[1], c[2], al); A.iS.setXYZW(i, w, h, rot, kind); A.iP.setXYZW(i, age, seed, a, b); }
   shard(p, s, q, c, ice, hot, Q = this.shards) { if (Q.n >= Q.most) return; const i = Q.n++, A = Q.a; A.iPos.setXYZ(i, p.x, p.y, p.z); A.iSize.setXYZ(i, s[0], s[1], s[2]); A.iRot.setXYZW(i, q[0], q[1], q[2], q[3]); A.iC.setXYZW(i, c[0], c[1], c[2], ice); A.iHot.setX(i, hot); }
-  beam(kind, a, m, b, c, width, k, tail, head, seed, len) { const Q = this.beams; if (Q.n >= Q.most) return; const i = Q.n++, A = Q.a; A.iA.setXYZ(i, a.x, a.y, a.z); A.iM.setXYZ(i, m.x, m.y, m.z); A.iB.setXYZ(i, b.x, b.y, b.z); A.iC.setXYZ(i, c[0], c[1], c[2]); A.iP.setXYZW(i, kind, seed, width, k); A.iQ.setXYZW(i, tail, head, len, 0); }
+  beam(kind, a, m, b, c, width, k, tail, head, seed, len) { const Q = this.beams; if (Q.n >= Q.most) return; const i = Q.n++, A = Q.a; A.iA.setXYZ(i, a.x, a.y, a.z); A.iM.setXYZ(i, m.x, m.y, m.z); A.iB.setXYZ(i, b.x, b.y, b.z); A.iC.setXYZ(i, c[0], c[1], c[2]); A.iP.setXYZW(i, kind, seed, width, k * this.quiet); A.iQ.setXYZW(i, tail, head, len, 0); }
   orbit(mid, u, v, r, c, al, w, lap, fire = 0, frost = 0) { const Q = this.orbits, i = Q.n++, A = Q.a; A.iMid.setXYZ(i, mid.x, mid.y, mid.z); A.iU.setXYZ(i, u.x, u.y, u.z); A.iV.setXYZ(i, v.x, v.y, v.z); A.iC.setXYZW(i, c[0], c[1], c[2], al); A.iR.setXYZ(i, r, w, lap); A.iE.setXY(i, fire, frost); }
   // True while the card still has two pictures to finish: drawing more would only pile work up, which is how a browser freezes.
   get behind() { const g = this.gl; this.fences = this.fences.filter((f) => { if (g.isContextLost()) return false; if (g.getSyncParameter(f, g.SYNC_STATUS) !== g.SIGNALED) return true; g.deleteSync(f); return false; }); return this.fences.length >= 2; }

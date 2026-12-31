@@ -1,10 +1,11 @@
 # Packs the globes of the open galaxy (public/planets/maps) into one small picture each for the 3D fight stage, in three sizes, and the sky.   python3 tools/fight-look-3d/pack.py [name...]
+# For the 3D fight inside the game (src/galaxy4/fight3d.js) one size is enough, kept small because the site is near its 1 GB:   python3 tools/fight-look-3d/pack.py game [name...]   writes every world of public/space/discs that has maps to public/galaxy4-fight3d.
 # One picture holds three blocks of six cube faces, one under the other: the colour; which way the ground leans (two numbers) and where it glows; how wet it is and where clouds are.
 import json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
-SRC, OUT, SIZES, G = 'public/planets/maps', 'public/fight-look-3d', (192, 384, 640), 8
+SRC, OUT, GAME, SIZES, G = 'public/planets/maps', 'public/fight-look-3d', 'public/galaxy4-fight3d', (192, 384, 640), 8
 def faces(name, s):
     p = f'{SRC}/{name}.webp'
     if not os.path.exists(p): return None
@@ -23,12 +24,18 @@ def one(a):
     n = N * 2 - 1; n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-6; T = np.stack([d[..., 2], 0 * d[..., 0], -d[..., 0]], -1); T /= np.linalg.norm(T, axis=-1, keepdims=True) + 1e-6; B = np.cross(d, T); up = np.maximum((n * d).sum(-1), .25)
     a, b = (n * T).sum(-1) / up, (n * B).sum(-1) / up; z = 0 * a; cl = K[..., 0] + K[..., 1] * (1 - K[..., 0]) if K is not None else z
     im = sheet([C, np.stack([a * .5 + .5, b * .5 + .5, L[..., 0] if L is not None else z], -1), np.stack([W[..., 0] if W is not None else z, cl, cl], -1)], s)
-    p = f'{OUT}/{id}-{s}.webp'; im.save(p, quality={192: 82, 384: 78, 640: 78}[s], method=4, use_sharp_yuv=True); return id, s, os.path.getsize(p), float((n * d).sum(-1).mean())
+    p = f'{GAME if s == 256 else OUT}/{id}-{s}.webp'; im.save(p, quality={192: 82, 256: 72, 384: 78, 640: 78}[s], method=4, use_sharp_yuv=True); return id, s, os.path.getsize(p), float((n * d).sum(-1).mean())
 def sky():
     p = 'hero/galaxy4/fight-look-3d/sky.jpg'
     if not os.path.exists(p): return
     im = Image.open(p).convert('L')
     for s in (1024, 2048): im.resize((s, s), Image.LANCZOS).save(f'{OUT}/sky-{s}.webp', quality=82, method=5); print('sky', s, os.path.getsize(f'{OUT}/sky-{s}.webp') // 1024, 'K')
+if __name__ == '__main__' and sys.argv[1:2] == ['game']:
+    import subprocess
+    os.makedirs(GAME, exist_ok=True); ids = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "import('./src/galaxy4/worlds.js').then((m) => console.log(JSON.stringify(m.ALL.map((w) => w.id))))"])); pick = [i for i in ids if not sys.argv[2:] or i in sys.argv[2:]]; tot = 0
+    with ProcessPoolExecutor(4) as ex:
+        for id, s, n, m in ex.map(one, [(i, 256) for i in pick]): tot += n; print(id, n // 1024, 'K', f'{m:.3f}')
+    print(len(pick), 'worlds', f'{tot / 1e6:.2f} MB'); sys.exit()
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); ids = list(dict.fromkeys(p['id'] for f in ('fight-look/fight', 'fight-look-3d/fight-ice') for k in ('you', 'rival') for p in json.load(open(f'hero/galaxy4/{f}.json'))[k]['rings'])); pick = [i for i in ids if not sys.argv[1:] or i in sys.argv[1:]]; tot = {}
     with ProcessPoolExecutor(4) as ex:

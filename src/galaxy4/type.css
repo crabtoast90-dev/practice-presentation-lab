@@ -4,7 +4,7 @@
 @font-face { font-family: 'Open Galaxy Names'; src: url('/galaxy4/fonts/names.woff2') format('woff2'); font-weight: 500 600; size-adjust: 110%; font-display: swap; }
 @font-face { font-family: 'Open Galaxy Text'; src: url('/galaxy4/fonts/text.woff2') format('woff2'); font-weight: 400 800; size-adjust: 107%; font-display: swap; }
 :root { --names: 'Open Galaxy Names'; --nw: 500; --text: 'Open Galaxy Text'; --edge: 0 0 1px #02030a, 0 0 2px #02030a, 0 1px 2px #02030ab0; }
-h1, h2, h3, #type, #stamp b, .trait b, .dot b, #nm, #year b, .side .who, #crown.hunt p, .moons3 b, .final3 b, .techs b, .firsts .top b, .podium em, .podium strong, .tallies b, #onward b, #plate header i, #plate h2, #plate h3, #pop.two .adds h4 { letter-spacing: -.012em; }
+h1, h2, h3, #type, #stamp b, .trait b, .dot b, #nm, #year b, .side .who, #crown.hunt p, .moons3 b, .final3 b, .techs b, .firsts .top b, .podium em, .podium strong, .tallies b, #onward b, #plate header i, #plate h2, #plate h3, #pop.two .adds h4, #f3 .n, #f3 .say { letter-spacing: -.012em; }
 
 /* Over the films, "Clean edge": no smudge and no wide shadows. While words are up the film darkens evenly downwards, and every letter has a thin sharp edge. */
 #stamp::after, #stamp.star::before { display: none; }
