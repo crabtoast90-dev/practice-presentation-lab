@@ -669,3 +669,6 @@ Round two, 2026-12-30: calm camera (13 camera moves in the first fight before, 2
 
 ## Card look test (2026-12-30)
 Page `card-look.html`. Question: can a world's card answer what it is, whether to want it and whether you can get it, each in its own place? Not scored yet (Brian, Kelly). $0, one agent session. On a phone the guarded legendary goes from 100 words that scroll to 71 that do not (One strip); the number of separate pieces stays about the same (28 and 31). 129 worlds tried on a phone 360 wide: today's card scrolls on all, the new ones on none.
+
+## Lettering test of the open galaxy (2026-12-31)
+Page `type-look.html`. Question: which typefaces, and which lettering over the films, should the game ship with? Not scored yet by Brian or Kelly. $0, one agent session.
