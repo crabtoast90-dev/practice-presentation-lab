@@ -1361,6 +1361,23 @@ Brian, five minutes after the entry above: "Okay, fine, let's just keep the heal
 
 **What a number cannot change, for the record:** as long as Health is multiplied, this share is worth more the later the fight (the multiplier was 1 in year 16 and 107 in year 87 of his game). A share that is right for the late game is small early.
 
+### Energy left at the end no longer counts as Prestige; and the rules nobody asked him about (2026-12-30, in the design room)
+Brian: "Apparently there's a rule that when the game ends you get 1/4 of your unspent energy as prestige. Let's remove that. And tell me if there's any other unsaid rules like this that have been put in."
+
+**Decided:** the rule goes. To be done by kickoff 50 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-end-energy-and-quiet-rules/`), which also writes the full list he asks for.
+
+**Where the rule came from** *(Claude, from the code and its history)*: `final` in `game.js` adds a quarter of the Energy left to the Prestige at the end. It has been there since the second open galaxy and was carried from version to version. The number stands in the code itself, not with the other numbers in `data.js`. The game says it in one place, the panel that opens when Energy is pressed ("At the end, every 4 Energy left count as 1 Prestige."), and `DESIGN-galaxy4.md` says it in its table of the years. No record shows that he was ever asked. In his game of that day it moved The Vanth past him into third place (25,583 Energy, 6,396 Prestige).
+
+**A first list of other rules that work in the background** *(Claude; read that evening from `data.js` and from the code of fights and raiders, so not complete; the session of kickoff 50 makes the complete one)*. For none of these does the record show his decision:
+- **Whoever is ahead loses more in a fight.** The loser gives up 20% of his Prestige, and 6 points more for each time he has as much as the others have on average, up to 35% (`stake` in `game.js`). A session's own call in the third version ("Losing a fight costs a fifth of your Prestige, up to a third the further ahead you are", *(my call)*). The card before a fight shows the share that applies.
+- **Raiders are sized to whoever they meet.** A band on the move is made as strong as 35% to 125% of an even fight against the system it goes for; the guards of a camp 55%, and those of a legendary world 72%, of an even fight against the first system that comes near, and they keep that (`toughen` in `game.js`: "Growing strong still pays, but never makes them harmless"). The player is not told.
+- **Raiders that beat you take a fifth of your Energy** (`RAID.theft`).
+- **Winning a fight pays Energy:** 14, and 6 for every planet put out.
+- **After a fight** a planet that was put out stays dark for 3.5 years (the winner's for four fifths of that), comes back with half its Health, and Health mends by a quarter a year by itself. The two who fought leave each other alone for 6 years.
+- **A world nobody has taken gains a person every 9 years.**
+- **From the sixteenth second of a fight every hit grows harder,** by 10% a second.
+- Known to him since that evening: every planet's Health is multiplied before a fight so that it lasts.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
