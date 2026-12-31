@@ -2369,3 +2369,28 @@ Brian's words and the design room's calls stand under "The Heart: its reveal wai
 - **Every other world the same.** Brian, during the session: "In addition to the Cynoshare case, we should also kick off any moon that overlaps with the planet that already has that moon type." A moon of an element the new planet has itself comes back to you; any other still moves to it. By the same thought it cannot be hung on such a planet by hand, and the page does not offer it; if all your planets have its element, the page says that it stays with you. *(the last two my call)*
 - **A game kept from before** with a moon on Cynosure, or on any planet of its own element, gets the moon back as a spare one. *(my call)*
 - **The number of the rules** did not go up by itself: none of the three fixed games behind it has Cynosure replace a planet with a moon. That case is now part of what the number is made from. *(my call)*
+
+## "You earn more" counts for everything you get (kickoff 58, 2026-12-31, rules number 25)
+Brian's words and his answers on the six cases stand under "'You earn more of X', for everything you get" and "'You earn more': his answers on the six cases". Added in the kickoff: "I don't want the pace at which planets and buildings are acquired to change drastically from live, so we'll need to make adjustments." Built for Standard and Large; $0. `?earn=old` plays the game before.
+- **What it does now:** a technology, the set of a resource, or a world that raises everything raises all you get of that resource: planets, capital, comets, wrecks, camps, raiders, beacons, births, fights. The loser of a fight loses what he lost before. No number of a technology, a set or a comet was changed.
+- **These lines multiply each other**, so that each is true by itself: 35% more is 35% more of all you had. With six Prestige: 2, 4 and 6 of the set add up to 290%, as he said; Famous Skies, Arcologies and Applied Theory multiply that. *(my call)*
+- **The two worlds that raise everything** (Nereid, Thetis) follow the same rule, because their lines read the same. *(my call)*
+- **Buildings and the capital's levels cost more**, so that they come as fast as before: 100 / 420, 145 / 565, 200 / 780 Energy (plain / made Great, on a common, rare, legendary world; before 80 / 290, 115 / 390, 160 / 540); levels 160, 430, 850, 1,600 (before 130, 300, 600, 1,100). Prices of worlds stay as they were: dearer ones slowed the start. *(my numbers)*
+- **A camp gives Food, never people:** 26 and 1.5 more a year, the same number as a camp of Energy *(my number)*. It grows 3.3 people in year 20, 2.5 in year 40, 1.9 in year 60, spread over the capital and the planets that shine; before, a camp put 2.7, 3.4 and 4.1 people into the capital. Bands of raiders on the move could give Food before this and still do.
+- **The Long Loan** counts all Energy, also what comes at once. Its Prestige was not raised again by Prestige lines before, and is not now.
+- **Whole games against Fierce, the same maps before and after** (40 Standard, 24 Large):
+
+| | Standard before | after | Large before | after |
+|---|---|---|---|---|
+| Leader of year 60 wins | 25% | 15% | 25% | 38% |
+| Holder of the Heart at the end wins | 80% | 92% | 70% | 83% |
+| Prestige of the winner, middle game | 28,736 | 149,909 | 45,764 | 480,346 |
+| Prestige of the last, average | 7,256 | 11,984 | 9,407 | 14,356 |
+| Winner against second, middle game | 1.5 times | 3.8 times | 1.7 times | 4.6 times |
+| Of the winner's Prestige, from fights | 36% | 70% | 28% | 78% |
+| Largest Prestige from one fight, middle game | 4,712 | 41,634 | 5,464 | 157,663 |
+| Third, fourth, sixth world in year | 8.4, 16.0, 37.7 | 8.4, 15.9, 38.2 | 8.5, 16.9, 37.9 | 8.4, 16.8, 37.4 |
+| Worlds taken, buildings, Great ones | 10.4, 12.3, 11.1 | 10.4, 12.4, 11.1 | 10.3, 12.2, 10.7 | 10.3, 12.5, 11.1 |
+
+- **What it does to a game:** the pace of buying is kept. Prestige from fights runs away: a winner gets about four (Standard) to six (Large) for every one the loser loses, and the last fights decide the game. The leader of year 60 wins less often than the 50% he aims for; that was so before too.
+- **Proposed to him, nothing changed** *(my numbers)*: resource sets 25% (now 40%), four Prestige 35% on top (150%), six another 40% (100%); the four technologies 25% (35%), Arcologies 12% (20%), Applied Theory 1.5% a technology (2%); the prices of buildings and levels back to those of before; a lost fight costs 10% of your Prestige, 18% at most when far ahead (20%, 35%); comets two thirds of today's. Measured on 16 maps of each size, comets left as they are: winner 34,868 (Standard) and 68,596 (Large), 39% and 29% of it from fights, winner against second 2.1 and 2.6 times, leader of year 60 wins 31% and 44%, holder of the Heart 69% and 75%, pace of buying as before. The same maps in the game before: 32,011 and 45,764; 33% and 25%; 1.7 and 1.7 times; 25% and 25%; 94% and 75%. With the share of a fight left at 20% the winner still has 66% and 60% from fights.
