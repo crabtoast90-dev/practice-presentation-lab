@@ -1,5 +1,12 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## The Heart's reveal waits for its gate, and no moon where it does nothing (kickoff 60, 2026-12-31, rules number 23)
+- **Page only:** `met`, `sealed`, `prospects` in `main.js`. `stats.heart` is `'waits'` from the moment you know the world until its reveal begins, then `'shown'`; missing in a game kept from before, which counts as seen. The news `gateOpen` carries `run`: a question that needs no answer but does something (`nextAsk`). Questions now wait while the map goes quiet before a reveal (`beam`) and during the ceremony (`crown`).
+- **In the rules:** `takesMoon(world, moon)` in `game.js`: not of an element the world has itself, so none on Cynosure (asked by `arrival`, `setMoon`, `unpack` and the page), the news `moonOff`.
+- **Check:** `scripts/galaxy4-gate.mjs`, the rules alone in a second, with the page `--part=gate` (three quarters of a minute a device). On a copy from before it fails.
+- **`scripts/galaxy4-version.mjs`** also hashes `rare()`, cases set up by hand that its three games never meet. Add one there when a new rule leaves the number unchanged.
+- **Low windows** (1280 by 720) have no room for "Watch the reveal again" on the page after the Heart's reveal (`fitPlate`, as before); the globe on its card leads back.
+
 ## Systems fly faster from year 50 (kickoff 56, 2026-12-31, rules number 19)
 Built and measured; waiting for a game by Brian. Words and numbers `DECISIONS.md` (same title), tables KellyNToast1 `prototypes/2026-12-31-open-galaxy-faster-with-the-years/REPORT.md`.
 - **Where:** `FASTER`, `fasterStep`, `swift` beside `TRAVEL` in `data.js`; `paceOf` in `game.js`. Off with `?faster=off` or `FASTER=off`: whole games then play out as at rules 18 (`galaxy4-same.mjs`, both maps).
