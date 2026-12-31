@@ -1251,7 +1251,7 @@ Brian, in full: "For Fire 4 and 6 set bonuses, let's just have 4 be all your fir
 - The freeze sits behind a switch of its own, so that it can be judged apart from the shatter.
 - Technologies and legendary worlds that lean on the old rules (Flashover, Shatter, Flood, Resonance, Chorus; the Unique rules about Echoes) get new effects in the same spirit, proposed by the session.
 
-**Order** *(my call)*: this is kickoff 47 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/`), overnight, alone. Kickoffs 42, 43 and 44 have not run; 43 and 44 tune against how fights go, so they come after it.
+**Order**: this is kickoff 47 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/`), overnight. The design room wrote it as if kickoffs 42, 43 and 44 had not been started, and to run alone. That was wrong. Brian (2026-12-30): "I just started kickoff 47. To be clear, all the previous kickoffs we have mentioned have already been running in the background. I started them instantly when we have them." All four run beside each other; none had merged when 47 started (main at rules 10). Corrections for the running sessions were given to him to paste *(my call)*: with the four elements switched back a fight is the fight of rules 10 and a whole game is the game main plays at the moment of merging; each session rebases and measures again before it merges; how often the Heart's holder wins (43) and who beats the strong raiders (44) are measured on the new fights by whichever of them and 47 merges later.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
