@@ -180,7 +180,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - **The card after a reveal:** the traits (`.mid`) never give way or scroll; the lower part (`#after`) does, with its buttons held in sight. The guard is a line without a box (`.guards.apart`) under "For you" and "Costs". `settle` fits the card again when a late Strength changes a line.
   - **What a world adds** stands beside the world on a wide window, above the button, for every rarity; upright it is one press away, under For you (Two sides, Brian, 2026-12-31).
   - **The last clip** goes round on every world: `loopMake` when the last trait lands, `loopOn` when the card comes. The globe is therefore seen only on the way in.
-  - **Show on map:** `showMap`, `backToCard`, `dropCard`; `shown` holds the world. The reveal stays alive meanwhile (`hide`, `unhide` in `reveal.js`). Whatever lets the years run or starts another reveal must call `dropCard`; `backBtn` keeps the button true and out of the way of the bar where a place or a ring is chosen.
+  - **Show on map** (as of 2026-12-30, kickoff 49): `showMap` in `main.js` sets the view on the world and then calls `toMap`, the same way out as "Back to the map". Nothing waits: there is no card to bring back and nothing to put away before the years run. The ring is `rings.here`, for `RINGS_FOR` seconds. The check compares the page after it with the page after "Back" in four cases (new world, watched again from the map, one of yours, a rival's) and fails if any button starting with "Back" is there.
   - **The small marks:** `view.signs` says which mark stands where, `SIGN` holds the words. The mark on a found legendary world: `found()` in `view.js`.
   - **The planet's ring:** worlds with `softRing` (set in `reveal.js` alone) use `RING_SOFT` in `src/planets/glsl.js`; the scored planet pages do not.
   - **Hiss:** `HUSH` in `reveal.js` turns two ambiences down.
@@ -199,7 +199,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **At the widest zoom (under 4.2) the smallest things gave way:** the tiny planets of small systems turn in steps, 1.5 a second; dust clouds lie still; the glow of a comet no longer breathes; the glow of a small star lies on the map instead of adding to it. Closer by nothing changed.
 - **Not reached by the clock:** in those milliseconds laptop year 88 costs 1.64 times year 10 (1.31 by count). Every other late state is at 1.5 or below, laptop and phone.
 - **The count is made over whole beats** of the small systems, or it depends on when it begins (it once gave 1.49 and 1.56 for the same picture); and it differs with the window, so the check's own windows decide.
-- **The list, `src/galaxy4/found.js`:** what was revealed is `stats.seen`, kept with the game. `openFound`, `showWorld` in `main.js`; the ring is that of Show on map (`rings.here`). Opened by Worlds or W. The planet you began with is never revealed, so it is not in the list but named above it.
+- **The list, `src/galaxy4/found.js`:** what was revealed is `stats.seen`, kept with the game. `openFound`, `showWorld` in `main.js`; the ring is the one Show on map uses too (`rings.here`). Opened by Worlds or W. The planet you began with is never revealed, so it is not in the list but named above it.
 - **The library** opens in a page of its own beside the game (`?from=game`); "Back to your game" closes it. The game is saved first all the same.
 - **Check:** `--part=draw` and `--part=found`.
 
