@@ -130,6 +130,7 @@ function burns(sys, dt, foe, log, heat, wait = null) {
 }
 // Both sides for a moment, and neither before the other (Brian, 2026-12-31): both turn, then every planet that has come round mends, puts up Armour and passes on its Charge, and only then all blows land. So a planet that is put out in this moment has still struck in it.
 export function moment(a, b, dt, t, la = null, lb = null, edge = [1, 1]) {
+  if (FIGHT.turns) { fight1(a, dt, b, la, t, edge[0]); fight1(b, dt, a, lb, t, edge[1]); return; } // the old order, set by the two fight look tests alone (src/fight-look/rules-then.js)
   const ha = heatAt(t, edge[0]), hb = heatAt(t, edge[1]), wait = []; turn(a, dt, t); turn(b, dt, t); strikes(a, b, la, ha, wait); strikes(b, a, lb, hb, wait); for (const blow of wait) blow(); const mist = []; burns(a, dt, b, la, ha, mist); burns(b, dt, a, lb, hb, mist); for (const steam of mist) steam();
 }
 // Who wins (0: a, 1: b) once a side has no planet lit. Both at once: whoever put out more planets, and if that is level, whoever is the bigger one, by all its Health.
