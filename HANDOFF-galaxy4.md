@@ -1,5 +1,11 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Hibernia, a rare world of Ice and Light (kickoff 52, 2026-12-31, rules number 16)
+- **Where:** its line in `worlds.js` (under the thirty-five of the fourth galaxy) and in `hybrids.js` (moved to the rare ones, two clips). `hibernia-1` is the pillars (the rare trait, shown last), `hibernia-2` the garden under the ice (Long Night). The older games keep it common, with their own files.
+- **Film:** words in `shots-5.py` (`hibernia-1`; `hibernia-1b` is the framing not used), sent with `gen-7.py`, own stop at $2.
+- **To change the rule:** the share for each other Light planet is `many: ['light', .25]`; then the version stamp, `content.mjs`, `design.mjs`.
+- **Other worlds named after something they lack:** listed in KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/REPORT.md`, none changed. Waiting for Brian and a look score for the new film.
+
 ## The elements reworked (kickoff 47, 2026-12-31, rules number 14)
 Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, every fourth Ice strike shatters, Water quickens what it mends. Light is untouched. Waiting for a game by Brian (fun score). Words `DECISIONS.md` ("The five elements, Brian's review" to "The elements reworked, built and measured"), numbers and opinions KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`.
 - **Where:** every number and switch `elements.js`; words of elements and sets at the end of `data.js`; what a strike does `core.js`; technologies `tech.js`; keywords and rules of worlds `words.js`; flat picture `view.js`, 3D stage `fight3d-elements.js`.
