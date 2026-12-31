@@ -1,0 +1,14 @@
+# The three shots of Cordelia (Brian, 2026-12-31: "a planet you mend is also charged"), written and NOT yet paid for: about $1 as it stands (three first pictures at $0.08 to $0.10, two clips of five seconds at $0.20, the clip of the show of eight at $0.32), $2 with room for a second try of each. Waits for Brian's yes.
+#   python3 tools/galaxy4/shots-7.py still|clip name[+2] ... > jobs.json      then gen-5.py with a ledger and a limit of its own, as gen-6.py does it
+import os, sys
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
+from shots import LOOK, CAM, SHOT, FWD, HOLD
+SHOTS = {
+ # one ocean that beats like a pulse
+ 'cordelia-0': ("Blue hour. A deep blue ocean seen from high above, perfectly smooth, and in its middle the water has just risen into one single broad round dome, as wide as a city, smooth as glass and lit warm gold from inside; perfectly round waves run outward from it, one behind the other, to the horizon. Black rocky islands far away show the size. No buildings, no ships.", FWD + ", high above the sea toward the dome of water", "The dome of water sinks slowly and heavily and rises once more, like one slow heartbeat; the gold light inside dims and swells with it; each time a new round wave runs outward.", "The horizon stays level and the islands keep their exact shape."),
+ 'cordelia-1': ("Night. One single thin ring of brilliant golden light lies on a dark blue ocean and runs outward across it, a perfectly round wave of glowing water as high as a tower, seen from in front as it comes nearer; behind it the sea is calm and faintly gold, before it the sea is black; stars above. No buildings, no ships.", HOLD + " facing the ring of light", "The glowing wave comes nearer slowly and heavily, spray of gold light blown back off its crest; as it passes, the black water before it turns gold.", "The wave stays one unbroken line and does not break."),
+ 'cordelia-2': ("Dawn. A coast of huge broken black stone, split into pieces as large as houses with wide gaps between them; glowing golden water fills every gap and joins the pieces again like seams of gold in a mended black bowl; in front the last of the golden tide runs back into a deep blue sea. No buildings, no plants.", HOLD + " toward the mended black coast", "The gold in the cracks creeps from the shore up into the rock, seam by seam, and grows brighter; the gaps between the great stones close slowly; the tide runs back.", "The coast stays in its place and keeps its shape apart from the closing gaps."),
+}
+src = open(os.path.join(D, 'shots-5.py')).read()   # the same code and models as for the thirty worlds
+for a, b in (("if __name__ == '__main__':", "P = SHOTS; LONG = {'cordelia-2'}\nif __name__ == '__main__':"),): assert src.count(a) == 1; src = src.replace(a, b)
+exec(compile(src, 'shots-7', 'exec'))
