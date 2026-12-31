@@ -95,3 +95,4 @@ Every tool, model and asset, with source and license.
   - https://fal.ai/models/google/nano-banana-3/edit showed the label "Commercial use" (and `licenseType: "commercial"` in the page's own data).
   - https://fal.ai/models/minimax/h3-max-turbo/image-to-video showed the label "Commercial use" (and `licenseType: "commercial"` in the page's own data), $0.04 a second at 768p.
 - 2026-12-31, end screen look test (`end-look.html`): films, stills, globes, sky, sounds and signs of the open galaxy as it stood that day; portraits of the worlds drawn from those globes in code (WebGL); typefaces Newsreader and Source Sans 3 (SIL Open Font License 1.1). Nothing bought.
+- 2026-12-31, end page of the open galaxy (`public/galaxy4/portraits`): still portraits of all 142 worlds, drawn in code (WebGL) from the globes the game already has. Nothing bought.

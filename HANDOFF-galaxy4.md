@@ -1,5 +1,26 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Systems fly faster from year 50 (kickoff 56, 2026-12-31, rules number 19)
+Built and measured; waiting for a game by Brian. Words and numbers `DECISIONS.md` (same title), tables KellyNToast1 `prototypes/2026-12-31-open-galaxy-faster-with-the-years/REPORT.md`.
+- **Where:** `FASTER`, `fasterStep`, `swift` beside `TRAVEL` in `data.js`; `paceOf` in `game.js`. Off with `?faster=off` or `FASTER=off`: whole games then play out as at rules 18 (`galaxy4-same.mjs`, both maps).
+- **Never divide a distance by a speed to get years:** `lasts` turns years at today's speed into years that pass, `flown` the other way round. Whoever adds something that tells or plans a flight goes through them (or through `years`, `trip`, `chaseTime`).
+- **The page:** `fasterLine` and the event `faster` in `main.js`; it waits until nothing asks. A log has `systems faster`, and `fasterOff` at its top when switched off; a game kept with the switch off is kept apart.
+- **Checks:** `--part=faster`. **Measuring:** `scripts/galaxy4-faster.mjs --flights` (seconds) and `--games --keep=file` (about 15 games a minute on four cores).
+- **`--part=cross`** asks about the long chase at plain speed now, and drops what an old saved game says a rival was saving for (the script stopped on it). Two of its lines about Brian's game of 2026-12-28 still fail, with and without this rule: under today's rules the Cael never set off after him there.
+- **`--part=end` on the laptop fails on one game's log** since this rule changed how its test game goes: Strength at the last three moments, 2,206 written and 2,311 built again. The browser builds exactly what was written; only Node, in which the check builds it, tips two trial fights the other way, and the check allows for one. Nothing in the game is wrong.
+- **Failing on main before this session, not touched:** parts `gone` (three trips), `elite` (the test's own system is too weak for the strong raiders it is meant to beat) and `meet` (trips said to have no safe way round).
+- **Brian's to decide:** the Heart's holder wins about 88% on Standard since this rule.
+
+## The end page is "Your worlds" (2026-12-31, tentative)
+Brian chose version 2 of `end-look.html` for the game until Kelly has said what he thinks. No rule changed.
+- **Where:** `end.js` (`tell` gathers what it says from the finished game, `open` draws it) and `end.css`, opened by `ending` and `result` in `main.js`. All its classes start with `w-`. The look test stays as it was scored.
+- **The page before** is still there: `?end=old`, or `__galaxy.over(true)`. Once the choice is final, take out everything in `result` below the line that names it, `oldEnd`, `over`, the look of `.fin`, `.podium`, `.fsec` and so on in `style.css`, and the comparison in the check.
+- **If version 1 is chosen instead:** `tell` holds every fact it needs; `src/end-look/system.js` and its `stage/` are the drawing.
+- **Portraits** of all worlds: `public/galaxy4/portraits`, by `tools/galaxy4/portraits.mjs`; a new world needs one (without it the small globe of the map stands in, and the check fails if it is on a tested page).
+- **Strength** is measured by the end page itself (`might` in `ending`): the game's own measuring rests while such a page is open.
+- **Check:** `--part=ending` (`scripts/galaxy4-end.mjs`): every fact on three endings, one made up to be as hard on the layout as any, one empty, compared with the page before; five windows; tabs, keys, swipe, turning the phone, the log, Play again.
+- **State:** waiting for Kelly's opinion.
+
 ## Probes, the Heart, comets, clues and words (kickoff 51, 2026-12-31, rules number 17)
 Built and measured; waiting for a game by Brian (fun score). Words `DECISIONS.md` ("One kind of probe, Cynosure without its speed..."), numbers, every changed word and opinions KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/REPORT.md`.
 - **Where:** `PROBE`, `COMET`, `HINT`, `ONES.rush` (the Heart's speed, 0) and `WITS.comet` in `data.js`; what a comet gives `cometGives`, how far a clue may point `inReach`, `spanOf`, `fromHome` in `game.js`; how much rivals want a comet `comet` in `brain.js` (used by `wits.js` too).
@@ -221,6 +242,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - **The last clip** goes round on every world: `loopMake` when the last trait lands, `loopOn` when the card comes. The globe is therefore seen only on the way in.
   - **Show on map** (as of 2026-12-30, kickoff 49): `showMap` in `main.js` sets the view on the world and then calls `toMap`, the same way out as "Back to the map". Nothing waits: there is no card to bring back and nothing to put away before the years run. The ring is `rings.here`, for `RINGS_FOR` seconds. The check compares the page after it with the page after "Back" in four cases (new world, watched again from the map, one of yours, a rival's) and fails if any button starting with "Back" is there.
   - **The small marks:** `view.signs` says which mark stands where, `SIGN` holds the words. Since kickoff 53 (2026-12-31) a revealed world has no small gold ring but the signs of what it earns: `earnAt` says where and how large (never under 11 points, so it is never left away), `earns` paints them. They are painted last on the kept picture, over the worlds beside them, and put into `names` so that a green mark keeps clear. One sign stands lower right, a second above it, Cynosure's four two by two. The plate in the explanations is the class `signplate`; `res` and `earn` are taken by other things. The mark on a found legendary world: `found()` in `view.js`.
+  - **Only the worlds that earn it (2026-12-31):** `lit` in `main.js` holds the resources and elements picked on the map (`litSet`, bar `#lit` drawn by `litBar`, the old page of a resource `tallyCard`); `back` in `view.js` says which world stands back, `BACK` how much of it is left. Its key is part of the key of the kept picture. The list and the map ask the same `fitsAll` in `found.js`. Checked by `--part=signs` (reads the brightness from the picture) and `--part=found`.
   - **The planet's ring:** worlds with `softRing` (set in `reveal.js` alone) use `RING_SOFT` in `src/planets/glsl.js`; the scored planet pages do not.
   - **Hiss:** `HUSH` in `reveal.js` turns two ambiences down.
 
@@ -285,7 +307,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Left out on purpose: the names of the traits.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
 
-## People multiply everything else (Dec 31, 2026, rules number 19)
+## People multiply everything else (Dec 31, 2026, rules number 20)
 - **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
 - **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`.
 - **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs` finds no difference then.
