@@ -1,0 +1,825 @@
+{
+ "laptop": {
+  "guarded": {
+   "today": {
+    "words": 81,
+    "pieces": 25,
+    "small": 12,
+    "scroll": true,
+    "tall": 448,
+    "wide": 452,
+    "room": 0.22,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 78,
+    "pieces": 38,
+    "small": 14,
+    "scroll": false,
+    "tall": 437,
+    "wide": 700,
+    "room": 0.33,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "strip": {
+    "words": 71,
+    "pieces": 31,
+    "small": 14,
+    "scroll": false,
+    "tall": 493,
+    "wide": 520,
+    "room": 0.28,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 67,
+    "pieces": 26,
+    "small": 14,
+    "scroll": false,
+    "tall": 448,
+    "wide": 520,
+    "room": 0.25,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "replace": {
+   "today": {
+    "words": 98,
+    "pieces": 30,
+    "small": 12,
+    "scroll": true,
+    "tall": 448,
+    "wide": 452,
+    "room": 0.22,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 62,
+    "pieces": 46,
+    "small": 14,
+    "scroll": false,
+    "tall": 412,
+    "wide": 700,
+    "room": 0.31,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "strip": {
+    "words": 52,
+    "pieces": 36,
+    "small": 14,
+    "scroll": false,
+    "tall": 420,
+    "wide": 520,
+    "room": 0.24,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 55,
+    "pieces": 36,
+    "small": 14,
+    "scroll": false,
+    "tall": 424,
+    "wide": 520,
+    "room": 0.24,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "common": {
+   "today": {
+    "words": 60,
+    "pieces": 22,
+    "small": 12,
+    "scroll": true,
+    "tall": 448,
+    "wide": 372,
+    "room": 0.18,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 56,
+    "pieces": 36,
+    "small": 14,
+    "scroll": false,
+    "tall": 412,
+    "wide": 700,
+    "room": 0.31,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "strip": {
+    "words": 49,
+    "pieces": 29,
+    "small": 14,
+    "scroll": false,
+    "tall": 442,
+    "wide": 520,
+    "room": 0.25,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 49,
+    "pieces": 26,
+    "small": 14,
+    "scroll": false,
+    "tall": 415,
+    "wide": 520,
+    "room": 0.23,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "mine": {
+   "today": {
+    "words": 109,
+    "pieces": 37,
+    "small": 12,
+    "scroll": true,
+    "tall": 448,
+    "wide": 720,
+    "room": 0.35,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 61,
+    "pieces": 36,
+    "small": 14,
+    "scroll": false,
+    "tall": 382,
+    "wide": 700,
+    "room": 0.29,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "strip": {
+    "words": 55,
+    "pieces": 30,
+    "small": 14,
+    "scroll": false,
+    "tall": 440,
+    "wide": 520,
+    "room": 0.25,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 55,
+    "pieces": 27,
+    "small": 14,
+    "scroll": false,
+    "tall": 388,
+    "wide": 520,
+    "room": 0.22,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "heart": {
+   "today": {
+    "words": 195,
+    "pieces": 45,
+    "small": 12,
+    "scroll": true,
+    "tall": 642,
+    "wide": 452,
+    "room": 0.31,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 106,
+    "pieces": 62,
+    "small": 14,
+    "scroll": false,
+    "tall": 529,
+    "wide": 700,
+    "room": 0.4,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "strip": {
+    "words": 96,
+    "pieces": 52,
+    "small": 14,
+    "scroll": false,
+    "tall": 596,
+    "wide": 520,
+    "room": 0.34,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 99,
+    "pieces": 52,
+    "small": 14,
+    "scroll": false,
+    "tall": 594,
+    "wide": 520,
+    "room": 0.34,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "long": {
+   "today": {
+    "words": 103,
+    "pieces": 31,
+    "small": 12,
+    "scroll": true,
+    "tall": 448,
+    "wide": 452,
+    "room": 0.22,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 93,
+    "pieces": 45,
+    "small": 14,
+    "scroll": false,
+    "tall": 467,
+    "wide": 700,
+    "room": 0.36,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 1,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "strip": {
+    "words": 84,
+    "pieces": 36,
+    "small": 14,
+    "scroll": false,
+    "tall": 565,
+    "wide": 520,
+    "room": 0.32,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 1,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 86,
+    "pieces": 35,
+    "small": 14,
+    "scroll": false,
+    "tall": 542,
+    "wide": 520,
+    "room": 0.31,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 1,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  }
+ },
+ "phone": {
+  "guarded": {
+   "today": {
+    "words": 100,
+    "pieces": 28,
+    "small": 12,
+    "scroll": true,
+    "tall": 604,
+    "wide": 378,
+    "room": 0.69,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 61,
+    "pieces": 25,
+    "small": 14,
+    "scroll": false,
+    "tall": 451,
+    "wide": 378,
+    "room": 0.52,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 1,
+     "strength": 1
+    }
+   },
+   "strip": {
+    "words": 71,
+    "pieces": 31,
+    "small": 14,
+    "scroll": false,
+    "tall": 510,
+    "wide": 378,
+    "room": 0.59,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 67,
+    "pieces": 26,
+    "small": 14,
+    "scroll": false,
+    "tall": 467,
+    "wide": 378,
+    "room": 0.54,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "replace": {
+   "today": {
+    "words": 118,
+    "pieces": 35,
+    "small": 12,
+    "scroll": true,
+    "tall": 604,
+    "wide": 378,
+    "room": 0.69,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 36,
+    "pieces": 22,
+    "small": 14,
+    "scroll": false,
+    "tall": 343,
+    "wide": 378,
+    "room": 0.39,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 1,
+     "strength": 1
+    }
+   },
+   "strip": {
+    "words": 52,
+    "pieces": 36,
+    "small": 14,
+    "scroll": false,
+    "tall": 438,
+    "wide": 378,
+    "room": 0.5,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 55,
+    "pieces": 36,
+    "small": 14,
+    "scroll": false,
+    "tall": 440,
+    "wide": 378,
+    "room": 0.51,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "common": {
+   "today": {
+    "words": 60,
+    "pieces": 22,
+    "small": 12,
+    "scroll": true,
+    "tall": 446,
+    "wide": 378,
+    "room": 0.51,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 36,
+    "pieces": 21,
+    "small": 14,
+    "scroll": false,
+    "tall": 340,
+    "wide": 378,
+    "room": 0.39,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 1,
+     "strength": 1
+    }
+   },
+   "strip": {
+    "words": 49,
+    "pieces": 29,
+    "small": 14,
+    "scroll": false,
+    "tall": 435,
+    "wide": 378,
+    "room": 0.5,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 49,
+    "pieces": 26,
+    "small": 14,
+    "scroll": false,
+    "tall": 411,
+    "wide": 378,
+    "room": 0.47,
+    "where": {
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "mine": {
+   "today": {
+    "words": 77,
+    "pieces": 32,
+    "small": 12,
+    "scroll": true,
+    "tall": 604,
+    "wide": 378,
+    "room": 0.69,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": "scroll",
+     "strength": "scroll"
+    }
+   },
+   "halves": {
+    "words": 47,
+    "pieces": 25,
+    "small": 14,
+    "scroll": false,
+    "tall": 443,
+    "wide": 378,
+    "room": 0.51,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 1,
+     "strength": 1
+    }
+   },
+   "strip": {
+    "words": 55,
+    "pieces": 30,
+    "small": 14,
+    "scroll": false,
+    "tall": 502,
+    "wide": 378,
+    "room": 0.58,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 55,
+    "pieces": 27,
+    "small": 14,
+    "scroll": false,
+    "tall": 446,
+    "wide": 378,
+    "room": 0.51,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "heart": {
+   "today": {
+    "words": 195,
+    "pieces": 45,
+    "small": 12,
+    "scroll": true,
+    "tall": 830,
+    "wide": 378,
+    "room": 0.95,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 76,
+    "pieces": 34,
+    "small": 14,
+    "scroll": false,
+    "tall": 574,
+    "wide": 378,
+    "room": 0.66,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 1,
+     "strength": 1
+    }
+   },
+   "strip": {
+    "words": 96,
+    "pieces": 52,
+    "small": 14,
+    "scroll": false,
+    "tall": 683,
+    "wide": 378,
+    "room": 0.78,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 99,
+    "pieces": 52,
+    "small": 14,
+    "scroll": false,
+    "tall": 675,
+    "wide": 378,
+    "room": 0.78,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  },
+  "long": {
+   "today": {
+    "words": 118,
+    "pieces": 33,
+    "small": 12,
+    "scroll": true,
+    "tall": 604,
+    "wide": 378,
+    "room": 0.69,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 0,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "halves": {
+    "words": 71,
+    "pieces": 26,
+    "small": 14,
+    "scroll": false,
+    "tall": 471,
+    "wide": 378,
+    "room": 0.54,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 1,
+     "income": 1,
+     "strength": 1
+    }
+   },
+   "strip": {
+    "words": 84,
+    "pieces": 36,
+    "small": 14,
+    "scroll": false,
+    "tall": 558,
+    "wide": 378,
+    "room": 0.64,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 1,
+     "income": 0,
+     "strength": 0
+    }
+   },
+   "rows": {
+    "words": 86,
+    "pieces": 35,
+    "small": 14,
+    "scroll": false,
+    "tall": 567,
+    "wide": 378,
+    "room": 0.65,
+    "where": {
+     "unique": 0,
+     "earns": 0,
+     "fights": 0,
+     "guards": 1,
+     "income": 0,
+     "strength": 0
+    }
+   }
+  }
+ },
+ "narrow": {
+  "worlds": 129,
+  "scroll": {
+   "today": 129,
+   "halves": 0,
+   "strip": 0,
+   "rows": 0
+  },
+  "most": {
+   "today": {
+    "tall": 500,
+    "world": "tworift"
+   },
+   "halves": {
+    "tall": 519,
+    "world": "gemina"
+   },
+   "strip": {
+    "tall": 606,
+    "world": "gemina"
+   },
+   "rows": {
+    "tall": 608,
+    "world": "gemina"
+   }
+  }
+ }
+}

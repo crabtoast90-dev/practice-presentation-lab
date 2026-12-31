@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open galaxy: the map behind the 3D fight look test</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="./src/planets/style.css">
+<link rel="stylesheet" href="./src/galaxy4/style.css">
+<style>html, body { background: #05060d; } body:not(.set) > * { visibility: hidden; } #ui { transition: opacity .3s; } body.away #ui { opacity: 0; }</style>
+<script>
+// The game itself runs in this page. It must never touch a game that is kept on this device: it gets a memory of its own, which is gone when the page closes.
+(() => { const m = new Map(), s = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } }; for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { value: s, configurable: true }); Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); window.__walled = m; })();
+// While the fight is on the screen the game's pictures wait: nobody would see them.
+(() => { const ask = window.requestAnimationFrame.bind(window), L = []; let held = false; window.requestAnimationFrame = (f) => (held ? L.push(f) : ask(f)); window.__hold = (on) => { held = on; if (!on) for (const f of L.splice(0)) ask(f); }; })();
+</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<canvas id="chart"></canvas>
+<div id="ui"></div>
+<script type="module" src="./src/galaxy4/main.js"></script>
+<script type="module" src="./src/fight-look-3d/map.js"></script>
+</body>
+</html>
