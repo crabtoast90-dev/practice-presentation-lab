@@ -113,7 +113,7 @@ The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, G
 **How a planet's yearly output is worked out:**
 
 1. Take the number in its trait.
-2. Add up all percentages: people, at home, neighbours, conditions of its trait, sets. They are **added**, never multiplied with each other.
+2. Add up all percentages: at home, neighbours, conditions of its trait, sets. They are **added**, never multiplied with each other. Then multiply by its people (6% for each after the first), on their own (Brian, 2026-12-31).
 3. A Foundry multiplies the result. Gardens and Observatories add their amount.
 4. **Technologies come last** and count on everything the place puts out, from whatever source. Two technologies also count on each other. (Brian: "It should apply to all output, all technologies with % bonuses should work this way".)
 
@@ -137,18 +137,18 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 - **Beside** means the next planet inward and the next one outward. Free rings in between do not matter.
 - Planets can be rearranged at any time outside a fight, free, by dragging. Before you let go, the page shows what you gain and lose, in numbers and in words: who helps whom now, who no longer does.
 
-**People.** Every planet and the capital have people. **Each person after the first adds 10%** to what the place earns, how hard it strikes and how much Health it has.
+**People.** Every planet and the capital have people. **Each person after the first adds 6%** to what the place earns, how hard it strikes and how much Health it has.
 
 - All Food of a year is shared evenly between the planets and the capital. Nobody can send it anywhere else.
 - Every next person costs more Food:
 
 | Person number | Food for that one | What the place now has |
 |---|---|---|
-| 2 | 5 | +10% |
-| 5 | 17 | +40% |
-| 10 | 56 | +90% |
-| 15 | 112 | +140% |
-| 20 | 184 | +190% |
+| 2 | 5 | +6% |
+| 5 | 17 | +24% |
+| 10 | 56 | +54% |
+| 15 | 112 | +84% |
+| 20 | 184 | +114% |
 
 - A world nobody has taken gains a person every 9 years by itself, so late worlds arrive already settled.
 
@@ -212,7 +212,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times |
 | **Shadow** | Echoes bounce on to the next two enemy planets | Echoes hit at three quarters strength | Echoes bounce on to every enemy planet |
 | **Energy** | The traits of your planets earn 40% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | The traits of your planets earn 40% more Food | Each person adds 13% to earnings, Strike and Health, not 10% | Each person adds 20% to earnings, Strike and Health |
+| **Food** | The traits of your planets earn 40% more Food | Each person adds 7% to earnings, Strike and Health, not 6% | Each person adds 10% to earnings, Strike and Health |
 | **Science** | The traits of your planets earn 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
 | **Prestige** | The traits of your planets earn 40% more Prestige | The traits of your planets earn 150% more Prestige on top | The traits of your planets earn 100% more Prestige on top of that |
 
@@ -237,19 +237,19 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
 | **Foundry** | The trait of this planet earns 25% more, on top of everything else | The trait of this planet earns 35% more, on top of everything else | The trait of this planet earns 45% more, on top of everything else |
-| **Great Foundry** | Its trait earns 40% more on top of everything else, and the planets beside it gain 20% of what their own traits earn | Its trait earns 55% more on top of everything else, and the planets beside it gain 30% of what their own traits earn | Its trait earns 75% more on top of everything else, and the planets beside it gain 40% of what their own traits earn |
+| **Great Foundry** | Its trait earns 40% more on top of everything else, and the planets beside it gain 20% of what their traits and people earn | Its trait earns 55% more on top of everything else, and the planets beside it gain 30% of what their traits and people earn | Its trait earns 75% more on top of everything else, and the planets beside it gain 40% of what their traits and people earn |
 | **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
 | **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
 | **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
 | **Great Observatory** | +12 Science a year | +16 Science a year | +21 Science a year |
-| **Arsenal** | +50% of its world's own Strike | +70% of its world's own Strike | +95% of its world's own Strike |
-| **Great Arsenal** | +95% of its world's own Strike, and it hits every enemy planet | +125% of its world's own Strike, and it hits every enemy planet | +165% of its world's own Strike, and it hits every enemy planet |
-| **Bastion** | +110% of its world's own Health | +150% of its world's own Health | +200% of its world's own Health |
-| **Great Bastion** | +225% of its world's own Health, and the planets beside it gain 30% of theirs | +300% of its world's own Health, and the planets beside it gain 40% of theirs | +400% of its world's own Health, and the planets beside it gain 55% of theirs |
+| **Arsenal** | +50% of the Strike its world and people have | +70% of the Strike its world and people have | +95% of the Strike its world and people have |
+| **Great Arsenal** | +95% of the Strike its world and people have, and it hits every enemy planet | +125% of the Strike its world and people have, and it hits every enemy planet | +165% of the Strike its world and people have, and it hits every enemy planet |
+| **Bastion** | +110% of the Health its world and people have | +150% of the Health its world and people have | +200% of the Health its world and people have |
+| **Great Bastion** | +225% of the Health its world and people have, and the planets beside it gain 30% of theirs | +300% of the Health its world and people have, and the planets beside it gain 40% of theirs | +400% of the Health its world and people have, and the planets beside it gain 55% of theirs |
 | **Relay** | The planets beside it lend it 22% of their Strike | The planets beside it lend it 30% of their Strike | The planets beside it lend it 40% of their Strike |
 | **Great Relay** | The planets beside it still lend it 22% of their Strike, and all your other planets 9% | The planets beside it still lend it 30% of their Strike, and all your other planets 12% | The planets beside it still lend it 40% of their Strike, and all your other planets 16% |
 
-- **A world's own Health and Strike** are what it has before people, traits and callings add to it. The Bastion's and the Arsenal's share goes into the same sum as all of these, so the more a planet has already, the less they change it; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
+- **A world's own Health and Strike** are what it has before traits, sets, buildings and callings add to it. These go into one sum, and its people then multiply that sum (Brian, 2026-12-31), so a Bastion is worth as much on a planet of twenty as on one of two; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
