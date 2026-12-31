@@ -442,9 +442,10 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 
 ## Card look test (`card-look.html`, 2026-12-30)
 - [x] Today's card and three layouts on six real moments, laptop and phone, with the table of measures
-- [ ] Brian scores the look of each layout, phone first
-- [ ] Kelly scores the look of each layout
-- [ ] Brian says which one, if any, is built into the game
+- [x] Brian says which one is built into the game: Two sides (2026-12-31)
+- [x] Two sides in `galaxy-4.html`: worlds on the map, your planets, a rival's planets
+- [ ] Brian and Kelly score the look of the new card in the game
+- [ ] Brian and Kelly read the 23 short Unique lines
 
 ## Lettering test of the open galaxy (`type-look.html`, 2026-12-31)
 - [x] Six sets of typefaces and four treatments of the lettering over the films, on the game's own screens, laptop and phone
