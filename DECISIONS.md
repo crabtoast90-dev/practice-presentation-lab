@@ -1465,7 +1465,7 @@ The same picture as a second take, a film of its own made from the same first pi
 
 So all three films of the legendary Aurelune and both films of Pyrrha have a twin on another world. The seventh spare clip, Scoria's "Open Rift" (`two-rift`), is a picture of its own.
 
-**Also found:** the sounds under the films are shared far more widely, 35 sounds for the 220 films (the most used under 29 of them); that was known and is noted in the handoff. Four films lie in the films' repository unused: `gate-2`, `light-2`, `varuna-1` (now Tourmaline's first) and `hibernia-2`, a second film made for Hibernia and never shown (glowing plants under ice), which the session of kickoff 52 is told to look at before it pays for a new one.
+**Also found:** the sounds under the films are shared far more widely, 35 sounds for the 220 films (the most used under 29 of them); that was known and is noted in the handoff. Four films lie in the films' repository unused: `gate-2`, `light-2`, `varuna-1` (now Tourmaline's first) and `hibernia-2`, a second film made for Hibernia and never shown (glowing plants under ice), which Brian was handed a note about for the session of kickoff 52, to look at before it pays for a new one.
 
 **Nothing is decided.** New films of their own for all ten would be a paid step of roughly $3 to $5 with the two cleared models, more with tries.
 
