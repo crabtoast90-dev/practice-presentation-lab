@@ -474,8 +474,10 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] A slow descent: fewer effects, every film alone before its words, more time for each trait
 - [x] Brian on the slow descent: "more in the direction I'm looking for", a little too slow, and no oomph at the rare and legendary moment (2026-12-31)
 - [x] The grand descent: the middle pace, music that climbs, light at the landing
-- [ ] Brian and Kelly score the look of the grand descent, sound on
-- [ ] Pictures a second on a real phone (`?debug`), above all the grand descent
+- [x] Brian on the grand descent: the common art a little too long, the way to the rare one a little too fast, the sound effects at the names too much (2026-12-31)
+- [x] Three quieter ways on one timetable: drum roll, swell, hush
+- [ ] Brian and Kelly pick one of the three, sound on, and score its look
+- [ ] Pictures a second on a real phone (`?debug`), above all the one that is picked
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
 
 ## Open galaxy 4, the elements reworked (Brian's kickoff 47, 2026-12-31)

@@ -214,6 +214,39 @@ def grand(el):
     return write(f'grand-{el}', parts, -15.5)
 
 
+# ---- 2d. Drum roll, swell, hush. One timetable, three ways to come to a name. Nothing strikes, nothing sounds like an effect: what happens at a name is music, and the name is only a little louder than the way to it.
+def rolling(p, t, dur, c, key, k, g, size):   # soft mallets on one low drum, from almost nothing
+    f = M.hz(k.low(c, key)); f *= 2 ** np.ceil(np.log2(50 / f)); x = 0; i = 0
+    while x < dur - .03: q = x / dur; p.put(t + x, drum(f * (1 + .012 * (i % 2)), .55, .1), g - 27 + (15 + 2 * size) * q ** 1.25, .16 * (-1) ** i, .45); x += .085 + .006 * np.sin(i * 1.7); i += 1
+def rise(p, t, dur, c, key, k, g, size, a=1.3):   # strings and voices that open towards the name and hold a little past it
+    low = k.low(c, key); chordpad(p, t, [low - 12, low], dur + .1, 'warm', g - 6, 1, .5, .15, a * .7); chordpad(p, t, k.chord(c, key, 50, 5), dur + .1, 'strings', g - 10, .8, .5, .6, a); chordpad(p, t + dur * .25, k.chord(c, key, 58, 4), dur * .75 + .1, 'ah', g - 14 + size, .8, .6, .75, a); chordpad(p, t + dur * .4, k.chord(c, key, 70, 3), dur * .6 + .1, 'high', g - 17, .8, .6, .8, a)
+def opened(p, t, c, key, k, g, size, a, dur=3.2):   # the chord a name stands in: a is how slowly it comes
+    low = k.low(c, key); chordpad(p, t, [low - 12, low], dur, 'warm', g - 4, a, 1.8, .15); chordpad(p, t, k.chord(c, key, 50, 5), dur, 'strings', g - 9, a, 1.8, .6); chordpad(p, t, k.chord(c, key, 62, 3), dur, 'ah', g - 14 + 2 * size, a * 1.3, 1.8, .75); chordpad(p, t, k.chord(c, key, 72, 3), dur, 'high', g - 18, a * 1.5, 1.8, .8)
+    if size > 1: chordpad(p, t, k.chord(c, key, 45, 4), dur + .8, 'organ', g - 15, a * 1.5, 2, .6); chordpad(p, t, [low, low + 7], dur + .4, 'brass', g - 15, a * 2 + .2, 2, .6)
+    [p.put(t + a * .5 + i * (.11 if size > 1 else .14), harp(m, 3, .45), g - 13, i / 9 - .5, .7) for i, m in enumerate(k.chord(c, key, 50, 9 if size > 1 else 6))]
+def soft(kind):
+    def make(el):
+        k = Key(el); I, H, E = k.P['intro'], k.P['hits'], k.P['end']; key = {'heat': 2, 'cold': 3, 'water': 2, 'light': 5, 'shadow': 3}[el]; V, W = ('strings', 12, -12), ('ah', 0, -9); parts = {}
+        def towards(p, t, dur, c, ky, size, g):   # t + dur is the moment of the name
+            if kind == 'roll': rolling(p, t + dur * .12, dur * .88, 0, ky, k, g, size); rise(p, t, dur, c, ky, k, g - 5, size)
+            if kind == 'swell': rise(p, t, dur, c, ky, k, g - .5, size); [p.put(t + dur * (.45 + .55 * i / 12), harp(m, 2.4, .4), g - 20 + 6 * i / 12, i / 12 - .5, .7) for i, m in enumerate(k.chord(c, ky, 45, 12))]
+            if kind == 'hush': chordpad(p, t, [k.low(c, ky)], dur * .5, 'warm', g - 9, .6, 1.2, .3); chordpad(p, t, k.chord(c, ky, 72, 2), dur * .55, 'high', g - 16, .8, 1.1, .85); [p.put(t + dur - x, drum(50, 1.6, .08), g - 9 - y, 0, .6) for x, y in ((2.1, 0), (1.2, 3))]
+        def named(p, t, ky, size):
+            g = -1 + 1.5 * (size > 1)
+            if kind == 'roll': p.put(t, drum(48, 2.4, .1), g - 9, 0, .5); opened(p, t, 0, ky, k, g, size, .22)
+            if kind == 'swell': opened(p, t - .1, 0, ky, k, g, size, .35)
+            if kind == 'hush': p.put(t, bell(k.chord(0, ky, 69, 1)[0], 5), g - 15, 0, .9); opened(p, t + .9, 0, ky, k, g - .5, size, 1.3)
+        # b: 7.2 to 16.8. The first name at once, away at 2.4, the second place fills the screen at 6.0.
+        p = Part(9.6, .8); bed(p, 0, 2.6, 0, 0, k, -3, .25); quietly(p, 0, 0, 0, k, -3); travel(p, 2.4, 3.6, I[3], 0, k, -4); bloom(p, 4.6, 2.4 if kind != 'hush' else 3, H[0], 0, k, -4); sing(p, 6.0, 0, H[0], 0, k, -6, 0, V); towards(p, 6.2, 3.4, I[3], 0, 1, -1 if kind == 'hush' else 4.5); parts['b'] = p
+        def rare(p): named(p, 0, 0, 1); bed(p, 2.4, 2.2, E[1], 0, k, -5, .8)   # the same for a rare and a legendary world until the camera leaves again
+        p = Part(12, 5); rare(p); ripple(p, 2.4, 2.4, E[1], 0, k, -5); bed(p, 4.8, 2.6, E[2], 0, k, -5, .6); ripple(p, 4.8, 2.4, E[2], 0, k, -6); bed(p, 7.2, 4, 0, 0, k, -5, .6, 2.6); quietly(p, 7.2, 0, 0, k, -6); parts['r'] = p
+        # l: 16.8 on. Away at 3.6, night, the third place at 7.2, its name at 12.
+        p = Part(24, 5); rare(p); travel(p, 3.6, 3.8, E[1], key, k, -4); bloom(p, 5.6, 3.2, 0, key, k, -3, True); sing(p, 7.2, 0, 0, key, k, -5, 0, V); towards(p, 7.7, 4.3, I[3], key, 2, .5 if kind == 'hush' else 4); named(p, 12, key, 2)
+        sing(p, 14.4, 1, E[1], key, k, -2, 0, W); bed(p, 14.4, 2.6, E[1], key, k, -2, .7); ripple(p, 14.4, 2.4, E[1], key, k, -3); bed(p, 16.8, 2.6, E[2], key, k, -3, .6); ripple(p, 16.8, 2.4, E[2], key, k, -4); bed(p, 19.2, 4.4, 0, key, k, -4, .6, 3); quietly(p, 19.2, 0, key, k, -4); parts['l'] = p
+        return write(f'{kind}-{el}', parts, -17.5)
+    return make
+
+
 # ---- 3. The rule speaks. Here only the harmony; the landings are single sounds (below), chosen by what a trait does and tuned to the world's key by the page.
 def rule(el):
     k = Key(el); I, H, E = k.P['intro'], k.P['hits'], k.P['end']; key = {'heat': 2, 'cold': 3, 'water': 2, 'light': 5, 'shadow': 3}[el]; parts = {}
@@ -251,10 +284,10 @@ def write(name, parts, level=-15.5):
 
 def job(name):
     if name in SINGLES: return single(name)
-    kind, el = name.split('-'); M.rng = np.random.default_rng(zlib.crc32(name.encode())); M.TABLE.clear(); return dict(grand=grand, calm=calm, element=element, descent=descent, rule=rule)[kind](el)
+    kind, el = name.split('-'); M.rng = np.random.default_rng(zlib.crc32(name.encode())); M.TABLE.clear(); return dict(roll=soft('roll'), swell=soft('swell'), hush=soft('hush'), grand=grand, calm=calm, element=element, descent=descent, rule=rule)[kind](el)
 
 
 if __name__ == '__main__':
-    A = sys.argv[1:]; todo = [j for j in [f'{k}-{e}' for e in ELS for k in ('grand', 'calm', 'element', 'descent', 'rule')] + SINGLES if not A or any(a in j for a in A)]
+    A = sys.argv[1:]; todo = [j for j in [f'{k}-{e}' for e in ELS for k in ('roll', 'swell', 'hush', 'grand', 'calm', 'element', 'descent', 'rule')] + SINGLES if not A or any(a in j for a in A)]
     with Pool(4) as p:
         for r in p.imap_unordered(job, todo): print(*r, flush=True)
