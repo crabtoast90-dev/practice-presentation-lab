@@ -1620,6 +1620,10 @@ Brian, after the game of 2026-12-31 was read: "Also, great clarity on the hearts
 
 **Open, his to say:** whether the other half of the rule stays, that every planet is at home on every ring. He did not mention it.
 
+**Gemina already does this** *(Claude, from the rules)*: its Unique, The Twin, adds one to the count of every set you have a planet for. With this change the set part of the Heart's rule and Gemina's rule are the same, and a system with both would count two more.
+
+**The wording today:** since rules 17 (kickoff 51) the Heart's line says "every set is one step ahead: one planet of a kind counts as two, two as four, four as six". The game he played (rules 15) still said "each pair or four of a kind counts for more".
+
 **To hold beside it:** the Heart's holder won 74% on Standard and 68% on Large on the night of 2026-12-31 (rules 15, computer players), against his target of about 80%. That was still with its speed, which rules 17 took away.
 
 ## Two heroes, the co-op version (2026-12-25)
