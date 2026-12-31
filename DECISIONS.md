@@ -1509,3 +1509,17 @@ Page `card-look.html`. Question: can a world's card answer "what is it", "should
 - A change of nothing is a grey 0 without what it stays at: the top bar already says that *(my call)*. What a number becomes is written out up to 9,999, so that the sum can be followed *(my call)*.
 - What the Unique alone is worth to you now is new and stands under How it adds up *(my call)*.
 - Smallest type 14 instead of 12. No first view scrolls: a card that needs more room goes over the rings, as today's does *(my call)*.
+
+## Lettering test (Brian's kickoff, 2026-12-30)
+Page `type-look.html`. Question: which typefaces, and which treatment of the lettering over the films, should the open galaxy ship with? Scores of Brian and Kelly: awaited.
+- Six sets on the game's own screens: 1 Marcellus with Figtree (today), 2 Newsreader with Source Sans 3, 3 Jost alone, 4 Chakra Petch with IBM Plex Sans, 5 Cinzel with Nunito Sans, 6 Unbounded with Onest. All SIL Open Font License 1.1. *(my call)*
+- Over the films: A today, B Clean edge (no smudge, the film darkens evenly downwards, a thin sharp edge, a heavier name, the rule in white), C Title card (the whole film steps back, a larger name), D Lit by the world (B, with the name shaded into the colour of its rarity). *(my call)*
+- **Pick of this session: set 2 with B; D for legendary worlds only, if liked.** *(my call, theirs to decide)*
+- **Why today's looks "blocky and low focus"** (Brian): the letters are drawn sharp; what surrounds them is not.
+  - Marcellus has one light weight with strokes of nearly one thickness and blunt ends, so large it gives the eye no fine, sharp edge. Above it stands a filled yellow box, below it a heavy yellow rule: three blocks.
+  - Each letter carries shadows 14 and 22 points wide over a dark smudge, a fog round every edge. On the brightest film (Perenna) the name stands out from its brightest surroundings only 3.0 to 1 on a phone and 3.4 on a laptop; with B 8.2 and 6.2. The rule: 5.8 and 7.9; with B 11.2 and 12.2.
+  - The films are 1280 by 720 and are enlarged on most laptops, so the picture behind is soft too. No lettering cures that.
+  - Plain faults: the game uses bold but never loads it (it comes out as semi-bold); Marcellus's zero is as round as its capital O ("Year 4O"); Figtree's figures differ in width by up to 23% of the letter size and the even ones are rarely switched on, so columns do not line up and counting numbers shake; apostrophes are typewriter marks.
+- What no longer fits on a phone, forty years into a game: sets 2 and 4 nothing; 3 cuts "59 people", "272/660" and "Granary 2", and the longest card runs a line longer than today; 5 and 6 cut "59 people" by 2 points. The smallest numbers stand at 11 points in all.
+- The game's page itself runs in a frame, so what is shown is the game and not a copy. The films are stills of themselves. *(my call)*
+- Nothing in `src/galaxy4/` changed; rules number 10 stays.

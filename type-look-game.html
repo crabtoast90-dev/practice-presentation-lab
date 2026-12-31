@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open galaxy: the game's own page, for the lettering test</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="./src/planets/style.css">
+<link rel="stylesheet" href="./src/galaxy4/style.css">
+<style>body:not(.set) > * { visibility: hidden; } #debug { display: none !important; }</style>
+<script>
+// The game itself runs in this page, as in fight-look-today.html. It must never touch a game that is kept on this device: it gets a memory of its own, which is gone when the page closes. Its films are not fetched: the lettering is looked at over the stills.
+(() => { const m = new Map(), s = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } }; for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { value: s, configurable: true }); Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); window.__walled = m; const f = window.fetch; window.fetch = (u, ...a) => (/\.mp4($|\?)/.test(String(u?.url ?? u)) ? Promise.reject(new Error('no films here')) : f.call(window, u, ...a)); })();
+</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<canvas id="chart"></canvas>
+<div id="ui"></div>
+<script type="module" src="./src/galaxy4/main.js"></script>
+<script type="module" src="./src/type-look/game.js"></script>
+</body>
+</html>

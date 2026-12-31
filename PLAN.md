@@ -445,3 +445,7 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [ ] Brian scores the look of each layout, phone first
 - [ ] Kelly scores the look of each layout
 - [ ] Brian says which one, if any, is built into the game
+
+## Lettering test of the open galaxy (`type-look.html`, 2026-12-31)
+- [x] Six sets of typefaces and four treatments of the lettering over the films, on the game's own screens, laptop and phone
+- [ ] Brian and Kelly each give a look score for each set, and name the treatment they like
