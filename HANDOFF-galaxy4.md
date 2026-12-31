@@ -1,5 +1,13 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Rivals go after legendary worlds (kickoff 59, 2026-12-31, rules number 25)
+Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
+- **Where:** three switches, `NEWER` in `brain.js` (Tough and Fierce; Calm is untouched): `look` (probes fly into the dark: last argument of `scout` in `game.js`), `claim` (`keenOn` in `wits.js`), `mend` (a goal whose guards somebody else beat). Number `WITS.claim`. A fourth, saving longer for a legendary world, was tried and is not in the game.
+- **The rivals before:** `?rivals=before`, or `RIVALS=before` in front of a script. `RIVALS=before node scripts/galaxy4-same.mjs --old=<copy of rules 24>` finds no difference, both maps. A kept game goes on with the rivals it began with (`begin` in `main.js`).
+- **Measuring:** `scripts/galaxy4-legends.mjs`: whole games before and after, `--why --reasons` the table of reasons, `--duel=look+claim` two rivals with some of the rules against three without. About twelve games a minute on four cores.
+- **Check:** `--part=minds`. The longest single thoughts are as long as before (99.9% under 40 ms, the longest about 100, two Large games in Node); all thinking together takes a quarter more.
+- **Failing on main before this session, not touched:** one line of `--part=cross` on the laptop (in Brian's game of 2026-12-28 no chase of more than eight years).
+
 ## The Heart's reveal waits for its gate, and no moon where it does nothing (kickoff 60, 2026-12-31, rules number 23)
 - **Page only:** `met`, `sealed`, `prospects` in `main.js`. `stats.heart` is `'waits'` from the moment you know the world until its reveal begins, then `'shown'`; missing in a game kept from before, which counts as seen. The news `gateOpen` carries `run`: a question that needs no answer but does something (`nextAsk`). Questions now wait while the map goes quiet before a reveal (`beam`) and during the ceremony (`crown`).
 - **In the rules:** `takesMoon(world, moon)` in `game.js`: not of an element the world has itself, so none on Cynosure (asked by `arrival`, `setMoon`, `unpack` and the page), the news `moonOff`.

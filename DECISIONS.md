@@ -2369,3 +2369,14 @@ Brian's words and the design room's calls stand under "The Heart: its reveal wai
 - **Every other world the same.** Brian, during the session: "In addition to the Cynoshare case, we should also kick off any moon that overlaps with the planet that already has that moon type." A moon of an element the new planet has itself comes back to you; any other still moves to it. By the same thought it cannot be hung on such a planet by hand, and the page does not offer it; if all your planets have its element, the page says that it stays with you. *(the last two my call)*
 - **A game kept from before** with a moon on Cynosure, or on any planet of its own element, gets the moon back as a spare one. *(my call)*
 - **The number of the rules** did not go up by itself: none of the three fixed games behind it has Cynosure replace a planet with a moon. That case is now part of what the number is made from. *(my call)*
+
+## Rivals go after legendary worlds (kickoff 59, 2026-12-31, rules number 25)
+Brian: "Playing on Fierce, I feel like the computer is not contesting me enough on legendary planets." Tables, each change alone and all together: `RIVALS-answers.md`, part 9.
+- **Why they left them lying:** in 63 of 100 years a rival had never seen any of the legendary worlds lying there. Its probes only flew to lights its system had already seen; yours explore. Brian had already decided that all probes explore alike (2026-12-31); for the rivals it was not true.
+- **Changed, for Tough and Fierce:** their probes fly into the dark; a legendary world counts double when they choose where to go and what to save for; and they no longer forget where they are going when somebody else beats the guards there. Calm, prices, guards, the map, clues and strong raiders are as they were.
+- **Result, 160 games:** in year 50 the four hold 3.7 to 4.2 legendary worlds together, 2.5 to 3.0 before. A strong first player wins 25% against Fierce, 48% before.
+- Double, and not more or less, for a legendary world: the first number tried, not tuned further. *(my call)*
+- Saving up to 14 years for one was tried and left out: it brought nothing and cost Strength. *(my call)*
+- The repair stays although it moves no number. *(my call)*
+- `?rivals=before` plays the rivals of the day before; a kept game goes on with the rivals it began with. *(my call)*
+- Fierce got harder with this, and its bonuses were left alone: that is Brian's to say. *(my call)*

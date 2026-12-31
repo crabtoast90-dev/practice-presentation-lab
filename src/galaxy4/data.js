@@ -113,6 +113,7 @@ export const WITS = {
   comet: 12,   // what a comet brings at once counts for a rival like the same amount spread over so many years
   bill: 1,   // a world taken while it saves for a better one has to bring at least this share of what that one brings for each Energy, counting what it adds to that one's price
   mid: 20, from: 10, save: 8, legendary: [2, 1.5], rare: [1.2, .9], few: .12, hold: .6,   // no sitting on commons: from which year; years it is ready to save for such a world; what a legendary and a rare one count at least, if they fit and if they do not; how much of everything a swap of a common may cost; how much less another common counts
+  claim: 2,   // how many times as much a legendary world counts when a rival chooses where to go and what to save for (2026-12-31, rule claim in wits.js; saving longer for one was tried and brought nothing)
   up: 1.1, pull: .5, lose: .15,                    // the swap rule: least gain in Strength, how much it counts, and how much of everything else it may cost
   early: 20, ahead: 10, prestige: .3,              // the early game: until when, how many years ahead it judges, and what Prestige counts
   late: 66, end: 15, war: 1.3, arm: 1.15, dare: .05, far: 200, rest: .45, give: .3,   // late: combat first, and the last years; how much more strength counts; least gain for rebuilding; margin of a fight worth starting; how far it goes for one; how whole it has to be; how much of everything else a stronger planet may cost by then

@@ -496,6 +496,13 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [ ] Brian plays a game with it and gives a fun score
 - [ ] Brian decides: four Fire passes on more instead of burning harder; the freeze; a legendary rule for Light and Water
 
+## Open galaxy 4, rivals go after legendary worlds (Brian's kickoff 59, 2026-12-31)
+- [x] Why they left them lying: a table of reasons, automatic games and Brian's own
+- [x] Tough and Fierce think differently, each change measured alone; today's rivals behind `?rivals=before`
+- [x] Before and after in 160 whole games on both maps
+- [ ] Brian plays a game on Fierce and says whether he is contested enough
+- [ ] Brian decides: is Fierce too hard now, and should its bonuses come down
+
 ## End screen look test of the open galaxy (2026-12-31)
 Page `end-look.html`. Question: which look makes the end of the game read like a game, with the same content, as a page?
 - [x] Today's screen and three new ones on five endings, laptop and phone; every number compared with today's screen by the check

@@ -221,3 +221,88 @@ Brian: "It shouldn't be a free win to stay X distance away. Trying to avoid comb
 - **Sure:** long chases happen now, mostly on Large. **Chance:** everything from the leader's wins down. On Large the long chases that end in a fight are only just beyond chance.
 - **Most long chases do not end in their fight** (3 of 17 on Standard, 8 of 30 on Large). Most often the prey goes dark after a fight with somebody else, or the chaser is beaten on the way.
 - **Still safe:** somebody 10 to 12 years away from about year 78 on, because a chase can no longer arrive.
+
+## 9. They go after legendary worlds *(2026-12-31)*
+
+Brian: "Playing on Fierce, I feel like the computer is not contesting me enough on legendary planets. I am very frequently getting 2 legendaries when all the other enemies in the game, 4 enemies, might have 1 or 2 combined."
+
+**Why a rival left them lying.** 80 automatic games against Fierce with the rivals as they were, on the rules of today otherwise (number 25; 20 maps of each size, with an automatic and with a strong first player), every rival asked once a year from year 5 to 49 about every legendary world lying on the map: 13,824 rival-years in which one lay there and that rival took none. Where several lay there, the one it came closest to having counts. (`node scripts/galaxy4-legends.mjs --why --table --reasons`; 48 games on rules number 20 said the same: 63.4% never seen.)
+
+| Why | All, before | Standard, automatic | Standard, strong | Large, automatic | Large, strong | **All, with the new rules** |
+|---|---|---|---|---|---|---|
+| **Had never seen it** | **62.8%** | 65.9% | 61.4% | 61.2% | 62.9% | **26.7%** |
+| Had only seen a light, not what it is | 10.1% | 8.8% | 8.5% | 11.3% | 11.8% | 12.0% |
+| On its way there, or saving for it | 9.8% | 9.3% | 8.6% | 11.8% | 9.7% | **25.6%** |
+| Could not pay by the time it would arrive | 5.0% | 4.8% | 5.7% | 5.3% | 4.3% | 8.2% |
+| Busy with another world or place | 3.3% | 2.7% | 4.2% | 3.6% | 2.7% | 3.5% |
+| The guards were too strong | 3.2% | 2.9% | 3.8% | 2.6% | 3.5% | 7.8% |
+| A system it would lose to stood there or was heading there | 2.6% | 2.2% | 2.7% | 2.5% | 3.1% | 11.4% |
+| Hunting somebody | 1.4% | 1.5% | 2.9% | 0.4% | 1.0% | 0.9% |
+| More than eight years away | 1.2% | 1.5% | 1.7% | 0.9% | 0.6% | 3.5% |
+| Healing, or its planets dark | 0.4% | 0.3% | 0.6% | 0.3% | 0.4% | 0.3% |
+| Busy with the Heart, or nothing to gain by it | 0.1% | 0.0% | 0.1% | 0.1% | 0.1% | 0.1% |
+| Marked down because it does not fit its build | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+**In the played games** (`hero/galaxy4/logs/`, each rebuilt on the rules of its own number): 16 times Brian or Kelly took a first or second legendary world, with four rivals each time. Of those 64, 45 had never seen that world, 8 had seen a light, 11 knew it. 28 of the 64 knew of no legendary world anywhere. Of the 11, four could not have paid on arriving, and most were on their way to a rare world.
+
+**The faults:**
+1. A rival's two probes never flew into the dark. They went only to lights its own system had already seen, and waited when there were none. The player's probes explore. In year 30 a rival knew 13% of the legendary worlds lying there, the first player 78%; with the new rules a rival knows 46%.
+2. A legendary world was worth no more to it than its sums said, so the nearest rare world won, and taking that made the legendary one dearer.
+3. It saved for a world only when its rings were full or crowded with common worlds, and never longer than a few years.
+4. A repair: when somebody else had beaten the guards of the world it was flying to, it forgot where it was going at every thought.
+
+**The rules tried, each a switch:**
+- **look:** its probes fly into the dark, as yours do. (Brian's "one kind of probe" of the same day already said so; for the rivals it was not true.)
+- **claim:** a legendary world counts double when it chooses where to go and what to save for, and a rare one no longer goes first if that makes the legendary one dearer.
+- **save:** it may save up to 14 years for a legendary world, at any time, and wait beside it up to nine years.
+- **mend:** the repair of fault 4.
+
+**What each was worth alone:** two rivals with the rule against three without it in one game, all paid alike, maps on which nothing had been tried (rules number 21, half Standard and half Large). Even is 40% of the wins. "More legendary worlds" is what a rival with the rule holds more than one without it; in brackets how far chance alone can move it.
+
+| Rule | Games | Wins (chance) | More legendary worlds, year 30 | year 50 | year 60 | Prestige at the end, with and without |
+|---|---|---|---|---|---|---|
+| **look** | 50 | 40% (14) | **+0.34 (0.15)** | **+0.44 (0.24)** | **+0.44 (0.27)** | 17,520 and 16,781 |
+| **claim** | 50 | 38% (14) | **+0.15 (0.14)** | +0.17 (0.22) | +0.17 (0.22) | 19,086 and 18,637 |
+| save | 50 | 46% (14) | +0.02 (0.14) | +0.02 (0.21) | -0.02 (0.23) | 17,988 and 18,908 |
+| **mend** | 50 | 44% (14) | +0.02 (0.13) | +0.08 (0.22) | +0.03 (0.23) | 18,705 and 19,158 |
+| All four | 100 | 47% (10) | +0.23 (0.10) | +0.49 (0.16) | +0.48 (0.16) | 18,495 and 17,630 |
+| **look, claim and mend, in the game** | 100 | 45% (10) | **+0.25 (0.12)** | **+0.45 (0.16)** | **+0.46 (0.17)** | 18,971 and 18,189 |
+
+- **Seeing is what counts.** The probes bring nearly all of it. With them a rival holds about twice as many legendary worlds in year 30.
+- **save is not in the game.** It brought no legendary world alone, none beside the others, and with it a rival was weaker in year 60 (about a third less Strength, just beyond chance).
+- **mend brings nothing that can be measured** and stays because it repairs a plain fault *(my call)*.
+- **None makes a rival a better or a worse player** as far as these games can tell: wins, Prestige and Strength at the end are all within chance.
+
+**Before and after, in whole games against Fierce** (rules number 25, only the switch changed, 20 maps for each column nothing had been tried on, 160 games; in brackets how far chance alone can move the difference; * more than that):
+
+| | Standard, automatic: before, after | Standard, strong | Large, automatic | Large, strong |
+|---|---|---|---|---|
+| Four rivals together, year 30 | 1.55, **2.45** (0.48) * | 1.25, **2.15** (0.60) * | 1.15, **2.10** (0.47) * | 1.30, **1.90** (0.42) * |
+| year 40 | 2.45, **3.40** (0.51) * | 2.10, **3.35** (0.65) * | 2.40, **3.25** (0.55) * | 2.35, **3.45** (0.48) * |
+| year 50 | 2.85, **3.80** (0.42) * | 2.50, **3.90** (0.59) * | 2.80, **3.65** (0.71) * | 3.00, **4.20** (0.54) * |
+| year 60 | 3.15, **4.25** (0.41) * | 3.05, **4.30** (0.66) * | 3.95, 4.50 (0.69) | 4.25, 4.70 (0.66) |
+| First player, year 30 | 0.60, 0.60 | 0.40, 0.40 | 0.50, 0.65 | 0.55, 0.55 |
+| year 40 | 1.15, 0.95 | 0.55, 0.55 | 1.00, 1.05 | 0.65, 0.55 |
+| year 50 | 1.30, 1.05 | 0.70, 0.60 | 1.30, 1.25 | 0.75, 0.55 |
+| year 60 | 1.50, 1.10 | 0.80, 0.80 | 1.50, 1.45 | 0.95, 0.80 |
+| Rivals of the four with none in year 50 | 1.60, 1.30 (0.36) | 1.80, 1.45 (0.53) | 1.95, 1.55 (0.64) | 1.85, 1.45 (0.44) |
+| Early ones taken by year 50 (6 on Standard, 10 on Large) | 4.1, **4.9** (0.5) * | 3.3, **4.5** (0.5) * | 4.2, **4.9** (0.5) * | 3.7, **4.8** (0.6) * |
+| The first six fall in year | 22, 27, 33, 43, 58, 77; now 19, 24, 28, 34, 41, 68 | 24, 31, 39, 56, 77, 87; now 18, 24, 30, 38, 52, 73 | 24, 30, 34, 41, 55, 62; now 20, 25, 29, 35, 43, 59 | 22, 29, 38, 48, 56, 66; now 19, 25, 31, 36, 45, 59 |
+| One the first player knows is still left by the rivals 5, 10, 15 years later | 92, 86, 72%; now 85, 68, 60% | 95, 89, 83%; now 86, 73, 63% | 94, 87, 83%; now 93, 87, 66% | 98, 94, 89%; now 90, 81, 72% |
+| Strength of a rival, year 50 | 568, 646 (190) | 519, 565 (129) | 709, 700 (138) | 696, 757 (180) |
+| Strength of a rival at the end, tens to the power of | 2.86, 3.04 (0.39) | 3.00, 2.94 (0.54) | 3.21, 3.11 (0.39) | 3.13, 3.35 (0.38) |
+| Prestige of a rival at the end | 18,174, 18,281 | 28,358, 27,961 | 21,413, 21,448 | 29,100, 30,532 |
+| The first player wins | 20%, 0% (18) * | 45%, 15% (29) * | 20%, 10% (25) | 50%, 35% (22) |
+| The leader of year 60 wins (target about 50%) | 30%, 35% (31) | 45%, 25% (31) | 15%, 55% (27) * | 45%, 45% (25) |
+
+- **Sure:** the four rivals hold about one legendary world more between them from year 30 on (years 30 to 50 in every column), and one more of the early ones is gone by year 50. The fourth to fall goes 6 to 18 years sooner, the fifth 11 to 25.
+- **Fierce is harder:** the strong first player wins 25% of its 40 games, 48% before. The automatic one thinks as the rivals did before; it wins 5%, 20% before.
+- **Not changed:** what the first player holds in year 30 to 50, and how strong and rich in Prestige a rival is.
+- **The leader of year 60** wins 40% of all 80 games, 34% before: chance. Single columns jump about.
+- A year in the row of falls is a mean in which a world never taken counts as year 90.
+
+**What is left is not thinking but rules** (numbers from the same 80 games with the new rules; nothing changed):
+- **A system it would lose to is there (11%, the largest).** A rival keeps away from any system that would beat it, by the rule of 2026-12-28.
+- **Price.** In years 5 to 19 a rival cannot pay in 16% of the years. In year 15 the ones it knows cost about 270 and it has 110 and earns 24 a year; in year 30 385, 280 and 74.
+- **Guards.** They stop it in 15% of the years 5 to 19 and in 3 to 4% afterwards. About four of five it knows are still guarded in year 20, and it would lose to about a quarter of those.
+- **What only you get.** Beacons, clues and rumours tell only the player where a legendary world lies.

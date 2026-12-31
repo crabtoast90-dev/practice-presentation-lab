@@ -28,7 +28,7 @@ Rules of the current game (`galaxy-4.html`, rules number 24, 2026-12-31, with th
 | 11 | In year 48 Tough and Fierce rivals draw whether they go for the Heart, and again every 4 years; if nobody would, the strongest goes | 95% if clearly strongest (one and a half times the next), 55% if close, 20% if weaker | No | A weighted chance: Brian. The numbers: session; two other sets lie in `RIVALS-answers.md` and were never chosen between. They played alike | Tilts | Fine |
 | 12 | From year 66 Fierce puts fighting first: rebuilds for it, takes closer fights, goes in half hurt | Strength counts 1.3 times; fights from 45% Health, before 85% | No | The rule Brian, 2026-12-26; the numbers a session | Tilts | Fine, as long as being hurt counts in its chance to win (checked: it does) |
 
-Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rivals fly two probes that explore by themselves, as you do (Brian, 2026-12-31), and get nothing from beacons or rumours; those only ever help you (no record). Rivals keep out of the way of systems and raiders they would lose to (session, 2026-12-28; told in part).
+Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rivals fly two probes that explore by themselves, as you do (Brian, 2026-12-31; until rules number 25 theirs only went to lights they had already seen), and get nothing from beacons or rumours; those only ever help you (no record). Tough and Fierce count a legendary world double when they choose where to go and what to save for (session, 2026-12-31). Rivals keep out of the way of systems and raiders they would lose to (session, 2026-12-28; told in part).
 
 ## Fights
 
