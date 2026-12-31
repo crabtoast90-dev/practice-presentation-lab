@@ -1578,6 +1578,22 @@ Brian, on the six areas named to him: "I think the end should be a page, not a r
 
 **Order:** kickoff 57, a look test on a page of its own (`end-look.html`), today's screen beside three new ones on real endings from his and Kelly's logs; `prototypes/2026-12-31-open-galaxy-end-screen-look-test/` in the studio repository. A sitting, about three hours, $0.
 
+### Brian's game of 2026-12-31 (Large, Fierce, first): the Heart made most of his Strength (2026-12-31, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st.txt`, rules 15, laptop): "Here's the log of the game I just finished. Let me know what other information you need or permissions to get set up." He named nothing he had noticed. It is the game of his words in "Systems fly faster as the game goes on, from year 50" above *(Claude, from the log: the Heart, then nine years to a legendary world at the edge, then one fight)*.
+
+Everything below is Claude's, rebuilt on the game at rules 15. His four fights with rivals replay to the same winner and the same tenth of a second.
+
+- **How it ended:** Brian 30,662, The Cael 23,832, The Vanth 18,283, The Orrery 15,895, The Ninefold 14,551. He led in year 60 (7,279 against 5,537) and was never passed after it. 7,712 came from four won fights, 875 from comets, 56 from raiders, the rest (about 22,000) from his planets, capital and technologies.
+- **The flight he described:** he left the Heart in year 66.8 and reached Nereid in year 76.3, with a short turn toward a comet on the way: 9.5 years. He then chased The Vanth for 12.0 years, as the page had forecast; at that moment The Cael was 7.3 years away, The Orrery 8.9. Between year 61.2 and 88.3 he had no fight with a rival, and none came for him. In that time The Cael won three and took 7,822 Prestige.
+- **The Heart:** Strength 3,978 before it and 10,528 after, in the same moment. In year 88 he stood at 25,791; with its ring empty 4,215; with Maren (the common world it replaced, 28 people, Great Bastion) in its place 5,271. In both cases The Cael (4,695) beats him, and with the Heart he beats The Cael with all six planets lit. Prestige a year from planets and capital: 855 with it, 628 with Maren. Its speed, which kickoff 51 takes out, has no part in these numbers: they come from its rule that every set counts one step higher, and from its own strikes.
+- **What its card does not say:** "each pair or four of a kind counts for more". In the rules a pair counts as four, four as six, and also a single planet as a pair.
+- **Smaller jumps:** the technology Ambush (3,719 with it, 2,622 without, year 59.6); a light moon on Calypso, his fourth Light planet (2,409 to 3,719). Making two Relays Great cost 476 Energy and gave 6% (3,521 to 3,719).
+- **The Bastion's line on this game:** on Cynosure "three times as much Health" gave 44% more, "five times" when Great 89% more; on Maren "2.1 times" gave 42%, "3.25 times" 87%. Mended since by kickoff 55; no fight hung on it.
+- **The Health rule** multiplied Health by 1, 3, 9 and 63 in his four fights. Played again at 1, 3, 10, 30 and 100 he wins every one: here it only set the length. Without it the last would have taken 0.8 seconds.
+- **Strong raiders:** all five came (years 50 to 66). The Cael beat one in year 76.6, The Ninefold one in 77.1, Brian one in 89.9, with a tenth of a year left to use the world behind it. Two were never fought.
+- **Energy left:** The Ninefold 28,205, which counts for nothing since rules 15.
+- **The last fight did not decide the game:** without it he has 25,840, The Cael 23,832, The Vanth about 23,100 and whatever its planets would have earned in the last two years.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
