@@ -2187,3 +2187,11 @@ Brian, after seeing `end-look.html`: "I think your system and your worlds both l
 - The line under the log button, and the first name it asks for once, come up in a small box when the button is pressed. *(my call)*
 - Your Strength on it is always the measured one; the page before could show the quick estimate. *(my call)*
 - A game that ends without planets or finds has a sentence in their place. *(my call)*
+
+### No world is named after something it lacks (2026-12-31, rules number 19)
+Brian on the list of kickoff 52: "I'd like us to take a pass at fixing all of these ones that you listed that promise something they lack." He was given a suggestion for each and said "Build all 16".
+- **Other traits, because the film shows it:** Aurelune's Breathing Tide fights as Water and Light (13, as Celestine's); Tarantelle's Dancing Lights as Light and Shadow (11, and 50% beside a Light planet instead of 60%); Coralie's Bright Shallows is Water and strikes 50% harder beside a Light planet; Damson's Night Orchards earns 4 Food, not Science; Dewlight's Soft Morning 5 Food, not 4.5 Energy.
+- **Other words:** Vigil "Polar crown world", Candela "Candle lily world" with Candle Lilies, Solenne "Giant sun world", Auric "Golden plain world", Kelda "Iceberg world", Floe "Ice plate world", Lumen "Deep swell world", Hollowell "Cave garden world", Mirador's trait The Sky Mirror, Aubade "First sun world", Embry "Ember plain world".
+- **Solfa stays as it is** (he said it could): no common world has two elements, and as a rare one it would repeat Cascada.
+- What it costs: Light with Energy, already the scarcest pair, goes from 6 worlds to 5.
+- The older games keep their words and traits *(my call)*. The two fight look tests keep the Aurelune they were scored with (`src/fight-look/rules-then.js`) *(my call)*.

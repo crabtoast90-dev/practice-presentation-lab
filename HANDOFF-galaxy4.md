@@ -32,7 +32,7 @@ No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.
 - **Where:** its line in `worlds.js` (under the thirty-five of the fourth galaxy) and in `hybrids.js` (moved to the rare ones, two clips). `hibernia-1` is the pillars (the rare trait, shown last), `hibernia-2` the garden under the ice (Long Night). The older games keep it common, with their own files.
 - **Film:** words in `shots-5.py` (`hibernia-1`; `hibernia-1b` is the framing not used), sent with `gen-7.py`, own stop at $2.
 - **To change the rule:** the share for each other Light planet is `many: ['light', .25]`; then the version stamp, `content.mjs`, `design.mjs`.
-- **Other worlds named after something they lack:** listed in KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/REPORT.md`, none changed. Waiting for Brian and a look score for the new film.
+- **Other worlds named after something they lack:** settled the same day (rules number 19, `DECISIONS.md`): five got other traits, eleven other words, Solfa stays. A new world's kind line names no element or resource that its traits lack. Kind lines of worlds that come from the older pages are changed in `KIND` in `worlds.js`, so that those pages keep theirs. The look score for Hibernia's new film is still open.
 
 ## The elements reworked (kickoff 47, 2026-12-31, rules number 14)
 Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, every fourth Ice strike shatters, Water quickens what it mends. Light is untouched. Waiting for a game by Brian (fun score). Words `DECISIONS.md` ("The five elements, Brian's review" to "The elements reworked, built and measured"), numbers and opinions KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`.
