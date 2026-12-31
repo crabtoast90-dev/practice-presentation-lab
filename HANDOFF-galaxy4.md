@@ -1,5 +1,13 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## In progress, 2026-12-30/31: four elements reworked (kickoff 47, branch claude/eager-hamilton-qq4c9z)
+
+- Rules of the four: `src/galaxy4/elements.js` (every number, which are put back). Brian's words: `DECISIONS.md`, "The five elements, Brian's review" to "third round".
+- Put back: `?elements=old`, `?elements=old:fire,ice`, `?freeze=off`; in a script `ELEMENTS=old:fire FREEZE=off`. Tuning: `ELEMENTS_SET=FIRE.leave:.2,ICE.hit:2.5`.
+- Measuring: `scripts/galaxy4-elements.mjs` (pool, sets, close, duel).
+- Proof that all four put back is the old game: `ELEMENTS=old node scripts/galaxy4-same.mjs --old=<a worktree of the other game>`.
+- Kickoffs 42, 43, 44 run beside this one: do not touch or tune against them; before merging rebase, measure again on what main is then, say which were in.
+
 **Code sessions give Brian their opinion** (Brian, 2026-12-30: "I want the code sessions to give me their opinion."). Only the main design room holds its view on a design area back until he has given his own; that is not a rule for sessions. His words: `DECISIONS.md`, "The open galaxy is the first game to ship".
 
 **Brian leads and owns this game; Kelly's decisions count too** (Brian, 2026-12-30: "Kelly will be playtesting, helping with QA, giving feedback, and he is able to make decisions that Claude should listen to. But I will be the owner and the one responsible at a high level here."). If the two disagree, ask Brian.

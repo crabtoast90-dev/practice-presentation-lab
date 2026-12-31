@@ -1,5 +1,6 @@
 // Small pictures and wording shared by the page of the fourth open galaxy. Every number is shown with its name or its sign, and every sign means one thing.
 import { ARMOUR, BURN, CHARGE, ECHO, HOME, KINDS, MEND, ONES, POP, RES, RINGS, ZONES } from './data.js';
+import { FIRE, ICE, NEW, SHADOW, WATER } from './elements.js';
 export const ICONS = {
   heat: { fill: 'M12.500 1.500c1 4 5.800 6 5.800 12a6.300 6.300 0 0 1-12.600 0c0-3 1.600-4.700 2.700-6.700.7 1.500 1.300 2.200 2.200 2.700C10.300 6.500 11 3.800 12.500 1.500z' }, cold: { stroke: 'M12 2v20 M3.300 7l17.400 10 M20.700 7L3.300 17' }, water: { fill: 'M12 1.500C15 6.500 19 10.500 19 15a7 7 0 0 1-14 0c0-4.500 4-8.500 7-13.500z' },
   light: { fill: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z', stroke: 'M12 1v2.500 M12 20.500V23 M1 12h2.500 M20.500 12H23 M4.200 4.200l1.800 1.800 M18 18l1.800 1.800 M4.200 19.800L6 18 M18 6l1.800-1.800' }, shadow: { fill: 'M15.500 2a10 10 0 1 0 6 13.500A8.500 8.500 0 0 1 15.500 2z' },
@@ -46,7 +47,7 @@ export const KEYS = {
 };
 export const key = (k, text) => `<span class="kw k-${k}" data-kw="${k}" tabindex="0">${text ?? KEYS[k][0]}</span>`;
 export const keyTip = (k) => `<b>${KEYS[k][1] ? icon(KEYS[k][1]) : ''}${KEYS[k][0]}</b><span>${KEYS[k][2]}</span>`;
-const WORDS = [[/\b(Burn)\b/, 'burn'], [/\b(Armour)\b/, 'armour'], [/\b([Mm]ending|[Mm]ends)\b/, 'mending'], [/\b(Charged?|charged?|charges)\b/, 'charge'], [/\b(Echo(?:ed|es)?|echo(?:ed|es)?)\b/, 'echo'], [/\b(Health)\b/, 'health']];
+const WORDS = [[/\b(Burn)\b/, 'burn'], [/\b(Armour)\b/, 'armour'], [/\b([Mm]ending|[Mm]ends)\b/, 'mending'], [/\b(Charged?|charged?|charges)\b/, 'charge'], [/\b(Echo(?:ed|es)?|echo(?:ed|es)?)\b/, 'echo'], [/\b(Health)\b/, 'health'], ...(NEW.cold ? [[/\b([Ss]hatter(?:s|ed)?)\b/, 'shatter']] : [])];
 export const keyed = (t) => { for (const [re, k] of WORDS) { const m = re.exec(t); if (m) return keyed(t.slice(0, m.index)) + key(k, m[1]) + keyed(t.slice(m.index + m[1].length)); } return t; }; // makes the fight words in a plain sentence pressable
 const SHOW = { heat: 'burn', cold: 'armour', water: 'mending', light: 'charge', shadow: 'echo' };
 // What one element adds to a strike, in two words: "4 Burn". v: the number, worked out from its trait or from how it stands now.
@@ -96,3 +97,10 @@ export const traitRows = (w, say = traitLine) => listed(w).map((x) => { const [n
 export const homeRings = (c) => (c ? `<span class="hr" aria-hidden="true">${RINGS.map((q) => `<i class="${q.zone === c ? 'on' : ''}" style="--z:${ZONES[q.zone].color}"></i>`).join('')}</span>` : '');
 export const homeLine = (c) => (c ? `${homeRings(c)}<b style="color:${ZONES[c].color}">Home: the ${c} rings</b>` : '');
 export { ARMOUR, BURN, CHARGE, ECHO, MEND };
+// ---- The words of the elements as reworked on 2026-12-30 (elements.js); an element that is put back keeps the old ones above.
+{ const part = (x) => (x === .5 ? 'half' : x === .75 ? 'three quarters' : pc(x)), N = { 3: 'third', 4: 'fourth', 5: 'fifth' }, as = (x) => ({ 2: 'twice', 3: 'three times' }[x] ?? `${x} times`);
+  if (NEW.heat) KEYS.burn[2] = `Left on whatever a Fire planet hits. It hurts every second, Armour does not stop it, and it fades slowly. When the planet goes dark, ${part(FIRE.pass)} of the Burn on it passes to the next one, so Fire grows over a fight.`;
+  if (NEW.cold) { KEYS.armour[2] = 'Goes on your outermost planet, the one that is hit first, and takes hits before its Health does. Burn goes straight through it.'; KEYS.shatter = ['Shatter', 'cold', `Every ${N[ICE.every]} strike of all your Ice planets together shatters: it hits ${as(ICE.hit)} as hard${ICE.freeze ? `, and the planet it hits stands frozen for ${ICE.freeze === 1 ? 'a second' : ICE.freeze + ' seconds'}: it neither turns nor strikes` : ''}.`]; }
+  if (NEW.water) KEYS.mending[2] = `Each strike repairs your most hurt planet by this much. A planet it really repairs turns and strikes ${pc(WATER.fast)} faster for ${WATER.last} seconds. A second Water planet mending the same one adds ${part(WATER.next)} as much.`;
+  if (NEW.shadow) { KEYS.echo[2] = `When it strikes, the strike bounces on to the next enemy planet inward, at ${part(SHADOW.bounce)} strength. A Charge, Burn or a shatter in it goes along. It does not count as a strike of its own.`; Object.assign(RULES, { deep: 'Your Echoes reach one enemy planet further, and hit at full strength', eclipse: 'Every Echo of yours hits as hard as a charged strike' }); }
+}

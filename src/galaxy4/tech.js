@@ -1,4 +1,5 @@
 // The technologies: one of three at each mark of Science. tag: the trait it belongs to (an element or a resource), or null; the more of that trait you carry, the likelier it is offered. tier 2 ones appear later. Technologies make what you have stronger; only legendary worlds break a rule.
+import { FIRE, NEW, WATER } from './elements.js';
 export const TECHS = [
   { id: 'kindling', tag: 'heat', tier: 1, name: 'Kindling', line: 'Your Burn is 50% stronger', fx: { burn: .5 } }, { id: 'wildfire', tag: 'heat', tier: 1, name: 'Wildfire', line: 'Fire planets strike 25% more often', fx: { quick: ['heat', .25] } }, { id: 'flashover', tag: 'heat', tier: 2, name: 'Flashover', line: 'When an enemy planet goes dark, its Burn jumps to the next one, twice as strong', fx: { jump: 2 } },
   { id: 'temper', tag: 'cold', tier: 1, name: 'Tempered Ice', line: 'You put up 50% more Armour', fx: { armour: .5 } }, { id: 'glacier', tag: 'cold', tier: 1, name: 'Glacier Plates', line: 'Every planet starts a fight with Armour worth 25% of its Health', fx: { plated: .25 } }, { id: 'shatter', tag: 'cold', tier: 2, name: 'Shatter', line: 'Your Armour counts for twice as much in your Ice strikes', fx: { ram: 1 } },
@@ -13,3 +14,9 @@ export const TECHS = [
   { id: 'drive', tag: null, tier: 1, name: 'Star Drive', line: 'Your system travels 40% faster', fx: { speed: 1.4 } }, { id: 'capital', tag: null, tier: 1, name: 'Shining Capital', line: 'Your capital makes 60% more', fx: { capital: .6 } }, { id: 'terraform', tag: null, tier: 2, name: 'Terraforming', line: 'Planets at home earn 100% more instead of 50%', fx: { home: .5 } }, { id: 'arcology', tag: null, tier: 2, name: 'Arcologies', line: 'You earn 20% more of everything', fx: { all: .2 } },
 ];
 export const techBy = Object.fromEntries(TECHS.map((t) => [t.id, t]));
+// The technologies that leaned on the old rules of an element have new effects in the same spirit (2026-12-30, elements.js); an element that is put back keeps its own.
+const p = (x) => `${Math.round(x * 100)}%`, now = (id, o) => Object.assign(techBy[id], o);
+if (NEW.heat) now('flashover', { line: `When an enemy planet goes dark, another ${p(FIRE.flash)} of its Burn passes on`, fx: { flash: FIRE.flash } });
+if (NEW.cold) now('shatter', { name: 'Brittle Cold', line: 'Every third Ice strike shatters, not every fourth', fx: { crack: 1 } });
+if (NEW.water) now('flood', { line: 'Planets you mend stay fast for twice as long', fx: { flow: WATER.flood } });
+if (NEW.shadow) { now('resonance', { line: 'Your Echoes hit 25% harder' }); now('chorus', { line: 'Your Echoes come back, and hit the outermost enemy planet once more' }); }
