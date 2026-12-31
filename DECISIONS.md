@@ -1263,6 +1263,11 @@ Brian: "The other factor I'm worried about is whether or not builds combining li
 
 **His rule:** a build of Light and Water may be worse than others on average, but it must have cases where it is good. **His lever, if it is needed:** a somewhat higher basic strike for the planets of these two elements. Where that stands today *(Claude, from `data.js`)*: a Light planet strikes at 75% of the common measure, the lowest of the five, and a Water planet at 100% (Fire 107%, Shadow 106%, Ice 83%). The session of kickoff 47 is asked to measure the build and to use his lever only if it has no good case *(my call)*.
 
+### The elements: a legendary world of its own for Light and Water, as another way (2026-12-30, in the design room)
+Brian: "Another solution could be bespoke legendary planet that helps these builds be good together."
+
+**An option beside the higher basic strike, nothing decided.** What exists *(Claude, from `worlds.js`)*: one legendary world is already both Light and Water, Celestine, and one rare, Pellucid (the Heart, Cynosure, is all five). Giving Celestine a rule that makes the two work together needs no new world and no new film; a new legendary world would need both, and kickoff 47 makes none. The session of kickoff 47 is asked for a proposal, not to build it *(my call)*.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
