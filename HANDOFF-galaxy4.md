@@ -93,8 +93,10 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - Story lines of reveals stay in `worlds.js`, shown nowhere.
 - 2026-12-28, **a world's card at a glance** (Brian: name, every trait and the one thing to do without scrolling, the Unique strongest, one order everywhere):
   - **Order:** `ORDER` and `listed(w)` in `words.js` (Unique, earns, fights: Brian chose the Unique first after seeing both). Never list `w.traits` itself: that is the order of the reveal, and the clips count by it.
-  - **The card** (`#pop.world`, last block of `style.css`): `headOf` (picture = watch the reveal again), guards, `.must` (the traits, `traitRows`), `.acts` (the main button, the price line `costs`, then any warning about the way), `.low` (everything else). `nodeCard` for a world on the map, `planetCard` for yours, `rivalCard` for a rival's. Warnings about the way belong at the end of `acts`; the check adds one of two lines to every card to keep that room.
-  - **Making room:** `fitCard` tries the steps in `FITS` in turn: taller or wider, smaller type, over your planets.
+  - **The card** since 2026-12-31 is "Two sides" (Brian: "2 sides is a clear winner to me. Let's put that in the game."; tried first in `card-look.html`): shape and short wording in `card.js`, look in `card.css` (`#pop.two`), facts in `main.js` (`worldCard` for a world on the map, `planetCard` for yours, `rivalCard` for a rival's). One side is the world, the other what it does for you (five numbers in fixed places, `ledger`, the same rules as `diff`), your building, or the chase; everything else is under Details (`turnCard`). Trait names stay off it (Brian). A new Unique needs a short line in `SHORT`.
+  - **The button** holds years, price and Energy (`Card.go`). Under it a line (`Card.warn`) only where something is wrong or a fight waits on the way: a rival you will meet is always said, because an order from the card counts as "he knows" (`heard`).
+  - **Making room:** `fitCard` only lets the card go on over the foot of the page (`.over`); the button sticks to its lower edge. There are no smaller versions any more. Upright, both sides of a world on the map keep the height of the taller one, so the tabs do not move.
+  - **Style sheets:** the page links only `style.css`, which takes in the planet page's sheet and `card.css` at its top. Linked side by side the build once swapped them, and the planets ran off a phone.
   - **Check** `--part=cards`: every world on the map and with you (and a part of them with a rival, behind raiders, beside your system) upright on a phone, in a window of 415 by 650 and at 1280 by 720. Pictures of any card: `node scripts/galaxy4-cards.mjs <folder> --size=phone --ids=nereid --as=map,mine,rival`.
 
 ## Thirty more worlds (session of Dec 28, 2026, kickoff 29)
@@ -175,7 +177,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - 2026-12-29, what got in Kelly's way on the page (kickoff 37; words and calls in `DECISIONS.md`, "The page after watching Kelly play"). No rule changed, number of the rules still 7. Check: `--part=kelly` (`scripts/galaxy4-kelly.mjs`, about a minute and a half for each device).
   - **A skipped fight** is played on with its events kept, and `count(e)` in `main.js` adds them up; `drain()` calls the same `count` for a fight that is watched, so both ends say the same.
   - **The card after a reveal:** the traits (`.mid`) never give way or scroll; the lower part (`#after`) does, with its buttons held in sight. The guard is a line without a box (`.guards.apart`) under "For you" and "Costs". `settle` fits the card again when a late Strength changes a line.
-  - **What a world adds** (`.foryou`) belongs to `.must` on the map card, above the button, for every rarity.
+  - **What a world adds** stands beside the world on a wide window, above the button, for every rarity; upright it is one press away, under For you (Two sides, Brian, 2026-12-31).
   - **The last clip** goes round on every world: `loopMake` when the last trait lands, `loopOn` when the card comes. The globe is therefore seen only on the way in.
   - **Show on map:** `showMap`, `backToCard`, `dropCard`; `shown` holds the world. The reveal stays alive meanwhile (`hide`, `unhide` in `reveal.js`). Whatever lets the years run or starts another reveal must call `dropCard`; `backBtn` keeps the button true and out of the way of the bar where a place or a ring is chosen.
   - **The small marks:** `view.signs` says which mark stands where, `SIGN` holds the words. The mark on a found legendary world: `found()` in `view.js`.
@@ -211,3 +213,9 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **Elements carry resources:** `pairs()` there counts which resource each element's worlds carry most; it is the library's "Which pairs exist". Brian reads element numbers against it (Light carries Prestige, Fire Energy, Water Food).
 - **Ice 6:** `SIX.plate` .25 (was .5). **Valdris:** Energy 7.5 (was 6.5), `ONES.trophy` .09 (was .06). The ladder was fitted again (91.6%). Rules number 9.
 - **Seen in the fit, not acted on:** on paper four Ice ("Armour counts double") is misjudged more than six: a system with it fights like 1.27 times its number, with the ram technology 1.36.
+
+## The card of a world, Two sides (Dec 31, 2026)
+- Where things are: "a world's card at a glance" above. **State:** in the game, no look score yet. Kelly has not said which layout he likes.
+- The card at the end of a reveal (`#plate`), the capital, a rival's panel and the technologies still have the old shape; the worst first list is in `HANDOFF-card-look.md`.
+- `card-look.html` keeps the old card: `src/card-look/today/` is a frozen copy of the page and its sheet, to be deleted together with the test.
+- The 23 short Unique lines wait for a look by Brian and Kelly.
