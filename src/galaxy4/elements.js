@@ -16,7 +16,7 @@ export const FIRE = { leave: 1.1, pass: .5, four: .5, six: 1, flash: .5, steam: 
 export const SHADOW = { bounce: .5, reach: 1, two: 2, four: .75, six: .75, full: 1, echo: .5, strike: 1.6 };
 // Ice. every: which Ice strike of the whole system shatters; hit: how many times as hard; four: the same with four; freeze: seconds the planet it hits stands still (0: no freeze); share: with six, the share of all your Armour an Ice strike adds; put: Armour for each point of strike; crack, temper, plates: what the technologies Brittle Cold, Tempered Ice and Glacier Plates do
 export const ICE = { every: 4, hit: 2, four: 3.5, freeze: freeze ? 1 : 0, share: .025, crack: 2, temper: 1, plates: .5, strike: 1.35, put: .85 };
-// Water. fast: how much faster a mended planet turns and strikes; last: for how many seconds; next: what a second, third... Water planet on the same planet adds, as a share of the one before; four and six: how much faster then; put: mending for each point of strike; six2: how much stronger Mending is with six, on top of two
+// Water. fast: how much faster a mended planet turns and strikes; last: for how many seconds; next: what a second, third... Water planet on the same planet adds, as a share of the one before; four and six: how much faster then; put: mending for each point of strike; more: how much stronger Mending is with six, on top of two
 export const WATER = { fast: .25, last: 1.5, next: .5, four: .4, six: .6, more: .75, put: 1.1, flood: .3, strike: 1.2 };
 // Strength is shown on the scale of rules 10: the same middling systems of years 25 to 72 show about the same number as before (core.js, paper; then scripts/galaxy4-strength.mjs --fit).
 export const LIFT = [-0.27, 1.09];

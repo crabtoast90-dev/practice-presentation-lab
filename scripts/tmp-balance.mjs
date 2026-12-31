@@ -1,0 +1,5 @@
+// Temporary: plays the games of the balance files in parts (see galaxy4-sim.mjs --keep).
+import { fork } from 'node:child_process'; import { appendFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
+if (process.argv[2] === 'one') { const { play } = await import('./galaxy4-play.mjs'); process.on('message', ([size, foes, map, kind]) => process.send(JSON.stringify(play(map, kind, { size, foes })))); process.send(null); }
+else { const part = +process.argv[2], N = 40, KINDS = ['std', 'old', 'mix', 'home', 'never', 'peace', 'war', 'leap', 'mine'], todo = [['standard', ''], ['large', ''], ['standard', 'fierce'], ['large', 'fierce']].flatMap(([s, f]) => KINDS.flatMap((k) => Array.from({ length: k === 'std' ? N * 2 : N }, (_, i) => [s, f, 1 + i, k]))).filter((_, i) => i % 20 === part);
+  await Promise.all([0, 1, 2, 3].map(() => new Promise((ok) => { const p = fork(fileURLToPath(import.meta.url), ['one']); let j; p.on('message', (r) => { if (r) appendFileSync(`bal-${j[0]}-${j[1] || 'equal'}.jsonl`, r + '\n'); j = todo.shift(); if (j) p.send(j); else { p.kill(); ok(); } }); }))); }

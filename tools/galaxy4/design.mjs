@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as D from '../../src/galaxy4/data.js';
 import { TECHS } from '../../src/galaxy4/tech.js';
+import { FIRE, ICE, SHADOW, WATER } from '../../src/galaxy4/elements.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
 const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
@@ -184,11 +185,12 @@ ${Object.entries(KINDS).map(([k, v]) => row(`**${v.name}**`, v.line, pc(v.strike
 
 The numbers behind them:
 
-- **Burn:** ${pc(BURN.leave)} of a Fire hit stays as Burn. Every second ${pc(BURN.tick)} of the Burn hurts, through Armour, and ${pc(BURN.fade)} of it fades.
-- **Armour:** each strike puts up ${ARMOUR.put} times its strength on your outermost planet. Every Ice strike also hits harder by ${pc(ARMOUR.hit)} of all Armour you have.
-- **Mending:** each strike mends your most hurt planet by ${MEND.put} times its strength. ${pc(MEND.over)} of what nobody needs goes into its next strike.
+- **Burn:** ${pc(BURN.leave)} of a Fire hit stays as Burn. Every second ${pc(BURN.tick)} of the Burn hurts, through Armour, and ${pc(BURN.fade)} of it fades. When a planet goes dark, ${pc(FIRE.pass)} of the Burn on it passes to the next one that is hit; with six Fire ${FIRE.six >= 1 ? 'all of it' : pc(FIRE.six)}.
+- **Armour:** each strike puts up ${ARMOUR.put} times its strength on your outermost planet.
+- **Shatter:** all your Ice planets count together. Every ${ICE.every}th Ice strike hits ${ICE.hit} times as hard (${ICE.four} times with four Ice)${ICE.freeze ? `, and the outermost enemy planet stands still for ${ICE.freeze} second: it neither turns nor strikes` : ''}. Who holds a shatter ready, and how many strikes it still takes, stands beside the planets in a fight.
+- **Mending:** each strike mends your most hurt planet by ${MEND.put} times its strength. ${pc(MEND.over)} of what nobody needs goes into its next strike. A planet a Water planet really mends turns, and so strikes, ${pc(WATER.fast)} faster for ${WATER.last} seconds. Each further Water planet that mends the same planet in that time adds ${pc(WATER.next)} of what the one before it added.
 - **Charge:** a charged planet's next strike hits ${CHARGE === 2 ? 'twice' : CHARGE + ' times'} as hard, then the Charge is gone. With six Light a planet holds up to ${PILE.most} Charges, and its next strike spends them all: each adds the Charge's bonus again.
-- **Echo:** the next planet inward strikes at once, at ${pc(ECHO)} of its strength, with everything its own element does.
+- **Echo:** the strike bounces on to the next enemy planet inward, at ${pc(SHADOW.bounce)} of its strength. It stays the same strike: a Charge, Burn or a shatter in it goes along, and it counts as no strike of its own.
 - A planet with two elements does both, and its Strike is the average of the two.
 
 ## 9. Two, four and six of a kind

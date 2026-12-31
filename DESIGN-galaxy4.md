@@ -169,7 +169,7 @@ There are **142 worlds**: 87 common, 33 rare, 22 legendary. Each has a name, a k
 - **Barrage:** Each strike hits all enemy planets at once, not only the outermost. One planet alone takes all of it, each of four takes half, each of six 41%. What the strike leaves behind, such as Burn, is left on every one of them.
 - **Haste:** It turns, and so strikes, this much faster than other planets on the same ring.
 - **Frenzy:** It turns, and so strikes, this much faster with every second of a fight. At 5%, after 20 seconds it strikes twice as often.
-- **Growth:** Each strike it makes in a fight makes all its next ones this much harder. A strike set off by an Echo counts too. It starts again in the next fight.
+- **Growth:** Each strike it makes in a fight makes all its next ones this much harder. It starts again in the next fight.
 - **Revenge:** It strikes this much harder for each of your planets that has gone dark.
 - **Rally:** All your planets turn, and so strike, this much faster for each of them that has gone dark. Only while this planet is still lit.
 - **Rage:** The more it is hurt, the harder it strikes: up to this much, just before it goes dark.
@@ -184,19 +184,20 @@ There are **142 worlds**: 87 common, 33 rare, 22 legendary. Each has a name, a k
 
 | Element | What a strike does besides its damage | Strikes compared with the average | How to beat it |
 |---|---|---|---|
-| **Fire** | Its strikes leave Burn: it keeps hurting, and armour does not stop it. | 107% | Goes through armour. Hit hard and fast before it adds up. |
-| **Ice** | Each strike puts Armour on your outermost planet, and hits harder for all the Armour you have. | 83% | Harder to hurt the longer it lasts. Burn goes straight through it. |
-| **Water** | Each strike mends your most hurt planet. Mending nobody needs goes into its next strike. | 100% | It outlasts you. A few big blows beat it, small ones do not. |
+| **Fire** | Its strikes leave Burn. It keeps hurting, Armour does not stop it, and when a planet goes dark half of its Burn passes to the next one. | 125% | Its Burn goes through Armour and grows as your planets fall. Beat it quickly. |
+| **Ice** | Each strike puts Armour on your outermost planet. Every fourth Ice strike of your system shatters: it hits twice as hard and freezes the planet for a second. | 135% | Every fourth strike of its Ice planets shatters, and Armour covers its front. Burn goes straight through that. |
+| **Water** | Each strike mends your most hurt planet. A planet it mends turns and strikes 25% faster for 1.5 seconds. | 120% | It outlasts you, and the planet it mends strikes faster. A few big blows beat it, small ones do not. |
 | **Light** | Each strike puts a Charge on the planets beside it: their next strike hits twice as hard. | 75% | One charged planet does most of the work. Put that one out. |
-| **Shadow** | Each strike makes the next planet inward strike again at once. | 106% | Many strikes, each of them small. Armour holds against it. |
+| **Shadow** | Each strike has an Echo: it bounces on to the next enemy planet inward, at half strength. | 160% | It also hits the planets behind your outermost one. Mending holds against it. |
 
 The numbers behind them:
 
-- **Burn:** 55% of a Fire hit stays as Burn. Every second 17% of the Burn hurts, through Armour, and 11% of it fades.
-- **Armour:** each strike puts up 1.25 times its strength on your outermost planet. Every Ice strike also hits harder by 5% of all Armour you have.
-- **Mending:** each strike mends your most hurt planet by 1.7 times its strength. 70% of what nobody needs goes into its next strike.
+- **Burn:** 110% of a Fire hit stays as Burn. Every second 17% of the Burn hurts, through Armour, and 11% of it fades. When a planet goes dark, 50% of the Burn on it passes to the next one that is hit; with six Fire all of it.
+- **Armour:** each strike puts up 0.85 times its strength on your outermost planet.
+- **Shatter:** all your Ice planets count together. Every 4th Ice strike hits 2 times as hard (3.5 times with four Ice), and the outermost enemy planet stands still for 1 second: it neither turns nor strikes. Who holds a shatter ready, and how many strikes it still takes, stands beside the planets in a fight.
+- **Mending:** each strike mends your most hurt planet by 1.1 times its strength. 70% of what nobody needs goes into its next strike. A planet a Water planet really mends turns, and so strikes, 25% faster for 1.5 seconds. Each further Water planet that mends the same planet in that time adds 50% of what the one before it added.
 - **Charge:** a charged planet's next strike hits twice as hard, then the Charge is gone. With six Light a planet holds up to 3 Charges, and its next strike spends them all: each adds the Charge's bonus again.
-- **Echo:** the next planet inward strikes at once, at 67% of its strength, with everything its own element does.
+- **Echo:** the strike bounces on to the next enemy planet inward, at 50% of its strength. It stays the same strike: a Charge, Burn or a shatter in it goes along, and it counts as no strike of its own.
 - A planet with two elements does both, and its Strike is the average of the two.
 
 ## 9. Two, four and six of a kind
@@ -205,11 +206,11 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 
 | Trait | Two | Four | Six |
 |---|---|---|---|
-| **Fire** | Burn is 75% stronger | All your planets leave Burn | Burn you leave on one enemy planet spreads to all the others, at 50% |
-| **Ice** | 75% more Armour | Armour counts double in your strikes | The Armour you put up goes on every one of your planets, at 25% |
-| **Water** | Mending is 75% stronger | Mending reaches all your planets | All your Mending also hits the enemy, at 35% |
+| **Fire** | Burn is 75% stronger | All your Burn is another 50% stronger | When a planet goes dark, all of its Burn passes on |
+| **Ice** | 75% more Armour | Shatters hit 3.5 times as hard | Ice strikes add 2.5% of the Armour on all your planets |
+| **Water** | Mending is 75% stronger | Planets you mend turn 40% faster | Mending is another 75% stronger, and planets you mend turn 60% faster |
 | **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times |
-| **Shadow** | Shadow planets strike 30% harder | Echoes reach two planets inward | Echoes reach every planet inward |
+| **Shadow** | Echoes bounce on to the next two enemy planets | Echoes hit at three quarters strength | Echoes bounce on to every enemy planet |
 | **Energy** | 40% more Energy | Everything costs 15% less | Everything costs 35% less |
 | **Food** | 40% more Food | Each person adds 13% instead of 10% | Each person adds 20% |
 | **Science** | 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
@@ -283,19 +284,19 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 |---|---|---|---|
 | **Kindling** | Fire | early | Your Burn is 50% stronger |
 | **Wildfire** | Fire | early | Fire planets strike 25% more often |
-| **Flashover** | Fire | strong | When an enemy planet goes dark, its Burn jumps to the next one, twice as strong |
-| **Tempered Ice** | Ice | early | You put up 50% more Armour |
-| **Glacier Plates** | Ice | early | Every planet starts a fight with Armour worth 25% of its Health |
-| **Shatter** | Ice | strong | Your Armour counts for twice as much in your Ice strikes |
+| **Flashover** | Fire | strong | When an enemy planet goes dark, another 50% of its Burn passes on |
+| **Tempered Ice** | Ice | early | You put up twice as much Armour |
+| **Glacier Plates** | Ice | early | Every planet starts a fight with Armour worth 50% of its Health |
+| **Brittle Cold** | Ice | strong | Every second Ice strike shatters, not every fourth |
 | **Deep Wells** | Water | early | Your mending is 50% stronger |
 | **Undertow** | Water | early | Water planets strike 25% more often |
-| **Flood** | Water | strong | All your mending also goes into your next strike |
+| **Flood** | Water | strong | Planets you mend turn another 30% faster |
 | **Great Lenses** | Light | early | Light planets strike 25% more often |
 | **Focus** | Light | early | Charged strikes hit 40% harder |
 | **First Light** | Light | strong | All your planets start a fight charged, and Light planets strike 40% harder |
-| **Resonance** | Shadow | early | Echoed strikes hit 25% harder |
+| **Resonance** | Shadow | early | Your Echoes hit 50% harder |
 | **Nightfall** | Shadow | early | Shadow planets strike 25% more often |
-| **Chorus** | Shadow | strong | Every echo happens twice |
+| **Chorus** | Shadow | strong | Your Echoes come back, and hit the outermost enemy planet once more |
 | **Star Collectors** | Energy | early | You earn 35% more Energy |
 | **Bulk Orders** | Energy | early | Buildings cost 30% less |
 | **The Long Loan** | Energy | strong | A quarter of the Energy you earn comes as Prestige as well |

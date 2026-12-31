@@ -1671,3 +1671,20 @@ Brian's words and his rules stand above in "The capital's base income and the st
 - **A world that a rival opened** is called "Unknown legendary world" on its card until you reveal it. *(my call)*
 - **Games kept from before** go on without them. *(my call)*
 - **Measured again after kickoff 43's prices, before kickoff 47's fights:** 69% (Standard) and 77% (Large) are beaten by systems that are not leading, so nothing was retuned. Kickoff 47 measures them on its fights.
+
+## The elements reworked, built and measured (kickoff 47, 2026-12-31)
+Brian's words and his rules stand above ("The five elements, Brian's review", "The elements, second round", "The elements, third round"). Built as rules number 13; the numbers and a full report: KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`. **Open for Brian:** a fun score, whether the freeze stays, what to do about Light and Water, and whether Fire four should ramp more.
+
+Brian while it was built, all on Light and Water: "I'm a little worried with the change to water that we have two supportive buff types in light and water. Let's keep an eye on this." "The other factor I'm worried about is whether or not builds combining light and water are just bad, because you have 2 supportive effects and no carry. It's fine if this build is worse than others on average, but it should have use cases where it's good. A good lever here could simply be the default power or might for planets of these types being a bit higher to solve this." "Another solution could be bespoke legendary planet that helps these builds be good together." Measured: the pair is not bad, so his lever was tried and not used, and the legendary rules are proposed in the report, not built.
+
+- **What a bounce carries:** it is the same strike, only weaker. A Charge, its Burn and a shatter go along. It counts as no strike of its own: it uses up no second Charge, does not move the count to the next shatter and does not make a growing planet grow. *(my call)*
+- **Strikes that hit every planet** bounce as well when the planet is a Shadow planet. *(my call)*
+- **Share of a Fire hit left as Burn: 110%,** up from 55% and not down. Three quarters of all Burn used to be left on by the old four, which gave Burn to every planet; without it Fire had to carry its own. *(my call)*
+- **Four Ice shatters 3.5 times as hard,** not three; **six Ice** adds 2.5% of the Armour, not 5: at 5% six Ice won 42 points more often than its share. *(my call)*
+- **Mending is 1.1 times a strike, not 1.7,** because the speed that comes with it is worth as much as the healing taken away; **Armour 0.85 times, not 1.25.** *(my call)*
+- **Basic strikes** of Fire, Ice, Water and Shadow are higher (125, 135, 120, 160%); Light's is untouched. *(my call)*
+- **The freeze** holds the front planet only, one second; it is built and on, with its own switch. *(my call)*
+- **Technologies:** Flashover, another 50% of the Burn passes on; Tempered Ice, twice as much Armour; Glacier Plates, Armour worth half of Health at the start; Shatter is now called Brittle Cold, every second Ice strike shatters; Flood, planets you mend turn another 30% faster; Resonance, Echoes hit 50% harder; Chorus, Echoes come back and hit the outermost planet once more. *(my call)*
+- **Legendary worlds:** Morrow, Echoes reach one planet further and hit at full strength; Corvane, every Echo hits as hard as a charged strike. *(my call)*
+- **Strength** is fitted anew and kept near its old scale, so a middling system shows about the number it used to. *(my call)*
+- **The fight look tests** go on playing the old elements, because Brian scored those fights. *(my call)*
