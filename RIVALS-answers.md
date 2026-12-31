@@ -226,7 +226,7 @@ Brian: "It shouldn't be a free win to stay X distance away. Trying to avoid comb
 
 Brian: "Playing on Fierce, I feel like the computer is not contesting me enough on legendary planets. I am very frequently getting 2 legendaries when all the other enemies in the game, 4 enemies, might have 1 or 2 combined."
 
-**Why a rival left them lying.** 80 automatic games against Fierce with the rivals as they were, on the rules of today otherwise (number 25; 20 maps of each size, with an automatic and with a strong first player), every rival asked once a year from year 5 to 49 about every legendary world lying on the map: 13,824 rival-years in which one lay there and that rival took none. Where several lay there, the one it came closest to having counts. (`node scripts/galaxy4-legends.mjs --why --table --reasons`; 48 games on rules number 20 said the same: 63.4% never seen.)
+**Why a rival left them lying.** 80 automatic games against Fierce with the rivals as they were, on the rules of today otherwise (number 24; 20 maps of each size, with an automatic and with a strong first player), every rival asked once a year from year 5 to 49 about every legendary world lying on the map: 13,824 rival-years in which one lay there and that rival took none. Where several lay there, the one it came closest to having counts. (`node scripts/galaxy4-legends.mjs --why --table --reasons`; 48 games on rules number 20 said the same: 63.4% never seen.)
 
 | Why | All, before | Standard, automatic | Standard, strong | Large, automatic | Large, strong | **All, with the new rules** |
 |---|---|---|---|---|---|---|
@@ -273,7 +273,7 @@ Brian: "Playing on Fierce, I feel like the computer is not contesting me enough 
 - **mend brings nothing that can be measured** and stays because it repairs a plain fault *(my call)*.
 - **None makes a rival a better or a worse player** as far as these games can tell: wins, Prestige and Strength at the end are all within chance.
 
-**Before and after, in whole games against Fierce** (rules number 25, only the switch changed, 20 maps for each column nothing had been tried on, 160 games; in brackets how far chance alone can move the difference; * more than that):
+**Before and after, in whole games against Fierce** (rules number 24, before "you earn more" went in, only the switch changed, 20 maps for each column nothing had been tried on, 160 games; in brackets how far chance alone can move the difference; * more than that):
 
 | | Standard, automatic: before, after | Standard, strong | Large, automatic | Large, strong |
 |---|---|---|---|---|

@@ -278,13 +278,13 @@
     }
    },
    "halves": {
-    "words": 102,
-    "pieces": 60,
+    "words": 111,
+    "pieces": 62,
     "small": 14,
     "scroll": false,
-    "tall": 480,
+    "tall": 506,
     "wide": 700,
-    "room": 0.36,
+    "room": 0.38,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -294,13 +294,13 @@
     }
    },
    "strip": {
-    "words": 92,
-    "pieces": 50,
+    "words": 101,
+    "pieces": 52,
     "small": 14,
     "scroll": false,
-    "tall": 547,
+    "tall": 573,
     "wide": 520,
-    "room": 0.31,
+    "room": 0.32,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -310,13 +310,13 @@
     }
    },
    "rows": {
-    "words": 95,
-    "pieces": 50,
+    "words": 104,
+    "pieces": 52,
     "small": 14,
     "scroll": false,
-    "tall": 546,
+    "tall": 571,
     "wide": 520,
-    "room": 0.31,
+    "room": 0.32,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -676,13 +676,13 @@
     }
    },
    "halves": {
-    "words": 72,
-    "pieces": 32,
+    "words": 81,
+    "pieces": 34,
     "small": 14,
     "scroll": false,
-    "tall": 525,
+    "tall": 551,
     "wide": 378,
-    "room": 0.6,
+    "room": 0.63,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -692,13 +692,13 @@
     }
    },
    "strip": {
-    "words": 92,
-    "pieces": 50,
+    "words": 101,
+    "pieces": 52,
     "small": 14,
     "scroll": false,
-    "tall": 635,
+    "tall": 660,
     "wide": 378,
-    "room": 0.73,
+    "room": 0.76,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -708,13 +708,13 @@
     }
    },
    "rows": {
-    "words": 95,
-    "pieces": 50,
+    "words": 104,
+    "pieces": 52,
     "small": 14,
     "scroll": false,
-    "tall": 627,
+    "tall": 652,
     "wide": 378,
-    "room": 0.72,
+    "room": 0.75,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -817,8 +817,8 @@
     "world": "vesper"
    },
    "rows": {
-    "tall": 637,
-    "world": "gemina"
+    "tall": 633,
+    "world": "nereid"
    }
   }
  }

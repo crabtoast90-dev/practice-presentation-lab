@@ -200,6 +200,8 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 ${head('Trait', 'Two', 'Four', 'Six')}
 ${Object.entries(SETS).map(([k, v]) => row(`**${(KINDS[k] ?? RES[k]).name}**`, ...v)).join('\n')}
 
+**"You earn more"** (Brian, 2026-12-31: "simplify this to say you gain more of X and have it apply to things like comets and combat"). Whatever says so, a technology, the set of a resource or one of the two worlds that raise everything, raises all you get of that resource: what planets, buildings and the capital earn, comets, wrecks, camps, won fights and Prestige taken from a rival. These lines multiply each other, and each thing is raised once, by the lines of its own resource. The capital's own Shining Capital, Metropolis, being at home and the Foundry raise only the place they name. The Prestige that The Long Loan makes of Energy is raised by nothing more.
+
 Planets that are dark do not count. **In a fight the bonuses hold:** each system, raiders included, keeps from the first second to the last the ones it went in with, whichever planets fall. A world's own Unique rule still ends when that world is knocked out (Brian, 2026-12-28).
 
 ## 10. Moons
@@ -315,7 +317,7 @@ ${row('Guards of a legendary world', `about ${pc(RAID.match.legend)}, one planet
 ${row('Strong raiders at the edge of the map', 'by Strength instead: ' + (D.ELITE.share === 1 ? 'that' : pc(D.ELITE.share) + ' of that') + ' of the middle system', 'a legendary world, revealed to whoever beat them')}
 ${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, 'the way to the gate')}
 
-**What the five camps of a sector hold,** a different one of six things each, shown before you attack: a moon; Energy (${up(LOOT.energy)}); Science (${up(LOOT.science)}); Prestige (${up(LOOT.prestige)}); people for your capital (${LOOT.people[0]}, later ${at(LOOT.people, 80)}); the places of ${LOOT.maps[0]} unknown worlds.
+**What the five camps of a sector hold,** a different one of six things each, shown before you attack: a moon; Energy (${up(LOOT.energy)}); Science (${up(LOOT.science)}); Prestige (${up(LOOT.prestige)}); Food (${up(LOOT.food)}, split evenly among your capital and your planets like the Food of every year); the places of ${LOOT.maps[0]} unknown worlds.
 
 **Strong raiders** (Brian, 2026-12-30: "A legendary that you cannot reveal until you can defeat the raiders."). They are there for whoever is not leading, and for whoever came to discover: a goal late in the game that lies far from the Heart and from the leader.
 - **Where:** one at the outer edge of each sector, at the empty place farthest from the Heart that is at least three jumps from every home. ${D.ELITE.count} in a game, on Large ${D.SIZES.large.elite?.count ?? D.ELITE.count}.
@@ -340,7 +342,7 @@ ${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, '
 
 - **Health counts several times over in late fights,** the same for both sides, so that a fight still lasts about ${FIGHT.pace} seconds when strikes have outgrown Health. The page says how many times.
 - **Afterwards:** dark planets return after ${FIGHT.dark} years, the winner's like the loser's, with half their Health. Planets mend ${pc(HULL.mend)} of their Health a year. A dark planet earns nothing. **Nobody ever loses a planet, a building or people.**
-- **The winner gets** ${FIGHT.spoils} Energy, ${FIGHT.each} more for each planet put out, and part of the loser's Prestige.
+- **The winner gets** ${FIGHT.spoils} Energy, ${FIGHT.each} more for each planet put out, and part of the loser's Prestige, all of it raised by what says "You earn more". The loser loses the plain amount.
 - **The forecast.** Before any fight a trial is run three times: as things stand, and with either side hitting a third harder. Only what comes out the same three times is called certain; otherwise "It could go either way". It also says what hurts you most and what would answer it.
 - **After it,** you see who did how much damage, what else each planet put up, what fell first and why.
 
@@ -348,7 +350,7 @@ ${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, '
 
 ## 20. Prestige at stake
 
-Losing to a rival costs ${pc(FIGHT.share)} of all your Prestige, and the winner gets it. If you are ahead it costs more: ${pc(FIGHT.more)} more for each time you have as much again as the others on average, up to ${pc(FIGHT.top)}. Both amounts stand on a rival's card before you attack.
+Losing to a rival costs ${pc(FIGHT.share)} of all your Prestige. The winner gets that much, raised by everything that says "You earn more Prestige". If you are ahead it costs more: ${pc(FIGHT.more)} more for each time you have as much again as the others on average, up to ${pc(FIGHT.top)}. Both amounts stand on a rival's card before you attack.
 
 This is the main way back for whoever trails, and the reason to be strong when you lead. Raiders never take Prestige.
 
