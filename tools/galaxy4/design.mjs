@@ -267,7 +267,7 @@ What makes the map fair holds on both: five equal sectors, two different common 
 
 ${head('In each sector', 'How many', 'What it is')}
 ${row('Home', 1, 'Where that system starts')}
-${row('Common worlds', S.common, 'Two of them lie next to the home and differ in element and resource')}
+${row('Common worlds', S.common, 'Two of them lie next to every home, which two is chance')}
 ${row('Rare worlds', S.rare, 'At least two jumps from any home')}
 ${row('Legendary world', 1, 'At least four jumps away, guarded. In three or four sectors there are rumours of it')}
 ${row('One more world', 1, 'Of the five on the map one is legendary, two are rare, two common. Nobody ever speaks of it')}
