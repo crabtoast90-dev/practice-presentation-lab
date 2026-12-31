@@ -19,5 +19,5 @@ export const ICE = { every: 4, hit: 2, four: 3.5, freeze: freeze ? 1 : 0, share:
 // Water. fast: how much faster a mended planet turns and strikes; last: for how many seconds; next: what a second, third... Water planet on the same planet adds, as a share of the one before; four and six: how much faster then; put: mending for each point of strike; six2: how much stronger Mending is with six, on top of two
 export const WATER = { fast: .25, last: 1.5, next: .5, four: .4, six: .6, more: .75, put: 1.1, flood: .3, strike: 1.2 };
 // Strength is shown on the scale of rules 10: the same middling systems of years 25 to 72 show about the same number as before (core.js, paper; then scripts/galaxy4-strength.mjs --fit).
-export const LIFT = [-0.574, 1.145];
+export const LIFT = [-0.27, 1.09];
 for (const s of (env.ELEMENTS_SET ?? '').split(',').filter(Boolean)) { const [k, v] = s.split(':'), [a, b] = k.split('.'); ({ FIRE, SHADOW, ICE, WATER })[a][b] = +v; } // for tuning: ELEMENTS_SET=FIRE.leave:.2,ICE.hit:2.5
