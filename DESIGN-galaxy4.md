@@ -185,18 +185,18 @@ There are **142 worlds**: 87 common, 33 rare, 22 legendary. Each has a name, a k
 | Element | What a strike does besides its damage | Strikes compared with the average | How to beat it |
 |---|---|---|---|
 | **Fire** | Its strikes leave Burn. It keeps hurting, Armour does not stop it, and when a planet goes dark half of its Burn passes to the next one. | 125% | Its Burn goes through Armour and grows as your planets fall. Beat it quickly. |
-| **Ice** | Each strike puts Armour on your outermost planet. Every fourth Ice strike of your system shatters: it hits twice as hard and freezes the planet for a second. | 135% | Every fourth strike of its Ice planets shatters, and Armour covers its front. Burn goes straight through that. |
+| **Ice** | Each strike puts Armour on your outermost planet. Every fourth Ice strike shatters the target, dealing extra damage and freezing it. | 135% | Every fourth strike of its Ice planets shatters, and Armour covers its front. Burn goes straight through that. |
 | **Water** | Each strike mends your most hurt planet. A planet it mends turns and strikes 25% faster for 1.5 seconds. | 120% | It outlasts you, and the planet it mends strikes faster. A few big blows beat it, small ones do not. |
 | **Light** | Each strike puts a Charge on the planets beside it: their next strike hits twice as hard. | 75% | One charged planet does most of the work. Put that one out. |
 | **Shadow** | Each strike has an Echo: it bounces on to the next enemy planet inward, at half strength. | 160% | It also hits the planets behind your outermost one. Mending holds against it. |
 
 The numbers behind them:
 
-- **Burn:** 110% of a Fire hit stays as Burn. Every second 17% of the Burn hurts, through Armour, and 11% of it fades. When a planet goes dark, 50% of the Burn on it passes to the next one that is hit; with six Fire all of it.
+- **Burn:** 110% of a Fire hit stays as Burn. Every second 17% of the Burn hurts, through Armour, and 11% of it fades. When a planet goes dark, 50% of the Burn on it passes to the next one that is hit; with four Fire 75%, with six all of it.
 - **Armour:** each strike puts up 0.85 times its strength on your outermost planet.
 - **Shatter:** all your Ice planets count together. Every 4th Ice strike hits 2 times as hard (3.5 times with four Ice), and the outermost enemy planet stands still for 1 second: it neither turns nor strikes. Who holds a shatter ready, and how many strikes it still takes, stands beside the planets in a fight.
 - **Mending:** each strike mends your most hurt planet by 1.1 times its strength. 70% of what nobody needs goes into its next strike. A planet a Water planet really mends turns, and so strikes, 25% faster for 1.5 seconds. Each further Water planet that mends the same planet in that time adds 50% of what the one before it added.
-- **Charge:** a charged planet's next strike hits twice as hard, then the Charge is gone. With six Light a planet holds up to 3 Charges, and its next strike spends them all: each adds the Charge's bonus again.
+- **Charge:** a charged planet's next strike hits twice as hard, then the Charge is gone. With six Light a planet holds up to 3 Charges, and its next strike spends them all: with one it hits 2.5 times as hard, with two 3 times, with three 3.5 times.
 - **Echo:** the strike bounces on to the next enemy planet inward, at 50% of its strength. It stays the same strike: a Charge, Burn or a shatter in it goes along, and it counts as no strike of its own.
 - A planet with two elements does both, and its Strike is the average of the two.
 
@@ -206,11 +206,11 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 
 | Trait | Two | Four | Six |
 |---|---|---|---|
-| **Fire** | Burn is 75% stronger | All your Burn is another 50% stronger | When a planet goes dark, all of its Burn passes on |
+| **Fire** | Burn is 75% stronger | When a planet goes dark, three quarters of its Burn passes on | When a planet goes dark, all of its Burn passes on |
 | **Ice** | 75% more Armour | Shatters hit 3.5 times as hard | Ice strikes add 1.25% of the Armour on all your planets |
 | **Water** | Mending is 75% stronger | Planets you mend turn 40% faster | Mending is another 75% stronger, and planets you mend turn 60% faster |
-| **Light** | Light planets strike 60% harder | Charged strikes hit three times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit five times as hard, three seven times |
-| **Shadow** | Echoes bounce on to the next two enemy planets | Echoes hit at three quarters strength | Echoes bounce on to every enemy planet |
+| **Light** | Light planets strike 60% harder | Charged strikes hit 2.5 times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit three times as hard, three 3.5 times |
+| **Shadow** | Echoes bounce on to the next two enemy planets, at three quarters strength | Echoes bounce on to the next four enemy planets | Echoes bounce on to every enemy planet |
 | **Energy** | 40% more Energy | Everything costs 15% less | Everything costs 35% less |
 | **Food** | 40% more Food | Each person adds 13% instead of 10% | Each person adds 20% |
 | **Science** | 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
@@ -287,7 +287,7 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Flashover** | Fire | strong | When an enemy planet goes dark, another 50% of its Burn passes on |
 | **Tempered Ice** | Ice | early | You put up twice as much Armour |
 | **Glacier Plates** | Ice | early | Every planet starts a fight with Armour worth 50% of its Health |
-| **Brittle Cold** | Ice | strong | Every second Ice strike shatters, not every fourth |
+| **Brittle Cold** | Ice | strong | Every third Ice strike shatters, not every fourth |
 | **Deep Wells** | Water | early | Your mending is 50% stronger |
 | **Undertow** | Water | early | Water planets strike 25% more often |
 | **Flood** | Water | strong | Planets you mend turn another 30% faster |
