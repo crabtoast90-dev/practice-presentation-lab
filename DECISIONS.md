@@ -1626,6 +1626,43 @@ Brian, after the game of 2026-12-31 was read: "Also, great clarity on the hearts
 
 **To hold beside it:** the Heart's holder won 74% on Standard and 68% on Large on the night of 2026-12-31 (rules 15, computer players), against his target of about 80%. That was still with its speed, which rules 17 took away.
 
+### "You earn more of X", for everything you get: the cases named to him (2026-12-31, in the design room)
+Brian, after asking why the Granary showed more than the Exchange (he had Irrigation): "A lot of things say your planet and capital gain more of X. Let's just simplify this to say you gain more of X and have it apply to things like comets and combat. Call out, any cases you think this might be problematic?"
+
+**What the game does today** *(Claude, read from `tech.js`, `data.js`, `core.js`, `game.js`, rules number 18)*: six technologies raise what "your planets and your capital earn": 35% of Energy, Food, Science or Prestige (Star Collectors, Irrigation, the Science one, Famous Skies), 20% of everything (Arcologies), 2% of everything for each technology (Applied Theory). They multiply each other, so with ten technologies one resource can stand at about 1.9 times. Since this morning four of the lines end "What you win or find is not raised" (kickoff 51, on his word about the sets). Nothing a system is handed at once is raised today: a comet (Energy 96 and 9 more for each year, Science 72 and 7.2, Prestige 60 and 9.6, twice what it was until this morning), the Prestige taken in a fight (20% to 35% of the loser's, taken from the loser), the Energy of a won fight (14 and 6 for each planet put out), a raiders' prize, what a camp holds, Heralds (10 Prestige and one more for each year, for a won fight), and what two worlds pay for a won fight (Olympe 12 Prestige, Threshold 8 Science).
+
+**The cases named to him** *(Claude; his to decide)*:
+1. Prestige taken in a fight is moved from the loser to the winner. Raised, the winner gets more than the loser loses: in his game of 2026-12-30 The Ninefold took 3.1k from him in one fight, which would be about 6k with the three lines. It favours whoever is already winning fights, against his target that the leader of year 60 wins about half the time.
+2. The sets of a resource are a different rule: "The traits of your planets earn 40% more", for Prestige another 150% with four and another 100% with six, and never the capital. Read as "you earn more" they would make Prestige 3.9 times in fights and at the capital. The design room reads his word as the technologies only.
+3. Comets were doubled this morning and can only be caught by a system. A comet of Energy in year 60 is 636; with the three lines about 1,230, where a legendary world's price starts at 182.
+4. The Long Loan pays a quarter of the Energy earned as Prestige as well. If a comet or a fight's Energy counts as earned, it pays Prestige too, and that Prestige could be raised again by Famous Skies. It needs one rule: each thing handed over is raised once, by the lines of its own resource.
+5. Food has nothing to raise: a camp gives people, not Food, and no comet gives Food. Irrigation would gain nothing while the other three gain.
+6. The page would show two numbers for one fight (what the winner got, what the loser lost), and the rivals have to reckon with the raised amounts when they weigh a fight or a comet.
+Lines that are narrower on purpose and would stay as they are: Shining Capital (the capital), Metropolis (a place with ten people), the traits of planets at home.
+
+**Nothing is ordered yet**: it waits for his word on 1 and 2.
+
+### On Fierce the rivals do not contest legendary worlds enough (2026-12-31, in the design room)
+Brian: "Playing on Fierce, I feel like the computer is not contesting me enough on legendary planets. I am very frequently getting 2 legendaries when all the other enemies in the game, 4 enemies, might have 1 or 2 combined."
+
+**His own seven games against Fierce** *(Claude, rebuilt from the logs in `hero/galaxy4/logs/`; legendary worlds held, he and then the four rivals together)*:
+
+| game | year 30 | year 45 | year 60 | end |
+|---|---|---|---|---|
+| 12-27 Large, 2nd | 0 and 4 | 0 and 4 | 2 and 8 | 3 and 7 |
+| 12-27 Large, 4th | 1 and 3 | 1 and 4 | 1 and 6 | 1 and 7 |
+| 12-28 Large, 1st | 0 and 1 | 1 and 1 | 1 and 5 | 1 and 9 |
+| 12-28 Standard, 1st | 2 and 1 | 3 and 2 | 3 and 2 | 4 and 3 |
+| 12-28 Standard, 5th | 2 and 2 | 2 and 3 | 2 and 3 | 3 and 4 |
+| 12-30 Large, 4th | 2 and 3 | 2 and 3 | 2 and 3 | 4 and 3 |
+| 12-31 Large, 1st | 1 and 1 | 2 and 2 | 2 and 2 | 4 and 5 |
+
+In his last four games he held two or three by year 45 and the four rivals two or three between them, about 0.6 each. In the first three the rivals held more than he did.
+
+**Sixteen games played by automatic players against Fierce, rules 18** (eight on each map; the first seat thinks as the rivals do): the four rivals together hold 1.0 to 1.2 legendary worlds in year 30, 1.9 to 2.4 in year 40, 2.5 to 2.8 in year 50, 2.9 to 3.5 in year 60 and 6.0 to 8.4 at the end. In years 50 and 60 nearly two of the four rivals hold none. A game has 11 legendary worlds: about six that can be had before year 50, the five behind the strong raiders from year 50, and the Heart from year 58. Of the first six about four are taken by year 50 by all five systems together. Energy is not what stops them: a rival ends with 10,000 to 15,000 unspent.
+
+**Not yet known:** what stops a rival at each legendary world it does not take (not knowing of it, its guard, the favourite build, saving for another, the way). Nothing is ordered; a session on the rivals' thinking would measure that first.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
