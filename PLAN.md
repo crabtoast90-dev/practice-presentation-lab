@@ -466,3 +466,10 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Over the films: Clean edge, with Lit by the world for legendary worlds (Brian, 2026-12-30)
 - [x] The chosen lettering is in the game
 - [ ] Brian looks at it in the game, on his phone too
+
+## Open galaxy 4, the elements reworked (Brian's kickoff 47, 2026-12-31)
+- [x] Fire's Burn passes on, Shadow's strikes bounce on, every fourth Ice strike shatters and freezes, Water quickens what it mends; Light untouched; each of the four and the freeze behind a switch of its own (rules number 13)
+- [x] Sets, technologies, legendary rules, words, Strength, rivals, documents; each new thing to be seen on the map and on the 3D stage
+- [x] Whole games before and after on both maps, with kickoffs 43 and 44 in the game; 42 was not
+- [ ] Brian plays a game with it and gives a fun score
+- [ ] Brian decides: four Fire passes on more instead of burning harder; the freeze; a legendary rule for Light and Water
