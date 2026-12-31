@@ -102,6 +102,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 | ${CALL.from} | Your capital can take its calling |
 | ${DUST.map((d) => d.year).join(', ')} | Dust clears and shows ${DUST.map((d) => 5 * ((d.common ?? 0) + (d.rare ?? 0) + (d.hidden ?? 0))).join(', ')} new worlds |
 | about 35 | Six planets: from now on a new one replaces an old one |
+| ${D.ELITE.from}, then every ${D.ELITE.every} years | Strong raiders appear at the edge of the map, ${D.ELITE.count} times in all, each in front of a legendary world nobody has seen |
 | ${TIME.heart} | The Heart opens. If you lead, everybody now turns on you |
 | ${TIME.years} | The end. Every 4 Energy left over count as 1 Prestige |
 
@@ -312,9 +313,19 @@ ${head('Who', 'Share of an even fight', 'What beating them gives')}
 ${row('Bands on the move', `anything from ${pc(RAID.match.roam[0])} to ${pc(RAID.match.roam[0] + RAID.match.roam[1])}`, `Energy (${up(RAID.prize)}) and one resource (${up(LOOSE)})`)}
 ${row('Camps', `about ${pc(RAID.match.camp)}`, 'the same Energy and 10 more, and what the camp holds')}
 ${row('Guards of a legendary world', `about ${pc(RAID.match.legend)}, one planet more`, 'the way to that world')}
+${row('Strong raiders at the edge of the map', 'by Strength instead: ' + (D.ELITE.share === 1 ? 'that' : pc(D.ELITE.share) + ' of that') + ' of the middle system', 'a legendary world, revealed to whoever beat them')}
 ${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, 'the way to the gate')}
 
 **What the five camps of a sector hold,** a different one of six things each, shown before you attack: a moon; Energy (${up(LOOT.energy)}); Science (${up(LOOT.science)}); Prestige (${up(LOOT.prestige)}); people for your capital (${LOOT.people[0]}, later ${at(LOOT.people, 80)}); the places of ${LOOT.maps[0]} unknown worlds.
+
+**Strong raiders** (Brian, 2026-12-30: "A legendary that you cannot reveal until you can defeat the raiders."). They are there for whoever is not leading, and for whoever came to discover: a goal late in the game that lies far from the Heart and from the leader.
+- **Where:** one at the outer edge of each sector, at the empty place farthest from the Heart that is at least three jumps from every home. ${D.ELITE.count} in a game, on Large ${D.SIZES.large.elite?.count ?? D.ELITE.count}.
+- **When:** the first in year ${D.ELITE.from}, then one every ${D.ELITE.every} years${D.SIZES.large.elite?.every ? ` (Large: every ${D.SIZES.large.elite.every})` : ''}, in an order drawn for each game. Everybody is told, and they are marked on the map.
+- **How strong:** set once, when they appear: ${D.ELITE.share === 1 ? 'the' : pc(D.ELITE.share) + ' of the'} Strength of the middle one of the five systems, each counted with all its planets lit. It never changes afterwards, so a system that loses can come back stronger.
+- **What lies behind them:** one of the legendary worlds not dealt in this game, drawn when they appear, and of those the ones you have not seen in your last games first. Nobody knows which until they are beaten; the rivals know no more than you do.
+- **Beating them** reveals the world to you, in full. Then it can be taken ${D.ELITE.free ? 'for nothing' : 'at the price of any legendary world'}${D.ELITE.keep ? `, and for ${D.ELITE.keep} years by nobody else` : ', by whoever stands there with the Energy'}.
+- **They never move and never attack.** Flying past them is safe.
+- **The rivals** go when a trial fight says they win and it is worth the way. One of Tough or Fierce that is not leading wants it more, and more the farther it lies from the leader.
 
 **Bands** go for the nearest system within ${RAID.eyes} units. If they win they steal ${pc(RAID.theft)} of your Energy, and raiders then leave you alone for about four years. You can attack any raiders at any time. After losing to guards you can stay beside them without being attacked again until you say so.
 
