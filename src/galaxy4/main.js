@@ -15,7 +15,7 @@ import { byId, WORLDS } from './worlds.js';
 import { ICE, NEW, WATER, BACK } from './elements.js';
 import { burnOf, everyOf, fastOf, lastOf, mendOf, shatterOf, copy, fresh, echoOf, EK, pileOf, pushOf, reachOf, foodEach, leftOf, live, nextPop, out, RK, read, sources, worldOf } from './core.js';
 import { guess, might, soon as measureSoon, work as measureOn, CLOSE, proof, proofSoon } from './strength.js';
-import * as R from './game.js';
+import * as R from './game.js'; import { NOVEL, recall } from './map.js';
 import { makeBrain, think, wits } from './brain.js';
 import { makeLog } from './log.js';
 import * as P from './prize.js';
@@ -544,7 +544,7 @@ let seed0 = 0; function start() { G = null; for (const e of ['#sky', '#hud', '#m
 const KEEP = BACK.length ? `galaxy4.game.1.${BACK.join('.')}` : 'galaxy4.game.1', quiet = () => test || q.has('go') || q.has('bot') || q.has('year'); let kept = 0;
 function keep() { if (quiet() || !G || G.over || G.fight || G.t < 1) return; const o = { G: R.pack(G), brains, stats, year: Math.floor(G.t), score: me.score, log: logs.note(diary.n) }; if (!save(KEEP, o)) save(KEEP, { ...o, log: { ...o.log, late: [] } }); /* the log never costs anybody the game */ kept = G.t; }
 // Worlds you have revealed in any game on this device, the newest first. A new galaxy is filled with others for as long as there are any.
-const seenList = () => (quiet() ? [] : store('galaxy4.seen', []).filter((id) => byId[id])), remember = (id) => { if (!quiet()) save('galaxy4.seen', [id, ...seenList().filter((x) => x !== id)].slice(0, 90)); };
+const metList = () => (quiet() ? [] : store('galaxy4.seen', []).filter((id) => byId[id])), seenList = () => recall(metList()), remember = (id) => { if (!quiet()) save('galaxy4.seen', [id, ...metList().filter((x) => x !== id)].slice(0, NOVEL)); };
 const keptGame = () => (quiet() ? null : store(KEEP, null)), forget = () => { if (!quiet()) localStorage.removeItem(KEEP); };
 // The log of the whole game (log.js), kept entry by entry (log-keep.js). It starts with the game; a game kept from before there were logs starts one where it is.
 const logs = makeKeep({ quiet, touch, store, save, q, FOES, SIZES }); let diary = null;

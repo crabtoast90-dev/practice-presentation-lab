@@ -350,9 +350,9 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | Units across | 306 | 338 |
 | How far a system flies in a year | 14 | 14 |
 
-What makes the map fair holds on both: five equal sectors, two different common worlds beside each home, rare worlds at least two jumps from a home, the legendary worlds of a sector at least four. On Large that also goes for the second legendary world of a sector, which on Standard may lie three jumps away. On Large six or seven of the ten legendary worlds are spoken of, on Standard three or four of the six.
+What makes the map fair holds on both: every sector has places and lanes of its own but as many of every kind, two common worlds beside each home, rare worlds at least two jumps from a home, the legendary worlds of a sector at least four. On Large that also goes for the second legendary world of a sector, which on Standard may lie three jumps away. On Large six or seven of the ten legendary worlds are spoken of, on Standard three or four of the six.
 
-**Standard in detail.** A round map of **211 places** joined by lanes that never cross: the Heart in the middle and five equal sectors of 42, one for each system, so nobody starts better.
+**Standard in detail.** A round map of **211 places** joined by lanes that never cross: the Heart in the middle and five sectors of 42 places, one for each system. Each is laid out differently, with as many places of every kind, and the homes stand evenly round the Heart.
 
 | In each sector | How many | What it is |
 |---|---|---|
@@ -423,7 +423,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 - **They never move and never attack.** Flying past them is safe.
 - **The rivals** go when a trial fight says they win and it is worth the way. One of Tough or Fierce that is not leading wants it more, and more the farther it lies from the leader.
 
-**Bands** go for the nearest system within 42 units. If they win they steal 20% of your Energy, and raiders then leave you alone for about four years. You can attack any raiders at any time. After losing to guards you can stay beside them without being attacked again until you say so.
+**Bands** go for the nearest system within 42 units. If they win they steal 20% of your Energy, and raiders then leave you alone for 4 years. You can attack any raiders at any time. After losing to guards you can stay beside them without being attacked again until you say so.
 
 ## 19. Fights
 
