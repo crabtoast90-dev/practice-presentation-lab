@@ -1797,6 +1797,15 @@ date | service | what | credits | running credits
 2026-12-31 | fal | Open galaxy 4, ten films, ledger call 189: clip cynosure-2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $3.83 of $6
 2026-12-31 | fal | Open galaxy 4, ten films, ledger call 190: clip cynosure-0+3, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $4.03 of $6
 2026-12-31 | fal | Open galaxy 4, ten films, ledger call 191: still cynosure-0+2 (google/nano-banana-3/edit) | $0.087 | this session $4.11 of $6
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 192: still cordelia-1 (google/nano-banana-3/edit) | $0.069 | this session $0.07 of $2
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 193: still cordelia-2 (google/nano-banana-3/edit) | $0.070 | this session $0.14 of $2
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 194: still cordelia-0 (google/nano-banana-3/edit) | $0.090 | this session $0.23 of $2
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 195: still cordelia-2+2 (google/nano-banana-3/edit) | $0.086 | this session $0.32 of $2
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 196: still cordelia-0+2 (google/nano-banana-3/edit) | $0.089 | this session $0.41 of $2
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 197: clip cordelia-0+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $0.61 of $2
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 198: clip cordelia-2+2, 8 s (minimax/h3-max-turbo/image-to-video) | $0.320 | this session $0.93 of $2
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 199: clip cordelia-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $1.13 of $2
+2026-12-31 | fal | Open galaxy 4, Cordelia, ledger call 200: clip cordelia-1+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $1.33 of $2
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
@@ -1831,5 +1840,7 @@ date | service | what | credits | running credits
 **Open galaxy, Hibernia's second film, 2026-12-31: $0.56 of its own $2, all fal, four calls.** Two first pictures, two takes of one film. No sounds bought.
 
 **Open galaxy, ten films of their own, 2026-12-31: $4.11 of its own $6, all fal, 29 calls.** Fifteen first pictures ($1.19), fourteen takes ($2.92) for ten films. No sounds bought.
+
+**Open galaxy, Cordelia's three films, 2026-12-31: $1.33 of its own $2, all fal, nine calls.** Five first pictures ($0.41), four takes ($0.92) for three films. No sounds bought.
 
 **Open galaxy, end screen look test, 2026-12-31: $0.** No paid call.

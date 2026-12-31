@@ -10,10 +10,12 @@
    "7.2 s",
    "7.2 s",
    "7.2 s",
+   "7.2 s",
    "7.2 s"
   ],
   [
    "Rare world",
+   "19.2 s, on a press",
    "19.2 s, on a press",
    "19.2 s, on a press",
    "19.2 s, on a press",
@@ -27,6 +29,7 @@
   [
    "Legendary world",
    "26.4 s, on a press",
+   "26.4 s, on a press",
    "31.2 s, on a press",
    "31.2 s, on a press",
    "31.2 s, on a press",
@@ -39,6 +42,7 @@
   [
    "Earliest moment a watcher can tell that it is not common",
    "0 s for the 22 rare and legendary worlds of two elements, by their own music. 7.2 s for the rest: the first film runs on where a common card would come",
+   "As today",
    "7.2 s: the first trait is named and the film runs on",
    "7.2 s, the same",
    "7.2 s, the same",
@@ -51,6 +55,7 @@
   [
    "Earliest moment a watcher can tell rare from legendary",
    "16.3 s: only the last trait gets the held breath and the dark",
+   "As today",
    "20.4 s: the camera leaves for a third place",
    "20.4 s, the same",
    "20.4 s, the same",
@@ -63,6 +68,7 @@
   [
    "A film alone on the screen before its words",
    "4.8 s, the last 4.3 s and half a second of dark",
+   "4.8 s, then 2.7 s and 2.2 s, not counting the 1.8 s in which the second and third open",
    "2.4 s, 3.6 s and 4.8 s, not counting the 1.8 s in which the second and third open",
    "The same",
    "The same",
@@ -75,6 +81,7 @@
   [
    "How the picture changes",
    "1 way, one film melting into the next, and one flash",
+   "1 journey, the second time through the night, and today’s dark and flash",
    "1 journey, the second time through the night; darker under the drums",
    "The same journey; the picture brightens with the music",
    "The same journey; the picture goes dark and returns",
@@ -87,6 +94,7 @@
   [
    "Sounds of its own",
    "Music for 16 combinations of elements",
+   "Today’s",
    "5 keys with 3 parts each: 15",
    "5 keys with 3 parts each: 15",
    "5 keys with 3 parts each: 15",
@@ -99,6 +107,7 @@
   [
    "What decides which one plays",
    "The elements, for the music alone",
+   "As today",
    "How rare the world is",
    "How rare the world is",
    "How rare the world is",
@@ -111,6 +120,7 @@
   [
    "Heaviest moment on a phone",
    "Two films, no canvas",
+   "31 things drawn, 53 thousand triangles, screen painted 5.8 times. Limits: 60 things, 140 thousand, 8 times",
    "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
    "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
    "32 things drawn, 53 thousand triangles, screen painted 6.8 times. Limits: 60 things, 140 thousand, 8 times",
@@ -122,7 +132,8 @@
   ],
   [
    "Added sound, if the game had it for every world",
-   "18.0 MB there now",
+   "18.3 MB there now",
+   "None, today’s own",
    "+4.0 MB, and 15.1 MB of today’s no longer needed",
    "+4.0 MB, and 15.1 MB of today’s no longer needed",
    "+4.0 MB, and 15.1 MB of today’s no longer needed",
@@ -140,6 +151,7 @@
    "None, the planet is already there",
    "None, the planet is already there",
    "None, the planet is already there",
+   "None, the planet is already there",
    "None, all drawn as it runs",
    "None, the planet is already there",
    "None"
@@ -149,6 +161,7 @@
  "card": {
   "common": {
    "today": 7.2,
+   "trip": 7.2,
    "roll": 7.2,
    "swell": 7.2,
    "hush": 7.2,
@@ -160,6 +173,7 @@
   },
   "rare": {
    "today": 19.2,
+   "trip": 19.2,
    "roll": 19.2,
    "swell": 19.2,
    "hush": 19.2,
@@ -171,6 +185,7 @@
   },
   "legendary": {
    "today": 26.4,
+   "trip": 26.4,
    "roll": 31.2,
    "swell": 31.2,
    "hush": 31.2,
@@ -183,6 +198,11 @@
  },
  "budget": {
   "phone": {
+   "trip": {
+    "calls": 31,
+    "tris": 53007,
+    "area": 5.793620123951877
+   },
    "roll": {
     "calls": 32,
     "tris": 53009,

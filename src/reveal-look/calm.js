@@ -36,7 +36,7 @@ export function calm(o) {
   // k: 0 the place is a soft patch on the planet, 1 we are in it.
   const view = (i, k, set = {}) => { const [x, y] = seen(i), w = Math.min(1, k * 1.15); start(i).draw({ uCe: [lerp(x, .5, w * w), lerp(y, .5, w * w)], uR: lerp(0, cover, k), uSc: lerp(1.14, 1, ss(0, 1, k)), uFade: ss(0, .22, k), uFa: 1, uT: R.t, ...set }); };
   const full = (j, t) => (j ? 1 : ss(P.turn, P.turn + 3, t)); // on an upright phone the first film grows from the page's layout to the whole screen
-  const self = { keepsGlobe: true, quiet: true, get globe() { return !whole; }, copies: () => F.flatMap((f) => f?.copies() ?? []), get extra() { return F.flatMap((f) => f?.extra.filter((q) => q.v) ?? []); },
+  const self = { seen, keepsGlobe: true, quiet: true, get globe() { return !whole; }, copies: () => F.flatMap((f) => f?.copies() ?? []), get extra() { return F.flatMap((f) => f?.extra.filter((q) => q.v) ?? []); },
     start() { const fx = $('#fx'); fx.style.opacity = ''; fx.className = ''; fx.hidden = false; $('#film').className = 'on own'; film.step = 0; start(0); },
     cam(t, near) {
       const low = near * .56, far = near * (tall ? 1.16 : 1.06); let i = 0, L = LEAVE[0], T = THERE[0], top = far, sun = 40, el = 12, exp = 1; const deep = P.third && t > (THERE[0] + LEAVE[1]) / 2; if (deep) { i = 1; L = LEAVE[1]; T = THERE[1]; top = near * (tall ? 1.4 : 1.6); }

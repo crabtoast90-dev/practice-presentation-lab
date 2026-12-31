@@ -1,5 +1,5 @@
-// The reveal look test: nine ways to reveal the same real planets, on the open galaxy's map. The game is not touched and nothing here reads it: words, cards and map are frozen (worlds.json, tools/reveal-look/capture.mjs).
-// ?seq=today|roll|swell|hush|grand|calm|element|descent|rule &world=phaedra|...|ten: starts with these chosen. ?debug: pictures a second. ?test: the clock moves only on __reveal.advance(ms).
+// The reveal look test: ten ways to reveal the same real planets, on the open galaxy's map. The game is not touched and nothing here reads it: words, cards and map are frozen (worlds.json, tools/reveal-look/capture.mjs).
+// ?seq=today|trip|roll|swell|hush|grand|calm|element|descent|rule &world=phaedra|...|ten: starts with these chosen. ?debug: pictures a second. ?test: the clock moves only on __reveal.advance(ms).
 import { Stage } from '../planets/stage.js';
 import { Sound } from '../planets/sound.js';
 import { SOUND } from '../planets/sounds.js';
@@ -21,7 +21,7 @@ ${[['Sequence', (s) => !s.old], ['Earlier tries', (s) => s.old]].map(([h, f]) =>
 const table = () => { $('#panel .wide').innerHTML = `<table><thead><tr><th></th>${SEQS.map((s) => `<th data-col="${s.id}" class="${s.old ? 'old' : ''}">${s.name}</th>`).join('')}</tr></thead><tbody>${M.rows.map(([a, ...r]) => `<tr><th>${a}</th>${r.map((x, i) => `<td data-col="${SEQS[i].id}" class="${SEQS[i].old ? 'old' : ''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table><p>${M.note}</p>`; }; table();
 
 const stage = new Stage($('#cv')), sound = new Sound(SOUND); sound.on = true;
-let seq = SEQS.some((s) => s.id === Q.get('seq')) ? Q.get('seq') : 'roll', world = WORLDS.some(([id]) => id === Q.get('world')) ? Q.get('world') : 'phaedra', mode = 'page', run = null, found = [], cur = null, wake = 0;
+let seq = SEQS.some((s) => s.id === Q.get('seq')) ? Q.get('seq') : 'trip', world = WORLDS.some(([id]) => id === Q.get('world')) ? Q.get('world') : 'phaedra', mode = 'page', run = null, found = [], cur = null, wake = 0;
 const reveal = makeReveal({ stage, sound, test, onEnd: after, onLeave: () => { if (mode === 'reveal') $('#map').className = 'leaving'; } });
 
 // ---- The map
@@ -29,7 +29,7 @@ const spot = (i) => { const P = PLACES[tall() ? 'phone' : 'laptop'], [bw, bh] = 
 const chosen = () => (run ? run.left[0] : world === 'ten' ? TEN[0] : world);
 function drawMap(fresh) { const m = $('#map'); m.style.backgroundImage = `url(./reveal-look/map-${tall() ? 'phone' : 'laptop'}.webp)`; m.replaceChildren(); found.forEach((id, i) => { const [x, y] = spot(i), d = document.createElement('div'); d.className = `got${id === fresh ? ' new' : ''}`; d.style.cssText = `left:${x}px;top:${y}px`; d.innerHTML = `<img alt="" src="./space/discs/${id}.webp"><span>${W[id].name}</span>`; m.append(d); }); if (run && !run.left.length) return; const b = document.createElement('button'), [x, y] = spot(run ? found.length : 0); b.id = 'light'; b.setAttribute('aria-label', 'Reveal this light'); b.style.cssText = `left:${x}px;top:${y}px`; b.onclick = go; m.append(b); }
 const fetchAhead = () => { const id = chosen(); if (id && !test) { clipFiles(W[id]).slice(0, 1).forEach((u) => clipBlob(u)); } };
-function choose() { $$('[data-seq]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.seq === seq)); $$('[data-world]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.world === world)); const S = SEQS.find((s) => s.id === seq); $('.bet').textContent = S.bet; $$('#panel [data-col]').forEach((e) => e.classList.toggle('on', e.dataset.col === 'today' || e.dataset.col === (seq === 'today' ? 'roll' : seq))); /* a phone has room for today's and one more */ $('#play').textContent = world === 'ten' ? 'Reveal all ten' : `Reveal ${say(world)}`; $('#mute').textContent = sound.on ? 'Sound on' : 'Sound off'; if (!test) { const u = new URL(location); u.searchParams.set('seq', seq); u.searchParams.set('world', world); history.replaceState(0, '', u); } }
+function choose() { $$('[data-seq]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.seq === seq)); $$('[data-world]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.world === world)); const S = SEQS.find((s) => s.id === seq); $('.bet').textContent = S.bet; $$('#panel [data-col]').forEach((e) => e.classList.toggle('on', e.dataset.col === 'today' || e.dataset.col === (seq === 'today' ? 'trip' : seq))); /* a phone has room for today's and one more */ $('#play').textContent = world === 'ten' ? 'Reveal all ten' : `Reveal ${say(world)}`; $('#mute').textContent = sound.on ? 'Sound on' : 'Sound off'; if (!test) { const u = new URL(location); u.searchParams.set('seq', seq); u.searchParams.set('world', world); history.replaceState(0, '', u); } }
 function go() {
   if (mode === 'reveal' && reveal.now) return; sound.wake(); if (world === 'ten' && !run) { run = { left: [...TEN], n: 0 }; found = []; drawMap(); } if (!run) { found = []; drawMap(); } clearTimeout(wake);
   const id = chosen(), l = $('#light'), r = l.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; cur = id; mode = 'reveal'; $('#panel').hidden = true; if (run) $('#ten').hidden = true; l.hidden = true; $('#map').style.transformOrigin = `${x}px ${y}px`; reveal.seq = seq; reveal.play(W[id], x, y);
@@ -57,7 +57,7 @@ let last = 0; const fps = Q.has('debug') && $('#ui').appendChild(Object.assign(d
 function loop(now) {
   requestAnimationFrame(loop); const gap = Math.min(.1, (now - last) / 1000 || .016); last = now; frame(gap); cost.fps += ((1 / Math.max(gap, .001)) - cost.fps) * .06;
   // Two steps down in sharpness of the films' canvas if pictures come late for a second and a half, never up again within a reveal.
-  if (reveal.now?.did.turn && !reveal.now.finished) { slow = gap > .03 ? slow + gap : Math.max(0, slow - gap * 2); if (slow > 1.5 && reveal.film.step < 2) { reveal.film.step++; slow = 0; } } else slow = 0;
+  if ((reveal.now?.did.turn || reveal.now?.trip?.away) && !reveal.now.finished) { slow = gap > .03 ? slow + gap : Math.max(0, slow - gap * 2); if (slow > 1.5 && reveal.film.step < 2) { reveal.film.step++; slow = 0; } } else slow = 0;
   if (fps) fps.textContent = `${cost.fps.toFixed(0)} pictures a second\n${reveal.now ? `${reveal.now.t.toFixed(1)} s, sharpness ${reveal.film.step}` : 'on the map'}`;
 }
 // Works out the budget numbers of the picture on screen now.
