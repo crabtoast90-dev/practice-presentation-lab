@@ -12,6 +12,7 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 - **What decided it:** two legendary worlds by year 35 (Calypso 18, Ondine 35); stopping The Cael at the Heart in year 61 and taking it in year 67; 855 Prestige a year from planets by year 88, the most of the five; 4,822 taken from The Vanth in year 88. Closest call: 123 Prestige ahead of The Cael in year 86.
 - **What he said:** nothing with the log. In the design room, of the same game: nine years from the Heart to the edge, and barely time for one more fight. The log bears both out (9.5 years; one fight with a rival after year 61).
 - **Found:** the Heart multiplied his Strength by 2.6 on the day and by 5 to 6 at the end; without it he loses to The Cael. Strength 25,791 against 4,695 for the next. The Bastion's line promised far more than it gave (mended since, kickoff 55).
+- **What he then weighed and dropped:** +1 count to every set in place of the Heart's whole step. The Heart stays as it is "for now": rules 17 already says plainly what it does, and Gemina has that rule. (`DECISIONS.md`, "The Heart's rule stays as it is".)
 - **Targets:** leader of year 60 won; holder of the Heart won; the strongest stood at most 11.9 times above the second strongest (Brian over The Cael, year 78), 5.5 times at the end: inside the limit of 30.
 
 ## What repeats (8 games, rules 2 to 15: a hint, not proof)
