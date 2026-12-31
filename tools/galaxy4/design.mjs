@@ -420,7 +420,7 @@ The heart of the game's appeal, and the most worked on part.
 - Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
 - **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
 
-There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} films; only the Heart has none of its own and borrows four. Rare and unique traits have one of their own; common traits may share (Brian: "I think common traits sharing art is totally fine").
+There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} films, and no two worlds play the same one (Brian, 2026-12-31: "Let's make new clips for all 10 of these cases").
 
 ## 24. Screens and controls
 

@@ -160,3 +160,32 @@
 {"out": "hero/galaxy4/stills/hibernia-1", "ep": "google/nano-banana-3/edit", "note": "still hibernia-1", "usd": 0.081293442, "units": "0.081293442", "secs": 28, "server": 26.792999982833862}
 {"out": "hero/galaxy4/clips/hibernia-1-try2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip hibernia-1+2, 5 s", "usd": 0.2, "units": "8.0", "secs": 4, "server": 3.7850000858306885}
 {"out": "hero/galaxy4/clips/hibernia-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip hibernia-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 4.452000141143799}
+{"out": "hero/galaxy4/stills/sunder-0", "ep": "google/nano-banana-3/edit", "note": "still sunder-0", "usd": 0.068549508, "units": "0.068549508", "secs": 20, "server": 14.821000099182129}
+{"out": "hero/galaxy4/stills/cynosure-0", "ep": "google/nano-banana-3/edit", "note": "still cynosure-0", "usd": 0.078662421, "units": "0.078662421", "secs": 24, "server": 21.13100004196167}
+{"out": "hero/galaxy4/stills/vigil-0", "ep": "google/nano-banana-3/edit", "note": "still vigil-0", "usd": 0.076566084, "units": "0.076566084", "secs": 24, "server": 21.021000146865845}
+{"out": "hero/galaxy4/stills/cynosure-1", "ep": "google/nano-banana-3/edit", "note": "still cynosure-1", "usd": 0.081556362, "units": "0.081556362", "secs": 28, "server": 24.866999864578247}
+{"out": "hero/galaxy4/stills/cindral-0", "ep": "google/nano-banana-3/edit", "note": "still cindral-0", "usd": 0.088215978, "units": "0.088215978", "secs": 33, "server": 30.722999811172485}
+{"out": "hero/galaxy4/stills/kiln-0", "ep": "google/nano-banana-3/edit", "note": "still kiln-0", "usd": 0.076924296, "units": "0.076924296", "secs": 33, "server": 30.631999969482422}
+{"out": "hero/galaxy4/stills/threshold-0", "ep": "google/nano-banana-3/edit", "note": "still threshold-0", "usd": 0.084843825, "units": "0.084843825", "secs": 37, "server": 31.996000051498413}
+{"out": "hero/galaxy4/stills/cynosure-3", "ep": "google/nano-banana-3/edit", "note": "still cynosure-3", "usd": 0.093375651, "units": "0.093375651", "secs": 37, "server": 32.6010000705719}
+{"out": "hero/galaxy4/stills/lumen-0", "ep": "google/nano-banana-3/edit", "note": "still lumen-0", "usd": 0.07964355, "units": "0.079643550", "secs": 24, "server": 21.028000116348267}
+{"out": "hero/galaxy4/clips/cynosure-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cynosure-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 4, "server": 3.5510001182556152}
+{"out": "hero/galaxy4/clips/cindral-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cindral-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 4, "server": 3.4089999198913574}
+{"out": "hero/galaxy4/clips/sunder-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip sunder-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 4, "server": 3.628000020980835}
+{"out": "hero/galaxy4/clips/threshold-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip threshold-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 4.200999975204468}
+{"out": "hero/galaxy4/clips/lumen-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip lumen-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 4, "server": 3.455000162124634}
+{"out": "hero/galaxy4/stills/vigil-0-try2", "ep": "google/nano-banana-3/edit", "note": "still vigil-0+2", "usd": 0.069177699, "units": "0.069177699", "secs": 12, "server": 11.043999910354614}
+{"out": "hero/galaxy4/stills/cynosure-3-try2", "ep": "google/nano-banana-3/edit", "note": "still cynosure-3+2", "usd": 0.070337007, "units": "0.070337007", "secs": 17, "server": 13.671000003814697}
+{"out": "hero/galaxy4/stills/kiln-0-try2", "ep": "google/nano-banana-3/edit", "note": "still kiln-0+2", "usd": 0.080631708, "units": "0.080631708", "secs": 28, "server": 24.140000104904175}
+{"out": "hero/galaxy4/stills/cynosure-1-try2", "ep": "google/nano-banana-3/edit", "note": "still cynosure-1+2", "usd": 0.090079368, "units": "0.090079368", "secs": 33, "server": 30.47699999809265}
+{"out": "hero/galaxy4/clips/cynosure-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cynosure-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 4, "server": 3.0850000381469727}
+{"out": "hero/galaxy4/clips/vigil-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip vigil-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 4, "server": 3.5929999351501465}
+{"out": "hero/galaxy4/clips/kiln-0", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip kiln-0, 5 s", "usd": 0.2, "units": "8.0", "secs": 4, "server": 3.7339999675750732}
+{"out": "hero/galaxy4/clips/cynosure-3", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cynosure-3, 8 s", "usd": 0.32, "units": "12.8", "secs": 8, "server": 4.982000112533569}
+{"out": "hero/galaxy4/clips/cindral-0-try2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cindral-0+2, 5 s", "usd": 0.2, "units": "8.0", "secs": 12, "server": 10.49399995803833}
+{"out": "hero/galaxy4/clips/sunder-0-try2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip sunder-0+2, 5 s", "usd": 0.2, "units": "8.0", "secs": 12, "server": 10.20900011062622}
+{"out": "hero/galaxy4/stills/cynosure-2", "ep": "google/nano-banana-3/edit", "note": "still cynosure-2", "usd": 0.068964192, "units": "0.068964192", "secs": 16, "server": 14.023000001907349}
+{"out": "hero/galaxy4/clips/cynosure-0-try2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cynosure-0+2, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.675999879837036}
+{"out": "hero/galaxy4/clips/cynosure-2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cynosure-2, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.901000022888184}
+{"out": "hero/galaxy4/clips/cynosure-0-try3", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cynosure-0+3, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.870000123977661}
+{"out": "hero/galaxy4/stills/cynosure-0-try2", "ep": "google/nano-banana-3/edit", "note": "still cynosure-0+2", "usd": 0.086910141, "units": "0.086910141", "secs": 37, "server": 33.89800000190735}

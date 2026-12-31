@@ -1768,6 +1768,35 @@ date | service | what | credits | running credits
 2026-12-31 | fal | Open galaxy 4, Hibernia's second film, call 160: still hibernia-1 (google/nano-banana-3/edit) | $0.081 | this test $26.23 · fal ~$183.32
 2026-12-31 | fal | Open galaxy 4, Hibernia's second film, call 161: clip hibernia-1+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.43 · fal ~$183.52
 2026-12-31 | fal | Open galaxy 4, Hibernia's second film, call 162: clip hibernia-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.63 · fal ~$183.72
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 163: still sunder-0 (google/nano-banana-3/edit) | $0.069 | this session $0.07 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 164: still cynosure-0 (google/nano-banana-3/edit) | $0.079 | this session $0.15 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 165: still vigil-0 (google/nano-banana-3/edit) | $0.077 | this session $0.22 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 166: still cynosure-1 (google/nano-banana-3/edit) | $0.082 | this session $0.30 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 167: still cindral-0 (google/nano-banana-3/edit) | $0.088 | this session $0.39 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 168: still kiln-0 (google/nano-banana-3/edit) | $0.077 | this session $0.47 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 169: still threshold-0 (google/nano-banana-3/edit) | $0.085 | this session $0.55 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 170: still cynosure-3 (google/nano-banana-3/edit) | $0.093 | this session $0.65 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 171: still lumen-0 (google/nano-banana-3/edit) | $0.080 | this session $0.73 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 172: clip cynosure-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $0.93 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 173: clip cindral-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $1.13 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 174: clip sunder-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $1.33 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 175: clip threshold-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $1.53 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 176: clip lumen-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $1.73 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 177: still vigil-0+2 (google/nano-banana-3/edit) | $0.069 | this session $1.80 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 178: still cynosure-3+2 (google/nano-banana-3/edit) | $0.070 | this session $1.87 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 179: still kiln-0+2 (google/nano-banana-3/edit) | $0.081 | this session $1.95 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 180: still cynosure-1+2 (google/nano-banana-3/edit) | $0.090 | this session $2.04 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 181: clip cynosure-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $2.24 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 182: clip vigil-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $2.44 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 183: clip kiln-0, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $2.64 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 184: clip cynosure-3, 8 s (minimax/h3-max-turbo/image-to-video) | $0.320 | this session $2.96 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 185: clip cindral-0+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $3.16 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 186: clip sunder-0+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $3.36 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 187: still cynosure-2 (google/nano-banana-3/edit) | $0.069 | this session $3.43 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 188: clip cynosure-0+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $3.63 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 189: clip cynosure-2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $3.83 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 190: clip cynosure-0+3, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this session $4.03 of $6
+2026-12-31 | fal | Open galaxy 4, ten films, ledger call 191: still cynosure-0+2 (google/nano-banana-3/edit) | $0.087 | this session $4.11 of $6
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
@@ -1800,3 +1829,5 @@ date | service | what | credits | running credits
 **Fight look test, the 3D stage, 2026-12-30: $0.15 of its own $2, all fal, one call.** The deep space round the stage. No sounds bought.
 
 **Open galaxy, Hibernia's second film, 2026-12-31: $0.56 of its own $2, all fal, four calls.** Two first pictures, two takes of one film. No sounds bought.
+
+**Open galaxy, ten films of their own, 2026-12-31: $4.11 of its own $6, all fal, 29 calls.** Fifteen first pictures ($1.19), fourteen takes ($2.92) for ten films. No sounds bought.

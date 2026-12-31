@@ -11,6 +11,7 @@ import { makeBrain, think, wits } from '../src/galaxy4/brain.js';
 import { ways } from '../src/galaxy4/map.js';
 import { tryMoments } from './galaxy4-log.mjs';
 import { stamp } from './galaxy4-version.mjs';
+import { shared, without } from './galaxy4-films.mjs';
 import { kelly } from './galaxy4-kelly.mjs';
 import { choices, kelly as kellyRules } from './galaxy4-kelly-rules.mjs';
 import { fight3d } from './galaxy4-fight3d.mjs';
@@ -94,6 +95,7 @@ export async function galaxy4Check({ browser, base, name, opts, failures, summar
     for (const w of Object.values(byId)) for (const q of w.traits) if (q[2].type !== 'one') { const text = traitLine(q[2]).replace(/<[^>]+>/g, ''); for (const [k, say] of [['near', /beside/], ['many', /for each other/], ['city', /people/], ['front', /outermost/], ['outer', /outermost/], ['inner', /innermost/], ['lend', /beside it/], ['age', /each year/], ['win', /win a fight/]]) if (q[2][k] && !say.test(text)) fail(`words: "${q[0]}" of ${w.name} never says its rule (${k})`); }
     for (const w of Object.values(byId)) { const r = w.traits.map((t) => (t[2].type === 'one' ? 2 : t[2].rare ? 1 : 0)); if (r.some((x, i) => i && x < r[i - 1])) fail(`words: ${w.name} does not keep its rarest trait for last`); if (w.clips?.length > 1 && w.clips.at(-1).trait !== w.traits.length - 1) fail(`words: the last clip of ${w.name} is not its rarest trait`); }
     const T1 = {}; for (const w of Object.values(byId)) for (const t of w.traits) (T1[t[0]] ??= []).push(w.name + (t[2].type === 'one' || t[2].rare ? '*' : '')); for (const [t, l] of Object.entries(T1)) if (l.length > 1 && l.some((x) => x.endsWith('*'))) fail(`words: ${t} is called rare or unique, but these share it: ${l}`);
+    for (const q of shared()) fail(`words: the film ${q.src} is played by ${q.by.join(' and ')}: every world has its own (Brian, 2026-12-31)`); for (const w of without()) fail(`words: ${w} has no film`); // nearly the same pictures: node scripts/galaxy4-films.mjs, by eye
     const names = Object.values(byId).map((w) => w.name); if (new Set(names).size !== names.length) fail('words: two worlds share a name'); summaries.push(`${name} words: ${names.length} worlds, keywords and difficulty answer`); await T.context.close();
   }
   async function big() { // a late fight, large
