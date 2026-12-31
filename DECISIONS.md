@@ -1574,3 +1574,6 @@ Page `type-look.html`. Question: which typefaces, and which treatment of the let
 - What no longer fits on a phone, forty years into a game: sets 2 and 4 nothing; 3 cuts "59 people", "272/660" and "Granary 2", and the longest card runs a line longer than today; 5 and 6 cut "59 people" by 2 points. The smallest numbers stand at 11 points in all.
 - The game's page itself runs in a frame, so what is shown is the game and not a copy. The films are stills of themselves. *(my call)*
 - Nothing in `src/galaxy4/` changed; rules number 10 stays.
+
+## Open galaxy: the check of raiders on the way (2026-12-31)
+- The game goes round raiders it would lose to, as Brian ordered on 2026-12-25; only the check was out of date. The check was rewritten, nothing in the game changed, rules number 10 stays *(my call)*.
