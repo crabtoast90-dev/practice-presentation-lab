@@ -1764,6 +1764,10 @@ date | service | what | credits | running credits
 2026-12-30 | fal | Fight look 2D stage, call 1: backdrop wide (google/nano-banana-3/edit) | $0.073 | this test $0.07
 2026-12-30 | fal | Fight look 2D stage, call 2: backdrop tall (google/nano-banana-3/edit) | $0.078 | this test $0.15
 2026-12-30 | fal | Fight look 3D stage, call 1: deep space for the dome (google/nano-banana-3/edit) | $0.145 | this test $0.14
+2026-12-31 | fal | Open galaxy 4, Hibernia's second film, call 159: still hibernia-1b (google/nano-banana-3/edit) | $0.080 | this test $26.15 · fal ~$183.24
+2026-12-31 | fal | Open galaxy 4, Hibernia's second film, call 160: still hibernia-1 (google/nano-banana-3/edit) | $0.081 | this test $26.23 · fal ~$183.32
+2026-12-31 | fal | Open galaxy 4, Hibernia's second film, call 161: clip hibernia-1+2, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.43 · fal ~$183.52
+2026-12-31 | fal | Open galaxy 4, Hibernia's second film, call 162: clip hibernia-1, 5 s (minimax/h3-max-turbo/image-to-video) | $0.200 | this test $26.63 · fal ~$183.72
 
 **The open galaxy, fourth version (2026-12-25):** fal $19.12 of its own $20 cap, then $6.17 for 22 clips Brian asked for the same day (21 common worlds and Corvane; stop set at $7), no call over $2; like the third version it is only in the running figure beside each call.
 
@@ -1794,3 +1798,5 @@ date | service | what | credits | running credits
 **Fight look test, the 2D stage, 2026-12-30: $0.15 of its own $2, all fal, two calls.** Two backdrops. No sounds bought.
 
 **Fight look test, the 3D stage, 2026-12-30: $0.15 of its own $2, all fal, one call.** The deep space round the stage. No sounds bought.
+
+**Open galaxy, Hibernia's second film, 2026-12-31: $0.56 of its own $2, all fal, four calls.** Two first pictures, two takes of one film. No sounds bought.

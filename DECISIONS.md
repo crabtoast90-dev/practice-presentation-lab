@@ -1410,6 +1410,17 @@ Brian: "One more thing we should change. The planet Hibernia looks cool, but is 
 
 **What follows from it** *(my calls, his to change)*: a rare world's reveal has two films, so the pillars of light become the second one, the one the dark and the flash lead up to, and the other trait needs one new film. That is a paid step: up to $2, with the two models already cleared for a sold game (Nano Banana 3 Edit and H3 Max Turbo; `CREDITS.md`, 2026-12-28), and nothing from Muse Video 2 while fal's answer is open. What the rare trait does is the session's to propose by what he said of Halgrim (the rule does what the picture shows); it builds its choice and names two others. The session also lists every other world whose name promises something its traits do not have.
 
+### Hibernia, rebuilt as a rare world (kickoff 52, 2026-12-31, rules number 16)
+**Built** *(my calls, Brian's to change)*:
+- **The idea of the world:** a frozen lake with a garden under it. The plants glow all winter; the still air above stands their light on end. The first film shows where the light comes from, the second what it becomes.
+- **Rare trait, Pillars of Light**, name and line kept ("Still air, cold enough to stand the light on end."): fights as Ice and Light at once, 11 before the elements' own share (the card says 12 Strike, 9.8 Armour, Charge), and 25% more for each other Light planet you have. What the picture shows: one pillar for every light. The share is Halgrim's; no new rule was needed. Not taken: *a Charged strike of Hibernia always shatters* (the two elements in one blow, but a new rule for the elements' code to carry); *each planet beside it that holds a Charge makes it strike harder* (more to watch, and it changes with every second).
+- **The other trait, Long Night**, name kept, new line ("Under the ice the gardens glow until spring, and spring never comes."): 5 Food a year, the ordinary trait of a rare world. Food and not Prestige: only three rare worlds had an ordinary Food trait, against six for each of the others, and no world of Ice and Light earned Food alone. The old bonus as outermost planet and the extra Armour are gone.
+- "Frost light world" stays as its kind: now it is true.
+- Price 84, Health 185, dealt from the rare pool; pools now 86 common, 34 rare, 22 legendary. Every map of a given number is therefore dealt anew: the three sums in the check's part `sizes` were worked out again on purpose.
+- **Film:** `hibernia-2`, five seconds, one of two takes; $0.56 of $2 in four calls. The other framing (the garden seen through the ice from above) was drawn and not filmed: it showed less light. The pillars film is the shorter kind, five seconds where most rare worlds' second film has eight.
+
+**Worlds whose name promises something their traits do not have** *(part 3 of the kickoff; none changed)*: Solenne, Aurelune, Candela, Auric, Coralie, Kelda, Floe, Lumen, Hollowell, Vigil, Mirador, Damson, Dewlight, Solfa, Aubade, Embry; and Tarantelle by the name of a trait. What each one lacks: KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/REPORT.md`.
+
 ### The set bonus tooltip no longer explains that a bonus is kept through a fight (2026-12-31, in the design room)
 Brian, with a picture of the tooltip's first lines ("You have 2 planets. In a fight you keep the bonus you went in with, whichever planets fall:"): "We can remove this text from the Set Bonus tooltip. We don't need to tell the player this."
 
