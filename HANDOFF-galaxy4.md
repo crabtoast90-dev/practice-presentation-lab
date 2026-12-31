@@ -1,5 +1,15 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Probes, the Heart, comets, clues and words (kickoff 51, 2026-12-31, rules number 17)
+Built and measured; waiting for a game by Brian (fun score). Words `DECISIONS.md` ("One kind of probe, Cynosure without its speed..."), numbers, every changed word and opinions KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/REPORT.md`.
+- **Where:** `PROBE`, `COMET`, `HINT`, `ONES.rush` (the Heart's speed, 0) and `WITS.comet` in `data.js`; what a comet gives `cometGives`, how far a clue may point `inReach`, `spanOf`, `fromHome` in `game.js`; how much rivals want a comet `comet` in `brain.js` (used by `wits.js` too).
+- **Put back:** the numbers of the older game stand as `BEFORE` in `scripts/galaxy4-probes.mjs`. The switches bring the rules back, not the page: choosing and steering probes is gone from it.
+- **Proof that nothing else changed:** `scripts/galaxy4-same.mjs` with those numbers against main at rules 15, all the same on Standard. On Large the old copy needs today's two numbers of Cynosure in its `ladder.js` ("rule storm" 0, "rule prism" -0.06): it lost a trait, so the quick estimate of its Strength moved by one hundredth or so, and one game in eight turned on it.
+- **Checks:** `--part=probes` (`scripts/galaxy4-changes.mjs`; `--at=<another copy>` fails on the older game in every line that the change touches). It also reads every line of the game for "more" of a resource without saying whose, and for help to other planets without saying what is raised: new worlds and technologies have to follow.
+- **Measuring:** `scripts/galaxy4-probes.mjs` plays the same maps under several sets of numbers; `--states='eager:20;8;3'` puts rivals who want comets more and less into the same game; `--hints=300` looks where clues can point.
+- **Cynosure's reveal** has three landings now, and `heart-e3.mp3` is the ending of its music for that; `heart-e4.mp3` stays, unused.
+- **The balance tool** writes the worth of things also from a run cut to plain games: `--quick --kinds=std`.
+
 ## Ten films of their own (kickoff 54, 2026-12-31)
 No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.md`, "Ten films of their own".
 - **Where:** `FILM` in `worlds.js` (file, sound, trait as written there): `cynosure-1` to `-4`, `vigil-1`, `threshold-1`, `kiln-1`, `sunder-1`, `cindral-1`, `lumen-1` in planet-clips, each with its still and its narrow copy (Kiln's is cut further right, in `clips-tall.sh`). `two-light`, `two-gate`, `two-chain`, `two-split`, `two-ash`, `two-lamp`, `light-2`, `gate-2` are no longer played here, but by the older pages: never delete them.
@@ -35,9 +45,9 @@ Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, 
 Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and Brian's, adds 30 worlds and lets the start move. Their words and every call: `DECISIONS.md`, "The open galaxy, fourth version". `galaxy-3.html` and `src/galaxy3/` are scored and stay as they are. Spent $19.12 of $20, then $6.17 for 22 clips he asked for; no more paid calls.
 
 ## Where things are
-- As in version three (`HANDOFF-galaxy3.md`), in `src/galaxy4/`. New in `data.js`: `PROBES`, `CALLINGS`, `SIX`, `ONES`, `LOOT`. New worlds `hybrids-4.js` with traits in `worlds.js`.
+- As in version three (`HANDOFF-galaxy3.md`), in `src/galaxy4/`. New in `data.js`: `PROBE`, `CALLINGS`, `SIX`, `ONES`, `LOOT`. New worlds `hybrids-4.js` with traits in `worlds.js`.
 - `map.js` turns the map, deals the five sides and puts worlds seen in earlier games last (`stale`; the page keeps the list in the browser as `galaxy4.seen`).
-- `main.js`: `take(who)` holds a probe or the system, `watch` replays a reveal, `fitTitle` shrinks the lettering of a world with four traits on small screens, a watchdog ends a fight nobody saw end.
+- `main.js`: `take(who)` holds the system (probes take no orders since 2026-12-31), `watch` replays a reveal, `fitTitle` shrinks the lettering of a world with four traits on small screens, a watchdog ends a fight nobody saw end.
 - The masters of clips, stills and globes are not in the repository. The web copies are.
 
 ## State (newest last)

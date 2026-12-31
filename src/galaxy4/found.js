@@ -29,7 +29,7 @@ export class Found {
     return `<header><div><h2>Worlds you found</h2><p class="soft">${L.length ? `${L.length} revealed in this game${first && !L.some((x) => x.id === first.id) ? `, besides ${first.name}, which you began with` : ''}. Prices are what each costs you now.` : 'Every world you reveal in this game is kept here.'}</p></div><button data-act="close">Back to the map</button></header>
 <div class="picks"><div role="group" aria-label="Who has it">${Object.entries(WHO).map(([k, t]) => b('who', k, t, n((x) => x.who === k))).join('')}</div><div role="group" aria-label="Rarity">${ORDER.map((k) => b('rarity', k, RARITY[k], n((x) => x.w.rarity === k))).join('')}</div><div role="group" aria-label="Element, two for worlds with both">${EK.map((k) => b('kind', k, `${icon(k)}<span>${KINDS[k].name}</span>`, n((x) => x.w.kinds.includes(k)))).join('')}</div></div>
 <p class="count">${picked ? `${on.length} of ${L.length} <button class="quiet" data-pick="all" data-k="all">Show all</button>` : ''}</p>
-<div class="worlds">${on.map(card).join('') || (L.length ? '<p class="soft">None of them fits.</p>' : '<p class="soft">You have not revealed any yet. Send a probe or your system to a light on the map.</p>')}</div>
+<div class="worlds">${on.map(card).join('') || (L.length ? '<p class="soft">None of them fits.</p>' : '<p class="soft">You have not revealed any yet. Your probes look for them, and your system can fly to any light on the map.</p>')}</div>
 <footer><a class="lib" href="${LIBRARY}" target="_blank" rel="opener" data-act="library">Planet library: every world there is</a></footer>`;
   }
 }

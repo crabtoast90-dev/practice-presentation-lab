@@ -1,6 +1,6 @@
 # Quiet rules of the open galaxy
 
-Rules of the current game (`galaxy-4.html`, rules number 15, 2026-12-31, with the elements as reworked) that change how a game goes and that **the page never tells the player**, or that **no record shows Brian or Kelly deciding**. Written for Brian (2026-12-30: "tell me if there's any other unsaid rules like this that have been put in"). Nothing here was changed; the list is his to go through.
+Rules of the current game (`galaxy-4.html`, rules number 17, 2026-12-31, with the elements as reworked and one kind of probe) that change how a game goes and that **the page never tells the player**, or that **no record shows Brian or Kelly deciding**. Written for Brian (2026-12-30: "tell me if there's any other unsaid rules like this that have been put in"). Nothing here was changed; the list is his to go through.
 
 **How to read it.** *Told:* where a player can read it; "no" means nowhere. "Session" under *Who decided* means a Claude session's own call that the records mark as such; "no record" means nobody wrote down a decision. V2, V3 and V4 are the second to fourth version (2026-12-25). *Weight* is my judgment from the rules, not a measurement, unless a number is given: **decides** games, **tilts** them, **small**.
 
@@ -11,7 +11,7 @@ Rules of the current game (`galaxy-4.html`, rules number 15, 2026-12-31, with th
 1. **Raiders grow with the middle system (rule 1).** It touches every game and is told nowhere. It works against whoever is behind: a system below the middle meets raiders made for somebody stronger. When you once heard of guards that adjust, your first words were "they should have static combat power".
 2. **The leader loses more in a fight, up to 35% (rule 2).** The largest swing in the game, and nobody ever asked you. I would keep the idea and have you choose the numbers.
 3. **Rivals prefer the leader as a target from the first year (rule 3).** The game says so once, in year 58, and only if you lead. I would tell it, or start it in year 58.
-4. **Rivals see every comet on the map (rule 8).** It is the one place I found where they know something you cannot. You asked for rivals that are strong "off actually playing well". I would take it out.
+4. **Rivals see every comet on the map (rule 8).** Done on 2026-12-31: comets are for systems now, and a rival's system goes only for comets on places it has seen, as yours does.
 5. **The winner's planets are back after 0.8 years, the loser's after 3.5 (rule 13).** Whoever wins once can win again at once, while the loser earns only from its capital. It feeds the late runs of one system beating everybody.
 
 ## Who is ahead, who is behind, and stronger opponents
@@ -30,13 +30,13 @@ Rules of the current game (`galaxy-4.html`, rules number 15, 2026-12-31, with th
 
 | | The rule | Number | Told | Who decided | Weight |
 |---|---|---|---|---|---|
-| 8 | Rivals' probes fly to **any comet on the map**; yours only to those on places you have seen | All, within 5 years of flight | No | No record; new in V4 | Tilts |
+| 8 | Gone since rules number 17. A rival's system goes for a comet on a place it has seen, if it gets there before the comet leaves, and weighs what it brings like the same amount spread over some years (`WITS.comet`) | 12 years | No | That rivals want them as much as they are worth: Brian, 2026-12-31. The number: session | Small |
 | 9 | From a year drawn for each rival, Tough and Fierce chase you however far away you are | Year 61 to 69; has to bring 70% of the Prestige the years on the way would make | No, on purpose | The rule Brian, 2026-12-28; both numbers a session | Decides late games |
 | 10 | Before that they begin no chase that should take longer than this, and give up after a time | 7 years; 9 years | No | Session, 2026-12-28 (the 9 is older) | Tilts |
 | 11 | In year 48 Tough and Fierce rivals draw whether they go for the Heart, and again every 4 years; if nobody would, the strongest goes | 95% if clearly strongest (one and a half times the next), 55% if close, 20% if weaker | No | A weighted chance: Brian. The numbers: session; two other sets lie in `RIVALS-answers.md` and were never chosen between. They played alike | Tilts |
 | 12 | From year 66 Fierce puts fighting first: rebuilds for it, takes closer fights, goes in half hurt | Strength counts 1.3 times; fights from 45% Health, before 85% | No | The rule Brian, 2026-12-26; the numbers a session | Tilts |
 
-Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rivals always fly two Pathfinders and get nothing from beacons or rumours; those only ever help you (no record). Rivals keep out of the way of systems and raiders they would lose to (session, 2026-12-28; told in part).
+Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rivals fly two probes that explore by themselves, as you do (Brian, 2026-12-31), and get nothing from beacons or rumours; those only ever help you (no record). Rivals keep out of the way of systems and raiders they would lose to (session, 2026-12-28; told in part).
 
 ## Fights
 
@@ -50,6 +50,7 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 | 18 | How the elements work inside: how much of a hit stays as Burn and how it fades, how much Armour and Mending a strike makes | 110% of a hit stays, 17% of it hurts each second, 11% fades; Armour .85 and Mending 1.1 times the strike | In words, without the numbers | Session, kickoff 47; how Burn hurts and fades V2 | Tilts |
 | 19 | A Shadow planet whose strikes hit every enemy planet also bounces, so the planets behind the outermost one are hit twice by one strike | The usual strength of an Echo | No | Session, kickoff 47 | Small |
 | 20 | Whoever is chasing strikes first in every moment of the fight. If neither chases the other, you do | One twentieth of a second | No | No record | Small |
+| 43 | **A set bonus is kept through a fight:** planets that go dark still count for the sets the system went in with | All sets | No longer, by Brian's choice (2026-12-31: "We don't need to tell the player this."). While planets are dark in a fight the tooltip of a set says how many went in and how many still shine | Brian | Tilts |
 | 21 | Beating a system pays Energy | 14, and 6 for each planet put out | Only afterwards | No record, V2 | Small |
 
 ## Raiders
@@ -82,10 +83,10 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 | | The rule | Number | Told | Who decided | Weight |
 |---|---|---|---|---|---|
 | 37 | Dust hides worlds near every home until three fixed years | Years 30, 46, 62 | Each cloud's year on the map | Session, V3 | Tilts |
-| 38 | A comet appears at fixed intervals and stays a while | From year 9, every 1.7 years (Large 1.4), 8 years, at most 7 (Large 9) | How long one stays, on its card | Session, V3 (what they give: Brian) | Small |
+| 38 | A comet appears at fixed intervals and stays a while | From year 9, every 1.7 years (Large 1.4), 8 years, at most 7 (Large 9) | How long one stays, on its card | Session, V3 (that only systems catch them, and twice the amount: Brian, 2026-12-31) | Small |
 | 39 | Every sector is laid out the same: two unlike common worlds beside each home, rare ones two jumps away or more, the first legendary one four or more | - | No | No record | Tilts, for everybody alike |
 | 40 | Worlds you saw in your last games come last, so games in a row differ. That includes the ones behind strong raiders | - | No | Session, V4 | Small |
-| 41 | Rumours come by themselves, always about the legendary world nearest your home that nobody has spoken of | Years 2, 16, 30 | When they come | No record of the years | Small |
+| 41 | Rumours come by themselves and from beacons, always about the legendary world nearest your home that is still open and not further away than 70% of the way across the map. Those further out are never spoken of | Years 2, 16, 30; 70% | When they come; not the 70% | The 70%: Brian, 2026-12-31. The years: no record. That a beacon measures from your home and not from itself: session | Small |
 | 42 | Your system goes round raiders and rivals it would lose to, however long that takes | No limit | A detour is announced | Session, 2026-12-28 | Small |
 
 ## Told on the page, but a session chose it
@@ -93,7 +94,7 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 No record shows Brian or Kelly deciding these, though a player can read them.
 
 - **Decide or tilt games:** worlds grow dearer by 50% for every 100 Energy of worlds taken (the rule is Brian's, the 50% a session's, reported to him); what buildings cost and do on each rarity (the same); each person adds 10%; one building to a planet, made Great once; the capital cannot be attacked; the capital's calling in year 22, its six kinds and the prices of its levels (130, 300, 600, 1,100); what two and six of a kind do; the numbers of the reworked elements (the ideas are Brian's; how strong, and that a shatter freezes the front planet for a second, a session's, kickoff 47, waiting for his game); the Heart opens in year 58 and takes 5 years (that it takes time: Brian).
-- **Small:** 36 Energy to start with; Leapers 15% faster; Prospectors 40% more from comets; a third Pathfinder; at most three Charges on a planet with six Light.
+- **Small:** 36 Energy to start with; at most three Charges on a planet with six Light.
 
 ## Left out, because Brian has ruled on them
 

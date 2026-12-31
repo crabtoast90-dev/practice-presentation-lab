@@ -83,7 +83,7 @@ export function makeLog(G, { brains = [], write = () => {}, n = 0 } = {}) {
   return L;
 }
 // The top of a file. hooks: what stood in the address and changes the game. from: the year the log begins, when that is not the first.
-export const headOf = (G, o = {}) => ({ game: 'open-galaxy-4', version: VERSION, ...(BACK.length ? { elementsBack: BACK } : {}), map: { seed: G.seed, size: G.size ?? 'standard' }, rivals: G.foes, oldRivals: !!G.old, probes: G.sys[0].probe, years: TIME.years, sides: SIDES, buildings: Object.fromEntries(Object.entries(BUILD).map(([k, b]) => [k, b.name])), ...o });
+export const headOf = (G, o = {}) => ({ game: 'open-galaxy-4', version: VERSION, ...(BACK.length ? { elementsBack: BACK } : {}), map: { seed: G.seed, size: G.size ?? 'standard' }, rivals: G.foes, oldRivals: !!G.old, probes: G.sys[0].probes.length, years: TIME.years, sides: SIDES, buildings: Object.fromEntries(Object.entries(BUILD).map(([k, b]) => [k, b.name])), ...o });
 export const fileOf = (head, lines) => `{"head":${JSON.stringify(head)},\n"log":[\n${lines.join(',\n')}\n]}\n`;
 
 // ---- Reading

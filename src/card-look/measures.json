@@ -134,8 +134,8 @@
   },
   "common": {
    "today": {
-    "words": 60,
-    "pieces": 22,
+    "words": 58,
+    "pieces": 21,
     "small": 12,
     "scroll": true,
     "tall": 448,
@@ -262,8 +262,8 @@
   },
   "heart": {
    "today": {
-    "words": 190,
-    "pieces": 45,
+    "words": 209,
+    "pieces": 44,
     "small": 12,
     "scroll": true,
     "tall": 642,
@@ -278,13 +278,13 @@
     }
    },
    "halves": {
-    "words": 106,
-    "pieces": 62,
+    "words": 102,
+    "pieces": 60,
     "small": 14,
     "scroll": false,
-    "tall": 529,
+    "tall": 480,
     "wide": 700,
-    "room": 0.4,
+    "room": 0.36,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -294,13 +294,13 @@
     }
    },
    "strip": {
-    "words": 96,
-    "pieces": 52,
+    "words": 92,
+    "pieces": 50,
     "small": 14,
     "scroll": false,
-    "tall": 596,
+    "tall": 547,
     "wide": 520,
-    "room": 0.34,
+    "room": 0.31,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -310,13 +310,13 @@
     }
    },
    "rows": {
-    "words": 99,
-    "pieces": 52,
+    "words": 95,
+    "pieces": 50,
     "small": 14,
     "scroll": false,
-    "tall": 594,
+    "tall": 546,
     "wide": 520,
-    "room": 0.34,
+    "room": 0.31,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -328,7 +328,7 @@
   },
   "long": {
    "today": {
-    "words": 114,
+    "words": 115,
     "pieces": 34,
     "small": 12,
     "scroll": true,
@@ -532,8 +532,8 @@
   },
   "common": {
    "today": {
-    "words": 60,
-    "pieces": 22,
+    "words": 58,
+    "pieces": 21,
     "small": 12,
     "scroll": true,
     "tall": 446,
@@ -660,8 +660,8 @@
   },
   "heart": {
    "today": {
-    "words": 190,
-    "pieces": 45,
+    "words": 209,
+    "pieces": 44,
     "small": 12,
     "scroll": true,
     "tall": 830,
@@ -676,13 +676,13 @@
     }
    },
    "halves": {
-    "words": 76,
-    "pieces": 34,
+    "words": 72,
+    "pieces": 32,
     "small": 14,
     "scroll": false,
-    "tall": 574,
+    "tall": 525,
     "wide": 378,
-    "room": 0.66,
+    "room": 0.6,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -692,13 +692,13 @@
     }
    },
    "strip": {
-    "words": 96,
-    "pieces": 52,
+    "words": 92,
+    "pieces": 50,
     "small": 14,
     "scroll": false,
-    "tall": 683,
+    "tall": 635,
     "wide": 378,
-    "room": 0.78,
+    "room": 0.73,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -708,13 +708,13 @@
     }
    },
    "rows": {
-    "words": 99,
-    "pieces": 52,
+    "words": 95,
+    "pieces": 50,
     "small": 14,
     "scroll": false,
-    "tall": 675,
+    "tall": 627,
     "wide": 378,
-    "room": 0.78,
+    "room": 0.72,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -726,7 +726,7 @@
   },
   "long": {
    "today": {
-    "words": 133,
+    "words": 134,
     "pieces": 37,
     "small": 12,
     "scroll": true,
