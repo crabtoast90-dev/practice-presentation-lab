@@ -2,7 +2,7 @@
 
 Written from the game's own data by `node tools/galaxy4/content.mjs`; run it again after a change. The rules behind the words (Strike, Burn, home rings, people, sets) are in `DESIGN-galaxy4.md`.
 
-**142 worlds:** 87 common, 33 rare, 22 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 42 hot, 56 mild, 44 cold.
+**142 worlds:** 86 common, 34 rare, 22 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 42 hot, 56 mild, 44 cold.
 
 - Every world has one trait that **earns** and one that **fights**. A legendary world also has a **unique** trait that changes a rule and that no other world has.
 - Common worlds have two ordinary traits. A rare world has one trait of rare strength, a legendary world has a rare trait and its unique one.
@@ -28,9 +28,9 @@ How many worlds carry each resource together with each element (a world with two
 | | Fire | Ice | Water | Light | Shadow | Worlds |
 |---|---|---|---|---|---|---|
 | Energy | 14 | 9 | 8 | 6 | 7 | 39 |
-| Food | 9 | 6 | 15 | 8 | 6 | 38 |
+| Food | 9 | 7 | 15 | 9 | 6 | 39 |
 | Science | 5 | 11 | 10 | 8 | 12 | 39 |
-| Prestige | 9 | 9 | 8 | 13 | 7 | 41 |
+| Prestige | 9 | 8 | 8 | 13 | 7 | 40 |
 
 ## Legendary worlds (22)
 
@@ -41,7 +41,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Calypso**<br>Flowering sea world | Mild | **The Great Flowering**<br>*Every new life is a feast here.*<br>Every person born anywhere in your system brings 8 Prestige and 8 Science. | **Petal Tides** (rare trait)<br>*The whole sea flowers twice a year.*<br>+6 Food +5 Prestige a year. | **The Undertow**<br>*It gives back more than it takes.*<br>17 Strike, 26 Mending |
 | **Celestine**<br>Hanging lake world | Mild | **The Circle of Falls**<br>*What people admire, they fight for.*<br>All your planets strike 5% harder for each Prestige planet you have. | **Lakes in the Sky** (rare trait)<br>*A thousand lakes, each on its own pillar.*<br>+5.5 Prestige +5.5 Food a year. | **The Upright Sea**<br>*The sea gathers the sun, and lets it go.*<br>13 Strike, 14 Mending, Charge. Fights as Water and Light at once. |
 | **Corvane**<br>Eclipse world | Mild | **The Black Sun**<br>*Its moon hides the star, and lets the best of it past.*<br>Every Echo of yours hits as hard as a charged strike. | **Needle Forest**<br>*Every needle points at something nobody has found.*<br>+7 Science a year. | **The Racing Dark** (rare trait)<br>*A wall of night crosses the world in an hour, and gold runs ahead of it.*<br>18 Strike, Charge, Echo. Fights as Light and Shadow at once. |
-| **Cynosure**<br>The Heart | Mild | **The Storm at the Middle**<br>*Seas thrown high enough to snow back down.*<br>Your system travels 50% faster.<br><br>**The First Gate**<br>*Everything started here, and still remembers it.*<br>All your planets are at home on every ring, and each pair or four of a kind counts for more. | **The Undying River** (rare trait)<br>*Ice, and a river that never froze.*<br>+3.5 Energy +4 Food +4 Science +6.5 Prestige a year. | **Rivers of Fire** (rare trait)<br>*On the far side of the same mountains.*<br>18 Strike, 20 Burn, 16 Armour, 20 Mending, Charge, Echo. Fights as all five elements at once. |
+| **Cynosure**<br>The Heart | Mild | **The Storm at the Middle**<br>*Seas thrown high enough to snow back down.*<br>Your system travels 50% faster.<br><br>**The First Gate**<br>*Everything started here, and still remembers it.*<br>All your planets are at home on every ring, and each pair or four of a kind counts for more. | **The Undying River** (rare trait)<br>*Four rivers in one bed, and none of them ever ran dry.*<br>+3.5 Energy +4 Food +4 Science +6.5 Prestige a year. | **Rivers of Fire** (rare trait)<br>*They all leave from one place, and it beats.*<br>18 Strike, 20 Burn, 16 Armour, 20 Mending, Charge, Echo. Fights as all five elements at once. |
 | **Eldrane**<br>Quenched world | Cold | **The Quenched Blade**<br>*Fire made it. Ice gave it an edge.*<br>All your planets strike 6% harder for each Fire and each Ice planet you have. One that is both counts twice. | **Curtain of Ice**<br>*Winter hangs over the forge, and each keeps the other honest.*<br>+6.5 Energy a year. | **Snow and Embers** (rare trait)<br>*Whichever of the two reaches you first, the other is behind it.*<br>20 Strike, 21 Burn, 17 Armour. Fights as Fire and Ice at once. |
 | **Gemina**<br>Twin world | Mild | **The Twin**<br>*Everything here comes in pairs.*<br>Every element and every resource you have counts as one more planet of its kind towards its bonuses. | **Shared Skies** (rare trait)<br>*Two worlds, one harvest.*<br>+5 Energy +5 Science a year. | **Fire and Tide**<br>*One burns, one drowns.*<br>17 Strike, 19 Burn, 19 Mending. Fights as Fire and Water at once. |
 | **Hestia**<br>Ember garden world | Hot | **The Great Hearth**<br>*Every fire down there is a home, and every home fights.*<br>Every person adds twice as much to your strikes. | **Ember Fields**<br>*The ground is warm all winter.*<br>+7 Food a year. | **Umbrella of Fire** (rare trait)<br>*It comes down everywhere at once.*<br>16 Strike, Barrage, 23 Burn |
@@ -59,7 +59,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Thetis**<br>Great wave world | Mild | **Inside the Wave**<br>*Everything you learn lifts everything you have.*<br>Every planet and the capital earn 3% more for each technology you have. | **The Woven Sea**<br>*Two oceans cross here, and neither gives way.*<br>+7 Science a year. | **The Great Wave** (rare trait)<br>*It has been round the planet a hundred times, and it is still growing.*<br>19 Strike, 12% Growth, 21 Mending |
 | **Valdris**<br>Iron world | Hot | **Field of Trophies**<br>*It remembers every victory, and stands on them.*<br>All your planets strike 9% harder for every fight you have won, before or after you found it. | **Iron Rain**<br>*It rains weapons, more or less.*<br>+7.5 Energy a year. | **The Red March** (rare trait)<br>*It only knows one direction.*<br>20 Strike, 80% Rage, 22 Burn |
 
-## Rare worlds (33)
+## Rare worlds (34)
 
 | World | Home | Earns | Fights |
 |---|---|---|---|
@@ -72,6 +72,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Chiara**<br>Striped light world | Mild | **Ring Shadows**<br>*The rings write a new line across the hills every day.*<br>+5.5 Prestige a year. | **Light and Shade** (rare trait)<br>*You are standing in one of them, and it strikes from the other.*<br>12 Strike, Charge, Echo. Fights as Light and Shadow at once. |
 | **Halgrim**<br>Ice legion world | Cold | **Walking Stones**<br>*They leave tracks. Nobody has ever seen one move.*<br>+5 Science a year. | **The White Legion** (rare trait)<br>*It stands there all winter, and it waits for the others.*<br>16 Strike, 14 Armour. +25% for each other Ice planet you have. |
 | **Helion**<br>Flare world | Hot | **Red Horizon** (rare trait)<br>*It burns, it pays, and nobody forgets it.*<br>+4.5 Energy +4.5 Prestige a year. | **Touch of the Star**<br>*The flare reaches out and touches the ground.*<br>11 Strike, 12 Burn. +50% beside a Fire planet. |
+| **Hibernia**<br>Frost light world | Cold | **Long Night**<br>*Under the ice the gardens glow until spring, and spring never comes.*<br>+5 Food a year. | **Pillars of Light** (rare trait)<br>*Still air, cold enough to stand the light on end.*<br>12 Strike, 9.8 Armour, Charge. Fights as Ice and Light at once, +25% for each other Light planet you have. |
 | **Iridane**<br>Rainbow metal world | Hot | **The Rainbow Stairs** (rare trait)<br>*Nobody cut them. Everybody wants to climb them, or to know why.*<br>+4.5 Prestige +4.5 Science a year. 15% more for each other Prestige planet you have. | **Metal Ribbons**<br>*They ring like bells, and flash like blades.*<br>6.8 Strike, Charge. +50% beside a Prestige planet. |
 | **Lazuline**<br>Blue fire world | Hot | **Yellow Chimneys**<br>*The gas comes up by itself. You only need to light it.*<br>+4.5 Energy a year. | **Blue Fire** (rare trait)<br>*One fire is a warning. All of them together are this.*<br>15 Strike, 17 Burn. +25% for each other Fire planet you have. |
 | **Lucerne**<br>Crystal aurora world | Cold | **Crystal Towers**<br>*They drink the skyfire down to their roots.*<br>+5.5 Prestige a year. | **The Great Lens** (rare trait)<br>*It lights whoever stands beside it.*<br>9 Strike, Charge. +40% for planets beside it. |
@@ -97,7 +98,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Violane**<br>Open geode world | Cold | **Agate Banks**<br>*Every band is a flood, and somebody has counted them.*<br>+5 Science a year. | **The Open Geode** (rare trait)<br>*The more famous your worlds, the darker it glitters.*<br>19 Strike, Echo. +25% for each other Prestige planet you have. |
 | **Zephyrine**<br>Floating island world | Mild | **The Floating Isles** (rare trait)<br>*They sail, they pay, and everybody wants to live on one.*<br>+4.5 Energy +4.5 Prestige a year. | **Quick Skies**<br>*Nothing up here holds still.*<br>6.8 Strike, 20% Haste, Charge |
 
-## Common worlds (87)
+## Common worlds (86)
 
 | World | Home | Earns | Fights |
 |---|---|---|---|
@@ -137,7 +138,6 @@ How many worlds carry each resource together with each element (a world with two
 | **Halcyon**<br>Hail garden world | Mild | **Hail Gardens**<br>*The plants here close like shutters, then open again.*<br>+5 Food a year. | **White Hail**<br>*As big as houses, and never late.*<br>11 Strike, 9.2 Armour. +50% beside an Ice planet. |
 | **Halden**<br>Temperate world | Mild | **Deep Topsoil**<br>*Things grow here that grow nowhere else.*<br>+4 Food a year. The planets beside it earn 15% more. | **Mild Seasons**<br>*Wounds close overnight.*<br>9.6 Strike, 15 Mending |
 | **Heliodor**<br>Sun crystal world | Hot | **Sun Pillars**<br>*They charge all day and hum all night.*<br>+4.5 Energy a year. | **Noon**<br>*There is no shade anywhere, and it is only getting brighter.*<br>6 Strike, 9% Growth, Charge |
-| **Hibernia**<br>Frost light world | Cold | **Pillars of Light**<br>*Still air, cold enough to stand the light on end.*<br>+5 Prestige a year. 50% more as your outermost planet. | **Long Night**<br>*The ice has nothing to do but grow.*<br>11 Strike, 13 Armour |
 | **Hoar**<br>Frost forest world | Cold | **Frost Forest**<br>*The trees froze standing, with every ring readable.*<br>+4 Science a year. 50% more beside a Food planet. | **Needle Frost**<br>*It grows inward.*<br>11 Strike, 9% Growth, 9.2 Armour |
 | **Hollin**<br>Half-dead world | Mild | **The Green Line**<br>*It moves a mile every year, and nobody knows why.*<br>+4 Science a year. 50% more beside a Food planet. | **Rainwall**<br>*It rains hardest where it hurts.*<br>11 Strike, 12 Mending |
 | **Hollowell**<br>Glowing cave world | Mild | **Under Sky**<br>*The gardens down here have never seen a sun.*<br>+5 Food a year. | **Hollow Ground**<br>*Every sound comes back, louder.*<br>13 Strike, 50% Revenge, Echo |
@@ -145,7 +145,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Iris**<br>Locked world | Cold | **Twilight Belt**<br>*One narrow ring of perfect weather.*<br>+5 Food a year. | **Two Faces**<br>*The frozen half is quarried for ice walls.*<br>11 Strike, 13 Armour |
 | **Isfell**<br>Ice arch world | Cold | **Blue Arches**<br>*Ships fly through them for luck.*<br>+5.5 Prestige a year. | **Falling Arch**<br>*Sometimes it is not luck.*<br>11 Strike, 9.2 Armour. +50% while outermost. |
 | **Kelda**<br>Iceberg sea world | Cold | **Burning Ice**<br>*Gas leaks from the sea bed and never goes out.*<br>+4.5 Energy a year. | **Ice Fleet**<br>*Mountains that drift wherever you need them.*<br>11 Strike, 9.2 Armour. +50% beside a Water planet. |
-| **Kiln**<br>Furnace world | Hot | **Black Glass**<br>*Every lens in the Reach starts here.*<br>+5 Science a year. | **Volcano Chain**<br>*One wakes the next.*<br>10 Strike, 11 Burn. +50% beside a Fire planet. |
+| **Kiln**<br>Furnace world | Hot | **Black Glass**<br>*Every lens in the Reach starts here.*<br>+5 Science a year. | **Furnace Row**<br>*One wakes the next.*<br>10 Strike, 11 Burn. +50% beside a Fire planet. |
 | **Kindle**<br>Burning grass world | Mild | **Burning Grass**<br>*It burns every year, and comes back thicker.*<br>+3.5 Food a year. 3% more for each year with you, up to 100%. | **Running Fire**<br>*It jumps from hill to hill.*<br>10 Strike, 11 Burn. +50% beside a Fire planet. |
 | **Lagune**<br>Lagoon dune world | Hot | **Rain Lagoons**<br>*Every year the rain fills new ones, and life starts over.*<br>+4 Science a year. 50% more beside a Water planet. | **Shifting Shore**<br>*By morning the water is somewhere else.*<br>9.6 Strike, 20% Haste, 11 Mending |
 | **Librane**<br>Balanced stone world | Cold | **Balanced Stones**<br>*The wind rocks them, and the rocking lights the towns.*<br>+4.5 Energy a year. 40% more as your outermost planet. | **Tipping Point**<br>*It has to fall on somebody.*<br>13 Strike, Echo. +50% while outermost. |
@@ -176,23 +176,22 @@ How many worlds carry each resource together with each element (a world with two
 | **Snowmere**<br>Ice wave world | Cold | **Frozen Waves**<br>*The sea stopped in the middle of a storm.*<br>+5.5 Prestige a year. | **The Next Wave**<br>*It is still coming, very slowly.*<br>11 Strike, 9.2 Armour. +50% while outermost. |
 | **Solfa**<br>Hot spring world | Mild | **Hot Springs**<br>*The rift warms half the farms.*<br>+4 Food a year. 60% more beside a Fire planet. | **Soft Ground**<br>*It swallows what is fired at it.*<br>9.6 Strike, 11 Mending +30% Health |
 | **Strata**<br>Painted mountain world | Hot | **Painted Mountains**<br>*Every stripe is an age, and there is time to read them all.*<br>+5 Prestige a year. 3% more for each year with you, up to 100%. | **Rust Wind**<br>*It carries the mountains off, a grain at a time.*<br>8.8 Strike, 25% Haste, 9.6 Burn |
-| **Sunder**<br>Tide-split world | Mild | **Parted Sea**<br>*Twice a day the sea floor lies open to mine.*<br>+4.5 Energy a year. | **High Water**<br>*The tide comes in on whoever is outside.*<br>9.6 Strike, 11 Mending. +50% while outermost. |
+| **Sunder**<br>Tide-split world | Mild | **Low Water**<br>*Twice a day the sea floor lies open to mine.*<br>+4.5 Energy a year. | **High Water**<br>*The tide comes in on whoever is outside.*<br>9.6 Strike, 11 Mending. +50% while outermost. |
 | **Tally**<br>Barren world | Hot | **Open Veins**<br>*The oldest carvings anywhere are on these rocks.*<br>+5 Prestige a year. 3% more for each year with you, up to 100%. | **Quiet Ground**<br>*You never see where it came from.*<br>13 Strike, 20% Haste, Echo |
 | **Tansy**<br>Grassland world | Mild | **Golden Plains**<br>*Grain to the horizon, three times a year.*<br>+5 Food a year. | **Open Country**<br>*Nothing stands in the way of the sun.*<br>6.8 Strike, Charge |
 | **Tarn**<br>Black ice world | Cold | **Black Ice**<br>*There is fuel under it as far as anyone has drilled.*<br>+3.5 Energy a year. 3% more for each year with you, up to 100%. | **Pressure Ridge**<br>*Two plates, neither giving way.*<br>11 Strike, 20% Rally, 9.2 Armour |
 | **Tephra**<br>Ash farm world | Hot | **Ash Terraces**<br>*The best soil there is, if you sleep lightly.*<br>+5 Food a year. | **Falling Ash**<br>*It is still hot when it lands.*<br>10 Strike, 15 Burn |
-| **Threshold**<br>Ruin world | Mild | **The Old Gate**<br>*Someone was here first. They left notes.*<br>+4 Science a year. +8 Science each time you win a fight. | **Quiet Shore**<br>*Whoever built it built it to last.*<br>13 Strike, Echo +40% Health |
+| **Threshold**<br>Ruin world | Mild | **The Written Plain**<br>*Someone was here first. They left notes.*<br>+4 Science a year. +8 Science each time you win a fight. | **Quiet Shore**<br>*Whoever built it built it to last.*<br>13 Strike, Echo +40% Health |
 | **Tourmaline**<br>Moss tower world | Mild | **Moss Towers**<br>*Every ledge of them is a field, and the falls do the watering.*<br>+5 Food a year. | **Standing Stone**<br>*The water has been at it for a million years.*<br>9.6 Strike, 11 Mending +30% Health |
 | **Umber**<br>Canyon shade world | Hot | **The Long Shade**<br>*People book years ahead to walk one canyon.*<br>+5 Prestige a year. 50% more from 5 people. | **Ambush Country**<br>*It is always the canyon behind you.*<br>13 Strike, 20% Haste, Echo |
 | **Varuna**<br>Endless rain world | Mild | **Endless Rain**<br>*The rain runs the turbines, all year long.*<br>+4.5 Energy a year. | **The Flood**<br>*It rises a little more with every hour.*<br>9.6 Strike, 9% Growth, 11 Mending |
 | **Verdane**<br>Green giant | Mild | **Living Clouds**<br>*Something in there answers back. It is also delicious.*<br>+5 Food a year. | **Heavy Air**<br>*Whatever is said here is said twice.*<br>14 Strike, Echo |
-| **Vigil**<br>Polar light world | Cold | **Skyfire Canyon**<br>*People cross the stars to stand under it.*<br>+5 Prestige a year. 50% more beside a Prestige planet. | **Black River**<br>*Water that never freezes, under walls that never melt.*<br>11 Strike, 9.2 Armour +30% Health |
+| **Vigil**<br>Polar light world | Cold | **The Polar Crown**<br>*People cross the stars to stand under it.*<br>+5 Prestige a year. 50% more beside a Prestige planet. | **Black River**<br>*Water that never freezes, under walls that never melt.*<br>11 Strike, 9.2 Armour +30% Health |
 | **Vitrine**<br>Glass and ice world | Cold | **Clear Ice**<br>*It carries light the way wire carries power.*<br>+4 Science a year. 50% more beside a Light planet. | **Cut Glass**<br>*Every edge of it is sharp.*<br>12 Strike, 10 Armour |
 
 ## Trait names used on more than one world
 
 - **Black River**: Vigil, Cairn
 - **Lamplit Sea**: Lumen, Solenne, Pellucid
-- **Parted Sea**: Sunder, Skerry
 
 The Heart, Cynosure, borrows its four films from Pyrrha, Skadi, Thalor and Aurelune. Every other film belongs to one world.

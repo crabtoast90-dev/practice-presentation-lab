@@ -8,7 +8,7 @@ function lasting(o, i, words) {
   const go = (v, r) => { v.playbackRate = r; v.play().catch(() => {}); }, from = first ? c.from ?? o.R.t : o.R.t, two = { pic: c.pic, blend: true }; let at = 0, melt = -1, last = o.R.t, rate = 0, pos = [];
   c.rolled = c.mine = true; c.from = from; c.blend = true;
   const ready = () => { if (rate || !c.v.duration) return !!rate; rate = first ? (o.test ? .8 : c.v.playbackRate) : Math.max(.66, Math.min(.8, (c.v.duration - FADE) / (words - from))); two.v = c.v.cloneNode(); two.v.muted = two.v.playsInline = true; two.v.className = ''; two.v.src = c.url; two.rate = c.rate = rate; two.v.load(); if (!o.test && !first) { if (c.v.currentTime > .05) c.v.currentTime = 0; go(c.v, rate); } return true; };
-  const L = [c, two];
+  const L = [c, two]; Object.defineProperty(two, 'glow', { get: () => c.glow, set() {} }); // the copy shines from the same place
   return { extra: L, stop() { for (const q of L) q.v?.pause(); }, copies: () => pos,
     draw(set) {
       const t = o.R.t, dt = Math.max(0, t - last); last = t; if (!ready()) return o.film.draw('calm', c, c, { uO: 0, ...set });
@@ -21,11 +21,13 @@ function lasting(o, i, words) {
 
 export function calm(o) {
   const { R, P, film, still, ss, stage, $ } = o, c = R.clips, n = P.third ? 3 : 2, tall = innerWidth < innerHeight, did = {}, F = [], once = (k, f) => { if (!did[k]) { did[k] = 1; f(); } };
-  const cover = .5 * Math.hypot(innerWidth, innerHeight) / Math.min(innerWidth, innerHeight) + .75, WORDS = [P.hit1, P.hit2, P.hit3], LEAVE = [P.leave1, P.leave2], THERE = [P.there2, P.there3], OPEN = 2.3, CLOSE = 1.9;
+  const cover = .5 * Math.hypot(innerWidth, innerHeight) / Math.min(innerWidth, innerHeight) + .75, WORDS = [P.hit1, P.hit2, P.hit3], LEAVE = [P.leave1, P.leave2], THERE = [P.there2, P.there3], OPEN = P.opens ?? 2.3, CLOSE = P.closes ?? 1.9;
   const S = [[0, 14], [74, -12], [205, 10]], A0 = -24 + 7.2 * 1.1; let whole = true, out = null;
   const seen = (i) => { const [a, l] = S[i], x = (A0 + a) * RAD, y = l * RAD, k = stage.camera; V.set(Math.sin(x) * Math.cos(y), Math.sin(y), Math.cos(x) * Math.cos(y)); k.updateMatrixWorld(); V.project(k); return [V.x * .5 + .5, V.y * .5 + .5]; };
   const start = (i) => { F[i] ??= lasting(o, i, WORDS[i]); return F[i]; };
-  const say = (i) => once('say' + i, () => { if (R.zero != null) R.dropErr = Math.max(R.dropErr ?? 0, Math.abs(o.sound.ctx.currentTime - R.zero - WORDS[i])); o.stamp(c[i].c.trait, false); });
+  // The moment of a rare or unique trait (only with P.lift): the picture darkens and draws closer while the music climbs, then its own bright places throw their light outwards and it settles back. How it stands at t.
+  const lift = (t) => { const s = {}; if (!P.lift || still) return s; for (let j = 1; j < n; j++) { const k = P.lift[j], h = WORDS[j], d = t - h; if (d < -2.4 || (j < n - 1 && t > THERE[j])) continue; const wait = d < 0 ? ss(-2.2, -.15, d) : 0, go = d < 0 ? 0 : Math.min(1, d / .1) * Math.exp(-Math.max(0, d - .1) * 1.15); s.uDim = 1 - .62 * k * (d < 0 ? wait : Math.max(0, 1 - d / .1)); s.uZa = s.uZb = 1 + .07 * k * (d < 0 ? wait : Math.exp(-d * 1.1)); s.uPow = k * go; s.uWave = d < 0 ? -1 : d * .85; s.uTint = j > 1 ? [1, .86, .58] : [.84, .93, 1]; } return s; };
+  const say = (i) => once('say' + i, () => { if (R.zero != null) R.dropErr = Math.max(R.dropErr ?? 0, Math.abs(o.sound.ctx.currentTime - R.zero - WORDS[i])); o.stamp(c[i].c.trait, !!P.lift && i > 1); if (P.lift && i && navigator.vibrate) navigator.vibrate(i > 1 ? [60, 40, 120] : 40); });
   // k: 0 the place is a soft patch on the planet, 1 we are in it.
   const view = (i, k, set = {}) => { const [x, y] = seen(i), w = Math.min(1, k * 1.15); start(i).draw({ uCe: [lerp(x, .5, w * w), lerp(y, .5, w * w)], uR: lerp(0, cover, k), uSc: lerp(1.14, 1, ss(0, 1, k)), uFade: ss(0, .22, k), uFa: 1, uT: R.t, ...set }); };
   const full = (j, t) => (j ? 1 : ss(P.turn, P.turn + 3, t)); // on an upright phone the first film grows from the page's layout to the whole screen
@@ -45,7 +47,7 @@ export function calm(o) {
       if (still) { const j = Math.ceil(i), a = j ? ss(THERE[j - 1] - 1.6, THERE[j - 1], t) : 1; if (j && a < 1) { if (F[j - 1]) { whole = true; start(i % 1 ? j - 1 : j).draw({ uR: 9, uCe: [.5, .5], uSc: 1, uFa: 1, uFade: i % 1 ? 1 : 1, uDim: i % 1 ? 1 - ss(LEAVE[j - 1], LEAVE[j - 1] + 1, t) : a }); } return; } return start(j).draw({ uR: 9, uCe: [.5, .5], uSc: 1, uFa: full(j, t) }); }
       const j = Math.floor(i), leaving = i % 1 > 0, k = leaving ? 1 - ss(LEAVE[j], LEAVE[j] + CLOSE, t) : j ? ss(THERE[j - 1] - OPEN, THERE[j - 1], t) : 1;
       if (k <= .001) { whole = false; film.c.style.opacity = 0; return; } if (k < .999) { whole = false; return view(j, k); }
-      start(j).draw({ uR: 9, uCe: [.5, .5], uSc: 1, uFa: full(j, t) });
+      start(j).draw({ uR: 9, uCe: [.5, .5], uSc: 1, uFa: full(j, t), ...lift(t) });
     },
     // The film goes back into the planet, which hangs beside its card.
     end(skipped) { whole = false; $('#film').className = 'on own'; if (skipped || still) { film.c.hidden = true; $('#film').className = ''; F.forEach((f) => f?.stop()); return; } out = 0; },

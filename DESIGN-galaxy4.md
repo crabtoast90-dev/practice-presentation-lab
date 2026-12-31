@@ -154,7 +154,7 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 
 ## 7. Planets, rarity and traits
 
-There are **142 worlds**: 87 common, 33 rare, 22 legendary. Each has a name, a kind of place, a look of its own, a home climate and its traits. The same world never appears twice in one game.
+There are **142 worlds**: 86 common, 34 rare, 22 legendary. Each has a name, a kind of place, a look of its own, a home climate and its traits. The same world never appears twice in one game.
 
 | Rarity | Traits | Price before it grows | Health |
 |---|---|---|---|
@@ -237,22 +237,23 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
 | **Foundry** | This planet earns 25% more, on top of everything | This planet earns 35% more, on top of everything | This planet earns 45% more, on top of everything |
-| **Great Foundry** | It earns 40% more on top of everything, and the planets beside it earn 20% more | It earns 55% more on top of everything, and the planets beside it earn 30% more | It earns 75% more on top of everything, and the planets beside it earn 40% more |
+| **Great Foundry** | It earns 40% more on top of everything, and the planets beside it gain 20% of what their own traits earn | It earns 55% more on top of everything, and the planets beside it gain 30% of what their own traits earn | It earns 75% more on top of everything, and the planets beside it gain 40% of what their own traits earn |
 | **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
 | **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
 | **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
 | **Great Observatory** | +12 Science a year | +16 Science a year | +21 Science a year |
-| **Arsenal** | This planet strikes 50% harder | This planet strikes 70% harder | This planet strikes 95% harder |
-| **Great Arsenal** | It strikes 95% harder, and hits every enemy planet | It strikes 125% harder, and hits every enemy planet | It strikes 165% harder, and hits every enemy planet |
-| **Bastion** | It has 2.1 times as much Health | It has two and a half times as much Health | It has three times as much Health |
-| **Great Bastion** | It has 3.25 times as much Health, and the planets beside it 30% more | It has four times as much Health, and the planets beside it 40% more | It has five times as much Health, and the planets beside it 55% more |
-| **Relay** | The planets beside it lend it 22% of their Strength | The planets beside it lend it 30% of their Strength | The planets beside it lend it 40% of their Strength |
-| **Great Relay** | The planets beside it still lend it 22% of their Strength, and all your other planets 9% | The planets beside it still lend it 30% of their Strength, and all your other planets 12% | The planets beside it still lend it 40% of their Strength, and all your other planets 16% |
+| **Arsenal** | +50% of its world's own Strike | +70% of its world's own Strike | +95% of its world's own Strike |
+| **Great Arsenal** | +95% of its world's own Strike, and it hits every enemy planet | +125% of its world's own Strike, and it hits every enemy planet | +165% of its world's own Strike, and it hits every enemy planet |
+| **Bastion** | +110% of its world's own Health | +150% of its world's own Health | +200% of its world's own Health |
+| **Great Bastion** | +225% of its world's own Health, and the planets beside it gain 30% of theirs | +300% of its world's own Health, and the planets beside it gain 40% of theirs | +400% of its world's own Health, and the planets beside it gain 55% of theirs |
+| **Relay** | The planets beside it lend it 22% of their Strike | The planets beside it lend it 30% of their Strike | The planets beside it lend it 40% of their Strike |
+| **Great Relay** | The planets beside it still lend it 22% of their Strike, and all your other planets 9% | The planets beside it still lend it 30% of their Strike, and all your other planets 12% | The planets beside it still lend it 40% of their Strike, and all your other planets 16% |
 
+- **A world's own Health and Strike** are what it has before people, traits and callings add to it. The Bastion's and the Arsenal's share goes into the same sum as all of these, so the more a planet has already, the less they change it; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its moon and its people move to the new planet. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strength (on a rare world 30%), and to a Great one all the others lend some as well (12%). Lent Strength is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strike (on a rare world 30%), and to a Great one all the others lend some as well (12%). Lent Strike is never lent again, and nobody loses what it lends. It suits a build round one great striker.
 
 ## 12. The capital and its calling
 
@@ -516,7 +517,7 @@ The heart of the game's appeal, and the most worked on part.
 - Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
 - **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
 
-There are 216 films; only the Heart has none of its own and borrows four. Rare and unique traits have one of their own; common traits may share (Brian: "I think common traits sharing art is totally fine").
+There are 221 films, and no two worlds play the same one (Brian, 2026-12-31: "Let's make new clips for all 10 of these cases").
 
 ## 24. Screens and controls
 
@@ -632,29 +633,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80), rules number 13. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 400 games on 80 maps (numbers 1 to 80), rules number 16. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 20% (1086) | 20% (802) | 22% (112) | +0.02 ±0.07 | no |
-| Energy | 60 | 20% (970) | 21% (882) | 16% (148) | -0.02 ±0.06 | no |
-| Food | 30 | 15% (1011) | 23% (872) | 40% (117) | +0.17 ±0.06 | yes |
-| Food | 60 | 16% (916) | 20% (724) | 32% (360) | +0.16 ±0.06 | yes |
-| Science | 30 | 18% (1066) | 22% (830) | 22% (104) | +0.05 ±0.07 | no |
-| Science | 60 | 18% (1001) | 22% (877) | 20% (122) | +0.02 ±0.05 | no |
-| Prestige | 30 | 22% (1563) | 14% (407) | 7% (30) | -0.10 ±0.06 | yes |
-| Prestige | 60 | 23% (1094) | 18% (732) | 10% (174) | -0.10 ±0.05 | yes |
+| Energy | 30 | 18% (1092) | 23% (763) | 17% (145) | +0.04 ±0.05 | no |
+| Energy | 60 | 19% (953) | 22% (862) | 13% (185) | 0.00 ±0.06 | no |
+| Food | 30 | 16% (1054) | 24% (860) | 33% (86) | +0.13 ±0.05 | yes |
+| Food | 60 | 15% (916) | 22% (772) | 28% (312) | +0.15 ±0.05 | yes |
+| Science | 30 | 21% (1030) | 18% (860) | 23% (110) | -0.02 ±0.05 | no |
+| Science | 60 | 22% (1018) | 18% (847) | 19% (135) | -0.05 ±0.06 | no |
+| Prestige | 30 | 21% (1524) | 17% (450) | 12% (26, too few) | -0.06 ±0.05 | yes |
+| Prestige | 60 | 20% (1131) | 21% (700) | 15% (169) | -0.05 ±0.06 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 69 | 60 | +0.8 ±0.6 points | 32 | +3 ±2 points | yes |
-| Energy | 60 | 270 | 217 | +0.2 ±0.1 points | 148 | +4 ±2 points | yes |
-| Food | 30 | 84 | 65 | +1.7 ±0.4 points | 42 | +8 ±2 points | yes |
-| Food | 60 | 288 | 218 | +0.3 ±0.1 points | 165 | +5 ±2 points | yes |
-| Science | 30 | 88 | 80 | +0.8 ±0.5 points | 46 | +4 ±3 points | yes |
-| Science | 60 | 239 | 216 | +0.1 ±0.2 points | 117 | +1 ±2 points | no |
-| Prestige | 30 | 45 | 46 | -0.2 ±1.0 points | 26 | 0 ±3 points | no |
-| Prestige | 60 | 213 | 204 | -0.1 ±0.2 points | 114 | -1 ±2 points | no |
+| Energy | 30 | 61 | 58 | +0.4 ±0.7 points | 29 | +1 ±2 points | no |
+| Energy | 60 | 211 | 209 | -0.1 ±0.2 points | 130 | -2 ±2 points | no |
+| Food | 30 | 75 | 63 | +1.1 ±0.4 points | 40 | +5 ±2 points | yes |
+| Food | 60 | 265 | 210 | +0.4 ±0.1 points | 155 | +6 ±2 points | yes |
+| Science | 30 | 79 | 81 | 0.0 ±0.4 points | 46 | 0 ±2 points | no |
+| Science | 60 | 227 | 217 | +0.1 ±0.2 points | 113 | +1 ±2 points | no |
+| Prestige | 30 | 44 | 46 | -0.4 ±0.7 points | 27 | -1 ±2 points | no |
+| Prestige | 60 | 198 | 196 | 0.0 ±0.2 points | 116 | 0 ±2 points | no |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.

@@ -1,5 +1,19 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Ten films of their own (kickoff 54, 2026-12-31)
+No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.md`, "Ten films of their own".
+- **Where:** `FILM` in `worlds.js` (file, sound, trait as written there): `cynosure-1` to `-4`, `vigil-1`, `threshold-1`, `kiln-1`, `sunder-1`, `cindral-1`, `lumen-1` in planet-clips, each with its still and its narrow copy (Kiln's is cut further right, in `clips-tall.sh`). `two-light`, `two-gate`, `two-chain`, `two-split`, `two-ash`, `two-lamp`, `light-2`, `gate-2` are no longer played here, but by the older pages: never delete them.
+- **If The Storm at the Middle goes** (kickoff 51): take `cynosure-3` out of `FILM` and give `cynosure-4` the new number of its trait. The file may stay.
+- **Words and calls:** `tools/galaxy4/shots-8.py`, sent with `gen-8.py` (own stop, $6, $4.11 spent). A river that has to flow: camera locked off, and nothing but the water in the request (`WHOLE`).
+- **Audit:** `node scripts/galaxy4-films.mjs --sheet=pairs.jpg` (half a minute; needs planet-clips beside this repository) lists films played twice and stills nearly alike. Run it after any new film. The first half is in the check, `--part=words`.
+- **State:** waiting for a look score by Brian and Kelly.
+
+## Hibernia, a rare world of Ice and Light (kickoff 52, 2026-12-31, rules number 16)
+- **Where:** its line in `worlds.js` (under the thirty-five of the fourth galaxy) and in `hybrids.js` (moved to the rare ones, two clips). `hibernia-1` is the pillars (the rare trait, shown last), `hibernia-2` the garden under the ice (Long Night). The older games keep it common, with their own files.
+- **Film:** words in `shots-5.py` (`hibernia-1`; `hibernia-1b` is the framing not used), sent with `gen-7.py`, own stop at $2.
+- **To change the rule:** the share for each other Light planet is `many: ['light', .25]`; then the version stamp, `content.mjs`, `design.mjs`.
+- **Other worlds named after something they lack:** listed in KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/REPORT.md`, none changed. Waiting for Brian and a look score for the new film.
+
 ## The elements reworked (kickoff 47, 2026-12-31, rules number 14)
 Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, every fourth Ice strike shatters, Water quickens what it mends. Light is untouched. Waiting for a game by Brian (fun score). Words `DECISIONS.md` ("The five elements, Brian's review" to "The elements reworked, built and measured"), numbers and opinions KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`.
 - **Where:** every number and switch `elements.js`; words of elements and sets at the end of `data.js`; what a strike does `core.js`; technologies `tech.js`; keywords and rules of worlds `words.js`; flat picture `view.js`, 3D stage `fight3d-elements.js`.
@@ -238,8 +252,8 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - Checked by `scripts/galaxy4-paid.mjs` (part `paid`: Energy, Food or Science left may change nothing) and part `end` (page, file and Prestige agree). `scripts/galaxy4-version.mjs` now counts the final standing too.
 - What the old rule did, in whole games: `scripts/galaxy4-leftover.mjs`; numbers in `DECISIONS.md`.
 - **`QUIET-RULES-galaxy4.md`** lists every rule the page does not tell or that Brian never decided, with his answer to each (2026-12-31). Open: 18, 23, 24, 25, 39, 40; change none of those before he has decided.
-- **Rules number 16 is what he changed there:** `FOES` has no `ease` any more (only the rivals of `?rivals=old`), `boost(G, s, resource)` differs for Energy; `FIGHT.won` is gone, `FIGHT.dark` is 3 for both; `moment` in `core.js` is one moment of a fight for both sides at once and `settled` says who wins (`fight1`, one side after the other, is only for the two fight look tests and their tools); `HEAR` and `G.hear` are the years of the rumours. Each is played by `scripts/galaxy4-quiet.mjs` (in part `paid`). Whoever adds or changes such a rule corrects the list.
-- **Also in rules number 16, from his second and third message that day:** `makeMap` gives every sector places and lanes of its own (place o of sector k still has the number 1 + o * SIDES + k, but the same o in two sectors has nothing in common any more, neither distance nor kind); a map is drawn again until every home has two places of its own one lane away and the ways to the Heart differ by 12% at most. The two common worlds beside a home are chance alone. `RAID.rest` (4 years) is both how long raiders leave a beaten system alone and how long the band rests. `recall` and `NOVEL` in `map.js`: worlds you have met come last only until you have met 90. A kept game from before stands on its own places; `unpack` reads `map.legends` and `map.rumoured` from them.
+- **Rules number 17 is what he changed there:** `FOES` has no `ease` any more (only the rivals of `?rivals=old`), `boost(G, s, resource)` differs for Energy; `FIGHT.won` is gone, `FIGHT.dark` is 3 for both; `moment` in `core.js` is one moment of a fight for both sides at once and `settled` says who wins (`fight1`, one side after the other, is only for the two fight look tests and their tools); `HEAR` and `G.hear` are the years of the rumours. Each is played by `scripts/galaxy4-quiet.mjs` (in part `paid`). Whoever adds or changes such a rule corrects the list.
+- **Also in rules number 17, from his second and third message that day:** `makeMap` gives every sector places and lanes of its own (place o of sector k still has the number 1 + o * SIDES + k, but the same o in two sectors has nothing in common any more, neither distance nor kind); a map is drawn again until every home has two places of its own one lane away and the ways to the Heart differ by 12% at most. The two common worlds beside a home are chance alone. `RAID.rest` (4 years) is both how long raiders leave a beaten system alone and how long the band rests. `recall` and `NOVEL` in `map.js`: worlds you have met come last only until you have met 90. A kept game from before stands on its own places; `unpack` reads `map.legends` and `map.rumoured` from them.
 - **For kickoff 51:** a beacon's legendary world (`n.legend`) is still dealt round the beacons in turn in `makeMap`; since sectors differ now, measure the 70% on the new maps.
 - `BALANCE-galaxy4.md` and `WORTH-galaxy4.md` were made before this and count winners with the old rule; the next nightly run brings new ones.
 
@@ -253,7 +267,20 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - The card at the end of a reveal (`#plate`), the capital, a rival's panel and the technologies still have the old shape; the worst first list is in `HANDOFF-card-look.md`.
 - `card-look.html` keeps the old card: `src/card-look/today/` is a frozen copy of the page and its sheet, to be deleted together with the test.
 - The 23 short Unique lines wait for a look by Brian and Kelly.
+- **Home rings (kickoff 53):** `homeOf` in `words.js` writes the line for every card; `homeGives` in `main.js` is what home gives in that system; "Counted on ring ..." in `worldCard` where the ring of `bestRing` is not a home ring. Part `cards` fails if a card does not name and draw the home rings, or if its numbers count on another ring and it does not say so.
+- **What the old card told and the new one does not (compared line by line, for Brian to decide):**
+  - Nowhere any more: the word "rare" on a rare trait (only the colour of Earns or Fights says it now); "enough now" beside the price (only the red of a price you cannot pay); the small play mark on the globe that said its reveal can be watched again; "Your system is here".
+  - Only under Details now: why it costs what it costs; what a completed set does (the card only says "Completes 2 Fire"); the people living there; the guards' number and element, and raiders on the way, when you should beat them; the years of a detour; that only your system can take it; what Energy you have now (the button says what you have on arrival); the note on the small mark; "Stop my system at the next place"; the long sentence of a Unique.
+  - A rival's planet, only under Details now: its people, its moon, its building, and that the numbers are the world's own.
+  - Left out on purpose: the names of the traits.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
+
+## What a building's line says (Dec 31, 2026, kickoff 55)
+- **State:** in the game. No rule or number changed; whole games play out the same.
+- **With a planet:** `workLine(sys, ring, building, how)` in `works.js` reads the system with and without the building and says the difference: `new` (free planet), `great` (what Great adds to the plain one), `has` (what the one standing there does). Used on the card before and after buying, under Details, on a rival's planet and in the notice of a Great one.
+- **Without a planet:** `buildLine` in `data.js`, for the help page, `DESIGN-galaxy4.md` and the card look test. A share names what it is a share of. The planet library shows no buildings.
+- **Proof:** `scripts/galaxy4-lines.mjs` (six seconds; `--print` shows lines), and on the page `--part=paid`, which presses Bastion and Arsenal on a planet with one person and on a late one. A new building, or a new wording, needs its reading there (`against`).
+- **Other lines that promise a share the page does not bear out** (traits, callings, sets, Uniques): list in `DECISIONS.md`, "What a building says is what the planet then does". None changed; Brian decides.
 
 ## Strong raiders before a hidden legendary world (session of Dec 30, 2026, kickoff 44)
 - **State:** built, rules number 12 (11 is kickoff 43), waiting for a game by Brian (fun score). Brian has not decided whether the world should be free or kept for the victor; today it costs a legendary's price and anybody may take it (`ELITE.free`, `ELITE.keep` try the others).

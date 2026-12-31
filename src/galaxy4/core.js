@@ -135,7 +135,7 @@ export function moment(a, b, dt, t, la = null, lb = null, edge = [1, 1]) {
 }
 // Who wins (0: a, 1: b) once a side has no planet lit. Both at once: whoever put out more planets, and if that is level, whoever is the bigger one, by all its Health.
 export const settled = (a, b) => { const A = out(a), B = out(b), all = (s) => read(s).L.reduce((n, x) => n + x.wall, 0); return A && B ? (((a.took ?? 0) - (b.took ?? 0) || all(a) - all(b)) >= 0 ? 0 : 1) : A ? 1 : 0; };
-// One side after the other, as it was until rules number 15: only for the two fight look tests, which replay fights as Brian scored them.
+// One side after the other, as it was until rules number 16: only for the two fight look tests, which replay fights as Brian scored them.
 export function fight1(sys, dt, foe, log, t, edge = 1) { const heat = heatAt(t, edge); turn(sys, dt, t); strikes(sys, foe, log, heat); burns(sys, dt, foe, log, heat); }
 export const out = (sys) => !read(sys).on.length;
 export const copy = (sys) => ({ side: sys.side, thick: sys.thick, tech: sys.tech, year: sys.year, hub: sys.hub && { ...sys.hub }, call: sys.call, won: sys.won, rings: sys.rings.map((p) => (p ? { ...p } : null)), dirty: true });

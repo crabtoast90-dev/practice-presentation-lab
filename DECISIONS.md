@@ -1410,12 +1410,164 @@ Brian: "One more thing we should change. The planet Hibernia looks cool, but is 
 
 **What follows from it** *(my calls, his to change)*: a rare world's reveal has two films, so the pillars of light become the second one, the one the dark and the flash lead up to, and the other trait needs one new film. That is a paid step: up to $2, with the two models already cleared for a sold game (Nano Banana 3 Edit and H3 Max Turbo; `CREDITS.md`, 2026-12-28), and nothing from Muse Video 2 while fal's answer is open. What the rare trait does is the session's to propose by what he said of Halgrim (the rule does what the picture shows); it builds its choice and names two others. The session also lists every other world whose name promises something its traits do not have.
 
+### Hibernia, rebuilt as a rare world (kickoff 52, 2026-12-31, rules number 16)
+**Built** *(my calls, Brian's to change)*:
+- **The idea of the world:** a frozen lake with a garden under it. The plants glow all winter; the still air above stands their light on end. The first film shows where the light comes from, the second what it becomes.
+- **Rare trait, Pillars of Light**, name and line kept ("Still air, cold enough to stand the light on end."): fights as Ice and Light at once, 11 before the elements' own share (the card says 12 Strike, 9.8 Armour, Charge), and 25% more for each other Light planet you have. What the picture shows: one pillar for every light. The share is Halgrim's; no new rule was needed. Not taken: *a Charged strike of Hibernia always shatters* (the two elements in one blow, but a new rule for the elements' code to carry); *each planet beside it that holds a Charge makes it strike harder* (more to watch, and it changes with every second).
+- **The other trait, Long Night**, name kept, new line ("Under the ice the gardens glow until spring, and spring never comes."): 5 Food a year, the ordinary trait of a rare world. Food and not Prestige: only three rare worlds had an ordinary Food trait, against six for each of the others, and no world of Ice and Light earned Food alone. The old bonus as outermost planet and the extra Armour are gone.
+- "Frost light world" stays as its kind: now it is true.
+- Price 84, Health 185, dealt from the rare pool; pools now 86 common, 34 rare, 22 legendary. Every map of a given number is therefore dealt anew: the three sums in the check's part `sizes` were worked out again on purpose.
+- **Where it stands** (one quick run, 40 maps of each way of playing, Standard): its holder won 29%, the highest of the rare worlds; allowing for who took it +2 points, ±8, the middle. Taken in 115 of the 130 games it was in. The strongest system anybody could put together did not get stronger.
+- **Film:** `hibernia-2`, five seconds, one of two takes; $0.56 of $2 in four calls. The other framing (the garden seen through the ice from above) was drawn and not filmed: it showed less light. The pillars film is the shorter kind, five seconds where most rare worlds' second film has eight.
+
+**Worlds whose name promises something their traits do not have** *(part 3 of the kickoff; none changed)*: Solenne, Aurelune, Candela, Auric, Coralie, Kelda, Floe, Lumen, Hollowell, Vigil, Mirador, Damson, Dewlight, Solfa, Aubade, Embry; and Tarantelle by the name of a trait. What each one lacks: KellyNToast1 `prototypes/2026-12-31-open-galaxy-hibernia-rare/REPORT.md`.
+
 ### The set bonus tooltip no longer explains that a bonus is kept through a fight (2026-12-31, in the design room)
 Brian, with a picture of the tooltip's first lines ("You have 2 planets. In a fight you keep the bonus you went in with, whichever planets fall:"): "We can remove this text from the Set Bonus tooltip. We don't need to tell the player this."
 
 **Decided:** the lines go; the tooltip shows the bonuses for two, four and six with the ones reached marked. The rule itself stays (his, of 2026-12-28: set bonuses hold through a fight). Given to the session of kickoff 51, which is changing words anyway.
 
 **How the note reads it** *(my calls, his to change)*: both sentences of the picture go, for the player's own sets and a rival's alike, since the chip already shows the count. Only while a fight is on and planets have gone dark does one short line stay, saying how many went in and how many still shine, because the chip then shows more planets than are lit. The rule is entered in `QUIET-RULES-galaxy4.md` as one the page no longer tells, by his choice.
+
+### A set bonus for a resource should say that it is the planets that earn more (2026-12-31, in the design room)
+Brian: "Some tooltip clarity. When I have a set bonus that says, for example, the 2 prestige says you get plus 40% prestige, I assume that's only applying to planet generation, not prestige won from combat, but that is not clear."
+
+**He assumes right** *(Claude, from `core.js`)*: the bonus is added to what each of your planets earns of that resource from its trait, beside the other percentages there (people, at home, neighbours). It does not touch what the capital makes, nor Prestige taken in a fight, nor what comets, raiders or wrecks give. The same holds for the four and the six of Prestige and for the sets of Energy, Food and Science.
+
+**To be done:** the words say so. Given to the session of kickoff 51, which is already making lines say what they raise: every set and every technology that says "more" of a resource names where it applies *(my call that technologies are looked at too)*.
+
+### The map shows what a revealed world earns (2026-12-31, in the design room)
+Brian, with a picture of a revealed world on the map and the small gold ring at its lower right: "Additionally, for planets, once they've been revealed on the map, can we replace this little gold circle at the bottom right with a symbol for the resource that they generate? I find on the map currently, I can easily find the element type I want, but not the resource type I want. For cases where they generate multiple resources, we might need to put both."
+
+**Decided:** on a revealed world the small gold ring gives way to the sign of the resource it earns; two signs where it earns two. Kickoff 53 (KellyNToast1 `prototypes/2026-12-31-open-galaxy-resource-signs-on-map/`).
+
+**What is there today** *(Claude, from `view.js` and `main.js`)*: the ring round a world shows its elements in their colours; nothing on the map shows its resource. The small gold ring is one of the two marks of Kelly's page notes of 2026-12-29 and means "this place needs your system". Of the 142 worlds, 125 earn one resource, 16 earn two, and Cynosure earns all four.
+
+**Calls in the kickoff, his to change** *(my calls)*: the sign must be told apart by shape and not only by colour, because the colours of Energy, Science and Food sit close to those of Light, Ice and Water; it shows wherever the element's ring shows, as far out as it can be read; the gold ring stays on everything that is not a world; the session says, without building it, whether the Worlds list should pick out one resource.
+
+### The new world card must show the home ring (2026-12-31, in the design room)
+Brian, with a picture of Helion's card in the new layout (Two sides): "This new planet card is missing the home ring. That is critical information."
+
+**Decided:** the card of a world shows where it is at home, without anything having to be pressed. To be fixed at once, by the session of kickoff 53, which is working on the page.
+
+**What happened** *(Claude, from the code)*: the card before Two sides said "<name> belongs on a <hot, mild or cold> ring and earns 50% more there", with a small picture of the rings (frozen in `src/card-look/today/`). The new card of a world nobody holds (`card.js`, `worldCard` in `main.js`) has no such line; only the card of a planet you already hold still says whether it is at home. The card test of 2026-12-30 asked for the trait names to leave the card and did not name the home ring as something to keep.
+
+**Asked of the session besides** *(my calls)*: to say which ring the numbers under "If you take it" assume, and to list everything else the old card told that the new one does not, changing none of it.
+
+**Built (kickoff 53, 2026-12-31):** under the name, rarity and element of every world's card stand the six rings as small bars and "Home: hot rings, earns +50%". The percentage takes in what you have learned (Terraforming). It is there on the map, on a planet of yours ("At home on ..." or "Not at home: +50% on hot rings"), on a rival's, on the card after a reveal, in the list of found worlds and on the start page's three first planets.
+- *(my calls)* Short words, so that it stays on one line on an upright phone. Cynosure says "Home: every ring" with all six bars lit.
+- **Which ring the numbers under "If you take it" assume:** the one that is best for your whole system (its earnings and Strength weighed together), tried on all six rings; with no ring free, the best planet to replace. That is often not a home ring: Solfa, at home on mild rings, counts on ring 2 beside a Fire planet. Then the card says "Counted on ring 2, hot: not at home".
+- **What else the card before Two sides told** and today's does not: list in `HANDOFF-galaxy4.md`, "The card of a world, Two sides". Nothing of it was changed; Brian decides.
+
+### Which worlds share their films: an audit (2026-12-31, in the design room)
+Brian: "Let's do an audit of all planets that are reusing the same art assets. For example, Skadi, the rare Skyfire Poles trait, I'm quite certain is being reused elsewhere. Certainly on Cynosure the Heart, but I think maybe somewhere else as well."
+
+**How it was done** *(Claude)*: the game's 142 worlds show 220 films from 216 files (`worlds.js`). Every file used twice was listed, and the still picture of every film in the films' own repository (crabtoast90-dev/planet-clips, 220 stills) was compared with every other, by shape and by colour, and the closest pairs looked at by eye. Sounds were counted; the globes were not compared.
+
+**Ten of the 220 films are not a world's own. All the others are pictures found nowhere else.**
+
+The same film on two worlds, four times, and each time the second world is Cynosure, the Heart, which has no film of its own:
+- Skadi (rare), "Skyfire Poles" = Cynosure, "The Undying River" (file `boreas-2`).
+- Pyrrha (rare), "Molten Core" = Cynosure, "Rivers of Fire" (`cinder-1`).
+- Thalor (rare), "The Launching Storm" = Cynosure, "The Storm at the Middle" (`thalor-2`).
+- Aurelune (legendary), "The Drowned Gate" = Cynosure, "The First Gate" (`vesper-3`).
+
+The same picture as a second take, a film of its own made from the same first picture, on six common worlds (the spare clips of the second planet map of 2026-12-24):
+- Vigil, "Skyfire Canyon": Skadi's Skyfire Poles again (`two-light`). With Cynosure that aurora canyon stands on three worlds, as he suspected.
+- Threshold, "The Old Gate": Aurelune's Drowned Gate (`two-gate`); three worlds with Cynosure.
+- Kiln, "Volcano Chain": Pyrrha's Molten Core (`two-chain`); three worlds with Cynosure.
+- Sunder, "Parted Sea": Aurelune's Breathing Tide (`two-split`).
+- Cindral, "Lightning Lake": Pyrrha's Dirty Thunder, with lightning added (`two-ash`).
+- Lumen, "Lamplit Sea": Aurelune's Lantern Sea, framed a little differently (`two-lamp`).
+
+So all three films of the legendary Aurelune and both films of Pyrrha have a twin on another world. The seventh spare clip, Scoria's "Open Rift" (`two-rift`), is a picture of its own.
+
+**Also found:** the sounds under the films are shared far more widely, 35 sounds for the 220 films (the most used under 29 of them); that was known and is noted in the handoff. Four films lie in the films' repository unused: `gate-2`, `light-2`, `varuna-1` (now Tourmaline's first) and `hibernia-2`, a second film made for Hibernia and never shown (glowing plants under ice), which Brian was handed a note about for the session of kickoff 52, to look at before it pays for a new one. *(Corrected by the session of kickoff 52: `hibernia-2` is no older film. It is the new one that session had just made and put there, and the game shows it.)*
+
+**Nothing is decided.** New films of their own for all ten would be a paid step of roughly $3 to $5 with the two cleared models, more with tries.
+
+### New films for all ten shared ones (2026-12-31, in the design room)
+Brian, after the audit above: "Let's make new clips for all 10 of these cases."
+
+**How it is read** *(my calls, his to change)*: the world that came second gets the new film. Cynosure gets four of its own and Skadi, Pyrrha, Thalor and Aurelune keep theirs; the six common worlds (Vigil, Threshold, Kiln, Sunder, Cindral, Lumen) get a new film for the trait that shows a second take, and Skadi, Aurelune and Pyrrha keep theirs. A new film gets a new file name and no old film is overwritten or deleted, because the scored planet pages and the frozen look tests still play them. Where a trait's name can only mean the old picture, the session may give the trait a new name and line, changes no rule, and lists old and new for him.
+
+**Found while preparing it** *(Claude)*: the four films Cynosure borrows were made with Muse Video 2 (`hero/planets/calls.jsonl`), the model whose answer from fal is still open (`SHIPPING.md`). The new ones are made with the two cleared models only. A finished film of the thirty cost $0.33 with its picture and tries ($17.91 for 54), so ten are about $3.30; the kickoff's stop is $6.
+
+**Order:** kickoff 54 in the studio repository, `prototypes/2026-12-31-open-galaxy-ten-films-of-their-own/`. A sitting, about two hours, up to $6.
+
+### The Bastion's line says more than the Bastion does (2026-12-31, in the design room)
+Brian: "Separately, the Bastion building now lies after our recent health change. It says increases health by 3 times, but when I actually buy it, it only increases health by less than 100%. Let's fix the tooltip."
+
+**What the game does** *(Claude, read from `core.js` and `data.js`)*: the line multiplies and the rule adds. The line (`buildLine`, written on 2026-12-30 when buildings began to go by the rarity of their world) says "It has three times as much Health" on a legendary world, "two and a half times" on a rare one, "2.1 times" on a common one; a Great one says five times, four times and 3.25 times. The rule adds the Bastion's share of the world's own Health (2, 1.5, 1.1; Great 4, 3, 2.25) to the same sum as everything else that adds Health: each person after the first 10%, the world's trait, the Citadel of the capital, a Great Bastion next door. The more of those a planet has, the less the Bastion changes.
+
+**On his own game of 2026-12-30** (the log in `hero/galaxy4/logs/`), what a Bastion on Kharon, a legendary world, would have done where its line says three times as much (+200%):
+- year 20 (4 people): +154%
+- year 41 (10 people, Citadel +60%): +80%
+- year 61 (14 people, Citadel +128%): +56%
+- year 81 (18 people, Citadel +162%): +46%
+
+His Great Bastions at year 81: on Corvane (legendary) +93% where the line says five times as much; on Anvil (rare) +69% where it says four times.
+
+**The same in other lines:** the Arsenal ("This planet strikes 70% harder" on a rare world) adds to one sum with people, traits and the War Council in the same way, and so do what a Great Bastion and a Great Foundry give the planets beside them. The Foundry's own line ("on top of everything") is true: it multiplies.
+
+**His call:** the tooltip is fixed; the rule stays. *(My call, his to strike:)* the session corrects the other buildings' lines that are untrue in the same way, and lists, without changing them, every other line of that kind (traits, callings, technologies).
+
+**Order:** kickoff 55, `prototypes/2026-12-31-open-galaxy-bastion-line/`. A sitting, about 45 minutes, $0.
+
+### What a building says is what the planet then does (2026-12-31, kickoff 55)
+- **The old line was never true** on a planet with more than one person. The adding rule and "two and a half times" stand together already in the second version of the game; the line went on into the fourth on 2026-12-25. The change of 2026-12-30 (buildings by rarity) only made it louder: "three times" on a legendary world.
+- **On a planet the line is in numbers of that planet** *(my call)*: before buying "+611 Health (1,637 → 2,248)", after it "611 of its 2,248 Health come from it", for Great "+611 more Health (2,248 → 2,859); beside it Hollin gains 107". The gain hardly ever changes later (only a technology changes it), so it needs no "today".
+- **On the help page and in the documents it is a share, and says of what** *(my call)*: "+150% of its world's own Health". The library shows no buildings, so nothing changed there.
+- **All six buildings go through the same rule, not only the Bastion and the Arsenal** *(my call)*: Gardens and Observatory left out what technologies add, and the Relay said Strength where it lends Strike. The Foundry's own line stays word for word; what a Great one gives its neighbours is said in numbers.
+- `scripts/galaxy4-lines.mjs` holds every line against the rules: 21,024 lines on 876 planets from the seven played logs. Six seconds more in part `paid` of the check.
+
+**Other lines that promise a share which the page does not bear out** (none changed; late examples from the played games, year 78 on; each share goes into one sum with people and the rest):
+- *Traits that earn:* at home +50%: Kharon earned 17% more. Two of a resource +40%: 13%. Beside a kind +50%: 14%. From so many people +50%: 9 to 19%. Outermost +40%: 13%. For each other planet of a kind, 60% in all: 17%. Years with you +100%: 17%. A neighbour's 10%: 1%.
+- *Traits that fight:* own Health +30%: 6 to 14%. Beside a kind +50% Strike: 17 to 20%. Outermost +50%: 22%. From so many people +70%: 18%. For each other planet of a kind, 25%: 6%. A neighbour's 30%: 3 to 6%.
+- *Uniques:* Strike for each fight won, 108% in all: 22 to 37%. Strike for each year with you (Perenna), 6%: 1%. The other Uniques that raise all your Strike (Celestine, Eldrane) or all you earn (Thetis, Nereid): about a third or less of what they say.
+- *Callings:* Citadel 9% for each person in the capital, 153% in all: Kharon had 59% more Health. The War Council works the same way by the code; no such planet was in the late logs.
+- *Sets:* two Light +60% Strike: 10 to 23%. Four Prestige "150% more on top": 28 to 37%. Six "100% more on top of that": 17 to 22%.
+- *People:* "+10% to all it does" for each: the 17 people of Kharon said +160% and gave 84% of its earnings, 63% of its Health.
+- *Technologies:* true, they count last on everything. Except Terraforming, which raises the share for being at home and so works like it.
+- *Not a share, but in the same spirit:* a Great Arsenal "hits every enemy planet", and does not say that each is then hit for less (half each at four planets); only the word Barrage explains it, on worlds that have it.
+
+### Systems fly faster as the game goes on, from year 50 (2026-12-31, in the design room)
+Brian: "One more thing. I think we need to increase planet move speed over game time. In a game I just played, I took the heart, and then I wanted to go to the outer edge to go fight some strong raiders or get a legendary planet near the outer edge. This took 9 years to travel, even with the heart still having the 50% increased move speed. By the time I got the planet and came back, I barely had time to search out one enemy for a fight. With the new strong raiders at the edge of the planet, at the edge of the the galaxy, players are going to need move speed in order to be able to take these without losing all their agency to find time to fight. Let's increase planet move speed by 20% every 10 years, starting from year 50. Let's make sure the warp drive technology that increases your move speed by 40% is multiplicative on top of this, so it's not losing value over time."
+
+**What the game does today** *(Claude, read from `game.js`, `tech.js`, `data.js`)*: a system's speed is one number (`TRAVEL.speed`) times the map's size, times Star Drive (the technology he means: "Your system travels 40% faster"), times Cynosure's 50%. Star Drive already multiplies. Nothing changes with the years. Raiders fly at a fixed speed of their own and probes at theirs.
+
+**Measured on 150 maps of each size** (years of flight along the lanes at plain speed): from the Heart to a corner where strong raiders stand, 12.1 years on Standard (longest 14.2) and 13.6 on Large (longest 15.2); from one corner to another 17.6 and 22.1; from the Heart to a legendary world 6.8 and 7.9; from a home to the Heart 10.3 and 11.4. With Cynosure's 50% the Heart-to-corner flight is 8.1 and 9.1 years: his nine.
+
+The Heart to a corner, one way, on Standard, read as 20% of the plain speed added in each of years 50, 60, 70 and 80:
+
+| the system has | today | year 50 | year 60 | year 70 | year 80 |
+|---|---|---|---|---|---|
+| nothing | 12.1 | 10.1 | 8.7 | 7.6 | 6.7 |
+| Star Drive | 8.7 | 7.2 | 6.2 | 5.4 | 4.8 |
+| Cynosure's 50% (being taken out by kickoff 51) | 8.1 | 6.7 | 5.8 | 5.1 | 4.5 |
+| both | 5.8 | 4.8 | 4.1 | 3.6 | 3.2 |
+
+On Large every figure is about an eighth longer. If each step multiplied the one before (1.2, 1.44, 1.73, 2.07) the last column would be 5.8, 4.2, 3.9 and 2.8.
+
+**To note:** kickoff 51 takes Cynosure's 50% away by his earlier word. After it a holder of the Heart without Star Drive flies to a corner in 8.7 years in the sixties under this rule, about what the flight took in the game he describes.
+
+**His call:** 20% more every ten years from year 50, and Star Drive multiplies on top.
+
+**How it is read** *(my calls, his to change)*: the steps add (times 1.2, 1.4, 1.6, 1.8 in years 50, 60, 70, 80) and do not multiply each other; each comes at once on its year; every system gets it, the rivals as well as the player; raiders and probes keep their speed, and the session says what that does to catching raiders and gives its opinion; the page says so when it happens, because a rule the page does not tell goes on the list of quiet rules.
+
+**Order:** kickoff 56, `prototypes/2026-12-31-open-galaxy-faster-with-the-years/`. A sitting, about two hours, $0. It lands on top of kickoff 51.
+
+### The end of game screen reads like a browser game (2026-12-31, in the design room)
+Brian: "Another thing, I'd like to take a larger pass at visually improving the end of game screen. Right now it reads more like a browser game rather than an actual game."
+
+**What it is today** *(Claude, from a game played to its end on the page, seed 5, laptop and phone)*: one long page that is there at once when year 90 ends. Nothing on it moves and it has no sound of its own. It is about three and a half screens long on a laptop and four on a phone held upright. In order: the headline ("The Ninefold won the galaxy", "You came second, 7.2k Prestige behind"), the five standings as bars, "Play again in a new galaxy" and "Save this game's log", and beside them the player's six planets as still globes before a star; then "How it went" (a line chart with numbered marks), "What decided it" (six lines), "Where your Prestige came from", "What you carried at the end", "Your greatest finds", "Your ninety years". Winning and losing differ only in the headline. It was built with the third version (2026-12-25/26), before the lettering, the Two sides card, the 3D fight stage and the new reveal.
+
+**Nothing is decided.** The areas named to him for his own assessment: whether the end is a moment that plays or a page that is read; what must be on the first screen; whether winning, placing and losing look different; which of the six lower sections are for a player and which for him as the designer; what of the game's own pictures and sound it should carry; which games' endings he measures it against.
+
+### A thread of its own for his game logs (2026-12-31, in the design room)
+Brian: "Separately, I'd like to make a new thread that is where I post all my game logs so that it can have cleaner context and appropriately assess them. Give me a starting prompt for that thread."
+
+The starting prompt is in the studio repository, `game-logs/open-galaxy/LOG-ROOM-PROMPT.md`. *(My calls in it, his to change:)* the thread files each log here and makes the tables again; checks everything he noticed against the log by rebuilding the moment; changes nothing in the game, writes no kickoff and decides nothing; gives its read of what happened and proposes changes only when asked; hands what needs a decision to the design room as a block of facts; keeps one short entry for every log in `hero/galaxy4/logs/LOG-ROOM.md`, so that the thread can be started again.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
@@ -1826,6 +1978,14 @@ Brian, after watching them: "There was some very cool stuff here. I have some cl
 - **Music:** slow chords, a harp and one voice, no drums; a trait gets a few quiet notes. Places keep their own sounds by today's rule. *(my call)*
 - **Films run at 66 to 80% of their speed,** so that most last until their words come, and melt into their own beginning after that. Between two of their pictures the canvas blends, so that slow does not look jerky. *(my call)*
 
+### The grand descent: the middle pace, and a moment for rare and unique traits (2026-12-31)
+Brian, after the slow descent: "This was good and more in the direction I'm looking for. We're spending a little too much time on the planet now, though. It's a little too slow. Let's try and split the middle between this version and the old version of Descent. We're also missing a little bit of fanfare with the music and without any of the fade-in effects or anything to really feel like it gives it some oomph when you reveal the big, rare, and legendary traits at the moment. I think we still want some sort of VFX or fade-in or something at the moment we're revealing the text of what the rare or the legendary does, especially the legendary. The music especially does not feel like it's building up to that moment anymore either. That might just be a temporary thing since we're trying things, but we need to make sure we fix that."
+- **Built: The grand descent,** a sixth sequence on the page; the others stay. A rare world 20.4 s (slow 25.2, first 14.4), a legendary one 32.4 s, exactly the middle of 40.8 and 24. Art alone before the words: 3.6 s, 3.6 s and 4.8 s. *(my call)*
+- **The moment, made of the film's own light:** in the last two seconds the picture darkens and draws closer; on the landing the brightest place of the film throws its light outwards and the name comes out of it. Nothing is laid over the art. It is 60% as strong for a rare trait; a common one has none. *(my call)*
+- **The light fits the film:** it starts from each film's own brightest place, reaches further in a dark one and holds back in one that is bright all over. *(my call)*
+- **A unique name** stands large and golden in the middle, a rare one larger than a common one on the left. The dark behind a unique trait's words waits a third of a second, so that the light is seen first. *(my call)*
+- **Music that leads there:** calm while the art stands alone, quiet through the planet's night, then a climb of 3 seconds (rare) or 4.8 (unique), a third of a second of silence, and the landing. Each landing has the sound of the world's element (fire, ice, water, light, shadow). Measured on all five: the unique landing is the loudest moment, 4 to 9 dB above the climb and 11 or more above the calm. *(my call)*
+
 ## The elements reworked, built and measured (kickoff 47, 2026-12-31)
 Brian's words and his rules stand above ("The five elements, Brian's review", "The elements, second round", "The elements, third round"). Built as rules number 14; the numbers and a full report: KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`. **Open for Brian:** a fun score, whether the freeze stays, what to do about Light and Water, and whether Fire four should ramp more.
 
@@ -1863,7 +2023,7 @@ Brian's words stand above in "Energy left at the end no longer counts as Prestig
 - Rules that are told on the page but were a session's choice stand in a short list of their own at its end, not in the tables. *(my call)*
 - The old page kept in the card look test loses the line about Energy too, because it plays by today's rules. *(my call)*
 
-## Brian goes through the 42 quiet rules (2026-12-31, rules number 16)
+## Brian goes through the 42 quiet rules (2026-12-31, rules number 17)
 Brian: "I'm going to go through every single one of these quiet rules here and give a decision on whether or not we want to keep it or not so that we have it logged." His answer to each stands in the last column of `QUIET-RULES-galaxy4.md`. **29 stay as they are:** 1, 2, 3, 6 ("for now"), 7, 9 to 12, 14 to 17, 19, 21, 22, 26 to 33, 35 to 38, 42.
 
 **Changed, in his words:**
@@ -1878,7 +2038,27 @@ Brian: "I'm going to go through every single one of these quiet rules here and g
 **His condition on 12** (Fierce fights half hurt): "Fine, as long as being hurt affecting their chance to win is calculated into whether or not they fight." It is: the chance is a trial fight with the Health both have at that moment.
 
 **Open:** 18, 23, 24 and 25 (he asked what they mean), 39 (every sector laid out the same: "Let's talk about this one"), 40 (worlds of your last games come last: "Elaborate on this, but my gut is to remove it"). None of them was touched.
-- **43, two common worlds beside every home** (he noticed that the short list did not name it; it had stood inside 39): "I think this is a good rule." Kept. That the two should differ in element and resource never worked properly, and he does not want it: "I'd like to remove that rule of the planets needing to differ in element and resource. I think it's fine if sometimes you load into the game and you have a clear incentive to go a fire build or an energy build." Taken out with rules number 16.
+- **43, two common worlds beside every home** (he noticed that the short list did not name it; it had stood inside 39): "I think this is a good rule." Kept. That the two should differ in element and resource never worked properly, and he does not want it: "I'd like to remove that rule of the planets needing to differ in element and resource. I think it's fine if sometimes you load into the game and you have a clear incentive to go a fire build or an energy build." Taken out with rules number 17.
 - **25, how long a band rests:** "yes, let's just make both 4 years." The loser is left alone by raiders for 4 years (it was 4.2) and the band attacks nobody for 4 (it was 8). `RAID.rest`.
 - **39, every sector the same:** "I think let's remove this. I don't want everything to be the same in every sector." Every sector now has places and lanes of its own. What stays the same for all, so that nobody starts much better *(my call)*: as many places of every kind, the homes evenly round the Heart, the distances of rule 43 and of rare, legendary, camp and beacon places, and a way to the Heart at most about an eighth longer than anybody else's; a map that misses this is drawn again. Strong raiders still come one to a sector. **Measured** (14 maps, each played four times by five equal rivals with other builds): where a home lies explains 2% of the differences in score on the new maps, 13% on the old ones, where every sector was the same. The 2% cannot be told from chance, so no better start shows with the new layouts; it is a small sample, and a small advantage could hide in it.
 - **40, worlds you have met come last:** "useful when the player is first starting out in the game, but I don't think we need to maintain this going forward. [...] Players will have favorite planets and builds that they want to go towards, and making it so that they cannot run into that same one early game 2 times in a row seems detrimental." It now ends for good once you have met 90 of the 142 worlds, about two games *(the 90 is my call)*. Anyone who has met that many already is past it.
+
+## Ten films of their own (kickoff 54, 2026-12-31)
+Brian: "Let's make new clips for all 10 of these cases." Four for Cynosure, one for each of six common worlds. No rule, number, rarity, element or globe changed; the rules' number stayed as it was.
+
+**Cynosure: one thought for all its films** *(my call)*: it is called the Heart, so it is the place where everything was made the first time, and it still works like a heart.
+- **The Undying River:** four rivers in one bed, gold, green, blue and pearl, side by side and never mixing: the four resources the trait earns. Line, old: "Ice, and a river that never froze." New: "Four rivers in one bed, and none of them ever ran dry."
+- **Rivers of Fire:** seen from high above, rivers of lava branch over snow like blood vessels from one glowing lake, and it beats: the light runs out to the ends, twice. Line, old: "On the far side of the same mountains." New: "They all leave from one place, and it beats."
+- **The Storm at the Middle:** from inside the eye, a wall of cloud all round, one window of sky, snow falling through the sun. Name and line kept. The session of kickoff 51 had not merged; on its branch this trait is gone with its rule. The film (`cynosure-3`) was made for the trait as it stood, as the kickoff says; if the trait goes, its entry under `cynosure` in `FILM` goes with it.
+- **The First Gate:** a double door taller than mountains swings open, and white light falls through the gap as five bands of colour, the five elements, which is what the trait is about. Name and line kept. No round arch and no sea, so that nobody thinks of Aurelune.
+
+**The six common worlds: another place, the same kind of world** *(names my call, his to change; every rule as before)*:
+- Vigil: "Skyfire Canyon" is now **"The Polar Crown"**, a small crown of polar light over open snow. Line kept ("People cross the stars to stand under it.").
+- Threshold: "The Old Gate" is now **"The Written Plain"**, signs kilometres long cut into the ground, with rain standing in them. Line kept ("Someone was here first. They left notes.").
+- Kiln: "Volcano Chain" is now **"Furnace Row"**, hollow hills that light up one after another. Line kept ("One wakes the next.").
+- Sunder: "Parted Sea" is now **"Low Water"**, the sea floor open to the horizon with ore in it; its other trait is "High Water". Line kept ("Twice a day the sea floor lies open to mine.").
+- Cindral, "Lightning Lake": bolts standing in a black mirror. Lumen, "Lamplit Sea": lamps under calm water, seen from above. Names and lines kept.
+
+**Drawn again:** the first heart looked like a volcano, the first door was small with a planet ring in its sky, Kiln's hills looked like brick huts, and Vigil's first crown filled the sky and would have outshone Skadi's rare trait. **Filmed again:** Sunder (its tide line shone like a lamp), Cindral (the storm died away), the river twice (the water stood still; it flowed once the camera did not move and every word was about the water).
+
+**Technical** *(my calls)*: last film of Cynosure eight seconds, like the last film of every rare and legendary world of the thirty, the others five. Sounds are the ones we had. The old films stay where they are: the scored pages and the frozen look tests play them. The audit is a script, `scripts/galaxy4-films.mjs`; a film played by two worlds, or a world without one, fails the check. Its measure was set on the six old second takes (0.80 to 0.93; the nearest strangers reach 0.75; the line is 0.78).

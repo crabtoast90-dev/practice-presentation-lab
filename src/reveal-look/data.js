@@ -5,6 +5,7 @@ export const CAST = ['candela', 'thalor', 'phaedra', 'perenna', 'thetis', 'vespe
 export const WORLDS = [['candela', 'Common'], ['thalor', 'Rare, Water'], ['phaedra', 'Legendary, Fire'], ['perenna', 'Legendary, Ice'], ['thetis', 'Legendary, Water'], ['vesper', 'Legendary, Light'], ['proserpine', 'Legendary, Shadow'], ['ten', 'Ten commons in a row']];
 export const SEQS = [
   { id: 'today', name: 'Today', bet: 'The game as it is, in the new typefaces: the same film change for every trait, and the last one gets a held breath and a flash.' },
+  { id: 'grand', name: 'Grand descent', bet: 'The bet: art first, then a real moment. The pace lies between the two other descents. Before a rare or unique trait the music climbs and the picture holds its breath, then light pours out of the film as the name lands.' },
   { id: 'calm', name: 'Slow descent', bet: 'The bet: the art is the suspense. The same journey without effects. Every film has the screen to itself first, then its words come up quietly, and only then you travel on.' },
   { id: 'element', name: 'The element', bet: 'The bet: the world itself does the revealing. Its element burns, freezes, floods, blinds or darkens the picture, and the next film comes out of it.' },
   { id: 'descent', name: 'The descent', bet: 'The bet: one unbroken journey. You never leave the planet, and the rarer it is, the deeper you fall.' },
@@ -12,7 +13,8 @@ export const SEQS = [
 ];
 // hit2: the second trait lands; hit3: the third, unique one; stay and rare: how long after the last landing a press goes on. The second film starts at 7.2 in all three (three bars of 2.4), where a common world's card comes.
 // The slow descent (calm) names every trait in full: words at hit1 to hit3, the camera leaves at leave1 and leave2, the next film fills the screen at there2 and there3.
-export const TIMES = { calm: { hit1: 9.6, leave1: 14.4, there2: 18, hit2: 22.8, leave2: 27.6, there3: 32.4, hit3: 38.4, stay: 2.4, rare: 2.4 }, element: { hit2: 12, hit3: 19.2, stay: 2.4, rare: 2.4 }, descent: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 }, rule: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 } };
+// The grand descent is the same journey in the middle between the slow one and the first; opens and closes: how long a film takes to open and to close; lift: the light at the moment of a rare and of a unique trait.
+export const TIMES = { grand: { hit1: 8.4, leave1: 12, there2: 14.4, hit2: 18, leave2: 21.6, there3: 25.2, hit3: 30, stay: 2.4, rare: 2.4, opens: 1.6, closes: 1.3, lift: [0, .6, 1] }, calm: { hit1: 9.6, leave1: 14.4, there2: 18, hit2: 22.8, leave2: 27.6, there3: 32.4, hit3: 38.4, stay: 2.4, rare: 2.4 }, element: { hit2: 12, hit3: 19.2, stay: 2.4, rare: 2.4 }, descent: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 }, rule: { hit2: 12, hit3: 21.6, stay: 2.4, rare: 2.4 } };
 // A unique trait's rule in four breaths. Put together they are the game's own words, which the check compares.
 export const PHRASES = {
   phaedra: ['In every fight,', 'the first planet you lose', '*comes back at once*', 'with 60% of its Health.'],
