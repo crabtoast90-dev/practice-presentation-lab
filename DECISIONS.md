@@ -1433,6 +1433,15 @@ Brian, with a picture of a revealed world on the map and the small gold ring at 
 
 **Calls in the kickoff, his to change** *(my calls)*: the sign must be told apart by shape and not only by colour, because the colours of Energy, Science and Food sit close to those of Light, Ice and Water; it shows wherever the element's ring shows, as far out as it can be read; the gold ring stays on everything that is not a world; the session says, without building it, whether the Worlds list should pick out one resource.
 
+### The new world card must show the home ring (2026-12-31, in the design room)
+Brian, with a picture of Helion's card in the new layout (Two sides): "This new planet card is missing the home ring. That is critical information."
+
+**Decided:** the card of a world shows where it is at home, without anything having to be pressed. To be fixed at once, by the session of kickoff 53, which is working on the page.
+
+**What happened** *(Claude, from the code)*: the card before Two sides said "<name> belongs on a <hot, mild or cold> ring and earns 50% more there", with a small picture of the rings (frozen in `src/card-look/today/`). The new card of a world nobody holds (`card.js`, `worldCard` in `main.js`) has no such line; only the card of a planet you already hold still says whether it is at home. The card test of 2026-12-30 asked for the trait names to leave the card and did not name the home ring as something to keep.
+
+**Asked of the session besides** *(my calls)*: to say which ring the numbers under "If you take it" assume, and to list everything else the old card told that the new one does not, changing none of it.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
