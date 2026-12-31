@@ -1,6 +1,6 @@
 # Handoff: the lettering test of the open galaxy (`type-look.html`)
 
-**State, 2026-12-31:** built, checked on laptop and phone, live. Brian chose set 2, Nature film (2026-12-30); the treatment over the films is not named yet. Nothing in the game changed.
+**State, 2026-12-31:** built, checked on laptop and phone, live. Brian chose set 2, Nature film (2026-12-30); over the films he took B, and D for legendary worlds. Nothing in the game changed.
 
 **What it is.** The game's own page runs in a frame (`type-look-game.html`), walled off from kept games as in the fight look test. `src/type-look/game.js` brings it to a moment and gives the names of the game's two faces to other files, so every word, also on the map, changes at once. The treatments of the lettering over the films are style only, in `src/type-look/data.js`.
 
@@ -10,12 +10,7 @@
 
 **Why today's looks blocky and low focus.** Found and measured; in `DECISIONS.md`, "Lettering test".
 
-**When a set is chosen, in the game:**
-1. Put the files of `public/type-look/fonts/` into the game and take out the link to Google (`src/planets/style.css`, `src/galaxy4/style.css`), so that the game needs no other site for its letters.
-2. Bold (700, 800) becomes real bold; even figures switched on everywhere; curly apostrophes in `words.js` and wherever names are written.
-3. The treatment's rules from `data.js` into `src/galaxy4/style.css` in place of today's shadows, smudge and box.
-4. The sizes in `data.js` (`scale`) keep the new faces as large as today's; sets 3, 5 and 6 also need the boxes named in `DECISIONS.md` widened.
-5. Run the game's own check with all cards.
+**In the game since 2026-12-31.** `galaxy-4.html` links only `src/galaxy4/type.css`, which brings in the look (`src/galaxy4/style.css`, and through it `src/planets/base.css` and `card.css`) and then sets the faces and the treatment. The tests link `src/galaxy4/plain.css` instead. In the look's files the faces are written `var(--names, Marcellus)` and `var(--text, Figtree)`: a page without `type.css` (the older galaxies, the look tests, this test) keeps the old pair. The font files are made by `tools/galaxy4/fonts.py`; anything the letters of the test files do not hold (Chinese, accents beyond Latin) falls back to the device's own.
 
 **Not done.** The films do not move on this page (stills cut from them); a number does not count up; nobody who reads Chinese has seen the sample. The Chinese files hold only the letters of the sample.
 

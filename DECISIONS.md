@@ -923,7 +923,7 @@ Brian's eleven notes (1 to 6, 8, 9, 10, 15 and 16 above), fixed on the page alon
 - **Tab** brings the view to your system at the distance you are at, without an order. While a question waits for an answer, Tab still goes from button to button *(my call)*.
 - **The place the last clue told** has a golden ring with the world's name until somebody reveals it or takes it, at every distance.
 - **What a legendary world adds** was on its card, but below the button and out of sight, because a guard and a longer trait stand above it. "For you" is now above the button on the card of every world.
-- **Show on map:** the map glides to the world, ringed in white, with one button "Back to ...". Nobody gets an order. Letting the years run puts the card away *(my call)*. Also there when a reveal is watched again, also for a world that flies with a rival.
+- **Show on map** *(replaced on 2026-12-30, "Show on map only leaves the reveal and centres on the world")***:** the map glides to the world, ringed in white, with one button "Back to ...". Nobody gets an order. Letting the years run puts the card away *(my call)*. Also there when a reveal is watched again, also for a world that flies with a rival.
 - **The last clip goes round** on every world, behind the words of the last trait and behind the card. *(my call)* So rare and legendary worlds no longer show the turning globe behind their card; the globe is still there on the way in.
 - **The Chase button** stands on the left under the set bonuses; how long it would take stays under the planets. On the phone it is right under the name, there is no left side.
 - A fresh reader went through the change before the merge and found six more things, all put right: the button back to the card lay under the question where to go, a world captured meanwhile still had its old card, "nobody was sent there" while your system was on its way, who went dark first in a skipped fight, words and tips for the small marks that stayed behind or jumped.
@@ -1296,6 +1296,20 @@ Brian: "Note, the Show on Map button after Planet Reveal takes you to the planet
 
 **Decided:** Show on map does what leaving the reveal for the map does, and puts the world in the middle of the screen. No button that waits to bring the card back. This replaces the session's own call of 2026-12-29 ("one button 'Back to ...'", "Letting the years run puts the card away"). To be fixed at once: kickoff 49 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-show-on-map/`), a short sitting.
 
+**Built the same night (kickoff 49).** Rules number still 12, no rule changed.
+- Show on map takes the same way out as "Back to the map": the reveal is over, nobody gets an order, the years stay as they were. Then the world stands in the middle of the part of the map that is free, at the distance the map had before *(my call: no zooming, because "Back to the map" does not zoom)*.
+- The white ring stays for five seconds, as with the Worlds list, and goes by itself *(my call)*.
+- A reveal watched again leads to the map with nothing open, while "Back" there still leads to the card or board you came from *(my call)*.
+- If the world flies with your own system, the map goes on following your system; with a rival it is centred once, where they are now *(my call)*.
+- **The Worlds list (W), looked at and not changed:** its Show on map closes the list, moves the map to the world, rings it for five seconds and leaves nothing waiting. One case differs: a world with a rival out of your sight opens that rival's board and does not move the map, although the map draws every rival. Recommended: let it centre too. Brian's to decide.
+
+### Halgrim is one of the coolest rare worlds (Brian, 2026-12-30, in the design room)
+Brian: "One off note, the planet Hallgrim is one of the coolest rares we've made."
+
+**A mark of taste, nothing to change.** For whoever makes the next worlds, what Halgrim is *(Claude, from `worlds.js`)*: a rare Ice world, the "Ice legion world", one of the thirty added on 2026-12-28. It earns Science ("Walking Stones": "They leave tracks. Nobody has ever seen one move."). Its rare trait is the fighting one, "The White Legion" ("It stands there all winter, and it waits for the others."): 10 Strike and 12 Armour, 25% more for each other Ice planet you have. Asked what makes it cool, he said: "It was mostly the planet concept that made it cool. An Ice Legion world was something I had never conceived of before. The moving rock was cool. The Legion of Frozen Soldiers was cool, and then the combat trait matching that theme of rewarding having a bunch of ice planets was awesome thematic synergy."
+
+**The pattern to take from it** *(my reading of his words)*: a concept for the world that he has not met before; each trait a small image of its own that belongs to that concept (stones that walk unseen, a legion that waits); and a fighting rule that does what the picture says (a legion that grows with every other Ice planet).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -1624,7 +1638,9 @@ Page `card-look.html`. Question: can a world's card answer "what is it", "should
 
 ## Lettering test (Brian's kickoff, 2026-12-30)
 Page `type-look.html`. Question: which typefaces, and which treatment of the lettering over the films, should the open galaxy ship with?
-- **Chosen by Brian, 2026-12-30: set 2, Nature film (Newsreader with Source Sans 3).** "Let's go with nature film here." No number given. He did not name a treatment for the lettering over the films; the session's pick for that is B, Clean edge. Not yet in the game. Kelly has not been heard.
+- **Chosen by Brian, 2026-12-30: set 2, Nature film (Newsreader with Source Sans 3).** "Let's go with nature film here." No number given. Kelly has not been heard.
+- **Brian, 2026-12-30, on the lettering over the films:** "We can do lit by the world as well." Asked just before whether Nature film should go into the game with Clean edge. Built: Clean edge on every reveal, Lit by the world on the name of a Unique and on the answer "Legendary world" only *(my call on where)*; the page does not give a legendary world away earlier than before.
+- In the game since then (`src/galaxy4/type.css`): bold is real bold, figures are evenly wide, the zero is no O, the apostrophe is curly (drawn so by the font file, no word was changed), and nothing is asked of Google any more. The film darkens only while words are up *(my call)*. The look tests that run the game in a frame, and the planet library, keep the old lettering *(my call)*. No rule changed.
 - Six sets on the game's own screens: 1 Marcellus with Figtree (today), 2 Newsreader with Source Sans 3, 3 Jost alone, 4 Chakra Petch with IBM Plex Sans, 5 Cinzel with Nunito Sans, 6 Unbounded with Onest. All SIL Open Font License 1.1. *(my call)*
 - Over the films: A today, B Clean edge (no smudge, the film darkens evenly downwards, a thin sharp edge, a heavier name, the rule in white), C Title card (the whole film steps back, a larger name), D Lit by the world (B, with the name shaded into the colour of its rarity). *(my call)*
 - **Pick of this session: set 2 with B; D for legendary worlds only, if liked.** *(my call, theirs to decide)*
