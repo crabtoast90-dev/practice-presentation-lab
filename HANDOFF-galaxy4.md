@@ -108,6 +108,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **State:** all thirty in, 54 clips live on the clips' site, rules number 4. Results and calls: `DECISIONS.md`, "Thirty more worlds for the open galaxy". Waiting for Brian's pass over the thirty and a look score.
 - **On the page:** `scripts/galaxy4-new.mjs <folder> laptop|phone <address> <worlds>` finds, reveals and takes each world given in a real game, with pictures.
 - **To change one of the thirty:** edit its line in `worlds.js`, run `galaxy4-peak.mjs` and a few games of `galaxy4-worlds.mjs`, then the version stamp and the documents. If the pool itself changes (a world dropped), the three sums `GOLD` in the check's part `sizes` change too: work them out anew on purpose.
+- **Before making the next worlds, read what Brian liked best among these:** `DECISIONS.md`, "Halgrim is one of the coolest rare worlds (Brian, 2026-12-30, in the design room)": a concept he had not met before, each trait an image of its own that belongs to it, and a fighting rule that does what the picture says.
 - **Names:** Meloria is `rosmere` and Dandelle is `soffia` in every file name.
 - **Known, not fixed (it was there before):** the log keeps times rounded, so in about one moment in a hundred a planet that lights up again in that very instant reads as lit in one and dark in the other. Found with `scripts/galaxy4-log.mjs`, which now compares every moment and accepts only this.
 

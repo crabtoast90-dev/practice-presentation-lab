@@ -1296,6 +1296,13 @@ Brian: "Note, the Show on Map button after Planet Reveal takes you to the planet
 
 **Decided:** Show on map does what leaving the reveal for the map does, and puts the world in the middle of the screen. No button that waits to bring the card back. This replaces the session's own call of 2026-12-29 ("one button 'Back to ...'", "Letting the years run puts the card away"). To be fixed at once: kickoff 49 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-show-on-map/`), a short sitting.
 
+### Halgrim is one of the coolest rare worlds (Brian, 2026-12-30, in the design room)
+Brian: "One off note, the planet Hallgrim is one of the coolest rares we've made."
+
+**A mark of taste, nothing to change.** For whoever makes the next worlds, what Halgrim is *(Claude, from `worlds.js`)*: a rare Ice world, the "Ice legion world", one of the thirty added on 2026-12-28. It earns Science ("Walking Stones": "They leave tracks. Nobody has ever seen one move."). Its rare trait is the fighting one, "The White Legion" ("It stands there all winter, and it waits for the others."): 10 Strike and 12 Armour, 25% more for each other Ice planet you have. Asked what makes it cool, he said: "It was mostly the planet concept that made it cool. An Ice Legion world was something I had never conceived of before. The moving rock was cool. The Legion of Frozen Soldiers was cool, and then the combat trait matching that theme of rewarding having a bunch of ice planets was awesome thematic synergy."
+
+**The pattern to take from it** *(my reading of his words)*: a concept for the world that he has not met before; each trait a small image of its own that belongs to that concept (stones that walk unseen, a legion that waits); and a fighting rule that does what the picture says (a legion that grows with every other Ice planet).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
