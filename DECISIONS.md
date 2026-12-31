@@ -2142,6 +2142,7 @@ Brian, after drum roll, swell and hush: "I think these are all worse than today'
 - **Kept to the letter:** today's music, sounds, held breath, flash, words and the moment of every landing (19.2 s rare, 26.4 s legendary). A common world is as it was. The check compares all of it with today's, world by world.
 - **New:** where today one film melts into the next, the camera rises out of the place, the planet turns, and it sinks into the next one; to the legendary place through the planet's night. It takes 3.4 s round the beat on which today's film changes. *(my call)*
 - **The words stay up while the camera already leaves**, so there is almost as long to read them as today. *(my call)*
+- **A film keeps moving until it is out of sight:** it runs a little slower than today's, the first one only from 7.2 s on, when a common world would be over, so that it tells nothing. *(my call)*
 - **Drum roll, swell and hush** moved to "Earlier tries". *(my call)*
 
 ## The elements reworked, built and measured (kickoff 47, 2026-12-31)
