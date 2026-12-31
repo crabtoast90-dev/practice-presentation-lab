@@ -2,7 +2,7 @@
 
 Written from the game's own data by `node tools/galaxy4/content.mjs`; run it again after a change. The rules behind the words (Strike, Burn, home rings, people, sets) are in `DESIGN-galaxy4.md`.
 
-**142 worlds:** 86 common, 34 rare, 22 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 42 hot, 56 mild, 44 cold.
+**143 worlds:** 86 common, 34 rare, 23 legendary. 71 of them lie on the map of a game, and five more are where the systems start. Home climates: 42 hot, 57 mild, 44 cold.
 
 - Every world has one trait that **earns** and one that **fights**. A legendary world also has a **unique** trait that changes a rule and that no other world has.
 - Common worlds have two ordinary traits. A rare world has one trait of rare strength, a legendary world has a rare trait and its unique one.
@@ -27,12 +27,12 @@ How many worlds carry each resource together with each element (a world with two
 
 | | Fire | Ice | Water | Light | Shadow | Worlds |
 |---|---|---|---|---|---|---|
-| Energy | 14 | 9 | 8 | 5 | 7 | 38 |
+| Energy | 14 | 9 | 9 | 6 | 7 | 39 |
 | Food | 9 | 7 | 16 | 11 | 7 | 41 |
 | Science | 5 | 11 | 10 | 8 | 11 | 38 |
 | Prestige | 9 | 8 | 10 | 12 | 7 | 40 |
 
-## Legendary worlds (22)
+## Legendary worlds (23)
 
 | World | Home | Unique | Earns | Fights |
 |---|---|---|---|---|
@@ -40,6 +40,7 @@ How many worlds carry each resource together with each element (a world with two
 | **Aurelune**<br>Lantern ocean world | Mild | **The Drowned Gate**<br>*Every place is now next door.*<br>All your planets count as being beside each other, so what one adds to the earnings, Strike or Health of its neighbours, and the Charge it gives them, reaches all the others. | **Lantern Sea** (rare trait)<br>*The ocean stores daylight and works all night.*<br>+6.5 Prestige +6 Food a year. | **Breathing Tide**<br>*The sea opens to its floor, and shines.*<br>13 Strike, 14 Mending, Charge. Fights as Water and Light at once. |
 | **Calypso**<br>Flowering sea world | Mild | **The Great Flowering**<br>*Every new life is a feast here.*<br>Every person born anywhere in your system brings 8 Prestige and 8 Science. | **Petal Tides** (rare trait)<br>*The whole sea flowers twice a year.*<br>+6 Food +5 Prestige a year. | **The Undertow**<br>*It gives back more than it takes.*<br>17 Strike, 26 Mending |
 | **Celestine**<br>Hanging lake world | Mild | **The Circle of Falls**<br>*What people admire, they fight for.*<br>All your planets strike 5% harder for each Prestige planet you have. | **Lakes in the Sky** (rare trait)<br>*A thousand lakes, each on its own pillar.*<br>+5.5 Prestige +5.5 Food a year. | **The Upright Sea**<br>*The sea gathers the sun, and lets it go.*<br>13 Strike, 14 Mending, Charge. Fights as Water and Light at once. |
+| **Cordelia**<br>Living pulse world | Mild | **The Mending Shore**<br>*Where the ring has passed, broken stone closes again, and keeps the glow.*<br>Every planet you mend is also charged. | **The Beating Sea**<br>*Every eleven seconds the whole ocean beats, once.*<br>+6.5 Energy a year. | **The Ring of Light** (rare trait)<br>*It runs out from every beat, right round the world, and breaks where it meets itself.*<br>15 Strike, 16 Mending, Charge. Fights as Water and Light at once. |
 | **Corvane**<br>Eclipse world | Mild | **The Black Sun**<br>*Its moon hides the star, and lets the best of it past.*<br>Every Echo of yours hits as hard as a charged strike. | **Needle Forest**<br>*Every needle points at something nobody has found.*<br>+7 Science a year. | **The Racing Dark** (rare trait)<br>*A wall of night crosses the world in an hour, and gold runs ahead of it.*<br>18 Strike, Charge, Echo. Fights as Light and Shadow at once. |
 | **Cynosure**<br>The Heart | Mild | **The First Gate**<br>*Everything started here, and still remembers it.*<br>All your planets are at home on every ring, where each earns 50% more, and every set is one step ahead: one planet of a kind counts as two, two as four, four as six. | **The Undying River** (rare trait)<br>*Four rivers in one bed, and none of them ever ran dry.*<br>+3.5 Energy +4 Food +4 Science +6.5 Prestige a year. | **Rivers of Fire** (rare trait)<br>*They all leave from one place, and it beats.*<br>18 Strike, 20 Burn, 16 Armour, 20 Mending, Charge, Echo. Fights as all five elements at once. |
 | **Eldrane**<br>Quenched world | Cold | **The Quenched Blade**<br>*Fire made it. Ice gave it an edge.*<br>All your planets strike 6% harder for each Fire and each Ice planet you have. One that is both counts twice. | **Curtain of Ice**<br>*Winter hangs over the forge, and each keeps the other honest.*<br>+6.5 Energy a year. | **Snow and Embers** (rare trait)<br>*Whichever of the two reaches you first, the other is behind it.*<br>20 Strike, 21 Burn, 17 Armour. Fights as Fire and Ice at once. |

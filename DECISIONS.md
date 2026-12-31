@@ -1626,6 +1626,76 @@ Brian, after the game of 2026-12-31 was read: "Also, great clarity on the hearts
 
 **To hold beside it:** the Heart's holder won 74% on Standard and 68% on Large on the night of 2026-12-31 (rules 15, computer players), against his target of about 80%. That was still with its speed, which rules 17 took away.
 
+### "You earn more of X", for everything you get: the cases named to him (2026-12-31, in the design room)
+Brian, after asking why the Granary showed more than the Exchange (he had Irrigation): "A lot of things say your planet and capital gain more of X. Let's just simplify this to say you gain more of X and have it apply to things like comets and combat. Call out, any cases you think this might be problematic?"
+
+**What the game does today** *(Claude, read from `tech.js`, `data.js`, `core.js`, `game.js`, rules number 18)*: six technologies raise what "your planets and your capital earn": 35% of Energy, Food, Science or Prestige (Star Collectors, Irrigation, the Science one, Famous Skies), 20% of everything (Arcologies), 2% of everything for each technology (Applied Theory). They multiply each other, so with ten technologies one resource can stand at about 1.9 times. Since this morning four of the lines end "What you win or find is not raised" (kickoff 51, on his word about the sets). Nothing a system is handed at once is raised today: a comet (Energy 96 and 9 more for each year, Science 72 and 7.2, Prestige 60 and 9.6, twice what it was until this morning), the Prestige taken in a fight (20% to 35% of the loser's, taken from the loser), the Energy of a won fight (14 and 6 for each planet put out), a raiders' prize, what a camp holds, Heralds (10 Prestige and one more for each year, for a won fight), and what two worlds pay for a won fight (Olympe 12 Prestige, Threshold 8 Science).
+
+**The cases named to him** *(Claude; his to decide)*:
+1. Prestige taken in a fight is moved from the loser to the winner. Raised, the winner gets more than the loser loses: in his game of 2026-12-30 The Ninefold took 3.1k from him in one fight, which would be about 6k with the three lines. It favours whoever is already winning fights, against his target that the leader of year 60 wins about half the time.
+2. The sets of a resource are a different rule: "The traits of your planets earn 40% more", for Prestige another 150% with four and another 100% with six, and never the capital. Read as "you earn more" they would make Prestige 3.9 times in fights and at the capital. The design room reads his word as the technologies only.
+3. Comets were doubled this morning and can only be caught by a system. A comet of Energy in year 60 is 636; with the three lines about 1,230, where a legendary world's price starts at 182.
+4. The Long Loan pays a quarter of the Energy earned as Prestige as well. If a comet or a fight's Energy counts as earned, it pays Prestige too, and that Prestige could be raised again by Famous Skies. It needs one rule: each thing handed over is raised once, by the lines of its own resource.
+5. Food has nothing to raise: a camp gives people, not Food, and no comet gives Food. Irrigation would gain nothing while the other three gain.
+6. The page would show two numbers for one fight (what the winner got, what the loser lost), and the rivals have to reckon with the raised amounts when they weigh a fight or a comet.
+Lines that are narrower on purpose and would stay as they are: Shining Capital (the capital), Metropolis (a place with ten people), the traits of planets at home.
+
+**Nothing is ordered yet**: it waits for his word on 1 and 2.
+
+### On Fierce the rivals do not contest legendary worlds enough (2026-12-31, in the design room)
+Brian: "Playing on Fierce, I feel like the computer is not contesting me enough on legendary planets. I am very frequently getting 2 legendaries when all the other enemies in the game, 4 enemies, might have 1 or 2 combined."
+
+**His own seven games against Fierce** *(Claude, rebuilt from the logs in `hero/galaxy4/logs/`; legendary worlds held, he and then the four rivals together)*:
+
+| game | year 30 | year 45 | year 60 | end |
+|---|---|---|---|---|
+| 12-27 Large, 2nd | 0 and 4 | 0 and 4 | 2 and 8 | 3 and 7 |
+| 12-27 Large, 4th | 1 and 3 | 1 and 4 | 1 and 6 | 1 and 7 |
+| 12-28 Large, 1st | 0 and 1 | 1 and 1 | 1 and 5 | 1 and 9 |
+| 12-28 Standard, 1st | 2 and 1 | 3 and 2 | 3 and 2 | 4 and 3 |
+| 12-28 Standard, 5th | 2 and 2 | 2 and 3 | 2 and 3 | 3 and 4 |
+| 12-30 Large, 4th | 2 and 3 | 2 and 3 | 2 and 3 | 4 and 3 |
+| 12-31 Large, 1st | 1 and 1 | 2 and 2 | 2 and 2 | 4 and 5 |
+
+In his last four games he held two or three by year 45 and the four rivals two or three between them, about 0.6 each. In the first three the rivals held more than he did.
+
+**Sixteen games played by automatic players against Fierce, rules 18** (eight on each map; the first seat thinks as the rivals do): the four rivals together hold 1.0 to 1.2 legendary worlds in year 30, 1.9 to 2.4 in year 40, 2.5 to 2.8 in year 50, 2.9 to 3.5 in year 60 and 6.0 to 8.4 at the end. In years 50 and 60 nearly two of the four rivals hold none. A game has 11 legendary worlds: about six that can be had before year 50, the five behind the strong raiders from year 50, and the Heart from year 58. Of the first six about four are taken by year 50 by all five systems together. Energy is not what stops them: a rival ends with 10,000 to 15,000 unspent.
+
+**Not yet known:** what stops a rival at each legendary world it does not take (not knowing of it, its guard, the favourite build, saving for another, the way). Nothing is ordered; a session on the rivals' thinking would measure that first.
+
+### "You earn more": his answers on the six cases (2026-12-31, in the design room)
+Brian: "For your 6 cases on the you earn more of X. Prestige being taken in fights being amplified is fine. The reset source should not be a different rule. These should also increase from every source. Increasing comments is fine. We may need to tune them down after this. The long loan is also fine to be increased in this way. Explain what you mean for 0.5 of camps giving food, people and not food. Are you saying beating raiders gives people and not food? If that's the case, let's change it to just give food. Number 6 seems fine."
+
+**How it is read** *(Claude)*: "reset source" is the sets of a resource, "comments" is comets, "0.5" is case 5.
+
+**His calls:**
+1. Prestige taken in a fight is raised for the winner.
+2. The sets of a resource are no different rule: two, four and six of a resource raise everything he gets of it, from every source. (Named to him before he decided: with six of Prestige that is 3.9 times, in fights and at the capital too.)
+3. Comets are raised, and may be tuned down afterwards.
+4. The Long Loan counts everything earned of Energy.
+5. A raiders' camp gives Food and not people. Answered to him: yes, one of the things a camp can hold is people, two and about one more for every thirty years, put straight into the capital (`LOOT.people`, `loot` in `game.js`); no camp and no comet gives Food today.
+6. Two numbers for one fight, and rivals reckoning with the raised amounts: fine.
+
+*(My calls in the order, his to change:)* the loser of a fight loses what he loses today; lines that are narrower on purpose stay (Shining Capital, Metropolis, the traits of planets at home, a Foundry) and so does what Tough and Fierce rivals earn more; no number of the sets, the comets or the technologies is changed, the session measures and proposes; the amount of Food a camp gives is the session's to set.
+
+**Order:** kickoff 58, `prototypes/2026-12-31-open-galaxy-you-earn-more/` in the studio repository. A sitting, about two and a half hours, $0.
+
+### The rivals session is ordered (2026-12-31, in the design room)
+Brian, after the counts above: "Yes, let's kick off that rival session for the thinking."
+
+**Order:** kickoff 59, `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/`. A sitting, about three hours, $0. It measures first why a rival passes a legendary world by, then changes how the rivals of Tough and Fierce think; if the cause is a rule of the game it reports and changes nothing. He set no number to reach *(my call: a change is kept if rivals take legendary worlds sooner and are no weaker as players)*.
+
+### The Heart: its reveal waits for the gate, and a moon does not stay on it (2026-12-31, in the design room)
+Brian: "Let's change the heart to only play the reveal when the gate is opened and you are there, not when you get there and the gate is still closed."
+
+Brian, a minute later: "Small note, when you replace a planet with cynosure, and it has a moon, let's just kick off that moon from cynosure since it does nothing."
+
+**What the game does today** *(Claude, `arrival` in `game.js`)*: a world that takes a planet's place keeps that planet's moon. Cynosure has every element already, so a moon adds nothing there.
+
+*(My calls in the order, his to change:)* the moon goes back to his spare moons, to be put on another planet, and the page says so; a moon cannot be put on Cynosure afterwards; what happens to the reveal when a rival takes the Heart is the session's to decide and report.
+
+**Order:** kickoff 60, `prototypes/2026-12-31-open-galaxy-heart-reveal-and-moon/`. A sitting, about 45 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -2051,6 +2121,13 @@ Brian, after the grand descent: "Some notes for iteration. We're spending a litt
 - **The picture keeps up with the music on a slow device:** under ten pictures a second it fell behind by up to 0.9 s and a name could come late; now at most 0.17 s, measured in all new sequences' common code. *(my call)*
 - **The earlier tries** (grand, slow, element, descent, rule) stay on the page under "Earlier tries". *(my call)*
 
+### Today with the journey (2026-12-31)
+Brian, after drum roll, swell and hush: "I think these are all worse than today's version. Today's version has great swelling of the music and a good sound effect oomph when it reveals. I'd like to try simply today's version, but having the transition between the locations that we have with the descent, where it zooms out from the planet and then zooms back in on a new location. The music and sound effects can be the same as today."
+- **Kept to the letter:** today's music, sounds, held breath, flash, words and the moment of every landing (19.2 s rare, 26.4 s legendary). A common world is as it was. The check compares all of it with today's, world by world.
+- **New:** where today one film melts into the next, the camera rises out of the place, the planet turns, and it sinks into the next one; to the legendary place through the planet's night. It takes 3.4 s round the beat on which today's film changes. *(my call)*
+- **The words stay up while the camera already leaves**, so there is almost as long to read them as today. *(my call)*
+- **Drum roll, swell and hush** moved to "Earlier tries". *(my call)*
+
 ## The elements reworked, built and measured (kickoff 47, 2026-12-31)
 Brian's words and his rules stand above ("The five elements, Brian's review", "The elements, second round", "The elements, third round"). Built as rules number 14; the numbers and a full report: KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`. **Open for Brian:** a fun score, whether the freeze stays, what to do about Light and Water, and whether Fire four should ramp more.
 
@@ -2181,6 +2258,16 @@ Page `end-look.html`, the game is not touched. What Brian did not say and I deci
 - Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
 - To build into the game I would take version 1, with the trails of version 3 in place of its chart.
 
+## Systems fly faster from year 50 (kickoff 56, 2026-12-31, rules number 19)
+Brian's words and the flights measured before stand above in "Systems fly faster as the game goes on, from year 50". Tables: KellyNToast1 `prototypes/2026-12-31-open-galaxy-faster-with-the-years/REPORT.md`.
+- **The rule as he gave it:** every system, his and the rivals', flies 1.2, 1.4, 1.6 and 1.8 times its plain speed from years 50, 60, 70 and 80, on both maps. Star Drive multiplies on top. Raiders and probes keep their speed.
+- **What it does** (220 maps, each played with and without it, against Fierce): three of five strong raiders are beaten instead of two and a half (Standard 3.4, before 2.8; Large 3.1, before 2.4); a system that comes back from a corner has 1.2 fights in the next ten years on Standard (0.8) and 0.9 on Large (0.5); about a fifth more fights between systems after year 50, nearly all of the gain after year 80.
+- **What it does besides:** whoever holds the Heart wins 88% on Standard (55% before; his target is about 80%) and 76% on Large (57%). The leader of year 60 wins 28% and 36%, before 36% and 39% (target about 50%; the change is within chance). Found on 70 maps, then found again on 50 others. Measured before the elements were retuned; the balance run on the final rules says the same.
+- **The page says it** *(my wording)*: "Every system now flies 20% faster.", then "Every system now flies 40% (60%, 80%) faster than at the start." How to play: "Systems get faster. From year 50 every system, yours and the rivals', flies 20% faster, and another 20% in each of the years 60, 70 and 80. Raiders and probes keep their speed." The line waits until nothing else asks for him. *(my call)*
+- **Years of flight** told anywhere count the years in which systems get faster during that flight. *(my call: everywhere, also in what rivals reckon and for whom you meet on the way)*
+- **What follows for the rivals:** a chase of more than seven years is only begun late, and only for a prize that is worth it (kickoff 36). Fewer chases are that long now: across the map in year 71 is 7 years instead of 11. The rule itself is unchanged. *(my call to leave it)*
+- **A game begun before this** goes on with the speeds of its year.
+
 ## The end page of the open galaxy is "Your worlds" (2026-12-31)
 Brian, after seeing `end-look.html`: "I think your system and your worlds both look really awesome. These are huge upgrades on what we had before. I'm going to ask Kelly for his opinion, but let's tentatively put in your worlds as what we have in game."
 - Built into `galaxy-4.html` as he saw it. The page before stays behind `?end=old` until the choice is final. *(my call)*
@@ -2188,10 +2275,24 @@ Brian, after seeing `end-look.html`: "I think your system and your worlds both l
 - Your Strength on it is always the measured one; the page before could show the quick estimate. *(my call)*
 - A game that ends without planets or finds has a sentence in their place. *(my call)*
 
-### No world is named after something it lacks (2026-12-31, rules number 19)
+## Cordelia has her films and is in the game (2026-12-31, rules number 20)
+Brian: "Make Cordelia's films" (up to $2; $1.33 spent). 143 worlds now; the map of every seed is a new one, because the legendary worlds are dealt from a deck with one card more.
+- **The Beating Sea:** the ocean swells into one broad hill of water lit gold from below, sinks, and rises again, with round waves running out.
+- **The Ring of Light:** at night one long wave of glowing gold water rolls nearer over a black sea.
+- **The Mending Shore** (last, eight seconds): a plain of black stone that broke like a bowl and is held together by seams of gold; the light runs through it branch by branch from the shore inland. *(all three pictures my call)*
+- **Done twice:** the first hill of water looked like a glass dome, the first shore like lava, and in the first wave the model had drawn a small space probe.
+- Her sounds are borrowed, like those of the other worlds. *(my call)*
+
+## Fire and Shadow together, measured; nothing changed (2026-12-31, rules number 20)
+Brian asked whether Shadow's bounces apply Burn, "a cool, intuitive combo". They do only when the striking planet is Fire and Shadow at once (Bellona, Kharon, Cynosure); a planet that is only Shadow leaves none, also beside Fire planets.
+- Measured on 80 real late systems (years 45 to 75) refilled with these planets, each against real systems of the same year, 646 fights a number, chance ±4: Bellona, 2 Fire, 3 Shadow win 50% (37% if bounces left no Burn); Bellona, Kharon, 2 Fire, 2 Shadow 76% (59%); Bellona, Kharon, 4 Shadow 76% (55%).
+- Separate common and rare planets only: 3 Fire 3 Shadow 27%, 2 Fire 4 Shadow 32%, no better than 6 Fire (33%) or 6 Shadow (31%).
+- **Idea, not built, for Brian to decide:** with two Fire planets, every bounce leaves Burn. 3 Fire 3 Shadow would go to 38%, 2 Fire 4 Shadow to 50%, Bellona, Kharon, 4 Shadow to 83%; systems without both elements stay the same.
+
+### No world is named after something it lacks (2026-12-31, rules number 21)
 Brian on the list of kickoff 52: "I'd like us to take a pass at fixing all of these ones that you listed that promise something they lack." He was given a suggestion for each and said "Build all 16".
 - **Other traits, because the film shows it:** Aurelune's Breathing Tide fights as Water and Light (13, as Celestine's); Tarantelle's Dancing Lights as Light and Shadow (11, and 50% beside a Light planet instead of 60%); Coralie's Bright Shallows is Water and strikes 50% harder beside a Light planet; Damson's Night Orchards earns 4 Food, not Science; Dewlight's Soft Morning 5 Food, not 4.5 Energy.
 - **Other words:** Vigil "Polar crown world", Candela "Candle lily world" with Candle Lilies, Solenne "Giant sun world", Auric "Golden plain world", Kelda "Iceberg world", Floe "Ice plate world", Lumen "Deep swell world", Hollowell "Cave garden world", Mirador's trait The Sky Mirror, Aubade "First sun world", Embry "Ember plain world".
 - **Solfa stays as it is** (he said it could): no common world has two elements, and as a rare one it would repeat Cascada.
-- What it costs: Light with Energy, already the scarcest pair, goes from 6 worlds to 5.
+- What it costs: Light with Energy goes from 7 worlds to 6 (with Cordelia counted).
 - The older games keep their words and traits *(my call)*. The two fight look tests keep the Aurelune they were scored with (`src/fight-look/rules-then.js`) *(my call)*.

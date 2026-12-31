@@ -189,3 +189,12 @@
 {"out": "hero/galaxy4/clips/cynosure-2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cynosure-2, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.901000022888184}
 {"out": "hero/galaxy4/clips/cynosure-0-try3", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cynosure-0+3, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.870000123977661}
 {"out": "hero/galaxy4/stills/cynosure-0-try2", "ep": "google/nano-banana-3/edit", "note": "still cynosure-0+2", "usd": 0.086910141, "units": "0.086910141", "secs": 37, "server": 33.89800000190735}
+{"out": "hero/galaxy4/stills/cordelia-1", "ep": "google/nano-banana-3/edit", "note": "still cordelia-1", "usd": 0.06907539, "units": "0.069075390", "secs": 12, "server": 9.382999897003174}
+{"out": "hero/galaxy4/stills/cordelia-2", "ep": "google/nano-banana-3/edit", "note": "still cordelia-2", "usd": 0.069661239, "units": "0.069661239", "secs": 12, "server": 10.646000146865845}
+{"out": "hero/galaxy4/stills/cordelia-0", "ep": "google/nano-banana-3/edit", "note": "still cordelia-0", "usd": 0.089763555, "units": "0.089763555", "secs": 28, "server": 27.2260000705719}
+{"out": "hero/galaxy4/stills/cordelia-2-try2", "ep": "google/nano-banana-3/edit", "note": "still cordelia-2+2", "usd": 0.086248437, "units": "0.086248437", "secs": 28, "server": 25.84999990463257}
+{"out": "hero/galaxy4/stills/cordelia-0-try2", "ep": "google/nano-banana-3/edit", "note": "still cordelia-0+2", "usd": 0.088673016, "units": "0.088673016", "secs": 28, "server": 26.378000020980835}
+{"out": "hero/galaxy4/clips/cordelia-0-try2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cordelia-0+2, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.898000001907349}
+{"out": "hero/galaxy4/clips/cordelia-2-try2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cordelia-2+2, 8 s", "usd": 0.32, "units": "12.8", "secs": 8, "server": 6.73799991607666}
+{"out": "hero/galaxy4/clips/cordelia-1", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cordelia-1, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 5.267999887466431}
+{"out": "hero/galaxy4/clips/cordelia-1-try2", "ep": "minimax/h3-max-turbo/image-to-video", "note": "clip cordelia-1+2, 5 s", "usd": 0.2, "units": "8.0", "secs": 8, "server": 6.022000074386597}

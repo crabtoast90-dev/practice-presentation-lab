@@ -1,5 +1,16 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Systems fly faster from year 50 (kickoff 56, 2026-12-31, rules number 19)
+Built and measured; waiting for a game by Brian. Words and numbers `DECISIONS.md` (same title), tables KellyNToast1 `prototypes/2026-12-31-open-galaxy-faster-with-the-years/REPORT.md`.
+- **Where:** `FASTER`, `fasterStep`, `swift` beside `TRAVEL` in `data.js`; `paceOf` in `game.js`. Off with `?faster=off` or `FASTER=off`: whole games then play out as at rules 18 (`galaxy4-same.mjs`, both maps).
+- **Never divide a distance by a speed to get years:** `lasts` turns years at today's speed into years that pass, `flown` the other way round. Whoever adds something that tells or plans a flight goes through them (or through `years`, `trip`, `chaseTime`).
+- **The page:** `fasterLine` and the event `faster` in `main.js`; it waits until nothing asks. A log has `systems faster`, and `fasterOff` at its top when switched off; a game kept with the switch off is kept apart.
+- **Checks:** `--part=faster`. **Measuring:** `scripts/galaxy4-faster.mjs --flights` (seconds) and `--games --keep=file` (about 15 games a minute on four cores).
+- **`--part=cross`** asks about the long chase at plain speed now, and drops what an old saved game says a rival was saving for (the script stopped on it). Two of its lines about Brian's game of 2026-12-28 still fail, with and without this rule: under today's rules the Cael never set off after him there.
+- **`--part=end` on the laptop fails on one game's log** since this rule changed how its test game goes: Strength at the last three moments, 2,206 written and 2,311 built again. The browser builds exactly what was written; only Node, in which the check builds it, tips two trial fights the other way, and the check allows for one. Nothing in the game is wrong.
+- **Failing on main before this session, not touched:** parts `gone` (three trips), `elite` (the test's own system is too weak for the strong raiders it is meant to beat) and `meet` (trips said to have no safe way round).
+- **Brian's to decide:** the Heart's holder wins about 88% on Standard since this rule.
+
 ## The end page is "Your worlds" (2026-12-31, tentative)
 Brian chose version 2 of `end-look.html` for the game until Kelly has said what he thinks. No rule changed.
 - **Where:** `end.js` (`tell` gathers what it says from the finished game, `open` draws it) and `end.css`, opened by `ending` and `result` in `main.js`. All its classes start with `w-`. The look test stays as it was scored.
@@ -32,7 +43,7 @@ No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.
 - **Where:** its line in `worlds.js` (under the thirty-five of the fourth galaxy) and in `hybrids.js` (moved to the rare ones, two clips). `hibernia-1` is the pillars (the rare trait, shown last), `hibernia-2` the garden under the ice (Long Night). The older games keep it common, with their own files.
 - **Film:** words in `shots-5.py` (`hibernia-1`; `hibernia-1b` is the framing not used), sent with `gen-7.py`, own stop at $2.
 - **To change the rule:** the share for each other Light planet is `many: ['light', .25]`; then the version stamp, `content.mjs`, `design.mjs`.
-- **Other worlds named after something they lack:** settled the same day (rules number 19, `DECISIONS.md`): five got other traits, eleven other words, Solfa stays. A new world's kind line names no element or resource that its traits lack. Kind lines of worlds that come from the older pages are changed in `KIND` in `worlds.js`, so that those pages keep theirs. The look score for Hibernia's new film is still open.
+- **Other worlds named after something they lack:** settled the same day (rules number 21, `DECISIONS.md`): five got other traits, eleven other words, Solfa stays. A new world's kind line names no element or resource that its traits lack. Kind lines of worlds that come from the older pages are changed in `KIND` in `worlds.js`, so that those pages keep theirs. The look score for Hibernia's new film is still open.
 
 ## The elements reworked (kickoff 47, 2026-12-31, rules number 14)
 Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, every fourth Ice strike shatters, Water quickens what it mends. Light is untouched. Waiting for a game by Brian (fun score). Words `DECISIONS.md` ("The five elements, Brian's review" to "The elements reworked, built and measured"), numbers and opinions KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`.
@@ -45,9 +56,9 @@ Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, 
 - **Checks:** `--part=elements` plays each new thing in the rules, on the map and on the 3D stage, and fails if one does not happen. In `meet` the limit for trips wrongly said to have no safe way round stands at 6 in 10 until that old fault is mended (next line). Strong raiders: the check's weak system is weaker now.
 - **Found, not mended:** "There is no safe way round" is wrong in about 4 of 10 cases, before the rework as well (25 of 62 trips in 16 games).
 - **Second round (2026-12-31, rules number 18, words in `DECISIONS.md`, "The elements retuned, and Cordelia"):** four Fire passes on 75% of the Burn; Brittle Cold makes every third strike shatter; two Shadow reach two planets at 75%, four reach four; charged strikes hit 2.5 times as hard with four Light, 2.5, 3 and 3.5 times with one, two and three Charges with six. Light has its own switch now (`?elements=old:light`), so `old` alone puts back five.
-- **Cordelia** (legendary, Water and Light, "Every planet you mend is also charged", rule `pulse`) is finished but for her films and marked `soon` in `hybrids-5.js`, so no game deals her; `galaxy-4.html?soon` puts her into the first places of the draw with borrowed films. Her three shots are written in `tools/galaxy4/shots-7.py`, about $1, at most $2, and wait for Brian's yes. Then: clips and stills into planet-clips (with `tall/`), sounds in `OWN` in place of her line in `FILM` (`worlds.js`), take the mark away, raise the rules' number, `content.mjs`, `scripts/galaxy4-new.mjs`, whole games with her in.
+- **Cordelia** (legendary, Water and Light, "Every planet you mend is also charged", rule `pulse`) is in the game since rules number 20 with three films of her own (words `tools/galaxy4/shots-7.py`, sent with `gen-9.py`, $1.33 of $2; the clips are in planet-clips). Near your start with `galaxy-4.html?go&seed=156`. The mark `soon` in `hybrids-5.js` is free for the next world that waits for films.
 - **Comparing sets:** `scripts/galaxy4-elements.mjs sets` (how many times the Strength) tells changes of a set apart in 20 seconds; whole games need thousands for a six.
-- **Open for Brian:** Cordelia's films, whether the freeze stays, Water (he wants to play with it first).
+- **Open for Brian:** a look score for Cordelia, whether the freeze stays, Water (he wants to play with it first).
 
 **Code sessions give Brian their opinion** (Brian, 2026-12-30: "I want the code sessions to give me their opinion."). Only the main design room holds its view on a design area back until he has given his own; that is not a rule for sessions. His words: `DECISIONS.md`, "The open galaxy is the first game to ship".
 
@@ -327,7 +338,7 @@ Brian: "Build it into the game". Switch "How fights look" on the start page and 
 - **The game's fight stays the real one.** The stage plays an exact copy, step by step beside it (`Again`); if the two ever part, it says so as an error in the console.
 - **The test pages' old numbers** (`src/fight-look/rules-then.js`) belong to those pages alone. The game loads the same stage: if `bout.js` or `stage.js` ever imported them, switching the 3D fight on would change the rules of a running game. The check looks.
 - **No wait:** `ahead3` in `main.js` names the most likely foes about every second (whom you hunt, who hunts you, who is near, raiders) and their globes are fetched while the years run. Not ready within `F3.late`: that fight is shown flat.
-- Globes `public/galaxy4-fight3d/<id>-256.webp`, 24 MB for all 142, made by `tools/fight-look-3d/pack.py game`; **a new world needs its globe there too**. Raiders use the burnt world Cinder in their element's colour (`lump`).
+- Globes `public/galaxy4-fight3d/<id>-256.webp`, 24 MB for all 143, made by `tools/fight-look-3d/pack.py game`; **a new world needs its globe there too**. Raiders use the burnt world Cinder in their element's colour (`lump`).
 - The debug report has a line "3D fights": pictures a second in the last fight, longest wait, quality, how long it took to open.
 - Check `--part=fight3d` (pieces `fight3d-one`, `-two`, `-three`, `-hands`, `-real`): every kind of fight twice, flat and in 3D, to the same end; pause, speeds, skip, two in a row, pictures missing. Pictures of any fight: `scripts/galaxy4-fight3d-look.mjs`.
 - Brian's phone, on the test page: 60 frames a second (2026-12-30); inside the game not read yet. Not built: full looks for six Water, Light and Shadow.
