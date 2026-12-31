@@ -1569,6 +1569,15 @@ Brian: "Separately, I'd like to make a new thread that is where I post all my ga
 
 The starting prompt is in the studio repository, `game-logs/open-galaxy/LOG-ROOM-PROMPT.md`. *(My calls in it, his to change:)* the thread files each log here and makes the tables again; checks everything he noticed against the log by rebuilding the moment; changes nothing in the game, writes no kickoff and decides nothing; gives its read of what happened and proposes changes only when asked; hands what needs a decision to the design room as a block of facts; keeps one short entry for every log in `hero/galaxy4/logs/LOG-ROOM.md`, so that the thread can be started again.
 
+### The end of game screen: a page, the same content, a far better look (2026-12-31, in the design room)
+Brian, on the six areas named to him: "I think the end should be a page, not a reveal. I think the first screen currently is fine in terms of content. Showing the score and your planets is great. It just could be a lot more stylized. The planets and the background look pretty low visually appeal compared to our in-game or 3D combat. I don't think winning, placing, and losing need to look different now. I think all the current lower sections are fine for the player. I don't have a strong opinion about which of the game's own pictures and sound should it carry. I just want the information to be easily digestible and well presented visually. I'm not measuring against any game's ending in particular. I guess if I had to pick some, Stellaris and Civilization would be good comparisons, although we don't need as much in-depth information as they might need."
+
+**His calls:** a page, not a ceremony; the first screen keeps the standing and his planets; all six lower sections stay; one look for winning, placing and losing; the look of all of it is open, the planets and the background first.
+
+**The design room's view, given after his** *(Claude)*: the lower sections are where the page is most like a web page (a plain line chart, rows of text, web buttons), so the look test covers them as well as the first screen; and the look that stands beside the 3D fight is the costly one on a phone, so every version is held to the phone budget of that test.
+
+**Order:** kickoff 57, a look test on a page of its own (`end-look.html`), today's screen beside three new ones on real endings from his and Kelly's logs; `prototypes/2026-12-31-open-galaxy-end-screen-look-test/` in the studio repository. A sitting, about three hours, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
