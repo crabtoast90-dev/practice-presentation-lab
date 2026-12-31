@@ -1696,6 +1696,22 @@ Brian, a minute later: "Small note, when you replace a planet with cynosure, and
 
 **Order:** kickoff 60, `prototypes/2026-12-31-open-galaxy-heart-reveal-and-moon/`. A sitting, about 45 minutes, $0.
 
+### Brian's game of 2026-12-31 (Standard, Fierce, first): two late fights won it; bounces name the wrong planet (2026-12-31, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Standard_Fierce_1st.txt`, rules 18, laptop): "Note to check in this log: I fought the Ninefold on year 39 and beat them. At one point during the fight, it said that Orpheon put out a planet, which is and Orpheon is owned by the Ninefold. Yet when I won the fight, all my planets were still alive. None of them were dark. What happened here? I similarly had a fight against them on year 53 where it said at the end that Perena put out Perena. Perhaps bounces from Shadow are being attributed to the planet it bounced from instead of the planet that fired it."
+
+Everything below is Claude's, rebuilt on the game at rules 18. All four fights with rivals replay to the same winner and the same tenth of a second.
+
+- **He is right, and it is a fault of the 3D stage.** There a bounce is drawn as a new shot from the planet it bounced off, and "puts out" names the planet the shot came from. The rules record the right one, and the flat view reads it from there. He lost no planet in any of the four fights. Year 39: Damson's strike bounced off Orpheon and put out Ravel, shown as "Orpheon puts out Ravel". Year 54: Argent's strike came back to Perenna on the extra bounce that Chorus gives and put it out, shown as "Perenna puts out Perenna". The wrong name stands on 3 of 6 planets put out in year 39, 6 of 6 in year 54, 3 in year 73, 1 in year 84. The same code is in the game at rules 20. Only the words are wrong; no fight changes. The log does not write down which view was on: these two lines can only come from the 3D stage.
+- **How it ended:** Brian 17,269, The Vanth 13,907, The Ninefold 12,075, The Cael 7,479, The Orrery 6,853.
+- **The standing:** he led only in years 40 to 42 and from year 85. In year 60 The Vanth led, 6,553 to 3,174; in year 84, 15,385 to 11,046.
+- **What decided it:** two fights with The Vanth, 3,938 Prestige in year 73 and 3,926 in year 84. Without the last one he has about 13,300 and The Vanth about 17,800. Of his 17,269, 9,008 came from four won fights with rivals, 1,272 from comets (918 in year 89), 113 from raiders, the rest from his system.
+- **The rule that the leader loses more (number 2 in the quiet rules) was worth the win.** The page shows the share before a fight, but not how it grows; he never decided it. The Vanth lost 30.0% and 25.4% instead of 20%. At 20% in every fight, all choices the same, he ends near 15,200 and The Vanth near 15,800.
+- **The Heart** was his from year 63.7, the first game he took it without its speed: Strength 1,690 before, 3,550 with it, 4,760 after a Great Relay on it. In year 84, 17,623 with it and 4,066 with its ring empty; even so he beats every rival without it, in 11 to 14 seconds instead of 7 to 9.
+- **No rival came for him** in the whole game; he began all four fights. The same in his game before this one.
+- **Energy left:** The Vanth 17,349, The Ninefold 14,878, The Cael 10,135. It counts for nothing.
+- **Strong raiders:** four of five beaten (The Vanth year 58.5, The Cael 63.3 and 85.0, Brian 78.0). His gave him Eldrane with twelve years to use it.
+- **Strongest over second strongest:** 9.7 at most (year 90, he over The Ninefold); the limit is 30.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
