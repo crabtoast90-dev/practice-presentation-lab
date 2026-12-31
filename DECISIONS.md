@@ -1268,6 +1268,17 @@ Brian: "Another solution could be bespoke legendary planet that helps these buil
 
 **An option beside the higher basic strike, nothing decided.** What exists *(Claude, from `worlds.js`)*: one legendary world is already both Light and Water, Celestine, and one rare, Pellucid (the Heart, Cynosure, is all five). Celestine's own rule today is about Prestige (all your planets strike harder for each Prestige planet you have), so giving it a rule for Light and Water would take that one away; it would need no new world and no new film. A new legendary world would need both, and kickoff 47 makes none. The session of kickoff 47 is asked for a proposal, not to build it *(my call)*.
 
+### The reveal sequence has had no second pass (2026-12-30, in the design room)
+Brian: "Note, we should take a look at the planet reveal sequence, the actual VFX and presentation. The clips themselves are great, but the reveal sequence is still a first pass from very early in the prototype. We're reusing the same drum sound effect and fade into reveal or release effect on everything. That could be fine, but we should explore if there's a better way. There probably is."
+
+**Where he stands:** the films are great; the sequence around them (the effects, the sound, how a film comes in and how the world is released) is a first pass from early in the prototype and is to be explored. Nothing is decided and no test is ordered yet. His quality target for the planet reveals is a 5.
+
+**What the sequence is today** *(Claude, from `reveal.js` and `DESIGN-galaxy4.md` part 23)*:
+- Every reveal opens the same way whatever the world is worth, and lies on the bars of the music (2.4 seconds a bar): the first film after two bars, a trait landing on a beat after four, one held bar, then the next film or the ending. This sameness was a rule of his own, so that every landing leaves the question "is there going to be another one?!?" and the rarity is said only after the last landing.
+- Common worlds: one film passes by, the card is there after about 7 seconds; no dark, no flash, no press (his rule of 2026-12-25). Rare worlds: two films. Legendary worlds: one for every trait. The dark, the held breath and the flash come once, before the last trait of a rare or legendary world.
+- Sound: the music is one piece per element, with endings by the number of landings (`tools/galaxy4/music.py`); the landing sound and the way a film fades in are the same for every world and every trait.
+- The lettering over the films is being changed separately: he chose the typefaces of "Nature film" on 2026-12-30 (not yet in the game).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
