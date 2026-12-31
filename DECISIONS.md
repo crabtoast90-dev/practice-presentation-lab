@@ -1502,6 +1502,32 @@ His Great Bastions at year 81: on Corvane (legendary) +93% where the line says f
 
 **Order:** kickoff 55, `prototypes/2026-12-31-open-galaxy-bastion-line/`. A sitting, about 45 minutes, $0.
 
+### Systems fly faster as the game goes on, from year 50 (2026-12-31, in the design room)
+Brian: "One more thing. I think we need to increase planet move speed over game time. In a game I just played, I took the heart, and then I wanted to go to the outer edge to go fight some strong raiders or get a legendary planet near the outer edge. This took 9 years to travel, even with the heart still having the 50% increased move speed. By the time I got the planet and came back, I barely had time to search out one enemy for a fight. With the new strong raiders at the edge of the planet, at the edge of the the galaxy, players are going to need move speed in order to be able to take these without losing all their agency to find time to fight. Let's increase planet move speed by 20% every 10 years, starting from year 50. Let's make sure the warp drive technology that increases your move speed by 40% is multiplicative on top of this, so it's not losing value over time."
+
+**What the game does today** *(Claude, read from `game.js`, `tech.js`, `data.js`)*: a system's speed is one number (`TRAVEL.speed`) times the map's size, times Star Drive (the technology he means: "Your system travels 40% faster"), times Cynosure's 50%. Star Drive already multiplies. Nothing changes with the years. Raiders fly at a fixed speed of their own and probes at theirs.
+
+**Measured on 150 maps of each size** (years of flight along the lanes at plain speed): from the Heart to a corner where strong raiders stand, 12.1 years on Standard (longest 14.2) and 13.6 on Large (longest 15.2); from one corner to another 17.6 and 22.1; from the Heart to a legendary world 6.8 and 7.9; from a home to the Heart 10.3 and 11.4. With Cynosure's 50% the Heart-to-corner flight is 8.1 and 9.1 years: his nine.
+
+The Heart to a corner, one way, on Standard, read as 20% of the plain speed added in each of years 50, 60, 70 and 80:
+
+| the system has | today | year 50 | year 60 | year 70 | year 80 |
+|---|---|---|---|---|---|
+| nothing | 12.1 | 10.1 | 8.7 | 7.6 | 6.7 |
+| Star Drive | 8.7 | 7.2 | 6.2 | 5.4 | 4.8 |
+| Cynosure's 50% (being taken out by kickoff 51) | 8.1 | 6.7 | 5.8 | 5.1 | 4.5 |
+| both | 5.8 | 4.8 | 4.1 | 3.6 | 3.2 |
+
+On Large every figure is about an eighth longer. If each step multiplied the one before (1.2, 1.44, 1.73, 2.07) the last column would be 5.8, 4.2, 3.9 and 2.8.
+
+**To note:** kickoff 51 takes Cynosure's 50% away by his earlier word. After it a holder of the Heart without Star Drive flies to a corner in 8.7 years in the sixties under this rule, about what the flight took in the game he describes.
+
+**His call:** 20% more every ten years from year 50, and Star Drive multiplies on top.
+
+**How it is read** *(my calls, his to change)*: the steps add (times 1.2, 1.4, 1.6, 1.8 in years 50, 60, 70, 80) and do not multiply each other; each comes at once on its year; every system gets it, the rivals as well as the player; raiders and probes keep their speed, and the session says what that does to catching raiders and gives its opinion; the page says so when it happens, because a rule the page does not tell goes on the list of quiet rules.
+
+**Order:** kickoff 56, `prototypes/2026-12-31-open-galaxy-faster-with-the-years/`. A sitting, about two hours, $0. It lands on top of kickoff 51.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
