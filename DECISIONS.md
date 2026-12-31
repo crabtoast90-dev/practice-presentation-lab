@@ -1266,7 +1266,7 @@ Brian: "The other factor I'm worried about is whether or not builds combining li
 ### The elements: a legendary world of its own for Light and Water, as another way (2026-12-30, in the design room)
 Brian: "Another solution could be bespoke legendary planet that helps these builds be good together."
 
-**An option beside the higher basic strike, nothing decided.** What exists *(Claude, from `worlds.js`)*: one legendary world is already both Light and Water, Celestine, and one rare, Pellucid (the Heart, Cynosure, is all five). Giving Celestine a rule that makes the two work together needs no new world and no new film; a new legendary world would need both, and kickoff 47 makes none. The session of kickoff 47 is asked for a proposal, not to build it *(my call)*.
+**An option beside the higher basic strike, nothing decided.** What exists *(Claude, from `worlds.js`)*: one legendary world is already both Light and Water, Celestine, and one rare, Pellucid (the Heart, Cynosure, is all five). Celestine's own rule today is about Prestige (all your planets strike harder for each Prestige planet you have), so giving it a rule for Light and Water would take that one away; it would need no new world and no new film. A new legendary world would need both, and kickoff 47 makes none. The session of kickoff 47 is asked for a proposal, not to build it *(my call)*.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
