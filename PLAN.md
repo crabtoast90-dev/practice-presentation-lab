@@ -470,8 +470,12 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 ## Reveal look test of the open galaxy (`reveal-look.html`, 2026-12-31)
 - [x] Today's reveal and three new sequences on the same seven worlds and ten commons in a row, laptop and phone, with sound and a table of measures
 - [x] The check fails if a sequence gives the rarity away before the end of the first film
-- [ ] Brian and Kelly score the look of each sequence, sound on
-- [ ] Pictures a second on a real phone (`?debug`), above all The descent
+- [x] Brian ranks the three: The descent, The element, The rule (2026-12-31, no number)
+- [x] A slow descent: fewer effects, every film alone before its words, more time for each trait
+- [x] Brian on the slow descent: "more in the direction I'm looking for", a little too slow, and no oomph at the rare and legendary moment (2026-12-31)
+- [x] The grand descent: the middle pace, music that climbs, light at the landing
+- [ ] Brian and Kelly score the look of the grand descent, sound on
+- [ ] Pictures a second on a real phone (`?debug`), above all the grand descent
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
 
 ## Open galaxy 4, the elements reworked (Brian's kickoff 47, 2026-12-31)

@@ -1,4 +1,4 @@
-# The sound of the three new reveal sequences (reveal-look.html), made in code at no cost with the instruments of tools/galaxy4/music.py. The opening up to 7.2 s is the game's own and is not made here.
+# The sound of the new reveal sequences (reveal-look.html), made in code at no cost with the instruments of tools/galaxy4/music.py. The opening up to 7.2 s is the game's own and is not made here.
 #   python3 tools/reveal-look/sound.py            all of it, about a minute
 #   python3 tools/reveal-look/sound.py element-heat rule ...   single jobs
 # Bars of 2.4 s, as in the game. Every piece has three parts: b (7.2 to 12.0 s, the second film), r (from 12.0, a rare world ends there), l (from 12.0, a legendary world goes on to its third film).
@@ -163,6 +163,57 @@ def descent(el):
     return write(f'descent-{el}', parts)
 
 
+# ---- 2b. The slow descent. Music under a film about nature: slow chords, a harp, one voice. No drums, no crash, nothing that lands; a trait's words get a few quiet notes.
+def bed(p, t, dur, c, key, k, g, a=1.0, r=1.4):
+    low = k.low(c, key); chordpad(p, t, [low - 12, low], dur, 'warm', g - 5, a, r, .15); chordpad(p, t, k.chord(c, key, 52, 4), dur, 'strings', g - 11, a * 1.2, r, .6); chordpad(p, t, k.chord(c, key, 64, 3), dur, 'high', g - 19, a * 1.5, r, .8)
+def ripple(p, t, dur, c, key, k, g, gap=.6):   # a harp that never hurries
+    C = k.chord(c, key, 57, 7); [p.put(t + i * gap, harp(C[[0, 2, 4, 3, 5, 4, 2, 1][i % 8]], 2.6, .45), g - 13 - 2 * (i % 2), .5 * np.sin(i * 1.3), .65) for i in range(int(dur / gap))]
+def quietly(p, t, c, key, k, g):   # the words of a trait
+    for i, m in enumerate(k.chord(c, key, 69, 4)): p.put(t + i * .16, bell(m, 4), g - 13 - i, .5 * np.sin(i * 2), .85); p.put(t + i * .16, harp(m - 12, 3, .5), g - 10, -.4 * np.sin(i * 2), .7)
+def travel(p, t, dur, c, key, k, g):   # between two places: high air and one low note
+    n = N(dur); w = np.sin(np.pi * np.linspace(0, 1, n)) ** 2; p.put(t, wide(lambda: shape(noise(n), 180, 1300)) * w[:, None] * .16, g - 8, 0, .5); chordpad(p, t, [k.low(c, key)], dur, 'warm', g - 5, 1, 1.6, .3); chordpad(p, t, k.chord(c, key, 66, 3), dur, 'high', g - 15, 1, 1.6, .85); [p.put(t + .8 + i * 1.2, bell(k.chord(c, key, 78, 5)[(i * 3) % 5], 4), g - 17, .7 * np.sin(i * 2.3), .9) for i in range(int((dur - .8) / 1.2))]
+def bloom(p, t, dur, c, key, k, g, big=False):   # a place opens
+    bed(p, t, dur, c, key, k, g, .7); chordpad(p, t, k.chord(c, key, 55, 5), dur, 'ah', g - (10 if big else 14), 1.1, 1.8, .75); [p.put(t + .1 + i * .11, harp(m, 3, .5), g - 11, i / 12 - .5, .65) for i, m in enumerate(k.chord(c, key, 45, 11 if big else 8))]
+    if big: chordpad(p, t, k.chord(c, key, 48, 4), dur, 'organ', g - 15, 1.2, 1.8, .6); chordpad(p, t, [k.low(c, key), k.low(c, key) + 7], dur, 'brass', g - 13, 1.4, 1.8, .6); chordpad(p, t, k.chord(c, key, 74, 3), dur, 'strings', g - 13, 1.2, 1.8, .7)
+def calm(el):
+    k = Key(el); I, H, E = k.P['intro'], k.P['hits'], k.P['end']; key = {'heat': 2, 'cold': 3, 'water': 2, 'light': 5, 'shadow': 3}[el]; V, W = ('strings', 12, -12), ('ah', 0, -9); parts = {}
+    # b: 7.2 to 22.8. Words at 2.4, away at 7.2, the second place fills the screen at 10.8.
+    p = Part(15.6, 3); bed(p, 0, 2.6, I[3], 0, k, -3, .25); ripple(p, 0, 2.4, I[3], 0, k, -3); bed(p, 2.4, 2.6, 0, 0, k, -2, .5); quietly(p, 2.4, 0, 0, k, -2); bed(p, 4.8, 2.6, H[0], 0, k, -3, .6); ripple(p, 4.8, 2.4, H[0], 0, k, -4)
+    travel(p, 7.2, 3.4, I[3], 0, k, -4); bloom(p, 9.6, 3.8, 0, 0, k, -2); sing(p, 10.8, 0, 0, 0, k, -2, 0, V); bed(p, 13.2, 2.6, I[3], 0, k, -3, .6); ripple(p, 13.2, 2.4, I[3], 0, k, -3); sing(p, 13.2, 1, I[3], 0, k, -4, 0, V); parts['b'] = p
+    two = lambda p: (bed(p, 0, 2.6, 0, 0, k, -2, .4), quietly(p, 0, 0, 0, k, -1), bed(p, 2.4, 2.6, E[1], 0, k, -3, .6), ripple(p, 2.4, 2.4, E[1], 0, k, -4))   # the same for a rare and a legendary world, until the camera leaves again
+    p = Part(12, 5); two(p); bed(p, 4.8, 2.6, E[2], 0, k, -4, .6); ripple(p, 4.8, 2.4, E[2], 0, k, -5); bed(p, 7.2, 4, 0, 0, k, -5, .6, 2.6); quietly(p, 7.2, 0, 0, k, -5); parts['r'] = p
+    # l: 22.8 on. Away at 4.8, night, the third place fills the screen at 9.6, words at 15.6.
+    p = Part(27.6, 5); two(p); travel(p, 4.8, 4.2, E[1], key, k, -4); chordpad(p, 6.4, k.chord(I[3], key, 55, 4), 1.9, 'strings', -15, .9, .8, .6, .6)
+    bloom(p, 8.1, 4.2, 0, key, k, 1, True); sing(p, 9.6, 0, 0, key, k, 0, 0, W); sing(p, 9.6, 0, 0, key, k, -1, 0, V); bed(p, 12, 3.8, I[3], key, k, -1, .7); ripple(p, 12, 3.6, I[3], key, k, -2); sing(p, 12, 1, I[3], key, k, -2, 0, V)
+    bloom(p, 15.6, 2.8, 0, key, k, -1); quietly(p, 15.6, 0, key, k, 1); bed(p, 18, 2.6, E[1], key, k, -2, .6); ripple(p, 18, 2.4, E[1], key, k, -3); sing(p, 18, 1, E[1], key, k, -3, 0, V); bed(p, 20.4, 2.6, E[2], key, k, -3, .6); ripple(p, 20.4, 2.4, E[2], key, k, -4); bed(p, 22.8, 4.4, 0, key, k, -4, .6, 3); quietly(p, 22.8, 0, key, k, -4); parts['l'] = p
+    return write(f'calm-{el}', parts, -17.5)
+
+
+# ---- 2c. The grand descent. The slow one's calm while the art stands alone, but everything leads somewhere: before a rare or unique trait the music climbs, holds its breath, and lands with the world's own element.
+def climb(p, t, dur, c, key, k, g, size):   # ends in a short silence just before the landing
+    n = N(dur - .3); w = np.linspace(0, 1, n); D = dur - .3; low = k.low(c, key)
+    p.put(t, pad(low - 12, D, 'warm', .4, .05, 1), g - 5, 0, .1); x = 0; gap = .6
+    while x < D - .05: q = x / D; p.put(t + x, pad(low + (12 if int(x / .3) % 4 == 2 else 0), .16, 'strings', .008, .1), g - 15 + 10 * q, .3 * np.sin(x * 9), .3); x += .3 if q < .6 else .15
+    x = 0
+    while x < D - .08: q = x / D; p.put(t + x, boomless(56 + 40 * q, 37, .5, .05), g - 16 + (10 + 3 * size) * q, 0, .3); x += gap; gap = max(.12, gap * (.86 if size > 1 else .8))
+    for i, m in enumerate(k.chord(c, key, 48, 10 if size > 1 else 7)): a = D * i / (13 if size > 1 else 10); p.put(t + a, pad(m, D - a, 'strings', .25, .05, 1), g - 13, .5 * np.sin(i * 2), .45); p.put(t + a, harp(m + 12, 1.6, .6), g - 13 + 4 * i / 10, -.5 * np.sin(i * 2), .6)
+    chordpad(p, t + D * .35, k.chord(c, key, 58, 4), D * .65, 'ah', g - 13 + 2 * size, .5, .05, .6, 1.4); p.put(t + D * .3, wide(lambda: shape(noise(N(D * .7)), 900, 6500)) * (np.linspace(0, 1, N(D * .7)) ** 2.6)[:, None] * .3, g - 7 + 2 * size, 0, .35)
+    if size > 1: chordpad(p, t + D * .5, [low, low + 7], D * .5, 'brass', g - 11, .5, .05, .4, 1.6); p.put(t + D - min(D, 2.4), riser(min(D, 2.4), 500), g - 8, 0, .3)
+def grand(el):
+    k = Key(el); I, H, E = k.P['intro'], k.P['hits'], k.P['end']; key = {'heat': 2, 'cold': 3, 'water': 2, 'light': 5, 'shadow': 3}[el]; V = ('strings', 12, -12); parts = {}
+    # b: 7.2 to 18. The first trait's words at 1.2, away at 4.8, the second place at 7.2, and from there the climb.
+    p = Part(10.8, .5); bed(p, 0, 1.4, I[3], 0, k, -4, .2, .8); bed(p, 1.2, 2.6, 0, 0, k, -3, .4); quietly(p, 1.2, 0, 0, k, -2); bed(p, 3.6, 1.6, H[0], 0, k, -4, .5); ripple(p, 2.4, 2.4, 0, 0, k, -5)
+    travel(p, 4.8, 2.6, I[3], 0, k, -4); bloom(p, 6.6, 1.8, H[0], 0, k, -4); sing(p, 7.2, 0, H[0], 0, k, -5, 0, V); climb(p, 7.8, 3.0, I[3], 0, k, -1.5, 1); cut(p, 10.5, 11.3); parts['b'] = p
+    def rare(p): strike(p, 0, k, el, 1, 0, 0); p.put(0, drum(46, 2.2, .4), -5, 0, .35); p.put(0, boomless(92, 35, 2, .11), -4, 0, .1); chordpad(p, 0, k.chord(0, 0, 55, 5), BAR, 'ah', -10, .04, 1.4, .7); under(p, .3, 1.1, 0, 0, k, -6, .6); sing(p, 1.2, 0, 0, 0, k, -5)   # the same for a rare and a legendary world until the camera leaves again
+    p = Part(12, 4); rare(p); [(under(p, 2.4 * b, 1.7 if b == 3 else 1, c, 0, k, -5 - b, .6), moving(p, 2.4 * b, c, 0, k, -7 - b, .5)) for b, c in ((2, E[2]), (3, 0))]; sing(p, 4.8, 1, E[2], 0, k, -6); quietly(p, 7.2, 0, 0, k, -5); parts['r'] = p
+    # l: 18 on. Away at 3.6, night, the third place at 7.2, the great climb, the landing at 12.
+    p = Part(24, 5); rare(p); travel(p, 3.6, 3.6, E[1], key, k, -5); bloom(p, 6.0, 2.4, E[1], key, k, -4); [p.put(6.0 + a, drum(44, 1, .05), -13, 0, .4) for a in (0, .3)]; climb(p, 7.2, 4.8, I[3], key, k, -3, 1.6); lean(p, 7.2, 12, .8); cut(p, 11.66, 12)
+    strike(p, 12, k, el, 1.6, 0, key); [p.put(12 + a, drum(f, 2.6, .4), -5 + z, 0, .4) for a, f, z in ((0, 40, 3), (.02, 55, 1), (1.2, 48, -5), (1.8, 48, -4), (2.4, 42, -1))]; home(p, 12, key, k, 1.7)
+    if el == 'light': chordpad(p, 12, k.chord(0, key, 50, 6), BAR, 'brass', -4, .02, 1.2); p.put(12, boomless(100, 34, 2.4, .12), 3, 0, .1); p.put(12, crash(5), -6, 0, .4)   # light alone lands softly; it needs the push
+    sing(p, 12, 0, 0, key, k, -3, 0, ('ah', 0, -8)); sing(p, 14.4, 1, E[1], key, k, -4, 0, ('brass', 0, -11)); parts['l'] = p
+    return write(f'grand-{el}', parts, -15.5)
+
+
 # ---- 3. The rule speaks. Here only the harmony; the landings are single sounds (below), chosen by what a trait does and tuned to the world's key by the page.
 def rule(el):
     k = Key(el); I, H, E = k.P['intro'], k.P['hits'], k.P['end']; key = {'heat': 2, 'cold': 3, 'water': 2, 'light': 5, 'shadow': 3}[el]; parts = {}
@@ -200,10 +251,10 @@ def write(name, parts, level=-15.5):
 
 def job(name):
     if name in SINGLES: return single(name)
-    kind, el = name.split('-'); M.rng = np.random.default_rng(zlib.crc32(name.encode())); M.TABLE.clear(); return dict(element=element, descent=descent, rule=rule)[kind](el)
+    kind, el = name.split('-'); M.rng = np.random.default_rng(zlib.crc32(name.encode())); M.TABLE.clear(); return dict(grand=grand, calm=calm, element=element, descent=descent, rule=rule)[kind](el)
 
 
 if __name__ == '__main__':
-    A = sys.argv[1:]; todo = [j for j in [f'{k}-{e}' for e in ELS for k in ('element', 'descent', 'rule')] + SINGLES if not A or any(a in j for a in A)]
+    A = sys.argv[1:]; todo = [j for j in [f'{k}-{e}' for e in ELS for k in ('grand', 'calm', 'element', 'descent', 'rule')] + SINGLES if not A or any(a in j for a in A)]
     with Pool(4) as p:
         for r in p.imap_unordered(job, todo): print(*r, flush=True)

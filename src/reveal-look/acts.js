@@ -1,5 +1,6 @@
 // The three new sequences, each from 7.2 s on (reveal.js runs everything before that, the same for every world). Each act draws the picture of the films itself on #fx through film.js. t: seconds on the music's clock.
 import { Vector3 } from 'three';
+import { calm } from './calm.js';
 import { COLOUR, KIND, NAMED, PHRASES, ROOT, SAID } from './data.js';
 
 const RAD = Math.PI / 180, V = new Vector3(), lerp = (a, b, k) => a + (b - a) * k;
@@ -107,4 +108,4 @@ function plain(b, o, t, dt, cuts) {
   const [A, B, C] = b.c, third = o.P.third; if (t < cuts[1]) { if (t >= o.P.hit2) b.land(1, !third); if (!third && t >= o.P.told) return b.rest(t, dt); return o.film.draw('mix', A, B, { uO: o.ss(cuts[0], cuts[0] + .8, t) }); }
   b.once('off', b.off); b.got(1); b.once('roll', () => o.roll2(2)); if (t >= o.P.hit3) b.land(2, true); if (t >= o.P.told) return b.rest(t, dt); o.film.draw('mix', B, C, { uO: o.ss(cuts[1], cuts[1] + .8, t) });
 }
-export const ACTS = { element, descent, rule };
+export const ACTS = { grand: calm, calm, element, descent, rule };
