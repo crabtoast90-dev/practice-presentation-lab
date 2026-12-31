@@ -233,6 +233,13 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **The two fight look tests** keep the rules they were scored with (`src/fight-look/rules-then.js`): their fights are replays, and the new building strengths ended one of them otherwise.
 - **Left open (Brian, 2026-12-30: noted for now, do not solve it unasked):** a winner has about 14,000 Energy lying unspent in year 90, twice as much as before. Nearly all of it comes from the base income, and dearer buildings do not take it up, because every ring has its Great building by then. Something endless to buy is missing. When kickoff 42 takes the speed from Cynosure its holder should win about 79%: do not lower its earnings as well without measuring (`STORM:0`, `HEART:.6` in `galaxy4-buying.mjs`).
 
+## Final standing by Prestige alone, and the quiet rules (kickoff 50, Dec 31, 2026, rules number 15)
+- `final` in `game.js` is the one place; end page, top of the log and its last entry read it. Logs of games before number 15 hold standings with a quarter of the Energy left in them.
+- Checked by `scripts/galaxy4-paid.mjs` (part `paid`: Energy, Food or Science left may change nothing) and part `end` (page, file and Prestige agree). `scripts/galaxy4-version.mjs` now counts the final standing too.
+- What the old rule did, in whole games: `scripts/galaxy4-leftover.mjs`; numbers in `DECISIONS.md`.
+- **`QUIET-RULES-galaxy4.md`** lists every rule the page does not tell or that Brian never decided. He goes through it and decides; until he has, change none of them. Whoever adds or changes such a rule corrects the list.
+- `BALANCE-galaxy4.md` and `WORTH-galaxy4.md` were made before this and count winners with the old rule; the next nightly run brings new ones.
+
 ## The check of raiders on the way no longer hangs on one game (Dec 31, 2026)
 - **Found:** `--part=orders` failed since rules number 9 (fbfe75a). The game was right. The check cut the first player of one fixed game (seed 8, year 26) to 2% Health and counted on it losing somewhere. With the rules of number 9 that player also holds Gyre, six planets instead of five, and beats every camp even so. Health does count in the forecast.
 - **Now** the check brings its own systems: six, three, two planets and one, whole and hurt. It wants camps beaten and camps lost to, straight through the first, round the second wherever a way round exists, some camps lost to only because of the hurt, and it fights some twenty of the forecasts out in a copy of the game (one that runs out of time with both sides standing does not count). Tried against three broken games (always sure to win, blind to Health, never goes round): it fails on each.

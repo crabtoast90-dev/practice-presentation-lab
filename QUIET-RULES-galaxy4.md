@@ -1,10 +1,10 @@
 # Quiet rules of the open galaxy
 
-Rules of the current game (`galaxy-4.html`, rules number 13, 2026-12-31) that change how a game goes and that **the page never tells the player**, or that **no record shows Brian or Kelly deciding**. Written for Brian (2026-12-30: "tell me if there's any other unsaid rules like this that have been put in"). Nothing here was changed; the list is his to go through.
+Rules of the current game (`galaxy-4.html`, rules number 15, 2026-12-31, with the elements as reworked) that change how a game goes and that **the page never tells the player**, or that **no record shows Brian or Kelly deciding**. Written for Brian (2026-12-30: "tell me if there's any other unsaid rules like this that have been put in"). Nothing here was changed; the list is his to go through.
 
 **How to read it.** *Told:* where a player can read it; "no" means nowhere. "Session" under *Who decided* means a Claude session's own call that the records mark as such; "no record" means nobody wrote down a decision. V2, V3 and V4 are the second to fourth version (2026-12-25). *Weight* is my judgment from the rules, not a measurement, unless a number is given: **decides** games, **tilts** them, **small**.
 
-**Read for it:** `data.js`, `core.js`, `game.js`, `map.js`, `brain.js` and `wits.js`, all to the end. Not in it: what single worlds and technologies do (each says so on its card), and rules about looks.
+**Read for it:** `data.js`, `core.js`, `game.js`, `map.js`, `brain.js` and `wits.js`, all to the end; for the reworked elements also `elements.js` and what they changed in the others. Not in it: what single worlds and technologies do (each says so on its card), and rules about looks.
 
 ## The five I would look at first
 
@@ -46,9 +46,9 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 | 14 | Planets get Health back by themselves between fights | A quarter of it each year | That it happens, not how fast | No record, V2 | Tilts |
 | 15 | From second 16 every hit grows harder; at second 40 whoever has the larger share of Health left wins | 10% a second | Help; not the 10% | Session, V2 | Tilts |
 | 16 | Two systems that fought leave each other alone, and raiders leave alone whoever they beat | 6 years; 4.2 years | Help and after the fight | That a truce is between the two who fought: Brian. The years: session, V2 and V4 | Tilts |
-| 17 | Each element has a hidden factor in its Strike | Fire 1.07, Shadow 1.06, Water 1, Ice .83, Light .75 | No; it is inside the Strike you see | Session, from played games; now being reworked with the elements | Tilts |
-| 18 | How the elements work inside: how much of a hit stays as Burn and how it fades, how much Armour and Mending a strike makes, what spare Mending is worth | 55% stays, 17% of it hurts each second, 11% fades; Armour 1.25 and Mending 1.7 times the strike; spare Mending 70% | In words, without the numbers | Session, V2; now being reworked | Tilts |
-| 19 | Two bonuses of four hold less than they say: Burn from planets that are not Fire is weaker, Mending on all planets is weaker | 60%; half | No; the lines read as if in full | No record | Small |
+| 17 | Each element has a hidden factor in its Strike | Shadow 1.6, Ice 1.35, Fire 1.25, Water 1.2, Light .75 | No; it is inside the Strike you see | Session, with the reworked elements (kickoff 47); Light's from before | Tilts |
+| 18 | How the elements work inside: how much of a hit stays as Burn and how it fades, how much Armour and Mending a strike makes | 110% of a hit stays, 17% of it hurts each second, 11% fades; Armour .85 and Mending 1.1 times the strike | In words, without the numbers | Session, kickoff 47; how Burn hurts and fades V2 | Tilts |
+| 19 | A Shadow planet whose strikes hit every enemy planet also bounces, so the planets behind the outermost one are hit twice by one strike | The usual strength of an Echo | No | Session, kickoff 47 | Small |
 | 20 | Whoever is chasing strikes first in every moment of the fight. If neither chases the other, you do | One twentieth of a second | No | No record | Small |
 | 21 | Beating a system pays Energy | 14, and 6 for each planet put out | Only afterwards | No record, V2 | Small |
 
@@ -92,12 +92,12 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 
 No record shows Brian or Kelly deciding these, though a player can read them.
 
-- **Decide or tilt games:** worlds grow dearer by 50% for every 100 Energy of worlds taken (the rule is Brian's, the 50% a session's, reported to him); what buildings cost and do on each rarity (the same); each person adds 10%; one building to a planet, made Great once; the capital cannot be attacked; the capital's calling in year 22, its six kinds and the prices of its levels (130, 300, 600, 1,100); what two and six of a kind do; the Heart opens in year 58 and takes 5 years (that it takes time: Brian).
+- **Decide or tilt games:** worlds grow dearer by 50% for every 100 Energy of worlds taken (the rule is Brian's, the 50% a session's, reported to him); what buildings cost and do on each rarity (the same); each person adds 10%; one building to a planet, made Great once; the capital cannot be attacked; the capital's calling in year 22, its six kinds and the prices of its levels (130, 300, 600, 1,100); what two and six of a kind do; the numbers of the reworked elements (the ideas are Brian's; how strong, and that a shatter freezes the front planet for a second, a session's, kickoff 47, waiting for his game); the Heart opens in year 58 and takes 5 years (that it takes time: Brian).
 - **Small:** 36 Energy to start with; Leapers 15% faster; Prospectors 40% more from comets; a third Pathfinder; at most three Charges on a planet with six Light.
 
 ## Left out, because Brian has ruled on them
 
-Every planet's Health is multiplied before a fight so that it lasts ("let's just keep the health rule for now", 2026-12-30). Guards of legendary worlds keep growing with the middle system (rule 1). Prices of rare and legendary worlds, the capital's base income, the strong raiders themselves, the 30% speed of a chase within two places. Gone: whoever trails pays less (Brian, 2026-12-25), and Energy left at the end counting as Prestige (Brian, 2026-12-30, rules number 13).
+Every planet's Health is multiplied before a fight so that it lasts ("let's just keep the health rule for now", 2026-12-30). Guards of legendary worlds keep growing with the middle system (rule 1). Prices of rare and legendary worlds, the capital's base income, the strong raiders themselves, the 30% speed of a chase within two places. Gone: whoever trails pays less (Brian, 2026-12-25), and Energy left at the end counting as Prestige (Brian, 2026-12-30, rules number 15).
 
 ## Two lines in the first list that were wrong
 

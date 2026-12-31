@@ -1791,3 +1791,23 @@ Brian while it was built, all on Light and Water: "I'm a little worried with the
 - **Legendary worlds:** Morrow, Echoes reach one planet further and hit at full strength; Corvane, every Echo hits as hard as a charged strike. *(my call)*
 - **Strength** is fitted anew and kept near its old scale, so a middling system shows about the number it used to. *(my call)*
 - **The fight look tests** go on playing the old elements, because Brian scored those fights. *(my call)*
+
+## Energy left no longer counts, and the list of quiet rules (kickoff 50, 2026-12-31, rules number 15)
+Brian's words stand above in "Energy left at the end no longer counts as Prestige; and the rules nobody asked him about".
+- **The rule is out of the fourth version.** The final standing is Prestige and nothing else, on the end page and in the log; the line behind Energy is gone. Versions two and three keep it. No rival ever reckoned with it.
+- **What it had been doing** (`scripts/galaxy4-leftover.mjs`, 200 games a map against Fierce, half of them with a strong first player, every game counted both ways, on the elements as they were before kickoff 47; chance about 4 points on the winner, 7 on the places):
+
+| | Standard | Large |
+|---|---|---|
+| Another winner | 9% | 7.5% |
+| Another place for anybody | 49% | 56.5% |
+| Another place for the first player | 19.5% | 21.5% |
+| Prestige it added to the winner, on average | 6,895 | 7,335 |
+| That beside the winner's own Prestige | 16% | 16% |
+
+- **Correction, his game of 2026-12-30:** the rule did not move The Vanth past him. On Prestige alone The Vanth ended with 13,620 and he with 13,574: it passed him in the last year, by 46. He was fourth either way. In the seven kept games of him and Kelly the rule never changed the winner or the player's own place; once it swapped two rivals.
+- **Two corrections to the first list above:** raiders are sized to the middle one of the five systems, not to the one they meet; and the winner's planets are dark for 0.8 years, not for four fifths of 3.5.
+- **The full list** is `QUIET-RULES-galaxy4.md`. None of its rules was changed; Brian goes through it and decides.
+- The number of the rules now also watches the final standing; before, a change to it went unnoticed. *(my call)*
+- Rules that are told on the page but were a session's choice stand in a short list of their own at its end, not in the tables. *(my call)*
+- The old page kept in the card look test loses the line about Energy too, because it plays by today's rules. *(my call)*
