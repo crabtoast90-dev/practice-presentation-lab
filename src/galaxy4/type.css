@@ -18,10 +18,11 @@ h1, h2, h3, #type, #stamp b, .trait b, .dot b, #nm, #year b, .side .who, #crown.
 #stamp.in b { animation: landed .28s cubic-bezier(.2, .8, .3, 1); } @keyframes landed { from { opacity: 0; translate: 0 14px; } }
 
 /* "Lit by the world", for legendary worlds alone: the name of the Unique, and the answer "Legendary world". Never before the page itself tells: until then only the Unique's own label gives it away. */
-#stamp[data-r='legendary'] b, body[data-rarity='legendary'] #onward b { color: transparent; text-shadow: none; background: linear-gradient(100deg, #fff0 42%, #ffffff 50%, #fff0 58%) -60% 0 / 260% 100% no-repeat, linear-gradient(180deg, #fffdf6 24%, color-mix(in srgb, var(--legend) 78%, #fff) 62%, var(--legend) 92%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 1px #02030a) drop-shadow(0 1px 1px #02030acc) drop-shadow(0 0 26px color-mix(in srgb, var(--legend) 42%, transparent)); }
-#stamp[data-r='legendary'] b { padding: .16em .1em .14em; margin: -.16em -.1em -.14em; }
+#stamp[data-r='legendary'] b, body[data-rarity='legendary'] #onward b { color: transparent; text-shadow: none; background: linear-gradient(100deg, #fff0 42%, #ffffff 50%, #fff0 58%) -60% 0 / 260% 100% no-repeat, linear-gradient(180deg, #fffdf6 24%, color-mix(in srgb, var(--legend) 78%, #fff) 62%, var(--legend) 92%) 0 var(--lt, 0) / 100% var(--lh, 100%) repeat-y; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 1px #02030a) drop-shadow(0 1px 1px #02030acc) drop-shadow(0 0 26px color-mix(in srgb, var(--legend) 42%, transparent)); }
+/* a name on two lines: each line is lit by itself */
+#stamp[data-r='legendary'] b { --lh: 1.02em; --lt: .115em; padding: .16em .1em .14em; margin: -.16em -.1em -.14em; }
 body[data-rarity='legendary'] #onward b { width: fit-content; margin: 0 auto; padding: .1em; }
-#stamp[data-r='legendary'].in b { animation: landed .3s cubic-bezier(.2, .8, .3, 1), gleam 1.5s .25s cubic-bezier(.4, 0, .3, 1) backwards; } @keyframes gleam { from { background-position: 130% 0, 0 0; } }
+#stamp[data-r='legendary'].in b { animation: landed .3s cubic-bezier(.2, .8, .3, 1), gleam 1.5s .25s cubic-bezier(.4, 0, .3, 1) backwards; } @keyframes gleam { from { background-position: 130% 0, 0 var(--lt, 0); } }
 
 @media (max-aspect-ratio: 1/1) { #film::after { background: linear-gradient(0deg, #04050c 0, #04050ce0 34%, #04050c96 50%, #04050c00 66%); } }
 @media (prefers-reduced-motion: reduce) { #stamp.in b, #stamp[data-r='legendary'].in b { animation: none; } }
