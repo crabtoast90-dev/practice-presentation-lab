@@ -2181,6 +2181,13 @@ Page `end-look.html`, the game is not touched. What Brian did not say and I deci
 - Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
 - To build into the game I would take version 1, with the trails of version 3 in place of its chart.
 
+## The end page of the open galaxy is "Your worlds" (2026-12-31)
+Brian, after seeing `end-look.html`: "I think your system and your worlds both look really awesome. These are huge upgrades on what we had before. I'm going to ask Kelly for his opinion, but let's tentatively put in your worlds as what we have in game."
+- Built into `galaxy-4.html` as he saw it. The page before stays behind `?end=old` until the choice is final. *(my call)*
+- The line under the log button, and the first name it asks for once, come up in a small box when the button is pressed. *(my call)*
+- Your Strength on it is always the measured one; the page before could show the quick estimate. *(my call)*
+- A game that ends without planets or finds has a sentence in their place. *(my call)*
+
 ## Cordelia has her films and is in the game (2026-12-31, rules number 19)
 Brian: "Make Cordelia's films" (up to $2; $1.33 spent). 143 worlds now; the map of every seed is a new one, because the legendary worlds are dealt from a deck with one card more.
 - **The Beating Sea:** the ocean swells into one broad hill of water lit gold from below, sinks, and rises again, with round waves running out.
