@@ -219,3 +219,4 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - The card at the end of a reveal (`#plate`), the capital, a rival's panel and the technologies still have the old shape; the worst first list is in `HANDOFF-card-look.md`.
 - `card-look.html` keeps the old card: `src/card-look/today/` is a frozen copy of the page and its sheet, to be deleted together with the test.
 - The 23 short Unique lines wait for a look by Brian and Kelly.
+- **Found while checking, not caused by the card and not fixed** (the version before it fails the same): part `orders`, "raiders on the way", a system with almost no health no longer goes round any raiders; part `meet`, 4 of 9 trips said to have no safe way round do have one. Probably since rules number 9 or 10; nobody has looked yet.
