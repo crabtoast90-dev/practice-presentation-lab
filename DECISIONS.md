@@ -1594,6 +1594,13 @@ Everything below is Claude's, rebuilt on the game at rules 15. His four fights w
 - **Energy left:** The Ninefold 28,205, which counts for nothing since rules 15.
 - **The last fight did not decide the game:** without it he has 25,840, The Cael 23,832, The Vanth about 23,100 and whatever its planets would have earned in the last two years.
 
+### What the thirty times measures: the strongest against the second strongest (2026-12-31, in the game logs room)
+Brian: "The 30-fold rule was about how much stronger you should be able to be than another player. It came from early games where I was, in some cases, 100 times stronger than opponents. This measurement is meant to say, if the strongest player is more than 30 times stronger than the second strongest player, then the game is too multiplicative."
+
+It settles the target of 2026-12-25 ("We can shoot for 30x for now"): the second strongest player is the one to compare with. The game logs room's prompt had it as one system's growth through a game; that reading is dropped.
+
+**The eight played games held against it** *(Claude, from the logs, every year from year 10; a system whose planets are dark counts with its last Strength while lit)*: over 30 in one, 45.5 times in year 90 on 2026-12-27 (rules 2, The Ninefold over The Cael). His game of 2026-12-31: 11.9 at most (year 78, he over The Cael), 5.5 at the end. The four games since Strength is measured by trial fights (rules 6 on): 5.3, 6.9, 5.2 and 11.9 at most. Older logs hold a Strength worked out on paper, so their ratios do not compare well with these. Four games prove little; the nightly file does not count this ratio.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
