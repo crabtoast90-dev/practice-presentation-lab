@@ -1,0 +1,3 @@
+/* The game's look with the typefaces it had before type.css: for the look tests that run the game in a frame and were scored with them. */
+@import '../planets/style.css';
+@import './style.css';

@@ -10,7 +10,7 @@
 
 **Why today's looks blocky and low focus.** Found and measured; in `DECISIONS.md`, "Lettering test".
 
-**In the game since 2026-12-31.** `galaxy-4.html` links only `src/galaxy4/type.css`, which brings in the look (`src/planets/base.css`, `src/galaxy4/style.css`) and then sets the faces and the treatment. In those two files the faces are written `var(--names, Marcellus)` and `var(--text, Figtree)`: a page without `type.css` (the older galaxies, the look tests, this test) keeps the old pair. The font files are made by `tools/galaxy4/fonts.py`; anything the letters of the test files do not hold (Chinese, accents beyond Latin) falls back to the device's own.
+**In the game since 2026-12-31.** `galaxy-4.html` links only `src/galaxy4/type.css`, which brings in the look (`src/galaxy4/style.css`, and through it `src/planets/base.css` and `card.css`) and then sets the faces and the treatment. The tests link `src/galaxy4/plain.css` instead. In the look's files the faces are written `var(--names, Marcellus)` and `var(--text, Figtree)`: a page without `type.css` (the older galaxies, the look tests, this test) keeps the old pair. The font files are made by `tools/galaxy4/fonts.py`; anything the letters of the test files do not hold (Chinese, accents beyond Latin) falls back to the device's own.
 
 **Not done.** The films do not move on this page (stills cut from them); a number does not count up; nobody who reads Chinese has seen the sample. The Chinese files hold only the letters of the sample.
 

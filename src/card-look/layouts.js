@@ -31,7 +31,7 @@ const strip = (F) => `<div class="five">${F.verdict.map((v) => `<p class="${up(v
 const adds = (base, L, M = []) => `<ul><li><span>${base[0]}</span><b>${base[1]}</b></li>${L.map(([t, v]) => `<li><span>${cap(t)}</span><b>+${pc(v)}</b></li>`).join('')}${M.map(([t, v]) => `<li><span>Then ${t}</span><b>+${pc(v)}</b></li>`).join('')}</ul>`, sec = (h, b) => `<section><h4>${h}</h4>${b}</section>`;
 function rest(F) {
   const { w, x } = F, mine = own(F), k0 = Object.keys(w.eco.earn)[0], z = F.zone, home = w.climate ? `<p>${homeRings(w.climate)}Home: the ${w.climate} rings. ${x.home ? `${mine ? 'It is' : 'It would be'} at home.` : `${mine ? 'It is' : 'It would be'} on a ${z} ring, not at home.`}</p>` : '';
-  const uni = w.rules.length ? sec(w.rules.length > 1 ? 'Its Uniques' : 'Its Unique', w.rules.map((r) => `<p>${fullRule(r)}</p>`).join('') + (F.unique ? `<p class="soft">Worth to you now: ${F.unique.some((v) => v.d) ? F.unique.filter((v) => v.d).map((v) => `<b class="${up(v)}">${signed(v.d)} ${v.name}</b>`).join(', ') : '<b>nothing yet</b>'}.</p>` : '')) : '';
+  const uni = w.rules.length ? sec(w.rules.length > 1 ? 'Its Uniques' : 'Its Unique', w.rules.map((r) => `<p>${fullRule(r)}</p>`).join('')) : '';
   return `${uni}
 ${F.sets.length ? sec('Sets', F.sets.map((s) => `<p><b class="${s.up ? 'up' : 'down'}">${s.up ? 'Completes' : 'Breaks'} ${s.n} ${s.name}.</b> ${s.up ? '' : 'You lose: '}${keyed(s.text)}.</p>`).join('')) : ''}
 ${sec(mine ? 'What it earns' : 'What it would earn with you', `<p class="big">${earns(x.earn)} a year</p>${adds(['Its trait', earns(w.eco.earn)], x.E, x.M[k0])}${home}`)}
