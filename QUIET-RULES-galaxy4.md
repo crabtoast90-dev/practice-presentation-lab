@@ -1,6 +1,6 @@
 # Quiet rules of the open galaxy
 
-Rules of the current game (`galaxy-4.html`, rules number 16, 2026-12-31) that change how a game goes and that **the page never tells the player**, or that **no record shows Brian or Kelly deciding**. Written for Brian (2026-12-30: "tell me if there's any other unsaid rules like this that have been put in"). **He went through all 42 on 2026-12-31; his answer stands in the last column of every table.** Seven were changed or taken out with rules number 16 (4, 5, 8, 13, 20, 34, 41); six are still open (18, 23, 24, 25, 39, 40); the other 29 stay as they are.
+Rules of the current game (`galaxy-4.html`, rules number 16, 2026-12-31) that change how a game goes and that **the page never tells the player**, or that **no record shows Brian or Kelly deciding**. Written for Brian (2026-12-30: "tell me if there's any other unsaid rules like this that have been put in"). **He went through the first 42 on 2026-12-31; his answer stands in the last column of every table.** Seven were changed or taken out with rules number 16 (4, 5, 8, 13, 20, 34, 41); six are still open (18, 23, 24, 25, 39, 40); the other 29 stay as they are.
 
 **How to read it.** *Told:* where a player can read it; "no" means nowhere. "Session" under *Who decided* means a Claude session's own call that the records mark as such; "no record" means nobody wrote down a decision. V2, V3 and V4 are the second to fourth version (2026-12-25). *Weight* is my judgment from the rules, not a measurement, unless a number is given: **decides** games, **tilts** them, **small**.
 
@@ -75,10 +75,11 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 |---|---|---|---|---|---|---|
 | 37 | Dust hides worlds near every home until three fixed years | Years 30, 46, 62 | Each cloud's year on the map | Session, V3 | Tilts | Fine |
 | 38 | A comet appears at fixed intervals and stays a while | From year 9, every 1.7 years (Large 1.4), 8 years, at most 7 (Large 9) | How long one stays, on its card | Session, V3 (what they give: Brian) | Small | Fine |
-| 39 | Every sector is laid out the same: two unlike common worlds beside each home, rare ones two jumps away or more, the first legendary one four or more | - | No | No record | Tilts, for everybody alike | Wants to talk about it; open |
+| 39 | Every sector is laid out the same: the same kinds of places at the same distances from each home, with other worlds on them. Rare worlds, camps and beacons lie two jumps away or more, the first legendary one four or more | - | No | No record | Tilts, for everybody alike | Wants to talk about it; open |
 | 40 | Worlds you saw in your last games come last, so games in a row differ. That includes the ones behind strong raiders | - | No | Session, V4 | Small | Leans to taking it out, asked for more first; open |
 | 41 | Rumours come by themselves, always about the legendary world nearest your home that nobody has spoken of | Once between years 2 and 4, 14 and 18, 28 and 33, drawn for each game | When they come | Brian, 2026-12-31 | Small | **Changed:** another year in each game |
 | 42 | Your system goes round raiders and rivals it would lose to, however long that takes | No limit | A detour is announced | Session, 2026-12-28 | Small | Fine |
+| 43 | **Every home has at least two common worlds one lane away,** a year or two of flight, never in dust and never guarded, with a loose moon as the next nearest place. The two are meant to differ in element and in resource, but a fault in how maps are made lets them be alike in a third of cases (measured on 300 maps a size) | Two; three or four in a quarter of games | No; they are there as unknown lights from the start | No record | Tilts the start, for everybody alike | "I think this is a good rule." Left out of the short list he was given |
 
 ## Told on the page, but a session chose it
 
