@@ -1564,6 +1564,8 @@ His words are in full above ("Prices, buildings, Food four, the Heart's target a
 - **The two fight look tests stay on rules number 10** *(my call)*: they replay fixed fights Brian scored, and the new building strengths ended one of them otherwise.
 - **Kickoff 47 (the elements) was not in main when this merged** (2026-12-31, 00:45 UTC): every number here is from the old fights. It measures the Heart again on its own; how is in `HANDOFF-galaxy4.md`.
 - **The card look test** follows these rules too: same six moments, building prices, texts and measures made again, its Food button gone *(my call)*.
+- **Brian on the report, 2026-12-30:** "Let's note the late game Energy surplus problem for now. Rest looks good". So the numbers of rules number 11 stand.
+- **Open problem, noted and not to be solved yet: too much Energy late.** A winner has about 2,200 Energy unspent in year 60 and about 14,000 in year 90 (before: 1,300 and 7,900; 252 Standard maps against Fierce). Nearly all of the growth comes from the capital's base income. Dearer buildings hardly take it up, because every ring has its Great building by then.
 
 ## Card look test: a world's card that is not cluttered (Brian's kickoff, 2026-12-30)
 Page `card-look.html`. Question: can a world's card answer "what is it", "should I want it" and "can I get it" each in its own place, so that a legendary world reads at a glance on a phone? Not scored yet.
