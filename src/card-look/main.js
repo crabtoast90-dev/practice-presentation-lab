@@ -11,11 +11,11 @@ function table() {
   const T = M[size()][at.case], r = (h, f) => `<tr><th scope="row">${h}</th>${LAYOUTS.map((l) => { const [v, bad] = f(T[l.id]); return `<td class="${l.id === at.layout ? 'on' : ''} ${bad ? 'bad' : ''}">${v}</td>`; }).join('')}</tr>`;
   return `<table><thead><tr><td></td>${LAYOUTS.map((l) => `<th scope="col" class="${l.id === at.layout ? 'on' : ''}">${l.name}</th>`).join('')}</tr></thead><tbody>${r('Words in view', (m) => [m.words])}${r('Pieces of information', (m) => [m.pieces])}${r('Smallest type', (m) => [`${m.small} px`, m.small < 14])}${r('Scrolls', (m) => (m.scroll ? ['yes', true] : ['no']))}${r('Share of the screen', (m) => [`${Math.round(m.room * 100)}%`])}
 <tr class="sec"><th colspan="5" scope="rowgroup">How far away is</th></tr>${FACTS.filter(([k]) => T.today.where[k] !== undefined).map(([k, n]) => r(n, (m) => [reach(m.where[k]), m.where[k] !== 0])).join('')}
-<tr class="sec"><th colspan="5" scope="rowgroup">All ${M.narrow.worlds} worlds on a phone 360 wide</th></tr>${LINE('Cards that scroll', M.narrow.scroll)}</tbody></table>`;
+<tr class="sec"><th colspan="5" scope="rowgroup">${M.narrow.worlds} worlds tried on a phone 360 wide</th></tr>${LINE('Cards that scroll', M.narrow.scroll)}</tbody></table>`;
 }
 function paint() {
   const c = CASES.find((x) => x.id === at.case), l = LAYOUTS.find((x) => x.id === at.layout), z = size(); document.body.dataset.size = z; document.body.classList.toggle('open', at.open); $('#case').value = at.case; $('#open').setAttribute('aria-expanded', at.open);
-  for (const b of document.querySelectorAll('[data-layout]')) b.setAttribute('aria-pressed', b.dataset.layout === at.layout); for (const b of document.querySelectorAll('[data-size]')) b.setAttribute('aria-pressed', b.dataset.size === z);
+  for (const b of document.querySelectorAll('[data-layout]')) b.setAttribute('aria-pressed', b.dataset.layout === at.layout); for (const b of document.querySelectorAll('button[data-size]')) b.setAttribute('aria-pressed', b.dataset.size === z);
   $('#panel').innerHTML = `<button id="shut" aria-label="Close">×</button><h1>${l.long}</h1><p>${l.bet}</p><div class="worlds">${CASES.map((x) => `<button data-case="${x.id}" aria-pressed="${x.id === at.case}">${x.name}</button>`).join('')}</div><p class="soft">${esc(c.line)}</p>${table()}<p class="soft">Counted at ${SIZES[z].w} × ${SIZES[z].h}, before any press.</p>`;
   history.replaceState(null, '', `?${new URLSearchParams({ layout: at.layout, case: at.case, ...(hand.matches ? {} : { size: at.size }), ...(q.has('q') ? { q: q.get('q') } : {}) })}`);
 }

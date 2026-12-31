@@ -666,3 +666,6 @@ Page `fight-look.html`. Question: does the same fight on a stage of its own look
 ## Fight look test, 3D stage (2026-12-30)
 Page `fight-look-3d.html`. Question: does the same fight on a 3D stage look enough better than today's to be worth building in, and does it stay smooth on a phone? Not scored by Brian yet; frame rate on a real phone not yet read. $0.15, one agent session.
 Round two, 2026-12-30: calm camera (13 camera moves in the first fight before, 2 now), six Fire and six Ice with looks of their own, from the map and back with 0 ms of waiting once ready (cloud). **Brian, 2026-12-30, laptop only: look 4.5**, 165 frames a second, in and out smooth, "very, very minor discomfort / nausea feeling". Phone: not yet. $0, one agent session.
+
+## Card look test (2026-12-30)
+Page `card-look.html`. Question: can a world's card answer what it is, whether to want it and whether you can get it, each in its own place? Not scored yet (Brian, Kelly). $0, one agent session. On a phone the guarded legendary goes from 100 words that scroll to 71 that do not (One strip); the number of separate pieces stays about the same (28 and 31). 129 worlds tried on a phone 360 wide: today's card scrolls on all, the new ones on none.

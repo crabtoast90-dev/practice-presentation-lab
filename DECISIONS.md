@@ -1497,3 +1497,15 @@ Page `fight-look-3d.html`. Question: "Does the same fight on a 3D stage look eno
 - The fight is made ready while the map is on the screen, and the camera flies from where the two systems stand on the map. *(my call, from his wish)*
 - **Brian, 2026-12-30, round two, laptop only: look 4.5**, 165 frames a second. "I think it's cool. I especially liked the ice barrier watching from the ice side. Having the colored rings, I think, is also a nice touch. I think it looked a little monotone here, but this is the outlier extreme case of the 6 benefits, and I think it helps with the read of the build tremendously, so I like it. The ice shield barrier was the coolest VFX part for sure. I had very, very minor discomfort / nausea feeling. Don't want to react too hard off that at this moment. In and out was smooth."
 - So: the full look of six of a kind may take over the colours, because it makes the build readable. The camera stays as it is for now; his slight discomfort is watched, not acted on. Not played on a phone yet.
+
+## Card look test: a world's card that is not cluttered (Brian's kickoff, 2026-12-30)
+Page `card-look.html`. Question: can a world's card answer "what is it", "should I want it" and "can I get it" each in its own place, so that a legendary world reads at a glance on a phone? Not scored yet.
+- Brian: "there's a lot of information cluttered in very tight spaces, especially when you're clicking on a planet". Decided by him: a trait's own name is not on the card, only in the reveal; order Unique, earns, fights; sentences become signed numbers where nothing is lost.
+- Three layouts beside today's card: Two sides (two columns, on a phone tabs), One strip (one column, the verdict as five fixed cells), What you get (breaks the idea: no separate verdict, each row says what changes for you) *(my call)*. Tabs instead of a fold on a phone, because the button then stays in one place *(my call)*.
+- **My pick: One strip on a phone, the same card in Two sides' two columns on a laptop** *(my call)*. The verdict is the question asked of every world, so it must not lie behind a tab on a phone; What you get mixes the world's own number and yours in one row.
+- Six real moments from three of Brian's games, his five and one more with long words *(my call)*. The only change to them: two worlds are marked as already revealed, because the card comes after the reveal.
+- The element stands beside the rarity: without the coloured badges nothing else says which set a world counts towards *(my call)*.
+- The button says "Fly there and fight" when guards stand there. Guards you should beat give no warning line; they are under How it adds up *(my call)*.
+- A change of nothing is a grey 0 without what it stays at: the top bar already says that *(my call)*. What a number becomes is written out up to 9,999, so that the sum can be followed *(my call)*.
+- What the Unique alone is worth to you now is new and stands under How it adds up *(my call)*.
+- Smallest type 14 instead of 12. No first view scrolls: a card that needs more room goes over the rings, as today's does *(my call)*.

@@ -439,3 +439,9 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Round two: calm camera, legendary planets large on any ring, full looks for six Fire and six Ice, a second fight, from the map into the fight and back without a wait
 - [x] Brian scores the look on his laptop: 4.5, 165 frames a second (2026-12-30)
 - [ ] Brian plays it on his phone (`?debug`): frame rate, smoothness, nausea
+
+## Card look test (`card-look.html`, 2026-12-30)
+- [x] Today's card and three layouts on six real moments, laptop and phone, with the table of measures
+- [ ] Brian scores the look of each layout, phone first
+- [ ] Kelly scores the look of each layout
+- [ ] Brian says which one, if any, is built into the game
