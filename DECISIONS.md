@@ -2180,6 +2180,7 @@ Page `end-look.html`, the game is not touched. What Brian did not say and I deci
 - Endings: no log has a close second place, so the closest finish is one he won; the hardest case is made up from his fourth place of December 30.
 - Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
 - To build into the game I would take version 1, with the trails of version 3 in place of its chart.
+
 ## Systems fly faster from year 50 (kickoff 56, 2026-12-31, rules number 19)
 Brian's words and the flights measured before stand above in "Systems fly faster as the game goes on, from year 50". Tables: KellyNToast1 `prototypes/2026-12-31-open-galaxy-faster-with-the-years/REPORT.md`.
 - **The rule as he gave it:** every system, his and the rivals', flies 1.2, 1.4, 1.6 and 1.8 times its plain speed from years 50, 60, 70 and 80, on both maps. Star Drive multiplies on top. Raiders and probes keep their speed.

@@ -7,6 +7,7 @@ Built and measured; waiting for a game by Brian. Words and numbers `DECISIONS.md
 - **The page:** `fasterLine` and the event `faster` in `main.js`; it waits until nothing asks. A log has `systems faster`, and `fasterOff` at its top when switched off; a game kept with the switch off is kept apart.
 - **Checks:** `--part=faster`. **Measuring:** `scripts/galaxy4-faster.mjs --flights` (seconds) and `--games --keep=file` (about 15 games a minute on four cores).
 - **`--part=cross`** asks about the long chase at plain speed now, and drops what an old saved game says a rival was saving for (the script stopped on it). Two of its lines about Brian's game of 2026-12-28 still fail, with and without this rule: under today's rules the Cael never set off after him there.
+- **`--part=end` on the laptop fails on one game's log** since this rule changed how its test game goes: Strength at the last three moments, 2,206 written and 2,311 built again. The browser builds exactly what was written; only Node, in which the check builds it, tips two trial fights the other way, and the check allows for one. Nothing in the game is wrong.
 - **Failing on main before this session, not touched:** parts `gone` (three trips), `elite` (the test's own system is too weak for the strong raiders it is meant to beat) and `meet` (trips said to have no safe way round).
 - **Brian's to decide:** the Heart's holder wins about 88% on Standard since this rule.
 
