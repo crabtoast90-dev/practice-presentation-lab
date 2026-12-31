@@ -96,6 +96,8 @@ export const traitRows = (w, say = traitLine) => listed(w).map((x) => { const [n
 // The six rings as six small bars, inside to outside, with the ones of a climate lit.
 export const homeRings = (c) => (c ? `<span class="hr" aria-hidden="true">${RINGS.map((q) => `<i class="${q.zone === c ? 'on' : ''}" style="--z:${ZONES[q.zone].color}"></i>`).join('')}</span>` : '');
 export const homeLine = (c) => (c ? `${homeRings(c)}<b style="color:${ZONES[c].color}">Home: the ${c} rings</b>` : '');
+// Where a world is at home and what that gives, on every card of a world without a press (Brian, 2026-12-31: "critical information"). gives: how much more it earns there; at: for a planet of yours, whether it is at home now. Cynosure is at home on every ring.
+export const homeOf = (w, gives = HOME, at = null) => { const all = w.rules?.includes('prism'), c = w.climate, on = all ? 'every ring' : `${c} rings`, more = `+${Math.round(gives * 100)}%`, say = (t) => `<b style="color:${all ? 'inherit' : ZONES[c].color}">${t}</b>`; if (!c && !all) return ''; return `${all ? homeRings(c).replaceAll('class=""', 'class="on"') : homeRings(c)}<span>${at === false ? `${say('Not at home')}: ${more} on ${on}` : `${say(at ? `At home on ${on}` : `Home: ${on}`)}, earns ${more}`}</span>`; };
 export { ARMOUR, BURN, CHARGE, ECHO, MEND };
 // ---- The words of the elements as reworked on 2026-12-30 (elements.js); an element that is put back keeps the old ones above.
 { const part = (x) => (x === .5 ? 'half' : x === .75 ? 'three quarters' : pc(x)), N = { 3: 'third', 4: 'fourth', 5: 'fifth' }, as = (x) => ({ 2: 'twice', 3: 'three times' }[x] ?? `${x} times`);

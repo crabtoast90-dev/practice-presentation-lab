@@ -1442,6 +1442,11 @@ Brian, with a picture of Helion's card in the new layout (Two sides): "This new 
 
 **Asked of the session besides** *(my calls)*: to say which ring the numbers under "If you take it" assume, and to list everything else the old card told that the new one does not, changing none of it.
 
+**Built (kickoff 53, 2026-12-31):** under the name, rarity and element of every world's card stand the six rings as small bars and "Home: hot rings, earns +50%". The percentage takes in what you have learned (Terraforming). It is there on the map, on a planet of yours ("At home on ..." or "Not at home: +50% on hot rings"), on a rival's, on the card after a reveal, in the list of found worlds and on the start page's three first planets.
+- *(my calls)* Short words, so that it stays on one line on an upright phone. Cynosure says "Home: every ring" with all six bars lit.
+- **Which ring the numbers under "If you take it" assume:** the one that is best for your whole system (its earnings and Strength weighed together), tried on all six rings; with no ring free, the best planet to replace. That is often not a home ring: Solfa, at home on mild rings, counts on ring 2 beside a Fire planet. Then the card says "Counted on ring 2, hot: not at home".
+- **What else the card before Two sides told** and today's does not: list in `HANDOFF-galaxy4.md`, "The card of a world, Two sides". Nothing of it was changed; Brian decides.
+
 ### Which worlds share their films: an audit (2026-12-31, in the design room)
 Brian: "Let's do an audit of all planets that are reusing the same art assets. For example, Skadi, the rare Skyfire Poles trait, I'm quite certain is being reused elsewhere. Certainly on Cynosure the Heart, but I think maybe somewhere else as well."
 

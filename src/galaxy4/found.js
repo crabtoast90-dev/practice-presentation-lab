@@ -3,7 +3,7 @@
 import { KINDS } from './data.js';
 import { byId } from './worlds.js';
 import { EK } from './core.js';
-import { icon, kinds, num, res, traitRows } from './words.js';
+import { homeOf, icon, kinds, num, res, traitRows } from './words.js';
 import * as R from './game.js';
 import { RARITY } from '../planets/worlds.js';
 
@@ -21,11 +21,11 @@ export class Found {
   fits(x) { const { rarity, kind, who } = this.pick; return (!rarity.size || rarity.has(x.w.rarity)) && (!who.size || who.has(x.who)) && [...kind].every((k) => x.w.kinds.includes(k)); }
   press(group, k) { if (group === 'all') return this.clear(); const s = this.pick[group]; if (s.has(k)) s.delete(k); else s.add(k); }
   // look: a rival's colour; disc: the small globe of a world.
-  html(G, stats, { look, disc }) {
+  html(G, stats, { look, disc, gives }) {
     const L = this.list(G, stats), on = L.filter((x) => this.fits(x)), me = G.sys[0], picked = Object.values(this.pick).some((s) => s.size), n = (f) => L.filter(f).length, first = byId[G.homes?.[0]];
     const b = (group, k, label, c) => `<button data-pick="${group}" data-k="${k}" class="${k}" aria-pressed="${this.pick[group].has(k)}">${label}<i>${c}</i></button>`;
     const tag = ({ at }) => (at.sys ? (at.sys.side ? `<b class="hold theirs">With ${at.sys.name}</b>` : '<b class="hold mine">With you</b>') : at.node != null ? '<b class="hold free">Free</b>' : '<b class="hold lost">Left somewhere</b>');
-    const card = (x) => { const { w, at, who } = x, c = R.priceOf(w.id, me), show = at.node == null && !at.sys ? '' : `<button data-find="${w.id}">Show on map</button>`; return `<article class="${w.rarity} ${who}${show ? ' can' : ''}" data-world="${w.id}"${at.sys?.side ? ` style="--c:${look(at.sys).color}"` : ''}>${tag(x)}<div class="top"><img src="${disc(w.id)}" width="60" height="60" alt="" loading="lazy"><div><h3>${w.name}</h3><p><b class="rar">${RARITY[w.rarity]}</b> <span class="price">${num('energy', c)}${who === 'free' && at.node != null ? (me.energy >= c ? ' <small>enough now</small>' : '') : ''}</span></p></div></div><p class="is">${res(w)} ${kinds(w)}</p>${traitRows(w)}${show || '<p class="soft">Somebody left it where you have not looked.</p>'}</article>`; };
+    const card = (x) => { const { w, at, who } = x, c = R.priceOf(w.id, me), show = at.node == null && !at.sys ? '' : `<button data-find="${w.id}">Show on map</button>`; return `<article class="${w.rarity} ${who}${show ? ' can' : ''}" data-world="${w.id}"${at.sys?.side ? ` style="--c:${look(at.sys).color}"` : ''}>${tag(x)}<div class="top"><img src="${disc(w.id)}" width="60" height="60" alt="" loading="lazy"><div><h3>${w.name}</h3><p><b class="rar">${RARITY[w.rarity]}</b> <span class="price">${num('energy', c)}${who === 'free' && at.node != null ? (me.energy >= c ? ' <small>enough now</small>' : '') : ''}</span></p></div></div><p class="is">${res(w)} ${kinds(w)}</p><p class="hm">${homeOf(w, gives)}</p>${traitRows(w)}${show || '<p class="soft">Somebody left it where you have not looked.</p>'}</article>`; };
     return `<header><div><h2>Worlds you found</h2><p class="soft">${L.length ? `${L.length} revealed in this game${first && !L.some((x) => x.id === first.id) ? `, besides ${first.name}, which you began with` : ''}. Prices are what each costs you now.` : 'Every world you reveal in this game is kept here.'}</p></div><button data-act="close">Back to the map</button></header>
 <div class="picks"><div role="group" aria-label="Who has it">${Object.entries(WHO).map(([k, t]) => b('who', k, t, n((x) => x.who === k))).join('')}</div><div role="group" aria-label="Rarity">${ORDER.map((k) => b('rarity', k, RARITY[k], n((x) => x.w.rarity === k))).join('')}</div><div role="group" aria-label="Element, two for worlds with both">${EK.map((k) => b('kind', k, `${icon(k)}<span>${KINDS[k].name}</span>`, n((x) => x.w.kinds.includes(k)))).join('')}</div></div>
 <p class="count">${picked ? `${on.length} of ${L.length} <button class="quiet" data-pick="all" data-k="all">Show all</button>` : ''}</p>
