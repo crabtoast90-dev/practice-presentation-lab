@@ -923,7 +923,7 @@ Brian's eleven notes (1 to 6, 8, 9, 10, 15 and 16 above), fixed on the page alon
 - **Tab** brings the view to your system at the distance you are at, without an order. While a question waits for an answer, Tab still goes from button to button *(my call)*.
 - **The place the last clue told** has a golden ring with the world's name until somebody reveals it or takes it, at every distance.
 - **What a legendary world adds** was on its card, but below the button and out of sight, because a guard and a longer trait stand above it. "For you" is now above the button on the card of every world.
-- **Show on map:** the map glides to the world, ringed in white, with one button "Back to ...". Nobody gets an order. Letting the years run puts the card away *(my call)*. Also there when a reveal is watched again, also for a world that flies with a rival.
+- **Show on map** *(replaced on 2026-12-30, "Show on map only leaves the reveal and centres on the world")***:** the map glides to the world, ringed in white, with one button "Back to ...". Nobody gets an order. Letting the years run puts the card away *(my call)*. Also there when a reveal is watched again, also for a world that flies with a rival.
 - **The last clip goes round** on every world, behind the words of the last trait and behind the card. *(my call)* So rare and legendary worlds no longer show the turning globe behind their card; the globe is still there on the way in.
 - **The Chase button** stands on the left under the set bonuses; how long it would take stays under the planets. On the phone it is right under the name, there is no left side.
 - A fresh reader went through the change before the merge and found six more things, all put right: the button back to the card lay under the question where to go, a world captured meanwhile still had its old card, "nobody was sent there" while your system was on its way, who went dark first in a skipped fight, words and tips for the small marks that stayed behind or jumped.
@@ -1295,6 +1295,13 @@ Brian: "Yeah, let's do that look test now. For the suspense rule, yes, it holds.
 Brian: "Note, the Show on Map button after Planet Reveal takes you to the planet and then has a button saying no one has been sent there, which then takes you back to the Planet Reveal. All I wanted to do is take you out of the Planet Reveal like if you had clicked Return to Map, but to center the screen on the planet when it does that. Let's fix this now."
 
 **Decided:** Show on map does what leaving the reveal for the map does, and puts the world in the middle of the screen. No button that waits to bring the card back. This replaces the session's own call of 2026-12-29 ("one button 'Back to ...'", "Letting the years run puts the card away"). To be fixed at once: kickoff 49 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-show-on-map/`), a short sitting.
+
+**Built the same night (kickoff 49).** Rules number still 12, no rule changed.
+- Show on map takes the same way out as "Back to the map": the reveal is over, nobody gets an order, the years stay as they were. Then the world stands in the middle of the part of the map that is free, at the distance the map had before *(my call: no zooming, because "Back to the map" does not zoom)*.
+- The white ring stays for five seconds, as with the Worlds list, and goes by itself *(my call)*.
+- A reveal watched again leads to the map with nothing open, while "Back" there still leads to the card or board you came from *(my call)*.
+- If the world flies with your own system, the map goes on following your system; with a rival it is centred once, where they are now *(my call)*.
+- **The Worlds list (W), looked at and not changed:** its Show on map closes the list, moves the map to the world, rings it for five seconds and leaves nothing waiting. One case differs: a world with a rival out of your sight opens that rival's board and does not move the map, although the map draws every rival. Recommended: let it centre too. Brian's to decide.
 
 ### Halgrim is one of the coolest rare worlds (Brian, 2026-12-30, in the design room)
 Brian: "One off note, the planet Hallgrim is one of the coolest rares we've made."
