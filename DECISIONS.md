@@ -1591,3 +1591,9 @@ Page `type-look.html`. Question: which typefaces, and which treatment of the let
 - What no longer fits on a phone, forty years into a game: sets 2 and 4 nothing; 3 cuts "59 people", "272/660" and "Granary 2", and the longest card runs a line longer than today; 5 and 6 cut "59 people" by 2 points. The smallest numbers stand at 11 points in all.
 - The game's page itself runs in a frame, so what is shown is the game and not a copy. The films are stills of themselves. *(my call)*
 - Nothing in `src/galaxy4/` changed; rules number 10 stays.
+
+## Fights on the 3D stage inside the open galaxy (2026-12-30)
+- **Brian, 2026-12-30:** asked whether the 3D fight should go into the galaxy game as an option, off by default: "Build it into the game".
+- The game's own fight stays and is what everybody gets; the 3D stage is a switch under "How fights look" on the start page and the help page. The rules are not touched: every fight ends as it does flat.
+- *(my calls)* Two slim health bars with a small globe for each planet instead of the two boards; paused, the full boards come back. The result card comes up while the camera flies back to the map. No damage numbers over the planets. The globes of whoever is near you are fetched while the years run. If something is not ready within 2.6 seconds, that fight is shown flat. At double speed and faster there is no close-up of the hardest blow. Raiders are burnt worlds with cracks glowing in their element's colour. One globe size for phone and laptop.
+- Only Fire and Ice have the full look of six; Water, Light and Shadow come after he has played with it.

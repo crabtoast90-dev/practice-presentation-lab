@@ -7,9 +7,9 @@ export const K = { glow: 0, fire: 1, smoke: 2, flare: 3, ring: 4, spark: 5, holl
 const lin = (h) => { const c = new T.Color(h); return new T.Vector3(c.r, c.g, c.b); }, PRE = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendEquation: T.AddEquation };
 const MOST = { sprites: 440, shards: 380, beams: 60, rings: 12 }, SEG = 22;
 export class Draw {
-  constructor(canvas, { keep = false } = {}) {
+  constructor(canvas, { keep = false, maps = null } = {}) {
     const R = this.R = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, stencil: false, depth: false, powerPreference: 'high-performance', preserveDrawingBuffer: keep }); R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.autoClear = false; R.info.autoReset = false; R.setClearColor(0, 1); this.gl = R.getContext();
-    this.scene = new T.Scene(); this.scene.matrixWorldAutoUpdate = true; this.cam = new T.PerspectiveCamera(45, 1, .5, 400); this.maps = new Maps(R); this.bodies = []; this.level = 1; this.touch = matchMedia('(pointer: coarse)').matches; this.fences = [];
+    this.scene = new T.Scene(); this.scene.matrixWorldAutoUpdate = true; this.cam = new T.PerspectiveCamera(45, 1, .5, 400); this.maps = maps ? maps(R) : new Maps(R); this.bodies = []; this.level = 1; this.touch = matchMedia('(pointer: coarse)').matches; this.fences = [];
     this.L = Array.from({ length: 4 }, () => new T.Vector4(0, 0, 0, 1)); this.LC = Array.from({ length: 4 }, () => new T.Vector3()); this.time = { value: 0 }; this.share = { uCam: { value: this.cam.position }, uTime: this.time, tNoise: { value: noise() }, uL: { value: this.L }, uLC: { value: this.LC } };
     this.post();
   }
@@ -36,9 +36,9 @@ export class Draw {
   }
   // The globes of a fight. Those of the last one that are not needed again are given back first, so there are never more than two systems on the card. One globe after another, with a breath between them, so that the map this happens behind goes on moving.
   async swap(list, seen = () => {}) {
-    for (const b of this.bodies) { for (const m of [b.mesh, b.airM, b.ring, b.iceM]) if (m) { this.scene.remove(m); m.material.dispose(); } b.ring?.geometry.dispose(); } this.bodies = []; this.maps.drop(new Set(list.map((o) => o.id))); let n = 0; const wait = list.map((o) => this.maps.fetch(o.id, this.map));
+    const old = this.bodies; for (const b of old) for (const m of [b.mesh, b.airM, b.ring, b.iceM]) if (m) this.scene.remove(m); this.bodies = []; this.maps.drop(new Set(list.map((o) => o.id))); let n = 0; const wait = list.map((o) => this.maps.fetch(o.id, this.map));
     for (let i = 0; i < list.length; i++) { const o = list[i]; await wait[i]; const [a, c] = await this.maps.globe(o.id, this.map), b = this.globe(o); b.mat.uniforms.tA.value = a; b.mat.uniforms.tB.value = c; seen(++n / list.length); }
-    try { await this.R.compileAsync(this.scene, this.cam); } catch { /* it compiles at the first picture then */ }
+    try { await this.R.compileAsync(this.scene, this.cam); } catch { /* it compiles at the first picture then */ } for (const b of old) { for (const m of [b.mesh, b.airM, b.ring, b.iceM]) m?.material.dispose(); b.ring?.geometry.dispose(); } // only now: as long as the old ones stand, what the card has compiled for them serves the new ones too
   }
   globe(o) {
     const g = o.globe, sunP = (g.sunPow ?? 1.75), air = lin(g.air).multiplyScalar(.55 + .45 * Math.min(1.2, g.airDense ?? 1)), b = { o, mesh: null }, same = { uSun: new T.Vector3(), uSunC: lin(g.sun).multiplyScalar(sunP * .74), uFar: new T.Vector3(), uFarC: new T.Vector3(), uAir: air, uGlare: new T.Vector3(), uSeed: o.seed, uBurn: 0, uDark: 0 }; b.same = same; b.ball = new T.Vector4();

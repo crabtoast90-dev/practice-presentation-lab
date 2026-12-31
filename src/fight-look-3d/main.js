@@ -1,4 +1,5 @@
 // The page of the 3D look test (fight-look-3d.html): the game's own map, two fights to choose from, and the way into the fight and back without a wait. While you look at the map the fight is made ready behind it. ?debug shows the frame rate and the step of quality, ?q=low|mid|high holds a step, ?fight=fire|ice, ?go plays at once, ?nomap leaves the map out, ?test moves the clock only by hand.
+import '../fight-look/rules-then.js'; // first, and only on this page: the galaxy game uses the stage too and must keep its own numbers
 import { Sound } from '../orbit/sound.js';
 import { FILE } from '../fight-look/bout.js';
 import ICE from '../../hero/galaxy4/fight-look-3d/fight-ice.json';
