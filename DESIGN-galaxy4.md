@@ -86,6 +86,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 | 22 | Your capital can take its calling |
 | 30, 46, 62 | Dust clears and shows 15, 10, 10 new worlds |
 | about 35 | Six planets: from now on a new one replaces an old one |
+| 50, then every 4 years | Strong raiders appear at the edge of the map, 5 times in all, each in front of a legendary world nobody has seen |
 | 58 | The Heart opens. If you lead, everybody now turns on you |
 | 90 | The end. Every 4 Energy left over count as 1 Prestige |
 
@@ -407,9 +408,19 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 | Bands on the move | anything from 35% to 125% | Energy (14 + 0.7 for each year of the game) and one resource (8 + 0.5 for each year of the game) |
 | Camps | about 55% | the same Energy and 10 more, and what the camp holds |
 | Guards of a legendary world | about 72%, one planet more | the way to that world |
+| Strong raiders at the edge of the map | by Strength instead: that of the middle system | a legendary world, revealed to whoever beat them |
 | Guards of the Heart | about 72%, one planet more | the way to the gate |
 
 **What the five camps of a sector hold,** a different one of six things each, shown before you attack: a moon; Energy (26 + 1.5 for each year of the game); Science (14 + 1.1 for each year of the game); Prestige (12 + 1.3 for each year of the game); people for your capital (2, later 5); the places of 3 unknown worlds.
+
+**Strong raiders** (Brian, 2026-12-30: "A legendary that you cannot reveal until you can defeat the raiders."). They are there for whoever is not leading, and for whoever came to discover: a goal late in the game that lies far from the Heart and from the leader.
+- **Where:** one at the outer edge of each sector, at the empty place farthest from the Heart that is at least three jumps from every home. 5 in a game, on Large 5.
+- **When:** the first in year 50, then one every 4 years, in an order drawn for each game. Everybody is told, and they are marked on the map.
+- **How strong:** set once, when they appear: the Strength of the middle one of the five systems, each counted with all its planets lit. It never changes afterwards, so a system that loses can come back stronger.
+- **What lies behind them:** one of the legendary worlds not dealt in this game, drawn when they appear, and of those the ones you have not seen in your last games first. Nobody knows which until they are beaten; the rivals know no more than you do.
+- **Beating them** reveals the world to you, in full. Then it can be taken at the price of any legendary world, by whoever stands there with the Energy.
+- **They never move and never attack.** Flying past them is safe.
+- **The rivals** go when a trial fight says they win and it is worth the way. One of Tough or Fierce that is not leading wants it more, and more the farther it lies from the leader.
 
 **Bands** go for the nearest system within 42 units. If they win they steal 20% of your Energy, and raiders then leave you alone for about four years. You can attack any raiders at any time. After losing to guards you can stay beside them without being attacked again until you say so.
 
@@ -620,29 +631,29 @@ Made by `npm run galaxy4-sim`. 432 whole games between five automatic players, a
 
 #### What each resource is worth
 
-From 2160 games on 432 maps (numbers 1 to 432), rules number 11. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 200 games on 40 maps (numbers 1 to 40), rules number 12. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 20% (5895) | 19% (4254) | 21% (651) | 0.00 ±0.03 | no |
-| Energy | 60 | 21% (5215) | 20% (4708) | 17% (877) | -0.03 ±0.03 | yes |
-| Food | 30 | 17% (5567) | 22% (4599) | 31% (634) | +0.09 ±0.03 | yes |
-| Food | 60 | 17% (5093) | 20% (3886) | 27% (1821) | +0.10 ±0.03 | yes |
-| Science | 30 | 17% (5587) | 23% (4631) | 20% (582) | +0.07 ±0.03 | yes |
-| Science | 60 | 18% (5330) | 22% (4642) | 21% (828) | +0.06 ±0.02 | yes |
-| Prestige | 30 | 22% (8421) | 14% (2280) | 4% (99) | -0.11 ±0.03 | yes |
-| Prestige | 60 | 23% (6029) | 17% (3729) | 10% (1042) | -0.13 ±0.02 | yes |
+| Energy | 30 | 22% (546) | 17% (397) | 16% (57) | -0.04 ±0.08 | no |
+| Energy | 60 | 21% (491) | 20% (444) | 15% (65) | -0.03 ±0.10 | no |
+| Food | 30 | 16% (506) | 22% (442) | 37% (52) | +0.10 ±0.06 | yes |
+| Food | 60 | 18% (432) | 21% (386) | 24% (182) | +0.08 ±0.07 | yes |
+| Science | 30 | 15% (514) | 25% (430) | 25% (56) | +0.12 ±0.05 | yes |
+| Science | 60 | 17% (471) | 21% (444) | 32% (85) | +0.09 ±0.05 | yes |
+| Prestige | 30 | 21% (795) | 16% (190) | 20% (15, too few) | -0.04 ±0.06 | no |
+| Prestige | 60 | 22% (567) | 17% (361) | 14% (72) | -0.08 ±0.06 | yes |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 62 | 59 | +0.3 ±0.3 points | 30 | +1 ±1 points | yes |
-| Energy | 60 | 228 | 217 | 0.0 ±0.1 points | 144 | +1 ±1 points | no |
-| Food | 30 | 77 | 66 | +1.0 ±0.2 points | 43 | +4 ±1 points | yes |
-| Food | 60 | 256 | 219 | +0.2 ±0.1 points | 163 | +4 ±1 points | yes |
-| Science | 30 | 85 | 79 | +0.6 ±0.2 points | 46 | +3 ±1 points | yes |
-| Science | 60 | 235 | 218 | +0.1 ±0.1 points | 119 | +2 ±1 points | yes |
-| Prestige | 30 | 40 | 44 | -1.1 ±0.4 points | 24 | -2 ±1 points | yes |
-| Prestige | 60 | 183 | 203 | -0.3 ±0.1 points | 117 | -3 ±1 points | yes |
+| Energy | 30 | 65 | 61 | -0.1 ±1.1 points | 30 | 0 ±3 points | no |
+| Energy | 60 | 266 | 216 | +0.1 ±0.2 points | 154 | +2 ±3 points | no |
+| Food | 30 | 80 | 67 | +1.2 ±0.5 points | 43 | +6 ±2 points | yes |
+| Food | 60 | 276 | 224 | +0.1 ±0.1 points | 165 | +3 ±2 points | yes |
+| Science | 30 | 89 | 79 | +1.2 ±0.5 points | 44 | +5 ±2 points | yes |
+| Science | 60 | 264 | 222 | +0.3 ±0.2 points | 120 | +4 ±3 points | yes |
+| Prestige | 30 | 45 | 43 | +1.1 ±1.0 points | 25 | +3 ±3 points | yes |
+| Prestige | 60 | 212 | 192 | +0.1 ±0.2 points | 113 | +1 ±3 points | no |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -735,29 +746,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 432 whole games between five auto
 
 #### What each resource is worth
 
-From 2160 games on 432 maps (numbers 1 to 432), rules number 11. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 200 games on 40 maps (numbers 1 to 40), rules number 12. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 21% (5473) | 19% (4492) | 21% (835) | -0.02 ±0.03 | no |
-| Energy | 60 | 21% (4673) | 19% (5096) | 19% (1031) | -0.03 ±0.03 | yes |
-| Food | 30 | 17% (5553) | 21% (4689) | 40% (558) | +0.13 ±0.03 | yes |
-| Food | 60 | 17% (5107) | 20% (4037) | 29% (1656) | +0.12 ±0.03 | yes |
-| Science | 30 | 19% (5785) | 21% (4462) | 23% (553) | +0.05 ±0.03 | yes |
-| Science | 60 | 18% (5343) | 22% (4666) | 23% (791) | +0.05 ±0.03 | yes |
-| Prestige | 30 | 22% (8097) | 13% (2568) | 7% (135) | -0.13 ±0.03 | yes |
-| Prestige | 60 | 24% (5399) | 18% (4200) | 10% (1201) | -0.13 ±0.02 | yes |
+| Energy | 30 | 22% (508) | 18% (430) | 18% (62) | -0.03 ±0.07 | no |
+| Energy | 60 | 22% (444) | 20% (468) | 10% (88) | -0.05 ±0.07 | no |
+| Food | 30 | 15% (487) | 21% (442) | 49% (71) | +0.18 ±0.10 | yes |
+| Food | 60 | 16% (470) | 18% (374) | 37% (156) | +0.20 ±0.10 | yes |
+| Science | 30 | 19% (547) | 20% (408) | 27% (45) | +0.02 ±0.10 | no |
+| Science | 60 | 22% (473) | 18% (447) | 18% (80) | -0.06 ±0.09 | no |
+| Prestige | 30 | 20% (768) | 19% (230) | 50% (2, too few) | -0.04 ±0.07 | no |
+| Prestige | 60 | 21% (555) | 17% (351) | 28% (94) | +0.01 ±0.09 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 64 | 60 | +0.4 ±0.3 points | 31 | +1 ±1 points | yes |
-| Energy | 60 | 234 | 207 | +0.1 ±0.1 points | 141 | +2 ±1 points | yes |
-| Food | 30 | 80 | 65 | +1.3 ±0.2 points | 41 | +6 ±1 points | yes |
-| Food | 60 | 265 | 212 | +0.3 ±0.1 points | 161 | +5 ±1 points | yes |
-| Science | 30 | 82 | 77 | +0.6 ±0.2 points | 45 | +3 ±1 points | yes |
-| Science | 60 | 237 | 212 | +0.1 ±0.1 points | 120 | +2 ±1 points | yes |
-| Prestige | 30 | 42 | 46 | -0.9 ±0.4 points | 25 | -2 ±1 points | yes |
-| Prestige | 60 | 197 | 208 | -0.2 ±0.1 points | 125 | -3 ±1 points | yes |
+| Energy | 30 | 67 | 60 | +0.2 ±0.9 points | 31 | +1 ±3 points | no |
+| Energy | 60 | 262 | 201 | +0.2 ±0.2 points | 142 | +3 ±3 points | no |
+| Food | 30 | 90 | 68 | +1.9 ±0.6 points | 42 | +9 ±3 points | yes |
+| Food | 60 | 300 | 217 | +0.3 ±0.2 points | 166 | +5 ±3 points | yes |
+| Science | 30 | 83 | 77 | +0.7 ±0.6 points | 44 | +3 ±3 points | yes |
+| Science | 60 | 247 | 222 | +0.1 ±0.2 points | 119 | +1 ±3 points | no |
+| Prestige | 30 | 46 | 42 | +1.5 ±1.0 points | 22 | +3 ±2 points | yes |
+| Prestige | 60 | 235 | 188 | +0.3 ±0.2 points | 117 | +4 ±3 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.

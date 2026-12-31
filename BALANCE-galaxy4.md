@@ -466,29 +466,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 432 whole games between five auto
 
 ### What each resource is worth
 
-From 2160 games on 432 maps (numbers 1 to 432), rules number 11. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 200 games on 40 maps (numbers 1 to 40), rules number 12. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 21% (5473) | 19% (4492) | 21% (835) | -0.02 ±0.03 | no |
-| Energy | 60 | 21% (4673) | 19% (5096) | 19% (1031) | -0.03 ±0.03 | yes |
-| Food | 30 | 17% (5553) | 21% (4689) | 40% (558) | +0.13 ±0.03 | yes |
-| Food | 60 | 17% (5107) | 20% (4037) | 29% (1656) | +0.12 ±0.03 | yes |
-| Science | 30 | 19% (5785) | 21% (4462) | 23% (553) | +0.05 ±0.03 | yes |
-| Science | 60 | 18% (5343) | 22% (4666) | 23% (791) | +0.05 ±0.03 | yes |
-| Prestige | 30 | 22% (8097) | 13% (2568) | 7% (135) | -0.13 ±0.03 | yes |
-| Prestige | 60 | 24% (5399) | 18% (4200) | 10% (1201) | -0.13 ±0.02 | yes |
+| Energy | 30 | 22% (508) | 18% (430) | 18% (62) | -0.03 ±0.07 | no |
+| Energy | 60 | 22% (444) | 20% (468) | 10% (88) | -0.05 ±0.07 | no |
+| Food | 30 | 15% (487) | 21% (442) | 49% (71) | +0.18 ±0.10 | yes |
+| Food | 60 | 16% (470) | 18% (374) | 37% (156) | +0.20 ±0.10 | yes |
+| Science | 30 | 19% (547) | 20% (408) | 27% (45) | +0.02 ±0.10 | no |
+| Science | 60 | 22% (473) | 18% (447) | 18% (80) | -0.06 ±0.09 | no |
+| Prestige | 30 | 20% (768) | 19% (230) | 50% (2, too few) | -0.04 ±0.07 | no |
+| Prestige | 60 | 21% (555) | 17% (351) | 28% (94) | +0.01 ±0.09 | no |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 64 | 60 | +0.4 ±0.3 points | 31 | +1 ±1 points | yes |
-| Energy | 60 | 234 | 207 | +0.1 ±0.1 points | 141 | +2 ±1 points | yes |
-| Food | 30 | 80 | 65 | +1.3 ±0.2 points | 41 | +6 ±1 points | yes |
-| Food | 60 | 265 | 212 | +0.3 ±0.1 points | 161 | +5 ±1 points | yes |
-| Science | 30 | 82 | 77 | +0.6 ±0.2 points | 45 | +3 ±1 points | yes |
-| Science | 60 | 237 | 212 | +0.1 ±0.1 points | 120 | +2 ±1 points | yes |
-| Prestige | 30 | 42 | 46 | -0.9 ±0.4 points | 25 | -2 ±1 points | yes |
-| Prestige | 60 | 197 | 208 | -0.2 ±0.1 points | 125 | -3 ±1 points | yes |
+| Energy | 30 | 67 | 60 | +0.2 ±0.9 points | 31 | +1 ±3 points | no |
+| Energy | 60 | 262 | 201 | +0.2 ±0.2 points | 142 | +3 ±3 points | no |
+| Food | 30 | 90 | 68 | +1.9 ±0.6 points | 42 | +9 ±3 points | yes |
+| Food | 60 | 300 | 217 | +0.3 ±0.2 points | 166 | +5 ±3 points | yes |
+| Science | 30 | 83 | 77 | +0.7 ±0.6 points | 44 | +3 ±3 points | yes |
+| Science | 60 | 247 | 222 | +0.1 ±0.2 points | 119 | +1 ±3 points | no |
+| Prestige | 30 | 46 | 42 | +1.5 ±1.0 points | 22 | +3 ±2 points | yes |
+| Prestige | 60 | 235 | 188 | +0.3 ±0.2 points | 117 | +4 ±3 points | yes |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -498,159 +498,164 @@ How the numbers were reached:
 
 ### What each planet is worth
 
-From 2160 games, counted from run to run since rules number 11. The games are played by the computer players. A fifth is even, and a world a system begins the game with is not counted as taken.
+From 200 games, counted from run to run since rules number 12. The games are played by the computer players. A fifth is even, and a world a system begins the game with is not counted as taken.
 
 | Rarity | Its holder at the end won | Allowing for who took it | Worlds held at the end, all games |
 |---|---|---|---|
-| The Heart | 79% | +25 ±2 | 2130 |
-| Legendary | 27% | +2 ±1 | 15712 |
-| Rare | 17% | -1 ±1 | 23814 |
-| Common | 13% | -1 ±1 | 20234 |
+| The Heart | 66% | +19 ±7 | 198 |
+| Legendary | 26% | +2 ±2 | 1729 |
+| Rare | 18% | -1 ±2 | 2093 |
+| Common | 13% | -1 ±1 | 1701 |
 
 | World | Rarity | Earns | Its holder at the end won | Holder's place | Taken in year | Allowing for who took it | Games behind it | Taken in, of games it was in | |
 |---|---|---|---|---|---|---|---|---|---|
-| Cynosure | the Heart | Energy and Food and Science and Prestige | 79% | 1.4 | 66 | +25 ±2 | 2130 | 2153 of 2160 |  |
-| Hestia | legendary | Food | 36% | 2.5 | 53 | +4 ±3 | 705 | 730 of 908 |  |
-| Corvane | legendary | Science | 35% | 2.6 | 56 | -2 ±3 | 840 | 897 of 1127 |  |
-| Nivane | legendary | Food | 34% | 2.6 | 49 | +10 ±3 | 718 | 736 of 931 |  |
-| Isolde | legendary | Science | 31% | 2.6 | 50 | +5 ±3 | 752 | 766 of 931 |  |
-| Orpheon | legendary | Science | 31% | 2.7 | 51 | +5 ±3 | 766 | 785 of 957 |  |
-| Celestine | legendary | Prestige and Food | 30% | 2.6 | 49 | +2 ±3 | 820 | 836 of 976 |  |
-| Nereid | legendary | Prestige | 30% | 2.3 | 49 | +5 ±3 | 914 | 926 of 992 |  |
-| Cypress | common | Food | 29% | 2.8 | 36 | +4 ±3 | 271 | 553 of 1189 |  |
-| Aurelune | legendary | Prestige and Food | 29% | 2.4 | 53 | +1 ±3 | 907 | 931 of 1113 |  |
-| Morrow | legendary | Science | 28% | 2.8 | 56 | 0 ±3 | 829 | 855 of 1097 |  |
-| Frostmere | common | Food | 28% | 2.8 | 50 | +3 ±3 | 296 | 489 of 1436 |  |
-| Iris | common | Food | 28% | 2.8 | 42 | +7 ±3 | 287 | 505 of 1323 |  |
-| Phaedra | legendary | Food | 28% | 2.9 | 49 | 0 ±3 | 814 | 850 of 1048 |  |
-| Tenebra | rare | Science | 28% | 2.8 | 43 | +4 ±2 | 1023 | 1066 of 1270 |  |
-| Gemina | legendary | Energy and Science | 27% | 2.6 | 50 | +4 ±3 | 853 | 884 of 1098 |  |
-| Nocturne | rare | Food and Science | 26% | 2.8 | 36 | +5 ±3 | 877 | 980 of 1350 |  |
-| Proserpine | legendary | Prestige | 26% | 2.6 | 56 | 0 ±3 | 726 | 764 of 1011 |  |
-| Cairn | rare | Food | 26% | 2.9 | 40 | +5 ±3 | 772 | 889 of 1245 |  |
-| Eldrane | legendary | Energy | 25% | 2.8 | 55 | +5 ±3 | 676 | 723 of 1065 |  |
-| Ondine | legendary | Food | 25% | 2.8 | 50 | +4 ±3 | 755 | 803 of 1168 |  |
-| Thetis | legendary | Science | 25% | 2.7 | 51 | +4 ±3 | 651 | 711 of 1013 |  |
-| Dusken | common | Food | 24% | 3.1 | 41 | +2 ±3 | 304 | 565 of 1273 |  |
-| Perenna | legendary | Energy | 23% | 2.9 | 50 | +1 ±3 | 707 | 725 of 1032 |  |
-| Kharon | legendary | Energy | 23% | 2.9 | 50 | 0 ±3 | 780 | 820 of 1014 |  |
-| Calypso | legendary | Food and Prestige | 23% | 2.8 | 50 | +1 ±3 | 719 | 761 of 1004 |  |
-| Auric | common | Food | 22% | 3.0 | 44 | +5 ±3 | 249 | 503 of 1238 |  |
-| Vernelle | rare | Food and Energy | 22% | 2.8 | 38 | +2 ±3 | 792 | 912 of 1270 |  |
-| Mirador | legendary | Prestige | 22% | 2.9 | 54 | -1 ±3 | 650 | 679 of 1013 |  |
-| Hollowell | common | Food | 21% | 3.1 | 40 | +2 ±3 | 302 | 544 of 1212 |  |
-| Tarantelle | rare | Food | 20% | 3.0 | 40 | -1 ±3 | 627 | 751 of 1288 |  |
-| Marigold | common | Food | 20% | 3.0 | 44 | +2 ±3 | 279 | 577 of 1270 |  |
-| Pallas | common | Science | 20% | 3.1 | 38 | +7 ±3 | 196 | 531 of 1254 |  |
-| Dandelle | common | Food | 20% | 3.1 | 40 | +4 ±3 | 327 | 598 of 1179 |  |
-| Verdane | common | Food | 19% | 3.1 | 38 | +2 ±3 | 294 | 513 of 1260 |  |
-| Thalor | rare | Food and Energy | 19% | 2.9 | 39 | +2 ±3 | 699 | 855 of 1339 |  |
-| Chiara | rare | Prestige | 19% | 3.1 | 42 | -1 ±3 | 878 | 919 of 1291 |  |
-| Victrix | rare | Prestige | 18% | 3.1 | 49 | 0 ±3 | 798 | 876 of 1344 |  |
-| Halcyon | common | Food | 18% | 3.1 | 47 | +3 ±3 | 294 | 593 of 1419 |  |
-| Silvane | rare | Energy and Science | 18% | 3.0 | 37 | +2 ±3 | 693 | 883 of 1324 |  |
-| Argent | legendary | Energy | 18% | 3.0 | 54 | -4 ±3 | 670 | 721 of 1094 |  |
-| Tarn | common | Energy | 18% | 3.1 | 44 | 0 ±3 | 440 | 606 of 1234 |  |
-| Umbriel | rare | Energy | 17% | 3.1 | 40 | -3 ±3 | 644 | 724 of 1262 |  |
-| Cataline | rare | Energy and Food | 17% | 3.0 | 38 | +1 ±3 | 681 | 889 of 1300 |  |
-| Magnolia | rare | Food and Prestige | 17% | 2.9 | 43 | -1 ±3 | 828 | 926 of 1287 |  |
-| Damson | common | Science | 17% | 3.4 | 36 | +3 ±4 | 196 | 495 of 1272 |  |
-| Halgrim | rare | Science | 16% | 3.1 | 43 | 0 ±3 | 537 | 743 of 1326 |  |
-| Threshold | common | Science | 16% | 3.4 | 41 | 0 ±4 | 143 | 393 of 1243 |  |
-| Hibernia | common | Prestige | 16% | 3.1 | 42 | -1 ±3 | 380 | 473 of 1104 |  |
-| Aurelle | rare | Prestige | 16% | 3.1 | 45 | -3 ±3 | 871 | 913 of 1305 |  |
-| Morwen | rare | Science | 16% | 3.2 | 41 | -1 ±3 | 771 | 864 of 1346 |  |
-| Obsid | common | Energy | 16% | 3.4 | 44 | -2 ±3 | 234 | 511 of 1356 |  |
-| Skerry | rare | Energy | 16% | 3.3 | 41 | 0 ±3 | 723 | 853 of 1299 |  |
-| Nephele | rare | Prestige and Food | 16% | 3.0 | 40 | -3 ±2 | 883 | 1002 of 1342 |  |
-| Lucerne | rare | Prestige | 16% | 3.0 | 48 | -3 ±3 | 736 | 797 of 1312 |  |
-| Elysia | common | Food | 16% | 3.3 | 45 | 0 ±3 | 328 | 585 of 1379 |  |
-| Gloam | common | Science | 16% | 3.4 | 46 | +3 ±3 | 206 | 493 of 1291 |  |
-| Cascada | rare | Food | 15% | 3.2 | 42 | -2 ±3 | 671 | 834 of 1330 |  |
-| Bastion | common | Energy | 15% | 3.4 | 41 | +1 ±4 | 213 | 464 of 1337 |  |
-| Tansy | common | Food | 15% | 3.3 | 42 | -1 ±3 | 294 | 563 of 1316 |  |
-| Mirk | common | Energy | 15% | 3.3 | 44 | -1 ±4 | 262 | 478 of 1333 |  |
-| Kindle | common | Food | 15% | 3.2 | 40 | +1 ±3 | 151 | 582 of 1243 |  |
-| Umber | common | Prestige | 15% | 3.1 | 45 | -1 ±3 | 417 | 511 of 1246 |  |
-| Vigil | common | Prestige | 15% | 3.1 | 42 | 0 ±3 | 358 | 467 of 1147 |  |
-| Snowmere | common | Prestige | 15% | 3.0 | 46 | 0 ±3 | 345 | 440 of 1163 |  |
-| Solenne | rare | Prestige | 15% | 3.1 | 46 | -4 ±3 | 801 | 882 of 1359 |  |
-| Pellucid | rare | Science | 15% | 3.3 | 41 | -3 ±3 | 764 | 915 of 1421 |  |
-| Tourmaline | common | Food | 15% | 3.2 | 43 | +5 ±4 | 184 | 486 of 1138 |  |
-| Ravel | common | Prestige | 15% | 3.1 | 44 | -4 ±3 | 364 | 502 of 1152 |  |
-| Crevane | common | Science | 14% | 3.1 | 49 | +3 ±3 | 243 | 544 of 1171 |  |
-| Iridane | rare | Prestige and Science | 14% | 3.0 | 44 | -4 ±3 | 778 | 888 of 1251 |  |
-| Vitrine | common | Science | 14% | 3.3 | 50 | +3 ±3 | 156 | 487 of 1221 |  |
-| Mirage | rare | Prestige | 14% | 3.1 | 48 | -5 ±3 | 660 | 757 of 1193 |  |
-| Kelda | common | Energy | 14% | 3.4 | 37 | +3 ±3 | 224 | 525 of 1297 |  |
-| Violane | rare | Science | 14% | 3.3 | 43 | -2 ±3 | 441 | 607 of 1176 |  |
-| Valdris | legendary | Energy | 14% | 3.2 | 55 | -3 ±3 | 460 | 620 of 1008 |  |
-| Bellona | rare | Energy | 14% | 3.2 | 43 | -2 ±3 | 670 | 791 of 1277 |  |
-| Skadi | rare | Prestige and Science | 14% | 3.0 | 43 | -2 ±3 | 812 | 909 of 1314 |  |
-| Maw | common | Prestige | 13% | 3.2 | 43 | -5 ±4 | 363 | 452 of 1220 |  |
-| Tally | common | Prestige | 13% | 3.2 | 47 | -6 ±3 | 395 | 493 of 1212 |  |
-| Meloria | common | Prestige | 13% | 3.1 | 39 | -4 ±4 | 346 | 433 of 1121 |  |
-| Hush | common | Science | 13% | 3.3 | 43 | +2 ±4 | 191 | 438 of 1205 |  |
-| Anvil | rare | Energy | 13% | 3.3 | 44 | -4 ±3 | 524 | 747 of 1296 |  |
-| Librane | common | Energy | 13% | 3.4 | 34 | -3 ±4 | 286 | 484 of 1369 |  |
-| Halden | common | Food | 13% | 3.3 | 37 | -1 ±3 | 209 | 567 of 1260 |  |
-| Zephyrine | rare | Energy and Prestige | 13% | 3.0 | 42 | -5 ±3 | 825 | 916 of 1285 |  |
-| Fontane | common | Food | 13% | 3.3 | 41 | +2 ±4 | 199 | 474 of 1155 |  |
-| Maren | common | Energy | 12% | 3.2 | 33 | -3 ±3 | 254 | 548 of 1233 |  |
-| Nacre | common | Prestige | 12% | 3.2 | 47 | -5 ±3 | 407 | 523 of 1123 |  |
-| Calder | common | Food | 12% | 3.2 | 46 | +1 ±3 | 176 | 529 of 1240 |  |
-| Isfell | common | Prestige | 12% | 3.1 | 40 | -2 ±3 | 390 | 494 of 1175 |  |
-| Amberley | common | Food | 12% | 3.3 | 42 | 0 ±4 | 136 | 438 of 1286 |  |
-| Olympe | rare | Prestige and Energy | 12% | 3.1 | 46 | -5 ±2 | 735 | 920 of 1347 |  |
-| Coralie | common | Prestige | 11% | 3.3 | 47 | -3 ±4 | 292 | 400 of 1088 |  |
-| Floe | common | Energy | 11% | 3.3 | 42 | +2 ±3 | 216 | 515 of 1325 |  |
-| Hoar | common | Science | 11% | 3.3 | 45 | 0 ±3 | 229 | 523 of 1253 |  |
-| Opaline | common | Energy | 11% | 3.3 | 42 | -1 ±3 | 267 | 510 of 1250 |  |
-| Pyrrha | rare | Energy | 11% | 3.4 | 47 | -2 ±3 | 532 | 799 of 1466 |  |
-| Bracken | common | Food | 11% | 3.3 | 42 | -2 ±4 | 188 | 482 of 1180 |  |
-| Nautile | rare | Science | 11% | 3.4 | 42 | -2 ±3 | 615 | 870 of 1389 |  |
-| Lodestar | common | Science | 11% | 3.4 | 44 | -2 ±4 | 161 | 396 of 1206 |  |
-| Candela | common | Science | 11% | 3.5 | 40 | +1 ±3 | 266 | 609 of 1269 |  |
-| Brasier | common | Prestige | 10% | 3.3 | 45 | -2 ±4 | 234 | 381 of 1221 |  |
-| Lazuline | rare | Energy | 10% | 3.4 | 46 | -4 ±3 | 449 | 706 of 1238 |  |
-| Saffron | common | Prestige | 10% | 3.2 | 45 | -7 ±3 | 379 | 476 of 1138 |  |
-| Cindral | common | Prestige | 10% | 3.3 | 47 | -5 ±4 | 220 | 393 of 1271 |  |
-| Helion | rare | Energy and Prestige | 10% | 3.1 | 47 | -5 ±2 | 704 | 932 of 1358 |  |
-| Heliodor | common | Energy | 10% | 3.4 | 44 | -1 ±3 | 287 | 580 of 1234 |  |
-| Sirocco | common | Prestige | 9% | 3.5 | 52 | -4 ±4 | 227 | 362 of 1105 |  |
-| Strata | common | Prestige | 9% | 3.3 | 43 | -7 ±4 | 228 | 379 of 1041 |  |
-| Rime | common | Science | 9% | 3.4 | 43 | 0 ±3 | 212 | 511 of 1217 |  |
-| Dewlight | common | Energy | 9% | 3.5 | 50 | -4 ±3 | 228 | 475 of 1310 |  |
-| Anthra | common | Energy | 8% | 3.7 | 42 | -2 ±4 | 95 | 421 of 1214 |  |
-| Glasswing | common | Science | 8% | 3.5 | 47 | +1 ±3 | 202 | 534 of 1276 |  |
-| Lorelei | common | Prestige | 8% | 3.3 | 45 | -5 ±4 | 279 | 420 of 1262 |  |
-| Kiln | common | Science | 8% | 3.4 | 49 | -5 ±4 | 63 | 395 of 1220 |  |
-| Citrine | common | Prestige | 8% | 3.3 | 45 | -7 ±3 | 394 | 516 of 1178 |  |
-| Solfa | common | Food | 8% | 3.5 | 42 | -3 ±4 | 141 | 422 of 1120 |  |
-| Lagune | common | Science | 7% | 3.5 | 45 | +1 ±3 | 162 | 549 of 1391 |  |
-| Varuna | common | Energy | 7% | 3.7 | 39 | -5 ±3 | 205 | 514 of 1255 |  |
-| Merrow | common | Food | 7% | 3.6 | 32 | -2 ±3 | 208 | 533 of 1203 |  |
-| Ferrow | common | Science | 7% | 3.5 | 49 | 0 ±4 | 84 | 406 of 1226 |  |
-| Quill | common | Science | 7% | 3.6 | 46 | -3 ±3 | 225 | 515 of 1207 |  |
-| Rill | common | Prestige | 7% | 3.3 | 44 | -9 ±4 | 250 | 374 of 1137 |  |
-| Lumen | common | Prestige | 6% | 3.2 | 46 | -8 ±4 | 247 | 394 of 1193 |  |
-| Embry | common | Prestige | 6% | 3.3 | 49 | -6 ±4 | 254 | 423 of 1200 |  |
-| Tephra | common | Food | 6% | 3.3 | 49 | -4 ±4 | 159 | 470 of 1243 |  |
-| Scoria | common | Prestige | 6% | 3.4 | 52 | -8 ±4 | 225 | 374 of 1266 |  |
-| Brimhold | common | Energy | 6% | 3.7 | 56 | -4 ±4 | 113 | 451 of 1438 |  |
-| Aubade | common | Science | 6% | 3.5 | 46 | -1 ±3 | 190 | 524 of 1361 |  |
-| Oriel | common | Energy | 5% | 3.7 | 46 | -4 ±4 | 120 | 449 of 1258 |  |
-| Marisol | common | Science | 5% | 3.6 | 48 | -2 ±4 | 131 | 432 of 1316 |  |
-| Sunder | common | Energy | 4% | 3.7 | 42 | -3 ±3 | 164 | 504 of 1267 |  |
-| Pelagia | common | Science | 4% | 3.7 | 49 | -2 ±4 | 94 | 394 of 1334 |  |
-| Ashlar | common | Science | 4% | 3.6 | 61 | +2 ±4 | 72 | 400 of 1397 |  |
-| Fumara | common | Energy | 4% | 3.6 | 40 | -1 ±4 | 128 | 462 of 1181 |  |
-| Gyre | common | Energy | 4% | 3.8 | 40 | -2 ±4 | 160 | 479 of 1255 |  |
-| Cenote | common | Science | 4% | 3.8 | 40 | -2 ±4 | 112 | 428 of 1237 |  |
-| Corrin | common | Energy | 3% | 3.6 | 44 | -3 ±4 | 130 | 411 of 1118 |  |
-| Dawnmere | common | Energy | 3% | 3.6 | 50 | -2 ±3 | 199 | 496 of 1321 |  |
-| Hollin | common | Science | 3% | 3.8 | 44 | -5 ±4 | 120 | 419 of 1299 |  |
-| Pinea | common | Science | 1% | 4.1 | 52 | -6 ±4 | 85 | 380 of 1224 |  |
+| Cynosure | the Heart | Energy and Food and Science and Prestige | 66% | 1.6 | 66 | +19 ±7 | 198 | 200 of 200 |  |
+| Celestine | legendary | Prestige and Food | 42% | 2.2 | 58 | +12 ±8 | 97 | 99 of 116 |  |
+| Aurelune | legendary | Prestige and Food | 39% | 2.4 | 56 | +7 ±9 | 88 | 92 of 108 |  |
+| Corvane | legendary | Science | 35% | 2.7 | 57 | -1 ±9 | 89 | 92 of 113 |  |
+| Nocturne | rare | Food and Science | 33% | 2.6 | 36 | +10 ±9 | 73 | 88 of 132 |  |
+| Nereid | legendary | Prestige | 33% | 2.3 | 57 | +7 ±7 | 123 | 123 of 134 |  |
+| Vernelle | rare | Food and Energy | 33% | 2.5 | 29 | +12 ±9 | 80 | 90 of 110 |  |
+| Isolde | legendary | Science | 32% | 2.8 | 50 | +4 ±9 | 88 | 90 of 109 |  |
+| Orpheon | legendary | Science | 31% | 2.7 | 60 | +4 ±9 | 91 | 92 of 125 |  |
+| Calypso | legendary | Food and Prestige | 28% | 2.7 | 61 | +5 ±8 | 75 | 83 of 138 |  |
+| Nivane | legendary | Food | 28% | 2.7 | 51 | +4 ±9 | 76 | 78 of 117 |  |
+| Phaedra | legendary | Food | 26% | 2.7 | 51 | +4 ±9 | 80 | 83 of 97 |  |
+| Ondine | legendary | Food | 25% | 2.9 | 53 | +8 ±8 | 75 | 85 of 150 |  |
+| Gemina | legendary | Energy and Science | 24% | 2.7 | 49 | +4 ±7 | 117 | 118 of 151 |  |
+| Tenebra | rare | Science | 24% | 3.0 | 47 | -1 ±8 | 105 | 110 of 145 |  |
+| Morrow | legendary | Science | 23% | 3.0 | 58 | 0 ±7 | 109 | 116 of 148 |  |
+| Kharon | legendary | Energy | 23% | 3.0 | 53 | -2 ±8 | 88 | 92 of 112 |  |
+| Nephele | rare | Prestige and Food | 23% | 2.9 | 37 | 0 ±9 | 75 | 83 of 127 |  |
+| Lucerne | rare | Prestige | 23% | 2.9 | 50 | +2 ±9 | 80 | 83 of 129 |  |
+| Cataline | rare | Energy and Food | 22% | 2.7 | 38 | +3 ±8 | 77 | 95 of 132 |  |
+| Hestia | legendary | Food | 21% | 2.9 | 58 | -5 ±9 | 73 | 75 of 103 |  |
+| Proserpine | legendary | Prestige | 19% | 2.9 | 57 | -2 ±8 | 94 | 101 of 122 |  |
+| Thetis | legendary | Science | 18% | 3.0 | 58 | +1 ±8 | 73 | 79 of 125 |  |
+| Solenne | rare | Prestige | 18% | 2.9 | 50 | 0 ±7 | 97 | 105 of 155 |  |
+| Aurelle | rare | Prestige | 17% | 2.9 | 45 | -1 ±8 | 92 | 97 of 129 |  |
+| Cascada | rare | Food | 16% | 3.2 | 37 | -1 ±8 | 74 | 92 of 164 |  |
+| Chiara | rare | Prestige | 16% | 2.9 | 46 | -5 ±8 | 95 | 98 of 138 |  |
+| Olympe | rare | Prestige and Energy | 15% | 2.9 | 45 | -2 ±8 | 65 | 90 of 120 |  |
+| Magnolia | rare | Food and Prestige | 15% | 3.1 | 45 | -4 ±9 | 72 | 77 of 131 |  |
+| Pellucid | rare | Science | 15% | 3.3 | 32 | -8 ±9 | 75 | 102 of 144 |  |
+| Perenna | legendary | Energy | 14% | 3.0 | 65 | -5 ±9 | 69 | 69 of 119 |  |
+| Mirador | legendary | Prestige | 14% | 3.2 | 68 | -7 ±8 | 77 | 82 of 130 |  |
+| Silvane | rare | Energy and Science | 13% | 3.0 | 37 | -4 ±9 | 67 | 90 of 144 |  |
+| Bellona | rare | Energy | 10% | 3.5 | 36 | -5 ±9 | 60 | 75 of 103 |  |
+| Skerry | rare | Energy | 9% | 3.5 | 41 | -4 ±9 | 68 | 80 of 130 |  |
+| Morwen | rare | Science | 8% | 3.5 | 43 | -8 ±9 | 60 | 73 of 140 |  |
+
+Fewer than 60 games stand behind each of these 106, so their numbers say little yet:
+
+| World | Rarity | Earns | Its holder at the end won | Holder's place | Taken in year | Allowing for who took it | Games behind it | Taken in, of games it was in | |
+|---|---|---|---|---|---|---|---|---|---|
+| Hollowell | common | Food | 40% | 2.6 | 40 | +13 ±12 | 30 | 46 of 114 | too few |
+| Tephra | common | Food | 40% | 2.0 | 30 | -10 ±13 | 10 | 38 of 109 | too few |
+| Gloam | common | Science | 33% | 2.9 | 57 | +12 ±15 | 12 | 24 of 89 | too few |
+| Ashlar | common | Science | 33% | 3.3 | 41 | -7 ±12 | 3 | 49 of 108 | too few |
+| Dandelle | common | Food | 31% | 3.0 | 24 | +8 ±10 | 32 | 66 of 101 | too few |
+| Cypress | common | Food | 30% | 2.9 | 29 | +6 ±12 | 33 | 49 of 93 | too few |
+| Cindral | common | Prestige | 29% | 2.9 | 69 | +33 ±21 | 7 | 11 of 103 | too few |
+| Oriel | common | Energy | 27% | 3.1 | 13 | -3 ±10 | 11 | 70 of 141 | too few |
+| Tarn | common | Energy | 26% | 2.7 | 33 | +6 ±11 | 34 | 52 of 95 | too few |
+| Elysia | common | Food | 26% | 2.7 | 40 | -1 ±10 | 31 | 67 of 139 | too few |
+| Embry | common | Prestige | 25% | 3.5 | 43 | 0 ±13 | 16 | 38 of 113 | too few |
+| Meloria | common | Prestige | 24% | 3.2 | 35 | +8 ±13 | 33 | 40 of 110 | too few |
+| Merrow | common | Food | 24% | 3.0 | 28 | -7 ±11 | 21 | 53 of 129 | too few |
+| Verdane | common | Food | 23% | 2.8 | 44 | +3 ±11 | 30 | 52 of 119 | too few |
+| Damson | common | Science | 23% | 3.3 | 41 | -4 ±13 | 13 | 35 of 113 | too few |
+| Zephyrine | rare | Energy and Prestige | 23% | 2.8 | 50 | 0 ±11 | 48 | 53 of 84 | too few |
+| Cairn | rare | Food | 23% | 2.8 | 34 | +8 ±10 | 57 | 64 of 101 | too few |
+| Ravel | common | Prestige | 23% | 2.8 | 32 | -1 ±13 | 31 | 45 of 119 | too few |
+| Maw | common | Prestige | 22% | 2.7 | 38 | +11 ±13 | 27 | 40 of 113 | too few |
+| Tarantelle | rare | Food | 22% | 3.0 | 37 | +3 ±10 | 45 | 59 of 108 | too few |
+| Eldrane | legendary | Energy | 22% | 2.9 | 59 | +4 ±11 | 46 | 46 of 84 | too few |
+| Dewlight | common | Energy | 21% | 3.1 | 26 | -6 ±14 | 14 | 36 of 150 | too few |
+| Solfa | common | Food | 20% | 3.5 | 38 | +9 ±14 | 10 | 28 of 84 | too few |
+| Halcyon | common | Food | 20% | 3.2 | 50 | +1 ±11 | 25 | 60 of 145 | too few |
+| Tansy | common | Food | 19% | 3.0 | 30 | -1 ±10 | 31 | 67 of 133 | too few |
+| Mirage | rare | Prestige | 19% | 3.3 | 48 | -2 ±12 | 42 | 47 of 79 | too few |
+| Helion | rare | Energy and Prestige | 19% | 2.8 | 49 | -1 ±9 | 48 | 66 of 110 | too few |
+| Tally | common | Prestige | 18% | 3.3 | 63 | -6 ±14 | 22 | 28 of 102 | too few |
+| Thalor | rare | Food and Energy | 18% | 3.0 | 41 | +1 ±10 | 50 | 69 of 107 | too few |
+| Snowmere | common | Prestige | 18% | 3.3 | 46 | -2 ±11 | 39 | 52 of 128 | too few |
+| Victrix | rare | Prestige | 17% | 2.8 | 48 | +1 ±9 | 58 | 73 of 96 | too few |
+| Opaline | common | Energy | 17% | 3.2 | 41 | -4 ±12 | 18 | 41 of 105 | too few |
+| Halden | common | Food | 17% | 3.5 | 51 | -5 ±10 | 24 | 63 of 130 | too few |
+| Pyrrha | rare | Energy | 16% | 3.2 | 38 | +5 ±9 | 57 | 72 of 121 | too few |
+| Umbriel | rare | Energy | 16% | 3.3 | 44 | -6 ±13 | 38 | 40 of 116 | too few |
+| Crevane | common | Science | 15% | 2.3 | 28 | +14 ±13 | 13 | 40 of 106 | too few |
+| Skadi | rare | Prestige and Science | 15% | 2.8 | 43 | -3 ±10 | 52 | 58 of 112 | too few |
+| Isfell | common | Prestige | 15% | 3.4 | 39 | -4 ±10 | 33 | 50 of 109 | too few |
+| Brasier | common | Prestige | 15% | 3.1 | 50 | 0 ±10 | 20 | 50 of 127 | too few |
+| Violane | rare | Science | 15% | 3.5 | 39 | -3 ±10 | 47 | 66 of 136 | too few |
+| Saffron | common | Prestige | 15% | 3.0 | 45 | +2 ±14 | 27 | 32 of 107 | too few |
+| Hoar | common | Science | 14% | 3.4 | 46 | +7 ±9 | 28 | 75 of 144 | too few |
+| Dawnmere | common | Energy | 14% | 2.9 | 54 | -2 ±12 | 21 | 43 of 113 | too few |
+| Iris | common | Food | 13% | 2.9 | 29 | +15 ±14 | 15 | 35 of 104 | too few |
+| Iridane | rare | Prestige and Science | 13% | 3.0 | 49 | -1 ±10 | 53 | 64 of 109 | too few |
+| Bastion | common | Energy | 13% | 2.9 | 40 | +1 ±11 | 23 | 56 of 138 | too few |
+| Coralie | common | Prestige | 13% | 3.4 | 39 | -7 ±13 | 23 | 37 of 90 | too few |
+| Marisol | common | Science | 13% | 3.9 | 32 | +7 ±14 | 8 | 35 of 114 | too few |
+| Dusken | common | Food | 13% | 3.4 | 40 | +7 ±12 | 16 | 42 of 120 | too few |
+| Lorelei | common | Prestige | 13% | 3.3 | 59 | +2 ±11 | 32 | 40 of 131 | too few |
+| Hollin | common | Science | 13% | 3.6 | 49 | -4 ±17 | 8 | 20 of 128 | too few |
+| Sirocco | common | Prestige | 13% | 3.1 | 54 | -6 ±14 | 16 | 25 of 102 | too few |
+| Auric | common | Food | 12% | 3.8 | 47 | +2 ±12 | 25 | 47 of 117 | too few |
+| Vitrine | common | Science | 12% | 2.9 | 28 | +3 ±10 | 17 | 63 of 106 | too few |
+| Mirk | common | Energy | 12% | 3.4 | 43 | -1 ±10 | 34 | 56 of 141 | too few |
+| Halgrim | rare | Science | 12% | 3.1 | 29 | -1 ±10 | 51 | 68 of 106 | too few |
+| Marigold | common | Food | 12% | 3.6 | 48 | -1 ±8 | 43 | 85 of 153 | too few |
+| Valdris | legendary | Energy | 11% | 3.4 | 48 | -11 ±10 | 44 | 57 of 101 | too few |
+| Varuna | common | Energy | 11% | 3.4 | 38 | +5 ±12 | 18 | 43 of 144 | too few |
+| Kindle | common | Food | 11% | 3.3 | 25 | -8 ±10 | 18 | 67 of 88 | too few |
+| Umber | common | Prestige | 11% | 3.4 | 45 | -8 ±14 | 28 | 31 of 93 | too few |
+| Argent | legendary | Energy | 11% | 3.4 | 46 | -8 ±11 | 57 | 60 of 84 | too few |
+| Nacre | common | Prestige | 9% | 3.0 | 36 | -5 ±12 | 32 | 40 of 108 | too few |
+| Frostmere | common | Food | 9% | 3.6 | 34 | -1 ±12 | 22 | 44 of 149 | too few |
+| Bracken | common | Food | 9% | 3.9 | 24 | -3 ±10 | 22 | 66 of 112 | too few |
+| Anvil | rare | Energy | 9% | 3.3 | 46 | 0 ±9 | 58 | 73 of 119 | too few |
+| Nautile | rare | Science | 9% | 3.6 | 35 | -4 ±8 | 58 | 80 of 141 | too few |
+| Threshold | common | Science | 8% | 3.7 | 32 | 0 ±14 | 12 | 34 of 129 | too few |
+| Amberley | common | Food | 8% | 2.8 | 43 | -3 ±13 | 12 | 39 of 130 | too few |
+| Citrine | common | Prestige | 8% | 3.1 | 47 | -3 ±11 | 36 | 51 of 128 | too few |
+| Corrin | common | Energy | 8% | 4.0 | 47 | -8 ±12 | 13 | 45 of 109 | too few |
+| Strata | common | Prestige | 7% | 3.4 | 42 | -11 ±11 | 27 | 46 of 107 | too few |
+| Maren | common | Energy | 7% | 3.0 | 37 | 0 ±13 | 15 | 37 of 113 | too few |
+| Lazuline | rare | Energy | 6% | 3.5 | 43 | -2 ±14 | 16 | 30 of 82 | too few |
+| Hibernia | common | Prestige | 6% | 3.0 | 37 | -7 ±17 | 16 | 24 of 91 | too few |
+| Scoria | common | Prestige | 6% | 3.8 | 62 | -7 ±13 | 16 | 37 of 102 | too few |
+| Vigil | common | Prestige | 6% | 3.5 | 39 | -10 ±13 | 33 | 41 of 77 | too few |
+| Calder | common | Food | 6% | 3.2 | 35 | +5 ±11 | 17 | 60 of 131 | too few |
+| Floe | common | Energy | 6% | 3.6 | 30 | -7 ±13 | 18 | 35 of 118 | too few |
+| Obsid | common | Energy | 4% | 4.0 | 29 | -7 ±10 | 24 | 58 of 134 | too few |
+| Quill | common | Science | 4% | 3.7 | 41 | -9 ±10 | 24 | 63 of 120 | too few |
+| Lumen | common | Prestige | 4% | 3.5 | 51 | -4 ±11 | 26 | 40 of 126 | too few |
+| Candela | common | Science | 3% | 3.5 | 39 | +6 ±9 | 31 | 73 of 119 | too few |
+| Librane | common | Energy | 3% | 3.6 | 38 | -5 ±10 | 31 | 60 of 151 | too few |
+| Tourmaline | common | Food | 0% | 3.2 | 66 | +20 ±17 | 6 | 20 of 101 | too few |
+| Fontane | common | Food | 0% | 3.5 | 57 | +10 ±13 | 13 | 27 of 126 | too few |
+| Cenote | common | Science | 0% | 3.7 | 39 | +4 ±12 | 10 | 41 of 134 | too few |
+| Pinea | common | Science | 0% | 4.0 | 39 | +1 ±15 | 2 | 29 of 88 | too few |
+| Aubade | common | Science | 0% | 3.9 | 48 | +1 ±11 | 19 | 52 of 125 | too few |
+| Anthra | common | Energy | 0% | 3.5 | 49 | -2 ±16 | 6 | 25 of 110 | too few |
+| Pallas | common | Science | 0% | 3.9 | 46 | -3 ±11 | 19 | 46 of 93 | too few |
+| Fumara | common | Energy | 0% | 3.7 | 77 | -4 ±15 | 6 | 27 of 76 | too few |
+| Kiln | common | Science | 0% | 3.6 | 26 | -4 ±10 | 13 | 64 of 114 | too few |
+| Lodestar | common | Science | 0% | 3.4 | 24 | -6 ±15 | 12 | 27 of 93 | too few |
+| Glasswing | common | Science | 0% | 3.3 | 53 | -7 ±10 | 15 | 52 of 140 | too few |
+| Brimhold | common | Energy | 0% | 3.9 | 42 | -9 ±12 | 9 | 45 of 138 | too few |
+| Heliodor | common | Energy | 0% | 3.6 | 53 | -9 ±12 | 20 | 33 of 76 | too few |
+| Kelda | common | Energy | 0% | 3.6 | 42 | -9 ±12 | 14 | 39 of 113 | too few |
+| Rime | common | Science | 0% | 3.5 | 58 | -10 ±14 | 11 | 37 of 125 | too few |
+| Ferrow | common | Science | 0% | 2.7 | 61 | -10 ±20 | 3 | 15 of 114 | too few |
+| Pelagia | common | Science | 0% | 4.0 | 19 | -10 ±19 | 2 | 20 of 96 | too few |
+| Rill | common | Prestige | 0% | 3.2 | 52 | -11 ±14 | 18 | 26 of 90 | too few |
+| Gyre | common | Energy | 0% | 3.9 | 24 | -11 ±14 | 18 | 30 of 102 | too few |
+| Sunder | common | Energy | 0% | 3.8 | 24 | -12 ±13 | 9 | 41 of 111 | too few |
+| Lagune | common | Science | 0% | 3.8 | 58 | -13 ±13 | 9 | 30 of 130 | too few |
+| Hush | common | Science | 0% | 3.5 | 59 | -14 ±13 | 17 | 32 of 91 | too few |
 
 How the numbers were reached:
 - **Its holder at the end won:** of the games in which some system took the world and still held it in year 90, the share that this system won, with its average place and the average year it took the world. "Games behind it" counts those games; the other column also counts games in which it was given up again.
@@ -659,45 +664,50 @@ How the numbers were reached:
 
 ### How often each technology wins
 
-From 2160 games, counted from run to run since rules number 11. The games are played by the computer players. A fifth is even.
+From 200 games, counted from run to run since rules number 12. The games are played by the computer players. A fifth is even.
 
 | Technology | Belongs to | A system that learned it won | Allowing for who learned it | Among its first three | With two or more planets of its element | Learned in year | Systems that learned it | |
 |---|---|---|---|---|---|---|---|---|
-| Tempered Ice | Ice | 29% | +6 ±1 | +6 ±4 (402) | +2 ±1 (3916) | 42 | 4279 of 10800 |  |
-| Shatter | Ice | 29% | +5 ±1 | - | +2 ±1 (4868) | 41 | 5497 of 10800 |  |
-| Chorus | Shadow | 28% | +3 ±1 | - | +2 ±1 (4356) | 47 | 4572 of 10800 |  |
-| Nightfall | Shadow | 27% | +1 ±1 | +1 ±5 (270) | +1 ±1 (3605) | 45 | 3888 of 10800 |  |
-| Resonance | Shadow | 27% | +1 ±2 | +1 ±9 (105) | 0 ±2 (2807) | 48 | 2918 of 10800 |  |
-| Glacier Plates | Ice | 25% | +5 ±1 | +5 ±2 (1254) | +4 ±1 (4276) | 34 | 6318 of 10800 |  |
-| Ambush | fighting | 25% | +4 ±1 | - | - | 38 | 5189 of 10800 |  |
-| Focus | Light | 24% | -1 ±1 | +2 ±6 (244) | 0 ±1 (3876) | 47 | 4333 of 10800 |  |
-| First Light | Light | 24% | -1 ±1 | - | 0 ±1 (4276) | 45 | 4565 of 10800 |  |
-| Great Lenses | Light | 23% | -2 ±1 | -1 ±6 (255) | 0 ±1 (3186) | 44 | 3455 of 10800 |  |
-| Metropolis | Food | 23% | +2 ±1 | - | - | 46 | 7975 of 10800 |  |
-| Undertow | Water | 22% | -2 ±1 | +1 ±4 (405) | -1 ±1 (3833) | 40 | 4192 of 10800 |  |
-| Applied Theory | Science | 21% | +1 ±1 | - | - | 27 | 9150 of 10800 |  |
-| Irrigation | Food | 21% | +1 ±1 | +2 ±1 (3555) | - | 19 | 6932 of 10800 |  |
-| Settlers | Food | 21% | 0 ±1 | +2 ±2 (3197) | - | 25 | 7865 of 10800 |  |
-| Slingshot | fighting | 21% | -2 ±2 | - | - | 52 | 1070 of 10800 |  |
-| Flood | Water | 21% | 0 ±1 | - | +1 ±1 (5261) | 37 | 6036 of 10800 |  |
-| Shining Capital | none | 20% | +1 ±1 | +2 ±1 (4419) | - | 20 | 8370 of 10800 |  |
-| Shared Archives | Science | 20% | 0 ±1 | -1 ±1 (3532) | - | 17 | 6907 of 10800 |  |
-| Flashover | Fire | 20% | -1 ±1 | - | +1 ±1 (4800) | 31 | 9338 of 10800 |  |
-| Deep Wells | Water | 20% | -3 ±1 | -8 ±5 (280) | -1 ±1 (3884) | 41 | 4071 of 10800 |  |
-| Kindling | Fire | 20% | -3 ±1 | -8 ±3 (907) | -1 ±1 (4487) | 36 | 5871 of 10800 |  |
-| Survey Corps | Science | 20% | -1 ±1 | -2 ±2 (2984) | - | 23 | 7246 of 10800 |  |
-| The Long Loan | Energy | 19% | -2 ±1 | - | - | 37 | 7923 of 10800 |  |
-| Arcologies | none | 19% | 0 ±1 | - | - | 30 | 8181 of 10800 |  |
-| Star Collectors | Energy | 19% | -1 ±1 | -1 ±2 (3305) | - | 24 | 7464 of 10800 |  |
-| Wildfire | Fire | 19% | -3 ±1 | -4 ±5 (316) | -1 ±1 (3435) | 41 | 3826 of 10800 |  |
-| Bulk Orders | Energy | 19% | -2 ±1 | -2 ±2 (3329) | - | 25 | 8158 of 10800 |  |
-| Famous Skies | Prestige | 18% | -2 ±1 | -5 ±4 (402) | - | 48 | 6426 of 10800 |  |
-| Siege Craft | fighting | 18% | -2 ±4 | too few (18) | - | 57 | 359 of 10800 |  |
-| Heralds | Prestige | 17% | -3 ±1 | -3 ±2 (1321) | - | 38 | 6761 of 10800 |  |
-| Star Drive | none | 17% | 0 ±1 | +3 ±2 (1428) | - | 30 | 4453 of 10800 |  |
-| Monuments | Prestige | 16% | -2 ±1 | - | - | 58 | 6414 of 10800 |  |
-| Terraforming | none | 16% | -3 ±1 | - | - | 24 | 4169 of 10800 |  |
-| Hardened Crust | fighting | 16% | -3 ±2 | -2 ±4 (472) | - | 26 | 1107 of 10800 |  |
+| Focus | Light | 26% | 0 ±4 | too few (18) | -1 ±4 (398) | 48 | 430 of 1000 |  |
+| Resonance | Shadow | 26% | +1 ±5 | too few (17) | +1 ±5 (265) | 49 | 280 of 1000 |  |
+| Tempered Ice | Ice | 26% | +3 ±4 | too few (33) | 0 ±5 (377) | 40 | 415 of 1000 |  |
+| Shatter | Ice | 25% | +2 ±4 | - | +1 ±4 (483) | 42 | 547 of 1000 |  |
+| Chorus | Shadow | 25% | +1 ±4 | - | +2 ±4 (421) | 50 | 434 of 1000 |  |
+| First Light | Light | 24% | -1 ±4 | - | -1 ±4 (447) | 45 | 463 of 1000 |  |
+| Nightfall | Shadow | 24% | 0 ±4 | too few (21) | +1 ±4 (348) | 48 | 370 of 1000 |  |
+| Glacier Plates | Ice | 24% | +5 ±3 | +7 ±9 (95) | +2 ±4 (432) | 35 | 605 of 1000 |  |
+| Metropolis | Food | 22% | +3 ±3 | - | - | 46 | 778 of 1000 |  |
+| Settlers | Food | 22% | +1 ±3 | +1 ±5 (313) | - | 24 | 748 of 1000 |  |
+| Famous Skies | Prestige | 22% | +1 ±3 | too few (31) | - | 50 | 554 of 1000 |  |
+| Irrigation | Food | 22% | +1 ±3 | 0 ±5 (324) | - | 19 | 676 of 1000 |  |
+| Shining Capital | none | 21% | +2 ±3 | +3 ±4 (426) | - | 19 | 762 of 1000 |  |
+| Flood | Water | 21% | 0 ±3 | - | +2 ±4 (487) | 39 | 558 of 1000 |  |
+| Applied Theory | Science | 21% | 0 ±3 | - | - | 27 | 865 of 1000 |  |
+| Ambush | fighting | 21% | +2 ±4 | - | - | 40 | 489 of 1000 |  |
+| Star Collectors | Energy | 21% | 0 ±3 | 0 ±5 (325) | - | 23 | 698 of 1000 |  |
+| Shared Archives | Science | 20% | 0 ±3 | 0 ±5 (348) | - | 17 | 642 of 1000 |  |
+| Flashover | Fire | 20% | -1 ±3 | - | +2 ±4 (436) | 31 | 882 of 1000 |  |
+| Great Lenses | Light | 20% | -3 ±4 | too few (19) | -2 ±4 (336) | 45 | 358 of 1000 |  |
+| Kindling | Fire | 19% | -2 ±4 | -3 ±9 (85) | +1 ±4 (401) | 36 | 529 of 1000 |  |
+| Heralds | Prestige | 19% | -3 ±3 | -8 ±7 (133) | - | 37 | 612 of 1000 |  |
+| Arcologies | none | 19% | 0 ±3 | - | - | 30 | 757 of 1000 |  |
+| Terraforming | none | 19% | 0 ±4 | - | - | 22 | 385 of 1000 |  |
+| Hardened Crust | fighting | 19% | +1 ±8 | too few (48) | - | 25 | 105 of 1000 |  |
+| Undertow | Water | 19% | -3 ±4 | too few (11) | -1 ±4 (338) | 45 | 363 of 1000 |  |
+| Survey Corps | Science | 19% | -1 ±3 | +1 ±5 (274) | - | 23 | 665 of 1000 |  |
+| Monuments | Prestige | 19% | 0 ±3 | - | - | 61 | 583 of 1000 |  |
+| Bulk Orders | Energy | 19% | -2 ±3 | -5 ±5 (291) | - | 25 | 760 of 1000 |  |
+| Deep Wells | Water | 19% | -3 ±4 | too few (14) | -1 ±4 (357) | 43 | 379 of 1000 |  |
+| The Long Loan | Energy | 18% | -1 ±3 | - | - | 37 | 713 of 1000 |  |
+| Star Drive | none | 18% | 0 ±4 | +3 ±7 (139) | - | 27 | 390 of 1000 |  |
+| Wildfire | Fire | 18% | -4 ±4 | too few (33) | -2 ±4 (340) | 40 | 375 of 1000 |  |
+| Slingshot | fighting | 15% | -6 ±8 | - | - | 58 | 92 of 1000 |  |
+
+Fewer than 60 systems stand behind each of these 1, so their numbers say little yet:
+
+| Technology | Belongs to | A system that learned it won | Allowing for who learned it | Among its first three | With two or more planets of its element | Learned in year | Systems that learned it | |
+|---|---|---|---|---|---|---|---|---|
+| Siege Craft | fighting | 17% | +2 ±12 | too few (2) | - | 53 | 30 of 1000 | too few |
 
 How the numbers were reached:
 - **A system that learned it won:** of all systems that learned the technology, the share that won their game. A technology nearly everybody learns has to come out near a fifth, and a late one comes out high, because systems that are ahead get further.
@@ -707,16 +717,16 @@ How the numbers were reached:
 
 ### How often each calling of the capital wins
 
-From 2160 games, counted from run to run since rules number 11. The games are played by the computer players. A fifth is even.
+From 200 games, counted from run to run since rules number 12. The games are played by the computer players. A fifth is even.
 
 | Calling | Systems that chose it | Raised to, on average | Raised to the top | It won | Allowing for who chose it | |
 |---|---|---|---|---|---|---|
-| Exchange | 4603 of 10800 | level 4.9 | 94% | 22% | +2 ±1 |  |
-| Granary | 3349 of 10800 | level 4.8 | 85% | 19% | -2 ±2 |  |
-| Academy | 2709 of 10800 | level 4.8 | 84% | 19% | -2 ±2 |  |
-| War Council | 100 of 10800 | level 4.7 | 77% | 17% | -1 ±8 |  |
-| Court | 39 of 10800 | level 4.4 | 56% | 13% | +1 ±11 | too few |
-| Citadel | 0 of 10800 | - | - | - | - | nobody chose it |
+| Exchange | 385 of 1000 | level 4.9 | 94% | 23% | +4 ±4 |  |
+| Granary | 300 of 1000 | level 4.7 | 83% | 16% | -4 ±5 |  |
+| Academy | 298 of 1000 | level 4.8 | 85% | 20% | -1 ±5 |  |
+| War Council | 13 of 1000 | level 4.8 | 77% | 15% | -4 ±24 | too few |
+| Court | 4 of 1000 | level 4.3 | 50% | 25% | +8 ±41 | too few |
+| Citadel | 0 of 1000 | - | - | - | - | nobody chose it |
 
 How the numbers were reached:
 - **Raised to:** the level at the end, from 1 to 5. **Allowing for who chose it:** the systems that chose it are held against all systems that chose any calling at a like moment (same part of the game, same place in Strength, first, second or further back in Prestige), as for planets.
@@ -726,31 +736,31 @@ The fair test of the callings (the first player is dealt one by lot) is not part
 
 ### How often each set bonus wins
 
-From 2160 games, rules number 11. The games are played by the computer players. A fifth is even. Each cell: how often such a system won, then how much more often than systems holding as many planets, then how many systems that was.
+From 200 games, rules number 12. The games are played by the computer players. A fifth is even. Each cell: how often such a system won, then how much more often than systems holding as many planets, then how many systems that was.
 
 | In year 30 | Without it | The bonus of two | Of four | Of six |
 |---|---|---|---|---|
-| Fire | 22% (+3 ±1, 5670) | 17% (-3 ±1, 4492) | 17% (-4 ±3, 630) | 13% (-10 ±29, 8, too few) |
-| Ice | 15% (-5 ±1, 5771) | 23% (+3 ±1, 4406) | 45% (+24 ±3, 615) | 88% (+65 ±29, 8, too few) |
-| Water | 20% (0 ±1, 5454) | 21% (0 ±1, 4522) | 18% (-3 ±3, 792) | 28% (+6 ±14, 32) |
-| Light | 20% (0 ±1, 6293) | 19% (-1 ±1, 3859) | 24% (+2 ±3, 646) | 50% (+27 ±58, 2, too few) |
-| Shadow | 18% (-2 ±1, 6214) | 22% (+1 ±1, 3958) | 30% (+9 ±3, 622) | 33% (+11 ±33, 6, too few) |
-| Energy | 21% (+1 ±1, 5430) | 19% (-2 ±1, 4476) | 21% (0 ±3, 855) | 23% (+1 ±13, 39) |
-| Food | 17% (-3 ±1, 5467) | 21% (+1 ±1, 4752) | 39% (+19 ±3, 575) | 33% (+11 ±33, 6, too few) |
-| Science | 19% (-1 ±1, 5722) | 21% (+1 ±1, 4455) | 24% (+3 ±3, 617) | 50% (+28 ±33, 6, too few) |
-| Prestige | 22% (+3 ±1, 8021) | 14% (-7 ±2, 2643) | 7% (-15 ±7, 135) | 0% (-23 ±82, 1, too few) |
+| Fire | 23% (+3 ±3, 508) | 17% (-3 ±4, 435) | 21% (-1 ±11, 57) | - (0) |
+| Ice | 16% (-4 ±4, 478) | 23% (+3 ±4, 469) | 30% (+8 ±11, 53) | - (0) |
+| Water | 21% (+1 ±3, 516) | 18% (-2 ±4, 412) | 27% (+5 ±10, 71) | 0% (-22 ±81, 1, too few) |
+| Light | 19% (0 ±3, 520) | 20% (-1 ±4, 431) | 31% (+9 ±12, 49) | - (0) |
+| Shadow | 19% (0 ±3, 597) | 20% (-1 ±4, 339) | 30% (+8 ±10, 64) | - (0) |
+| Energy | 22% (+3 ±3, 502) | 19% (-3 ±4, 426) | 16% (-6 ±10, 63) | 22% (-1 ±28, 9, too few) |
+| Food | 14% (-5 ±4, 467) | 21% (+1 ±4, 461) | 47% (+27 ±9, 70) | 100% (+77 ±59, 2, too few) |
+| Science | 19% (0 ±3, 541) | 20% (-1 ±4, 408) | 27% (+5 ±11, 51) | - (0) |
+| Prestige | 20% (+1 ±3, 762) | 19% (-2 ±5, 233) | 20% (-1 ±36, 5, too few) | - (0) |
 
 | In year 60 | Without it | The bonus of two | Of four | Of six |
 |---|---|---|---|---|
-| Fire | 22% (+2 ±1, 4239) | 19% (-1 ±1, 5219) | 17% (-3 ±2, 1227) | 17% (-4 ±7, 115) |
-| Ice | 14% (-6 ±1, 3999) | 17% (-3 ±1, 4571) | 34% (+14 ±2, 2013) | 47% (+27 ±5, 217) |
-| Water | 20% (0 ±1, 3642) | 20% (0 ±1, 5477) | 19% (-1 ±2, 1481) | 24% (+3 ±6, 200) |
-| Light | 21% (+1 ±1, 4299) | 18% (-2 ±1, 4316) | 21% (+1 ±2, 2104) | 28% (+8 ±9, 81) |
-| Shadow | 18% (-2 ±1, 4414) | 19% (-1 ±1, 4428) | 27% (+7 ±2, 1862) | 43% (+22 ±8, 96) |
-| Energy | 21% (+1 ±1, 4573) | 19% (-1 ±1, 5016) | 20% (0 ±2, 1171) | 20% (0 ±12, 40) |
-| Food | 17% (-3 ±1, 4907) | 20% (0 ±1, 4117) | 27% (+7 ±2, 1605) | 51% (+30 ±6, 171) |
-| Science | 18% (-2 ±1, 5197) | 22% (+2 ±1, 4664) | 24% (+4 ±3, 911) | 29% (+8 ±15, 28, too few) |
-| Prestige | 24% (+4 ±1, 5201) | 18% (-2 ±1, 4317) | 11% (-9 ±2, 1188) | 4% (-16 ±8, 94) |
+| Fire | 22% (+2 ±4, 404) | 19% (-1 ±4, 430) | 19% (-1 ±6, 153) | 8% (-13 ±22, 13, too few) |
+| Ice | 15% (-5 ±4, 363) | 19% (-1 ±4, 452) | 34% (+14 ±6, 179) | 17% (-4 ±32, 6, too few) |
+| Water | 21% (+2 ±4, 349) | 16% (-4 ±4, 479) | 28% (+8 ±6, 157) | 13% (-7 ±20, 15, too few) |
+| Light | 17% (-2 ±4, 354) | 21% (0 ±4, 430) | 23% (+2 ±5, 211) | 40% (+20 ±35, 5, too few) |
+| Shadow | 20% (0 ±4, 386) | 18% (-2 ±4, 431) | 24% (+4 ±6, 177) | 50% (+30 ±32, 6, too few) |
+| Energy | 22% (+2 ±4, 427) | 20% (0 ±4, 470) | 12% (-9 ±8, 94) | 22% (+2 ±26, 9, too few) |
+| Food | 15% (-5 ±4, 439) | 18% (-2 ±4, 383) | 34% (+13 ±6, 158) | 65% (+45 ±18, 20, too few) |
+| Science | 22% (+2 ±4, 454) | 19% (-1 ±4, 444) | 14% (-6 ±8, 98) | 50% (+30 ±39, 4, too few) |
+| Prestige | 20% (+1 ±3, 528) | 18% (-2 ±4, 368) | 26% (+6 ±8, 102) | 0% (-20 ±56, 2, too few) |
 
 How the numbers were reached:
 - **Which bonus:** the highest one a system had at the start of that year, as the game counts it, with every planet awake. A system with the bonus of six is not counted again under four or two, so a column shows what stopping there goes with.
