@@ -2299,7 +2299,12 @@ Brian: "Make Cordelia's films" (up to $2; $1.33 spent). 143 worlds now; the map 
 - **Done twice:** the first hill of water looked like a glass dome, the first shore like lava, and in the first wave the model had drawn a small space probe.
 - Her sounds are borrowed, like those of the other worlds. *(my call)*
 
-<<<<<<< HEAD
+## Fire and Shadow together, measured; nothing changed (2026-12-31, rules number 20)
+Brian asked whether Shadow's bounces apply Burn, "a cool, intuitive combo". They do only when the striking planet is Fire and Shadow at once (Bellona, Kharon, Cynosure); a planet that is only Shadow leaves none, also beside Fire planets.
+- Measured on 80 real late systems (years 45 to 75) refilled with these planets, each against real systems of the same year, 646 fights a number, chance ±4: Bellona, 2 Fire, 3 Shadow win 50% (37% if bounces left no Burn); Bellona, Kharon, 2 Fire, 2 Shadow 76% (59%); Bellona, Kharon, 4 Shadow 76% (55%).
+- Separate common and rare planets only: 3 Fire 3 Shadow 27%, 2 Fire 4 Shadow 32%, no better than 6 Fire (33%) or 6 Shadow (31%).
+- **Decided, stays as it is.** Brian: "I think what's happening now is correct. The bounce should only burn if the planet is both fire and shadow." Turned down: every bounce leaves Burn once two Fire planets are in the system.
+
 ## Open galaxy 4: people multiply everything else, and Food comes down for it (2026-12-31, rules number 21)
 Brian, on the list of lines that promise more than the page shows: "These are great callouts on how so many things are actually lower percentages than they say. I want to fix these, and I think we should change people to be a multiplicative separate multiplier rather than being additive, which is causing all these to be nerfed. We will need to nerf food as a result, but let's make that change."
 
@@ -2311,10 +2316,3 @@ Brian, on the list of lines that promise more than the page shows: "These are gr
 - **Who gains:** whoever has many bonuses. On the planets of Brian's game of 2026-12-31 (year 81, first) the same system would earn 1,464 Prestige a year instead of 860; his of 2026-12-30 (fourth), with few bonuses, 83 instead of 112.
 - **Strength** was fitted anew. The higher number wins 89.6% of test fights; with the retuned elements alone it was 90.1% on games played anew. The check asks for 89% now, not 90% *(my call)*: what is lost lies in fights that are nearly even.
 - **The fight look tests** keep the old rule, because Brian scored those fights.
-=======
-## Fire and Shadow together, measured; nothing changed (2026-12-31, rules number 20)
-Brian asked whether Shadow's bounces apply Burn, "a cool, intuitive combo". They do only when the striking planet is Fire and Shadow at once (Bellona, Kharon, Cynosure); a planet that is only Shadow leaves none, also beside Fire planets.
-- Measured on 80 real late systems (years 45 to 75) refilled with these planets, each against real systems of the same year, 646 fights a number, chance ±4: Bellona, 2 Fire, 3 Shadow win 50% (37% if bounces left no Burn); Bellona, Kharon, 2 Fire, 2 Shadow 76% (59%); Bellona, Kharon, 4 Shadow 76% (55%).
-- Separate common and rare planets only: 3 Fire 3 Shadow 27%, 2 Fire 4 Shadow 32%, no better than 6 Fire (33%) or 6 Shadow (31%).
-- **Decided, stays as it is.** Brian: "I think what's happening now is correct. The bounce should only burn if the planet is both fire and shadow." Turned down: every bounce leaves Burn once two Fire planets are in the system.
->>>>>>> origin/main
