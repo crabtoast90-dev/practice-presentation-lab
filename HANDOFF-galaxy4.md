@@ -6,6 +6,11 @@
 - Put back: `?elements=old`, `?elements=old:fire,ice`, `?freeze=off`; in a script `ELEMENTS=old:fire FREEZE=off`. Tuning: `ELEMENTS_SET=FIRE.leave:.2,ICE.hit:2.5`.
 - Measuring: `scripts/galaxy4-elements.mjs` (pool, sets, close, duel).
 - Proof that all four put back is the old game: `ELEMENTS=old node scripts/galaxy4-same.mjs --old=<a worktree of the other game>`.
+- Brian, during the session: "I'm a little worried with the change to water that we have two supportive buff types in light and water. Let's keep an eye on this." Change nothing for it. The report must say how often a Charge and Water's speed land on one planet and what it then deals (`close`, line "Light and Water"), how Light and Water do against every other pair (`duel`, last line), and an opinion: two jobs or one twice, and what would separate them.
+- Whole games on GitHub's machines: push `hero/galaxy4/elements/run.json` on this branch (workflow `elements.yml`, both to be removed before merging), read with `scripts/galaxy4-elements-games.mjs table --dir=`. First round (1,200 and 400 games): all fours between 0 and +10; six Ice +42, so its share went from 5% to 2.5%. Second round, run 52879585408, tries that, and six Shadow at full strength beside it.
+- Main's rules number 11 (kickoff 43) is merged in; 42 and 44 were not in main at 01:34 UTC.
+- Found, not mine: "no safe way round" is wrong in 4 of 10 cases on main as well (16 games); the `meet` check only passes there by the luck of its two games.
+- Left to do: final numbers, `--fit`, pinned fights in the check, version, balance documents, content and design documents, card look cases and measures, checks, records, KellyNToast1 report, clean up (worktrees keep10, main11; dev server 5191).
 - Kickoffs 42, 43, 44 run beside this one: do not touch or tune against them; before merging rebase, measure again on what main is then, say which were in.
 
 **Code sessions give Brian their opinion** (Brian, 2026-12-30: "I want the code sessions to give me their opinion."). Only the main design room holds its view on a design area back until he has given his own; that is not a rule for sessions. His words: `DECISIONS.md`, "The open galaxy is the first game to ship".
