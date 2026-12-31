@@ -2282,3 +2282,9 @@ Brian: "Make Cordelia's films" (up to $2; $1.33 spent). 143 worlds now; the map 
 - **The Mending Shore** (last, eight seconds): a plain of black stone that broke like a bowl and is held together by seams of gold; the light runs through it branch by branch from the shore inland. *(all three pictures my call)*
 - **Done twice:** the first hill of water looked like a glass dome, the first shore like lava, and in the first wave the model had drawn a small space probe.
 - Her sounds are borrowed, like those of the other worlds. *(my call)*
+
+## Fire and Shadow together, measured; nothing changed (2026-12-31, rules number 20)
+Brian asked whether Shadow's bounces apply Burn, "a cool, intuitive combo". They do only when the striking planet is Fire and Shadow at once (Bellona, Kharon, Cynosure); a planet that is only Shadow leaves none, also beside Fire planets.
+- Measured on 80 real late systems (years 45 to 75) refilled with these planets, each against real systems of the same year, 646 fights a number, chance ±4: Bellona, 2 Fire, 3 Shadow win 50% (37% if bounces left no Burn); Bellona, Kharon, 2 Fire, 2 Shadow 76% (59%); Bellona, Kharon, 4 Shadow 76% (55%).
+- Separate common and rare planets only: 3 Fire 3 Shadow 27%, 2 Fire 4 Shadow 32%, no better than 6 Fire (33%) or 6 Shadow (31%).
+- **Idea, not built, for Brian to decide:** with two Fire planets, every bounce leaves Burn. 3 Fire 3 Shadow would go to 38%, 2 Fire 4 Shadow to 50%, Bellona, Kharon, 4 Shadow to 83%; systems without both elements stay the same.
