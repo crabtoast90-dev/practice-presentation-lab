@@ -1253,6 +1253,44 @@ Brian, in full: "For Fire 4 and 6 set bonuses, let's just have 4 be all your fir
 
 **Order**: this is kickoff 47 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/`), overnight. The design room wrote it as if kickoffs 42, 43 and 44 had not been started, and to run alone. That was wrong. Brian (2026-12-30): "I just started kickoff 47. To be clear, all the previous kickoffs we have mentioned have already been running in the background. I started them instantly when we have them." All four run beside each other; none had merged when 47 started (main at rules 10). Corrections for the running sessions were given to him to paste *(my call)*: with the four elements switched back a fight is the fight of rules 10 and a whole game is the game main plays at the moment of merging; each session rebases and measures again before it merges; how often the Heart's holder wins (43) and who beats the strong raiders (44) are measured on the new fights by whichever of them and 47 merges later.
 
+### The elements: two supportive buffs, Light and Water, to be watched (2026-12-30, in the design room)
+Brian: "Note: I'm a little worried with the change to water that we have two supportive buff types in light and water. Let's keep an eye on this."
+
+**To be watched, nothing changed.** The session of kickoff 47 is asked to report on it *(my call)*: how often a Charge and Water's speed land on the same planet and what that planet then deals; how a system with Light and Water does against every other pair of elements; and whether the two feel like one job or two when played. How they differ on paper *(Claude)*: a Charge goes to the planets beside a Light planet, so it is earned by where planets sit, lasts the whole fight and makes single strikes bigger; Water's speed goes to whichever planet was just healed, usually the outermost, lasts a second or two and makes strikes more frequent. Where both fall on one planet they multiply, which is where to look first.
+
+### The elements: a build of Light and Water must have its uses (2026-12-30, in the design room)
+Brian: "The other factor I'm worried about is whether or not builds combining light and water are just bad, because you have 2 supportive effects and no carry. It's fine if this build is worse than others on average, but it should have use cases where it's good. A good lever here could simply be the default power or might for planets of these types being a bit higher to solve this."
+
+**His rule:** a build of Light and Water may be worse than others on average, but it must have cases where it is good. **His lever, if it is needed:** a somewhat higher basic strike for the planets of these two elements. Where that stands today *(Claude, from `data.js`)*: a Light planet strikes at 75% of the common measure, the lowest of the five, and a Water planet at 100% (Fire 107%, Shadow 106%, Ice 83%). The session of kickoff 47 is asked to measure the build and to use his lever only if it has no good case *(my call)*.
+
+### The elements: a legendary world of its own for Light and Water, as another way (2026-12-30, in the design room)
+Brian: "Another solution could be bespoke legendary planet that helps these builds be good together."
+
+**An option beside the higher basic strike, nothing decided.** What exists *(Claude, from `worlds.js`)*: one legendary world is already both Light and Water, Celestine, and one rare, Pellucid (the Heart, Cynosure, is all five). Celestine's own rule today is about Prestige (all your planets strike harder for each Prestige planet you have), so giving it a rule for Light and Water would take that one away; it would need no new world and no new film. A new legendary world would need both, and kickoff 47 makes none. The session of kickoff 47 is asked for a proposal, not to build it *(my call)*.
+
+### The reveal sequence has had no second pass (2026-12-30, in the design room)
+Brian: "Note, we should take a look at the planet reveal sequence, the actual VFX and presentation. The clips themselves are great, but the reveal sequence is still a first pass from very early in the prototype. We're reusing the same drum sound effect and fade into reveal or release effect on everything. That could be fine, but we should explore if there's a better way. There probably is."
+
+**Where he stands:** the films are great; the sequence around them (the effects, the sound, how a film comes in and how the world is released) is a first pass from early in the prototype and is to be explored. Nothing is decided and no test is ordered yet. His quality target for the planet reveals is a 5.
+
+**What the sequence is today** *(Claude, from `reveal.js` and `DESIGN-galaxy4.md` part 23)*:
+- Every reveal opens the same way whatever the world is worth, and lies on the bars of the music (2.4 seconds a bar): the first film after two bars, a trait landing on a beat after four, one held bar, then the next film or the ending. This sameness was a rule of his own, so that every landing leaves the question "is there going to be another one?!?" and the rarity is said only after the last landing.
+- Common worlds: one film passes by, the card is there after about 7 seconds; no dark, no flash, no press (his rule of 2026-12-25). Rare worlds: two films. Legendary worlds: one for every trait. The dark, the held breath and the flash come once, before the last trait of a rare or legendary world.
+- Sound: the music is one piece per element, with endings by the number of landings (`tools/galaxy4/music.py`); the landing sound and the way a film fades in are the same for every world and every trait.
+- The lettering over the films is being changed separately: he chose the typefaces of "Nature film" on 2026-12-30 (not yet in the game).
+
+### The reveal sequence: what holds and what is open, and a look test (2026-12-30, in the design room)
+Brian: "Yeah, let's do that look test now. For the suspense rule, yes, it holds. I don't want players to know if it's a rare legendary planet until the first reveal continues going into the second one. However, everything else is up for grabs in terms of being different. We could have different sound animations depending on element or rarity for the rare and legendary clip reveals. We could use different screen effects instead of always the shade into light reveal. The 70th common reveal should still be the same as the first common reveal, maybe slightly faster. The holy shit OP for the legendary, we should aim to carry through as many things as possible. This should be a really exciting reveal moment, and you know when it's coming, because it's always the third."
+
+**Decided:**
+- **The suspense rule holds.** Nobody may know that a world is rare or legendary until its first reveal goes on into a second one.
+- **Everything else may differ:** sound and animation by element or by rarity for the films of rare and legendary worlds; other screen effects than the shade into light.
+- **A common world's reveal is the same the seventieth time as the first,** perhaps slightly faster.
+- **The third film of a legendary world is the moment.** As much as possible should carry it, and the player knows it is coming, because it is always the third.
+- **A look test now:** kickoff 48 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-reveal-look-test/`), on a page of its own, the game untouched, $0.
+
+**Calls in the kickoff that are his to change** *(my calls)*: three new sequences beside today's, each with its bet in a line; the same real worlds in each (a common, a rare, two legendary worlds of different elements, and ten commons in a row); the films, the music's bar and the rule that any reveal can be skipped stay; sounds are made in code as today's are, and the session says what bought sound would add and cost without buying it; the typefaces he chose today (Nature film) are used; phones first.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

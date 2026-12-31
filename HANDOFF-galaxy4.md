@@ -231,6 +231,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - `card-look.html` keeps the old card: `src/card-look/today/` is a frozen copy of the page and its sheet, to be deleted together with the test.
 - The 23 short Unique lines wait for a look by Brian and Kelly.
 - **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
+- **Found, not fixed, worth fixing first:** since rules number 11 `billOf` in `wits.js` reads `B.dream.world`, but the rivals of a game kept before those rules have a `dream` without `world`. Continuing such a game against Tough or Fierce can stop the page (`priceOf` of nothing), and part `cross` of the check stops for the same reason (it plays on from Brian's log of 2026-12-28). Clean-up: drop a `dream` without `world` when a game or a log is taken up again.
 
 ## Fights on the 3D stage (2026-12-30, off by default)
 Brian: "Build it into the game". Switch "How fights look" on the start page and the help page; `?fight3d` or `?fight3d=0` for one visit. Off, nothing of it is loaded.
