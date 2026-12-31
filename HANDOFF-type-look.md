@@ -1,6 +1,6 @@
 # Handoff: the lettering test of the open galaxy (`type-look.html`)
 
-**State, 2026-12-31:** built, checked on laptop and phone, live. Waiting for a look score of each set from Brian and Kelly. Nothing in the game changed.
+**State, 2026-12-31:** built, checked on laptop and phone, live. Brian chose set 2, Nature film (2026-12-30); the treatment over the films is not named yet. Nothing in the game changed.
 
 **What it is.** The game's own page runs in a frame (`type-look-game.html`), walled off from kept games as in the fight look test. `src/type-look/game.js` brings it to a moment and gives the names of the game's two faces to other files, so every word, also on the map, changes at once. The treatments of the lettering over the films are style only, in `src/type-look/data.js`.
 
