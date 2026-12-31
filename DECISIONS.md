@@ -1663,6 +1663,39 @@ In his last four games he held two or three by year 45 and the four rivals two o
 
 **Not yet known:** what stops a rival at each legendary world it does not take (not knowing of it, its guard, the favourite build, saving for another, the way). Nothing is ordered; a session on the rivals' thinking would measure that first.
 
+### "You earn more": his answers on the six cases (2026-12-31, in the design room)
+Brian: "For your 6 cases on the you earn more of X. Prestige being taken in fights being amplified is fine. The reset source should not be a different rule. These should also increase from every source. Increasing comments is fine. We may need to tune them down after this. The long loan is also fine to be increased in this way. Explain what you mean for 0.5 of camps giving food, people and not food. Are you saying beating raiders gives people and not food? If that's the case, let's change it to just give food. Number 6 seems fine."
+
+**How it is read** *(Claude)*: "reset source" is the sets of a resource, "comments" is comets, "0.5" is case 5.
+
+**His calls:**
+1. Prestige taken in a fight is raised for the winner.
+2. The sets of a resource are no different rule: two, four and six of a resource raise everything he gets of it, from every source. (Named to him before he decided: with six of Prestige that is 3.9 times, in fights and at the capital too.)
+3. Comets are raised, and may be tuned down afterwards.
+4. The Long Loan counts everything earned of Energy.
+5. A raiders' camp gives Food and not people. Answered to him: yes, one of the things a camp can hold is people, two and about one more for every thirty years, put straight into the capital (`LOOT.people`, `loot` in `game.js`); no camp and no comet gives Food today.
+6. Two numbers for one fight, and rivals reckoning with the raised amounts: fine.
+
+*(My calls in the order, his to change:)* the loser of a fight loses what he loses today; lines that are narrower on purpose stay (Shining Capital, Metropolis, the traits of planets at home, a Foundry) and so does what Tough and Fierce rivals earn more; no number of the sets, the comets or the technologies is changed, the session measures and proposes; the amount of Food a camp gives is the session's to set.
+
+**Order:** kickoff 58, `prototypes/2026-12-31-open-galaxy-you-earn-more/` in the studio repository. A sitting, about two and a half hours, $0.
+
+### The rivals session is ordered (2026-12-31, in the design room)
+Brian, after the counts above: "Yes, let's kick off that rival session for the thinking."
+
+**Order:** kickoff 59, `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/`. A sitting, about three hours, $0. It measures first why a rival passes a legendary world by, then changes how the rivals of Tough and Fierce think; if the cause is a rule of the game it reports and changes nothing. He set no number to reach *(my call: a change is kept if rivals take legendary worlds sooner and are no weaker as players)*.
+
+### The Heart: its reveal waits for the gate, and a moon does not stay on it (2026-12-31, in the design room)
+Brian: "Let's change the heart to only play the reveal when the gate is opened and you are there, not when you get there and the gate is still closed."
+
+Brian, a minute later: "Small note, when you replace a planet with cynosure, and it has a moon, let's just kick off that moon from cynosure since it does nothing."
+
+**What the game does today** *(Claude, `arrival` in `game.js`)*: a world that takes a planet's place keeps that planet's moon. Cynosure has every element already, so a moon adds nothing there.
+
+*(My calls in the order, his to change:)* the moon goes back to his spare moons, to be put on another planet, and the page says so; a moon cannot be put on Cynosure afterwards; what happens to the reveal when a rival takes the Heart is the session's to decide and report.
+
+**Order:** kickoff 60, `prototypes/2026-12-31-open-galaxy-heart-reveal-and-moon/`. A sitting, about 45 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
