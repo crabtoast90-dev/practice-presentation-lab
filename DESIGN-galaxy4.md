@@ -154,7 +154,7 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 
 ## 7. Planets, rarity and traits
 
-There are **142 worlds**: 86 common, 34 rare, 22 legendary. Each has a name, a kind of place, a look of its own, a home climate and its traits. The same world never appears twice in one game.
+There are **143 worlds**: 86 common, 34 rare, 23 legendary. Each has a name, a kind of place, a look of its own, a home climate and its traits. The same world never appears twice in one game.
 
 | Rarity | Traits | Price before it grows | Health |
 |---|---|---|---|
@@ -509,7 +509,7 @@ The heart of the game's appeal, and the most worked on part.
 - Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
 - **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
 
-There are 220 films, and no two worlds play the same one (Brian, 2026-12-31: "Let's make new clips for all 10 of these cases").
+There are 223 films, and no two worlds play the same one (Brian, 2026-12-31: "Let's make new clips for all 10 of these cases").
 
 ## 24. Screens and controls
 
@@ -533,7 +533,7 @@ There are 220 films, and no two worlds play the same one (Brian, 2026-12-31: "Le
 
 ## 26. Replays: what differs from game to game
 
-- **71 worlds lie on the Standard map** and 76 on the Large one, and five more are where the systems start, out of 142. The browser remembers what you saw in earlier games and puts those worlds last.
+- **71 worlds lie on the Standard map** and 76 on the Large one, and five more are where the systems start, out of 143. The browser remembers what you saw in earlier games and puts those worlds last.
 - On Standard about 4 of the 18 rare and legendary worlds were also in the game before; on Large 24 of 30 (19 of its 20 rare and 5 of its 10 legendary ones), because the library holds only 21 and 15. Large pays for its supply with variety until there are more worlds.
 - A strong computer player wins more often on Large: 79% of 240 games against Tough, 73% of 480 on Standard. Against Fierce it is about the same on both, 58% and 56%, because Fierce has larger bonuses on Large.
 - The whole map is laid out anew, turned by a chance angle, and the five systems are dealt round it.

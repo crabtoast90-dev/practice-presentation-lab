@@ -2175,3 +2175,11 @@ Page `end-look.html`, the game is not touched. What Brian did not say and I deci
 - Endings: no log has a close second place, so the closest finish is one he won; the hardest case is made up from his fourth place of December 30.
 - Sound: today's chord at the end, and under the new ones quiet music the game already has. Nothing bought.
 - To build into the game I would take version 1, with the trails of version 3 in place of its chart.
+
+## Cordelia has her films and is in the game (2026-12-31, rules number 19)
+Brian: "Make Cordelia's films" (up to $2; $1.33 spent). 143 worlds now; the map of every seed is a new one, because the legendary worlds are dealt from a deck with one card more.
+- **The Beating Sea:** the ocean swells into one broad hill of water lit gold from below, sinks, and rises again, with round waves running out.
+- **The Ring of Light:** at night one long wave of glowing gold water rolls nearer over a black sea.
+- **The Mending Shore** (last, eight seconds): a plain of black stone that broke like a bowl and is held together by seams of gold; the light runs through it branch by branch from the shore inland. *(all three pictures my call)*
+- **Done twice:** the first hill of water looked like a glass dome, the first shore like lava, and in the first wave the model had drawn a small space probe.
+- Her sounds are borrowed, like those of the other worlds. *(my call)*
