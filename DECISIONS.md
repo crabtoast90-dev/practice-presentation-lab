@@ -1601,6 +1601,27 @@ It settles the target of 2026-12-25 ("We can shoot for 30x for now"): the second
 
 **The eight played games held against it** *(Claude, from the logs, every year from year 10; a system whose planets are dark counts with its last Strength while lit)*: over 30 in one, 45.5 times in year 90 on 2026-12-27 (rules 2, The Ninefold over The Cael). His game of 2026-12-31: 11.9 at most (year 78, he over The Cael), 5.5 at the end. The four games since Strength is measured by trial fights (rules 6 on): 5.3, 6.9, 5.2 and 11.9 at most. Older logs hold a Strength worked out on paper, so their ratios do not compare well with these. Four games prove little; the nightly file does not count this ratio.
 
+### The Heart's rule becomes +1 count to every set (2026-12-31, in the game logs room)
+Brian, after the game of 2026-12-31 was read: "Also, great clarity on the hearts ability that increases set bonuses. I did not realize it worked that way. I had always wondered exactly how it worked. This seems incredibly powerful. Let's change it to simply say, +1 count to all set bonuses, or however we refer to set bonuses. This will functionally mean that it gives +2 to everything, since it also generates every resource and fights as every type."
+
+**His call:** the rule adds one to the count of every set, in place of lifting every set bonus by a whole step. **Not built:** the logs room changes nothing in the game; it goes to the design room.
+
+**What it changes** *(Claude, from the rules)*. Cynosure itself already counts as one in every set. By how many of your other planets share an element or resource:
+
+| Other planets | Bonus today | Bonus with +1 count |
+|---|---|---|
+| 0 | two | two |
+| 1 | four | **two** |
+| 2 | four | four |
+| 3 | six | **four** |
+| 4 or 5 | six | six |
+
+**On his game of 2026-12-31** *(Claude, both rules played in a scratch copy at rules 15)*: Strength the moment he took it 8,829 instead of 10,528 (3,978 before); in year 88 19,061 instead of 25,791 (4,215 with its ring empty). Prestige a year 357 instead of 398 when taken, 855 either way in year 88. He still beats each rival of year 88 with all six planets lit; the fights take 11 to 14 seconds instead of 8 to 12. His choices are kept as they were, so this does not say how the game would have gone.
+
+**Open, his to say:** whether the other half of the rule stays, that every planet is at home on every ring. He did not mention it.
+
+**To hold beside it:** the Heart's holder won 74% on Standard and 68% on Large on the night of 2026-12-31 (rules 15, computer players), against his target of about 80%. That was still with its speed, which rules 17 took away.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
