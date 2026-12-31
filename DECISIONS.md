@@ -1291,6 +1291,11 @@ Brian: "Yeah, let's do that look test now. For the suspense rule, yes, it holds.
 
 **Calls in the kickoff that are his to change** *(my calls)*: three new sequences beside today's, each with its bet in a line; the same real worlds in each (a common, a rare, two legendary worlds of different elements, and ten commons in a row); the films, the music's bar and the rule that any reveal can be skipped stay; sounds are made in code as today's are, and the session says what bought sound would add and cost without buying it; the typefaces he chose today (Nature film) are used; phones first.
 
+### Show on map only leaves the reveal and centres on the world (2026-12-30, in the design room)
+Brian: "Note, the Show on Map button after Planet Reveal takes you to the planet and then has a button saying no one has been sent there, which then takes you back to the Planet Reveal. All I wanted to do is take you out of the Planet Reveal like if you had clicked Return to Map, but to center the screen on the planet when it does that. Let's fix this now."
+
+**Decided:** Show on map does what leaving the reveal for the map does, and puts the world in the middle of the screen. No button that waits to bring the card back. This replaces the session's own call of 2026-12-29 ("one button 'Back to ...'", "Letting the years run puts the card away"). To be fixed at once: kickoff 49 (KellyNToast1 `prototypes/2026-12-30-open-galaxy-show-on-map/`), a short sitting.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
