@@ -306,3 +306,23 @@ Brian: "Playing on Fierce, I feel like the computer is not contesting me enough 
 - **Price.** In years 5 to 19 a rival cannot pay in 16% of the years. In year 15 the ones it knows cost about 270 and it has 110 and earns 24 a year; in year 30 385, 280 and 74.
 - **Guards.** They stop it in 15% of the years 5 to 19 and in 3 to 4% afterwards. About four of five it knows are still guarded in year 20, and it would lose to about a quarter of those.
 - **What only you get.** Beacons, clues and rumours tell only the player where a legendary world lies.
+
+**Again with "you earn more" in the game** (rules number 26, the rules on the live page; 10 other maps for each column, 80 games; before, now):
+
+| | Standard, automatic | Standard, strong | Large, automatic | Large, strong |
+|---|---|---|---|---|
+| Four rivals together, year 30 | 1.7, 2.7 (0.9) * | 1.5, 1.9 (0.8) | 0.9, 2.1 (0.6) * | 0.9, 2.1 (0.9) * |
+| year 40 | 2.5, 3.6 (0.7) * | 1.9, 2.9 (0.8) * | 1.8, 3.1 (1.0) * | 1.9, 3.1 (0.9) * |
+| year 50 | 2.8, 3.7 (0.9) | 2.5, 3.4 (0.8) * | 2.2, 3.7 (1.2) * | 2.6, 3.7 (1.2) |
+| year 60 | 3.3, 3.8 (1.2) | 2.8, 3.9 (1.2) | 3.6, 4.7 (1.3) | 4.1, 4.6 (0.8) |
+| First player, year 30 | 0.6, 0.6 | 0.8, 0.8 | 0.5, 0.7 | 0.6, 0.5 |
+| year 50 | 1.4, 1.1 | 1.0, 1.0 | 1.6, 1.0 | 1.2, 0.8 |
+| Rivals with none in year 50 | 1.7, 1.2 | 1.8, 1.8 | 2.1, 1.3 * | 2.0, 1.4 |
+| Early ones taken by year 50 | 4.2, 4.8 | 3.5, 4.6 * | 3.8, 4.7 * | 3.8, 4.6 |
+| One the first player knows is still left 5, 10, 15 years later | 90, 87, 76%; now 80, 66, 43% | 89, 84, 84%; now 87, 74, 59% | 94, 89, 78%; now 85, 78, 74% | 96, 93, 80%; now 86, 75, 69% |
+| The first player wins | 20%, 20% | 20%, 20% | 40%, 30% | 20%, 0% |
+| The leader of year 60 wins | 30%, 50% | 20%, 30% | 30%, 10% | 20%, 0% |
+
+- The rivals take about one legendary world more here too.
+- Who wins says little in these 80 games: since "you earn more" the last fights decide a game. The strong first player wins 2 of 20 now, 4 of 20 before; the leader of year 60 wins 23%, before 25%.
+- Strength of a rival in year 50: 617, 459, 619, 572; before 620, 559, 599, 680. Lower in Large with the strong first player by more than chance, not in the 160 games above. The night's run will tell.
