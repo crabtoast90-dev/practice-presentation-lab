@@ -1258,6 +1258,11 @@ Brian: "Note: I'm a little worried with the change to water that we have two sup
 
 **To be watched, nothing changed.** The session of kickoff 47 is asked to report on it *(my call)*: how often a Charge and Water's speed land on the same planet and what that planet then deals; how a system with Light and Water does against every other pair of elements; and whether the two feel like one job or two when played. How they differ on paper *(Claude)*: a Charge goes to the planets beside a Light planet, so it is earned by where planets sit, lasts the whole fight and makes single strikes bigger; Water's speed goes to whichever planet was just healed, usually the outermost, lasts a second or two and makes strikes more frequent. Where both fall on one planet they multiply, which is where to look first.
 
+### The elements: a build of Light and Water must have its uses (2026-12-30, in the design room)
+Brian: "The other factor I'm worried about is whether or not builds combining light and water are just bad, because you have 2 supportive effects and no carry. It's fine if this build is worse than others on average, but it should have use cases where it's good. A good lever here could simply be the default power or might for planets of these types being a bit higher to solve this."
+
+**His rule:** a build of Light and Water may be worse than others on average, but it must have cases where it is good. **His lever, if it is needed:** a somewhat higher basic strike for the planets of these two elements. Where that stands today *(Claude, from `data.js`)*: a Light planet strikes at 75% of the common measure, the lowest of the five, and a Water planet at 100% (Fire 107%, Shadow 106%, Ice 83%). The session of kickoff 47 is asked to measure the build and to use his lever only if it has no good case *(my call)*.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
