@@ -2121,6 +2121,13 @@ Brian, after the grand descent: "Some notes for iteration. We're spending a litt
 - **The picture keeps up with the music on a slow device:** under ten pictures a second it fell behind by up to 0.9 s and a name could come late; now at most 0.17 s, measured in all new sequences' common code. *(my call)*
 - **The earlier tries** (grand, slow, element, descent, rule) stay on the page under "Earlier tries". *(my call)*
 
+### Today with the journey (2026-12-31)
+Brian, after drum roll, swell and hush: "I think these are all worse than today's version. Today's version has great swelling of the music and a good sound effect oomph when it reveals. I'd like to try simply today's version, but having the transition between the locations that we have with the descent, where it zooms out from the planet and then zooms back in on a new location. The music and sound effects can be the same as today."
+- **Kept to the letter:** today's music, sounds, held breath, flash, words and the moment of every landing (19.2 s rare, 26.4 s legendary). A common world is as it was. The check compares all of it with today's, world by world.
+- **New:** where today one film melts into the next, the camera rises out of the place, the planet turns, and it sinks into the next one; to the legendary place through the planet's night. It takes 3.4 s round the beat on which today's film changes. *(my call)*
+- **The words stay up while the camera already leaves**, so there is almost as long to read them as today. *(my call)*
+- **Drum roll, swell and hush** moved to "Earlier tries". *(my call)*
+
 ## The elements reworked, built and measured (kickoff 47, 2026-12-31)
 Brian's words and his rules stand above ("The five elements, Brian's review", "The elements, second round", "The elements, third round"). Built as rules number 14; the numbers and a full report: KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`. **Open for Brian:** a fun score, whether the freeze stays, what to do about Light and Water, and whether Fire four should ramp more.
 

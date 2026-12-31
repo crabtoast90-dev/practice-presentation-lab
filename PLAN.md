@@ -476,7 +476,9 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] The grand descent: the middle pace, music that climbs, light at the landing
 - [x] Brian on the grand descent: the common art a little too long, the way to the rare one a little too fast, the sound effects at the names too much (2026-12-31)
 - [x] Three quieter ways on one timetable: drum roll, swell, hush
-- [ ] Brian and Kelly pick one of the three, sound on, and score its look
+- [x] Brian on drum roll, swell and hush: "all worse than today's version" (2026-12-31)
+- [x] Today's reveal, music and sounds, with the descent's journey between the places
+- [ ] Brian and Kelly score today with the journey, sound on, beside today's
 - [ ] Pictures a second on a real phone (`?debug`), above all the one that is picked
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
 
