@@ -2114,7 +2114,12 @@ Brian's order: where the small gold ring stood beside a revealed world, the map 
 - **At every distance.** A sign is never smaller than 11 points, so it is never left away, also with the whole map in the window and on an upright phone. *(my call)*
 - Each sign stands on a small dark plate, so that its shape reads on any world and any mist. *(my call)*
 - The first time such a sign comes near, the game says once what it means, as it does for the other two marks; the help page and the world's card say it too. *(my call)*
-- Not built, his to decide: buttons for the four resources in the Worlds list, and pressing a resource at the top of the screen to dim every world on the map that does not earn it. *(my suggestion)*
+- Suggested by the session: buttons for the four resources in the Worlds list, and pressing a resource at the top of the screen to dim every world on the map that does not earn it. Brian: "Build both". Both are in, the same day:
+  - The Worlds list has four resource buttons beside the elements; what is pressed counts together (Science and Ice).
+  - A press on a resource at the top dims the revealed free worlds that do not earn it, to a fifth. A second press, Escape or the cross in the bar ends it. The years do not stop. *(my call)*
+  - The bar that opens with it says how many of the free worlds fit, and adds a second resource or an element. *(my call)*
+  - That press used to open the page about the resource; the page is now behind Details in the bar, and a mouse resting on the resource still shows where it comes from. While a new technology waits, a press on Science chooses the technology, as before. *(my call)*
+  - Lights nobody has revealed stay bright, because what they earn is not known. Systems, raiders and other places stay bright too. *(my call)*
 - No rule changed, the number of the rules stays.
 
 ## One kind of probe, Cynosure without its speed, comets for systems, clues within 70%, words that say what is raised (kickoff 51, 2026-12-31, rules number 17)
