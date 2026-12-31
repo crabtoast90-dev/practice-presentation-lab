@@ -1,6 +1,6 @@
 // What a system earns in a year and how it fights. No picture in here. Everything adds up in one list, so the page can always say why a number is what it is.
 // A system: { side, rings: [planet or null] x 6, hub: { pop, food }, tech: [ids], call: { k, lv } or null }. A planet: { id, b: building or null, great, moon, pop, food, took, hp, armour, burn, charge, over, dark, lap, n: strikes made in this fight, fast: how much faster than usual it turns just now }.
-import { FIRE, ICE, LIFT, NEW, OLD, SHADOW, WATER } from './elements.js';
+import { FIRE, ICE, LIFT, LIGHT, NEW, OLD, SHADOW, WATER } from './elements.js';
 import { CALLINGS, SIX, RINGS, HOME, KINDS, RES, BURN, ARMOUR, MEND, CHARGE, ECHO, worksOf, ADDS, BUILD, HULL, FIGHT, POP, HUB, hubOf, decade, TWO, ONES, PILE } from './data.js';
 import { byId } from './worlds.js';
 import { techBy } from './tech.js';
@@ -87,13 +87,13 @@ const hurt = (sys, x, n, thru, out, tiny) => { // damage to one planet: armour f
   const p = x.p; let stop = 0; if (!thru && p.armour > 0) { stop = Math.min(p.armour, n); p.armour -= stop; n -= stop; } const lost = Math.min(n, p.hp); p.hp -= lost; const dead = p.hp <= .01 && !p.dark;
   if (dead) { p.hp = 0; p.dark = 99; p.armour = 0; p.charge = 0; p.over = 0; sys.dirty = true; if (p.ice) p.ice = 0; if (p.quick) p.quick = null; } if ((lost || stop) && (!tiny || dead)) out?.push({ side: sys.side, r: x.r, id: p.id, lost, stop, dead, burn: !!thru }); return dead;
 };
-export const echoOf = (I) => (NEW.shadow ? (I.rule.deep ? SHADOW.full : I.sets.shadow > 2 ? SHADOW.six : I.sets.shadow > 1 ? SHADOW.four : SHADOW.bounce) : I.rule.deep ? 1 : ECHO) * (1 + (I.T.echo ?? 0)), chargeOf = (I) => (I.sets.light > 1 ? 3 : CHARGE) * (1 + (I.T.charge ?? 0)); // how strong an echoed and a charged strike is
+export const echoOf = (I) => (NEW.shadow ? (I.rule.deep ? SHADOW.full : I.sets.shadow > 2 ? SHADOW.six : I.sets.shadow > 1 ? SHADOW.four : I.sets.shadow ? SHADOW.pair : SHADOW.bounce) : I.rule.deep ? 1 : ECHO) * (1 + (I.T.echo ?? 0)), chargeOf = (I) => (I.sets.light > 1 ? (NEW.light ? LIGHT.four : 3) : CHARGE) * (1 + (I.T.charge ?? 0)); // how strong an echoed and a charged strike is
 export const pileOf = (I) => (I.sets.light > 2 && PILE.most ? PILE.most : 1); // how many Charges a planet can hold
-export const pushOf = (I, n) => { const m = 1 + (I.T.charge ?? 0), one = chargeOf(I) / m; return (one + (one - 1) * (n - 1) * PILE.each) * m; }; // how strong a strike with n Charges is
-export const reachOf = (I) => (I.sets.shadow > 2 ? 5 : NEW.shadow ? (I.sets.shadow ? SHADOW.two : SHADOW.reach) + (I.rule.deep ? 1 : 0) : 1 + (I.sets.shadow > 1 ? 1 : 0) + (I.rule.deep ? 1 : 0)); // how many planets further in an Echo reaches; by the new rules, how many enemy planets behind the one it hits a Shadow strike bounces on to
+export const pushOf = (I, n) => { const m = 1 + (I.T.charge ?? 0), one = chargeOf(I) / m; return (one + (one - 1) * (n - 1) * (NEW.light ? LIGHT.each : PILE.each)) * m; }; // how strong a strike with n Charges is
+export const reachOf = (I) => (I.sets.shadow > 2 ? 5 : NEW.shadow ? (I.sets.shadow > 1 ? SHADOW.more : I.sets.shadow ? SHADOW.two : SHADOW.reach) + (I.rule.deep ? 1 : 0) : 1 + (I.sets.shadow > 1 ? 1 : 0) + (I.rule.deep ? 1 : 0)); // how many planets further in an Echo reaches; by the new rules, how many enemy planets behind the one it hits a Shadow strike bounces on to
 // The new rules of 2026-12-30, each used only where its element plays by them (elements.js).
-export const burnOf = (I, x) => (NEW.heat ? FIRE.leave * (I.sets.heat > 1 ? 1 + FIRE.four : 1) : BURN.leave * (x.k.includes('heat') ? 1 : .6)) * (1 + (x.w.war.burn ?? 0) + (I.sets.heat ? TWO.el : 0)) * (1 + (I.T.burn ?? 0)); // the share of a hit that stays as Burn
-export const passOf = (I) => (I.sets.heat > 2 ? FIRE.six : FIRE.pass) + (I.T.flash ?? 0); // the share of its Burn that goes on when a planet goes dark
+export const burnOf = (I, x) => (NEW.heat ? FIRE.leave : BURN.leave * (x.k.includes('heat') ? 1 : .6)) * (1 + (x.w.war.burn ?? 0) + (I.sets.heat ? TWO.el : 0)) * (1 + (I.T.burn ?? 0)); // the share of a hit that stays as Burn
+export const passOf = (I) => (I.sets.heat > 2 ? FIRE.six : I.sets.heat > 1 ? FIRE.four : FIRE.pass) + (I.T.flash ?? 0); // the share of its Burn that goes on when a planet goes dark
 export const everyOf = (I) => ICE.every - (I.T.crack ?? 0), shatterOf = (I) => (I.sets.cold > 1 ? ICE.four : ICE.hit); // which Ice strike shatters, and how many times as hard it is
 export const mendOf = (I, x) => (NEW.water ? WATER.put : MEND.put) * (1 + (x.w.war.mend ?? 0) + (I.sets.water ? TWO.el : 0) + (NEW.water && I.sets.water > 2 ? WATER.more : 0)) * (1 + (I.T.mend ?? 0)); // mending for each point of strike
 const many = (n) => (1 - WATER.next ** n) / (1 - WATER.next); // the first counts whole, each further one half as much as the one before it
