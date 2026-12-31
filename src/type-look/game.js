@@ -6,7 +6,7 @@ const T = window.__type = { ready: false, set: null, treat: null, at: null, over
 
 // The game's own links to the two faces go, and the same two names are given to the faces of the chosen set, so everything the game draws, on the map too, comes in them.
 for (const s of document.styleSheets) { try { for (let i = s.cssRules.length - 1; i >= 0; i--) if (/fonts\.googleapis/.test(s.cssRules[i].href ?? '')) s.deleteRule(i); } catch { /* a sheet of another address */ } }
-const NAMES = []; { const walk = (rules) => { for (const r of rules) { if (r.style && /Marcellus/.test(r.style.fontFamily)) NAMES.push({ s: r.style, w: r.style.fontWeight }); if (r.cssRules) walk(r.cssRules); } }; for (const s of document.styleSheets) try { walk(s.cssRules); } catch { /* the same */ } }
+const NAMES = []; { const walk = (rules) => { for (const r of rules) { if (r.style && /var\(--names/.test(r.style.cssText)) NAMES.push({ s: r.style, w: '400' }); if (r.cssRules) walk(r.cssRules); } }; for (const s of document.styleSheets) try { walk(s.cssRules); } catch { /* the same */ } }
 const faces = document.head.appendChild(document.createElement('style')), film = document.head.appendChild(document.createElement('style')), pic = document.head.appendChild(document.createElement('style'));
 const face = (family, file, w, scale) => `@font-face { font-family: ${family}; src: url(./type-look/fonts/${file}.woff2) format('woff2'); font-weight: ${w}; size-adjust: ${Math.round(scale * 1000) / 10}%; font-display: block; }`;
 T.sets = async (id) => {

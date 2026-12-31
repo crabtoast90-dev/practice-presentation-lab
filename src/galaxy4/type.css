@@ -1,0 +1,28 @@
+/* The game's lettering (Brian, 2026-12-30: "Let's go with nature film here", "We can do lit by the world as well"). Linked by galaxy-4.html alone: the look tests that run this game in a frame keep the lettering they were scored with.
+   Names in Newsreader, everything else in Source Sans 3, both made by tools/galaxy4/fonts.py. size-adjust makes them look as large as the old pair, so no box had to change. The figures of both are evenly wide by themselves. It brings in the look itself first, so that what stands here always comes last. */
+@import '../planets/base.css';
+@import './style.css';
+@font-face { font-family: 'Open Galaxy Names'; src: url('/galaxy4/fonts/names.woff2') format('woff2'); font-weight: 500 600; size-adjust: 110%; font-display: swap; }
+@font-face { font-family: 'Open Galaxy Text'; src: url('/galaxy4/fonts/text.woff2') format('woff2'); font-weight: 400 800; size-adjust: 107%; font-display: swap; }
+:root { --names: 'Open Galaxy Names'; --nw: 500; --text: 'Open Galaxy Text'; --edge: 0 0 1px #02030a, 0 0 2px #02030a, 0 1px 2px #02030ab0; }
+h1, h2, h3, #type, #stamp b, .trait b, .dot b, #nm, #year b, .side .who, #crown.hunt p, .moons3 b, .final3 b, .techs b, .firsts .top b, .podium em, .podium strong, .tallies b, #onward b, #plate header i, #plate h2, #plate h3, #pop .t.one .tn > b:not(.tt) { letter-spacing: -.012em; }
+
+/* Over the films, "Clean edge": no smudge and no wide shadows. While words are up the film darkens evenly downwards, and every letter has a thin sharp edge. */
+#stamp::after, #stamp.star::before { display: none; }
+#film::after { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; pointer-events: none; background: linear-gradient(0deg, #04050ce0 0, #04050cc0 22%, #04050c78 42%, #04050c00 64%); }
+#reveal:has(#stamp.in) #film::after { opacity: 1; }
+#stamp, #title, #stamp :is(b, em, span, strong, small, .what, .rib), #type, #onward, body[data-rarity] #onward b { text-shadow: var(--edge); }
+#stamp b, #onward b { font-weight: 600; font-synthesis: none; }
+#stamp .rib, #stamp[data-r] .rib { background: none; padding: 0; border-radius: 0; font-size: clamp(15px, 1.35vw, 20px); margin-bottom: 14px; }
+#stamp[data-r='rare'] .rib { color: var(--rare); } #stamp[data-r='legendary'] .rib { color: var(--legend); }
+#stamp .what, #stamp .what .rule { font-weight: 500; color: var(--ink) !important; } #stamp .what .kw { font-weight: 700; }
+#stamp.in b { animation: landed .28s cubic-bezier(.2, .8, .3, 1); } @keyframes landed { from { opacity: 0; translate: 0 14px; } }
+
+/* "Lit by the world", for legendary worlds alone: the name of the Unique, and the answer "Legendary world". Never before the page itself tells: until then only the Unique's own label gives it away. */
+#stamp[data-r='legendary'] b, body[data-rarity='legendary'] #onward b { color: transparent; text-shadow: none; background: linear-gradient(100deg, #fff0 42%, #ffffff 50%, #fff0 58%) -60% 0 / 260% 100% no-repeat, linear-gradient(180deg, #fffdf6 24%, color-mix(in srgb, var(--legend) 78%, #fff) 62%, var(--legend) 92%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 1px #02030a) drop-shadow(0 1px 1px #02030acc) drop-shadow(0 0 26px color-mix(in srgb, var(--legend) 42%, transparent)); }
+#stamp[data-r='legendary'] b { padding: .16em .1em .14em; margin: -.16em -.1em -.14em; }
+body[data-rarity='legendary'] #onward b { width: fit-content; margin: 0 auto; padding: .1em; }
+#stamp[data-r='legendary'].in b { animation: landed .3s cubic-bezier(.2, .8, .3, 1), gleam 1.5s .25s cubic-bezier(.4, 0, .3, 1) backwards; } @keyframes gleam { from { background-position: 130% 0, 0 0; } }
+
+@media (max-aspect-ratio: 1/1) { #film::after { background: linear-gradient(0deg, #04050c 0, #04050ce0 34%, #04050c96 50%, #04050c00 66%); } }
+@media (prefers-reduced-motion: reduce) { #stamp.in b, #stamp[data-r='legendary'].in b { animation: none; } }

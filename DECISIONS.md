@@ -1562,7 +1562,9 @@ Page `card-look.html`. Question: can a world's card answer "what is it", "should
 
 ## Lettering test (Brian's kickoff, 2026-12-30)
 Page `type-look.html`. Question: which typefaces, and which treatment of the lettering over the films, should the open galaxy ship with?
-- **Chosen by Brian, 2026-12-30: set 2, Nature film (Newsreader with Source Sans 3).** "Let's go with nature film here." No number given. He did not name a treatment for the lettering over the films; the session's pick for that is B, Clean edge. Not yet in the game. Kelly has not been heard.
+- **Chosen by Brian, 2026-12-30: set 2, Nature film (Newsreader with Source Sans 3).** "Let's go with nature film here." No number given. Kelly has not been heard.
+- **Brian, 2026-12-30, on the lettering over the films:** "We can do lit by the world as well." Asked just before whether Nature film should go into the game with Clean edge. Built: Clean edge on every reveal, Lit by the world on the name of a Unique and on the answer "Legendary world" only *(my call on where)*; the page does not give a legendary world away earlier than before.
+- In the game since then (`src/galaxy4/type.css`): bold is real bold, figures are evenly wide, the zero is no O, the apostrophe is curly (drawn so by the font file, no word was changed), and nothing is asked of Google any more. The film darkens only while words are up *(my call)*. The look tests that run the game in a frame, and the planet library, keep the old lettering *(my call)*. Rules number 10 stays.
 - Six sets on the game's own screens: 1 Marcellus with Figtree (today), 2 Newsreader with Source Sans 3, 3 Jost alone, 4 Chakra Petch with IBM Plex Sans, 5 Cinzel with Nunito Sans, 6 Unbounded with Onest. All SIL Open Font License 1.1. *(my call)*
 - Over the films: A today, B Clean edge (no smudge, the film darkens evenly downwards, a thin sharp edge, a heavier name, the rule in white), C Title card (the whole film steps back, a larger name), D Lit by the world (B, with the name shaded into the colour of its rarity). *(my call)*
 - **Pick of this session: set 2 with B; D for legendary worlds only, if liked.** *(my call, theirs to decide)*
