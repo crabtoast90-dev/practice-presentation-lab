@@ -5,7 +5,7 @@ import { TECHS } from '../../src/galaxy4/tech.js';
 import { FIRE, ICE, LIGHT, SHADOW, WATER } from '../../src/galaxy4/elements.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
-const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBES, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HULL, TECH, TRAVEL, PROBE, HINT, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
@@ -95,8 +95,8 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 
 | Year | What happens |
 |---|---|
-| Before the start | Choose how hard the rivals are, one of three kinds of probe, and the first of your planets out of three common worlds of different elements and resources |
-| 0 | One planet, one person in it and one in the capital, ${PRICE.start} Energy, ${TRAVEL.probes} probes (three with Pathfinders). You see everything within two jumps |
+| Before the start | Choose how hard the rivals are, and the first of your planets out of three common worlds of different elements and resources |
+| 0 | One planet, one person in it and one in the capital, ${PRICE.start} Energy, ${PROBE.yours} probes that explore by themselves. You see everything within two jumps |
 | 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
 | ${RAID.from}, then every ${RAID.every} years | One band of raiders leaves a camp in each sector (these times are Standard's; Large in section 15) |
 | ${COMET.from} on | Comets, a new one every ${COMET.every} years |
@@ -174,7 +174,7 @@ ${['all', 'quick', 'whirl', 'grow', 'grudge', 'surge', 'rage'].map((k) => `- **$
 
 **Traits that change during a fight** (about one world in six, so that a fight can turn) are Growth, Frenzy, Revenge and Rally.
 
-**Unique traits** each belong to one legendary world and change a rule: a planet that comes back in every fight, all planets counting as neighbours, Burn that never fades, births that pay. The Heart has two.
+**Unique traits** each belong to one legendary world and change a rule: a planet that comes back in every fight, all planets counting as neighbours, Burn that never fades, births that pay. The Heart had a second, faster travel, until Brian took it out on 2026-12-31: "Let's remove the warp drive move speed aspect of the unique."
 
 **When a seventh world arrives** it takes the place of one you choose. It inherits that planet's building, its moon and its people if there were more. The old planet stays behind on the map with nothing on it, and anybody can take it.
 
@@ -280,21 +280,16 @@ ${row('Empty places', per - 1 - S.common - S.rare - 2 - MAP.camps - MAP.moons - 
 
 - **What you see:** places within ${TRAVEL.see} jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides ${DUST.reduce((a, d) => a + (d.common ?? 0) + (d.rare ?? 0) + (d.hidden ?? 0), 0)} worlds of each sector until year ${DUST.map((d) => d.year).join(', ')}, never the two beside a home. The map says when a cloud clears.
-- **Comets,** on Standard, come from year ${COMET.from} on, one every ${COMET.every} years, at most ${COMET.most} at a time, and stay ${COMET.life} years. The first probe or system to get there takes what they carry: Energy (${up(COMET.gives.energy)}), Science (${up(COMET.gives.science)}) or Prestige (${up(COMET.gives.prestige)}).
-- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- **Comets,** on Standard, come from year ${COMET.from} on, one every ${COMET.every} years, at most ${COMET.most} at a time, and stay ${COMET.life} years. Only systems catch them, by passing (Brian, 2026-12-31: "comets can only be picked up by your system and are highly valuable"). The first one there takes: Energy (${up(COMET.gives.energy)}), Science (${up(COMET.gives.science)}) or Prestige (${up(COMET.gives.prestige)}).
+- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons, which speak of the nearest legendary world still open. No clue is about a world further from your home than ${pc(HINT.far)} of the way across the map (Brian, 2026-12-31). No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
 ## 16. Probes
 
-Probes are fast, free and cannot be lost. They look; they take nothing and never fight. You choose their kind once, before the game.
-
-${head('Kind', 'What it is', 'In detail')}
-${Object.values(PROBES).map((p) => row(`**${p.name}**`, p.line, p.more)).join('\n')}
+Probes are fast, free and cannot be lost. They look; they take nothing, catch no comets and never fight. Everybody has ${PROBE.yours}, and they choose their own way: to the unknown world they reach soonest, or to where most is still dark. Until 2026-12-31 there were three kinds to choose from, two of them steered by hand (Brian: "Let's remove the other 2 modes right now and only have auto probes with 2 probes instead of 3.").
 
 - A probe flies ${TRAVEL.probe} units a year, your system ${TRAVEL.speed}. The map is ${MAP.size * 2} units across.
-- Prospectors get ${up(PROBES.mine.pay)} Energy for each world a probe reveals.
-- Pathfinders cannot be ordered about. That is the price for a third probe and no work.
-- The other kinds take orders from the map, several in a row if you like, and fly as near as they can to a spot in the dark.
+- Nobody can order them about.
 
 ## 17. Travel and chasing
 
@@ -424,7 +419,7 @@ There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} film
 
 ## 24. Screens and controls
 
-**The map** fills the screen. **Top:** the year and four speed buttons, the four resources with stock and yearly output, the four rivals with their Prestige, and buttons for finding your system, the log, help and sound. **Bottom:** your six rings as a board, with planets, people, buildings, moons, yearly output, Strike and Health, lines showing who helps whom, the set counters, the capital, Strength and Health. **Above the board:** your probes, your system and Go on.
+**The map** fills the screen. **Top:** the year and four speed buttons, the four resources with stock and yearly output, the four rivals with their Prestige, and buttons for finding your system, the log, help and sound. **Bottom:** your six rings as a board, with planets, people, buildings, moons, yearly output, Strike and Health, lines showing who helps whom, the set counters, the capital, Strength and Health. **Above the board:** your probes (a press shows one of them), your system and Go on.
 
 - **A place on the map** opens a card that says what it is, what a probe could do there and what your system could do, with the years it takes and, for a world, the Energy you will have on arrival. On the map a white arrowhead marks what a probe can do and a gold star what needs your system.
 - **A planet of yours, or of a rival,** opens the same card as a world on the map. Without scrolling it shows the name and rarity, its Unique in gold, what it earns, how it fights, and the one thing to do now (fly there, capture, build, chase). Below: buildings, Food, moon, home rings, people, and what each number is made of. Its picture plays its reveal.
@@ -432,7 +427,7 @@ There are ${new Set(WORLDS.flatMap((w) => w.clips.map((c) => c.src))).size} film
 - **Capturing** puts the new world in your hand: choose a ring, see the change, confirm.
 - **The log** keeps everything that happened with its amounts, and a press takes you to the place.
 - **Tips** come one at a time, the first time each thing matters, beside the thing itself.
-- **Keys:** Space stops and starts, F changes the speed, 1 to 3 pick up a probe or your system, Shift queues, L opens the log, Escape puts things down. A right click sends the system.
+- **Keys:** Space stops and starts, F changes the speed, 1 and 2 show a probe, 3 picks up your system, Shift queues, L opens the log, Escape puts things down. A right click sends the system.
 - **On a phone:** taps and drags do everything; the board fits the width, set counters have a row of their own, and long panels scroll.
 
 **The ending:** who won and by how much, a podium, a graph of everybody's Prestige with up to six numbered turning points, where your own Prestige came from, your final system, your greatest finds and a few totals.

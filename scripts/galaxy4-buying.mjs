@@ -1,6 +1,6 @@
 // What prices, buildings, Food and the Heart do to whole games of the fourth open galaxy: the same maps, played by the computer under two or more sets of numbers (Brian, 2026-12-30: the pace of buying has to stay what it was).
 //   node scripts/galaxy4-buying.mjs --out=folder --states=was,now [--n=100] [--from=1] [--sizes=standard,large] [--foes=fierce] [--off] [--w=4] [--table]
-// states: was = the rules of 2026-12-29, hub = the same with today's base income of the capital, now = the game as it is, or name=PATH:number+PATH:number (numbers of data.js; HEART:.8 scales what Cynosure earns, STORM:0 takes its speed away).
+// states: was = the rules of 2026-12-29, hub = the same with today's base income of the capital, now = the game as it is, or name=PATH:number+PATH:number (numbers of data.js; HEART:.8 scales what Cynosure earns).
 // off: every game in which somebody takes the Heart is played a second time, the same to that moment, and there the Heart vanishes: its taker has its old planet and its Energy back. How often the taker still wins says how much of its wins it brought along.
 // deals: on each map the same game six times over, the first player dealt another calling of the capital each time (the fair test of the callings; own files, -deal).
 // Every game is one line in <out>/<size>-<state>.jsonl; what is there is not played again. --table only counts. Six games a minute and core.
@@ -9,9 +9,8 @@ const arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k
 export const PAID = 'PRICE.climb:0+SITE.on:0+SITE.lost:0+TWO.fold:.16', WAS = PAID + '+HUB.energy:4+HUB.food:3+HUB.science:2.5+HUB.prestige:2+HUB.more:0', YEARS = [15, 30, 45, 60, 75];
 const stateOf = (s) => { const [name, ...r] = s.split('='); return { name, set: name === 'was' && !r.length ? WAS : name === 'hub' && !r.length ? PAID : r.join('=') }; };
 if (!isMainThread && workerData?.buying) {
-  const D = await import('../src/galaxy4/data.js'), { byId, HEART } = await import('../src/galaxy4/worlds.js'), W = workerData.set ? workerData.set.split('+') : []; let storm = 1;
-  for (const q of W) { const i = q.lastIndexOf(':'), k = q.slice(0, i), v = +q.slice(i + 1), path = k.split('.'); if (k === 'HEART') { for (const r in byId[HEART].eco.earn) byId[HEART].eco.earn[r] *= v; continue; } if (k === 'STORM') { storm = v; continue; } let o = D; while (path.length > 1) o = o[path.shift()]; if (!(path[0] in o)) throw new Error('no such number: ' + k); o[path[0]] = v; }
-  if (!storm) byId[HEART].rules = byId[HEART].rules.filter((r) => r !== 'storm');
+  const D = await import('../src/galaxy4/data.js'), { byId, HEART } = await import('../src/galaxy4/worlds.js'), W = workerData.set ? workerData.set.split('+') : [];
+  for (const q of W) { const i = q.lastIndexOf(':'), k = q.slice(0, i), v = +q.slice(i + 1), path = k.split('.'); if (k === 'HEART') { for (const r in byId[HEART].eco.earn) byId[HEART].eco.earn[r] *= v; continue; } let o = D; while (path.length > 1) o = o[path.shift()]; if (!(path[0] in o)) throw new Error('no such number: ' + k); o[path[0]] = v; }
   const R = await import('../src/galaxy4/game.js'), C = await import('../src/galaxy4/core.js'), B = await import('../src/galaxy4/brain.js'), { record, earns, holds, levels } = await import('./galaxy4-record.mjs'), EL = Object.keys(D.KINDS), RS = Object.keys(D.RES), rar = (id) => byId[id].rarity;
   const play = ({ seed, size, foes, off, deal }) => {
     const el = EL.map((_, i) => EL[(i + seed) % 5]), rs = RS.map((_, i) => RS[(i + seed * 3 + Math.floor(seed / 5)) % 4]), builds = [0, 1, 2, 3, 4].map((i) => ({ el: el[i * 2 % 5], res: rs[i % 4] })), G = R.newGame({ seed: seed * 13 + 1, size, fair: foes === 'equal', foes: foes === 'equal' ? 'even' : foes, auto: true, builds, keen: Array(5).fill(true) }), br = G.sys.map((s) => B.makeBrain(s.side, { rules: B.wits(foes === 'equal' ? '' : foes) })), each = (f) => G.sys.map(f), rec = record(G, { size, foes, map: seed, kind: 'std' });

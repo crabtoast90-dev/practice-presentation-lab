@@ -1,5 +1,15 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Probes, the Heart, comets, clues and words (kickoff 51, 2026-12-31, rules number 17)
+Built and measured; waiting for a game by Brian (fun score). Words `DECISIONS.md` ("One kind of probe, Cynosure without its speed..."), numbers, every changed word and opinions KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-cynosure-comets-words/REPORT.md`.
+- **Where:** `PROBE`, `COMET`, `HINT`, `ONES.rush` (the Heart's speed, 0) and `WITS.comet` in `data.js`; what a comet gives `cometGives`, how far a clue may point `inReach`, `spanOf`, `fromHome` in `game.js`; how much rivals want a comet `comet` in `brain.js` (used by `wits.js` too).
+- **Put back:** the numbers of the older game stand as `BEFORE` in `scripts/galaxy4-probes.mjs`. The switches bring the rules back, not the page: choosing and steering probes is gone from it.
+- **Proof that nothing else changed:** `scripts/galaxy4-same.mjs` with those numbers against main at rules 15, all the same on Standard. On Large the old copy needs today's two numbers of Cynosure in its `ladder.js` ("rule storm" 0, "rule prism" -0.06): it lost a trait, so the quick estimate of its Strength moved by one hundredth or so, and one game in eight turned on it.
+- **Checks:** `--part=probes` (`scripts/galaxy4-changes.mjs`; `--at=<another copy>` fails on the older game in every line that the change touches). It also reads every line of the game for "more" of a resource without saying whose, and for help to other planets without saying what is raised: new worlds and technologies have to follow.
+- **Measuring:** `scripts/galaxy4-probes.mjs` plays the same maps under several sets of numbers; `--states='eager:20;8;3'` puts rivals who want comets more and less into the same game; `--hints=300` looks where clues can point.
+- **Cynosure's reveal** has three landings now, and `heart-e3.mp3` is the ending of its music for that; `heart-e4.mp3` stays, unused.
+- **The balance tool** writes the worth of things also from a run cut to plain games: `--quick --kinds=std`.
+
 ## Ten films of their own (kickoff 54, 2026-12-31)
 No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.md`, "Ten films of their own".
 - **Where:** `FILM` in `worlds.js` (file, sound, trait as written there): `cynosure-1` to `-4`, `vigil-1`, `threshold-1`, `kiln-1`, `sunder-1`, `cindral-1`, `lumen-1` in planet-clips, each with its still and its narrow copy (Kiln's is cut further right, in `clips-tall.sh`). `two-light`, `two-gate`, `two-chain`, `two-split`, `two-ash`, `two-lamp`, `light-2`, `gate-2` are no longer played here, but by the older pages: never delete them.
@@ -24,7 +34,7 @@ Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, 
 - **The two fight look tests and `fight-look-today.html`** always play the old elements. `fight-legends.html` plays the new ones; its fights were chosen anew.
 - **Checks:** `--part=elements` plays each new thing in the rules, on the map and on the 3D stage, and fails if one does not happen. In `meet` the limit for trips wrongly said to have no safe way round stands at 6 in 10 until that old fault is mended (next line). Strong raiders: the check's weak system is weaker now.
 - **Found, not mended:** "There is no safe way round" is wrong in about 4 of 10 cases, before the rework as well (25 of 62 trips in 16 games).
-- **Second round (2026-12-31, rules number 17, words in `DECISIONS.md`, "The elements retuned, and Cordelia"):** four Fire passes on 75% of the Burn; Brittle Cold makes every third strike shatter; two Shadow reach two planets at 75%, four reach four; charged strikes hit 2.5 times as hard with four Light, 2.5, 3 and 3.5 times with one, two and three Charges with six. Light has its own switch now (`?elements=old:light`), so `old` alone puts back five.
+- **Second round (2026-12-31, rules number 18, words in `DECISIONS.md`, "The elements retuned, and Cordelia"):** four Fire passes on 75% of the Burn; Brittle Cold makes every third strike shatter; two Shadow reach two planets at 75%, four reach four; charged strikes hit 2.5 times as hard with four Light, 2.5, 3 and 3.5 times with one, two and three Charges with six. Light has its own switch now (`?elements=old:light`), so `old` alone puts back five.
 - **Cordelia** (legendary, Water and Light, "Every planet you mend is also charged", rule `pulse`) is finished but for her films and marked `soon` in `hybrids-5.js`, so no game deals her; `galaxy-4.html?soon` puts her into the first places of the draw with borrowed films. Her three shots are written in `tools/galaxy4/shots-7.py`, about $1, at most $2, and wait for Brian's yes. Then: clips and stills into planet-clips (with `tall/`), sounds in `OWN` in place of her line in `FILM` (`worlds.js`), take the mark away, raise the rules' number, `content.mjs`, `scripts/galaxy4-new.mjs`, whole games with her in.
 - **Comparing sets:** `scripts/galaxy4-elements.mjs sets` (how many times the Strength) tells changes of a set apart in 20 seconds; whole games need thousands for a six.
 - **Open for Brian:** Cordelia's films, whether the freeze stays, Water (he wants to play with it first).
@@ -38,9 +48,9 @@ Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, 
 Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and Brian's, adds 30 worlds and lets the start move. Their words and every call: `DECISIONS.md`, "The open galaxy, fourth version". `galaxy-3.html` and `src/galaxy3/` are scored and stay as they are. Spent $19.12 of $20, then $6.17 for 22 clips he asked for; no more paid calls.
 
 ## Where things are
-- As in version three (`HANDOFF-galaxy3.md`), in `src/galaxy4/`. New in `data.js`: `PROBES`, `CALLINGS`, `SIX`, `ONES`, `LOOT`. New worlds `hybrids-4.js` with traits in `worlds.js`.
+- As in version three (`HANDOFF-galaxy3.md`), in `src/galaxy4/`. New in `data.js`: `PROBE`, `CALLINGS`, `SIX`, `ONES`, `LOOT`. New worlds `hybrids-4.js` with traits in `worlds.js`.
 - `map.js` turns the map, deals the five sides and puts worlds seen in earlier games last (`stale`; the page keeps the list in the browser as `galaxy4.seen`).
-- `main.js`: `take(who)` holds a probe or the system, `watch` replays a reveal, `fitTitle` shrinks the lettering of a world with four traits on small screens, a watchdog ends a fight nobody saw end.
+- `main.js`: `take(who)` holds the system (probes take no orders since 2026-12-31), `watch` replays a reveal, `fitTitle` shrinks the lettering of a world with four traits on small screens, a watchdog ends a fight nobody saw end.
 - The masters of clips, stills and globes are not in the repository. The web copies are.
 
 ## State (newest last)
@@ -210,7 +220,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - **What a world adds** stands beside the world on a wide window, above the button, for every rarity; upright it is one press away, under For you (Two sides, Brian, 2026-12-31).
   - **The last clip** goes round on every world: `loopMake` when the last trait lands, `loopOn` when the card comes. The globe is therefore seen only on the way in.
   - **Show on map** (as of 2026-12-30, kickoff 49): `showMap` in `main.js` sets the view on the world and then calls `toMap`, the same way out as "Back to the map". Nothing waits: there is no card to bring back and nothing to put away before the years run. The ring is `rings.here`, for `RINGS_FOR` seconds. The check compares the page after it with the page after "Back" in four cases (new world, watched again from the map, one of yours, a rival's) and fails if any button starting with "Back" is there.
-  - **The small marks:** `view.signs` says which mark stands where, `SIGN` holds the words. The mark on a found legendary world: `found()` in `view.js`.
+  - **The small marks:** `view.signs` says which mark stands where, `SIGN` holds the words. Since kickoff 53 (2026-12-31) a revealed world has no small gold ring but the signs of what it earns: `earnAt` says where and how large (never under 11 points, so it is never left away), `earns` paints them. They are painted last on the kept picture, over the worlds beside them, and put into `names` so that a green mark keeps clear. One sign stands lower right, a second above it, Cynosure's four two by two. The plate in the explanations is the class `signplate`; `res` and `earn` are taken by other things. The mark on a found legendary world: `found()` in `view.js`.
   - **The planet's ring:** worlds with `softRing` (set in `reveal.js` alone) use `RING_SOFT` in `src/planets/glsl.js`; the scored planet pages do not.
   - **Hiss:** `HUSH` in `reveal.js` turns two ambiences down.
 

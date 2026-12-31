@@ -78,8 +78,8 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 
 | Year | What happens |
 |---|---|
-| Before the start | Choose how hard the rivals are, one of three kinds of probe, and the first of your planets out of three common worlds of different elements and resources |
-| 0 | One planet, one person in it and one in the capital, 36 Energy, 2 probes (three with Pathfinders). You see everything within two jumps |
+| Before the start | Choose how hard the rivals are, and the first of your planets out of three common worlds of different elements and resources |
+| 0 | One planet, one person in it and one in the capital, 36 Energy, 2 probes that explore by themselves. You see everything within two jumps |
 | 2, 16, 30 | A rumour of a legendary world, if one is left that you know nothing of |
 | 4, then every 6 years | One band of raiders leaves a camp in each sector (these times are Standard's; Large in section 15) |
 | 9 on | Comets, a new one every 1.7 years |
@@ -106,7 +106,7 @@ The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, G
 | Resource | What it does | How it is used |
 |---|---|---|
 | **Energy** | Energy buys planets and buildings. | Piles up; you spend it |
-| **Food** | Food grows the population of your planets and your capital. Each person adds 10% to everything that place does. | Shared out at once; it never piles up |
+| **Food** | Food grows the population of your planets and your capital. Each person adds 10% to what their planet earns, its Strike and its Health. | Shared out at once; it never piles up |
 | **Science** | Science piles up. Each time it reaches the next mark, you choose one of three technologies. | Piles up to the next mark |
 | **Prestige** | Prestige is the score. The most after 90 years wins. | Only grows, except when you lose a fight |
 
@@ -176,7 +176,7 @@ There are **142 worlds**: 86 common, 34 rare, 22 legendary. Each has a name, a k
 
 **Traits that change during a fight** (about one world in six, so that a fight can turn) are Growth, Frenzy, Revenge and Rally.
 
-**Unique traits** each belong to one legendary world and change a rule: a planet that comes back in every fight, all planets counting as neighbours, Burn that never fades, births that pay. The Heart has two.
+**Unique traits** each belong to one legendary world and change a rule: a planet that comes back in every fight, all planets counting as neighbours, Burn that never fades, births that pay. The Heart had a second, faster travel, until Brian took it out on 2026-12-31: "Let's remove the warp drive move speed aspect of the unique."
 
 **When a seventh world arrives** it takes the place of one you choose. It inherits that planet's building, its moon and its people if there were more. The old planet stays behind on the map with nothing on it, and anybody can take it.
 
@@ -211,10 +211,10 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Water** | Mending is 75% stronger | Planets you mend turn 40% faster | Mending is another 75% stronger, and planets you mend turn 60% faster |
 | **Light** | Light planets strike 60% harder | Charged strikes hit 2.5 times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit three times as hard, three 3.5 times |
 | **Shadow** | Echoes bounce on to the next two enemy planets, at three quarters strength | Echoes bounce on to the next four enemy planets | Echoes bounce on to every enemy planet |
-| **Energy** | 40% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | 40% more Food | Each person adds 13% instead of 10% | Each person adds 20% |
-| **Science** | 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
-| **Prestige** | 40% more Prestige | 150% more on top | 100% more on top of that |
+| **Energy** | The traits of your planets earn 40% more Energy | Everything costs 15% less | Everything costs 35% less |
+| **Food** | The traits of your planets earn 40% more Food | Each person adds 13% to earnings, Strike and Health, not 10% | Each person adds 20% to earnings, Strike and Health |
+| **Science** | The traits of your planets earn 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
+| **Prestige** | The traits of your planets earn 40% more Prestige | The traits of your planets earn 150% more Prestige on top | The traits of your planets earn 100% more Prestige on top of that |
 
 Planets that are dark do not count. **In a fight the bonuses hold:** each system, raiders included, keeps from the first second to the last the ones it went in with, whichever planets fall. A world's own Unique rule still ends when that world is knocked out (Brian, 2026-12-28).
 
@@ -236,8 +236,8 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
-| **Foundry** | This planet earns 25% more, on top of everything | This planet earns 35% more, on top of everything | This planet earns 45% more, on top of everything |
-| **Great Foundry** | It earns 40% more on top of everything, and the planets beside it gain 20% of what their own traits earn | It earns 55% more on top of everything, and the planets beside it gain 30% of what their own traits earn | It earns 75% more on top of everything, and the planets beside it gain 40% of what their own traits earn |
+| **Foundry** | The trait of this planet earns 25% more, on top of everything else | The trait of this planet earns 35% more, on top of everything else | The trait of this planet earns 45% more, on top of everything else |
+| **Great Foundry** | Its trait earns 40% more on top of everything else, and the planets beside it gain 20% of what their own traits earn | Its trait earns 55% more on top of everything else, and the planets beside it gain 30% of what their own traits earn | Its trait earns 75% more on top of everything else, and the planets beside it gain 40% of what their own traits earn |
 | **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
 | **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
 | **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
@@ -298,16 +298,16 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Resonance** | Shadow | early | Your Echoes hit 50% harder |
 | **Nightfall** | Shadow | early | Shadow planets strike 25% more often |
 | **Chorus** | Shadow | strong | Your Echoes come back, and hit the outermost enemy planet once more |
-| **Star Collectors** | Energy | early | You earn 35% more Energy |
+| **Star Collectors** | Energy | early | Your planets and your capital earn 35% more Energy. What you win or find is not raised |
 | **Bulk Orders** | Energy | early | Buildings cost 30% less |
-| **The Long Loan** | Energy | strong | A quarter of the Energy you earn comes as Prestige as well |
-| **Irrigation** | Food | early | You earn 35% more Food |
+| **The Long Loan** | Energy | strong | A quarter of the Energy your planets and your capital earn comes as Prestige as well |
+| **Irrigation** | Food | early | Your planets and your capital earn 35% more Food |
 | **Settlers** | Food | early | Every world you take arrives with 4 more people |
-| **Metropolis** | Food | strong | Every place with 10 people or more does 20% more |
-| **Shared Archives** | Science | early | You earn 35% more Science |
+| **Metropolis** | Food | strong | A planet or capital with 10 people or more earns 20% more of everything, and such a planet strikes 20% harder |
+| **Shared Archives** | Science | early | Your planets and your capital earn 35% more Science. What you win or find is not raised |
 | **Survey Corps** | Science | early | Each world you reveal brings Science, more every year |
-| **Applied Theory** | Science | strong | You earn 2% more of everything for each technology you have |
-| **Famous Skies** | Prestige | early | You earn 35% more Prestige |
+| **Applied Theory** | Science | strong | Your planets and your capital earn 2% more of everything for each technology you have |
+| **Famous Skies** | Prestige | early | Your planets and your capital earn 35% more Prestige. What you win or find is not raised |
 | **Heralds** | Prestige | early | Winning a fight brings Prestige, more every year |
 | **Monuments** | Prestige | strong | Every Great building brings 6 Prestige a year |
 | **Hardened Crust** | any system | early | All your planets have 30% more Health |
@@ -315,9 +315,9 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Slingshot** | any system | strong | In a fight all your planets turn and strike 4% faster with every second |
 | **Ambush** | any system | strong | For the first 6 seconds of a fight you strike twice as often |
 | **Star Drive** | any system | early | Your system travels 40% faster |
-| **Shining Capital** | any system | early | Your capital makes 60% more |
-| **Terraforming** | any system | strong | Planets at home earn 100% more instead of 50% |
-| **Arcologies** | any system | strong | You earn 20% more of everything |
+| **Shining Capital** | any system | early | Your capital earns 60% more of everything |
+| **Terraforming** | any system | strong | The traits of planets at home earn 100% more instead of 50% |
+| **Arcologies** | any system | strong | Your planets and your capital earn 20% more of everything. What you win or find is not raised |
 
 ## 14. Prices
 
@@ -370,24 +370,16 @@ What makes the map fair holds on both: five equal sectors, two different common 
 
 - **What you see:** places within 2 jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides 7 worlds of each sector until year 30, 46, 62, never the two beside a home. The map says when a cloud clears.
-- **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. The first probe or system to get there takes what they carry: Energy (48 + 4.5 for each year of the game), Science (36 + 3.6 for each year of the game) or Prestige (30 + 4.8 for each year of the game).
-- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons. No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
+- **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. Only systems catch them, by passing (Brian, 2026-12-31: "comets can only be picked up by your system and are highly valuable"). The first one there takes: Energy (96 + 9 for each year of the game), Science (72 + 7.2 for each year of the game) or Prestige (60 + 9.6 for each year of the game).
+- **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves in years 2, 16 and 30, and from beacons, which speak of the nearest legendary world still open. No clue is about a world further from your home than 70% of the way across the map (Brian, 2026-12-31). No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) A beacon with nothing to tell gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
 ## 16. Probes
 
-Probes are fast, free and cannot be lost. They look; they take nothing and never fight. You choose their kind once, before the game.
-
-| Kind | What it is | In detail |
-|---|---|---|
-| **Pathfinders** | Three of them, and they explore by themselves | Three probes instead of two. They find unknown worlds, beacons and comets on their own, and you never give them an order. |
-| **Leapers** | They fly straight, off the lanes | Any place in a straight line, 15% faster, and they see one place further. They wait for your orders. |
-| **Prospectors** | They bring something home | Every world they reveal pays Energy, more each year, and comets they catch give 40% more. They wait for your orders. |
+Probes are fast, free and cannot be lost. They look; they take nothing, catch no comets and never fight. Everybody has 2, and they choose their own way: to the unknown world they reach soonest, or to where most is still dark. Until 2026-12-31 there were three kinds to choose from, two of them steered by hand (Brian: "Let's remove the other 2 modes right now and only have auto probes with 2 probes instead of 3.").
 
 - A probe flies 30 units a year, your system 14. The map is 306 units across.
-- Prospectors get 5 + 0.35 for each year of the game Energy for each world a probe reveals.
-- Pathfinders cannot be ordered about. That is the price for a third probe and no work.
-- The other kinds take orders from the map, several in a row if you like, and fly as near as they can to a spot in the dark.
+- Nobody can order them about.
 
 ## 17. Travel and chasing
 
@@ -517,11 +509,11 @@ The heart of the game's appeal, and the most worked on part.
 - Any reveal can be skipped at any time and watched again later, from your own planets, from a rival's, and from the map.
 - **Phones held upright get their own narrow films,** a quarter of the size, and the films are fetched while you are still flying.
 
-There are 221 films, and no two worlds play the same one (Brian, 2026-12-31: "Let's make new clips for all 10 of these cases").
+There are 220 films, and no two worlds play the same one (Brian, 2026-12-31: "Let's make new clips for all 10 of these cases").
 
 ## 24. Screens and controls
 
-**The map** fills the screen. **Top:** the year and four speed buttons, the four resources with stock and yearly output, the four rivals with their Prestige, and buttons for finding your system, the log, help and sound. **Bottom:** your six rings as a board, with planets, people, buildings, moons, yearly output, Strike and Health, lines showing who helps whom, the set counters, the capital, Strength and Health. **Above the board:** your probes, your system and Go on.
+**The map** fills the screen. **Top:** the year and four speed buttons, the four resources with stock and yearly output, the four rivals with their Prestige, and buttons for finding your system, the log, help and sound. **Bottom:** your six rings as a board, with planets, people, buildings, moons, yearly output, Strike and Health, lines showing who helps whom, the set counters, the capital, Strength and Health. **Above the board:** your probes (a press shows one of them), your system and Go on.
 
 - **A place on the map** opens a card that says what it is, what a probe could do there and what your system could do, with the years it takes and, for a world, the Energy you will have on arrival. On the map a white arrowhead marks what a probe can do and a gold star what needs your system.
 - **A planet of yours, or of a rival,** opens the same card as a world on the map. Without scrolling it shows the name and rarity, its Unique in gold, what it earns, how it fights, and the one thing to do now (fly there, capture, build, chase). Below: buildings, Food, moon, home rings, people, and what each number is made of. Its picture plays its reveal.
@@ -529,7 +521,7 @@ There are 221 films, and no two worlds play the same one (Brian, 2026-12-31: "Le
 - **Capturing** puts the new world in your hand: choose a ring, see the change, confirm.
 - **The log** keeps everything that happened with its amounts, and a press takes you to the place.
 - **Tips** come one at a time, the first time each thing matters, beside the thing itself.
-- **Keys:** Space stops and starts, F changes the speed, 1 to 3 pick up a probe or your system, Shift queues, L opens the log, Escape puts things down. A right click sends the system.
+- **Keys:** Space stops and starts, F changes the speed, 1 and 2 show a probe, 3 picks up your system, Shift queues, L opens the log, Escape puts things down. A right click sends the system.
 - **On a phone:** taps and drags do everything; the board fits the width, set counters have a row of their own, and long panels scroll.
 
 **The ending:** who won and by how much, a podium, a graph of everybody's Prestige with up to six numbered turning points, where your own Prestige came from, your final system, your greatest finds and a few totals.
@@ -633,29 +625,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80), rules number 16. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 40 games on 40 maps (numbers 1 to 40), rules number 16. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 18% (1092) | 23% (763) | 17% (145) | +0.04 ±0.05 | no |
-| Energy | 60 | 19% (953) | 22% (862) | 13% (185) | 0.00 ±0.06 | no |
-| Food | 30 | 16% (1054) | 24% (860) | 33% (86) | +0.13 ±0.05 | yes |
-| Food | 60 | 15% (916) | 22% (772) | 28% (312) | +0.15 ±0.05 | yes |
-| Science | 30 | 21% (1030) | 18% (860) | 23% (110) | -0.02 ±0.05 | no |
-| Science | 60 | 22% (1018) | 18% (847) | 19% (135) | -0.05 ±0.06 | no |
-| Prestige | 30 | 21% (1524) | 17% (450) | 12% (26, too few) | -0.06 ±0.05 | yes |
-| Prestige | 60 | 20% (1131) | 21% (700) | 15% (169) | -0.05 ±0.06 | no |
+| Energy | 30 | 19% (105) | 21% (85) | 20% (10, too few) | +0.05 | too few |
+| Energy | 60 | 16% (99) | 23% (88) | 31% (13, too few) | +0.11 | too few |
+| Food | 30 | 16% (101) | 24% (90) | 22% (9, too few) | +0.14 | too few |
+| Food | 60 | 13% (90) | 23% (80) | 33% (30) | +0.21 | too few |
+| Science | 30 | 16% (105) | 26% (85) | 10% (10, too few) | +0.07 | too few |
+| Science | 60 | 26% (97) | 15% (88) | 13% (15, too few) | -0.06 | too few |
+| Prestige | 30 | 21% (163) | 11% (36) | 100% (1, too few) | -0.15 | too few |
+| Prestige | 60 | 27% (106) | 11% (79) | 13% (15, too few) | -0.16 | too few |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 61 | 58 | +0.4 ±0.7 points | 29 | +1 ±2 points | no |
-| Energy | 60 | 211 | 209 | -0.1 ±0.2 points | 130 | -2 ±2 points | no |
-| Food | 30 | 75 | 63 | +1.1 ±0.4 points | 40 | +5 ±2 points | yes |
-| Food | 60 | 265 | 210 | +0.4 ±0.1 points | 155 | +6 ±2 points | yes |
-| Science | 30 | 79 | 81 | 0.0 ±0.4 points | 46 | 0 ±2 points | no |
-| Science | 60 | 227 | 217 | +0.1 ±0.2 points | 113 | +1 ±2 points | no |
-| Prestige | 30 | 44 | 46 | -0.4 ±0.7 points | 27 | -1 ±2 points | no |
-| Prestige | 60 | 198 | 196 | 0.0 ±0.2 points | 116 | 0 ±2 points | no |
+| Energy | 30 | 70 | 58 | too few | - | too few | too few |
+| Energy | 60 | 272 | 216 | too few | - | too few | too few |
+| Food | 30 | 80 | 62 | too few | - | too few | too few |
+| Food | 60 | 298 | 185 | too few | - | too few | too few |
+| Science | 30 | 85 | 80 | too few | - | too few | too few |
+| Science | 60 | 252 | 226 | too few | - | too few | too few |
+| Prestige | 30 | 43 | 44 | too few | - | too few | too few |
+| Prestige | 60 | 209 | 197 | too few | - | too few | too few |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -748,29 +740,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 
 #### What each resource is worth
 
-From 400 games on 80 maps (numbers 1 to 80), rules number 13. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 40 games on 40 maps (numbers 1 to 40), rules number 16. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 22% (1059) | 17% (828) | 19% (113) | -0.06 ±0.05 | yes |
-| Energy | 60 | 23% (847) | 18% (984) | 17% (169) | -0.06 ±0.05 | yes |
-| Food | 30 | 16% (1011) | 23% (855) | 35% (134) | +0.13 ±0.06 | yes |
-| Food | 60 | 16% (897) | 21% (785) | 28% (318) | +0.12 ±0.07 | yes |
-| Science | 30 | 19% (1044) | 21% (889) | 21% (67) | +0.02 ±0.06 | no |
-| Science | 60 | 20% (985) | 20% (881) | 17% (134) | -0.02 ±0.06 | no |
-| Prestige | 30 | 21% (1517) | 15% (470) | 38% (13, too few) | -0.06 ±0.05 | yes |
-| Prestige | 60 | 20% (1052) | 19% (749) | 22% (199) | +0.01 ±0.07 | no |
+| Energy | 30 | 21% (104) | 16% (86) | 40% (10, too few) | 0.00 | too few |
+| Energy | 60 | 23% (92) | 14% (90) | 33% (18, too few) | -0.01 | too few |
+| Food | 30 | 13% (101) | 26% (86) | 38% (13, too few) | +0.20 | too few |
+| Food | 60 | 14% (90) | 22% (73) | 30% (37) | +0.18 | too few |
+| Science | 30 | 21% (106) | 20% (85) | 11% (9, too few) | +0.03 | too few |
+| Science | 60 | 23% (105) | 14% (76) | 26% (19, too few) | -0.03 | too few |
+| Prestige | 30 | 23% (151) | 13% (48) | 0% (1, too few) | -0.11 | too few |
+| Prestige | 60 | 21% (95) | 20% (81) | 17% (24, too few) | -0.01 | too few |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 68 | 59 | +0.4 ±0.6 points | 31 | +1 ±2 points | no |
-| Energy | 60 | 272 | 200 | +0.2 ±0.1 points | 142 | +3 ±2 points | yes |
-| Food | 30 | 84 | 66 | +1.5 ±0.4 points | 43 | +7 ±2 points | yes |
-| Food | 60 | 283 | 213 | +0.3 ±0.1 points | 158 | +4 ±2 points | yes |
-| Science | 30 | 85 | 77 | +0.9 ±0.4 points | 44 | +4 ±2 points | yes |
-| Science | 60 | 244 | 216 | 0.0 ±0.2 points | 121 | +1 ±2 points | no |
-| Prestige | 30 | 46 | 43 | +1.3 ±0.9 points | 23 | +3 ±2 points | yes |
-| Prestige | 60 | 249 | 193 | +0.4 ±0.1 points | 121 | +5 ±2 points | yes |
+| Energy | 30 | 67 | 56 | too few | - | too few | too few |
+| Energy | 60 | 252 | 180 | too few | - | too few | too few |
+| Food | 30 | 89 | 64 | too few | - | too few | too few |
+| Food | 60 | 334 | 194 | too few | - | too few | too few |
+| Science | 30 | 83 | 76 | too few | - | too few | too few |
+| Science | 60 | 237 | 198 | too few | - | too few | too few |
+| Prestige | 30 | 41 | 42 | too few | - | too few | too few |
+| Prestige | 60 | 250 | 186 | too few | - | too few | too few |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.

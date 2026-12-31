@@ -203,7 +203,7 @@ def compose(name):
         p.put(0, riser(2 * BAR - .4), -10 + k, 0, .3); [p.put(BAR + BAR * i / 16, drum(66 + 4 * i, .5, .6), -18 + .8 * i + k, 0, .35) for i in range(14)]
         p.hush(2 * BAR - .38, 2 * BAR); land(p, 2 * BAR, h, key, k); ask(p, 2 * BAR, h, key, k); parts['abcd'[k - 1]] = p
     # The endings: home at last. One landing gets two bars, two get four, three the whole tune.
-    for k in range(2 if dual and not heart else last if heart else 1, last + 1):
+    for k in ([4, 3] if heart else range(2 if dual else 1, last + 1)):   # the Heart: four landings until 2026-12-31, three since it lost its speed; the older one first, so that it comes out as it was
         key = lift[k - 1]; E = {1: [0, 0], 2: [0, P['end'][1], P['end'][2], 0]}.get(k, P['end']); L = len(E); p = Part(L * BAR, 5.5); big = min(1, .35 * k)
         for b, c in enumerate(E):
             z = b >= L - 1; soft = -2.5 * max(0, b - (L - 3)) if k > 2 else -1.6 * b; c = 0 if z else c; bed(p, b * BAR, 1 if not z else 1.6, c, key, big * (.6 if z else 1), soft - (3 - min(k, 3)), .12 if b == 0 else .3)
