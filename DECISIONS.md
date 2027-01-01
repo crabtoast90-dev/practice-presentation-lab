@@ -2673,7 +2673,14 @@ Kickoff 65. No rule changes, the number of the rules stays.
 - 2026-12-31: One thing this cannot do: end a single picture that never finishes. The browser gives the page no way to. *(my call)*
 - 2026-12-31: New part `zoom` of the check, about a minute on each device: four years of a played game, all the way out and in four ways, orders into the dark, and the picture broken in four ways. With the old fault put back it fails. *(my call)*
 
-## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 31)
+## Rivals no longer count a legendary world double (Brian, 2027-01-01, rules number 31)
+"Your rules changes generally seem good, except the legendary world counting is double for them. Let's remove that. I don't want this to be the case that now the rivals are over-prioritizing legendaries and the player can't get any of them. Getting legendaries is a fun part of the game, maybe the most fun part of the game. We still want the player to have more legendaries than rivals on average, at least in most difficulties. And fierce, it could be parity."
+- **His target for every later change to rivals:** the player holds more legendary worlds than a rival on average on most difficulties; on Fierce about as many.
+- **Done:** the double weighting is out on Tough and Fierce. Both still keep their goal when somebody else beats its guards.
+- **On Tough the probes of rivals no longer explore the dark either, only on Fierce** *(my call, for his target)*: with them the player and a rival held about as many on Tough too (0.92 and 0.85 in year 50, 72 games).
+- **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.11 and 0.63 (36), Fierce 0.86 and 0.83 (36). Tables: end of part 9 in `RIVALS-answers.md`.
+
+## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 32)
 Brian, shown why Hollin's "+50% beside a Food planet" gave 29%: "I think we should change the rule. If Hollin says it gives 50% more for being beside a food planet, that should apply to all the bonuses Hollin is getting, not just the base 4 science. Let's update that rule and update the text to reflect it."
 
 - **The rule:** traits, home, neighbours, sets, buildings, callings, people and technologies multiply each other, for what a planet's trait earns, its Strike and its Health, and a trait with its set for Burn, Armour and Mending. Hollin at home beside Food with nine people: 4 x 1.5 x 1.5 x 1.48 = 13.3 Science, before 11.8.

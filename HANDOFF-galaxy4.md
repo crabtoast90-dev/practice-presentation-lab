@@ -35,11 +35,12 @@ Built and measured; waiting for a game by Brian. Tables: `DECISIONS.md`, same ti
 - **Check:** wording in `scripts/galaxy4-changes.mjs` (part `probes`, both the lines and the cards of Dandelle and Thalor on the page): a line that says planets beside something earn more, without "of ...", fails. Numbers in `scripts/galaxy4-lines.mjs` (part `paid`): the six worlds on every ring of the played systems, about 1,200 times.
 - **Strike the same way (`war.lend`, seven worlds; Brian, 2027-01-01):** `lendLine`, `lends` and `lentTo` take `'war'` as their last argument; what a Relay or the Crown makes of it is counted in. Tested by `harder` in `galaxy4-lines.mjs`.
 
-## Rivals go after legendary worlds (kickoff 59, 2026-12-31, rules number 26)
+## Rivals find legendary worlds (kickoff 59, 2026-12-31, rules number 26; changed 2027-01-01, rules number 31)
+**Brian, 2027-01-01:** the player should hold more legendary worlds than a rival on average on most difficulties, on Fierce about as many. So the rule `claim` (a legendary world counted double) was taken out, and `look` is for Fierce alone. Whoever changes the rivals measures it: `scripts/galaxy4-legends.mjs`, the line "The first player holds more than the average rival by"; numbers at the end of part 9.
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
-- **Where:** three switches, `NEWER` in `brain.js` (Tough and Fierce; Calm is untouched): `look` (probes fly into the dark: last argument of `scout` in `game.js`), `claim` (`keenOn` in `wits.js`), `mend` (a goal whose guards somebody else beat). Number `WITS.claim`. A fourth, saving longer for a legendary world, was tried and is not in the game.
+- **Where:** two switches, `NEWER` in `brain.js` (Calm is untouched): `look` (Fierce alone; probes fly into the dark: last argument of `scout` in `game.js`), `mend` (a goal whose guards somebody else beat). Two more were tried and are not in the game: counting a legendary world double, and saving longer for one.
 - **The rivals before:** `?rivals=before`, or `RIVALS=before` in front of a script. `RIVALS=before node scripts/galaxy4-same.mjs --old=<copy of rules 25>` finds no difference, both maps. A kept game goes on with the rivals it began with (`begin` in `main.js`).
-- **Measuring:** `scripts/galaxy4-legends.mjs`: whole games before and after, `--why --reasons` the table of reasons, `--duel=look+claim` two rivals with some of the rules against three without. About twelve games a minute on four cores.
+- **Measuring:** `scripts/galaxy4-legends.mjs`: whole games before and after, `--why --reasons` the table of reasons, `--foes=even` another difficulty, `--duel=look+mend` two rivals with some of the rules against three without. About twelve games a minute on four cores.
 - **Check:** `--part=minds`. The longest single thoughts are as long as before (99.9% under 40 ms, the longest about 100, two Large games in Node); all thinking together takes a quarter more.
 - **Failing on main before this session, not touched:** one line of `--part=cross` on the laptop (in Brian's game of 2026-12-28 no chase of more than eight years).
 
@@ -376,7 +377,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
 - **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`. Since rules number 27 (Jan 1, 2027) 6%, 8% with four Food worlds, 12% with six.
 - **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs --back=fit` finds no difference then (`fit` because Strength was fitted anew).
-- **Closed on Jan 1, 2027 (rules number 31):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number 30. Details list the bonuses one under another, "Each counts on everything above it".
+- **Closed on Jan 1, 2027 (rules number 32):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number 31. Details list the bonuses one under another, "Each counts on everything above it".
 
 ## What a building's line says (Dec 31, 2026, kickoff 55)
 - **State:** in the game. No rule or number changed; whole games play out the same.

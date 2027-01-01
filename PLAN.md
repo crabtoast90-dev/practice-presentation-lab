@@ -501,6 +501,7 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Why they left them lying: a table of reasons, automatic games and Brian's own
 - [x] Tough and Fierce think differently, each change measured alone; today's rivals behind `?rivals=before`
 - [x] Before and after in 160 whole games on both maps
+- [x] Counting a legendary world double taken out (Brian, 2027-01-01); the player ahead on Calm and Tough, even on Fierce
 - [ ] Brian plays a game on Fierce and says whether he is contested enough
 - [ ] Brian decides: is Fierce too hard now, and should its bonuses come down
 
