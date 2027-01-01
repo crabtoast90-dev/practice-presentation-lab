@@ -1915,6 +1915,15 @@ Brian: "Burn damage is currently not calculated in the end of combat damage repo
 
 **Order:** kickoff 70, `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/` in the studio repository. A sitting, about 1 hour, $0.
 
+### The Prestige set's lines lose ", not 25%" and ", not 60%" (2026-12-31, in the design room)
+Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% more Prestige, not 25%", "6 You earn 100% more Prestige, not 60%"): "We should remove the ", not 25/60%" portion here. Tell me if that was an intentional change from Kelly"
+
+**Where it came from** *(Claude, `data.js` and its history, rules number 32)*: not from Kelly. The session of kickoff 58, "You earn more", wrote it on 2026-12-31 when the lines for four and six changed from what is added "on top" to the whole figure; its report shows the wording in its table of lines before and after. No note of Kelly's about these lines is recorded. The line for four Food has a tail of the same kind ("Each person adds 13% to earnings, Strike and Health, not 10%"), written the same day by the session that made people multiply.
+
+**What the tail did:** the figures for four and six are the whole figure, in place of the one before, not added to it. Without the tail nothing on the panel says so.
+
+**Order:** a block for a running session, handed to Brian. The Prestige lines only; the Food line waits for his word.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
