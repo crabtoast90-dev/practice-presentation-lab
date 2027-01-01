@@ -1,5 +1,6 @@
 // Who did what in a fight, for the report after it (Brian, 2026-12-31): a planet's Damage is what its strikes and bounces took off the other side, plus what the Burn it laid took off. Every bit of Burn is followed from the planet that laid it to where it hurt, also when it passes on (Brian, 2027-01-01; for a few hours before, all Burn was shared out by how much each had laid). All planets together come to everything your system took off the enemy; scripts/galaxy4-report.mjs holds that against the Health the enemy really lost.
 // It only listens. The Burn is followed in core.js (laid, burnt, passed), into sys.fire, while a page asks for it.
+// What Tinderbox lit belongs to no planet: it is counted for 'start' (opening in core.js).
 export const begin = (sys) => { sys.fire = { on: {}, took: {} }; return { side: sys.side, hit: {}, fire: sys.fire }; };
 export const close = (sys) => { delete sys.fire; };
 // One act of either side, as the rules told it.

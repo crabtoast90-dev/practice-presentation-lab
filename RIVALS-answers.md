@@ -590,3 +590,133 @@ Every line agrees with what its world does by the rules: none asks for a set or 
 ### His note on the payoffs *(no action now)*
 "there are multiple planets that pay off having heavy food builds. Calypso, Hestia. Nivane, and Nereid. These are 4 food build payoffs compared to the other resources, which seem to have 1 or 2. No need to action on this for now, but if we create more legendary planets, let's try and even this out a little bit." By the rules: all four count the people of a system (people born, people for Strike, people for Health, people for earnings). Prestige has two (Celestine, Proserpine), Science one (Thetis, by technologies), Energy none.
 
+
+## 13. His lines played by rivals and by the stand-in *(kickoff 79, 2027-01-01; rules number 40)*
+
+His 23 lines (part 12) are data in one file, `src/galaxy4/lines.js`, each beside the words it was read from. The stand-in plays all of them. Rivals play them only with the switch `lines` on trial (`TRIED` in `brain.js`), which no difficulty has. Everything here was played with the buildings of kickoff 77, which came in while this was being built, so his lines for Arsenals, Relays and Bastions are in the tables.
+
+### How each line was read
+Wanted counts from 0 to 1 and is worth half-way in between, so the third planet already counts for something. "Four .7, six 1" means four of it is most of the way and six is all of it.
+
+| World | Plays towards | Where the line left it open, and how I read it *(my calls)* |
+|---|---|---|
+| Argent | Light: four .7, six 1 | |
+| Hestia | Food: four .8, six .9; Fire: four .4, six .55 | "Especially 4": six Food adds little. Capital: Granary |
+| Phaedra | nothing of its own; a little for Fire and Light | "Good but not great": worth 5% less than its sums say, and 60% less if taking it breaks a set of four or six |
+| Orpheon | no set; rare and legendary planets anywhere but outermost, a common one there | "Multiple Arsenals": Arsenals on all planets but the outermost, a Relay beside them, a Bastion outermost |
+| Calypso | Food: four .8, six 1 | "Before year 35": after it the world is worth 40%. Gardens rather than a Foundry, Granary |
+| Valdris | no set; worth 8% more for each fight won, 60% at most | "Fighting as much as possible" begins in year 45, because fighting should not be the best way to play before that; from then on a fight counts half as much again. It never makes a rival fight somebody it expects to lose to |
+| Mirador | Ice and Water: four .5, six .8 and .75; Fire: four .4, six no more | The toughest planet outermost, whoever that is, with a Bastion on it |
+| Gemina | every set of two and four; Fire and Water four .6; six adds next to nothing | "As many as you can get": all nine sets count. Loose moons are worth half as much again |
+| Eldrane | every single Fire and Ice planet .1, one that is both twice; sets a little | Moons are worth half as much again and go where they make a planet both |
+| Nivane | as Hestia, without the Fire | Granary |
+| Celestine | Prestige: four .7, six 1 | "Dropping to four for legendaries" needs no rule of its own: a legendary world outweighs the step from six to four |
+| Cordelia | Light: four .55, six .85; Water: four .5, six .55 | |
+| Thetis | Science: four .8, six 1; a little Water | Worth the same at all times. Academy |
+| Perenna | every set of two and four, Ice a little more | "Sit on that build" begins in year 30: a planet that would replace one counts a third, but a legendary one for a common one counts in full. A quarter more for every building |
+| Proserpine | Prestige: four .8, six 1 | "Rush" means it plays the line in full while still on its way to the world. After year 80 worth 40% |
+| Aurelune | Light: four .65, six .95 | "Early" is before year 35; later four .25, six .35. Worth 10% more in any build |
+| Morrow | Shadow: four .65, six 1 | "Early" as above; later four .7, six .75. One of the two innermost planets, with an Arsenal |
+| Ondine | Fire: four .6, six .7; Water: four .5, six .6 | |
+| Kharon | Fire: four .7, six 1 | One of the two innermost planets, with an Arsenal |
+| Isolde | hardly any set | With five or more planets at home 25% more, otherwise 40% less |
+| Nereid | Food: four .8, six 1 | Worth the same at all times. Granary |
+| Corvane | Light and Shadow alike: four .55, six .85 | |
+| Cynosure | nothing of its own | One of the two innermost planets, with an Arsenal |
+
+**What holds for all of them** *(my calls where he gave no number)*
+- **Two lines that pull apart:** the one whose sets are furthest along leads; the other counts 40%. Lines without a set of their own (Phaedra, Orpheon, Valdris, Isolde, Cynosure) never lead and always count, and so do everybody's rings and buildings.
+- **"Six of economic resource can often be a trap. For late in the game":** the sixth planet of Energy, Food or Science counts in full until year 40 and nothing from year 60 on. Six Prestige planets stay out of this for Celestine and Proserpine, where they are the point.
+- **"You need combat power":** from year 40 on a line adds nothing to a change that costs more than 15% of Strength.
+- **On the way to the first legendary world** its line counts 60% already.
+- **A Relay beside an Arsenal:** it goes one ring outside the planet that has the Arsenal, because it sets off the next planet inward. Morrow, Kharon, Cynosure and Orpheon's Arsenals.
+- **How much a line weighs:** up to year 45 a rival values the whole way along its line as much as everything it already has; that falls to a fifth by year 60, because a set that is still to come is worth less the fewer years are left. Found by trying seven settings on 24 maps that are in none of the tables below.
+- **Legendary worlds do not count double.** That was taken out by his word (part 9). The lines only say which of them fits: one whose sets are already there counts up to 20% more, one whose sets are not there 10% less.
+- **No line looks at who the player is.**
+
+### How the games were played
+736 whole games. Every duel was played twice on the same maps and seats: once with the rules on trial and once with everybody on the old ones (the control), because **seats are luck**: with the same rules for all, the two chosen seats won 31 to 33% where 40% would be even. The tables stand on rules number 40, but for the first 40 maps of "against `soon` and `round`" (number 39, before the thaw rule). Main has reached number 41 (58 technologies) since; the code runs on it, the tables do not include it.
+
+### Is a rival with his lines a better player?
+**No, not that these games can see.** Two with `soon` and `lines` against three others, 80 Standard games each:
+
+| The two seats | against `soon` and `round` | against today's rivals |
+|---|---|---|
+| Win with the lines | 24 of 80 | 28 of 80 |
+| Win in the control, same seats | 26 of 80 | 25 of 80 |
+| Prestige at the end | 2% more, ±5 | 2% less, ±5 |
+| Strength, year 40 / 60 / 75, in tens to the power of | +.02 ±.05 / +.07 ±.09 / +.15 ±.12 | +.07 ±.09 / **-.19 ±.08** / -.19 ±.12 |
+| Four of the set the line names first, year 50 | **14 points more, ±3** | **15 points more, ±4** |
+| Legendary worlds taken by year 60 | -.11 ±.05 | +.06 ±.07 |
+| Time to think, a step | not dearer | 3% more |
+
+They do what they were taught and it does not pay: they have the sets half again to twice as often, and are no stronger and no richer for it. Against today's rivals they are even somewhat weaker in year 60. A difference of less than about 15 points in games won cannot be seen with 80 games.
+
+### The stand-in
+**With all 23 lines it is as like him as before** (11 logged games, rules number 38): takes the world he took 80% (80% before), the technology 58% (58%), builds when he built 76% (76%), the same building on the same planet 22% (22%), goes after somebody when he did 45%, from year 60 on 62% (50%, 71%), flies to the same sort of place 25% (23%). Not asked again under the new buildings.
+
+**How often it wins,** 60 maps (41 to 70 of each size) against Fierce. Each column holds the same maps:
+
+| | The stand-in of before, today's rivals | With his 23 lines, today's rivals | Rivals with `soon` and `round` | **Rivals with `soon` and `lines`** |
+|---|---|---|---|---|
+| The stand-in wins | 27 | 31 | 32 | **32** |
+| of these Standard / Large, of 30 each | 14 / 13 | 14 / 17 | 14 / 18 | 16 / 16 |
+| Rivals with a legendary world by year 25 | 19% ±2 | 20% ±3 | 35% ±3 | 36% ±3 |
+| by year 35 | 44% ±3 | 45% ±2 | 55% ±2 | 55% ±2 |
+| Taken by a rival, year 30 / 50 | .38 / .66 | .38 / .69 | .50 / .72 | .50 / .75 |
+| Taken by the stand-in, year 30 / 50 | 1.22 / 1.82 | 1.25 / 1.85 | 1.17 / 1.88 | 1.10 / 1.78 |
+| Four of the set the line names, year 50, of rivals that had taken one | - | 22% ±4 | 15% ±3 | **38% ±4** |
+| the same, the stand-in | - | 45% ±7 | 47% ±7 | 49% ±7 |
+| A rival's Strength, tens to the power of, year 40 / 60 / 75 | 2.13 / 2.60 / 2.89 | 2.17 / 2.52 / 2.84 | 2.17 / 2.55 / 2.81 | 2.21 / 2.56 / 2.85 |
+| The stand-in's | 2.85 / 3.46 / 4.27 | 2.96 / 3.55 / 4.48 | 2.88 / 3.50 / 4.38 | 2.83 / 3.36 / 4.27 |
+| Thinking of four rivals, a step | 3.7 ms | 4.5 ms | 4.0 ms | 4.1 ms |
+
+- **It does not win less against rivals with the lines:** 32 of 60 against 31. All four columns are the same within chance.
+- **Nor does it win clearly more by knowing all 23:** 31 against 27, won back 15 and lost 11.
+- **Rivals with a legendary world now build around it nearly as often as the stand-in does.** That gap is closed, and it was not the gap that decides games: in year 75 the stand-in is still some 30 times as strong as a typical rival.
+- It wins about half of these 60 maps, not 40%.
+
+### Line by line
+Two measures. **By following:** all systems of these games that held the world fifteen years and more, those at least half-way along the line beside those that were not; their share of all Prestige at the end. It flatters every line, because a system that does well gets further along anything. **On equal terms:** in year 14 all five systems of a map are handed the same world; once all five play his line, once all five hold it and play as today (4 maps each, 20 systems a side); their Prestige at the end. That is fair but few: of 22 such numbers one or two look clear by chance.
+
+| World | By following: held, of these far along | Share of Prestige, points more | On equal terms: Prestige at the end |
+|---|---|---|---|
+| Nereid | 127, 35 | **+6.6 ±3.0** | **+17% ±5** |
+| Proserpine | 142, 47 | **+9.6 ±1.9** | +15% ±12 |
+| Morrow | 140, 64 | **+4.8 ±1.7** | +20% ±20 |
+| Argent | 92, 17 | **+6.0 ±2.9** | +12% ±10 |
+| Corvane | 107, 24 | **+5.2 ±2.3** | +7% ±17 |
+| Cordelia | 142, 55 | **+3.9 ±1.8** | 0% ±2 |
+| Hestia | 170, 87 | **+4.3 ±1.5** | -7% ±13 |
+| Gemina | 116, 87 | **+6.4 ±1.7** | -11% ±2 |
+| Celestine | 173, 10 | +4.9 ±3.6 | **+12% ±5** |
+| Ondine | 139, 62 | +2.6 ±1.8 | -11% ±9 |
+| Mirador | 179, 12 | +4.5 ±2.7 | +5% ±7 |
+| Nivane | 79, 48 | +3.3 ±2.4 | -2% ±15 |
+| Perenna | 148, 10 | +2.0 ±2.5 | +2% ±12 |
+| Valdris (two fights won) | 166, 163 | +5.9 ±2.3 | +5% ±9 |
+| Aurelune | 147, 11 | -.8 ±3.2 | 0% ±17 |
+| Calypso | 153, 74 | +.8 ±1.8 | -13% ±13 |
+| Thetis | 115, 56 | +.2 ±2.4 | -29% ±13 |
+| Kharon | 138, 43 | +.3 ±1.5 | -22% ±9 |
+| Orpheon (a common planet outermost) | 105, 41 | -2.2 ±2.1 | +5% ±5 |
+| Isolde (five planets at home) | 100, 33 | -2.1 ±1.8 | 0% ±5 |
+| Eldrane | 124, 49 | **-4.9 ±1.3** | +15% ±17 |
+| Phaedra | 100, no line to follow | - | +5% ±17 |
+
+- **Borne out:** Nereid and Proserpine first; then Morrow, Argent, Corvane, Cordelia and, less surely, Hestia and Celestine.
+- **Not borne out:**
+  - **Eldrane, "as much fire and ice as possible":** those with the most Fire and Ice ended with clearly less Prestige than those who held it beside something else, though success should have flattered them too. On equal terms it was undecided. Every planet Fire or Ice leaves little room for Prestige worlds.
+  - **Kharon, heavy Fire:** no gain by following, and less Prestige on equal terms.
+  - **Thetis, four or six Science:** no gain by following, less Prestige on equal terms. Systems that hold it do well with or without the Science.
+  - **Calypso, heavy Food:** no gain by following, and Strength in year 60 was less than half on equal terms.
+  - **Isolde, five planets at home:** no gain.
+- **Split:** Gemina. Those far along did much better; on equal terms it cost a tenth of the Prestige. Orpheon with a common planet outermost looked stronger thirty years on (within chance), and had no more Prestige.
+- **Too seldom followed to say:** Aurelune, Mirador, Perenna, Celestine (ten to twelve systems each came half-way), Valdris (nearly everybody wins two fights).
+
+### My opinion *(Claude's)*
+1. **Do not switch `lines` on for Fierce as a way to make it harder.** It would not be. Nothing here says that the player would win less.
+2. **If you want rivals that look as if they know what their legendary world is for, it is ready and costs nothing:** then `soon` and `lines` together, never `lines` alone, and in the place of `round`. They get a first legendary world earlier (36% instead of 20% by year 25), build around it nearly as you do, and you still hold more than twice as many. That is a question of taste, not of difficulty.
+3. **I no longer stand behind "switch `soon` and `round` on" of part 11.** That 49% had no control for the luck of the seats, and the stand-in does not win less against them here either.
+4. **What is missing is Strength, not sets.** In your logs (part 11, older rules) a rival earns more than you from year 40 on and puts little of it into fighting. The next rule to try is about what a rival's Energy and buildings are for between years 40 and 60, not about which worlds it collects.
+5. **Your lines themselves I would keep as they are,** but for a look at Eldrane: I would read it as "four Fire and four Ice, and then Prestige" rather than as much as possible.
