@@ -2231,6 +2231,13 @@ Brian, in full: "I think we need the increased lean if we just say +4 food for p
 
 **A correction Claude owed him:** an amount added as Gardens add is already raised by Irrigation and by the set of its resource (whatever says "You earn more"); what it is not raised by is the planet's own people and its Foundry. So his example with Irrigation holds either way; the real difference of "into the trait" is people and the Foundry.
 
+### The callings: he doubts the direction, and whether callings are needed at all (2027-01-01, in the design room)
+Asked how much more a matching planet gets, whether a Foundry multiplies the calling's amount, and whether a rival's calling goes on its card, Brian, in full: "For your questions, I think double on a matching planet is enough. Yes, I think a foundry should multiply this. We can nerf foundries if needed as a result. I am a bit worried that this is going to make the game more multiplicative, which is already an issue we have, and is going to necessitate nerfing set bonuses. Energy builds already run out of things to spend energy on. If they're also now taking energy callings and multiplying even further, it's going to get messy. I'm reconsidering if this is the right direction or if we even need capital callings at all. What are your thoughts?"
+
+**Where it stands:** the shape recorded in the entry above is **not** going into the order. Were it built: double on a matching planet, and a Foundry multiplies it. Open: whether the callings are reworked, left as they are, or taken out. He asked for Claude's view.
+
+**Facts given with the answer** *(Claude; the night of 2027-01-01, rules number 38, and his 11 logged games)*: in the fair test (200 maps, each played six times with another calling dealt to the first player) the six callings won between 11.5% and 17.5% of games, each ±4 to 5 points, none apart from another by more than chance; that test compares callings with each other and never a game with a calling against one without. He raised his capital to the top level in 7 of his 11 games; the four raises cost 2,130 Energy together, where the buildings decided today cost 8,800 for all twelve purchases. Computer players choose only Exchange, Granary and Academy.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
