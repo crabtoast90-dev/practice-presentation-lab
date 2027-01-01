@@ -1740,6 +1740,28 @@ Brian: "I didn't realize there was a rule that leaders lost more prestige. I don
 ### Nobody attacked him in either game of 2026-12-31 (noted)
 From the same findings of the logs room: "Rivals: none attacked Brian in either game of 2026-12-31. He started all eight fights." He finished first in both. No word of his on it yet; it belongs with what the rivals session (kickoff 59) looked at.
 
+### A Shadow strike counts once for every planet it hits, for all of its planet's elements (2026-12-31, in the design room)
+Brian: "If a planet is shadow, tell me its interaction with all other elements. If it's also water, does it heal multiple times? If it's also fire, does it burn multiple times? We checked this, it does. If it's also ice, does it trigger 2 counts for the shatter? I want this to be true in all cases. It should also double charge with light."
+
+**What the game does today** *(Claude, read from `strike` in `core.js` and `elements.js`, rules number 26; the rule's own note there: "A bounce is the same strike, weaker: Charge, Burn and shatter go with it, and it counts as no strike of its own.")*: a Shadow strike hits the front planet and bounces on to the planets behind it at half strength, three quarters with a set: one planet, two with two Shadow, four with four, five with six. For a planet that is Shadow and something else:
+
+| also | today | as he wants it |
+|---|---|---|
+| Fire | Every planet hit is left burning, by the strength of its hit | The same. Nothing to change |
+| Water | Mends once for the strike, by the strike's own strength; the bounces mend nothing | Mends once for every planet hit |
+| Ice | Counts once towards the shatter and puts its Armour once. If it is the fourth strike, the whole strike shatters, bounces too, and the front planet freezes | Every planet hit counts towards the shatter |
+| Light | Charges the planets beside it once. A charged strike's bounces are charged too | Charges once for every planet hit |
+
+Thirteen worlds are Shadow and one other element: Bellona, Kharon (Fire); Orpheon, Tenebra (Ice); Morwen, Nereid (Water); Chiara, Tarantelle, Corvane (Light); Cynosure is all five. A moon can make any of the 32 Shadow worlds one.
+
+**Named to him with the order** *(Claude)*: with six Shadow a strike hits up to six planets, so a planet of Shadow and Ice would make the count of four on every strike, and a planet of Shadow and Water would mend up to about 4.75 times as much as today if a bounce mends by its own strength. A planet holds one Charge unless he has six Light, where they pile up to three, so more Charges from one strike do something only there.
+
+**His call:** what is true of Fire is to be true in all cases, and Light charges again for each.
+
+*(My calls in the order, his to change:)* a bounce mends by the bounce's strength, as it burns by it; "in all cases" takes in the Armour an Ice strike puts; the hit that makes the count is the one that shatters and freezes; no number of the elements is changed, the session measures and proposes.
+
+**Order:** kickoff 63, `prototypes/2026-12-31-open-galaxy-shadow-hits-count/` in the studio repository. A sitting, about two hours, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
