@@ -1,7 +1,7 @@
 // What you are flying for, and whether it is still there (Brian, 2026-12-28: "if you are pathing to a node and the thing that was there gets taken by something else, then the game should pause and tell you"). Belongs to the page: it only looks at the game, no rule reads it. The book is kept with the game's stats, so a game taken up again goes on with it.
 // A place can offer: a world (n.world, nobody has it), a comet, a loose moon, a wreck, a raider camp, strong raiders; and an old beacon or a dust cloud, which nobody can take from you.
 // Nothing out of sight is given away: only a place you can see offers anything, and what you see you see at once, because a place once seen stays in sight.
-import { byId } from './worlds.js';
+import { byId, HEART } from './worlds.js';
 export const offers = (G, id) => {
   const n = G.nodes[id], o = {}; if (!n.seen[0]) return o; if (n.comet) o.comet = n.comet.from ?? n.comet.till ?? 1; if (n.dust) o.dust = n.dust; if (n.world && n.taken < 0) o.world = n.world; if (n.type === 'beacon' && !n.read?.[0]) o.beacon = 1;
   if (!n.done && ['moon', 'wreck', 'camp', 'elite'].includes(n.type)) o[n.type] = 1; return o;
@@ -28,7 +28,7 @@ export function lost(G, book, news) {
 export const called = () => 'your system', both = (L) => L.map((w) => called(w.k)).join(' and '), THING = { comet: 'the comet', moon: 'the loose moon', wreck: 'the wreck', camp: 'the raider camp', elite: 'the strong raiders' }, DID = { comet: 'caught', moon: 'picked up', wreck: 'emptied', camp: 'cleared', elite: 'beat' };
 export function say(G, l, rival) {
   const now = l.who.filter((w) => !w.later), later = l.who.filter((w) => w.later), went = `${both(now)} ${now.length > 1 ? 'were' : 'was'} heading`, also = now.length && later.length ? ` It was a later stop of ${both(later)} too.` : '', who = rival(G.sys[l.by]);
-  if (l.what === 'world') { const w = byId[l.world], name = `<b class="${w.rarity}">${w.name}</b>`, heart = G.nodes[l.id].heart, strange = l.unknown && !heart; return `${who} took ${name}${heart ? ' at the Heart' : ''}${now.length ? (strange ? `, the unknown world ${went} for` : `, where ${went}`) : strange ? `, the unknown world at a later stop of ${both(later)}` : `, a later stop of ${both(later)}`}.${also}`; }
+  if (l.what === 'world') { const w = byId[l.world], name = `<b class="${w.rarity}">${w.name}</b>`, heart = G.nodes[l.id].heart && l.world === HEART, strange = l.unknown && !heart; return `${who} took ${name}${heart ? ' at the Heart' : ''}${now.length ? (strange ? `, the unknown world ${went} for` : `, where ${went}`) : strange ? `, the unknown world at a later stop of ${both(later)}` : `, a later stop of ${both(later)}`}.${also}`; }
   const it = `${THING[l.what]} ${now.length ? `${went} for` : `at a later stop of ${both(later)}`}`; return `${who} ${DID[l.what]} ${it}.${also}`;
 }
 export function still(G, l) { // what lies there now

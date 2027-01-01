@@ -2831,3 +2831,14 @@ Brian: "Id also like to find a solve for the Light Shadow combo working before 6
 - **Mending and Burn of a bounce** go by the strength of the bounce already (50%, 75% with two Shadow and more), which is what he asked for: "the mending amount and burn amount should respect the echo value". Nothing changed; the third I had proposed is off the table. *(my reading of his words)*
 - **Goes along** *(my calls)*: the Black Sun's Echoes hit like a strike with one Charge (so 70% harder, 110% with four Light); Argent hands on one Charge for one strike; First Light still starts everybody with one Charge; the arrows over your planets show everybody who is charged.
 - **Trial fights, before and after:** one Light against one of another element 63% and 52%, two 66% and 55%, four 49% and 50%, six 4% and 65% (Fire 95%, Water 84%, Ice 59%, Shadow 20%). `node scripts/galaxy4-light.mjs measure`. The rule before: `?charges=old`. $0.
+
+## The middle once the Heart has been taken is a place like any other (kickoff 71, 2027-01-01, no change of rules)
+Brian's words and the design room's calls stand under "The middle of the map once the Heart has been taken". Built as ordered; $0, no balance run.
+- **On the map:** not written "The Heart" any more. A planet left behind is an ordinary unknown light with its first element; with nothing left the middle is "Empty space".
+- **Its reveal:** that of any world of its kind: no dark map, no "The Heart of the galaxy". The page after it says what makes the price and what sets change, as everywhere.
+- **Whoever had stood at the shut gate** knows the Heart, not the planet left behind: it is an unknown light again, and you have to go there, or a probe has. *(my call)*
+- **If you or a probe of yours are in the middle at that moment,** you are asked at once whether to reveal it. *(my call)*
+- **A planet you have revealed before in that game, or that was once yours,** stays known in the middle and shows by name, if you had been there before. *(my call)*
+- **The notice that you were flying there and somebody was faster** says "another world", not which, if you have not seen it. A later taking of that planet is no longer told as "at the Heart". *(my call)*
+- **Kept games** are put right when they are opened. *(my call)*
+- **Everywhere else on the map** a planet left where you had revealed another world is still shown at once without a reveal. Not touched, his to decide.
