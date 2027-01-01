@@ -7,6 +7,15 @@ In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-
 - **Comets:** `COMET.life` 0. `n.comet.from` is when it came; `till` exists only under the old rule and is ignored in kept games. New ones come only while fewer than `COMET.most` lie there. The news that a comet burnt out is gone from `prize.js`.
 - **Check:** `--part=capital` (15 seconds a device); comets in `probes` and `gone`.
 
+## Six Water, and whom a Water strike mends (kickoff 67, 2027-01-01, rules number 31)
+Tables: `DECISIONS.md`, same title. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-six-water/REPORT.md`.
+- **Where:** `waters` in `core.js` is one mending of one Water planet; numbers and switches `WATER` in `elements.js`. `e.best` is the planet the strike chose, `e.all` says that six Water sent the rest to everybody, `e.quick` lists who was quickened.
+- **Speed:** whole times `p.quick[ring]`, lesser ones `p.soft[ring]`, one for each Water planet. `pace` counts the whole ones first, each further one half as much as the one before it, then the lesser ones at `all`.
+- **The draw when nobody is hurt** starts from the names of the system's planets in `ready`, so the same fight is always the same.
+- **Switches:** `?sixwater=old`, `?mendpick=old` (also turns off the draw); with both, whole games are those of rules number 30 (`galaxy4-same.mjs`, 3 games, 617 comparisons). Strength then uses the fit in `ladder-before.js`.
+- **With kickoff 63** (a planet of Shadow and Water mends once for each planet its strike hits), which was not merged when this was: call `waters(sys, I, r, amount, e)` once for each planet hit, `amount` from the strength of that bounce. With six Water each call also sends its half to all others; the speed stays one for each Water planet however often it mends; each call chooses anew who is hurt most, so `e.best` would have to become a list for the threads in both views. Strength has to be fitted again after that.
+- **Shown:** flat `quickAll`, `common`, `wave`, `gather` in `view.js`; 3D `wave` in `fight3d-elements.js`. Checked by `scripts/galaxy4-acts.mjs` (`--part=elements`).
+
 ## Zooming out froze the game (kickoff 65, 2026-12-31, no change of rules)
 
 - **Cause:** `view.js` had two methods named `back`; the second (a world that stands back, from "a resource pressed dims the worlds without it", b133fb70) replaced the first (pointer to place on the map). The camera became not-a-number at the first turn of the wheel away from your system, `draw` threw, and `loop` never asked for another picture. The second is now `dims`.
