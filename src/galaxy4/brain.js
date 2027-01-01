@@ -12,6 +12,7 @@ const NAMES = Object.keys(BUILD);
 // The rules of 2026-12-31, by which rivals go after legendary worlds. ?rivals=before (RIVALS=before in front of a script) plays the rivals of the day before, without them.
 export const NEWER = ['look', 'mend'], ALL = ['commons', 'swap', 'early', 'heart', 'late', 'awake', 'cross', 'bill', ...NEWER];
 const BEFORE = (new URLSearchParams(globalThis.location?.search ?? '').get('rivals') ?? globalThis.process?.env?.RIVALS) === 'before';
+export const TRIED = ['spend', 'press', 'away', 'steady']; // rules on trial (2027-01-01): in wits.js, but in no difficulty; the yardstick switches them on (scripts/galaxy4-yard.mjs --more=press)
 export const wits = (foes, before = BEFORE) => Object.fromEntries(ALL.filter((k) => (!['late', 'look'].includes(k) || foes === 'fierce') && !(before && NEWER.includes(k))).map((k) => [k, true])); // the rules of a difficulty: fighting first late is what sets Fierce apart (Brian, 2026-12-26), and so are probes that fly into the dark (2027-01-01): on Tough the player is to hold more legendary worlds than a rival, on Fierce about as many
 // style: rules: Brian's rules of play, by name (wits.js); without them this file thinks. war: how much strength counts; mix: true takes whatever is best; kin: how much it prefers its own two traits; still: a stubborn way to order the rings.
 export function makeBrain(side, style) { return { side, next: .3 + side * .13, st: { war: 1, mix: false, kin: 1.8, dare: .12, still: null, ...style } }; }
@@ -35,7 +36,7 @@ export function bestTech(s, w, kind) { let best = null; const base = value(s, w)
 const open = new WeakMap(); export const trials = { n: 0 };
 export function think(G, B) {
   if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5 || G.stats.fights.length !== run.fights)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true); lately(G, G.sys[B.side]);
-  try { if (!B.st.rules) return mull(G, B); run ??= { t: G.t, fights: G.stats.fights.length, go: ponder(G, B) }; let r; do { trials.n = 0; r = run.go.next(); } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run); } finally { R.thinking(false); }
+  try { if (!B.st.rules && !B.st.mind) return mull(G, B); run ??= { t: G.t, fights: G.stats.fights.length, go: (B.st.mind ?? ponder)(G, B) }; /* mind: another way of thinking altogether, for measuring (standin.js) */ let r; do { trials.n = 0; r = run.go.next(); } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run); } finally { R.thinking(false); }
 }
 function mull(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st; s.nerve = st.dare; const w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
