@@ -3,15 +3,15 @@
 // might(sys) measures, about eighteen trial fights, and remembers. guess(sys) is the sum on paper, corrected by what measuring taught it (FIT): for weighing up what somebody might do, hundreds of times in a thought.
 import { copy, live, paper, planet, read, trial, worldOf } from './core.js';
 import { FIT as FIT_NOW, LADDER, RUNG, SCALE as SCALE_NOW } from './ladder.js';
-import { FIT_WAS, SCALE_WAS } from './ladder-before.js'; import { NEW, OLD } from './elements.js';
+import { FIT_ONCE, FIT_WAS, SCALE_ONCE, SCALE_WAS } from './ladder-before.js'; import { HITS, NEW, OLD } from './elements.js';
 
 // With all five elements put back, the scale and the corrections of that time; with only some of them, the corrections that belong to those.
-const SCALE = OLD ? SCALE_WAS : SCALE_NOW, OF = { heat: /^heat|jump|burn|nofade|steam/, cold: /^cold|armour|ram/, water: /^water|mend|flood/, shadow: /^shadow|echo|chorus|deep|eclipse/, light: /^light|tech charge|tech dawn|rule chain/ };
-const FIT = OLD ? FIT_WAS : { ...FIT_NOW }; if (!OLD) for (const k in OF) if (!NEW[k]) for (const t of new Set([...Object.keys(FIT), ...Object.keys(FIT_WAS)])) if (OF[k].test(t)) FIT[t] = FIT_WAS[t] ?? 0;
+const SCALE = OLD ? SCALE_WAS : HITS ? SCALE_NOW : SCALE_ONCE, OF = { heat: /^heat|jump|burn|nofade|steam/, cold: /^cold|armour|ram/, water: /^water|mend|flood/, shadow: /^shadow|echo|chorus|deep|eclipse/, light: /^light|tech charge|tech dawn|rule chain/ };
+const FIT = OLD ? FIT_WAS : { ...(HITS ? FIT_NOW : FIT_ONCE) }; if (!OLD) for (const k in OF) if (!NEW[k]) for (const t of new Set([...Object.keys(FIT), ...Object.keys(FIT_WAS)])) if (OF[k].test(t)) FIT[t] = FIT_WAS[t] ?? 0;
 
 const whole = (s) => { s.thick = 1; s.dirty = true; for (const x of read(s).L) x.p.hp = x.p.dark ? 0 : x.wall; return s; };
 const steps = LADDER.map(() => new Map()); // the rungs made so far
-function rung(j, n) { let s = steps[j].get(n); if (!s) { const k = Math.exp(n * RUNG), L = LADDER[j]; steps[j].set(n, s = whole({ ...L, side: 1, bare: true, rings: L.rings.map((p) => (p ? planet(p.id, { ...p, w: { ...p.w, hull: p.w.hull * k, war: { ...p.w.war, pow: p.w.war.pow * k } } }) : null)) })); } return s; }
+function rung(j, n) { let s = steps[j].get(n); if (!s) { const k = Math.exp(n * RUNG), L = LADDER[j]; steps[j].set(n, s = whole({ ...L, side: 1, bare: true, once: true, rings: L.rings.map((p) => (p ? planet(p.id, { ...p, w: { ...p.w, hull: p.w.hull * k, war: { ...p.w.war, pow: p.w.war.pow * k } } }) : null)) })); } return s; }
 
 // Everything about a system that its Strength depends on, as one line of text. Years only count, in whole ones, for the one rule that grows with them.
 const ageOf = (sys, p) => Math.min(60, Math.max(0, Math.floor((sys.year ?? 0) - p.took + 1e-6)));
@@ -57,5 +57,5 @@ export function proofSoon(a, b) { const k = pair(a, b), v = had.get(k); if (v !=
 // ---- The guess
 // What a system has that the sum on paper misjudges: sets of the elements, rules of single worlds, technologies and buildings that matter in a fight, how many planets it has.
 const FIGHTS = ['strike', 'hull', 'burn', 'armour', 'ram', 'mend', 'charge', 'echo', 'chorus', 'spin', 'ambush', 'dawn', 'plated', 'jump', 'flood', 'flash', 'crack', 'flow']; // what technologies add to a fight
-export function traits(I) { const o = [], n = I.on.length; for (const k of ['heat', 'cold', 'water', 'light', 'shadow']) { if (I.sets[k]) o.push([k + I.sets[k], 1]); if (I.n[k]) o.push([k, I.n[k] / n]); } for (const k in I.rule) o.push(['rule ' + k, 1]); for (const k of FIGHTS) if (typeof I.T[k] === 'number' && I.T[k]) o.push(['tech ' + k, 1]); for (const x of I.on) { for (const k in x.w.war) if (typeof x.w.war[k] === 'number' && k !== 'pow') o.push(['war ' + k, 1 / n]); if (['arsenal', 'bastion', 'relay'].includes(x.p.b)) o.push([`b ${x.p.b}${x.p.great ? '!' : ''}`, 1 / n]); } if (I.sets.heat > 2 && I.rule.steam) o.push(['heat3 steam', 1]); if (I.sets.cold > 1 && (I.T.ram || I.T.crack)) o.push(['cold2 ram', 1]); o.push(['planets' + n, 1]); return o; }
+export function traits(I) { const o = [], n = I.on.length; for (const k of ['heat', 'cold', 'water', 'light', 'shadow']) { if (I.sets[k]) o.push([k + I.sets[k], 1]); if (I.n[k]) o.push([k, I.n[k] / n]); } for (const k in I.rule) o.push(['rule ' + k, 1]); for (const k of FIGHTS) if (typeof I.T[k] === 'number' && I.T[k]) o.push(['tech ' + k, 1]); for (const x of I.on) { for (const k in x.w.war) if (typeof x.w.war[k] === 'number' && k !== 'pow') o.push(['war ' + k, 1 / n]); if (['arsenal', 'bastion', 'relay'].includes(x.p.b)) o.push([`b ${x.p.b}${x.p.great ? '!' : ''}`, 1 / n]); } if (I.sets.heat > 2 && I.rule.steam) o.push(['heat3 steam', 1]); if (I.sets.cold > 1 && (I.T.ram || I.T.crack)) o.push(['cold2 ram', 1]); if (HITS) for (const x of I.on) if (x.k.includes('shadow')) for (const k of ['cold', 'water', 'light']) if (x.k.includes(k) && (k !== 'light' || I.sets.light > 2)) o.push(['each ' + k, 1 / n]); o.push(['planets' + n, 1]); return o; }
 export function guess(sys) { const v = paper(sys); if (!v) return 0; let c = FIT.all ?? 0; for (const [k, w] of traits(sys.info)) c += (FIT[k] ?? 0) * w; return v * Math.exp(c); }
