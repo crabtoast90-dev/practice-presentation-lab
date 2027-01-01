@@ -2507,3 +2507,13 @@ Brian, on people multiplying: "This generally seems good, except the jump from o
 - **Why not 5%:** it takes from everybody. On the same 60 Standard maps against Fierce, a system earned 1,151 a year in year 60 with 5%, 1,296 before, 1,365 with 8 and 12.
 - **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
 - Strength was not fitted anew: the higher number wins 89.9% of test fights.
+
+## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 28)
+Brian, shown why Hollin's "+50% beside a Food planet" gave 29%: "I think we should change the rule. If Hollin says it gives 50% more for being beside a food planet, that should apply to all the bonuses Hollin is getting, not just the base 4 science. Let's update that rule and update the text to reflect it."
+
+- **The rule:** traits, home, neighbours, sets, buildings, callings, people and technologies multiply each other, for what a planet's trait earns, its Strike and its Health, and a trait with its set for Burn, Armour and Mending. Hollin at home beside Food with nine people: 4 x 1.5 x 1.5 x 1.48 = 13.3 Science, before 11.8.
+- **Within one line things are still added up:** three other Fire planets at 40% each are +120% *(my call: compounding each planet would make six of a kind run away)*. Gardens, Observatory and Monuments still add fixed amounts that only technologies and resource sets raise, as before.
+- **Words:** buildings say "+150% Health", "+70% Strike", "the traits of the planets beside it 30% more"; Details and "Why this much?" list the bonuses with "Each counts on everything above it."; How to play says it in one sentence.
+- **No number was changed** *(my call)*, because games kept their pace. Same maps, against Fierce, before and after: 24 Standard: sixth world in year 41.5 and 39.8, buildings 12.6 and 12.2, winner 5.1 times the second both times. 16 Large: 46.1 and 41.7, 11.5 and 12.5, 6.0 and 6.2 times.
+- **On systems of his and Kelly's played games:** 0 to 8% more Prestige a year; some fight with up to 43% more Strike, rivals' with up to 68%.
+- Strength not fitted anew: the higher number wins 90.0% of test fights. The fight look tests keep the old sum.
