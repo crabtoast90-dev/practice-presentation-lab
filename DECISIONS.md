@@ -1712,6 +1712,17 @@ Everything below is Claude's, rebuilt on the game at rules 18. All four fights w
 - **Strong raiders:** four of five beaten (The Vanth year 58.5, The Cael 63.3 and 85.0, Brian 78.0). His gave him Eldrane with twelve years to use it.
 - **Strongest over second strongest:** 9.7 at most (year 90, he over The Ninefold); the limit is 30.
 
+### "Planets beside it earn 15% more" does not say of what (2026-12-31, in the design room)
+Brian, with a picture of the card ("+6 Food a year. Planets beside it earn 15% more"): "The screenshot says planets beside it earn 15% more, but I'm pretty sure that only applies to 15% more food. We need to make that clear." And: "To make it easier for you to find, this is the common planet Dandelle."
+
+**What the rule does** *(Claude, read from `core.js` and tried on rules number 26)*: the opposite of what he took it to mean. A planet beside such a world earns 15% more of whatever its own trait earns, Energy, Science, Prestige or Food; the world's own Food is not raised. With Dandelle between them, Brimhold's Energy went from 6.75 to 7.425 a year and Kiln's Science from 5 to 5.75; with a plain Food world in Dandelle's place they earned 6.75 and 5. The 15% is a share of the trait's own amount: on Brimhold, which also has 50% for being at home, what the page showed rose by 10%. Dandelle has the same kind of line for fights, "Planets beside it strike 20% harder".
+
+**His call:** the line has to make clear what is raised. The rule stays.
+
+*(My calls in the order, his to strike:)* every world that carries the line is reworded, wherever the line is shown; where the page is about one of his planets beside such a world, the line passes the test the buildings pass since kickoff 55; the check fails for a line of this kind without its "of what".
+
+**Order:** kickoff 61, `prototypes/2026-12-31-open-galaxy-beside-it-line/` in the studio repository. A sitting, about 30 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
