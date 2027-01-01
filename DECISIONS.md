@@ -1831,6 +1831,17 @@ Brian: "Separately, I think the sun duration on the shatter freezing the outmost
 
 It is one second today (`ICE.freeze` in `elements.js`; "sun" read as "stun"). **His call:** half a second. Handed to him as a block to paste into the session of kickoff 63, which is at work in the same file, or into a session of its own if that one has finished.
 
+### Six Water mends and quickens every planet, at half (2026-12-31, in the design room)
+Brian: "Lets change 6 piece water bonus to mend all your planets at half the heal and turn rate value on every attack"
+
+**What Water does today** *(Claude, `strike`, `mendOf`, `fastOf`, `quickOf` in `core.js`, `WATER` in `elements.js`, rules number 27)*: when a Water planet strikes, it mends the one planet that is hurt most, and a planet that was really mended turns and strikes faster for a second and a half: 25% faster, 40% with four Water. A second Water planet quickening the same planet adds half as much as the one before. Six Water today: 60% faster, and all mending 75% stronger on top of two Water.
+
+**His call:** with six Water every attack mends all his planets at half the mending and quickens them at half the value.
+
+*(My calls in the order, his to change:)* it takes the place of what six Water does today; the half is taken from the strike as it is with four Water, so 20% faster for each planet; "on every attack" is read as every strike of a Water planet, and every planet is quickened whether it needed mending or not; it goes together with kickoff 63, where a planet of Shadow and Water mends once for every planet its strike hits; no other number of Water is changed.
+
+**Order:** kickoff 67, `prototypes/2026-12-31-open-galaxy-six-water/` in the studio repository. A sitting, about an hour and a quarter, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
