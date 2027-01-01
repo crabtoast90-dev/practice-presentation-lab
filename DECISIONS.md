@@ -2119,6 +2119,23 @@ Brian, with the e-mail from fal Support of 2026-12-31: "Fal responded to our ema
 
 **Records:** the item in `SHIPPING.md` is ticked; two small ones follow from the answer and are listed there (what each store asks about AI content; the films' invisible mark in the copies the game plays). The rule that no new film is made with Muse Video 2 until the answer is in `CREDITS.md` has run out; which model makes new films is unchanged (Nano Banana 3 Edit and H3 Max Turbo) unless he says otherwise.
 
+### Buildings: the same on every planet, and a Great Foundry works on its own planet only (2027-01-01, in the design room)
+Brian, opening his review of buildings and the capital, in full: "Okay, let's start with buildings in the capital since I think these two are connected. First, we made a change a couple days ago to make building cost and output scale with the rarity of the planet. I think that was bad. Let's revert that. I want all buildings to be the same on each planet. I think the overall shape of buildings right now is good. They are simple, easily understandable choices. That you can use to fine-tune your economy where you need to. But don't ask you to continually tinker with them. I think this is true for the economy buildings. I think the combat buildings are not very intuitive and could use some work. For the economy buildings, I think the gardens and the observatory are in a good spot. The foundry I'm a bit torn on, but mostly like. I think it's correct that you can't, by default, build a building that generates energy. I don't like that math problem of having to decide if you want to spend energy to get more energy. It's fine that a foundry breaks this on specifically an energy planet. Similarly, I think it's good that you can only get prestige from a foundry on a prestige planet. So I think the 3 core buildings for economy are good. For the grade buildings, let's remove the foundry affecting planets next to it. I think that's weird. We should just increase the foundry effect. This matches Gardens and Observatory and is simple and understandable. I think we're good to go on economic buildings after that."
+
+**Decided:**
+- **A building does and costs the same on every planet.** This takes back his own decision of 2026-12-30 ("A building's price and what it does go by the rarity of the world it stands on"). Not taken back from that day: buildings do not make each other or worlds dearer, and a replaced planet's building is lost.
+- **A Great Foundry no longer raises the planets beside it;** its own effect is raised.
+- **The three earning buildings stand** (Foundry, Gardens, Observatory): no building makes Energy by itself, and Prestige comes from a building only through a Foundry on a Prestige planet.
+- **The fighting buildings** (Arsenal, Bastion, Relay) "are not very intuitive and could use some work": open, his review goes on.
+
+**What the numbers were** *(Claude, `data.js` and its history)*: before 2026-12-30 one set, which is today's set for a rare world (Foundry 35%, Great 55% and 30% beside it; Gardens 5, Great 14; Observatory 6, Great 16; Arsenal 70%, Great 125%; Bastion +150%, Great +300% and 40% beside it; Relay 30%, Great also 12%), at a price of 48 and 115 Energy that grew by 12% with every planet and building owned. Today 80 and 290 Energy on a common world, 115 and 390 on a rare one, 160 and 540 on a legendary one.
+
+*(My calls in the order, his to change:)* what a building does goes back to that one set; the price is 115 and 390 everywhere, with the other two shown beside it; the Great Foundry's number keeps it worth about what it is today (estimated at about 95% of its planet's trait: 55% and 30% for one or two planets beside it, and Gardens and Observatory grow 2.8 and 2.7 times when made Great), measured by the session; the fighting buildings lose only their rarity for now; the nightly run counts buildings from now on, since his review had no numbers on them.
+
+**Named to him:** with the share for neighbours gone, all of a Great Foundry's gain lands on its planet's own resource, which is most on a Prestige or an Energy planet; Aurelune's rule spreads what planets add to their neighbours, and loses the Great Foundry from what it spreads.
+
+**Order:** kickoff 77, `prototypes/2027-01-01-open-galaxy-buildings-the-same-everywhere/` in the studio repository. A sitting, about 2 hours, $0. Not in the game yet.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
