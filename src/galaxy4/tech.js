@@ -27,8 +27,11 @@ if (EARN.all) { for (const t of TECHS) if (t.fx.earn) t.fx.earn = [t.fx.earn[0],
 
 // ---- The 23 of 2027-01-01 (Brian: "I really just want more of them"; DECISIONS.md, "More technologies"): five for each element and each resource.
 // ?techs=old on the page, TECHS=old before a script: the 35 before them, with Chorus and Siege Craft as they were. An element that is put back keeps only its old three; with all five put back none of the new ones is there.
+const asked = (k) => new URLSearchParams(globalThis.location?.search ?? '').has(k) || globalThis.process?.env?.[k.toUpperCase()] === 'on';
 const old = (new URLSearchParams(globalThis.location?.search ?? '').get('techs') ?? globalThis.process?.env?.TECHS) === 'old' || OLD;
-export const MORE = { on: !old,
+export const MORE = { on: !old, patron: .1 /* Patrons: this share of a building's price comes back as Prestige */, great: [4, 5] /* Master Builders: a Great building costs so many buildings, and without it so many */,
+  // build: Patrons and Master Builders, written against the prices of "What buildings cost" (DECISIONS.md, 2027-01-01: every building dearer than the last, Great five times a building). Off until those prices are in the game (kickoff 77): then set it to true, here and nowhere else. ?buildtechs, or BUILDTECHS=on before a script, tries them.
+  build: false || asked('buildtechs'),
   // what comes at once: so much, and more for each year of the game (then raised like all a system gets, get in game.js)
   prospect: [8, .7], census: [3, .25], field: [15, 1.5], salvage: [30, 2.5],
   jubilee: { every: 10, people: 2 }, free: 5 /* every so many-th technology costs nothing */, comets: 2,
@@ -47,6 +50,7 @@ if (MORE.on) {
   add('shadow', 1, 'afterimage', 'Afterimage', 'Shadow planets strike the moment a fight begins', { after: 1 });
   add('shadow', 2, 'twin', 'Twin Strike', `Every strike of a Shadow planet is followed by a second one at ${p(.4)} strength`, { twin: .4 });
   add('energy', 1, 'prospectors', 'Prospectors', 'Each world you reveal brings Energy, more every year', { prospect: 1 });
+  if (MORE.build) add('energy', 2, 'patrons', 'Patrons', `Every building you buy brings Prestige worth ${p(MORE.patron)} of its price`, { patron: MORE.patron });
   add('food', 1, 'census', 'Census', 'Every person born on your planets or in your capital brings Science, more every year', { census: 1 });
   add('food', 2, 'jubilee', 'Jubilee', `In year 10, 20, 30 and so on, each of your planets gains ${MORE.jubilee.people} people`, { jubilee: 1 });
   add('science', 1, 'field', 'Field Tests', 'Winning a fight brings Science, more every year', { field: 1 });
@@ -57,6 +61,7 @@ if (MORE.on) {
   add(null, 1, 'catchers', 'Comet Catchers', 'Comets give you twice as much', { comets: 1 });
   add(null, 2, 'veterans', 'Veterans', `All your planets strike ${p(.03)} harder for every fight you have won, up to ${p(MORE.vets)}`, { vet: .03 }, 1);
   add(null, 2, 'watch', 'Long Watch', `A planet you have held for ${MORE.watch.years} years earns ${p(MORE.watch.earn)} more and strikes ${p(MORE.watch.strike)} harder`, { watch: 1 });
+  if (MORE.build) add(null, 2, 'master', 'Master Builders', 'A Great building costs four times a building, not five times', { master: 1 });
   now('guns', { line: 'All your planets strike 15% harder', fx: { strike: .15 } });
   if (NEW.shadow) now('chorus', { line: 'Your Echoes bounce on to one more enemy planet', fx: { chorus: 1, far: 1 } }); // chorus alone: as it was, for the systems of the ladder (once in core.js)
 }
