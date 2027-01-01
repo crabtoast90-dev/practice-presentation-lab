@@ -2855,3 +2855,9 @@ Brian's words and the design room's calls stand under "The middle of the map onc
 - **The notice that you were flying there and somebody was faster** says "another world", not which, if you have not seen it. A later taking of that planet is no longer told as "at the Heart". *(my call)*
 - **Kept games** are put right when they are opened. *(my call)*
 - **Everywhere else on the map** a planet left where you had revealed another world is still shown at once without a reveal. Not touched, his to decide.
+
+## Cynosure left anywhere but in the middle can be taken again (2027-01-01, rules number 37)
+Brian: "Fix Cynosure being takeable if left somewhere other than the middle"
+- Only the middle has a gate. Left anywhere else, Cynosure is taken like any world, for its price and at once, by you and by rivals. *(my call: no gate and no wait there)*
+- Left in the middle again, it needs the gate again. *(my call)*
+- Ten whole games on Standard play out as before: it is seldom left behind. The number of the rules went up because such a case, set up by hand, is now part of what the number is made from.

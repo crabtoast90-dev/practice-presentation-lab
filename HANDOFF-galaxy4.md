@@ -14,7 +14,7 @@ Built and measured; waiting for a game by Brian. Tables, opinion and the numbers
 - **Page only:** whatever the page does for the Heart alone asks `inMiddle(n)` in `main.js` (the place is the middle and `R.heartHere`), never `n.heart`, which only says which place is the middle. The same in `view.js`, `log.js`, `prize.js`.
 - **`unmeet`** in `main.js`: a rival left a planet there that you never revealed or held (`mineOnce`), so the place is unknown to you again (`known`, `found`); if you or a probe are there, `R.touch` asks as on any arrival. Called after each step in which the middle was taken, and when a kept game is opened.
 - **Check:** `--part=gone-heart` (a minute or two a device; in `scripts/galaxy4-gate.mjs`). It fails on a copy from before.
-- **Open, not touched:** Cynosure left behind anywhere but in the middle can never be taken by anybody, because `takeable` asks for a gate that only the middle has; its card there says that the gate is shut. Its reveal there works now (the page used to stop with an error).
+- **Cynosure left behind anywhere but in the middle** (rules number 37) is taken like any world: `gated(n)` in `game.js` says whether a place has the gate, asked by `takeable`, both kinds of rivals and the page. Never ask for the world alone.
 
 ## Burn in the report after a fight (kickoff 70, 2027-01-01, no change of rules)
 In the game. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/REPORT.md`.

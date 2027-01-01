@@ -51,7 +51,7 @@ export function drawHeart(G, sides, set) {
 
 // The world it saves for: the best rare or legendary one it knows, as long as it can be paid for within a few years. With the climbing price every other world it takes first makes that one dearer.
 export function dream(G, B, s, w, st, ahead, inc) {
-  if (B.dream && G.t < B.dream.till) return B.dream; let best = null; const few = st.rules.commons && (R.free(s) || commons(s) > 1), swap = ((st.rules.swap && G.t > WITS.mid) || (st.rules.late && G.t >= WITS.late)) && !R.free(s); if (few || swap) for (const n of G.nodes) if (n.world && n.world !== HEART && n.taken < 0 && n.known[s.side] && (swap || rarity(n.world) !== 'common') && !(n.hold?.[s.side] > G.t)) { const y = R.years(G, s, n.id), c = R.priceOf(n.world, s), wait = (c - s.energy) / Math.max(1, inc); if (y == null || y > 14 || wait > WITS.save) continue; const g = gainOf(G, s, n.world, w, st, ahead, B.no), v = g.v / (4 + Math.max(y, wait)); if (g.v > 0 && (!best || v > best.v) && (!n.guardK || n.done || beats(G, s, n))) best = { id: n.id, c, v, gain: g.v, world: n.world }; }
+  if (B.dream && G.t < B.dream.till) return B.dream; let best = null; const few = st.rules.commons && (R.free(s) || commons(s) > 1), swap = ((st.rules.swap && G.t > WITS.mid) || (st.rules.late && G.t >= WITS.late)) && !R.free(s); if (few || swap) for (const n of G.nodes) if (n.world && !R.gated(n) && n.taken < 0 && n.known[s.side] && (swap || rarity(n.world) !== 'common') && !(n.hold?.[s.side] > G.t)) { const y = R.years(G, s, n.id), c = R.priceOf(n.world, s), wait = (c - s.energy) / Math.max(1, inc); if (y == null || y > 14 || wait > WITS.save) continue; const g = gainOf(G, s, n.world, w, st, ahead, B.no), v = g.v / (4 + Math.max(y, wait)); if (g.v > 0 && (!best || v > best.v) && (!n.guardK || n.done || beats(G, s, n))) best = { id: n.id, c, v, gain: g.v, world: n.world }; }
   return (B.dream = { ...best, till: G.t + 1.5 });
 }
 
@@ -105,7 +105,7 @@ export function* ponder(G, B) {
     const cm = comet(G, s, x, w); if (cm) opts.push({ ...cm, v: cm.v * (.9 + G.rnd() * .2) });
     let v = 0, y = null, gn = null;
     if (x.world && x.taken < 0 && (!x.heart || G.heart)) {
-      y = R.years(G, s, x.id); if (y == null) continue; if (x.world === HEART && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue;
+      y = R.years(G, s, x.id); if (y == null) continue; if (R.gated(x) && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue;
       if (x.known[i]) { const g = gainOf(G, s, x.world, w, st, ahead, B.no); gn = g; const c = billOf(s, B, x.world); if (g.v <= base * (g.swap ? (L.commons && s.energy > c * 2 ? .01 : .05) : .01)) continue; if (!first(s, B, x.world, g)) continue; const wait = Math.max(0, (c - s.energy) / Math.max(1, inc())); v = g.v * Math.min(1, (left - y) / 12) * 9 / (4 + Math.max(y, wait)); if (L.commons && G.t > WITS.mid && R.free(s) && rarity(x.world) === 'common') v *= WITS.hold; } else v = base * .2 * (R.free(s) ? 2 : 1) / (1.5 + y);
       if (x.heart && here) { if (!L.heart) { pull = B.heart ??= G.rnd() < .7 ? 6 : 1.5; keen = pull > 2; } if (!pull) continue; v = Math.max(v, base * .1 / (1 + y * .2)) * pull; }
       if (x.guardK && !x.done && !beats(G, s, x, x.heart && here && pull > 2 ? -.08 : .1)) continue;

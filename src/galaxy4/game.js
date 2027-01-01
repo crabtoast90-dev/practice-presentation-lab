@@ -227,7 +227,7 @@ export function survey(G, i, id) { const n = G.nodes[id], s = G.sys[i]; if (n.kn
 function reveal(G, i, n) { const s = G.sys[i], got = {}; n.known[i] = true; if (read(s).T.survey) { got.science = get(s, 'science', Math.round(6 + G.t * .5)); } return got; }
 export const canSurvey = (G, i, id) => { const n = G.nodes[id]; return !!n.world && n.taken < 0 && !n.known[i] && (!n.heart || G.heart) && (G.sys[i].at === id || G.sys[i].probes.some((p) => p.at === id) || !!n.found?.[i]); };
 export const guarded = (G, id) => { const n = G.nodes[id]; return (!!n.guardK && !n.done) || G.raiders.some((r) => r.guard === id); };
-export const takeable = (G, i, id) => { const n = G.nodes[id]; return !!n?.world && n.taken < 0 && n.known[i] && !guarded(G, id) && (!n.heart || G.heart) && !(n.hold?.[i] > G.t) && (n.world !== HEART || (n.gate?.side === i && n.gate.open)); };
+export const takeable = (G, i, id) => { const n = G.nodes[id]; return !!n?.world && n.taken < 0 && n.known[i] && !guarded(G, id) && (!n.heart || G.heart) && !(n.hold?.[i] > G.t) && (!gated(n) || (n.gate?.side === i && n.gate.open)); };
 // The planet as it would arrive: with the people it has, and with the people and the moon of the one it replaces. The building of that one is lost. No planet carries a moon of an element it has itself, where it would do nothing (Brian, 2026-12-31: "let's just kick off that moon from cynosure since it does nothing", then "we should also kick off any moon that overlaps with the planet that already has that moon type"): it goes back to the spare ones. Cynosure has every element, so it never carries one.
 export const takesMoon = (id, k) => !byId[id].kinds.includes(k);
 export function arrival(G, s, id, gone = null) { const n = G.nodes.find((x) => x.world === id && x.taken < 0), p = planet(id, { took: G.t, pop: (n?.left ?? (n?.heart ? 6 : wildPop(G))) + (read(s).T.settle ?? 0) }); if (gone) { if (!SITE.lost) { p.b = gone.b; p.great = gone.great; } p.moon = takesMoon(id, gone.moon) ? gone.moon : null; p.pop = Math.max(p.pop, gone.pop); p.food = gone.food; } return p; }
@@ -287,6 +287,8 @@ function guards(G, s) { if (s.at == null && !s.leg) return; const ids = s.at != 
 
 // The gate of the Heart (Brian, 2026-12-25: "so other players have some time to react and try and contest you taking it"). Once the guards are beaten, one system at a time can open it, by staying there for TIME.gate years; everyone is told. Leaving, or losing a fight there, throws the count away, and who lost has to leave before trying again.
 // Whether the Heart still lies in the middle. Once somebody has taken it, the planet left in its place is a world like any other, and the gate that was opened for the Heart means nothing any more.
+// Only the middle has a gate: Cynosure left behind anywhere else is taken like any world (Brian, 2027-01-01).
+export const gated = (n) => !!n.heart && n.world === HEART;
 export const heartHere = (G) => G.nodes[0].world === HEART && G.nodes[0].taken < 0, heartGate = (G) => (heartHere(G) ? G.nodes[0].gate : null);
 export const gateLeft = (G) => { const g = G.nodes[0].gate; return g ? Math.max(0, TIME.gate - g.t) : null; };
 function gate(G, dt) { const n = G.nodes[0]; for (const s of G.sys) if (s.barred && s.at !== 0) s.barred = false; if (!G.heart || n.world !== HEART || n.taken >= 0 || guarded(G, 0)) return; const stays = (s) => s.at === 0 && !s.path.length && !s.barred && !out(s);
