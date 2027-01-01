@@ -1946,6 +1946,35 @@ Brian: "If you reveal the heart after a player has taken it, it reveals the plan
 
 **Order:** kickoff 71, `prototypes/2026-12-31-open-galaxy-heart-gone-from-the-middle/` in the studio repository. A sitting, about 45 minutes, $0.
 
+### Brian's third Large game of 2026-12-31 (Fierce, first): a Prestige win while The Cael stayed at the edge, 560 times as strong (2026-12-31, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st_c.txt`, phone): "I won with a Prestige build where I was strong until the Cael got the heart. I think they should have won, but the chose to go to the edge of the galaxy after taking the heart instead of relentlessly fighting. They never fought it even chased me, and let me pick 2 fights with others despite being weaker."
+
+Everything below is Claude's. The game began on rules 30, went on under 31 from year 37.9 and under 36 from year 49.4. All four of his fights with rivals replay to the log's winner and length.
+
+- **How it ended:** Brian 22,104, The Vanth 14,061, The Orrery 12,502, The Cael 11,570, The Ninefold 11,280. 4,255 of his Prestige came from three won fights; six Prestige planets made 546 a year at the end, the rivals 90 to 357 (some with planets dark).
+- **He is right about The Cael.** It took the Heart in year 63.5 and flew to the strong raiders at the edge: beat one in year 76.7 (Perenna), took Marigold in 78.6, beat another in 82.9. Only then did it chase anybody: The Vanth, beaten in 87.4, its one fight with a system after the Heart. At no moment in the log was it after him. He won three fights in that time, not two (years 66.5, 76.3, 87.7), each against somebody weaker than himself.
+- **Why, from the rivals' own rules** (its choices listed in a scratch copy, with the chance in them held still, so close calls may fall otherwise):
+  1. Year 63.5: he was 1.9 years away, but 80 places off, and before year 66 a rival looks for a fight within 75. The strong raiders, nearly ten years away, came out on top.
+  2. Until year 74, and again from 78 to 83, he was 8 to 12 years away, and the fight did not pay for the years (year 78.7: worth 2,132, needed 2,279). After that it could not have reached him before the end.
+  3. Years 74 to 78: he was 4.4 to 5.5 years away and worth it. Raiders half a year away, then Marigold, counted more.
+  4. Strong raiders count up to 1.8 times for a rival that is not leading (number 7 in the quiet rules, "Fine"). The Cael was last in Prestige from year 17 to 87, so the strongest system got that push all along.
+  5. On its way to a place a rival thinks again only about one time in seven.
+- **Would it have won?** The log cannot say. In year 77.7 a win over him was worth 2,060 to it and would have cost him about 1,010; it ended 10,534 behind, and the same two cannot fight again for six years. It would have needed about three wins over him, or wins over the others too. Whole games played on from year 63.5 with a Cael that hunts would show it.
+- **Strongest over second strongest: 566 times in year 86** (The Cael 3,280,072, Brian 5,792). Over the limit of 30 in year 69 and 70, and from 75 to the end. In a straight fight it beats him in 1.4 seconds without losing anything, even with Health multiplied 125 times.
+- **It is the Heart on top of the newest rules.** Without the Heart The Cael of year 86 has 10,183. The same system on the same day under other numbers of the rules:
+
+| | rules 30 and 31 | rules 35 | rules 36 |
+|---|---|---|---|
+| The Cael, year 86 | 37,537 | 1,637,390 | 3,552,578 |
+| without the Heart | 5,111 | 9,800 | 10,183 |
+| Brian, year 86 | 2,620 | 4,746 | 5,792 |
+| The Cael over Brian | 14 times | 345 times | 613 times |
+
+  Rules 32 to 35 came in between (six Water, Shadow hits, every bonus counts on all the others); which of them did how much was not taken apart. Each was fitted anew for Strength, so the numbers of two columns compare only roughly; the gap within a column is sound.
+- **Prestige from fights is small again:** his wins paid 858, 994 and 2,403, The Cael's 2,352. He asked for 3,000 to 5,000 late.
+- **One fight lasted 37.1 seconds** (year 76.3, he over The Ninefold); at 40 it ends by time.
+- **Targets:** leader of year 60 won (Brian, 5,726 to 5,455); holder of the Heart did not.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
