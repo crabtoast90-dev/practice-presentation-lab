@@ -11,9 +11,14 @@ const kindsOf = (p) => { const w = byId[p.id]; return p.moon && !w.kinds.include
 // How many planets carry each trait, without the one that would go.
 const held = (s, gone = null) => { const n = {}; for (const { p } of live(s)) if (p !== gone) for (const k of [...kindsOf(p), ...byId[p.id].res]) n[k] = (n[k] ?? 0) + 1; return n; };
 
+// round, on trial: the elements of the legendary world it holds (the Heart does not count), the one it has most planets of first. It builds on those instead of on the element it set out with.
+export function coreOf(s, gone = null) { const n = held(s, gone), L = live(s).filter(({ p }) => p !== gone && p.id !== HEART && rarity(p.id) === 'legendary'); return L.length ? [...new Set(L.flatMap(({ p }) => byId[p.id].kinds))].sort((a, b) => (n[b] ?? 0) - (n[a] ?? 0)) : null; }
 // How much it cares for a world: its two favourite traits, as before; but from year WITS.mid on a rare or legendary world is never marked down for lying outside them.
 function liking(st, s, id, gone, year) {
-  const w = byId[id], own = s.build, k = st.kin, off = 1 / Math.sqrt(k); if (st.mix || !own) return 1; let v = (w.kinds.includes(own.el) ? k : off) * (w.res.includes(own.res) ? k : off);
+  const core = st.rules.round ? coreOf(s, gone) : null, v = likes(st, s, id, gone, year, core ? { ...s.build, el: core[0] } : s.build); return core && byId[id].kinds.some((k) => core.includes(k)) ? v * WITS.round.pull : v;
+}
+function likes(st, s, id, gone, year, own) {
+  const w = byId[id], k = st.kin, off = 1 / Math.sqrt(k); if (st.mix || !own) return 1; let v = (w.kinds.includes(own.el) ? k : off) * (w.res.includes(own.res) ? k : off);
   if (st.rules.commons && year > WITS.mid && rarity(id) !== 'common') { const n = held(s, gone), fits = w.kinds.some((q) => (n[q] ?? 0) >= 2) || w.res.some((q) => (n[q] ?? 0) >= 3); v = Math.max(v, WITS[rarity(id)][fits ? 0 : 1]); }
   return v;
 }
@@ -71,6 +76,14 @@ export function* dream(G, B, s, w, st, ahead, inc) {
   return (B.dream = { ...best, till: G.t + 1.5 });
 }
 
+// soon, on trial (Brian, 2027-01-01: rivals do not "play around buying Legendaries early enough"): a rival that has none yet picks the legendary world it can have soonest for what it brings, among those it knows and whose guards it beats, and then buys only what does not put that off. It leaves when the Energy will be there on arrival. No world counts double for it: that was taken out by his word.
+export function* aim(G, B, s, w, st, ahead, inc) {
+  const A = WITS.soon; if (G.t < A.from || G.t > A.till || R.planets(s) < A.planets || live(s).some(({ p }) => rarity(p.id) === 'legendary')) return (B.aim = null); if (B.aim && G.t < B.aim.till && G.nodes[B.aim.id].taken < 0) return B.aim; let best = null;
+  for (const n of G.nodes) if (n.world && n.taken < 0 && n.known[s.side] && rarity(n.world) === 'legendary' && !R.gated(n) && n.world !== HEART && !(n.hold?.[s.side] > G.t)) { yield BREATH; const y = n.id === s.at ? 0 : R.years(G, s, n.id), c = R.priceOf(n.world, s), wait = Math.max(0, (c - s.energy) / Math.max(1, inc)); if (y == null || Math.max(y, wait) > A.save) continue; const g = gainOf(G, s, n.world, w, st, ahead, B.no), v = g.v / (4 + Math.max(y, wait)); if (g.v > 0 && (!best || v > best.v) && (!n.guardK || n.done || (yield* beatsRun(G, s, n)))) best = { id: n.id, world: n.world, v, y }; }
+  return (B.aim = best && { ...best, till: G.t + 1 });
+}
+// May it spend so much now and still have that world about as soon? up: what the purchase adds to that world's price.
+const spares = (G, s, B, inc, cost, up = 0) => { const a = B.aim; if (!a) return true; const c = R.priceOf(a.world, s), T = Math.max(a.y, (c - s.energy) / Math.max(1, inc)); return s.energy - cost + inc * (T + WITS.soon.slack) >= c + up; };
 // What a world really costs: its price, and what it adds to the price of the world this rival saves for.
 export const billOf = (s, B, id) => { const c = R.priceOf(id, s), d = B.dream; return !B.st.rules.bill || !PRICE.climb || d?.id == null || d.world === id ? c : c + R.priceOf(d.world, s, PRICE[rarity(id)]) - R.priceOf(d.world, s); };
 // Taking this one first is worth it if both can be paid now, or if it brings more for its Energy than the other would.
@@ -96,9 +109,11 @@ export function* ponder(G, B) {
   const n = s.at != null ? G.nodes[s.at] : null, price = (id) => R.priceOf(id, s); let saving = 0, hoard = 0;
   const here = R.heartHere(G), gate = R.heartGate(G), core = L.heart && here;
   if (core && G.t >= (G.drawn ?? WITS.decide)) { const now = drawHeart(G, G.suitors, st.heart); G.hearts = G.hearts ? Object.fromEntries(G.suitors.map((j) => [j, G.hearts[j] || now[j]])) : now; G.drawn = Math.max(TIME.heart, G.t) + WITS.again; } const mine = core && G.hearts?.[i];
+  if (L.soon) yield* aim(G, B, s, w, st, ahead, inc()); else B.aim = null;
   if (n && R.takeable(G, i, n.id)) {
     let g = gainOf(G, s, n.world, w, st, ahead, B.no); const c = price(n.world); if (g.sure === false && B.passed !== n.world) { if (better(s, g)) B.passed = n.world; else { (B.no ??= {})[n.world] = G.t + 6; g = gainOf(G, s, n.world, w, st, ahead, B.no); } }
-    if (g.v > (g.swap ? value(s, w) * (L.commons && s.energy > c * 2 ? .008 : .04) : 0) && first(s, B, n.world, g)) { if (s.energy >= c) { if (R.capture(G, i, g.at)) { B.sorted = 0; B.goal = null; } } else if ((c - s.energy) / Math.max(1, inc()) < 6) { saving = c; B.goal = { id: n.id, wait: true }; } else B.goal = null; } else if (B.goal?.id === n.id) B.goal = null;
+    const fits = !B.aim || n.id === B.aim.id || R.planets(s) < WITS.soon.few || spares(G, s, B, inc(), c, R.priceOf(B.aim.world, s, PRICE[rarity(n.world)]) - R.priceOf(B.aim.world, s)); // soon: another world only if that one is not put off
+    if (fits && g.v > (g.swap ? value(s, w) * (L.commons && s.energy > c * 2 ? .008 : .04) : 0) && first(s, B, n.world, g)) { if (s.energy >= c) { if (R.capture(G, i, g.at)) { B.sorted = 0; B.goal = null; } } else if ((c - s.energy) / Math.max(1, inc()) < 6) { saving = c; B.goal = { id: n.id, wait: true }; } else B.goal = null; } else if (B.goal?.id === n.id) B.goal = null;
   }
   if (gate?.side === i && !gate.open && s.at === 0 && G.t + TIME.gate - gate.t < TIME.years - 1) { saving = price(G.nodes[0].world); B.goal = { id: 0, wait: true }; } // opening the gate of the Heart: it stays, and saves up
   if (L.awake && B.goal?.wait && !(n && n.id === B.goal.id && (n.id ? R.takeable(G, i, n.id) : gate?.side === i || R.takeable(G, i, 0) || (mine && !G.heart)))) B.goal = null; // it never waits for a world that somebody else took
@@ -107,9 +122,10 @@ export function* ponder(G, B) {
   const goal = B.goal && !B.goal.wait && G.nodes[B.goal.id]; if (goal?.world && goal.known[i] && goal.taken < 0 && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, price(goal.world)); if (goal?.type === 'elite' && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, price(SOME));
   if ((L.commons || L.swap || war) && G.t > WITS.from) { const d = yield* dream(G, B, s, w, st, ahead, inc()); if (d.id != null && G.nodes[d.id].taken < 0) hoard = d.c; }
   yield BREATH;
+  const spare = (c) => spares(G, s, B, inc(), c);
   const still = chased(G, i); /* the first player is after it: nothing that makes it stronger at once */
-  if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w, still); if (!(still && arms(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } })) && !B.goal?.wait && s.energy - c >= hoard && (!o || q > o.q)) R.raiseCall(G, i); }
-  const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w, still) : null; if (b && s.energy - b.c >= Math.max(hoard, B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal?.id ?? 0) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
+  if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w, still); if (!(still && arms(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } })) && !B.goal?.wait && spare(c) && s.energy - c >= hoard && (!o || q > o.q)) R.raiseCall(G, i); }
+  const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w, still) : null; if (b && spare(b.c) && s.energy - b.c >= Math.max(hoard, B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal?.id ?? 0) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
   if (war && !still && G.t > (B.armed ?? 0) && left > 3) { yield; if (chased(G, i)) { /* the chase began in this very moment */ } else if (!arm(G, i, s, Math.max(saving, hoard))) B.armed = G.t + 2; else B.sorted = 0; }
   if (L.spend && !war && !G.sys.some((o) => o.hunt === i) && G.t >= WITS.spend.from && G.t > (B.armed ?? 0) && !b && idle(s, Math.max(saving, hoard), inc())) { yield; if (G.sys.some((o) => o.hunt === i)) { /* somebody set off after it in this very moment */ } else if (!arm(G, i, s, Math.max(saving, hoard))) B.armed = G.t + 2; else B.sorted = 0; }
   if (L.away && G.t > (B.looked ?? 0) && !(gate?.side === i && !gate.open && s.at === 0)) { B.looked = G.t + WITS.leave.every; const c = coming(G, s); if (c) { yield; const id = refuge(G, s, c.o); if (id != null) { s.hunt = null; B.goal = null; B.gone = G.t + WITS.leave.stay; if (s.path.at(-1) !== id) R.send(G, i, id); return; } } }
@@ -117,6 +133,8 @@ export function* ponder(G, B) {
   if (L.press && s.hunt == null && G.t > (B.pressed ?? 0) && !(gate?.side === i && !gate.open)) { B.pressed = G.t + WITS.press.every; yield; const whole = read(s).L, o = whole.reduce((a, x) => a + x.p.hp, 0) > WITS.press.rest * whole.reduce((a, x) => a + x.wall, 0) ? pressing(G, i) : null; if (o && R.hunt(G, i, o.side)) { B.huntTill = G.t + WITS.press.years + 2; B.goal = null; return; } }
   if (B.goal?.wait && n?.id === B.goal.id) return;
   if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (gone(G, B.goal) || G.nodes[B.goal.id].taken >= 0 || (B.goal.id && G.nodes[B.goal.id].done && !(L.mend && G.nodes[B.goal.id].world)) || (!B.goal.id && gate && gate.side !== i))) B.goal = null; else if (s.hunt == null && (mine && B.goal?.id === 0 || G.rnd() > .15)) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
+
+  if (B.aim && s.hunt == null && B.aim.id !== s.at && !(mine && G.t > WITS.decide) && G.nodes[B.aim.id].taken < 0) { const y = R.years(G, s, B.aim.id); if (y != null && (R.priceOf(B.aim.world, s) - s.energy) / Math.max(1, inc()) <= y + WITS.soon.slack) { B.goal = { id: B.aim.id }; R.send(G, i, B.aim.id); return; } } // soon: time to leave
 
   yield; // the thought goes on in the next step of the clock (think in brain.js)
   // Where next?
