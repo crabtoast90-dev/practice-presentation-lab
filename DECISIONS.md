@@ -1924,6 +1924,8 @@ Brian: "Burn damage is currently not calculated in the end of combat damage repo
 
 **Followed exactly instead of shared out (2027-01-01).** Brian: "Oh if you have a reliable way of tracing the exact burn damage let's use that instead of my method". Burn of several planets adds up on the planet it lies on (Brian: "It should"; it always did, no rule changed), and all of it hurts and fades alike. So each planet is credited with what the Burn it laid really took off, also after it has passed on. Strikes and Burn of all planets are still what the enemy lost. The sharing above is gone.
 
+**Burn itself stays as it is (Brian, 2027-01-01).** He first wanted bigger piles to burn at a higher rate, as in The Bazaar ("isn't stacking burn above the minimum meaningless?"). A bigger pile already does more damage every second, in proportion: twice the Burn, twice the damage, and there is no minimum. In The Bazaar it also lasts longer, so twice the pile does about four times as much. Offered: the same here, piles that burn hotter, or today's Burn. He chose today's.
+
 ### The Prestige set's lines lose ", not 25%" and ", not 60%" (2026-12-31, in the design room)
 Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% more Prestige, not 25%", "6 You earn 100% more Prestige, not 60%"): "We should remove the ", not 25/60%" portion here. Tell me if that was an intentional change from Kelly"
 
