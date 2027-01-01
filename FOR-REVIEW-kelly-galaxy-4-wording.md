@@ -3,14 +3,16 @@
 **This is a proposal. Nothing in the game has been changed.** Brian decides what goes in: all of it, some of it, or none.
 
 - From: Kelly, with his Claude (star-caravan). January 1, 2027.
-- Checked against: rules number 38, commit `9f252415`. Line numbers are from that commit; if they have moved, search for the text in the "Now" column.
+- Checked against: rules number 40, commit `ef5385d6`. Line numbers are from that commit; if they have moved, search for the text in the "Now" column.
 - Kelly has said yes to every line under "New" in parts 2 to 7, except where a row says otherwise. Parts 8 and 9 are notes and questions for Brian.
+- **Second version, January 1, 2027, evening.** How to play has no tables any more (Brian). Everything else on it kept its wording. Rows that say **WAITING** are out of date since rules number 39 (buildings, Relay, the capital): leave those texts as they are in the game for now.
+- The tables in this file are only for reading it. On the page these are headings with plain text under them.
 - This is only the wording. No page was built and no line has been seen on screen yet, so check that long ones fit, on a phone too.
 
 ## 1. For the Claude who merges this
 
-1. Get the latest `main`. If the rules number in `src/galaxy4/version.js` is above 38, compare each line with the new rules before using it. Where they disagree, keep the rule and ask.
-2. **Numbers in ( ) are live.** Keep filling them in from the code, and leave the brackets out on screen. Other numbers were right at rules number 38: take those from the constants too wherever the game does so today.
+1. Get the latest `main`. If the rules number in `src/galaxy4/version.js` is above 40, compare each line with the new rules before using it. Where they disagree, keep the rule and ask.
+2. **Numbers in ( ) are live.** Keep filling them in from the code, and leave the brackets out on screen. Other numbers were right at rules number 40: take those from the constants too wherever the game does so today.
 3. Names such as (Ashlar) or (the Cael) are examples. Keep the variables, icons, colors and links that are there today.
 4. Keep the meaning of every condition around a text. Only the words change, except in part 8.
 5. Some words make pop-up links (`WORDS` and `keyed` in `words.js`). They look for "Armour", "mending", "mends" and "charged". They must learn "Armor", "healing" and "heals", or the links disappear.
@@ -139,7 +141,7 @@
 | Strength | Your whole system in a fight, as one number: how strong an opponent it can just beat, found by trial fights at full Health. Between two systems of about the same Strength either may win; the forecast on a card plays the very fight. | Your system's total combat power at full Health. |
 | Beside → **Neighboring** | The next planet inward and the next one outward. Free rings in between do not matter. | The next planet inward and the next one outward. Empty rings between them don't matter. |
 | At home | On a ring of its own climate, hot, mild or cold, the trait of a planet earns 50% more. Terraforming adds to that. | On a ring that matches its climate. Gets +(50%) resources. |
-| Shatter | Every fourth Ice hit shatters the planet it lands on, dealing extra damage and freezing it. It hits twice as hard, and for half a second the target neither turns nor strikes. Every planet an Ice strike hits counts, and the hits of all your Ice planets count together. | Every (4th) Ice hit is (2) times as strong and freezes the planet it hits for half a second. All your Ice planets share one count. |
+| Shatter | Every fourth Ice hit shatters the planet it lands on, dealing extra damage and freezing it. It hits twice as hard, and for half a second the target neither turns nor strikes. Once it has thawed it cannot be frozen again for a quarter of a second. Every planet an Ice strike hits counts, and the hits of all your Ice planets count together. | Every (4th) Ice hit is (2) times as strong and freezes the planet it hits for half a second. All your Ice planets share one count. |
 
 ### The four resources (on hover, not only on a click)
 
@@ -170,7 +172,7 @@ The short line is `SHORT` in `card.js`; the long one is `RULES` in `words.js`. K
 | Perenna | `winters` | +2% Strike on each planet for every year you hold it, up to +80% | Each of your planets gains +2% Strike for every year you've owned it, up to +80%. |
 | Proserpine | `tribute` | Prestige planets also earn Energy and Science, 35% of their trait each | Your Prestige planets also earn Energy and Science, each equal to 35% of their Prestige. |
 | Gemina | `double` | +1 to each of your elements and resources, towards their sets | Each element and resource you own counts as 1 extra planet toward its set bonuses. |
-| Aurelune | `gate` | All your planets count as beside each other: what one adds to the earnings, Strike, Health or Charge of those beside it, all of them get | All your planets count as neighboring planets. |
+| Aurelune | `gate` | All your planets count as beside each other: more earnings, Strike and Charges for neighbours reach all, and a trait finds what it asks for beside it on any ring | All your planets count as neighboring planets. |
 | Morrow | `deep` | Echoes reach one planet further, at full strength | Your Echoes bounce to 1 more enemy planet, at 100% strength instead of (50%). |
 | Corvane | `eclipse` | Your Echoes hit as hard as a strike with one Charge | Your Echoes are (1.7) times as strong. |
 | Ondine | `steam` | Your Burn also mends your planets | 50% of your Burn's damage also heals your planet with the lowest % Health. |
@@ -182,7 +184,7 @@ The short line is `SHORT` in `card.js`; the long one is `RULES` in `words.js`. K
 | Cordelia | `pulse` | A planet you mend is also charged | When a Water planet heals one of your planets, that planet gains a Charge. |
 | Cynosure | `prism` | Every planet is at home on every ring and earns 50% more there. Sets of two count as four, sets of four as six | Your planets are always at home. Set bonuses need fewer planets: 1 for the two bonus, 2 for the four, 4 for the six. |
 
-Aurelune depends on question 2 and Ondine on problem 2 (parts 8 and 9).
+Aurelune is WAITING: she leaves Relays out on purpose, so Kelly's line has to say so. Ondine depends on problem 2 in part 8.
 
 ## 7. Messages, buttons and pages
 
@@ -199,42 +201,42 @@ The "Now" column holds a piece of the old text to search for, not always the who
 | `main.js` 191 | `the next enemy planet'}, at ` | Bounces to the next (1) enemy planet at (50%) strength. |
 | `main.js` 191 | `who keep it all` | Gains (30%) of the Strike of (Ashlar and Ferrow). |
 | `main.js` 191 | `borrows from nobody` | No neighboring planets to gain Strike from. |
-| `main.js` 220 | `and does nothing until then` | Knocked out: Does nothing for (3) years, then comes back with 50% Health. |
+| `main.js` 222 | `and does nothing until then` | Knocked out: Does nothing for (3) years, then comes back with 50% Health. |
 
 ### The advice before a fight (`why`)
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `game.js` 405 | `Their armour stops much of what you throw. Your Burn goes through it` | They have high Armor. More Burn would help. |
-| `game.js` 405 | `Burn goes through it, and you have no Fire.` | They have high Armor. More Burn would help. |
-| `game.js` 405 | `They mend almost as fast as you hit.` | They have high healing. |
-| `game.js` 405 | `planets against your` | They have (5) planets, you have (3). |
-| `game.js` 405 | `They strike harder than you. A Bastion` | They deal more damage than you. More Health or Armor would help. |
-| `game.js` 405 | `They have more Health than you. You need stronger` | They have more Health than you. |
+| `game.js` 407 | `Their armour stops much of what you throw. Your Burn goes through it` | They have high Armor. More Burn would help. |
+| `game.js` 407 | `Burn goes through it, and you have no Fire.` | They have high Armor. More Burn would help. |
+| `game.js` 407 | `They mend almost as fast as you hit.` | They have high healing. |
+| `game.js` 407 | `planets against your` | They have (5) planets, you have (3). |
+| `game.js` 407 | `They strike harder than you. A Bastion` | They deal more damage than you. More Health or Armor would help. |
+| `game.js` 407 | `They have more Health than you. You need stronger` | They have more Health than you. |
 
 ### Chasing
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `main.js` 319 | `so you fly faster than they do and gain on them` | You're close enough to catch up. It takes about (3) years if they don't change course. |
-| `main.js` 319 | `You gain on them only within` | They're (5) places away. You fly faster once you're within 2 places. |
-| `main.js` 324 | `The fight starts as soon as you are near.` | You're chasing (the Cael). You'll fight once you're close enough. |
-| `main.js` 323 | `because you would lose to them: ` | Avoiding (the Vael), since you'd lose to them. This takes (2) years longer. Press to fly straight through instead. |
-| `main.js` 430 | `They follow you until they catch you or give up.` | They'll chase you until they catch you or give up. |
-| `main.js` 317 | `just fought, and leave each other alone for` | You just fought (the Cael). You can't fight each other for (4) years. |
-| `main.js` 317 | `no planet lit. There is nobody to fight just now.` | All of (the Cael's) planets are knocked out. You can't fight them yet. |
-| `main.js` 317 (and 1 more) | `None of your planets is lit. Wait until one is.` | All your planets are knocked out. You can't fight until one comes back. |
+| `main.js` 321 | `so you fly faster than they do and gain on them` | You're close enough to catch up. It takes about (3) years if they don't change course. |
+| `main.js` 321 | `You gain on them only within` | They're (5) places away. You fly faster once you're within 2 places. |
+| `main.js` 326 | `The fight starts as soon as you are near.` | You're chasing (the Cael). You'll fight once you're close enough. |
+| `main.js` 325 | `because you would lose to them: ` | Avoiding (the Vael), since you'd lose to them. This takes (2) years longer. Press to fly straight through instead. |
+| `main.js` 432 | `They follow you until they catch you or give up.` | They'll chase you until they catch you or give up. |
+| `main.js` 319 | `just fought, and leave each other alone for` | You just fought (the Cael). You can't fight each other for (4) years. |
+| `main.js` 319 | `no planet lit. There is nobody to fight just now.` | All of (the Cael's) planets are knocked out. You can't fight them yet. |
+| `main.js` 319 (and 1 more) | `None of your planets is lit. Wait until one is.` | All your planets are knocked out. You can't fight until one comes back. |
 
 ### Before a fight
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `main.js` 479 | `are within range of each other, and then you fight. ${word(f)}` | You'll fight in (2) years. |
-| `main.js` 307 | `You come within range of each other, and then you fight.` | You'll run into (the Cael) in (2) years.<br>You'd probably lose. |
-| `main.js` 284 (and 1 more) | `On the way you fight ` | You'll fight raiders on the way. You should win.<br>You'll fight raiders on the way. You'd probably lose.<br>You'll fight (2) groups of raiders on the way. |
-| `main.js` 284 (and 1 more) | `out of the way to pass round` | Takes (2) years longer to avoid (the Cael). You'd lose to them. |
-| `main.js` 479 (and 1 more) | `You can still change your rings, build, or fly away.` | You can still move your planets, build, or fly away. |
-| `main.js` 499 | `, because you are far ahead` | Lose: (40) Prestige. |
+| `main.js` 481 | `are within range of each other, and then you fight. ${word(f)}` | You'll fight in (2) years. |
+| `main.js` 309 | `You come within range of each other, and then you fight.` | You'll run into (the Cael) in (2) years.<br>You'd probably lose. |
+| `main.js` 286 (and 1 more) | `On the way you fight ` | You'll fight raiders on the way. You should win.<br>You'll fight raiders on the way. You'd probably lose.<br>You'll fight (2) groups of raiders on the way. |
+| `main.js` 286 (and 1 more) | `out of the way to pass round` | Takes (2) years longer to avoid (the Cael). You'd lose to them. |
+| `main.js` 481 (and 1 more) | `You can still change your rings, build, or fly away.` | You can still move your planets, build, or fly away. |
+| `main.js` 501 | `, because you are far ahead` | Lose: (40) Prestige. |
 
 "You'd probably lose." shows only when it is true. In the two lines about what is on the way, don't say there is no way around: see problem 1 in part 8. In the last row the percentage and the reason go; the number already counts them.
 
@@ -242,113 +244,114 @@ The "Now" column holds a piece of the old text to search for, not always the who
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `main.js` 474 | `more Prestige, so you get more than they lost` | (The Cael) lost (40). You get (60%) more from your Prestige bonuses. |
-| `main.js` 474 | `` times that, the most a win pays` : `` | (The Cael) lost (40). You get 3 times that, the maximum. |
-| `main.js` 474 | `Time ran out, and ` | Time ran out. You had a higher % Health left. |
-| `main.js` 474 | ` Your dark planets light again in` | Your knocked out planets come back in 3 years. |
-| `main.js` 474 | `and you leave each other alone for ${FIGHT.truce}` | Your planets come back in 3 years. You and (the Cael) can't fight for 6 years. |
-| `main.js` 474 | `raiders do not attack you for four years. You can still attack them` | Your planets come back in 3 years. Raiders won't attack you for 4 years. You can still attack them. |
+| `main.js` 476 | `more Prestige, so you get more than they lost` | (The Cael) lost (40). You get (60%) more from your Prestige bonuses. |
+| `main.js` 476 | `` times that, the most a win pays` : `` | (The Cael) lost (40). You get 3 times that, the maximum. |
+| `main.js` 476 | `Time ran out, and ` | Time ran out. You had a higher % Health left. |
+| `main.js` 476 | ` Your dark planets light again in` | Your knocked out planets come back in 3 years. |
+| `main.js` 476 | `and you leave each other alone for ${FIGHT.truce}` | Your planets come back in 3 years. You and (the Cael) can't fight for 6 years. |
+| `main.js` 476 | `raiders do not attack you for four years. You can still attack them` | Your planets come back in 3 years. Raiders won't attack you for 4 years. You can still attack them. |
 
 ### The Heart
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `main.js` 274 | `It holds the greatest world there is, under the strongest guard.` | The strongest planet in the galaxy is here. It opens in year 58. Beat its guards, then stay 5 years to open the gate. |
-| `main.js` 442 | `In the middle of the galaxy lies the greatest world there is` | Beat its guards, then stay 5 years to open the gate. Everyone is told when someone starts. |
-| `main.js` 383 | `lies here, the greatest world there is.` | You've reached the Heart, home of Cynosure. |
-| `main.js` 443 | `Everyone knows, and some will come for you.` | The gate is opening. Stay for 5 years without losing a fight. Rivals know and may attack you. |
-| `main.js` 443 | `they can take the greatest world there is` | They can capture the Heart in (5) years. Beat them there to reset their progress. |
-| `main.js` 444 | `Your system left. It starts from the beginning when you come back.` | You left. Progress was reset. |
-| `main.js` 444 | `You lost a fight there, so leave and come back before you try again.` | You lost a fight here. Leave and come back to try again. |
-| `main.js` 259 | `You lost a fight here, so the gate stays shut to you until you leave and come back.` | You lost a fight here. Leave and come back to try again. |
-| `main.js` 262 | `can be captured as long as you stay` | The gate is open. You can capture Cynosure. |
-| `main.js` 262 | `to go. Stay until then. Leaving, or losing a fight here` | Opening Heart's gate in 3 years. Leaving or losing a fight will reset timer. |
-| `main.js` 260 | `Nothing happens here before year` | The Heart opens in (6) years, and its guards appear. |
-| `main.js` 261 | `The guards still stand. Nothing counts until somebody has beaten them` | Beat the guards, then stay 5 years to open the gate. |
-| `main.js` 263 | `Only one system at a time can open the gate` | Only one system can open the gate at a time. (The Cael) have (3) years left. Beat them here to reset their progress. |
-| `main.js` 264 | `The gate waits.${D} Then it starts to open.` | The gate will start opening when one of your planets comes back, in (2) years. |
-| `main.js` 441 | `From now on the other systems would rather bring you down than fight each other.` | You're in the lead. From now on, rivals will attack you more often. |
+| `main.js` 276 | `It holds the greatest world there is, under the strongest guard.` | The strongest planet in the galaxy is here. It opens in year (60). Beat its guards, then stay 5 years to open the gate. |
+| `main.js` 444 | `In the middle of the galaxy lies the greatest world there is` | Beat its guards, then stay 5 years to open the gate. Everyone is told when someone starts. |
+| `main.js` 385 | `lies here, the greatest world there is.` | You've reached the Heart, home of Cynosure. |
+| `main.js` 445 | `Everyone knows, and some will come for you.` | The gate is opening. Stay for 5 years without losing a fight. Rivals know and may attack you. |
+| `main.js` 445 | `they can take the greatest world there is` | They can capture the Heart in (5) years. Beat them there to reset their progress. |
+| `main.js` 446 | `Your system left. It starts from the beginning when you come back.` | You left. Progress was reset. |
+| `main.js` 446 | `You lost a fight there, so leave and come back before you try again.` | You lost a fight here. Leave and come back to try again. |
+| `main.js` 261 | `You lost a fight here, so the gate stays shut to you until you leave and come back.` | You lost a fight here. Leave and come back to try again. |
+| `main.js` 264 | `can be captured as long as you stay` | The gate is open. You can capture Cynosure. |
+| `main.js` 264 | `to go. Stay until then. Leaving, or losing a fight here` | Opening Heart's gate in 3 years. Leaving or losing a fight will reset timer. |
+| `main.js` 262 | `Nothing happens here before year` | The Heart opens in (6) years, and its guards appear. |
+| `main.js` 263 | `The guards still stand. Nothing counts until somebody has beaten them` | Beat the guards, then stay 5 years to open the gate. |
+| `main.js` 265 | `Only one system at a time can open the gate` | Only one system can open the gate at a time. (The Cael) have (3) years left. Beat them here to reset their progress. |
+| `main.js` 266 | `The gate waits.${D} Then it starts to open.` | The gate will start opening when one of your planets comes back, in (2) years. |
+| `main.js` 443 | `From now on the other systems would rather bring you down than fight each other.` | You're in the lead. From now on, rivals will attack you more often. |
 
 ### Things on the map
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `main.js` 279 (and 1 more) | `Hang it on one of your planets, and that planet fights as` | Give it to one of your planets. That planet also counts as (Fire). |
-| `main.js` 279 (and 1 more) | `Only your system can fetch it. Passing by is enough.` | Only your system can collect it. |
-| `main.js` 281 | `Only your system can catch it. Passing by is enough.` | Only your system can collect it. |
-| `main.js` 283 | `to you, if yours is the first system that passes.` | About (60 Science). The first system to fly past collects it. |
-| `main.js` 282 | `Something may be behind it.` | Clears in year (30). There may be something behind it. |
-| `main.js` 275 | `Its light says ` | Element: (Fire) |
-| `main.js` 278 | `They hold ${EARN.all` | Beat them for about (50 Energy) and (a moon). Raiders also stop coming from here. |
-| `main.js` 277 | `They never leave this place, and they never grow stronger.` | They guard a hidden legendary planet. Beat them to reveal it. They never move or get stronger. |
-| `main.js` 438 | `Others like them will come. Everyone is told.` | They guard a hidden legendary planet. Beat them to reveal it. |
-| `main.js` 439 (and 1 more) | `The legendary world behind them lies open.` | (The Cael) beat strong raiders. The legendary planet they guarded can now be captured. |
-| `main.js` 436 | `and more wait where you have not looked` | (3) new places appeared on your map. There are more in areas you haven't explored. |
-| `main.js` 428 | `It lies somewhere in the gold ring on your map. Old beacons know more.` | It's somewhere inside the gold ring on your map. Beacons give more clues. |
-| `main.js` 428 | `The search is down to the small gold ring on your map.` | It's inside the smaller gold ring on your map. |
-| `main.js` 428 | `You know exactly where it is.` | Its exact location is on your map. |
-| `main.js` 249 | `A clue to the hidden legendary world nearest your home.` | Gives a clue to the hidden legendary planet closest to your starting point. If there are none left, gives (60 Science). |
+| `main.js` 281 (and 1 more) | `Hang it on one of your planets, and that planet fights as` | Give it to one of your planets. That planet also counts as (Fire). |
+| `main.js` 281 (and 1 more) | `Only your system can fetch it. Passing by is enough.` | Only your system can collect it. |
+| `main.js` 283 | `Only your system can catch it. Passing by is enough.` | Only your system can collect it. |
+| `main.js` 285 | `to you, if yours is the first system that passes.` | About (60 Science). The first system to fly past collects it. |
+| `main.js` 284 | `Something may be behind it.` | Clears in year (30). There may be something behind it. |
+| `main.js` 277 | `Its light says ` | Element: (Fire) |
+| `main.js` 280 | `They hold ${EARN.all` | Beat them for about (50 Energy) and (a moon). Raiders also stop coming from here. |
+| `main.js` 279 | `They never leave this place, and they never grow stronger.` | They guard a hidden legendary planet. Beat them to reveal it. They never move or get stronger. |
+| `main.js` 440 | `Others like them will come. Everyone is told.` | They guard a hidden legendary planet. Beat them to reveal it. |
+| `main.js` 441 (and 1 more) | `The legendary world behind them lies open.` | (The Cael) beat strong raiders. The legendary planet they guarded can now be captured. |
+| `main.js` 438 | `and more wait where you have not looked` | (3) new places appeared on your map. There are more in areas you haven't explored. |
+| `main.js` 430 | `It lies somewhere in the gold ring on your map. Old beacons know more.` | It's somewhere inside the gold ring on your map. Beacons give more clues. |
+| `main.js` 430 | `The search is down to the small gold ring on your map.` | It's inside the smaller gold ring on your map. |
+| `main.js` 430 | `You know exactly where it is.` | Its exact location is on your map. |
+| `main.js` 251 | `A clue to the hidden legendary world nearest your home.` | Gives a clue to the hidden legendary planet closest to your starting point. If there are none left, gives (60 Science). |
 
 ### Planets and capital
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `main.js` 308 | `You will be told when you can afford` | The game will pause when you can afford (Eldrane). |
-| `main.js` 296 | `The game will pause as soon as you have enough.` | The game will pause when you have enough Energy. |
-| `main.js` 148 | `You lose the building of the planet it replaces.` | You lose its building. Its moon and people move to the new planet. |
-| `main.js` 426 | `` came back to you.`; note(t `` | (Eldrane) is already (Fire), so you get your (Fire) moon back. |
-| `main.js` 426 | `A moon to hang again` | Your moon was returned. |
-| `main.js` 328 | `Really take it down? You get nothing back` | Destroy this building? You get nothing back. |
-| `main.js` 208 | `and more with its people. Nobody can attack it.` | Your star. Earns (5) of every resource a year, and (6) from year (30). More people earn more. |
-| `main.js` 362 | `Your Science reached the next mark. It changes your whole system, for good.` | Choose one. It's permanent. |
-| `main.js` 204 | `your capital chooses what it is best at.` | You can choose a specialization in year (22). |
-| `main.js` 205 | `One of these, for good. Each counts the people living in your capital` | Choose your capital's specialization. This is permanent. You can upgrade it 4 times with Energy. |
-| `main.js` 206 | `<b>Your capital is ${/^[aeiou]/i` | Your capital is now a (Monarchy). |
-| `main.js` 514 | `<b>Raise capital ` | Upgrade capital (130 Energy): (Monarchy) to level (2) |
+| `main.js` 310 | `You will be told when you can afford` | The game will pause when you can afford (Eldrane). |
+| `main.js` 298 | `The game will pause as soon as you have enough.` | The game will pause when you have enough Energy. |
+| `main.js` 148 | `You lose the building of the planet it replaces.` | WAITING: rules number 39 changed this. New wording comes from Kelly. |
+| `main.js` 428 | `` came back to you.`; note(t `` | (Eldrane) is already (Fire), so you get your (Fire) moon back. |
+| `main.js` 428 | `A moon to hang again` | Your moon was returned. |
+| `main.js` 330 (and 1 more) | `Really take it down? You get nothing back` | Destroy this building? You get nothing back. |
+| `main.js` 210 | `and more with its people. Nobody can attack it.` | Your star. Earns (5) of every resource a year, and (6) from year (30). More people earn more. |
+| `main.js` 364 | `Your Science reached the next mark. It changes your whole system, for good.` | Choose one. It's permanent. |
+| `main.js` 206 | `your capital chooses what it is best at.` | You can choose a specialization in year (20). |
+| `main.js` 207 | `One of these, for good. Each counts the people living in your capital` | WAITING: rules number 39 changed this. New wording comes from Kelly. |
+| `main.js` 208 | `<b>Your capital is ${/^[aeiou]/i` | Your capital is now a (Monarchy). |
 
 ### The capital's specializations (`CALLINGS` in `data.js`)
 
-| Now | New name | New line |
-|---|---|---|
-| Exchange | Free Market | Earns (0.8) Energy a year for each person in your capital. |
-| Granary | Agrarian State | Earns (0.8) Food a year for each person in your capital. |
-| Academy | Technocracy | Earns (0.7) Science a year for each person in your capital. |
-| Court | Monarchy | Earns (0.6) Prestige a year for each person in your capital. |
-| War Council | Military State | All your planets have (2%) more Strike for each person in your capital. |
-| Citadel | Protectorate | All your planets have (2.5%) more Health for each person in your capital. |
+The names stay. The line of each is WAITING: since rules number 39 it no longer counts people.
+
+| Name now | New name |
+|---|---|
+| Exchange | Free Market |
+| Granary | Agrarian State |
+| Academy | Technocracy |
+| Court | Monarchy |
+| War Council | Military State |
+| Citadel | Protectorate |
 
 ### Tips for new players
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `main.js` 488 | `<b>This is all you have.</b>` | This is your system. Your star and planets travel together across the map. |
-| `main.js` 488 | `<b>Four resources.</b> ${` | Energy buys planets and buildings. Food grows your population. Science unlocks technologies. Prestige is your score. |
-| `main.js` 488 | `Every planet does one of each.` | (Ashlar) earns (Food) and fights with (Ice). Every planet has a resource and an element. Press it to see its numbers. |
-| `main.js` 489 | `Your two probes fly out by themselves` | Its color shows its element. Your 2 probes explore automatically and reveal planets. Only your system can capture them. |
-| `main.js` 489 | `Yours find such places by themselves.` | Your probes will explore this. |
-| `main.js` 489 | `To take a world, fetch something or fight` | Only your system can capture, collect or fight here. Press it to see what it is. |
-| `main.js` 489 | `Beside every world you have revealed stands what it earns.` | Revealed planets show what they earn. Send your system there to capture one. |
-| `main.js` 489 | `<b>The years wait for you.</b>` | Time is paused. Press this when you're ready. The game pauses itself when something needs you. |
-| `main.js` 490 | `<b>Hot, mild and cold rings.</b>` | Planets earn (50%) more on a ring that matches their climate. In combat, planets closer to your star attack more often, and your outermost planet gets hit first. Drag a planet to move it. |
-| `main.js` 491 | `<b>These count your traits.</b>` | You get bonuses for having 2, 4 or 6 planets with the same element or resource. Press one to read it. |
-| `main.js` 492 | `<b>These lines show who helps whom.</b>` | These lines show which planets help each other. Most only help neighboring planets. |
-| `main.js` 493 | `Probes cannot catch it. The later the year` | The first system to fly past collects it. Gains value each year. |
-| `main.js` 494 | `They come for your Energy, and beating them pays.` | They attack to steal your Energy. Beat them to earn Energy. Press them to see your odds. |
-| `main.js` 495 | `what they are building towards and how a fight would go` | Press a name to see their planets, their strategy and your odds against them. |
+| `main.js` 490 | `<b>This is all you have.</b>` | This is your system. Your star and planets travel together across the map. |
+| `main.js` 490 | `<b>Four resources.</b> ${` | Energy buys planets and buildings. Food grows your population. Science unlocks technologies. Prestige is your score. |
+| `main.js` 490 | `Every planet does one of each.` | (Ashlar) earns (Food) and fights with (Ice). Every planet has a resource and an element. Press it to see its numbers. |
+| `main.js` 491 | `Your two probes fly out by themselves` | Its color shows its element. Your 2 probes explore automatically and reveal planets. Only your system can capture them. |
+| `main.js` 491 | `Yours find such places by themselves.` | Your probes will explore this. |
+| `main.js` 491 | `To take a world, fetch something or fight` | Only your system can capture, collect or fight here. Press it to see what it is. |
+| `main.js` 491 | `Beside every world you have revealed stands what it earns.` | Revealed planets show what they earn. Send your system there to capture one. |
+| `main.js` 491 | `<b>The years wait for you.</b>` | Time is paused. Press this when you're ready. The game pauses itself when something needs you. |
+| `main.js` 492 | `<b>Hot, mild and cold rings.</b>` | Planets earn (50%) more on a ring that matches their climate. In combat, planets closer to your star attack more often, and your outermost planet gets hit first. Drag a planet to move it. |
+| `main.js` 493 | `<b>These count your traits.</b>` | You get bonuses for having 2, 4 or 6 planets with the same element or resource. Press one to read it. |
+| `main.js` 494 | `<b>These lines show who helps whom.</b>` | These lines show which planets help each other. Most only help neighboring planets. |
+| `main.js` 495 | `Probes cannot catch it. The later the year` | The first system to fly past collects it. Gains value each year. |
+| `main.js` 496 | `They come for your Energy, and beating them pays.` | They attack to steal your Energy. Beat them to earn Energy. Press them to see your odds. |
+| `main.js` 497 | `what they are building towards and how a fight would go` | Press a name to see their planets, their strategy and your odds against them. |
 
 ### Pause settings, start page
 
 | Where | Now (search for this) | New |
 |---|---|---|
-| `main.js` 633 | `<h3>Stop the years</h3>` | Pause the game |
+| `main.js` 635 | `<h3>Stop the years</h3>` | Pause the game |
 | `main.js` 67 | `when what you were flying for is gone` | when your destination is gone |
 | `main.js` 67 | `gone: 'when what you were flying for is gone', probe: 'when a probe finds a world'` | when a probe finds a planet |
 | `main.js` 67 | `when there is news of a legendary world` | when you get a clue to a legendary planet |
-| `data.js` 78 | `Room to look around` | Easiest. Good for learning the game. |
-| `data.js` 78 | `They keep up with you` | Rivals play on equal terms with you. |
-| `data.js` 78 | `They mean to win` | Hardest. Rivals earn more than you. |
-| `main.js` 578 | `Best with sound. About an hour.` | Takes about an hour. Your game saves on this device, so you can stop anytime. Best with sound. |
-| `main.js` 621 | `This game will be lost. Press again to leave` | You'll lose this game. Press again to leave. |
+| `data.js` 90 | `Room to look around` | Easiest. Good for learning the game. |
+| `data.js` 90 | `They keep up with you` | Rivals play on equal terms with you. |
+| `data.js` 90 | `They mean to win` | Hardest. Rivals earn more than you. |
+| `main.js` 580 | `Best with sound. About an hour.` | Takes about an hour. Your game saves on this device, so you can stop anytime. Best with sound. |
+| `main.js` 623 | `This game will be lost. Press again to leave` | You'll lose this game. Press again to leave. |
 
 ### End screen (`end.js` unless it says otherwise; the page before it in `main.js` has some of the same lines)
 
@@ -361,10 +364,10 @@ The "Now" column holds a piece of the old text to search for, not always the who
 | `end.js` 45 | `<p>In fights with rivals you won <b` | Prestige from fighting rivals: won (60), lost (40) |
 | `end.js` 46 | `<h2>Your ninety years</h2><ul class="w-tallies">` | Your 90 years |
 | `end.js` 41 | `<h2 class="w-h3">What decided it</h2>` | Key moments |
-| `main.js` 600 | `led from the first years to the last.` | You led the whole game. |
-| `main.js` 601 | `in a fight and took` | You beat (the Cael) in a fight and won (60) Prestige. |
-| `main.js` 601 | `opened the Heart of the galaxy.` | (The Cael) captured Cynosure, the planet at the Heart. |
-| `main.js` 601 | `` , a legendary world.` `` | You captured (Eldrane), a legendary planet. |
+| `main.js` 602 | `led from the first years to the last.` | You led the whole game. |
+| `main.js` 603 | `in a fight and took` | You beat (the Cael) in a fight and won (60) Prestige. |
+| `main.js` 603 | `opened the Heart of the galaxy.` | (The Cael) captured Cynosure, the planet at the Heart. |
+| `main.js` 603 | `` , a legendary world.` `` | You captured (Eldrane), a legendary planet. |
 | `end.js` 46 | `<p class="w-you">You learned</p>` | Technologies you learned |
 | `end.js` 33 | `Play again in a new galaxy</button><button class="w-log"` | Play again |
 
@@ -372,7 +375,7 @@ The totals: (9) planets captured, (40) planets revealed, of (75), (3) comets col
 
 ### How to play, the whole page from top to bottom
 
-Line 575 (`HOW`) and line 633 (`$('#help')`) of `main.js`. This replaces all of its text. Headings are ours to suggest; the order is yours.
+Line 577 (`HOW`) and line 635 (`$('#help')`) of `main.js`. This replaces all of its text. Headings are ours to suggest; the order is yours.
 
 
 | Topic | New |
@@ -399,50 +402,12 @@ Line 575 (`HOW`) and line 633 (`$('#help')`) of `main.js`. This replaces all of 
 | Light | Each time a Light planet hits, neighboring planets gain a Charge. A planet's next hit uses all its Charges and is (70%) stronger for each one. Max Charges: (2). |
 | Shadow | When a Shadow planet hits, the hit bounces to the next enemy planet inward at (50%) strength. Everything the hit does carries over. |
 | Clues | Some legendary planets are hidden. Each takes 3 clues to find: a large gold ring, a smaller one, then its exact location. You get 3 clues automatically by year 33, and beacons give more. |
-| Your capital | Earns 3 of every resource a year, plus 1 more every 10 years. Each new person there adds (6%). In year 22, choose a permanent specialization that gets stronger with each person. You can upgrade it 4 times. |
-| Buildings | One per planet. Each can be upgraded once. You lose it if you replace the planet. Buildings are stronger and cost more on rarer planets. |
+| Your capital | WAITING: rules number 39 changed this. New wording comes from Kelly. |
+| Buildings, and the six lines under it | WAITING: rules number 39 changed this. New wording comes from Kelly. |
 | Finding planets | Press a resource at the top to highlight planets that earn it. You can also pick an element in the bar below. Press it again to clear. |
 | Planet library | Every planet in the game |
 
 Under each element and resource, its bonuses for 2, 4 and 6 as in part 4.
-
-**Where each resource comes from (new table)**
-
-|  | Energy | Food | Science | Prestige |
-|---|---|---|---|---|
-| Your planets and capital | ✓ | ✓ | ✓ | ✓ |
-| Buildings |  | Gardens | Observatories |  |
-| Comets | ✓ |  | ✓ | ✓ |
-| Wrecks | ✓ |  |  |  |
-| Beating raiders | ✓ | ✓ | ✓ | ✓ |
-| Beating rivals | ✓ |  |  | ✓ |
-| Beacons with no clues left |  |  | ✓ |  |
-
-Raiders always give Energy. Some carry one of the others too.
-
-**Under "Your capital" (new table):** for each person in your capital
-
-|  | Level 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Free Market: Energy a year | 0.8 | 1.5 | 2.4 | 3.6 | 5.2 |
-| Agrarian State: Food a year | 0.8 | 1.5 | 2.4 | 3.6 | 5.2 |
-| Technocracy: Science a year | 0.7 | 1.3 | 2.1 | 3.1 | 4.5 |
-| Monarchy: Prestige a year | 0.6 | 1.1 | 1.8 | 2.7 | 4 |
-| Military State: Strike, all planets | 2% | 4% | 7% | 11% | 16% |
-| Protectorate: Health, all planets | 2.5% | 5% | 8.5% | 13% | 19% |
-
-**Under "Buildings" (new table):** common / rare / legendary. It takes the place of "these are the numbers on a rare world".
-
-| Building | Normal | Upgraded |
-|---|---|---|
-| Foundry | Planet earns 25 / 35 / 45% more resources. | Planet earns 40 / 55 / 75% more resources. Neighboring planets get +20 / 30 / 40% resources. |
-| Gardens | +4 / 5 / 7 Food a year. | +10 / 14 / 19 Food a year. |
-| Observatory | +5 / 6 / 8 Science a year. | +12 / 16 / 21 Science a year. |
-| Arsenal | Planet has +50 / 70 / 95% Strike. | Planet has +95 / 125 / 165% Strike and hits all enemy planets at once. Each takes less damage the more there are, from 100% with one planet down to 41% with six. |
-| Bastion | Planet has +110 / 150 / 200% Health. | Planet has +225 / 300 / 400% Health. Neighboring planets get +30 / 40 / 55% Health. |
-| Relay | Gains 22 / 30 / 40% of the Strike of neighboring planets. | The same, and 9 / 12 / 16% from all your other planets. |
-
-Please take the numbers of these tables from the code, so they stay right.
 
 **Marks on the map**
 
@@ -473,30 +438,26 @@ Please take the numbers of these tables from the code, so they stay right.
 
 ## 8. Notes for Brian: problems found along the way
 
-All checked again at rules number 38. Not fixed by us.
+Checked again at rules number 40: still there. Not fixed by us.
 
 1. **The pathfinder can turn back through raiders you would lose to, although the way ahead is clear.** It happens when your system is between two places and you send it somewhere new. `route()` through `lead()` in `game.js` compares going on with turning back by distance alone, and never counts that the place behind is guarded. The page then says "There is no way round", which is not true. Seen with game seed 53, standard map, year 74: the system had just left place 158 (guarded) for place 63, and 174 destinations would have sent it back through 158. In 17 whole games with computer players, about 67,000 possible trips, the game said "no way round" 178 times, and 175 of those had one. 174 came from that one moment, so it is rare but real. Not checked: whether those raiders would have left the system alone just then.
 2. **Ondine still heals the old way.** Water now heals the planet with the lowest percent of Health. Her healing from Burn (`I.rule.steam` in `core.js`) still picks the planet missing the most Health points. Kelly's line says lowest percent.
 3. **Corvane on a Shadow planet's card.** The line shows the normal Echo strength and adds ", charged". Show the real strength and drop ", charged".
-4. **Upgraded Arsenal** says it hits every enemy planet, but not that each takes less the more there are. Add that to the building's line on a planet's card too.
-5. **Proserpine.** Her 35% leaves out Prestige from the Monuments technology. Kelly's short line says "35% of their Prestige". Could it count all of it? Then the line is fully true.
-6. **Texts that were not true,** already right in the new lines: "They mend almost as fast as you hit" shows whenever half their planets are Water, nothing is measured. "An Ice planet on the outside": Ice helps from any ring. "took 60 Prestige" is what the winner got, which can be more than the loser lost. "opened the Heart" shows when Cynosure is captured. "more Health left" at the time limit is the higher percent. The red star has three meanings and How to play explained one.
+4. **Proserpine.** Her 35% leaves out Prestige from the Monuments technology. Kelly's short line says "35% of their Prestige". Could it count all of it? Then the line is fully true.
+5. **Texts that were not true,** already right in the new lines: "They mend almost as fast as you hit" shows whenever half their planets are Water, nothing is measured. "An Ice planet on the outside": Ice helps from any ring. "took 60 Prestige" is what the winner got, which can be more than the loser lost. "opened the Heart" shows when Cynosure is captured. "more Health left" at the time limit is the higher percent. The red star has three meanings and How to play explained one.
 
 ### Layout wishes that go with the words
 
 - The four resource lines on hover. Today hovering lists only where a resource comes from.
-- How to play gets its own text and the three tables above.
-- On a building's card: "Buildings are stronger and cost more on rarer planets."
+- How to play gets its own text, without tables.
 - On the fight screen: drop the line about Health counting several times over. A player can't act on it.
-- The capital's choice: earning and fighting in two groups, the player's real number on each, all levels and costs before choosing, and a button to confirm. Kelly has a page to click through; ask him for it.
+- The capital's choice: earning and fighting in two groups, and a button to confirm, because it is permanent.
 
 ## 9. Questions for Brian
 
 1. Is "knocked out" fine for a beaten planet?
-2. Aurelune makes all your planets count as neighbors, but the Relay still counts only the real ones. On purpose? If yes, her line needs "except for Relays".
-3. The advice before a fight: only the reason, the reason and a tip, or less? Today it shows the first reason it finds, not the biggest one.
-4. Strength is always worked out at full Health, so after a rough fight it looks higher than you really are. Should it drop while planets are hurt?
-5. Is Glacier Plates (Armor worth 50% of Health, full again every fight) meant to be that much better than Hardened Crust (30% more Health)? Both are first-level technologies.
-6. An Upgraded Relay adds nothing until you have planets that are not next to it. With 2 planets it is always wasted Energy. Should the page say so?
+2. The advice before a fight: only the reason, the reason and a tip, or less? Today it shows the first reason it finds, not the biggest one.
+3. Strength is always worked out at full Health, so after a rough fight it looks higher than you really are. Should it drop while planets are hurt?
+4. Is Glacier Plates (Armor worth 50% of Health, full again every fight) meant to be that much better than Hardened Crust (30% more Health)? Both are first-level technologies.
 
-Settled since Kelly asked: bonuses now multiply each other, a shattering hit freezes the planet it hits, Water heals the lowest percent, and 4 Food got stronger. Thank you!
+Settled since Kelly asked: bonuses now multiply each other, a shattering hit freezes the planet it hits, Water heals the lowest percent, 4 Food got stronger, Aurelune leaves Relays out on purpose, and an Upgraded Relay is no longer wasted in a small system. Thank you!
