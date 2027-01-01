@@ -1796,6 +1796,23 @@ Brian, while playing (rules 26): "Critical bug. I left it on the final reveal sc
 
 **Order** *(my call: a fault that stops play goes first)*: kickoff 65, `prototypes/2026-12-31-open-galaxy-zoom-out-freeze/` in the studio repository. It rebuilds his game from the log when he has it, puts the cause right, and makes the game go on answering whenever the map's picture fails.
 
+### Star Drive comes down to 30%, and a chase from close has to gain (2026-12-31, in the design room)
+Brian: "I just tried to chase down the orrery, and I was not faster than them, even though I was on very close to them. I'm guessing this is because they had warp drive, which I believe gives 40% move speed, and so does chasing. We should retune this a little bit so that you can still chase someone down from close even if they have warp drive, though it takes longer. I've been feeling warp drive is overtuned, so we could probably just nerf it to 30%."
+
+**What the rules do today** *(Claude, `speedOf` and `close` in `game.js`, `FIGHT.chase` and `FIGHT.gain`, rules number 27)*: Star Drive is 40%, as he thought. The chase is not 30% on top of the chaser's own speed: a chaser flies 30% faster than **the faster of the two**, so it gains on any prey, Star Drive or not. But only while it is within two places of its prey, counted along the lanes (his own rule of 2026-12-28, "nobody should chase just to travel faster"). Farther off it flies at its own speed, and a prey with Star Drive is 40% faster than a chaser without. What looks close on the map can be three places or more by the lanes.
+
+**Tried in the rules** (a system flying away from its chaser, three Large maps, years 30 and 55; the flight was steered crudely, so the years are rough): from one place apart the prey was caught in 0.3 to 1.9 years, with Star Drive or without; from two places in 0.5 to 7.8 years; from three places mostly in 5 to 12 years; from five places a prey with Star Drive against a chaser without was caught in one game of three, and in the others the gap doubled in fourteen years (70 to 142, 79 to 142).
+
+**Star Drive in the tables** (the night of 2026-12-31, rules 15, 10,000 games of automatic players, before systems flew faster from year 50): about half of all systems learned it, and those won 17% and 18% of their games where a fifth is even; allowing for who learned it, +1 ±1. Automatic players do not chase or keep away as he does.
+
+**What happened in his own chase is not known yet**: the log of that game had not come.
+
+**His call:** Star Drive 30%; a chase from close catches even a prey with Star Drive, though it takes longer.
+
+*(My calls in the order, his to change:)* "close" becomes what looks close on the map and not two places by the lanes, the session proposing the measure and the number; his rule of 2026-12-28 holds; the session first rebuilds his chase from the log if it is there.
+
+**Order:** kickoff 66, `prototypes/2026-12-31-open-galaxy-star-drive-and-the-chase/` in the studio repository. A sitting, about an hour and a half, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
