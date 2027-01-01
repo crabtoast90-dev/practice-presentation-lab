@@ -109,16 +109,14 @@
 | 4 Energy | Everything costs 15% less | Planets, buildings and capital upgrades cost 15% less. |
 | 6 Energy | Everything costs 35% less | Planets, buildings and capital upgrades cost 35% less. |
 | 2 Food | You earn 25% more Food | You earn 25% more Food. (no change) |
-| 4 Food | Each person adds 8% to earnings, Strike and Health, not 6% | Each person adds an extra 2% resources, Strike and Health. |
-| 6 Food | Each person adds 12% to earnings, Strike and Health | Each person adds an extra 6% resources, Strike and Health. |
+| 4 Food | Each person adds 8% to earnings, Strike and Health, not 6% | Each person adds 8% resources, Strike and Health. |
+| 6 Food | Each person adds 12% to earnings, Strike and Health | Each person adds 12% resources, Strike and Health. |
 | 2 Science | You earn 25% more Science | You earn 25% more Science. (no change) |
 | 4 Science | Choose from four technologies | Gain 1 extra technology to choose from. |
 | 6 Science | Every technology you choose brings a second one from the same choice | When you pick a technology, you also get a random one from the other choices. |
 | 2 Prestige | You earn 25% more Prestige | You earn 25% more Prestige. (no change) |
 | 4 Prestige | You earn 60% more Prestige | You earn 60% more Prestige. |
 | 6 Prestige | You earn 100% more Prestige | You earn 100% more Prestige. |
-
-6 Food: the new line counts from the normal 6%, not from the 4 Food bonus: 12% in all.
 
 ## 5. Pop-up notes on words (`KEYS` in `words.js`; `elements.js` puts newer texts over some of them)
 
