@@ -1813,6 +1813,24 @@ Brian: "I just tried to chase down the orrery, and I was not faster than them, e
 
 **Order:** kickoff 66, `prototypes/2026-12-31-open-galaxy-star-drive-and-the-chase/` in the studio repository. A sitting, about an hour and a half, $0.
 
+### Kickoff 66 is withdrawn; Star Drive stays at 40% for now (2026-12-31, in the design room)
+Brian, a few minutes after kickoff 66 was handed over: "Let's forget this kickoff then. Though we should investigate why I was not catching them, because it was not multiple places by the lane. I was in the same lane as them. We can hold off on nerfing Star Drive for now."
+
+The entry above, "Star Drive comes down to 30%, and a chase from close has to gain", is **not in force**: Star Drive stays at 40%, and "close" stays two places by the lanes. Its explanation of his chase, that what looked close was three places or more by the lanes, was wrong: he was on the same lane.
+
+### Why a chase on the same lane did not catch: two ways found in the rules (2026-12-31, in the design room)
+**Tried in the rules** *(Claude; rules number 27, Large maps, chaser one place behind its prey on one line of lanes, the prey with Star Drive unless said)*:
+- **The rule works when the prey only flies away.** The chaser flew 25 a year against the prey's 20 in year 40 (34 against 26 in year 62) and caught it on five maps of five, after 1.2, 2.6, 3.1, 3.3 and 4.0 years. It gains about 5 a year on a lane that is about 20 long, so a chase from one lane back takes years even when nothing is wrong.
+- **A prey that is itself chasing somebody near it cannot be caught.** Then it too flies 30% faster than the faster of its pair: chaser 25, prey 24 a year with Star Drive; 18 and 18 without. The gap does not close. The rule was written for one chaser and one prey (Brian, 2026-12-28: "nobody should chase just to travel faster"); nobody decided what happens when the prey is a chaser too.
+- **Within six years of a fight between the two, the chase is refused** ("calm"), and a system that only follows gets no chase speed and no fight.
+
+**Not known:** which of these, or something else, happened in his chase of The Orrery. The log of that game has not come; a block with the questions to ask it was handed to him for the logs room. **Nothing is ordered or changed.**
+
+### The freeze of a shatter lasts half a second (2026-12-31, in the design room)
+Brian: "Separately, I think the sun duration on the shatter freezing the outmost planet is too long. It doesn't need to be long to be satisfying. Let's reduce it by half. I think it's 1 second, so 0.5 seconds."
+
+It is one second today (`ICE.freeze` in `elements.js`; "sun" read as "stun"). **His call:** half a second. Handed to him as a block to paste into the session of kickoff 63, which is at work in the same file, or into a session of its own if that one has finished.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
