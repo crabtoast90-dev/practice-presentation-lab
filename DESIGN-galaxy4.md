@@ -212,7 +212,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Light** | Light planets strike 60% harder | Charged strikes hit 2.5 times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit three times as hard, three 3.5 times |
 | **Shadow** | Echoes bounce on to the next two enemy planets, at three quarters strength | Echoes bounce on to the next four enemy planets | Echoes bounce on to every enemy planet |
 | **Energy** | You earn 40% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | You earn 40% more Food | Each person adds 7% to earnings, Strike and Health, not 6% | Each person adds 10% to earnings, Strike and Health |
+| **Food** | You earn 40% more Food | Each person adds 8% to earnings, Strike and Health, not 6% | Each person adds 12% to earnings, Strike and Health |
 | **Science** | You earn 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
 | **Prestige** | You earn 40% more Prestige | You earn 190% more Prestige, not 40% | You earn 290% more Prestige, not 190% |
 

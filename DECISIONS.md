@@ -2499,3 +2499,11 @@ Brian's words stand under "'Planets beside it earn 15% more' does not say of wha
 - **The little arrow above your planets** from such a world to its neighbour had the colour of the world's own resource, so Dandelle's was Food green whatever it raised. It now has the colour of what it raises there. *(my call: it told the same wrong story)*
 - **How to play** did not carry the rule; one sentence under "What earns" does now. *(my call)*
 - **Its twin, "Planets beside it strike 20% harder", is as it was** (he understood it). It is a share of the same sort: on a planet with other bonuses it shows as less.
+
+## Four and six Food worlds give more (2027-01-01, rules number 27)
+Brian, on people multiplying: "This generally seems good, except the jump from only 6 to 7% on for food seems too low to satisfaction for a for-set piece. Let's either drop the base to 5% or buff the 4 to 8%. If we do buff the 4 to 8%, then we should probably buff the 6 piece a little bit as well."
+
+- **Chosen of his two ways** *(my call)*: each person adds 6% as before, 8% with four Food worlds (was 7%), 12% with six (was 10%): a third more, then double, the same steps the sets had before people multiplied.
+- **Why not 5%:** it takes from everybody. On the same 60 Standard maps against Fierce, a system earned 1,151 a year in year 60 with 5%, 1,296 before, 1,365 with 8 and 12.
+- **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
+- Strength was not fitted anew: the higher number wins 89.9% of test fights.
