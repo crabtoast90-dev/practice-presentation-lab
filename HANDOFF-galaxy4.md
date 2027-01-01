@@ -1,5 +1,15 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## A rival being chased does not buy Strength (kickoff 76, 2027-01-01, rules number 38)
+In the game; waiting for a game by Brian. Tables and opinions: KellyNToast1 `prototypes/2027-01-01-open-galaxy-chased-rivals-do-not-arm/REPORT.md`; words `DECISIONS.md`, "A rival he is chasing does not buy Strength".
+- **Where:** `chased(G, side)` (is the first player after it?) and `arms(s, rings, more)` (would this raise its Strength at once?) in `brain.js`. Asked at each of the places where a rival's mind buys: `bestBuild(s, w, still)` and the raise of the capital in `mull` and `ponder`, `arm` in `wits.js`, and the calling in `mull`. The rules of the game (`build`, `raiseCall` in `game.js`) refuse nothing. A new way for a rival to buy has to ask too.
+- **`arms`:** the sum on paper unchanged: no. The guess higher: yes. Otherwise trial fights (`might`, about 35 ms), rare. So no thought of a rival holds a picture up.
+- **`calmBuild`:** while chased, a planet whose best building fights is left alone; among the others the best that earns.
+- **Switch:** `CHASED.on`, `?chased=old`, `CHASED=old`; the log's head then says `chasedOld`. Proof: `CHASED=old node scripts/galaxy4-same.mjs --old=<a worktree of rules 37>`.
+- **Measuring:** `scripts/galaxy4-chased.mjs`: alone the rules (a quarter of a minute), `--logs` (two minutes), `--games` (11 minutes for 16 maps of each size), `--long` (ten minutes for 4).
+- **Check:** `--part=chased` (about a minute a device).
+- **Seen, not changed:** the stand-in a rival weighs a purchase on (`as` in `brain.js`) does not carry the fights it has won, so a rival with the world that strikes harder for every fight won judges everything it might buy a little low.
+
 ## Shadow hits count (kickoff 63, 2026-12-31, rules number 33)
 Built and measured; waiting for a game by Brian. Tables, opinion and the numbers proposed: KellyNToast1 `prototypes/2026-12-31-open-galaxy-shadow-hits-count/REPORT.md`; words `DECISIONS.md`, "Shadow hits count".
 - **The rule:** whatever a Shadow planet's other elements do when it strikes, they do once for every planet the strike hits. The front planet's share at once, as before; each further hit's share once all blows of the moment have landed (`again` in `strike`, `core.js`), by that hit's strength. What the further hits did is in `e.more`, one entry a hit (`hop`, `mend`, `put`, `charge`); a hit in `e.hits` carries `count`, `shatter` and `froze`. Whatever reads a strike has to read both.

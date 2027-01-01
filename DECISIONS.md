@@ -2057,7 +2057,17 @@ It follows his words of the same night: "I don't want rivals building combat bui
 
 **Named to him:** a chase kept up from far away for years would keep a rival from buying Strength all that time. The session measures how long his chases last and gives its view on bounding the rule.
 
-**Order:** kickoff 76, `prototypes/2027-01-01-open-galaxy-chased-rivals-do-not-arm/` in the studio repository. A sitting, about 1 hour, $0. Not in the game yet.
+**Order:** kickoff 76, `prototypes/2027-01-01-open-galaxy-chased-rivals-do-not-arm/` in the studio repository. A sitting, about 1 hour, $0. Built the same day, see below.
+
+**Built (kickoff 76, 2027-01-01, rules number 38):**
+- While the first player chases a rival, it buys no building, makes none Great and raises its capital no further if that would raise its Strength at once. On Calm, Tough and Fierce. The moment the chase ends, however it ends, it buys as ever.
+- "At once" is asked of the game's own measure: what changes nothing in a fight is free; what the quick estimate of Strength calls a gain is refused; where the two disagree trial fights decide. *(my call)*
+- A planet holds one building, so a planet where the rival would rather have one that fights is left free until the chase is over, not filled with one that earns. Otherwise a chase of two years would weaken it for the whole game. *(my call)*
+- Late in the game Fierce tears down buildings that earn to put up ones that fight; during a chase it does not. *(my call, follows from the rule)*
+- Choosing the calling of the capital (year 22, free) waits too, if it is one that fights; in practice only Calm ever chooses such a one. *(my call)*
+- Not bounded, and not told on the page: both reported to Brian with an opinion, for his word.
+- Measured in the twelve logs (eleven of his games, one of Kelly's): 96 chases of a rival, 60 ended in the fight; in 14 (8 of those with a fight) the rival bought Strength on the way, 27% in the middle one of the eight and 71% at most. All of it buildings, never the capital.
+
 ### The night also tells what systems do, not only what they own (kickoff 75, 2027-01-01)
 Brian: "I think we also should extract learnings from the 5000 games per night that aren't specific to the tuning of individual combat or resource types, though that is hard to separate." Built: every game of the night writes down what each of its five systems did, the night's file ends with "What winners do", the same from night to night, and a place for his stand-in beside his target of 40%. No rule of the game and nothing about how the rivals play has changed.
 
