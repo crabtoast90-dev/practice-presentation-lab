@@ -1,7 +1,7 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
 ## The map late in the game on a phone (kickoff 72, 2027-01-01, no change of rules)
-In the game; rules number 37 stays. Tables and opinion: KellyNToast1 `prototypes/2026-12-31-open-galaxy-map-lag-on-phones/REPORT.md`.
+In the game; the number of the rules does not change by it. Tables and opinion: KellyNToast1 `prototypes/2026-12-31-open-galaxy-map-lag-on-phones/REPORT.md`.
 - **Where time goes:** `time(name, f)` in `pace.js` times rivals, rules, raiders (their flying), made (making raiders as strong as the year asks for), fights, picture, strength, panels. The debug report splits every slow moment and every ten seconds by it (`split` in `debug.js`) and says how many bands are on the map. The numbers beside a wait belong to the picture before it.
 - **Work that waits for a picture:** `tickRun`, `thinkRun`, `raiderRun`, `latelyRun`, `beatsRun`, `guardRun`, `dream` are written as `function*`; each `yield` is a place where the page may draw. Everybody else calls `tick`, `think` and so on, which run them through (`whole`). On the page `goes` and `step` in `main.js` carry on with what is owed, and `finish()` ends it before any press, key or kept game, so that nobody ever acts on half a step. A new call to a piece with a `yield` inside another such piece needs `yield*`. Nothing may change the game between two slices.
 - **Trial fights:** systems made up for a trial fight (`bare`) or a rival's thought (`lean`) are worked out by `readBare` in `core.js`, a second, wordless copy of the rules of `read`. **Whoever changes `read` changes `readBare` as well**; `node scripts/galaxy4-short.mjs` (five seconds) compares them on 20,000 made-up systems and stands in the check.
