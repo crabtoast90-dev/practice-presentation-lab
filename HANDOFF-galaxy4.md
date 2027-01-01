@@ -409,7 +409,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
 - **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`. Since rules number 27 (Jan 1, 2027) 6%, 8% with four Food worlds, 12% with six.
 - **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs --back=fit` finds no difference then (`fit` because Strength was fitted anew).
-- **Closed on Jan 1, 2027 (rules number ):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number -1. Details list the bonuses one under another, "Each counts on everything above it".
+- **Closed on Jan 1, 2027 (rules number 34):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number 33. Details list the bonuses one under another, "Each counts on everything above it".
 
 ## What a building's line says (Dec 31, 2026, kickoff 55)
 - **State:** in the game. No rule or number changed; whole games play out the same.

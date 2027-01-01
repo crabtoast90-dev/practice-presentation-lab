@@ -1,7 +1,7 @@
 // What a system earns in a year and how it fights. No picture in here. Everything adds up in one list, so the page can always say why a number is what it is.
 // A system: { side, rings: [planet or null] x 6, hub: { pop, food }, tech: [ids], call: { k, lv } or null }. A planet: { id, b: building or null, great, moon, pop, food, took, hp, armour, burn, charge, over, dark, lap, n: strikes made in this fight, fast: how much faster than usual it turns just now }.
 import { FIRE, HITS, ICE, LIFT, LIGHT, NEW, OLD, SHADOW, WATER } from './elements.js';
-import { CALLINGS, EARN, moreOf, SIX, RINGS, HOME, KINDS, RES, BURN, ARMOUR, MEND, CHARGE, ECHO, worksOf, ADDS, BUILD, HULL, FIGHT, POP, HUB, hubOf, decade, TWO, ONES, PILE } from './data.js';
+import { BONUS, CALLINGS, EARN, moreOf, SIX, RINGS, HOME, KINDS, RES, BURN, ARMOUR, MEND, CHARGE, ECHO, worksOf, ADDS, BUILD, HULL, FIGHT, POP, HUB, hubOf, decade, TWO, ONES, PILE } from './data.js';
 import { byId } from './worlds.js';
 import { techBy } from './tech.js';
 
