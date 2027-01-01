@@ -1,11 +1,11 @@
 // Writes DESIGN-galaxy4.md: the whole design of the fourth open galaxy in plain words. Numbers and tables come from the game's own data, so run it again after a change: node tools/galaxy4/design.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as D from '../../src/galaxy4/data.js';
-import { MORE, TECHS } from '../../src/galaxy4/tech.js';
+import { TECHS } from '../../src/galaxy4/tech.js';
 import { FIRE, ICE, LIGHT, SHADOW, WATER } from '../../src/galaxy4/elements.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
-const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, SITE, buildLine, CALL, CALLINGS, PRICE, FOES, HEAR, HULL, TECH, TRAVEL, FASTER, PROBE, HINT, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
+const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, WORK, BARRAGE, STEPS, buildLine, CALL, CALLINGS, PRICE, FOES, HEAR, HULL, TECH, TRAVEL, FASTER, PROBE, HINT, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
@@ -212,28 +212,29 @@ A moon carries one element. Hung on a planet, it lets that planet fight with tha
 
 One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
 
-**What a building does and costs goes by the rarity of its world** (Brian, 2026-12-30: "Common world buildings are cheaper and less impactful. Legendary world buildings are more expensive and more impactful. The same goes for their greater buildings."). Nothing you own makes a building dearer.
+**A building does and costs the same on every planet** (Brian, 2027-01-01; from 2026-12-30 until then it went by the rarity of its world). The first costs ${WORK.first} Energy. **Every building ever bought makes the next ${pc(WORK.more)} dearer**; making one Great counts as buying one, and one that was taken down or lost still counts. Making one Great costs ${WORK.great} times what a building costs at that moment. Worlds do not make buildings dearer, nor buildings worlds. Bulk Orders and the Energy set take their share off.
 
-${head('World', 'Building', 'Making it Great')}
-${['common', 'rare', 'legendary'].map((k) => row(k[0].toUpperCase() + k.slice(1), `${SITE[k][0]} Energy`, `${SITE[k][1]} Energy`)).join('\n')}
+${head('Buildings bought before', ...[0, 1, 2, 3, 4, 5, 6, 8, 10])}
+${[1, WORK.great].map((m, i) => row(i ? 'Making one Great, Energy' : 'The next building, Energy', ...[0, 1, 2, 3, 4, 5, 6, 8, 10].map((n) => Math.round(WORK.first * m * (1 + WORK.more) ** n).toLocaleString('en-US')))).join('\n')}
 
-${head('Building', 'On a common world', 'On a rare world', 'On a legendary world')}
-${Object.entries(BUILD).flatMap(([k, b]) => [false, true].map((g) => row(`**${g ? 'Great ' : ''}${b.name}**`, ...['common', 'rare', 'legendary'].map((rarity) => buildLine(k, { rarity }, g))))).join('\n')}
+${head('Building', 'What it does', 'Great')}
+${Object.entries(BUILD).map(([k, b]) => row(`**${b.name}**`, ...[false, true].map((g) => buildLine(k, { rarity: 'rare' }, g)))).join('\n')}
 
 - **Every bonus counts on all the others** (Brian, 2027-01-01): 50% more is 50% more of all the planet has, whether from a trait, its home, a neighbour, a set, a building, a calling, its people or a technology. Something counted ("for each other planet") is added up within its own line first. The card of a planet also says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
-- **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its people move to the new planet, and so does its moon unless the new planet has that element already. The page says what you lose before you confirm.
-
-- A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strike (on a rare world ${pc(WORKS.rare.relay[0])}), and to a Great one all the others lend some as well (${pc(WORKS.rare.relay[2])}). Lent Strike is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **A replaced planet's building moves to the new planet**, Great or not (Brian, 2027-01-01, taking back "a replaced building is lost" of 2026-12-30). So do its people, and its moon unless the new planet has that element already.
+- A building can be torn down for nothing back, to make room for another. The next one costs what the next one costs.
+- **A Great Foundry and a Great Bastion help only their own planet** (Brian, 2027-01-01). Their numbers were set so that they are worth what they were with the planets beside them: over the systems of 48 played games the best place for a Great Foundry earned the same at 94%, and all the Health a Great Bastion gave came to 391% of its own planet's.
+- **The Relay sets others off.** When its planet fires, your next planet inward fires too, with a Great one the next planet outward as well. "Next" skips empty rings and dark planets. What is set off does all a strike does (Burn, the Ice count, Charges, mending, bounces) at that share of its strength, and it sets nothing off itself. On your innermost planet a plain Relay does nothing. It is the third Relay: the first set others off and Relays in a row set each other off, "by far the best late game building due to their muktiplicative nature"; the second borrowed Strike.
+- **A Great Arsenal gives Barrage.** Each of several enemy planets takes 1 through the root of their number, at least ${pc(BARRAGE.least)}. On a planet that has Barrage already each takes ${BARRAGE.twice} times that, never more than the whole strike: of six, ${pc(Math.max(BARRAGE.least, 1 / Math.sqrt(6)))} becomes ${pc(BARRAGE.twice * Math.max(BARRAGE.least, 1 / Math.sqrt(6)))}.
 
 ## 12. The capital and its calling
 
 The capital is your star. It cannot be attacked, does not fight, and makes the same of everything each year: ${HUB.energy} Energy, Food, Science and Prestige in years 0 to ${HUB.every - 1}, ${HUB.more} more of each every ${HUB.every} years, ${HUB.energy + HUB.more * HUB.most} from year ${HUB.every * HUB.most} on (Brian, 2026-12-30: \"This is the baseline output of your capital.\"). It has people like a planet, and they raise this as they raise a planet.
 
-**In year ${CALL.from}** it takes one calling, for good. It can then be raised four times, for ${CALL.cost.slice(1).join(', ')} Energy. Every calling pays by the people living in the capital.
+**In year ${CALL.from}** it takes one calling, for good. What the calling gives **grows with the year by itself**, every ${CALL.every} years until year ${20 + CALL.every * (STEPS - 1)}; no Energy raises it and the people of the capital do not count for it (Brian, 2027-01-01). Sets and technologies raise it with all else the capital puts out. The numbers lie 30% under what his own callings paid him in eleven logged games, in which he raised them for Energy.
 
-${head('Calling', 'For each person in the capital, level 1 to 5')}
-${Object.values(CALLINGS).map((c) => row(`**${c.name}**`, `${c.side === 'war' ? c.per.map(pc).join(', ') : c.per.join(', ')} ${c.res === 'strike' ? 'more Strike on all planets' : c.res === 'wall' ? 'more Health on all planets' : `${RES[c.res].name} a year`}`)).join('\n')}
+${head('Calling', 'What it gives', ...Array.from({ length: STEPS }, (_, i) => `From year ${20 + CALL.every * i}`))}
+${Object.values(CALLINGS).map((c) => row(`**${c.name}**`, c.res === 'strike' ? 'more Strike on all planets' : c.res === 'wall' ? 'more Health on all planets' : `${RES[c.res].name} a year`, ...c.by.map((v) => (c.side === 'war' ? pc(v) : v)))).join('\n')}
 
 **Known problem.** Brian: "Right now the system is simple and the correct choice is usually to take the resource you have the least generation of, which is the opposite of what we want from a specialization system". Three designs that answer it are written in \`DESIGN-capital-callings.md\`: The Seventh Planet (rewards what you have), The Furnace (what you earn), The Charter (what you do). None is built.
 
@@ -245,7 +246,7 @@ ${Object.values(CALLINGS).map((c) => row(`**${c.name}**`, `${c.side === 'war' ? 
 - Strong ones appear after your third technology.
 - A choice can be left open; Science goes on piling up.
 - **The dividing line:** a technology makes something you do stronger; only legendary worlds break rules.
-- **Five for each element and each resource, the rest for everybody** (Brian, 2027-01-01). The newer ones pay for something you do or own (a world revealed, a birth, a fight won, a legendary world held) rather than adding one more share on top of everything: the game multiplies enough already.${MORE.build ? '' : ' Two of them, Patrons (Energy) and Master Builders (everybody), wait for the new prices of buildings.'}
+- **Five for each element and each resource, the rest for everybody** (Brian, 2027-01-01). The newer ones pay for something you do or own (a world revealed, a birth, a fight won, a legendary world held) rather than adding one more share on top of everything: the game multiplies enough already.
 
 ${head('Technology', 'Belongs to', 'When', 'What it does')}
 ${[...Object.keys(KINDS), ...Object.keys(RES), null].map(tech).join('\n')}
@@ -490,7 +491,7 @@ Worth knowing before suggesting them again.
 - **Supply, Prosperity and three buildings on a planet** (version one). Too many small decisions.
 - **Breaking away from a losing fight.** Removed: "lets just remove Break Away as a mechanic for now".
 - **Cheaper prices for whoever trails.** Removed on his word; the leader at year 60 now wins more often.
-- **The Relay that made other planets strike.** It multiplied.
+- **The first Relay, which set off other planets and other Relays.** It multiplied. Since 2027-01-01 a Relay sets planets off again, but never another Relay.
 - **Pathfinders you could also steer.** They now fly alone and are three.
 - **A symbol for the guards of unknown legendary worlds, element signs over the reveal, and the ceremony for common worlds.** They gave surprises away or stood in the way of the art.
 

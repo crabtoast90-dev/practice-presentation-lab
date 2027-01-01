@@ -1,4 +1,5 @@
 // What prices, buildings, Food and the Heart do to whole games of the fourth open galaxy: the same maps, played by the computer under two or more sets of numbers (Brian, 2026-12-30: the pace of buying has to stay what it was).
+// Since 2027-01-01 (kickoff 77) buildings cost by how many were bought (WORK in data.js); states that set SITE are played only with WORKS=old in front of the script.
 //   node scripts/galaxy4-buying.mjs --out=folder --states=was,now [--n=100] [--from=1] [--sizes=standard,large] [--foes=fierce] [--off] [--w=4] [--table]
 // states: was = the rules of 2026-12-29, hub = the same with today's base income of the capital, now = the game as it is, or name=PATH:number+PATH:number (numbers of data.js; HEART:.8 scales what Cynosure earns).
 // off: every game in which somebody takes the Heart is played a second time, the same to that moment, and there the Heart vanishes: its taker has its old planet and its Energy back. How often the taker still wins says how much of its wins it brought along.

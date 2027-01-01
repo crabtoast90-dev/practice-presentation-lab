@@ -1,12 +1,12 @@
 // How the rivals of Tough and Fierce think: today's thinking (brain.js) with Brian's rules of play laid over it (RIVALS-answers.md: the rules in part 3, what each was worth in parts 5 and 6). commons: rare and legendary worlds before a second common; swap: whatever raises Strength most; early: an economy first; heart: the weighted chance; late: fighting first from year WITS.late on (Fierce only); awake: a repair, see there; cross: late in the game no chase is too long (crossFrom); bill: what a world adds to the price of the one it saves for counts as part of its price (Brian, 2026-12-30, billOf). Since 2026-12-31 they find legendary worlds (NEWER in brain.js, part 9 of RIVALS-answers.md): look (Fierce only): its probes fly into the dark too, not only to lights it has seen; mend: a repair, a world whose guards somebody else beat is not forgotten on the way there. Each is a switch in st.rules; with all of them off this plays exactly like brain.js. The rules that did not win are not in here. spend, press, away (at their own place below): three rules on trial since 2027-01-01, with soon and round (a legendary world early, and building on its element), off in every game. Numbers in data.js, WITS.
-import { CALL, CALLINGS, PRICE, SITE, TIME, WITS } from './data.js';
+import { CALL, CALLINGS, PRICE, SAME, SITE, TIME, WITS, WORK } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, read, trial } from './core.js';
 import { guess, might } from './strength.js';
 import { arms, as, beatsRun, BREATH, bestBuild, bestCall, bestTech, chased, comet, gone, hoped, SOME, sort, SUITS, trials, value, want } from './brain.js';
 import * as R from './game.js';
 
-const LATE = 58, rarity = (id) => byId[id].rarity, commons = (s) => live(s).filter((x) => rarity(x.p.id) === 'common').length;
+const LATE = TIME.heart, rarity = (id) => byId[id].rarity, commons = (s) => live(s).filter((x) => rarity(x.p.id) === 'common').length;
 const kindsOf = (p) => { const w = byId[p.id]; return p.moon && !w.kinds.includes(p.moon) ? [...w.kinds, p.moon] : w.kinds; };
 // How many planets carry each trait, without the one that would go.
 const held = (s, gone = null) => { const n = {}; for (const { p } of live(s)) if (p !== gone) for (const k of [...kindsOf(p), ...byId[p.id].res]) n[k] = (n[k] ?? 0) + 1; return n; };
@@ -43,7 +43,7 @@ const better = (s, g) => { const a = fresh(copy(as(s, g.rings))), b = fresh(copy
 // Late: every building that only earns can give way to one that fights, when the Energy is there for it.
 function arm(G, i, s, keep) {
   const purse = s.energy - keep, m0 = guess(s); let best = null;
-  for (const { p, r } of live(s)) { if (p.dark || !p.b || ['arsenal', 'relay', 'bastion'].includes(p.b)) continue; const c1 = R.buildPrice(s, p), c2 = c1 + R.buildPrice(s, p, true) * (SITE.on ? 1 : 1.15); if (purse < c1) continue; for (const b of ['arsenal', 'relay', 'bastion']) { const m = s.rings.slice(), great = purse >= c2; m[r] = { ...p, b, great }; const t = as(s, m), up = guess(t) / Math.max(1, m0); if (!best || up > best.up) best = { r, b, up, great, rings: m }; } }
+  for (const { p, r } of live(s)) { if (p.dark || !p.b || ['arsenal', 'relay', 'bastion'].includes(p.b)) continue; const c1 = R.buildPrice(s, p), c2 = c1 + R.buildPrice(s, p, true) * (SAME.on ? 1 + WORK.more : SITE.on ? 1 : 1.15); if (purse < c1) continue; for (const b of ['arsenal', 'relay', 'bastion']) { const m = s.rings.slice(), great = purse >= c2; m[r] = { ...p, b, great }; const t = as(s, m), up = guess(t) / Math.max(1, m0); if (!best || up > best.up) best = { r, b, up, great, rings: m }; } }
   if (!best || best.up < WITS.arm || !better(s, best)) return false; R.raze(G, i, best.r); if (!R.build(G, i, best.r, best.b)) return false; if (best.great) R.makeGreat(G, i, best.r); return true;
 }
 

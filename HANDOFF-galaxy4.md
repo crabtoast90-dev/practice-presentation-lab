@@ -8,7 +8,18 @@
 - **Switch:** `?techs=old`, or `TECHS=old` before a script: the 35 before, whole games as before (`TECHS=old node scripts/galaxy4-same.mjs --old=<a worktree of the older game>`). An element put back with `?elements=old:` leaves out its two. Trying numbers: `TECHS_SET=tinder.tinder:.3,MORE.field:20/2`.
 - **Nothing of their own in the picture, flat or 3D:** Backdraft, Spring Tide, Lightspeed, Afterimage, Veterans, Long Watch. They show as strikes, speed and damage the picture has already.
 - **Check:** `scripts/galaxy4-techs.mjs` (rules, two seconds), `--part=techs` (rules and page); each has to be seen with its technology and must not be without it. `offers`: how often a build is offered its own. `fights`: Strength added.
-- **Fit of Strength:** done anew for the new technologies, scale kept; the test's systems come from games with them (`strength-systems.json.gz`). Right in 90% of fights, the bar is 89. Of Brian's seven fights, the one of year 66.3 now goes to The Cael, whose Strength with the new Chorus is measured at 3,942 and was 6,430.
+- **Fit of Strength:** done anew for the new technologies, scale kept; the test's systems come from games with them (`strength-systems.json.gz`). Right in 89.3% of fights, the bar is 89.
+
+## Buildings and the capital (kickoff 77, 2027-01-01, rules number 39)
+In the game; waiting for a game by Brian and for his word on the Great buildings. Tables and opinions: KellyNToast1 `prototypes/2027-01-01-open-galaxy-buildings-and-capital/REPORT.md`; his words `DECISIONS.md`, the entries of that day.
+- **Switch:** `SAME.on` in `data.js`, `?works=old`, `WORKS=old`; a log's head then says `worksOld`. It puts back what buildings do and cost, the lost building of a replaced planet, the calling and its raises (with the button), and the Heart in year 58. `SITE`, `WORKS_WAS`, `per` and `CALL.cost` are only read then.
+- **Price:** `built` counts on the system (in `build` and `makeGreat`, `game.js`); `workPrice(s, great, more)` is the only place that works a price out. Kept games without `built` get their standing buildings counted.
+- **Relay:** the end of `strike` in `core.js`, entries in the fight's log carry `set`; such a strike returns before it could set anything off. `near` of Aurelune is not asked: it goes by the rings.
+- **Barrage twice:** `x.twice`, `barrage(x, n)`.
+- **Callings:** `by` in `CALLINGS`, `stepOf`, `growsIn`, `callOf(call, pop, year)`; `call.v` holds a value still while Strength is measured. Numbers from `node scripts/galaxy4-works.mjs --calls`.
+- **Strength:** the systems of the ladder keep the old buildings (`once`), fitted with `--fit --scale=keep`; the fit before is `FIT_38` in `ladder-before.js`.
+- **Traps:** the Heart's year is `TIME.heart`, never the number; Orpheon adds the others' Strike to its own, so an Arsenal looks weaker on it; a test that calls `fresh()` wakes dark planets.
+- **The night** counts buildings (`works` in `galaxy4-learned.mjs`, written down by `bought` in `galaxy4-record.mjs`); a building that moved with a replaced planet is not counted again.
 
 ## A yardstick for the rivals (kickoff 74, 2027-01-01, no change of rules)
 Measuring only; nothing in the game is different. Tables and opinion: `RIVALS-answers.md`, part 11; KellyNToast1 `prototypes/2027-01-01-open-galaxy-rivals-yardstick/REPORT.md`.
@@ -73,7 +84,7 @@ In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-
 
 ## A button for the capital, and comets that stay (kickoff 68, 2027-01-01, rules number 30)
 In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-capital-button/REPORT.md`.
-- **The button:** `raiseButton` in `main.js`, called with Technologies from `hud`, so it hides whenever Technologies does. There while `me.call && canCall()`. `#raise` beside Technologies from 1,440 wide, above it on narrower laptops; `#raise2` in the dock on upright phones, where Technologies shrinks to sign and number, so the dock stays as high as it was. Press: the capital's card, the years halt as with the Capital box. The glow of the first time: `stats.raiseSeen`, class `first`.
+- **Since rules number 39 only with `?works=old`.** **The button:** `raiseButton` in `main.js`, called with Technologies from `hud`, so it hides whenever Technologies does. There while `me.call && canCall()`. `#raise` beside Technologies from 1,440 wide, above it on narrower laptops; `#raise2` in the dock on upright phones, where Technologies shrinks to sign and number, so the dock stays as high as it was. Press: the capital's card, the years halt as with the Capital box. The glow of the first time: `stats.raiseSeen`, class `first`.
 - **The Capital box:** gold edge while a raise can be paid (`can`), no pulsing; it pulses only while a calling can be chosen (`new`).
 - **Comets:** `COMET.life` 0. `n.comet.from` is when it came; `till` exists only under the old rule and is ignored in kept games. New ones come only while fewer than `COMET.most` lie there. The news that a comet burnt out is gone from `prize.js`.
 - **Check:** `--part=capital` (15 seconds a device); comets in `probes` and `gone`.
@@ -339,7 +350,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 ## Technologies, callings and the night on GitHub's machines (session of Dec 28, 2026, kickoff 34)
 - **Sections three and four:** `scripts/galaxy4-learned.mjs`. The record of a game (`galaxy4-record.mjs`) now holds every technology with its moment and every calling with its level; `learnt()` writes them down, for simulated games and for logs. Counts live beside the planets in `hero/galaxy4/planet-wins.json` as `tech`, `calls` and `deal` of each part; they count fewer games than the planets where planets were counted before this session.
 - **The number that allows for who learned it** is reached as for planets (`against()` in `galaxy4-tables.mjs`). `lead` in the record (ahead or behind in technologies at that moment) is written down but not used.
-- **Fair test of the callings:** the same map six times, another calling dealt to the first player in year 22 (`deal` in `galaxy4-play.mjs`). Kept as patterns, a bit for each calling whose game was won, so differences are measured map by map. Nothing in `src/galaxy4/` changed for it.
+- **Fair test of the callings:** the same map six times, another calling dealt to the first player in year 22 (20 since rules number 39) (`deal` in `galaxy4-play.mjs`). Kept as patterns, a bit for each calling whose game was won, so differences are measured map by map. Nothing in `src/galaxy4/` changed for it.
 - **The night:** `scripts/galaxy4-night.mjs`, `plan`, `play`, `gather`. The workflow of a push is the one in the pushed commit, so the request has to sit on top of the newest main. `gather` always writes on top of the newest main and stops if the rules there are no longer those of the night. Files of finished games stay on GitHub for one day. Rehearse it with `plan --games=6 --callings=2`, `play --part=`, `gather --dir=` (without `--push`).
 - First night: 80 minutes from push to commit with 20 parts (38 to 78 minutes a machine). Since then 60 parts; the first night with them is the one to time. The count of wins is about 570 KB and does not grow much further.
 - The scheduled task still plays its 1,000 games in its own session until the design room switches it over.
