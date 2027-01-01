@@ -2126,7 +2126,25 @@ Brian, opening his review of buildings and the capital, in full: "Okay, let's st
 
 **Named to him:** with the share for neighbours gone, all of a Great Foundry's gain lands on its planet's own resource, which is most on a Prestige or an Energy planet; Aurelune's rule spreads what planets add to their neighbours, and loses the Great Foundry from what it spreads.
 
-**Order:** kickoff 77, `prototypes/2027-01-01-open-galaxy-buildings-the-same-everywhere/` in the studio repository. A sitting, about 2 hours, $0. Not in the game yet.
+**Order:** kickoff 77 was written for this part alone (`prototypes/2027-01-01-open-galaxy-buildings-the-same-everywhere/` in the studio repository). Minutes later Brian: "Let's hold off on doing kickoffs until we're done with the entire session here. We should do all the building changes and capital changes in one kickoff." It is held, and everything of this review goes into one kickoff at its end. Not in the game yet.
+
+### The fighting buildings: Great Arsenal gives Barrage, a Bastion works on its own planet only, the Relay sets off the planet beside it (2027-01-01, in the design room)
+Brian, in full: "for the combat buildings. Let's start with Arsenal. I generally like this. I like that it's simple strike up. I think the Great Arsenal hitting every enemy planet is cool. It is a little hard to understand. Actually hitting every planet at full power is too overpowered. It hits it reduced. I think functionally we can simply say a Great Arsenal gives the planet barrage, which is already a keyword that hits every enemy planet at reduced value. If the planet already has barrage, we should simply double the damage that it's doing on the splash hits to planets beside the primary target. For Bastion, it's in a good spot, except similar to Foundry, I don't like that it's affecting planets beside it. Let's remove that. Just increase the health of the planet that the Bastion is on. For Relay, I don't like that this is a math problem against Arsenal of which one gives you more strike. Arsenal is the building you should put on your planet that you want to do the most damage. We should have Relay be the supportive, offensive combat building. The old version accomplished this, and I think we can go back to it. Before, it overlapped with Shadow, but now Shadow has been changed. So let's change Relay to say, when this planet fires, your next inner planet also fires at reduced might. We can start with 40%. A great relay should change it to your next inner and outer planet fire at 60%."
+
+And, on the order of work: "Let's hold off on doing kickoffs until we're done with the entire session here. We should do all the building changes and capital changes in one kickoff."
+
+**Decided:**
+- **Arsenal:** stays Strike up. A Great Arsenal is said as giving the planet Barrage. On a planet that has Barrage already it doubles "the splash hits".
+- **Bastion:** a Great one no longer raises the Health of the planets beside it; its own planet's Health is raised instead.
+- **Relay:** when its planet fires, the next planet inward also fires, at 40% ("We can start with 40%"). A Great Relay: the next planet inward and the next outward, at 60%.
+- **One kickoff** for all changes to buildings and the capital, at the end of the review.
+
+**What the game does today** *(Claude, read from `core.js`, `data.js`, `words.js` at rules number 38)*:
+- **A Great Arsenal and Barrage are one rule already.** Both make a strike hit all enemy planets at once, each for the strike divided by the root of their number and never less than 40%: one planet takes all of it, each of four half, each of six 41%. There is no first target and no splash: all are hit alike. So a Great Arsenal on a planet with Barrage adds its Strike and nothing else today. Three worlds have Barrage: Hestia and Morrow (legendary) and Pyrrha (rare); no technology gives it.
+- **The Relay he goes back to** set off the next planet outward (50%, later 35%; a Great one every planet further out, 50%, later 20%). He took it out on 2026-12-25 ("currently by far the best late game building due to their muktiplicative nature"): set-off planets set off their own Relays in turn, and three Relays in a row made the strongest Water system about 75% stronger. Shadow then made the next planet inward strike again; since 2026-12-30 its strikes bounce on among the enemy's planets, so the overlap he names is gone.
+- **Planets further in fire more often:** the six rings fire at .6, .54, .47, .42, .37 and .33, from the innermost out. A Relay fires the planet inside it as often as the Relay's own planet fires, which is less often than that planet fires by itself.
+
+**Open, put to him:** what is doubled on a planet with Barrage, since Barrage has no first target today; whether a strike set off by a Relay sets off a Relay of the planet it fired; whether a set-off strike does everything a strike does (Burn, the Ice count, Echo, Charges, mending); what a Relay on the innermost ring does; the Great Bastion's new number.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
