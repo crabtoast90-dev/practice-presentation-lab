@@ -4,7 +4,7 @@ import { read } from './core.js';
 import { fmt, list, pc } from './words.js';
 import { byId } from './worlds.js';
 
-const full = (v) => (v >= 1000 && v < 10000 ? Math.round(v).toLocaleString('en-US') : fmt(v)), RK = Object.keys(RES);
+const full = (v) => (v >= 1000 && v < 100000 ? Math.round(v).toLocaleString('en-US') : fmt(v)), RK = Object.keys(RES);
 const as = (sys, r, o) => read({ ...sys, rings: sys.rings.map((p, i) => (i === r ? { ...p, ...o } : p)), dirty: true, info: null });
 // how: new (what it would do on a free planet), great (what making it Great adds to the plain one), has (what the one that stands there does now).
 export function worksNow(sys, r, b, how) {
@@ -21,7 +21,7 @@ export function workLine(sys, r, b, how) {
   if (b === 'arsenal') return grown(a.strike, z.strike, 'Strike', full) + (big ? ', and it hits every enemy planet' : '');
   if (b === 'relay') { if (sys.rings[r].dark) return 'Nobody lends it Strike while it is dark'; const l = big ? 'all your other planets' : list(near.map((x) => x.w.name)); return z.strike - a.strike < .05 && !near.length ? 'No planet is beside it to lend it Strike' : `${grown(a.strike, z.strike, 'Strike', full)}, lent by ${sys.side ? l.replace('your', 'its') : l}`; }
   if (ADDS[b]) { const k = ADDS[b], d = (z.earn[k] ?? 0) - (a.earn[k] ?? 0); return how === 'has' ? `${fmt(d)} ${RES[k].name} a year come from it` : `+${fmt(d)}${more} ${RES[k].name} a year`; }
-  if (!big) return buildLine(b, z.w); return `It earns ${pc(worksOf(b, z.w)[1])} more on top of everything${how === 'great' ? ` (now ${pc(worksOf(b, z.w)[0])})` : ''}${earns(others)}`;
+  if (!big) return buildLine(b, z.w); return `It earns ${pc(worksOf(b, z.w)[1])} more${how === 'great' ? ` (now ${pc(worksOf(b, z.w)[0])})` : ''}${earns(others)}`;
 }
 // ---- A world whose planets beside it earn more of their own resource (eco.lend) or strike harder (war.lend), on a planet: what they really gain, not the share (Brian, 2026-12-31: "15% more" of what? 2027-01-01: "Strike in numbers too"). Worked out like a building: the same system is read with and without that trait. part: eco or war.
 function unlent(sys, id, part) { const w = byId[id], t = w[part]; w[part] = { ...t, lend: 0 }; try { return read({ ...sys, dirty: true, info: null }); } finally { w[part] = t; } }

@@ -220,7 +220,7 @@ ${['common', 'rare', 'legendary'].map((k) => row(k[0].toUpperCase() + k.slice(1)
 ${head('Building', 'On a common world', 'On a rare world', 'On a legendary world')}
 ${Object.entries(BUILD).flatMap(([k, b]) => [false, true].map((g) => row(`**${g ? 'Great ' : ''}${b.name}**`, ...['common', 'rare', 'legendary'].map((rarity) => buildLine(k, { rarity }, g))))).join('\n')}
 
-- **A world's own Health and Strike** are what it has before traits, sets, buildings and callings add to it. These go into one sum, and its people then multiply that sum (Brian, 2026-12-31), so a Bastion is worth as much on a planet of twenty as on one of two; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
+- **Every bonus counts on all the others** (Brian, 2027-01-01): 50% more is 50% more of all the planet has, whether from a trait, its home, a neighbour, a set, a building, a calling, its people or a technology. Something counted ("for each other planet") is added up within its own line first. The card of a planet also says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its people move to the new planet, and so does its moon unless the new planet has that element already. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.

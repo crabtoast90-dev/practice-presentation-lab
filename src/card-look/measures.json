@@ -328,7 +328,7 @@
   },
   "long": {
    "today": {
-    "words": 115,
+    "words": 114,
     "pieces": 34,
     "small": 12,
     "scroll": true,
@@ -345,7 +345,7 @@
     }
    },
    "halves": {
-    "words": 95,
+    "words": 88,
     "pieces": 47,
     "small": 14,
     "scroll": false,
@@ -362,13 +362,13 @@
     }
    },
    "strip": {
-    "words": 85,
+    "words": 78,
     "pieces": 37,
     "small": 14,
     "scroll": false,
-    "tall": 565,
+    "tall": 545,
     "wide": 520,
-    "room": 0.32,
+    "room": 0.31,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -379,13 +379,13 @@
     }
    },
    "rows": {
-    "words": 88,
+    "words": 81,
     "pieces": 37,
     "small": 14,
     "scroll": false,
-    "tall": 571,
+    "tall": 551,
     "wide": 520,
-    "room": 0.32,
+    "room": 0.31,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -726,8 +726,8 @@
   },
   "long": {
    "today": {
-    "words": 134,
-    "pieces": 37,
+    "words": 114,
+    "pieces": 34,
     "small": 12,
     "scroll": true,
     "tall": 604,
@@ -743,13 +743,13 @@
     }
    },
    "halves": {
-    "words": 71,
+    "words": 64,
     "pieces": 26,
     "small": 14,
     "scroll": false,
-    "tall": 471,
+    "tall": 451,
     "wide": 378,
-    "room": 0.54,
+    "room": 0.52,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -760,13 +760,13 @@
     }
    },
    "strip": {
-    "words": 85,
+    "words": 78,
     "pieces": 37,
     "small": 14,
     "scroll": false,
-    "tall": 558,
+    "tall": 538,
     "wide": 378,
-    "room": 0.64,
+    "room": 0.62,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -777,13 +777,13 @@
     }
    },
    "rows": {
-    "words": 88,
+    "words": 81,
     "pieces": 37,
     "small": 14,
     "scroll": false,
-    "tall": 567,
+    "tall": 547,
     "wide": 378,
-    "room": 0.65,
+    "room": 0.63,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -817,8 +817,8 @@
     "world": "vesper"
    },
    "rows": {
-    "tall": 637,
-    "world": "gemina"
+    "tall": 633,
+    "world": "nereid"
    }
   }
  }

@@ -37,9 +37,10 @@ export const energy = (v, live = false) => `${sign('energy')}<span ${live ? 'dat
 export const go = (act, label, cells = [], off = false) => `<button class="go main" ${act} ${off ? 'disabled' : ''}><b>${label}</b>${cells.length ? `<span class="cells">${cells.map(([v, t, c = '']) => `<span class="${c}"><b>${v}</b><small>${t}</small></span>`).join('')}</span>` : ''}</button>`;
 // how: bad (you would lose, or cannot), odd (it could go either way), ok (you should know).
 export const warn = (how, k, big, small = '') => `<p class="${how}">${icon(k)}<span><b>${big}</b>${small ? `: ${small}` : ''}</span></p>`;
-// ---- Everything else, one press away.
+// ---- Everything else, one press away. In the list of bonuses each one counts on everything above it.
+export const EACH = 'Each counts on everything above it.';
 export const sec = (h, b) => (b ? `<section>${h ? `<h4>${h}</h4>` : ''}${b}</section>` : '');
-export const adds = (what, base, L, M = []) => (L.length || M.length ? `<ul><li><span>${what}</span><b>${base}</b></li>${L.map(([t, v]) => `<li><span>${cap(t)}</span><b>+${pc(v)}</b></li>`).join('')}${M.map(([t, v]) => `<li><span>Then ${t}, on all of it</span><b>+${pc(v)}</b></li>`).join('')}</ul>` : '');
+export const adds = (what, base, L, M = []) => (L.length || M.length ? `<ul><li><span>${what}</span><b>${base}</b></li>${L.map(([t, v]) => `<li><span>${cap(t)}</span><b>+${pc(v)}</b></li>`).join('')}${M.map(([t, v]) => `<li><span>${cap(t)}</span><b>+${pc(v)}</b></li>`).join('')}</ul>${L.length + M.length > 1 ? `<p class="soft">${EACH}</p>` : ''}` : '');
 export const uniques = (w) => sec(w.rules.length > 1 ? 'Its Uniques' : 'Its Unique', w.rules.map((r) => `<p>${keyed(ruleOf(r))}.</p>`).join(''));
 export { homeRings };
 // ---- The whole card. you: the second side; folk: people and Food, for a planet of yours; names: what the tabs are called; act: the button; warns: lines under it.

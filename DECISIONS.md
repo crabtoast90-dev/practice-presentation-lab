@@ -2773,3 +2773,14 @@ Whole games against Fierce, the same 29 maps of each size before and after, with
 | Six Water at year 60 wins its game | 0 of 1 | 3 of 4 | 2 of 4 | 2 of 3 |
 
 The leader's share fell by 22 points over both sizes (58 games, chance about ±18): perhaps real, perhaps not; the night's run has to say. Strength fitted again: the higher one wins 89.8% of 9,540 fights (bar 89%). With both switches off, 3 whole games and 400 maps as before (617 comparisons).
+
+## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 35)
+Brian, shown why Hollin's "+50% beside a Food planet" gave 29%: "I think we should change the rule. If Hollin says it gives 50% more for being beside a food planet, that should apply to all the bonuses Hollin is getting, not just the base 4 science. Let's update that rule and update the text to reflect it."
+
+- **The rule:** traits, home, neighbours, sets, buildings, callings, people and technologies multiply each other, for what a planet's trait earns, its Strike and its Health, and a trait with its set for Burn, Armour and Mending. Hollin at home beside Food with nine people: 4 x 1.5 x 1.5 x 1.48 = 13.3 Science, before 11.8.
+- **Within one line things are still added up:** three other Fire planets at 40% each are +120% *(my call: compounding each planet would make six of a kind run away)*. Gardens, Observatory and Monuments still add fixed amounts that only technologies and resource sets raise, as before.
+- **Words:** buildings say "+150% Health", "+70% Strike", "the planets beside it earn 30% more of their own resource"; Details and "Why this much?" list the bonuses with "Each counts on everything above it."; How to play says it in one sentence.
+- **Strength** was fitted anew: the higher number wins 89.8% of 8,572 test fights (90.2% before, the bar is 89%). Of the seven fights from played games it now calls two wrong instead of one, the second between systems shown 10% apart; the check allows two *(my call)*. Chrome and Node rounded one sum of the measuring differently; both now give the same number.
+- **No number was changed** *(my call)*, because games kept their pace. 24 Standard maps against Fierce, the same maps before and after, with the lower numbers of rules number 29 in: sixth world in year 44.5 and 43.0, buildings 11.4 and 11.9, the winner 1.4 and 1.5 times the second, about 15% more earned a year in year 60. Before those lower numbers, 16 Large maps: sixth world 46.1 and 41.7, buildings 11.5 and 12.5, winner 6.0 and 6.2 times.
+- **On systems of his and Kelly's played games:** 0 to 8% more Prestige a year; some fight with up to 43% more Strike, rivals' with up to 68%.
+- Strength not fitted anew: the higher number wins 90.0% of test fights. The fight look tests keep the old sum.

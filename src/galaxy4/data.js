@@ -2,6 +2,8 @@
 import { FIRE, HITS, ICE, LIGHT, NEW, SHADOW, WATER } from './elements.js';
 export const TIME = { years: 90, second: .125, tick: .02, heart: 58, gate: 5 };   // length of a game; years that pass in one second at normal speed; one step of the rules, in years; when the Heart opens; how long a system has to stay there to open its gate
 export const POP = { apart: true, each: .06, cost: [3.5, 1.4, 1.65], wild: 9 };   // apart: people multiply what traits, sets, buildings and callings add up to (Brian, 2026-12-31: "change people to be a multiplicative separate multiplier rather than being additive, which is causing all these to be nerfed"); false: they stand in one sum with them, as until rules number 17; each: what one person adds (.1 until then: once people multiply, Food had to come down); food for the next person: first number plus second times the people there to the power of the third; a world nobody took gains a person every this many years; Food is always shared evenly
+// times: every bonus of a planet counts on everything it already has: traits, its home, neighbours, sets, buildings, callings and people all multiply each other (Brian, 2027-01-01: "If Hollin says it gives 50% more for being beside a food planet, that should apply to all the bonuses Hollin is getting, not just the base 4 science."). false: all but people stand in one sum, as until rules number 27. Something counted ("for each other planet", "for each victory") is added up within its own line.
+export const BONUS = { times: true };
 export const RES = {
   energy: { name: 'Energy', color: '#ffc53d', short: 'Buys planets and buildings', line: 'Energy buys planets and buildings.' },
   food: { name: 'Food', color: '#9fdc62', short: 'Grows your population', line: `Food grows the population of your planets and your capital. Each person adds ${Math.round(POP.each * 100)}% to what their planet earns, its Strike and its Health.` },
@@ -53,12 +55,12 @@ export const SITE = { on: 1, lost: 1, common: [80, 290], rare: [115, 390], legen
 export const siteOf = (w) => (SITE.on ? w.rarity : 'rare');
 export const worksOf = (b, w) => WORKS[siteOf(w)][b];
 export const ADDS = { gardens: 'food', observatory: 'science' };   // the resource such a building makes
-// What a building does on a world of this rarity, in words, without a planet to look at: for the help page and the documents. A share says what it is a share of, because all but the Foundry's own go into one sum with traits, sets and callings, which people then multiply (Brian, 2026-12-31: "the Bastion building now lies"). What it does for one planet in numbers: workLine in works.js.
+// What a building does on a world of this rarity, in words, without a planet to look at: for the help page and the documents. A share is of all the planet has, because every bonus counts on all the others (BONUS.times). What it does for one planet in numbers: workLine in works.js.
 export function buildLine(b, w, great = false) {
   const [a, g, o] = worksOf(b, w), v = p(great ? g : a);
-  if (b === 'foundry') return great ? `Its trait earns ${v} more on top of everything else, and the planets beside it gain ${p(o)} of what their traits and people earn` : `The trait of this planet earns ${v} more, on top of everything else`;
-  if (ADDS[b]) return `+${great ? g : a} ${RES[ADDS[b]].name} a year`; if (b === 'arsenal') return `+${v} of the Strike its world and people have${great ? ', and it hits every enemy planet' : ''}`;
-  if (b === 'bastion') return `+${v} of the Health its world and people have${great ? `, and the planets beside it gain ${p(o)} of theirs` : ''}`; return great ? `The planets beside it still lend it ${v} of their Strike, and all your other planets ${p(o)}` : `The planets beside it lend it ${v} of their Strike`;
+  if (b === 'foundry') return great ? `Its trait earns ${v} more, and the planets beside it earn ${p(o)} more of their own resource` : `The trait of this planet earns ${v} more`;
+  if (ADDS[b]) return `+${great ? g : a} ${RES[ADDS[b]].name} a year`; if (b === 'arsenal') return `+${v} Strike${great ? ', and it hits every enemy planet' : ''}`;
+  if (b === 'bastion') return `+${v} Health${great ? `, and +${p(o)} Health for the planets beside it` : ''}`; return great ? `The planets beside it still lend it ${v} of their Strike, and all your other planets ${p(o)}` : `The planets beside it lend it ${v} of their Strike`;
 }
 // The calling of your capital: chosen once, in year `from`, then raised four times for Energy. Everything it does grows with the people living in the capital. per: how much for each person, level by level.
 export const CALL = { from: 22, cost: [0, 130, 300, 600, 1100] };

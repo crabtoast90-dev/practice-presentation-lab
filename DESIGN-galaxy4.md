@@ -238,20 +238,20 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
-| **Foundry** | The trait of this planet earns 25% more, on top of everything else | The trait of this planet earns 35% more, on top of everything else | The trait of this planet earns 45% more, on top of everything else |
-| **Great Foundry** | Its trait earns 40% more on top of everything else, and the planets beside it gain 20% of what their traits and people earn | Its trait earns 55% more on top of everything else, and the planets beside it gain 30% of what their traits and people earn | Its trait earns 75% more on top of everything else, and the planets beside it gain 40% of what their traits and people earn |
+| **Foundry** | The trait of this planet earns 25% more | The trait of this planet earns 35% more | The trait of this planet earns 45% more |
+| **Great Foundry** | Its trait earns 40% more, and the planets beside it earn 20% more of their own resource | Its trait earns 55% more, and the planets beside it earn 30% more of their own resource | Its trait earns 75% more, and the planets beside it earn 40% more of their own resource |
 | **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
 | **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
 | **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
 | **Great Observatory** | +12 Science a year | +16 Science a year | +21 Science a year |
-| **Arsenal** | +50% of the Strike its world and people have | +70% of the Strike its world and people have | +95% of the Strike its world and people have |
-| **Great Arsenal** | +95% of the Strike its world and people have, and it hits every enemy planet | +125% of the Strike its world and people have, and it hits every enemy planet | +165% of the Strike its world and people have, and it hits every enemy planet |
-| **Bastion** | +110% of the Health its world and people have | +150% of the Health its world and people have | +200% of the Health its world and people have |
-| **Great Bastion** | +225% of the Health its world and people have, and the planets beside it gain 30% of theirs | +300% of the Health its world and people have, and the planets beside it gain 40% of theirs | +400% of the Health its world and people have, and the planets beside it gain 55% of theirs |
+| **Arsenal** | +50% Strike | +70% Strike | +95% Strike |
+| **Great Arsenal** | +95% Strike, and it hits every enemy planet | +125% Strike, and it hits every enemy planet | +165% Strike, and it hits every enemy planet |
+| **Bastion** | +110% Health | +150% Health | +200% Health |
+| **Great Bastion** | +225% Health, and +30% Health for the planets beside it | +300% Health, and +40% Health for the planets beside it | +400% Health, and +55% Health for the planets beside it |
 | **Relay** | The planets beside it lend it 22% of their Strike | The planets beside it lend it 30% of their Strike | The planets beside it lend it 40% of their Strike |
 | **Great Relay** | The planets beside it still lend it 22% of their Strike, and all your other planets 9% | The planets beside it still lend it 30% of their Strike, and all your other planets 12% | The planets beside it still lend it 40% of their Strike, and all your other planets 16% |
 
-- **A world's own Health and Strike** are what it has before traits, sets, buildings and callings add to it. These go into one sum, and its people then multiply that sum (Brian, 2026-12-31), so a Bastion is worth as much on a planet of twenty as on one of two; technologies then count on the whole. The card of a planet therefore says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
+- **Every bonus counts on all the others** (Brian, 2027-01-01): 50% more is 50% more of all the planet has, whether from a trait, its home, a neighbour, a set, a building, a calling, its people or a technology. Something counted ("for each other planet") is added up within its own line first. The card of a planet also says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its people move to the new planet, and so does its moon unless the new planet has that element already. The page says what you lose before you confirm.
 
 - A building can be torn down for nothing back, to make room for another.
@@ -628,29 +628,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 40 games on 40 maps (numbers 1 to 40), rules number 26. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 24 games on 24 maps (numbers 1 to 24), rules number 33. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 19% (114) | 22% (74) | 17% (12, too few) | +0.02 | too few |
-| Energy | 60 | 20% (90) | 19% (85) | 24% (25, too few) | 0.00 | too few |
-| Food | 30 | 16% (94) | 23% (96) | 30% (10, too few) | +0.15 | too few |
-| Food | 60 | 15% (71) | 20% (98) | 29% (31) | +0.10 | too few |
-| Science | 30 | 19% (120) | 21% (70) | 20% (10, too few) | 0.00 | too few |
-| Science | 60 | 16% (110) | 25% (79) | 18% (11, too few) | +0.08 | too few |
-| Prestige | 30 | 23% (165) | 6% (35) | - (0) | -0.18 | too few |
-| Prestige | 60 | 26% (116) | 15% (65) | 0% (19, too few) | -0.22 | too few |
+| Energy | 30 | 22% (74) | 16% (43) | 33% (3, too few) | -0.06 | too few |
+| Energy | 60 | 25% (55) | 14% (56) | 22% (9, too few) | -0.15 | too few |
+| Food | 30 | 11% (61) | 28% (53) | 33% (6, too few) | +0.16 | too few |
+| Food | 60 | 13% (54) | 27% (48) | 22% (18, too few) | +0.12 | too few |
+| Science | 30 | 19% (69) | 19% (47) | 50% (4, too few) | +0.04 | too few |
+| Science | 60 | 19% (63) | 20% (51) | 33% (6, too few) | +0.05 | too few |
+| Prestige | 30 | 22% (102) | 12% (17, too few) | 0% (1, too few) | -0.01 | too few |
+| Prestige | 60 | 13% (62) | 29% (49) | 22% (9, too few) | +0.13 | too few |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 68 | 66 | too few | - | too few | too few |
-| Energy | 60 | 276 | 276 | too few | - | too few | too few |
-| Food | 30 | 93 | 77 | too few | - | too few | too few |
-| Food | 60 | 344 | 299 | too few | - | too few | too few |
-| Science | 30 | 85 | 79 | too few | - | too few | too few |
-| Science | 60 | 305 | 239 | too few | - | too few | too few |
-| Prestige | 30 | 33 | 43 | too few | - | too few | too few |
-| Prestige | 60 | 164 | 324 | too few | - | too few | too few |
+| Energy | 30 | 53 | 45 | too few | - | too few | too few |
+| Energy | 60 | 212 | 143 | too few | - | too few | too few |
+| Food | 30 | 78 | 57 | too few | - | too few | too few |
+| Food | 60 | 199 | 153 | too few | - | too few | too few |
+| Science | 30 | 66 | 66 | too few | - | too few | too few |
+| Science | 60 | 158 | 152 | too few | - | too few | too few |
+| Prestige | 30 | 35 | 34 | too few | - | too few | too few |
+| Prestige | 60 | 205 | 129 | too few | - | too few | too few |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
