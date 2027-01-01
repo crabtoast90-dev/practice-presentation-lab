@@ -1937,6 +1937,15 @@ Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% mo
 
 **Live 2027-01-01** (session of kickoff 70): "You earn 60% more Prestige", "You earn 100% more Prestige", on the panel, the help page and in `DESIGN-galaxy4.md`. No number changed, rules number 32 stays, no check read the lines. *(Claude's opinion: with four, the lines for two and four are both lit, so the panel alone no longer says that 60% replaces 25%.)*
 
+### The middle of the map once the Heart has been taken (2026-12-31, in the design room)
+Brian: "If you reveal the heart after a player has taken it, it reveals the planet they left behind instead"
+
+**What the game does today** *(Claude, read in `capture` in `game.js`, `reveal1`, `met` and `sealed` in `main.js`, `heartWords` in `view.js`, rules number 36; not played)*: a rival that takes the Heart with six full rings leaves one of its planets in the middle. The player is told that the rival took the Heart, not what it left. The map goes on writing "The Heart" at the middle until the player has seen what lies there, and going there plays the Heart's own opening (the map dark, "The Heart of the galaxy") and then the reveal of the planet left behind. A player who had stood at the shut gate before is afterwards counted as knowing the planet left behind, without having seen it. The Heart's own reveal can be watched on the card of the rival who holds it.
+
+*(My calls in the order, his to change:)* once the Heart has been taken the middle is a place like any other, not written "The Heart", and a planet left behind gets its own ordinary reveal; the Heart's reveal never plays for another planet and stays to be watched on the card of whoever holds it.
+
+**Order:** kickoff 71, `prototypes/2026-12-31-open-galaxy-heart-gone-from-the-middle/` in the studio repository. A sitting, about 45 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
