@@ -1897,6 +1897,13 @@ Brian, with a picture of year 0 on his phone: "When I start a game, I can't see 
 
 **Order:** kickoff 69, `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/` in the studio repository. A sitting, about 30 minutes, $0.
 
+**Built (2027-01-01, no rule changed):** year 0 shows both dotted ways, and the Probes box says "both exploring". *(My calls:)*
+- The probes get no order while the years wait. The page asks the game's own rule where each would go and draws the answer, so it follows at once if something you do in the pause changes it, and no game plays out differently.
+- The arrowhead of a resting probe points the way it will fly.
+- The card of the place says "One flies here as soon as the years run."
+- "Nothing in reach" stands there only when a probe at rest has nowhere to go; the same with the years running.
+- In whole games the probes rest with somewhere to go only in year 0: after every later arrival they choose again in the same instant. The other two cases are shown and checked all the same.
+
 ### Burn counts in the report after a fight (2026-12-31, in the design room)
 Brian: "Burn damage is currently not calculated in the end of combat damage report at all. Let's address that. I know accurately assessing burn damage is difficult because it depends on how many stacks they already had. I think we can simply calculate the total burn damage dealt by your system and then what percentage of the raw burn was added by each planet, and credit them with the corresponding percentage of the total burn damage"
 
@@ -2689,10 +2696,10 @@ Kickoff 65. No rule changes, the number of the rules stays.
 - **His target for every later change to rivals:** the player holds more legendary worlds than a rival on average on most difficulties; on Fierce about as many.
 - **Done:** the double weighting is out on Tough and Fierce. Both still keep their goal when somebody else beats its guards.
 - **On Tough the probes of rivals no longer explore the dark either, only on Fierce** *(my call, for his target)*: with them the player and a rival held about as many on Tough too (0.92 and 0.85 in year 50, 72 games).
-- **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.11 and 0.63 (36), Fierce 0.86 and 0.83 (36). Tables: end of part 9 in `RIVALS-answers.md`.
+- **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.18 and 0.64 (40), Fierce 0.93 and 0.78 (40; within chance of even). Tables: end of part 9 in `RIVALS-answers.md`.
 
 
-## Shadow hits count, and the freeze at half a second (kickoff 63, 2026-12-31, rules number 32)
+## Shadow hits count, and the freeze at half a second (kickoff 63, 2026-12-31, rules number 33)
 Brian's words stand above in "A Shadow strike counts once for every planet it hits" and "The freeze of a shatter lasts half a second". Built as he said; tables and the numbers proposed: KellyNToast1 `prototypes/2026-12-31-open-galaxy-shadow-hits-count/REPORT.md`. $0.
 - **The rule:** everything a Shadow planet's other elements do when it strikes, they do once for every planet that strike hits. Water mends once a hit, by the strength of the hit; on Ice every hit counts, the hit that makes the count shatters, and the planet it lands on freezes; Ice puts its Armour with every hit, by its strength; Light charges the planets beside it once a hit; Fire stays as it was.
 - **The line of Shadow:** "The planet's other elements do their work once for every planet the strike hits." *(my wording)*
@@ -2703,3 +2710,4 @@ Brian's words stand above in "A Shadow strike counts once for every planet it hi
 - **Special cases** *(all my calls)*: a strike on all enemies (Great Arsenal, Morrow's moon) counts for every planet it hits, each by its own strength, and the bounces on top of it too; the Echo that comes back to the front planet is a hit of its own; Morrow's full-strength bounces count in full; Corvane's charged bounces work by their charged strength; Cordelia charges for every planet really mended; Chain of Light still hands on one Charge for one strike; Growth still counts a strike once; an element put back to its old rules works once, as then.
 - **The freeze** lasts half a second (one before), on the card of the keyword too. The switch for the old rule brings the full second back, so that it plays the game exactly as it was. *(my call)*
 - **Strength:** the systems it is measured on keep the rule they were chosen with, and the scale stays, so the number of a system without such a planet is the number it was. *(my call)*
+- **Together with six Water** (kickoff 67, merged the same evening): every mending of a bounce goes the way of any other, so with six Water it reaches all planets, half for those not hurt most; when nobody is hurt it quickens a planet without that speed. Strength fitted again on both, right in 90.2%. *(my call)*

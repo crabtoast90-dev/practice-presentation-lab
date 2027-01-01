@@ -333,10 +333,10 @@ Legendary worlds held, **the first player and one rival on average** (half the g
 
 | | Games | Year 30 | Year 50 | Year 60 | Year 85 |
 |---|---|---|---|---|---|
-| **In the game now (rules 29)** | | | | | |
-| Calm (rules 26; its rivals have not changed) | 40 | 0.57 and 0.18 | **1.25 and 0.38** (0.30) | 1.48 and 0.56 | 1.85 and 1.04 |
-| Tough | 36 | 0.58 and 0.33 | **1.11 and 0.63** (0.39) | 1.28 and 0.90 | 1.75 and 1.50 |
-| Fierce | 36 | 0.53 and 0.54 | **0.86 and 0.83** (0.37) | 1.06 and 0.98 | 1.61 and 1.58 |
+| **In the game now (rules 31; Calm on 26, its rivals have not changed)** | | | | | |
+| Calm | 40 | 0.57 and 0.18 | **1.25 and 0.38** (0.30) | 1.48 and 0.56 | 1.85 and 1.04 |
+| Tough | 40 | 0.55 and 0.21 | **1.18 and 0.64** (0.30) | 1.32 and 0.88 | 2.08 and 1.55 |
+| Fierce | 40 | 0.42 and 0.41 | **0.93 and 0.78** (0.35) | 1.18 and 0.92 | 2.00 and 1.62 |
 | **How it got there (rules 26, the same maps)** | | | | | |
 | Fierce, rivals before | 48 | 0.69 and 0.42 | 1.13 and 0.70 (0.26) | 1.25 and 0.92 | 1.73 and 1.35 |
 | Fierce, with the double weighting | 48 | 0.58 and 0.58 | 0.90 and 0.93 (0.29) | 1.06 and 1.08 | 1.52 and 1.71 |
@@ -346,4 +346,4 @@ Legendary worlds held, **the first player and one rival on average** (half the g
 
 - **Tough:** 24 more games with probes into the dark (rules 28) gave 0.79 and 0.85 in year 50, so over 72 games about even, which is not what Brian asked for. Without them the lead is back, so they are for Fierce alone.
 - **The double weighting was a small part of it:** most of the change comes from the exploring probes.
-- **A person gets more than these players.** In his last four games against the Fierce rivals before, Brian held two or three in year 45.
+- **A person gets more than these players.** In his last four games against the Fierce rivals before, Brian held two or three in year 45. In his game of 2026-12-31 on Large (`..._1st_b.txt`, rules 26 and 28, so against rivals with the double weighting) he held two from year 30 on; the four rivals two between them until year 50, eight in year 60.

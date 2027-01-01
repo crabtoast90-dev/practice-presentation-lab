@@ -16,7 +16,7 @@ import './fight3d.css';
 
 export const F3 = { size: 256, most: 24, late: 2600, off: .8, far: 3000, pads: (tall) => (tall ? [74, 146] : [62, 62]) }; // how large the globes' pictures are (the site is near its 1 GB, so one size for all); worlds kept on the graphics card at most; ms after which a fight that is still not ready is shown flat; s the map may take to bring the two systems into the picture; how far the camera sees, because on the map it starts far out; room for the strips at the top and the bottom
 const KEY = 'galaxy4.fight3d.step', clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), disc = (id) => `./space/discs/${id}.webp`;
-const dup = (s) => Object.assign(copy(s), { held: s.held && { ...s.held }, risen: s.risen, took: s.took ?? 0 }); // as the rules have it once a fight has begun
+const dup = (s) => { const c = Object.assign(copy(s), { held: s.held && { ...s.held }, risen: s.risen, took: s.took ?? 0, frost: s.frost, draw: s.draw }); for (const p of c.rings) if (p) { if (p.quick) p.quick = { ...p.quick }; if (p.soft) p.soft = { ...p.soft }; } return c; }; // as the rules have it once a fight has begun, with where its count of Ice strikes and its draws stand
 // The same fight again, step for step. beside(): called after every step, to let the real one take the same.
 class Again {
   constructor(file, beside = null) { this.sys = [dup(file.you), dup(file.rival)]; this.t = file.t; this.rest = 0; this.over = null; this.beside = beside; this.first = this.sys.map((s) => read(s).L.slice()); }

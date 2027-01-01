@@ -2,12 +2,13 @@
 // It fights copies of four fixed systems (ladder.js), each made stronger rung by rung, and the number is the rung where winning turns into losing, the four averaged. Everybody at full Health; planets that are dark stay dark. The same system always gets the same number, whoever asks.
 // might(sys) measures, about eighteen trial fights, and remembers. guess(sys) is the sum on paper, corrected by what measuring taught it (FIT): for weighing up what somebody might do, hundreds of times in a thought.
 import { copy, live, paper, planet, read, trial, worldOf } from './core.js';
-import { FIT as FIT_NOW, LADDER, RUNG, SCALE as SCALE_NOW } from './ladder.js';
-import { FIT_ONCE, FIT_WAS, SCALE_ONCE, SCALE_WAS } from './ladder-before.js'; import { HITS, NEW, OLD } from './elements.js';
+import { FIT as FIT_29, LADDER, RUNG, SCALE as SCALE_29 } from './ladder.js';
+import { FIT_ONCE, FIT_28, FIT_WAS, SCALE_ONCE, SCALE_28, SCALE_WAS } from './ladder-before.js'; import { HITS, NEW, OLD, WATER } from './elements.js';
+const WET = NEW.water && (WATER.all || WATER.part), FIT_NOW = !WET ? FIT_28 : HITS ? FIT_29 : FIT_ONCE, SCALE_NOW = !WET ? SCALE_28 : HITS ? SCALE_29 : SCALE_ONCE; // Water as it was at rules number 28: fitted as it was then
 
 // With all five elements put back, the scale and the corrections of that time; with only some of them, the corrections that belong to those.
-const SCALE = OLD ? SCALE_WAS : HITS ? SCALE_NOW : SCALE_ONCE, OF = { heat: /^heat|jump|burn|nofade|steam/, cold: /^cold|armour|ram/, water: /^water|mend|flood/, shadow: /^shadow|echo|chorus|deep|eclipse/, light: /^light|tech charge|tech dawn|rule chain/ };
-const FIT = OLD ? FIT_WAS : { ...(HITS ? FIT_NOW : FIT_ONCE) }; if (!OLD) for (const k in OF) if (!NEW[k]) for (const t of new Set([...Object.keys(FIT), ...Object.keys(FIT_WAS)])) if (OF[k].test(t)) FIT[t] = FIT_WAS[t] ?? 0;
+const SCALE = OLD ? SCALE_WAS : SCALE_NOW, OF = { heat: /^heat|jump|burn|nofade|steam/, cold: /^cold|armour|ram/, water: /^water|mend|flood/, shadow: /^shadow|echo|chorus|deep|eclipse/, light: /^light|tech charge|tech dawn|rule chain/ };
+const FIT = OLD ? FIT_WAS : { ...FIT_NOW }; if (!OLD) for (const k in OF) if (!NEW[k]) for (const t of new Set([...Object.keys(FIT), ...Object.keys(FIT_WAS)])) if (OF[k].test(t)) FIT[t] = FIT_WAS[t] ?? 0;
 
 const whole = (s) => { s.thick = 1; s.dirty = true; for (const x of read(s).L) x.p.hp = x.p.dark ? 0 : x.wall; return s; };
 const steps = LADDER.map(() => new Map()); // the rungs made so far

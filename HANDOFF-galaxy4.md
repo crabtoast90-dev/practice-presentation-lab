@@ -1,14 +1,20 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
-## Shadow hits count (kickoff 63, 2026-12-31, rules number 32)
+## Shadow hits count (kickoff 63, 2026-12-31, rules number 33)
 Built and measured; waiting for a game by Brian. Tables, opinion and the numbers proposed: KellyNToast1 `prototypes/2026-12-31-open-galaxy-shadow-hits-count/REPORT.md`; words `DECISIONS.md`, "Shadow hits count".
 - **The rule:** whatever a Shadow planet's other elements do when it strikes, they do once for every planet the strike hits. The front planet's share at once, as before; each further hit's share once all blows of the moment have landed (`again` in `strike`, `core.js`), by that hit's strength. What the further hits did is in `e.more`, one entry a hit (`hop`, `mend`, `put`, `charge`); a hit in `e.hits` carries `count`, `shatter` and `froze`. Whatever reads a strike has to read both.
 - **Ice hits count everywhere:** with Barrage or a Great Arsenal an Ice planet counts once for every planet it hits, Shadow or not (`counts` in `strike`; Brian during the session). A strike on one planet by Ice without Shadow still counts when it is fired.
-- **Switch:** `?hits=old`, `HITS=old`; it brings back the freeze of a full second too. A game kept that way is kept apart, its log says `hitsOld`. Proof that nothing else changed: `HITS=old node scripts/galaxy4-same.mjs --old=<a worktree of rules 31>`.
+- **Switch:** `?hits=old`, `HITS=old`; it brings back the freeze of a full second too. A game kept that way is kept apart, its log says `hitsOld`. Proof that nothing else changed: `HITS=old node scripts/galaxy4-same.mjs --old=<a worktree of rules 32>`.
 - **Strength:** the systems of the ladder keep the rule they were chosen with (`once`), and the scale is the one from before, so a system without such a planet has the Strength it had. Only the quick guess (`FIT`) was fitted anew. With the ladder itself playing the new rule the check fell to 87%.
 - **The freeze:** `ICE.freeze` half a second (Brian, 2026-12-31). `?freeze=1` a second.
 - **Kickoff 67 (six Water mends everybody at half)** touches the same lines: `heal` and `again` in `strike`. With it every hit of a Shadow and Water planet would mend everybody.
 - **Check:** `--part=hits`.
+
+## The probes show their way while the years wait (kickoff 69, 2027-01-01, no change of rules)
+In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/REPORT.md`.
+- **Where:** `heading(G)` in `src/galaxy4/probes.js` calls the rules' own `scout` on copies of the resting probes and hands back those with somewhere to go (`path`, `to`). It never writes into the game, and the log does not hear of it. A change to `scout` is followed by itself.
+- **Used by:** `model()` in `main.js` (`next`), drawn in `view.js` with the same `trail` as a probe on its way, and the turn of the arrowhead; the Probes box in `hud`; the card of a place in `nodeCard`.
+- **Check:** `scripts/galaxy4-heading.mjs`, in `--part=probes`: whole games (what was shown against where they flew, and the game unchanged by the question), and on the page year 0, at rest after an arrival, a kept game opened again, nothing left to look at.
 
 ## A button for the capital, and comets that stay (kickoff 68, 2027-01-01, rules number 30)
 In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-capital-button/REPORT.md`.
@@ -16,6 +22,15 @@ In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-
 - **The Capital box:** gold edge while a raise can be paid (`can`), no pulsing; it pulses only while a calling can be chosen (`new`).
 - **Comets:** `COMET.life` 0. `n.comet.from` is when it came; `till` exists only under the old rule and is ignored in kept games. New ones come only while fewer than `COMET.most` lie there. The news that a comet burnt out is gone from `prize.js`.
 - **Check:** `--part=capital` (15 seconds a device); comets in `probes` and `gone`.
+
+## Six Water, and whom a Water strike mends (kickoff 67, 2027-01-01, rules number 32)
+Tables: `DECISIONS.md`, same title. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-six-water/REPORT.md`.
+- **Where:** `waters` in `core.js` is one mending of one Water planet; numbers and switches `WATER` in `elements.js`. `e.best` is the planet the strike chose, `e.all` says that six Water sent the rest to everybody, `e.quick` lists who was quickened.
+- **Speed:** whole times `p.quick[ring]`, lesser ones `p.soft[ring]`, one for each Water planet. `pace` counts the whole ones first, each further one half as much as the one before it, then the lesser ones at `all`.
+- **The draw when nobody is hurt** starts from the names of the system's planets in `ready`, so the same fight is always the same.
+- **Switches:** `?sixwater=old`, `?mendpick=old` (also turns off the draw); with both, whole games are those of rules number 31 (`galaxy4-same.mjs`, 3 games, 617 comparisons). Strength then uses the fit in `ladder-before.js`.
+- **With kickoff 63** (a planet of Shadow and Water mends once for each planet its strike hits), which was not merged when this was: call `waters(sys, I, r, amount, e)` once for each planet hit, `amount` from the strength of that bounce. With six Water each call also sends its half to all others; the speed stays one for each Water planet however often it mends; each call chooses anew who is hurt most, so `e.best` would have to become a list for the threads in both views. Strength has to be fitted again after that.
+- **Shown:** flat `quickAll`, `common`, `wave`, `gather` in `view.js`; 3D `wave` in `fight3d-elements.js`. Checked by `scripts/galaxy4-acts.mjs` (`--part=elements`).
 
 ## Zooming out froze the game (kickoff 65, 2026-12-31, no change of rules)
 
