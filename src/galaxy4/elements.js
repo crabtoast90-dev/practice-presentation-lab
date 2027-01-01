@@ -7,7 +7,10 @@ const scored = /\/fight-look/.test(globalThis.location?.pathname ?? '') ? 'old' 
 const back = /^old/.test(told) ? (told.split(':')[1] ? told.split(':')[1].split(/[,+ ]/) : Object.keys(NAMES)) : [];
 export const NEW = Object.fromEntries(Object.entries(NAMES).map(([n, k]) => [k, !back.includes(n)])); // which of the five play by the new rules
 export const BACK = back.filter((n) => NAMES[n]), OLD = BACK.length === 5; // the ones put back, by name; all: the game of rules 10
-const freeze = (page.get('freeze') ?? env.FREEZE) !== 'off', p = (x) => `${Math.round(x * 100)}%`;
+// What the other elements of a Shadow planet do, they do once for every planet its strike hits (Brian, 2026-12-31; DECISIONS.md, "Shadow hits count"). ?hits=old, or HITS=old before a script, plays the rule before: once for the whole strike. With Shadow put back there are no such strikes.
+export const HITS = (page.get('hits') ?? env.HITS) !== 'old' && NEW.shadow;
+// Seconds the freeze after a shatter lasts: half of one (Brian, 2026-12-31: "It doesn't need to be long to be satisfying"), one until then. ?freeze=off none, ?freeze=1 (FREEZE=1) a full second; the rule before (hits=old) brings the full second back with it.
+const asked = page.get('freeze') ?? env.FREEZE, freeze = asked === 'off' ? 0 : +asked > 0 ? +asked : (page.get('hits') ?? env.HITS) === 'old' ? 1 : .5, p = (x) => `${Math.round(x * 100)}%`;
 
 // ---- The numbers
 // Fire. leave: share of a hit that stays as Burn; pass: share of a planet's Burn that goes on to the next one when it goes dark; four: the share that passes on with four (until 2026-12-31 four made all Burn half again as strong; Brian: "burn transfer 75% instead of being 50% stronger"); six: with six; flash: what the technology Flashover adds to the share. How fast Burn hurts and fades is as before (BURN in data.js).
@@ -15,7 +18,7 @@ export const FIRE = { leave: 1.1, pass: .5, four: .75, six: 1, flash: .5, steam:
 // Shadow. bounce: strength of a bounce; reach: how many planets further in it goes; two, more: the same with two and with four; pair: strength with two; four: strength with four; six: strength with six; full: strength with Morrow; strike: how hard Shadow planets hit
 export const SHADOW = { bounce: .5, reach: 1, two: 2, more: 4, pair: .75, four: .75, six: .75, full: 1, echo: .5, strike: 1.6 };
 // Ice. every: which Ice strike of the whole system shatters; hit: how many times as hard; four: the same with four; freeze: seconds the planet it hits stands still (0: no freeze); share: with six, the share of all your Armour an Ice strike adds; put: Armour for each point of strike; crack, temper, plates: what the technologies Brittle Cold, Tempered Ice and Glacier Plates do
-export const ICE = { every: 4, hit: 2, four: 3.5, freeze: freeze ? 1 : 0, share: .0125, crack: 1, temper: 1, plates: .5, strike: 1.35, put: .85 };
+export const ICE = { every: 4, hit: 2, four: 3.5, freeze, share: .0125, crack: 1, temper: 1, plates: .5, strike: 1.35, put: .85 };
 // Water. fast: how much faster a mended planet turns and strikes; last: for how many seconds; next: what a second, third... Water planet on the same planet adds, as a share of the one before; four and six: how much faster then; put: mending for each point of strike.
 // all: with six, every strike of a Water planet mends and quickens all your planets, the one that is hurt most whole and all others by this share (Brian, 2026-12-31: "Lets change 6 piece water bonus to mend all your planets at half the heal and turn rate value on every attack"). then: what next is, with six. need: 1 quickens only those that were really mended (tried, not in the game). all 0 (?sixwater=old on the page, SIXWATER=old before a script) plays the six before it, with more (how much stronger Mending is, on top of two) and six (how much faster).
 // best: with six, the planet that is hurt most gets the whole of it (Brian, 2027-01-01: "A stronger value (direct heal) should always apply the full value, overwriting the lower value"); 0: that one too only its share (tried for an hour, lost to four Water).

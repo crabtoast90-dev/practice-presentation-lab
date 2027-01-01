@@ -1,5 +1,15 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Shadow hits count (kickoff 63, 2026-12-31, rules number 33)
+Built and measured; waiting for a game by Brian. Tables, opinion and the numbers proposed: KellyNToast1 `prototypes/2026-12-31-open-galaxy-shadow-hits-count/REPORT.md`; words `DECISIONS.md`, "Shadow hits count".
+- **The rule:** whatever a Shadow planet's other elements do when it strikes, they do once for every planet the strike hits. The front planet's share at once, as before; each further hit's share once all blows of the moment have landed (`again` in `strike`, `core.js`), by that hit's strength. What the further hits did is in `e.more`, one entry a hit (`hop`, `mend`, `put`, `charge`); a hit in `e.hits` carries `count`, `shatter` and `froze`. Whatever reads a strike has to read both.
+- **Ice hits count everywhere:** with Barrage or a Great Arsenal an Ice planet counts once for every planet it hits, Shadow or not (`counts` in `strike`; Brian during the session). A strike on one planet by Ice without Shadow still counts when it is fired.
+- **Switch:** `?hits=old`, `HITS=old`; it brings back the freeze of a full second too. A game kept that way is kept apart, its log says `hitsOld`. Proof that nothing else changed: `HITS=old node scripts/galaxy4-same.mjs --old=<a worktree of rules 32>`.
+- **Strength:** the systems of the ladder keep the rule they were chosen with (`once`), and the scale is the one from before, so a system without such a planet has the Strength it had. Only the quick guess (`FIT`) was fitted anew. With the ladder itself playing the new rule the check fell to 87%.
+- **The freeze:** `ICE.freeze` half a second (Brian, 2026-12-31). `?freeze=1` a second.
+- **With six Water** (kickoff 67): every mending goes through `waters` in `core.js`, called once for each planet hit by `heal` and `again`; so with six Water each bounce mends and quickens everybody, half for those not hurt most.
+- **Check:** `--part=hits`.
+
 ## Burn in the report after a fight (kickoff 70, 2027-01-01, no change of rules)
 In the game. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/REPORT.md`.
 - **Counting:** `src/galaxy4/report.js` (`begin`, `add`, `result`, `close`); the page calls it from `begins`, `count`, `work`, `ends` in `main.js`. `core.js` writes into `sys.fire` (`laid` by ring, `took`) only while that is there; it is left out of kept games and logs (`DROP`).
@@ -133,7 +143,7 @@ No two worlds play the same film any more. Names, lines and reasons: `DECISIONS.
 ## The elements reworked (kickoff 47, 2026-12-31, rules number 14)
 Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, every fourth Ice strike shatters, Water quickens what it mends. Light is untouched. Waiting for a game by Brian (fun score). Words `DECISIONS.md` ("The five elements, Brian's review" to "The elements reworked, built and measured"), numbers and opinions KellyNToast1 `prototypes/2026-12-30-open-galaxy-elements-rework/REPORT.md`.
 - **Where:** every number and switch `elements.js`; words of elements and sets at the end of `data.js`; what a strike does `core.js`; technologies `tech.js`; keywords and rules of worlds `words.js`; flat picture `view.js`, 3D stage `fight3d-elements.js`.
-- **Put back:** `?elements=old`, or only some, `?elements=old:fire,ice`; `?freeze=off`; in a script `ELEMENTS=old:fire FREEZE=off`. Decided once, when the page or script starts. A game kept with elements put back is kept apart from the others, and its log says so. To take one back for good, change what is assumed when nothing is asked for (`told` in `elements.js`), then fit Strength, raise the rules' number and play the balance again. **One alone is not balanced by itself:** the numbers were tuned together (four Ice alone among old elements wins 5 points less than its share).
+- **Put back:** `?elements=old`, or only some, `?elements=old:fire,ice`; `?freeze=off` (or `?freeze=1`, a full second); in a script `ELEMENTS=old:fire FREEZE=off`. Decided once, when the page or script starts. A game kept with elements put back is kept apart from the others, and its log says so. To take one back for good, change what is assumed when nothing is asked for (`told` in `elements.js`), then fit Strength, raise the rules' number and play the balance again. **One alone is not balanced by itself:** the numbers were tuned together (four Ice alone among old elements wins 5 points less than its share).
 - **Proof:** `ELEMENTS=old node scripts/galaxy4-same.mjs --old=<a worktree of the other game>` (all the same on both maps against main at rules 12); 1,197 fights between real systems are those of rules 10 to the last number, once four Food counts as it did then (kickoff 43 changed it).
 - **Numbers to try:** `ELEMENTS_SET=FIRE.pass:.75,FIRE.four:0` before any script.
 - **Strength:** `LIFT` keeps the shown scale near the old one, `ladder.js` is fitted to the new fights, `ladder-before.js` is for all four put back and has to follow when main's old fit changes. After any change: `scripts/galaxy4-strength.mjs --fit`, then without. One of Brian's seven fights is called wrong (year 58.9), `MISS` allows one: his Fire and Light system looks stronger than it is against that one opponent.
@@ -399,7 +409,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
 - **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`. Since rules number 27 (Jan 1, 2027) 6%, 8% with four Food worlds, 12% with six.
 - **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs --back=fit` finds no difference then (`fit` because Strength was fitted anew).
-- **Closed on Jan 1, 2027 (rules number 33):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number 32. Details list the bonuses one under another, "Each counts on everything above it".
+- **Closed on Jan 1, 2027 (rules number ):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number -1. Details list the bonuses one under another, "Each counts on everything above it".
 
 ## What a building's line says (Dec 31, 2026, kickoff 55)
 - **State:** in the game. No rule or number changed; whole games play out the same.
