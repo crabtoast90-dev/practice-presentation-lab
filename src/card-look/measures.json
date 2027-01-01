@@ -72,8 +72,8 @@
   },
   "replace": {
    "today": {
-    "words": 112,
-    "pieces": 33,
+    "words": 120,
+    "pieces": 32,
     "small": 12,
     "scroll": true,
     "tall": 448,
@@ -470,8 +470,8 @@
   },
   "replace": {
    "today": {
-    "words": 121,
-    "pieces": 35,
+    "words": 120,
+    "pieces": 32,
     "small": 12,
     "scroll": true,
     "tall": 604,

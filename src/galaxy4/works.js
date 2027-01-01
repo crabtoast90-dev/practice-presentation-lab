@@ -2,6 +2,7 @@
 import { ADDS, buildLine, RES, worksOf } from './data.js';
 import { read } from './core.js';
 import { fmt, list, pc } from './words.js';
+import { byId } from './worlds.js';
 
 const full = (v) => (v >= 1000 && v < 10000 ? Math.round(v).toLocaleString('en-US') : fmt(v)), RK = Object.keys(RES);
 const as = (sys, r, o) => read({ ...sys, rings: sys.rings.map((p, i) => (i === r ? { ...p, ...o } : p)), dirty: true, info: null });
@@ -22,3 +23,11 @@ export function workLine(sys, r, b, how) {
   if (ADDS[b]) { const k = ADDS[b], d = (z.earn[k] ?? 0) - (a.earn[k] ?? 0); return how === 'has' ? `${fmt(d)} ${RES[k].name} a year come from it` : `+${fmt(d)}${more} ${RES[k].name} a year`; }
   if (!big) return buildLine(b, z.w); return `It earns ${pc(worksOf(b, z.w)[1])} more on top of everything${how === 'great' ? ` (now ${pc(worksOf(b, z.w)[0])})` : ''}${earns(others)}`;
 }
+// ---- A world whose planets beside it earn more of their own resource (eco.lend), on a planet: what they really gain, not the share (Brian, 2026-12-31: "15% more" of what?). Worked out like a building: the same system is read with and without that trait.
+function unlent(sys, id) { const w = byId[id], eco = w.eco; w.eco = { ...eco, lend: 0 }; try { return read({ ...sys, dirty: true, info: null }); } finally { w.eco = eco; } }
+// What everybody else gains from the lender on ring r.
+export function lends(sys, r) { const I = read(sys), x = I.at[r]; if (!x?.w.eco?.lend || x.p.dark) return []; const O = unlent(sys, x.w.id); return I.L.filter((y) => y.r !== r).map((y) => ({ name: y.w.name, r: y.r, earn: Object.fromEntries(RK.map((k) => [k, (y.earn[k] ?? 0) - (O.at[y.r].earn[k] ?? 0)])) })).filter((q) => earned(q.earn)); }
+// In one line; '' where nobody gains, and then the card keeps the rule. would: for a world you do not have yet.
+export function lendLine(sys, r, would = false) { const L = lends(sys, r), g = would ? 'would gain' : 'gains'; return !L.length ? '' : L.length < 3 ? `Beside it, ${list(L.map((q) => `${q.name} ${g} ${earned(q.earn)}`))} a year` : `The ${L.length} others ${would ? g : 'gain'} ${earned(Object.fromEntries(RK.map((k) => [k, L.reduce((a, q) => a + q.earn[k], 0)])))} a year together`; }
+// The other way round: what the planet on ring r gains from each lender beside it, by the reason that stands in its sum (core.js).
+export const lentTo = (sys, r) => new Map((read(sys).at[r]?.near ?? []).filter((y) => y.w.eco?.lend).map((y) => [`beside ${y.w.name}`, earned(lends(sys, y.r).find((q) => q.r === r)?.earn ?? {})]));
