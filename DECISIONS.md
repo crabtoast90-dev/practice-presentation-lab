@@ -2178,6 +2178,8 @@ Brian, in full: "I want to bring back buildings, increasing the cost of subseque
 
 **What that comes to** *(Claude)*: six buildings one after the other cost 80, 92, 106, 122, 140 and 161 Energy, 701 together. Made Great after that: 555, 638, 734, 844, 971 and 1,117, 4,859 together; all twelve 5,560. Today six Great buildings cost 2,220 on common worlds, 3,030 on rare ones and 4,200 on legendary ones. Bulk Orders and the Energy set still take their share off *(unchanged; he did not speak of them)*.
 
+**Great is five times, not three** (minutes later). Told that a building made Great at once cost 276 Energy where the sixth cost 1,117, Brian: "That's a really good point on the grade building being cheaper early. Let's actually go with 5 times the normal price for a grade building. Have them be real chase objects. We can buff them accordingly as needed." *(Claude: "grade" is his dictation's "Great".)* Made Great after six buildings: 925, 1,064, 1,223, 1,407, 1,618 and 1,861 Energy, 8,098 together, all twelve purchases 8,799; the first building made Great at once 460. What a Great building does may be raised to match ("We can buff them accordingly as needed"); no number given.
+
 **Open, put to him:** whether a building taken down still counts among those bought. By his words ("every building purchased") it does *(my reading, and what the order will say unless he says otherwise)*: each change of mind then makes all later buildings 15% dearer for good. Before 2026-12-30 the price went by what a system owned, so a building taken down made the next cheaper again.
 
 ## Two heroes, the co-op version (2026-12-25)
