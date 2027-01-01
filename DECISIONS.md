@@ -2103,6 +2103,22 @@ Brian, dictated: "1. Yes, you may build the early legendary role. 2. Yes, let's 
 - **No rule singles out the player.** A rule that goes for whoever leads is allowed.
 - **Technologies** still come to a rival while the player chases it.
 
+### Runaway Strength (2027-01-01, ordered by Brian: "Fix runaway Strength from one six-world system")
+- **Cause:** the freeze after a shatter. Every planet a strike of Ice hits counts, with Brittle Cold every third hit shatters and freezes, and strikes of Ice and Shadow hit many planets at once. Hibernia, Nivane, Orpheon and the Heart together keep the whole enemy frozen. In a trial fight against copies up to ten million times as strong it does not strike once, so no opponent is too strong and the number has no real end: 6 with 26 zeros. With the freeze off the same system has 570,000.
+- **How rare:** 1 of 800 systems of 32 whole games stood above ten million. Of 440 automatic games (some under rules on trial) 10 had one above thirty million, three times a rival's.
+- **Changed *(my call)*, no rule and no result:** measuring such a system takes 0.4 to 0.5 seconds instead of 1.7 to 2.1, because its steps grow after 30 trial fights in a row that all go the same way (`LEAP` in `strength.js`). 800 of 800 systems keep their number exactly, 155 comparisons of fights and whole games are the same, the rules stay number 38. On a page slowed to a quarter, where the rules ask at once (the gate of the Heart, the draw for it), the pause goes from 9.5 to 1.9 seconds.
+- **Open, his call:** the cure. A planet that thaws cannot be frozen again for a moment. Tried in a copy, on the same 800 systems:
+
+| | This system | Systems with four or more Ice, the middle one | Changed by more than 5%, of those with one to three Ice |
+|---|---|---|---|
+| Today | 6 with 26 zeros | | |
+| **A quarter of a second** | 1.2 million | 10% weaker | 21% |
+| Half a second | 810,000 | 10% weaker | 26% |
+| Until it has struck once | 680,000 | 14% weaker | 34% |
+
+Systems without Ice do not change at all. My advice is the quarter of a second. Ice wins about as often as the other elements today (20% where 20% is even), so it will win a little less.
+- The board prints such a number in full ("5.9941717299467504e+23k"). That goes away with the cure.
+
 ### Two rooms work on the game every night: a bug hunt and a polish room (2027-01-01, in the design room)
 Brian: "Another note for today, let's set up some automated polishing and refinement and bug catching sessions. For example, let's just have a room each night go over the UI, 3D combat, and see what it can improve, making sure to ask me for any major changes."
 

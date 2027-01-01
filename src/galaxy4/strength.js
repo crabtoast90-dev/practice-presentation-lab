@@ -24,14 +24,15 @@ export function keyOf(sys) {
 // One fight at a time, so that the page can spread the work over several pictures: each yield is a trial fight done.
 const NEAR = 2; // how many rungs away the stretching of the fight (square) is still good enough; further off it is worked out anew
 const far = (m) => (m > .95 ? 8 : m > .85 ? 4 : m > .75 ? 3 : m > .6 ? 2 : 1); // about how many rungs lie between a win with so much Health to spare and a draw
+const LEAP = 30; // trial fights in a row that all go the same way before the steps grow: a system that never lets its enemy strike lies hundreds of rungs above its sum on paper, and climbing there rung by rung took 350 fights (2027-01-01). Ordinary systems never come so far, so their numbers are what they were
 export function* measureRun(sys) {
   const me = copy(sys); me.bare = true; me.year = 100; for (const p of me.rings) if (p) p.took = 100 - ageOf(sys, p); healed(me); if (!read(me).on.length) return 0;
   let sum = 0, off = 0; const g = Math.log(Math.max(1, paper(me))); // where the search starts: from the copy, and from nothing that does not count in a fight, so that the same system always takes the same way to its number
   for (let j = 0; j < LADDER.length; j++) {
-    let n = Math.round(((g - SCALE.at) / SCALE.by + off) / RUNG), thick = null, was = 0, up = null, down = null; // up: the highest rung beaten and by how much; down: the lowest that beat it
+    let n = Math.round(((g - SCALE.at) / SCALE.by + off) / RUNG), thick = null, was = 0, up = null, down = null, leap = 0; // up: the highest rung beaten and by how much; down: the lowest that beat it
     while (!up || !down || down[0] - up[0] > 1) {
       if (Math.abs(n - was) > NEAR) thick = null; const t = trial(me, rung(j, n), { thick }), m = t.margin; if (!thick) { thick = t.thick; was = n; } if (m > 0) up = [n, m]; else down = [n, -m]; yield;
-      if (up && down) { const a = far(up[1]), b = far(down[1]); n = up[0] + Math.max(1, Math.min(down[0] - up[0] - 1, Math.round((down[0] - up[0]) * a / (a + b)))); } else n += up ? far(m) : -far(-m); if (Math.abs(n) > 1000) break;
+      if (up && down) { const a = far(up[1]), b = far(down[1]); n = up[0] + Math.max(1, Math.min(down[0] - up[0] - 1, Math.round((down[0] - up[0]) * a / (a + b)))); } else { const k = far(Math.abs(m)) * (++leap > LEAP ? 2 ** Math.min(6, leap - LEAP) : 1); n += up ? k : -k; } if (Math.abs(n) > 1000) break;
     }
     const at = up && down ? up[0] + up[1] / (up[1] + down[1] + 1e-9) : n; sum += at * RUNG; off = sum / (j + 1) - (g - SCALE.at) / SCALE.by;
   }
