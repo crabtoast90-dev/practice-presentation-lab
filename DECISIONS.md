@@ -2069,6 +2069,8 @@ Brian: "I think we also should extract learnings from the 5000 games per night t
 - **The stand-in's games are left out of all other tables,** so what a planet is worth keeps meaning the same as on other nights; those tables then rest on 4,000 games a map instead of 5,000 (margins an eighth wider).
 - **The stand-in is not on main yet:** its place is ready, `standin.kind` in `NIGHT` is empty.
 
+**The trial** (104 games a map, rules number 37, too few for anything but the clearest lines), against systems that stood alike: winners took their first legendary world about 5 years earlier, began about one more fight, spent 3 to 4 years fewer near a system they would lose to, and took the Heart far more often. Fights before year 40 and fights against the leader made no difference, and neither did unspent Energy: all five hoard alike (about 30% of everything ever earned lies there in year 70). *(Claude's view:)* the night cannot show a fault that every rival shares; for that it takes the stand-in, his logs, or one rule changed on one rival.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
