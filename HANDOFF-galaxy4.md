@@ -1,5 +1,12 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## A button for the capital, and comets that stay (kickoff 68, 2027-01-01, rules number 30)
+In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-capital-button/REPORT.md`.
+- **The button:** `raiseButton` in `main.js`, called with Technologies from `hud`, so it hides whenever Technologies does. There while `me.call && canCall()`. `#raise` beside Technologies from 1,440 wide, above it on narrower laptops; `#raise2` in the dock on upright phones, where Technologies shrinks to sign and number, so the dock stays as high as it was. Press: the capital's card, the years halt as with the Capital box. The glow of the first time: `stats.raiseSeen`, class `first`.
+- **The Capital box:** gold edge while a raise can be paid (`can`), no pulsing; it pulses only while a calling can be chosen (`new`).
+- **Comets:** `COMET.life` 0. `n.comet.from` is when it came; `till` exists only under the old rule and is ignored in kept games. New ones come only while fewer than `COMET.most` lie there. The news that a comet burnt out is gone from `prize.js`.
+- **Check:** `--part=capital` (15 seconds a device); comets in `probes` and `gone`.
+
 ## Zooming out froze the game (kickoff 65, 2026-12-31, no change of rules)
 
 - **Cause:** `view.js` had two methods named `back`; the second (a world that stands back, from "a resource pressed dims the worlds without it", b133fb70) replaced the first (pointer to place on the map). The camera became not-a-number at the first turn of the wheel away from your system, `draw` threw, and `loop` never asked for another picture. The second is now `dims`.

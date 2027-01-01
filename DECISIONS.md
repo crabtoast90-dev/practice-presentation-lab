@@ -1851,6 +1851,17 @@ Brian: "Lets add a button to tell you when you can afford a Capital upgrade"
 
 **Order:** kickoff 68, `prototypes/2026-12-31-open-galaxy-capital-button/` in the studio repository. A sitting, about 40 minutes, $0.
 
+**Built (2027-01-01, rules number 30 because of the comets below):**
+- It reads "Raise capital 130" and under it "War Council to level 2". Beside Technologies on wide laptops, above it on narrower ones, in the row of the probes on an upright phone, where Technologies then shows only its sign and number. *(my call)*
+- It glows for a few seconds the first time in a game, never again. One press opens the capital's card, which halts the years as the Capital box always did. *(my call)*
+- The Capital box keeps a gold edge while a raise can be paid and no longer pulses for it; it still pulses when a calling can first be chosen. One thing moves at a time. *(my call)*
+
+### Comets no longer burn out (2027-01-01)
+Brian, added to kickoff 68: "Remove the mechanic of Comets burning out, now that player systems must go for them, it feels terrible to fly for one and have it burn out before you reach it."
+- A comet stays until a system catches it, also in a kept game. A rival can still get there first, and then the game stops and says so, as before.
+- Everything else stays: one every 1.7 years (Large 1.4), at most 7 at once (Large 9). So once 7 lie there no new one comes until one is caught. *(my call: no number touched)*
+- 14 maps of Standard, five equal computer players, before and after: comets caught a game by the first player 1.1 and 1.8 (chance alone moves that 0.8), by each rival 1.8 and 2.5 (0.4); comets that appear 48 and 18. Fights between systems 13.1 and 10.9 (1.3), perhaps fewer. Nothing else moved beyond chance. No balance run, by his order; `BALANCE-galaxy4.md` still shows the rules before.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
