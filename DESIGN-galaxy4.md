@@ -282,44 +282,66 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 - Strong ones appear after your third technology.
 - A choice can be left open; Science goes on piling up.
 - **The dividing line:** a technology makes something you do stronger; only legendary worlds break rules.
+- **Five for each element and each resource, the rest for everybody** (Brian, 2027-01-01). The newer ones pay for something you do or own (a world revealed, a birth, a fight won, a legendary world held) rather than adding one more share on top of everything: the game multiplies enough already. Two of them, Patrons (Energy) and Master Builders (everybody), wait for the new prices of buildings.
 
 | Technology | Belongs to | When | What it does |
 |---|---|---|---|
 | **Kindling** | Fire | early | Your Burn is 50% stronger |
 | **Wildfire** | Fire | early | Fire planets strike 25% more often |
 | **Flashover** | Fire | strong | When an enemy planet goes dark, another 50% of its Burn passes on |
+| **Tinderbox** | Fire | early | Every enemy planet starts a fight with Burn worth 25% of its Health |
+| **Backdraft** | Fire | strong | When an enemy planet goes dark, all your Fire planets strike at once |
 | **Tempered Ice** | Ice | early | You put up twice as much Armour |
 | **Glacier Plates** | Ice | early | Every planet starts a fight with Armour worth 50% of its Health |
 | **Brittle Cold** | Ice | strong | Every third Ice hit shatters, not every fourth |
+| **Cold Snap** | Ice | early | The first hit of every Ice planet in a fight shatters |
+| **Shards** | Ice | strong | A shatter also hits the enemy planets beside its target, at 50% strength |
 | **Deep Wells** | Water | early | Your mending is 50% stronger |
 | **Undertow** | Water | early | Water planets strike 25% more often |
 | **Flood** | Water | strong | Planets you mend turn another 30% faster |
+| **Spring Tide** | Water | early | For the first 8 seconds of a fight all your planets turn as fast as if just mended |
+| **Second Wind** | Water | strong | The first time a planet of yours falls below 30% of its Health in a fight, it is mended by 30% |
 | **Great Lenses** | Light | early | Light planets strike 25% more often |
 | **Focus** | Light | early | Charged strikes hit 40% harder |
 | **First Light** | Light | strong | All your planets start a fight charged, and Light planets strike 40% harder |
+| **Overcharge** | Light | early | A planet holds one more Charge, and Light planets give two at a time |
+| **Lightspeed** | Light | strong | A planet with a Charge turns 35% faster |
 | **Resonance** | Shadow | early | Your Echoes hit 50% harder |
 | **Nightfall** | Shadow | early | Shadow planets strike 25% more often |
-| **Chorus** | Shadow | strong | Your Echoes come back, and hit the outermost enemy planet once more |
+| **Chorus** | Shadow | strong | Your Echoes bounce on to one more enemy planet |
+| **Afterimage** | Shadow | early | Shadow planets strike the moment a fight begins |
+| **Twin Strike** | Shadow | strong | Every strike of a Shadow planet is followed by a second one at 40% strength |
 | **Star Collectors** | Energy | early | You earn 25% more Energy |
 | **Bulk Orders** | Energy | early | Buildings cost 30% less |
 | **The Long Loan** | Energy | strong | A quarter of all the Energy you earn comes as Prestige as well |
+| **Prospectors** | Energy | early | Each world you reveal brings Energy, more every year |
 | **Irrigation** | Food | early | You earn 25% more Food |
 | **Settlers** | Food | early | Every world you take arrives with 4 more people |
 | **Metropolis** | Food | strong | A planet or capital with 10 people or more earns 20% more of everything, and such a planet strikes 20% harder |
+| **Census** | Food | early | Every person born on your planets or in your capital brings Science, more every year |
+| **Jubilee** | Food | strong | In year 10, 20, 30 and so on, each of your planets gains 2 people |
 | **Shared Archives** | Science | early | You earn 25% more Science |
 | **Survey Corps** | Science | early | Each world you reveal brings Science, more every year |
 | **Applied Theory** | Science | strong | You earn 1.5% more of everything for each technology you have |
+| **Field Tests** | Science | early | Winning a fight brings Science, more every year |
+| **Breakthrough** | Science | strong | Every fifth technology you learn is free |
 | **Famous Skies** | Prestige | early | You earn 25% more Prestige |
 | **Heralds** | Prestige | early | Winning a fight brings Prestige, more every year |
 | **Monuments** | Prestige | strong | Every Great building brings 6 Prestige a year |
+| **Wonders** | Prestige | early | Every legendary world you hold brings 15 Prestige a year |
+| **Pageants** | Prestige | strong | Every set bonus you hold brings 4 Prestige a year |
 | **Hardened Crust** | any system | early | All your planets have 30% more Health |
-| **Siege Craft** | any system | early | All your planets strike 25% harder |
+| **Siege Craft** | any system | early | All your planets strike 15% harder |
 | **Slingshot** | any system | strong | In a fight all your planets turn and strike 4% faster with every second |
 | **Ambush** | any system | strong | For the first 6 seconds of a fight you strike twice as often |
 | **Star Drive** | any system | early | Your system travels 40% faster |
 | **Shining Capital** | any system | early | Your capital earns 60% more of everything |
 | **Terraforming** | any system | strong | The traits of planets at home earn 100% more instead of 50% |
 | **Arcologies** | any system | strong | You earn 12% more of everything |
+| **Salvage** | any system | early | Beating raiders brings Energy, more every year |
+| **Comet Catchers** | any system | early | Comets give you twice as much |
+| **Veterans** | any system | strong | All your planets strike 3% harder for every fight you have won, up to 30% |
+| **Long Watch** | any system | strong | A planet you have held for 30 years earns 25% more and strikes 15% harder |
 
 ## 14. Prices
 

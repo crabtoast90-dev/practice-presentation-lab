@@ -29,7 +29,7 @@ if (EARN.all) { for (const t of TECHS) if (t.fx.earn) t.fx.earn = [t.fx.earn[0],
 // ?techs=old on the page, TECHS=old before a script: the 35 before them, with Chorus and Siege Craft as they were. An element that is put back keeps only its old three; with all five put back none of the new ones is there.
 const asked = (k) => new URLSearchParams(globalThis.location?.search ?? '').has(k) || globalThis.process?.env?.[k.toUpperCase()] === 'on';
 const old = (new URLSearchParams(globalThis.location?.search ?? '').get('techs') ?? globalThis.process?.env?.TECHS) === 'old' || OLD;
-export const MORE = { on: !old, patron: .1 /* Patrons: this share of a building's price comes back as Prestige */, great: [4, 5] /* Master Builders: a Great building costs so many buildings, and without it so many */,
+export const MORE = { on: !old, patron: .3 /* Patrons: this share of a building's price comes back as Prestige */, great: [4, 5] /* Master Builders: a Great building costs so many buildings, and without it so many */,
   // build: Patrons and Master Builders, written against the prices of "What buildings cost" (DECISIONS.md, 2027-01-01: every building dearer than the last, Great five times a building). Off until those prices are in the game (kickoff 77): then set it to true, here and nowhere else. ?buildtechs, or BUILDTECHS=on before a script, tries them.
   build: false || asked('buildtechs'),
   // what comes at once: so much, and more for each year of the game (then raised like all a system gets, get in game.js)

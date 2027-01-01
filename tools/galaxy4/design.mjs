@@ -1,7 +1,7 @@
 // Writes DESIGN-galaxy4.md: the whole design of the fourth open galaxy in plain words. Numbers and tables come from the game's own data, so run it again after a change: node tools/galaxy4/design.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as D from '../../src/galaxy4/data.js';
-import { TECHS } from '../../src/galaxy4/tech.js';
+import { MORE, TECHS } from '../../src/galaxy4/tech.js';
 import { FIRE, ICE, LIGHT, SHADOW, WATER } from '../../src/galaxy4/elements.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
@@ -245,6 +245,7 @@ ${Object.values(CALLINGS).map((c) => row(`**${c.name}**`, `${c.side === 'war' ? 
 - Strong ones appear after your third technology.
 - A choice can be left open; Science goes on piling up.
 - **The dividing line:** a technology makes something you do stronger; only legendary worlds break rules.
+- **Five for each element and each resource, the rest for everybody** (Brian, 2027-01-01). The newer ones pay for something you do or own (a world revealed, a birth, a fight won, a legendary world held) rather than adding one more share on top of everything: the game multiplies enough already.${MORE.build ? '' : ' Two of them, Patrons (Energy) and Master Builders (everybody), wait for the new prices of buildings.'}
 
 ${head('Technology', 'Belongs to', 'When', 'What it does')}
 ${[...Object.keys(KINDS), ...Object.keys(RES), null].map(tech).join('\n')}
