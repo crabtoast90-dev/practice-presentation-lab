@@ -1897,6 +1897,13 @@ Brian, with a picture of year 0 on his phone: "When I start a game, I can't see 
 
 **Order:** kickoff 69, `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/` in the studio repository. A sitting, about 30 minutes, $0.
 
+**Built (2027-01-01, no rule changed):** year 0 shows both dotted ways, and the Probes box says "both exploring". *(My calls:)*
+- The probes get no order while the years wait. The page asks the game's own rule where each would go and draws the answer, so it follows at once if something you do in the pause changes it, and no game plays out differently.
+- The arrowhead of a resting probe points the way it will fly.
+- The card of the place says "One flies here as soon as the years run."
+- "Nothing in reach" stands there only when a probe at rest has nowhere to go; the same with the years running.
+- In whole games the probes rest with somewhere to go only in year 0: after every later arrival they choose again in the same instant. The other two cases are shown and checked all the same.
+
 ### Burn counts in the report after a fight (2026-12-31, in the design room)
 Brian: "Burn damage is currently not calculated in the end of combat damage report at all. Let's address that. I know accurately assessing burn damage is difficult because it depends on how many stacks they already had. I think we can simply calculate the total burn damage dealt by your system and then what percentage of the raw burn was added by each planet, and credit them with the corresponding percentage of the total burn damage"
 
@@ -2689,7 +2696,7 @@ Kickoff 65. No rule changes, the number of the rules stays.
 - **His target for every later change to rivals:** the player holds more legendary worlds than a rival on average on most difficulties; on Fierce about as many.
 - **Done:** the double weighting is out on Tough and Fierce. Both still keep their goal when somebody else beats its guards.
 - **On Tough the probes of rivals no longer explore the dark either, only on Fierce** *(my call, for his target)*: with them the player and a rival held about as many on Tough too (0.92 and 0.85 in year 50, 72 games).
-- **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.11 and 0.63 (36), Fierce 0.86 and 0.83 (36). Tables: end of part 9 in `RIVALS-answers.md`.
+- **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.18 and 0.64 (40), Fierce 0.93 and 0.78 (40; within chance of even). Tables: end of part 9 in `RIVALS-answers.md`.
 
 ## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 32)
 Brian, shown why Hollin's "+50% beside a Food planet" gave 29%: "I think we should change the rule. If Hollin says it gives 50% more for being beside a food planet, that should apply to all the bonuses Hollin is getting, not just the base 4 science. Let's update that rule and update the text to reflect it."
