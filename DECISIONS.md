@@ -2046,6 +2046,17 @@ Brian: "Feel free to ask me questions to help the standin". Nine questions were 
 
 **His offer:** a line on each of the 23 legendary worlds and how he plays around it, for the rivals to use. Open.
 
+### A rival he is chasing does not buy Strength (2027-01-01, in the design room)
+Brian, asked whether a rival's ordinary buying should stop too while he is on his way to it: "Yes let's stop rival building and capital purchases while you are chasing them if they would immediately increase their strength. Resource purchases (including food buildings) are fine"
+
+It follows his words of the same night: "I don't want rivals building combat buildings in response to the player chasing them, it's important that when you decide to chase from seeing you have a strength advantage as the player that that strength advantage only changes from visible actions like taking a planet."
+
+*(My calls in the order, his to change:)* it holds for the player's chases, as he said it, and what it would change between rivals is reported, not built; "at once" goes by the game's own measure of Strength, not by a list of buildings; taking a world stays allowed, being visible; technologies, moons and people stay as they are and are counted; the rule goes on the list of quiet rules.
+
+**Named to him:** a chase kept up from far away for years would keep a rival from buying Strength all that time. The session measures how long his chases last and gives its view on bounding the rule.
+
+**Order:** kickoff 76, `prototypes/2027-01-01-open-galaxy-chased-rivals-do-not-arm/` in the studio repository. A sitting, about 1 hour, $0. Not in the game yet.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
