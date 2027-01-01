@@ -24,7 +24,7 @@
 
 - "i want the descriptions to be ACCURATE, but not overly linguistic, it doesnt NEED to be short, if it will sacrifice accuracy, but overly wordy lines will just distract or confuse the player" (Kelly)
 - Leave out what a player can't act on. Show the rule, don't point out the trap.
-- One word for one thing. Show before and after: "40% faster instead of 25%".
+- One word for one thing. Show only the amount a player has now, never the one before it.
 - How to play is the page for detail. Everywhere else stays short.
 
 ## 2. One word for one thing, everywhere on the page
@@ -52,13 +52,13 @@
 |---|---|---|
 | Kindling | Your Burn is 50% stronger | Your Burn is 50% stronger. (no change) |
 | Wildfire | Fire planets strike 25% more often | Your Fire planets attack 25% faster. |
-| Flashover | When an enemy planet goes dark, another 50% of its Burn passes on | When an enemy planet is knocked out, (100%) of its Burn moves to the next one instead of (50%). |
+| Flashover | When an enemy planet goes dark, another 50% of its Burn passes on | When an enemy planet is knocked out, (100%) of its Burn moves to the next one. |
 | Tempered Ice | You put up twice as much Armour | Your Ice planets give twice as much Armor. |
 | Glacier Plates | Every planet starts a fight with Armour worth 50% of its Health | All your planets start combat with Armor equal to 50% of their Health. |
-| Brittle Cold | Every third Ice hit shatters, not every fourth | Every 3rd Ice hit shatters instead of every 4th. |
+| Brittle Cold | Every third Ice hit shatters, not every fourth | Every 3rd Ice hit shatters. |
 | Deep Wells | Your mending is 50% stronger | Your healing is 50% stronger. |
 | Undertow | Water planets strike 25% more often | Your Water planets attack 25% faster. |
-| Flood | Planets you mend turn another 30% faster | Planets you heal attack (55%) faster instead of (25%). |
+| Flood | Planets you mend turn another 30% faster | Planets you heal attack (55%) faster. |
 | Great Lenses | Light planets strike 25% more often | Your Light planets attack 25% faster. |
 | Focus | Charged strikes hit 40% harder | Hits that use a Charge are 40% stronger. |
 | First Light | All your planets start a fight charged, and Light planets strike 40% harder | All your planets start combat with 1 Charge. Your Light planets have 40% more Strike. |
@@ -83,7 +83,7 @@
 | Monuments | Every Great building brings 6 Prestige a year | Each Upgraded building earns 6 Prestige a year. |
 | Star Drive | Your system travels 40% faster | Your system travels 40% faster. (no change) |
 | Shining Capital | Your capital earns 60% more of everything | Your capital earns 60% more of every resource a year. |
-| Terraforming | The traits of planets at home earn 100% more instead of 50% | Planets on a ring that matches their climate get +100% resources instead of +50%. |
+| Terraforming | The traits of planets at home earn 100% more instead of 50% | Planets on a ring that matches their climate get +100% resources. |
 | Arcologies | You earn 12% more of everything | You earn 12% more of every resource. |
 
 ## 4. Bonuses for 2, 4 and 6 of a kind (`SETS`)
@@ -91,18 +91,18 @@
 | Kind | Now | New |
 |---|---|---|
 | 2 Fire | Burn is 75% stronger | Your Burn is 75% stronger. |
-| 4 Fire | When a planet goes dark, three quarters of its Burn passes on | When an enemy planet is knocked out, 75% of its Burn moves to the next one instead of 50%. |
+| 4 Fire | When a planet goes dark, three quarters of its Burn passes on | When an enemy planet is knocked out, 75% of its Burn moves to the next one. |
 | 6 Fire | When a planet goes dark, all of its Burn passes on | When an enemy planet is knocked out, all of its Burn moves to the next one. |
 | 2 Ice | 75% more Armour | Your Ice planets give 75% more Armor. |
-| 4 Ice | Shatters hit 3.5 times as hard | Hits that shatter are 3.5 times as strong instead of 2. |
+| 4 Ice | Shatters hit 3.5 times as hard | Hits that shatter are 3.5 times as strong. |
 | 6 Ice | Ice strikes add 1.25% of the Armour on all your planets | Your Ice hits also deal damage equal to 1.25% of all your Armor. |
 | 2 Water | Mending is 75% stronger | Your healing is 75% stronger. |
-| 4 Water | Planets you mend turn 40% faster | Planets you heal attack 40% faster instead of 25%. |
+| 4 Water | Planets you mend turn 40% faster | Planets you heal attack 40% faster. |
 | 6 Water | Every strike of a Water planet also mends and quickens all your other planets, at half: they turn 20% faster | When a Water planet attacks, it also heals all your other planets for half as much. They attack 20% faster. |
 | 2 Light | Light planets strike 60% harder | Your Light planets have +60% Strike. |
-| 4 Light | Each Charge makes a strike 110% harder, not 70% | Each Charge makes a hit 110% stronger instead of 70%. |
-| 6 Light | Strikes of Light planets charge all your other planets, and a planet holds up to three Charges | Your Light planets give Charges to all your other planets, not just neighboring ones. Max Charges: 3 instead of 2. |
-| 2 Shadow | Echoes bounce on to the next two enemy planets, at three quarters strength | Your Echoes bounce to the next 2 enemy planets instead of 1, at 75% strength instead of 50%. |
+| 4 Light | Each Charge makes a strike 110% harder, not 70% | Each Charge makes a hit 110% stronger. |
+| 6 Light | Strikes of Light planets charge all your other planets, and a planet holds up to three Charges | Your Light planets give Charges to all your other planets, not just neighboring ones. Max Charges: 3. |
+| 2 Shadow | Echoes bounce on to the next two enemy planets, at three quarters strength | Your Echoes bounce to the next 2 enemy planets, at 75% strength. |
 | 4 Shadow | Echoes bounce on to the next four enemy planets | Your Echoes bounce to the next 4 enemy planets. |
 | 6 Shadow | Echoes bounce on to every enemy planet | Your Echoes bounce to every enemy planet. |
 | 2 Energy | You earn 25% more Energy | You earn 25% more Energy. (no change) |
@@ -115,8 +115,8 @@
 | 4 Science | Choose from four technologies | Gain 1 extra technology to choose from. |
 | 6 Science | Every technology you choose brings a second one from the same choice | When you pick a technology, you also get a random one from the other choices. |
 | 2 Prestige | You earn 25% more Prestige | You earn 25% more Prestige. (no change) |
-| 4 Prestige | You earn 60% more Prestige | You earn 60% more Prestige instead of 25%. |
-| 6 Prestige | You earn 100% more Prestige | You earn 100% more Prestige instead of 60%. |
+| 4 Prestige | You earn 60% more Prestige | You earn 60% more Prestige. |
+| 6 Prestige | You earn 100% more Prestige | You earn 100% more Prestige. |
 
 6 Food: the new line counts from the normal 6%, not from the 4 Food bonus: 12% in all.
 
@@ -166,20 +166,20 @@ The short line is `SHORT` in `card.js`; the long one is `RULES` in `words.js`. K
 | Phaedra | `phoenix` | The first planet you lose in a fight returns at 60% Health | In each fight, your first planet to get knocked out instantly revives with 60% Health. |
 | Calypso | `bloom` | +8 Prestige and +8 Science for each person born | Each time a person is born, gain 8 Prestige and 8 Science. |
 | Eldrane | `temper` | +6% Strike on all planets for each Fire and each Ice planet | All your planets have +6% Strike for each Fire or Ice planet you own. |
-| Nivane | `haven` | People add twice as much Health | Each person adds (12%) Health instead of (6%). |
+| Nivane | `haven` | People add twice as much Health | Each person adds (12%) Health. |
 | Celestine | `renown` | +5% Strike on all planets for each Prestige planet | All your planets have +5% Strike for each Prestige planet you own. |
 | Thetis | `swell` | +1.5% to all you earn for each technology | You earn 1.5% more of every resource for each technology you know. |
 | Perenna | `winters` | +2% Strike on each planet for every year you hold it, up to +80% | Each of your planets gains +2% Strike for every year you've owned it, up to +80%. |
 | Proserpine | `tribute` | Prestige planets also earn Energy and Science, 35% of their trait each | Your Prestige planets also earn Energy and Science, each equal to 35% of their Prestige. |
 | Gemina | `double` | +1 to each of your elements and resources, towards their sets | Each element and resource you own counts as 1 extra planet toward its set bonuses. |
 | Aurelune | `gate` | All your planets count as beside each other: more earnings, Strike and Charges for neighbours reach all, and a trait finds what it asks for beside it on any ring | All your planets count as neighboring planets, except for Relays. |
-| Morrow | `deep` | Echoes reach one planet further, at full strength | Your Echoes bounce to 1 more enemy planet, at 100% strength instead of (50%). |
+| Morrow | `deep` | Echoes reach one planet further, at full strength | Your Echoes bounce to 1 more enemy planet, at 100% strength. |
 | Corvane | `eclipse` | Your Echoes hit as hard as a strike with one Charge | Your Echoes are (1.7) times as strong. |
 | Ondine | `steam` | Your Burn also mends your planets | 50% of your Burn's damage also heals your planet with the lowest % Health. |
 | Kharon | `nofade` | Your Burn never fades | Your Burn never fades. |
 | Isolde | `homely` | +2.5 Prestige a year for each planet at home | Each of your planets that's at home earns an extra (2.5) Prestige a year. |
 | Nereid | `crowd` | +0.5% to all you earn for each person in your system | You earn 0.5% more of every resource for each person in your system. |
-| Hestia | `levy` | People add twice as much Strike | Each person adds (12%) Strike instead of (6%). |
+| Hestia | `levy` | People add twice as much Strike | Each person adds (12%) Strike. |
 | Argent | `chain` | A charged strike gives one Charge to the next planet inward | When a planet uses a Charge, the next planet inward gains 1. |
 | Cordelia | `pulse` | A planet you mend is also charged | When a Water planet heals one of your planets, that planet gains a Charge. |
 | Cynosure | `prism` | Every planet is at home on every ring and earns 50% more there. Sets of two count as four, sets of four as six | Your planets are always at home. Set bonuses need fewer planets: 1 for the two bonus, 2 for the four, 4 for the six. |
