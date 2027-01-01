@@ -2020,6 +2020,23 @@ Brian, with the log room's notes (`hero/galaxy4/logs/LOG-ROOM.md`): "We need to 
 
 **Asked for, and given as a plan; nothing ordered** *(Claude)*: a target and a yardstick first (how often he should win on Fierce, and a stand-in player that plays as his logs and his written answers do, since the nightly games hold no human); then what the rivals would have done in his seat at every choice of his logged games, and what they were doing in the years he pulled away; from the nightly games what a system does and not what it owns, kept only where it holds across several numbers of the rules and both maps and where changing that one rule of a rival bears it out; changes in the order of what the logs say costs the rivals most; Fierce's bonuses as the dial afterwards. His word on the target and on going ahead is open.
 
+### Making the rivals better: his target and his limits (2027-01-01, in the design room)
+Brian, on the design room's plan: "They never come for you: I think this would improve them in some mid-late games where there are 1-2 players stronger, in many games though I get ahead early in strength off a Legendary and stay ahead, so they are correct not to come for me. I also don't really want it to be optimal for aggression to be good before year 40-50 except in rare cases. I want the early game to be about assembling your build, and its default bag game theory in a free for all to prioritize putting one enemy down instead of building yourself up. Definitely agree on the strongest rival not pressing.
+
+I would expect the correct fierce winrate target for me to increase over time as I get better and better at the game. For now we can set it to 40%.
+
+Let's do your suggestions"
+
+**So:**
+- **The target: he wins about 40% of his games against Fierce, for now.** He expects it to rise as he gets better.
+- Rivals that do not come for him while he is the stronger are right; coming for him is wanted in middle and late games in which one or two systems are stronger than he is.
+- Aggression should not be the best play before about year 40 to 50, but for rare cases; the early game is for assembling a build.
+- The strongest rival not pressing is a fault.
+
+**Ordered** *(my calls on how, his to change)*: kickoff 74, overnight, about 4 hours: a stand-in that plays as his answers and logs do, with three measures of how like him it is; what a Fierce rival would have done in his seat at every choice of his twelve logs; what the rivals did while he pulled away; three rules for the rivals behind switches that stay off (unspent Energy into Strength from the middle game; the strongest rival comes for the leader in Prestige from about year 40 to 50; a rival that expects to lose to a stronger system coming for it moves away), each measured; and a check that going for rivals before year 40 does not pay. Kickoff 75, a sitting, about 2 hours: every nightly game writes down what each system did, the night's file says what winners do and keeps it from night to night with the number of the rules, and the stand-in plays part of each night against his 40%. Both $0, in the studio repository under `prototypes/2027-01-01-open-galaxy-rivals-yardstick/` and `-nightly-what-systems-do/`.
+
+**Not ordered yet:** switching any rule of the rivals on, and Fierce's bonuses. They wait for the tables and for his review of buildings and technologies.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
