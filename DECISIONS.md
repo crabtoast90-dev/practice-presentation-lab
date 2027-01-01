@@ -1897,6 +1897,17 @@ Brian, with a picture of year 0 on his phone: "When I start a game, I can't see 
 
 **Order:** kickoff 69, `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/` in the studio repository. A sitting, about 30 minutes, $0.
 
+### Burn counts in the report after a fight (2026-12-31, in the design room)
+Brian: "Burn damage is currently not calculated in the end of combat damage report at all. Let's address that. I know accurately assessing burn damage is difficult because it depends on how many stacks they already had. I think we can simply calculate the total burn damage dealt by your system and then what percentage of the raw burn was added by each planet, and credit them with the corresponding percentage of the total burn damage"
+
+**What the game does today** *(Claude, `count` and `work` in `main.js`, `burns` in `core.js`, rules number 30)*: the Damage column adds up what each planet's own strikes and bounces take off. What Burn takes off afterwards is counted for nobody. In two automatic games (116 sides of fights with a Fire planet; scratch, not kept) Burn was about a fifth of a side's damage with one Fire planet, about four tenths with two, and about three quarters with four or more (14 sides only).
+
+**Seen while reading, for the session to confirm:** when Burn puts a planet out, that last tick is written to the innermost planet of the side whose Burn it was; and against the world whose outermost planet hurts back, the damage a planet takes seems to be added to the damage it dealt.
+
+*(My calls in the order, his to change:)* Burn that goes on to the next planet when one goes dark is not laid anew, it stays in the total and is shared out the same way; Burn stands inside a planet's Damage, its part told apart at a glance; no fight may come out differently.
+
+**Order:** kickoff 70, `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/` in the studio repository. A sitting, about 1 hour, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
