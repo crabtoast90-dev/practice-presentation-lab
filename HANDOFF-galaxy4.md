@@ -11,6 +11,16 @@ In the game; waiting for a game by Brian and for his word on the Great buildings
 - **Traps:** the Heart's year is `TIME.heart`, never the number; Orpheon adds the others' Strike to its own, so an Arsenal looks weaker on it; a test that calls `fresh()` wakes dark planets.
 - **The night** counts buildings (`works` in `galaxy4-learned.mjs`, written down by `bought` in `galaxy4-record.mjs`); a building that moved with a replaced planet is not counted again.
 
+## Brian's lines for the legendary worlds (kickoff 79, 2027-01-01, no change of rules)
+Off in every difficulty; the stand-in plays them, also in the night. Tables and opinion: `RIVALS-answers.md`, part 13; KellyNToast1 `prototypes/2027-01-01-open-galaxy-legendary-lines/REPORT.md`.
+- **Where:** `src/galaxy4/lines.js`: `LINES` (his 23 lines, each with the words it was read from), `ALWAYS` (what holds for all), `BUILDINGS`. `planOf(s, year, aim)` is what a system plays now; `stands` how far along it is (only differences mean anything), `placed` who is on the right ring, `worthOf` what the world itself is worth just then, `kept` whether it sits on its planets, `builds` how much rather it puts a building somewhere. `reached` and `named` are for measuring.
+- **Rivals:** `lines` in `TRIED` (`brain.js`), worked in `wits.js` (`playing`, `replan`, `nearing`, `gainOf`), numbers `WITS.lines`: how much a line weighs and from when to when that fades. It takes the place of `round`; meant to go with `soon`. **The stand-in:** `plays`, `near`, `LIKE.line`, `LIKE.place` in `standin.js`.
+- **To switch it on for Fierce:** `soon: true, lines: true` in `wits('fierce')` (`brain.js`), raise the number of the rules (`scripts/galaxy4-version.mjs`), run `--part=minds` (it says now that lines are in no difficulty) and the night.
+- **Measuring:** `scripts/galaxy4-legend-lines.mjs`. **Seats and maps are luck:** two rivals with the same rules as everybody else won 25% of one set of 24 maps, where 40% is even. So always play a control on the same maps and seats and compare with `--against`.
+- **A new legendary world** needs a line in `lines.js`, in his words, or the check fails. Aurelune is `vesper` there.
+- **Fights won** count for Valdris only in systems that play lines (`PROUD`, `brain.js`): today's rivals judge a purchase beside Valdris as if nobody had won a fight, because `as` leaves `won` out. Known, not changed.
+- **With the old buildings** (`?works=old`) his building lines are off.
+
 ## A yardstick for the rivals (kickoff 74, 2027-01-01, no change of rules)
 Measuring only; nothing in the game is different. Tables and opinion: `RIVALS-answers.md`, part 11; KellyNToast1 `prototypes/2027-01-01-open-galaxy-rivals-yardstick/REPORT.md`.
 - **The stand-in for Brian:** `src/galaxy4/standin.js`, his nine answers as numbers (`LIKE`) and a mind of its own. Any seat can have it: `makeBrain(side, { mind: ponder })` (`mind` is asked in `thinkRun`, `brain.js`). `LIKE.eager` is the one that goes for rivals early. In the night it is `brian` in `KIT` (`galaxy4-play.mjs`), named in `NIGHT.standin.kind` since 2027-01-01 by Brian's word; it picks its own first world there (`opens`). No page loads it.
@@ -19,7 +29,7 @@ Measuring only; nothing in the game is different. Tables and opinion: `RIVALS-an
 - **What the rivals did in his games:** `node scripts/galaxy4-seats.mjs --old=<folder with one copy of src per number of the rules>`; without the right rules a log cannot be rebuilt.
 - **Trap in the logs:** `entries()` of a read log hands out one object that changes; whoever keeps a moment has to copy it at once (`structuredClone(e.at)`).
 - **Going for a legendary world early** (`soon`, `round`, off, 2027-01-01): `aim`, `spares`, `coreOf` in `wits.js`, numbers `WITS.soon`, `WITS.round`; `B.aim` is the world it goes for. Measured in part 11.
-- **Five rules on trial:** `TRIED` in `brain.js`, worked at the end of the buying and before the choice of a goal in `ponder` (`wits.js`), numbers `WITS.spend`, `.press`, `.leave` for the other three. `WITS.away` is another thing and older (how near the leader is for a goal to count less): a new number in `WITS` needs a name nobody has.
+- **Six rules on trial:** `TRIED` in `brain.js`, worked at the end of the buying and before the choice of a goal in `ponder` (`wits.js`), numbers `WITS.spend`, `.press`, `.leave` for the other three. `WITS.away` is another thing and older (how near the leader is for a goal to count less): a new number in `WITS` needs a name nobody has.
 - **Runaway Strength:** Ice and Shadow together (Hibernia, Nivane, Orpheon, the Heart, with Brittle Cold) could keep the enemy frozen for the whole fight, so the measured Strength had no end. Since rules number 40 a thawed planet cannot be frozen again for a quarter of a second (`ICE.rest`, `p.warm` in `core.js`, `?thaw=old`; checked in `galaxy4-hits.mjs`). Cause and numbers in `DECISIONS.md`, "Runaway Strength". Measuring it is quick since 2027-01-01 (`LEAP` in `strength.js`).
 - **Games go apart fast:** the same map with one small change is another game by year 60. Sixty maps show a difference of about 20 points and no less; anything finer belongs to the night.
 
