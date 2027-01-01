@@ -2577,3 +2577,10 @@ Brian's words stand under "Clues give away a legendary world's exact place too f
 - **Side effect:** the beacons held back bring Science: 3.6 technologies in year 10 on Standard where it was 2.7, 3.4 for 2.6 on Large. By year 30 the difference is gone. Left alone: how much Science they bring is Brian's to change.
 - **On the page:** the card of a beacon says until which year it has no clue, and why; its news says so too; How to play has "Clues to legendary worlds" with all of it, the 70% as well.
 - `?clues=old` plays the rule before.
+
+## The journey between places is in the open galaxy's reveals (2027-01-01)
+Brian, after today's reveal with the descent's journey: "Put it in the game".
+- **In `galaxy-4.html`** for every rare and legendary world: music, sounds, held breath, flash and the moment of every name are those of before. Common worlds are as they were. The rules and their number do not change.
+- **His older rule** that nothing darkens before the last name (2026-12-25) still holds, except on the journey itself, which passes a planet in space. *(my call, it follows from his)*
+- **The dark ground behind the words** stays as long as the words do, also while the camera already leaves; on the test page it went too early. *(my call)*
+- **Less movement asked for** (a setting of the device), or a device that cannot draw it: the films melt into each other as before. *(my call)*

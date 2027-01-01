@@ -478,7 +478,8 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Three quieter ways on one timetable: drum roll, swell, hush
 - [x] Brian on drum roll, swell and hush: "all worse than today's version" (2026-12-31)
 - [x] Today's reveal, music and sounds, with the descent's journey between the places
-- [ ] Brian and Kelly score today with the journey, sound on, beside today's
+- [x] Brian: "Put it in the game" (2027-01-01); in `galaxy-4.html`, rare and legendary worlds
+- [ ] Brian and Kelly score the look of a reveal with the journey, in the game, sound on
 - [ ] Pictures a second on a real phone (`?debug`), above all the one that is picked
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
 

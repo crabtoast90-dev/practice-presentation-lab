@@ -1,5 +1,12 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## The journey between the places of a reveal (2027-01-01, no change of rules)
+In the game by Brian's word. Tried out on `reveal-look.html?seq=trip`; the game's own copy depends on nothing there.
+- **Where:** `src/galaxy4/journey.js`, numbers `JOURNEY` at its top; `R.trip` in `reveal.js`. `?journey=off` is the reveal of before.
+- **How:** everything runs on the plan and the music of before. From 1.3 s before a change of film until 2.1 s after it the canvas `#fx` draws the film as a soft patch on the planet (`away`, class `own` on `#film`) and `cam` moves camera and sun. It lies inside `#film`, under the dark ground of the words.
+- **Nothing tells the rarity:** the first film is slowed only from 7.2 s on, and the canvas is made for every world.
+- **Check:** `scripts/galaxy4-journey.mjs`, `--part=journey` (about a minute a device): sounds, names and landings against `?journey=off`; pictures with the same script.
+
 ## Fewer clues early on (kickoff 64, 2027-01-01, rules number 28)
 Built and measured; waiting for a game by Brian. Tables: `DECISIONS.md`, same title. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-fewer-early-clues/REPORT.md`.
 - **The rule:** until year 10 (`HINT.early`) a beacon has a clue only if the last one, whoever gave it, is at least 2.5 years old (`HINT.gap`). Otherwise it brings the Science of a beacon with nothing to tell, and is used up. Clues that come by themselves are never held back, but they count as the last one. `G.told` is the year of the last clue; a kept game from before has none and starts with a free beacon.
