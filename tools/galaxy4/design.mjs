@@ -350,7 +350,7 @@ ${row('Guards of the Heart', `about ${pc(RAID.match.heart)}, one planet more`, '
 
 ## 20. Prestige at stake
 
-Losing to a rival costs ${pc(FIGHT.share)} of all your Prestige. The winner gets that much, raised by everything that says "You earn more Prestige". If you are ahead it costs more: ${pc(FIGHT.more)} more for each time you have as much again as the others on average, up to ${pc(FIGHT.top)}. Both amounts stand on a rival's card before you attack.
+Losing to a rival costs ${pc(FIGHT.share)} of all your Prestige until year ${FIGHT.fade[0]}, then less every year, down to ${pc(FIGHT.share * FIGHT.fade[2])} from year ${FIGHT.fade[1]} on, because what raises Prestige grows with the years. The winner gets that much, raised by everything that says "You earn more Prestige". If you are ahead it costs more: ${+(FIGHT.more * 100).toFixed(1)}% more for each time you have as much again as the others on average, up to ${pc(FIGHT.top)} (from year ${FIGHT.fade[1]} on ${+(FIGHT.more * FIGHT.fade[2] * 100).toFixed(1)}% and ${pc(FIGHT.top * FIGHT.fade[2])}). Both amounts stand on a rival's card before you attack.
 
 This is the main way back for whoever trails, and the reason to be strong when you lead. Raiders never take Prestige.
 
