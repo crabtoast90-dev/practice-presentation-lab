@@ -2,7 +2,7 @@
 // A log is one JSON file, a line for each entry. An entry: n (its number), t (the year), k (what it is), the details in plain words and ids, and for decisions and fights the moment: f (in full) or d (only what has changed since the moment before). A moment is { G: the game as pack() keeps it, B: the rivals' minds, P: plain numbers that need no rules to be read }.
 // How a change is written: a plain value replaces the old one, [value] puts in something bigger, [] takes it out, {...} goes one level deeper, "#" is the new length of a list.
 import { BACK, HITS, NEW, WATER } from './elements.js';
-import { BUILD, CALL, CHASED, EARN, FASTER, RIVALS, SIDES, TIME } from './data.js';
+import { BUILD, CALL, CHASED, callOf, EARN, FASTER, RIVALS, SAME, SIDES, TIME } from './data.js';
 import { byId } from './worlds.js';
 import { leftOf, read } from './core.js';
 import { might } from './strength.js';
@@ -26,10 +26,10 @@ export function apply(a, d) { for (const k in d) { const v = d[k]; if (k === '#'
 // soft: the Strength the rules last measured of a rival (lately in strength.js), at most two years old. A decision or a new year is written down in one picture, and measuring all five in it would hold a phone up. Your own is always measured on the spot, and so are both sides at every fight.
 const shown = (s, soft) => { const c = { ...s, info: null, dirty: true }; return { strength: small(soft && s.known != null ? s.known : might(c)), health: small(read(c).on.reduce((a, x) => a + x.wall, 0)), left: small(leftOf(c)) }; };
 const planetsOf = (s) => s.rings.map((p) => p && { id: p.id, pop: p.pop, ...(p.b ? { b: p.b, great: !!p.great } : {}), ...(p.moon ? { moon: p.moon } : {}), ...(p.dark ? { dark: 1 } : {}) });
-const priced = (s, great) => Object.fromEntries(['common', 'rare', 'legendary'].map((k) => [k, R.sitePrice(s, k, great)])); // what a building costs now, by the rarity of its world
+const priced = (s, great) => SAME.on ? R.workPrice(s, great) : Object.fromEntries(['common', 'rare', 'legendary'].map((k) => [k, R.sitePrice(s, k, great)])); // what the next building costs now (before 2027-01-01 by the rarity of its world)
 export function plainOf(G) {
   const me = { ...G.sys[0], info: null, dirty: true }, worlds = {}; for (const n of G.nodes) if (n.world && n.taken < 0 && n.known[0]) worlds[n.world] = R.priceOf(n.world, me);
-  return { sys: G.sys.map((s) => ({ name: s.name, prestige: Math.floor(s.score), energy: Math.floor(s.energy), science: Math.floor(s.science), ...shown(s, s.side > 0), call: s.call ? `${s.call.k} ${s.call.lv}` : null, tech: s.tech.length, people: s.hub.pop, planets: planetsOf(s) })), worlds, build: priced(me, false), great: priced(me, true), raise: me.call && me.call.lv < CALL.cost.length ? R.callPrice(me) : null, tech: R.techPrice(me) };
+  return { sys: G.sys.map((s) => ({ name: s.name, prestige: Math.floor(s.score), energy: Math.floor(s.energy), science: Math.floor(s.science), ...shown(s, s.side > 0), call: s.call ? (SAME.on ? `${s.call.k} ${callOf(s.call, s.hub.pop, G.t)}` : `${s.call.k} ${s.call.lv}`) : null, tech: s.tech.length, people: s.hub.pop, planets: planetsOf(s) })), worlds, build: priced(me, false), great: priced(me, true), raise: me.call && me.call.lv < CALL.cost.length ? R.callPrice(me) : null, tech: R.techPrice(me) };
 }
 const rootOf = (G, brains) => { const g = {}; for (const k in G) if (!OUT.has(k)) g[k] = G[k]; g.raiders = Object.fromEntries(G.raiders.map((r) => [r.id, r])); return { G: g, B: brains?.filter((b) => b.side) ?? [], P: plainOf(G) }; }; // raiders by name, so that one of them leaving does not move all the others
 
@@ -83,7 +83,7 @@ export function makeLog(G, { brains = [], write = () => {}, n = 0 } = {}) {
   return L;
 }
 // The top of a file. hooks: what stood in the address and changes the game. from: the year the log begins, when that is not the first.
-export const headOf = (G, o = {}) => ({ game: 'open-galaxy-4', version: VERSION, ...(BACK.length ? { elementsBack: BACK } : {}), ...(FASTER.on ? {} : { fasterOff: 1 }), ...(EARN.all ? {} : { earnOld: 1 }), ...(CHASED.on ? {} : { chasedOld: 1 }), ...(HITS || !NEW.shadow ? {} : { hitsOld: 1 }), ...(WATER.all ? {} : { sixWaterOld: 1 }), ...(WATER.part ? {} : { mendPickOld: 1 }), map: { seed: G.seed, size: G.size ?? 'standard' }, rivals: G.foes, oldRivals: !!G.old, probes: G.sys[0].probes.length, years: TIME.years, sides: SIDES, buildings: Object.fromEntries(Object.entries(BUILD).map(([k, b]) => [k, b.name])), ...o });
+export const headOf = (G, o = {}) => ({ game: 'open-galaxy-4', version: VERSION, ...(BACK.length ? { elementsBack: BACK } : {}), ...(FASTER.on ? {} : { fasterOff: 1 }), ...(EARN.all ? {} : { earnOld: 1 }), ...(CHASED.on ? {} : { chasedOld: 1 }), ...(SAME.on ? {} : { worksOld: 1 }), ...(HITS || !NEW.shadow ? {} : { hitsOld: 1 }), ...(WATER.all ? {} : { sixWaterOld: 1 }), ...(WATER.part ? {} : { mendPickOld: 1 }), map: { seed: G.seed, size: G.size ?? 'standard' }, rivals: G.foes, oldRivals: !!G.old, probes: G.sys[0].probes.length, years: TIME.years, sides: SIDES, buildings: Object.fromEntries(Object.entries(BUILD).map(([k, b]) => [k, b.name])), ...o });
 export const fileOf = (head, lines) => `{"head":${JSON.stringify(head)},\n"log":[\n${lines.join(',\n')}\n]}\n`;
 
 // ---- Reading

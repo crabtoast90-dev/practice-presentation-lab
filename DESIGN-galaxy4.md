@@ -70,7 +70,7 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 - **Growth you can read, not runaway multiplication.** Bonuses on a planet are added together. The old Relay was replaced because it was "by far the best late game building due to their muktiplicative nature".
 - **Time waits for the player.** Real time with pause: "I'm very bullish on the real time direction", and "I want the game to pause when my system reaches it's destination".
 - **Always say why.** Every number can be opened to show what makes it, and dragging a planet shows the result before you let go.
-- **The second half must stay worth playing.** Worlds hidden by dust, comets that grow, the Heart in year 58 and Prestige taken in fights all serve that.
+- **The second half must stay worth playing.** Worlds hidden by dust, comets that grow, the Heart in year 60 and Prestige taken in fights all serve that.
 - **Surprises stay surprises.** Nothing on the map gives away an unknown legendary world unless there was a rumour about it.
 - **Common things are quick, special things take their time.** Commons are revealed without ceremony; rare and legendary worlds wait for your press on their last picture.
 
@@ -83,11 +83,11 @@ These are the aims the game has been steered by, most of them in Brian's own wor
 | 2 to 4, 14 to 18, 28 to 33 | A rumour of a legendary world, if one is left that you know nothing of |
 | 4, then every 6 years | One band of raiders leaves a camp in each sector (these times are Standard's; Large in section 15) |
 | 9 on | Comets, a new one every 1.7 years |
-| 22 | Your capital can take its calling |
+| 20 | Your capital can take its calling |
 | 30, 46, 62 | Dust clears and shows 15, 10, 10 new worlds |
 | about 35 | Six planets: from now on a new one replaces an old one |
 | 50, then every 4 years | Strong raiders appear at the edge of the map, 5 times in all, each in front of a legendary world nobody has seen |
-| 58 | The Heart opens. If you lead, everybody now turns on you |
+| 60 | The Heart opens. If you lead, everybody now turns on you |
 | 90 | The end. The most Prestige wins, and nothing else counts |
 
 The feel of the three parts: **collecting** (to year 30), **choosing** (swaps, Great buildings, the calling, to year 60), **contesting** (the Heart and the leader, to the end). More than half of all Prestige is earned after year 60.
@@ -228,49 +228,43 @@ A moon carries one element. Hung on a planet, it lets that planet fight with tha
 
 One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
 
-**What a building does and costs goes by the rarity of its world** (Brian, 2026-12-30: "Common world buildings are cheaper and less impactful. Legendary world buildings are more expensive and more impactful. The same goes for their greater buildings."). Nothing you own makes a building dearer.
+**A building does and costs the same on every planet** (Brian, 2027-01-01; from 2026-12-30 until then it went by the rarity of its world). The first costs 80 Energy. **Every building ever bought makes the next 15% dearer**; making one Great counts as buying one, and one that was taken down or lost still counts. Making one Great costs 5 times what a building costs at that moment. Worlds do not make buildings dearer, nor buildings worlds. Bulk Orders and the Energy set take their share off.
 
-| World | Building | Making it Great |
+| Buildings bought before | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| The next building, Energy | 80 | 92 | 106 | 122 | 140 | 161 | 185 | 245 | 324 |
+| Making one Great, Energy | 400 | 460 | 529 | 608 | 700 | 805 | 925 | 1,224 | 1,618 |
+
+| Building | What it does | Great |
 |---|---|---|
-| Common | 80 Energy | 290 Energy |
-| Rare | 115 Energy | 390 Energy |
-| Legendary | 160 Energy | 540 Energy |
-
-| Building | On a common world | On a rare world | On a legendary world |
-|---|---|---|---|
-| **Foundry** | The trait of this planet earns 25% more | The trait of this planet earns 35% more | The trait of this planet earns 45% more |
-| **Great Foundry** | Its trait earns 40% more, and the planets beside it earn 20% more of their own resource | Its trait earns 55% more, and the planets beside it earn 30% more of their own resource | Its trait earns 75% more, and the planets beside it earn 40% more of their own resource |
-| **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
-| **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
-| **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
-| **Great Observatory** | +12 Science a year | +16 Science a year | +21 Science a year |
-| **Arsenal** | +50% Strike | +70% Strike | +95% Strike |
-| **Great Arsenal** | +95% Strike, and it hits every enemy planet | +125% Strike, and it hits every enemy planet | +165% Strike, and it hits every enemy planet |
-| **Bastion** | +110% Health | +150% Health | +200% Health |
-| **Great Bastion** | +225% Health, and +30% Health for the planets beside it | +300% Health, and +40% Health for the planets beside it | +400% Health, and +55% Health for the planets beside it |
-| **Relay** | The planets beside it lend it 22% of their Strike | The planets beside it lend it 30% of their Strike | The planets beside it lend it 40% of their Strike |
-| **Great Relay** | The planets beside it still lend it 22% of their Strike, and all your other planets 9% | The planets beside it still lend it 30% of their Strike, and all your other planets 12% | The planets beside it still lend it 40% of their Strike, and all your other planets 16% |
+| **Foundry** | The trait of this planet earns 35% more | Its trait earns 95% more |
+| **Gardens** | +5 Food a year | +14 Food a year |
+| **Observatory** | +6 Science a year | +16 Science a year |
+| **Arsenal** | +70% Strike | +125% Strike, and it gives Barrage. If it has Barrage already, every enemy planet takes half as much again |
+| **Bastion** | +150% Health | +400% Health |
+| **Relay** | When this planet fires, your next planet inward also fires, at 40%. Relays don't trigger other Relays | When this planet fires, your next planets inward and outward also fire, at 60%. Relays don't trigger other Relays |
 
 - **Every bonus counts on all the others** (Brian, 2027-01-01): 50% more is 50% more of all the planet has, whether from a trait, its home, a neighbour, a set, a building, a calling, its people or a technology. Something counted ("for each other planet") is added up within its own line first. The card of a planet also says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
-- **A planet you give up takes its building with it** (Brian, 2026-12-30: "It can be a sunk cost to give up a planet that you put a building on."). Its people move to the new planet, and so does its moon unless the new planet has that element already. The page says what you lose before you confirm.
-
-- A building can be torn down for nothing back, to make room for another.
-- **Why the Relay lends instead of setting others off:** it used to make the next planet strike too, and Relays in a row multiplied each other. Now neighbours lend a share of their own Strike (on a rare world 30%), and to a Great one all the others lend some as well (12%). Lent Strike is never lent again, and nobody loses what it lends. It suits a build round one great striker.
+- **A replaced planet's building moves to the new planet**, Great or not (Brian, 2027-01-01, taking back "a replaced building is lost" of 2026-12-30). So do its people, and its moon unless the new planet has that element already.
+- A building can be torn down for nothing back, to make room for another. The next one costs what the next one costs.
+- **A Great Foundry and a Great Bastion help only their own planet** (Brian, 2027-01-01). Their numbers were set so that they are worth what they were with the planets beside them: over the systems of 48 played games the best place for a Great Foundry earned the same at 94%, and all the Health a Great Bastion gave came to 391% of its own planet's.
+- **The Relay sets others off.** When its planet fires, your next planet inward fires too, with a Great one the next planet outward as well. "Next" skips empty rings and dark planets. What is set off does all a strike does (Burn, the Ice count, Charges, mending, bounces) at that share of its strength, and it sets nothing off itself. On your innermost planet a plain Relay does nothing. It is the third Relay: the first set others off and Relays in a row set each other off, "by far the best late game building due to their muktiplicative nature"; the second borrowed Strike.
+- **A Great Arsenal gives Barrage.** Each of several enemy planets takes 1 through the root of their number, at least 40%. On a planet that has Barrage already each takes 1.5 times that, never more than the whole strike: of six, 40.8% becomes 61.2%.
 
 ## 12. The capital and its calling
 
 The capital is your star. It cannot be attacked, does not fight, and makes the same of everything each year: 3 Energy, Food, Science and Prestige in years 0 to 9, 1 more of each every 10 years, 11 from year 80 on (Brian, 2026-12-30: "This is the baseline output of your capital."). It has people like a planet, and they raise this as they raise a planet.
 
-**In year 22** it takes one calling, for good. It can then be raised four times, for 130, 300, 600, 1100 Energy. Every calling pays by the people living in the capital.
+**In year 20** it takes one calling, for good. What the calling gives **grows with the year by itself**, every 10 years until year 80; no Energy raises it and the people of the capital do not count for it (Brian, 2027-01-01). Sets and technologies raise it with all else the capital puts out. The numbers lie 30% under what his own callings paid him in eleven logged games, in which he raised them for Energy.
 
-| Calling | For each person in the capital, level 1 to 5 |
-|---|---|
-| **Exchange** | 0.8, 1.5, 2.4, 3.6, 5.2 Energy a year |
-| **Granary** | 0.8, 1.5, 2.4, 3.6, 5.2 Food a year |
-| **Academy** | 0.7, 1.3, 2.1, 3.1, 4.5 Science a year |
-| **Court** | 0.6, 1.1, 1.8, 2.7, 4 Prestige a year |
-| **War Council** | 2%, 4%, 7%, 11%, 16% more Strike on all planets |
-| **Citadel** | 2.5%, 5%, 8.5%, 13%, 19% more Health on all planets |
+| Calling | What it gives | From year 20 | From year 30 | From year 40 | From year 50 | From year 60 | From year 70 | From year 80 |
+|---|---|---|---|---|---|---|---|---|
+| **Exchange** | Energy a year | 4 | 10 | 16 | 28 | 36 | 46 | 60 |
+| **Granary** | Food a year | 4 | 10 | 16 | 28 | 36 | 46 | 60 |
+| **Academy** | Science a year | 4 | 8 | 14 | 24 | 31 | 40 | 52 |
+| **Court** | Prestige a year | 3 | 7 | 12 | 20 | 27 | 35 | 46 |
+| **War Council** | more Strike on all planets | 10% | 25% | 45% | 80% | 110% | 140% | 185% |
+| **Citadel** | more Health on all planets | 15% | 30% | 55% | 100% | 130% | 170% | 220% |
 
 **Known problem.** Brian: "Right now the system is simple and the correct choice is usually to take the resource you have the least generation of, which is the opposite of what we want from a specialization system". Three designs that answer it are written in `DESIGN-capital-callings.md`: The Seventh Planet (rewards what you have), The Furnace (what you earn), The Charter (what you do). None is built.
 
@@ -449,7 +443,7 @@ This is the main way back for whoever trails, and the reason to be strong when y
 
 The world in the middle, **Cynosure**, is the greatest there is: all four resources, all five elements, and two unique traits. Everybody knows it is there from the start.
 
-1. It opens in **year 58**, under guard.
+1. It opens in **year 60**, under guard.
 2. Somebody beats the guard.
 3. That system has to **stay 5 years** to open the gate. Everyone is told at once. (Brian: "so other players have some time to react and try and contest you taking it".)
 4. Leaving, or losing a fight there, throws the count away. Who lost there has to leave before trying again. One system at a time.
@@ -809,7 +803,7 @@ Worth knowing before suggesting them again.
 - **Supply, Prosperity and three buildings on a planet** (version one). Too many small decisions.
 - **Breaking away from a losing fight.** Removed: "lets just remove Break Away as a mechanic for now".
 - **Cheaper prices for whoever trails.** Removed on his word; the leader at year 60 now wins more often.
-- **The Relay that made other planets strike.** It multiplied.
+- **The first Relay, which set off other planets and other Relays.** It multiplied. Since 2027-01-01 a Relay sets planets off again, but never another Relay.
 - **Pathfinders you could also steer.** They now fly alone and are three.
 - **A symbol for the guards of unknown legendary worlds, element signs over the reveal, and the ceremony for common worlds.** They gave surprises away or stood in the way of the art.
 

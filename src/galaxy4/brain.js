@@ -1,6 +1,6 @@
 // Plays a side: the four rivals, and the automatic players of the balance runs. One plan at a time, thought over a few times a year.
 import { NEW } from './elements.js';
-import { BUILD, CALL, CALLINGS, CHASED, COMET, ELITE, TIME, WITS } from './data.js';
+import { BUILD, CALL, CALLINGS, CHASED, COMET, ELITE, SAME, TIME, WITS } from './data.js';
 import { byId, HEART, WORLDS } from './worlds.js';
 import { live, paper, planet, read, trial } from './core.js';
 import { guess, latelyRun, might } from './strength.js';
@@ -8,7 +8,7 @@ import { whole } from './pace.js';
 import * as R from './game.js';
 import { ponder } from './wits.js';
 
-const LATE = 58; // from here on everybody would rather bring the leader down
+const LATE = TIME.heart; // from here on everybody would rather bring the leader down
 const NAMES = Object.keys(BUILD);
 // The rules of 2026-12-31, by which rivals go after legendary worlds. ?rivals=before (RIVALS=before in front of a script) plays the rivals of the day before, without them.
 export const NEWER = ['look', 'mend'], ALL = ['commons', 'swap', 'early', 'heart', 'late', 'awake', 'cross', 'bill', ...NEWER];
@@ -24,7 +24,7 @@ export function value(sys, w) { const T = read(sys).tot; return T.energy * w.ene
 export const weigh = (sys) => guess(sys) * (sys.gauge ?? 1);
 export const as = (s, rings, more = {}) => ({ side: s.side, lean: true, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, gauge: s.gauge, ...more });
 export const SUITS = { energy: 'market', food: 'granary', science: 'academy', prestige: 'court' };
-export function bestCall(s, w, luck = 1) { if (s.build && luck < .45) return SUITS[s.build.res]; if (s.build && luck < .7) return w.might > .6 ? 'arms' : 'shield';  let best = null; for (const k of Object.keys(CALLINGS)) { const v = value(as(s, s.rings, { call: { k, lv: 2 } }), w); if (!best || v > best.v) best = { v, k }; } return best.k; } // judged by its second level, because it is for good
+export function bestCall(s, w, luck = 1) { if (s.build && luck < .45) return SUITS[s.build.res]; if (s.build && luck < .7) return w.might > .6 ? 'arms' : 'shield';  let best = null; for (const k of Object.keys(CALLINGS)) { const v = value(as(s, s.rings, { call: { k, lv: Math.min(2, CALL.cost.length) }, ...(SAME.on ? { year: Math.max(40, s.year ?? 0) } : {}) }), w); if (!best || v > best.v) best = { v, k }; } return best.k; } // judged by what it gives in year 40, because it is for good (before: by its second level)
 const liking = (st, b, id) => { if (st.mix || !b) return 1; const w = byId[id]; return (w.kinds.includes(b.el) ? st.kin : 1 / Math.sqrt(st.kin)) * (w.res.includes(b.res) ? st.kin : 1 / Math.sqrt(st.kin)); };
 export function sort(s, w) { let rings = s.rings.slice(), v = value(as(s, rings), w); for (let go = true, n = 0; go && n < 5; n++) { go = false; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 6; j++) { if (!rings[i] && !rings[j]) continue; const t = rings.slice(); [t[i], t[j]] = [t[j], t[i]]; const q = value(as(s, t), w); if (q > v * 1.001) { v = q; rings = t; go = true; } } } return { rings, v }; }
 // Is this rival the one the first player is chasing? Then it buys nothing that raises its Strength at once (CHASED in data.js). Asked anew at every purchase, so it buys again the moment the chase is over.
