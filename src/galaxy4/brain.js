@@ -3,7 +3,8 @@ import { NEW } from './elements.js';
 import { BUILD, CALL, CALLINGS, CHASED, COMET, ELITE, TIME, WITS } from './data.js';
 import { byId, HEART, WORLDS } from './worlds.js';
 import { live, paper, planet, read, trial } from './core.js';
-import { guess, lately, might } from './strength.js';
+import { guess, latelyRun, might } from './strength.js';
+import { whole } from './pace.js';
 import * as R from './game.js';
 import { ponder } from './wits.js';
 
@@ -20,7 +21,7 @@ export const want = (G, st) => { const k = G.t / TIME.years, w = {}; for (const 
 export function value(sys, w) { const T = read(sys).tot; return T.energy * w.energy + T.food * w.food + T.science * w.science + T.prestige * w.prestige + 4 * Math.pow(weigh(sys), .62) * w.might; }
 // Strength of what a rival has not got yet (another world, order, building or technology). Hundreds of these come up in one thought, far too many to fight out, so it takes the guess, corrected by how far the guess is off for the system it has now (gauge: measured every second year, lately in strength.js). Before it gives up a world for Strength, a trial fight against its old self still has to say yes (better in wits.js).
 export const weigh = (sys) => guess(sys) * (sys.gauge ?? 1);
-export const as = (s, rings, more = {}) => ({ side: s.side, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, gauge: s.gauge, ...more });
+export const as = (s, rings, more = {}) => ({ side: s.side, lean: true, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, gauge: s.gauge, ...more });
 export const SUITS = { energy: 'market', food: 'granary', science: 'academy', prestige: 'court' };
 export function bestCall(s, w, luck = 1) { if (s.build && luck < .45) return SUITS[s.build.res]; if (s.build && luck < .7) return w.might > .6 ? 'arms' : 'shield';  let best = null; for (const k of Object.keys(CALLINGS)) { const v = value(as(s, s.rings, { call: { k, lv: 2 } }), w); if (!best || v > best.v) best = { v, k }; } return best.k; } // judged by its second level, because it is for good
 const liking = (st, b, id) => { if (st.mix || !b) return 1; const w = byId[id]; return (w.kinds.includes(b.el) ? st.kin : 1 / Math.sqrt(st.kin)) * (w.res.includes(b.res) ? st.kin : 1 / Math.sqrt(st.kin)); };
@@ -39,10 +40,17 @@ export function gainOf(G, s, id, w, st) { // what taking a world would add, and 
 export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: NEW.heat ? .04 : .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
 // By Brian's rules a thought is spread over a few steps of the clock, one trial fight or so in each, so that the picture never waits for it (st.whole: in one go). A fight in between ends it: nothing it was weighing up is true any more.
 const open = new WeakMap(); export const trials = { n: 0 };
-export function think(G, B) {
-  if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5 || G.stats.fights.length !== run.fights)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true); lately(G, G.sys[B.side]);
-  try { if (!B.st.rules) return mull(G, B); run ??= { t: G.t, fights: G.stats.fights.length, go: ponder(G, B) }; let r; do { trials.n = 0; r = run.go.next(); } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run); } finally { R.thinking(false); }
+export const think = (G, B) => whole(thinkRun(G, B));
+// The same step of a thought, with places to stop where the page may draw a picture first (pace.js). BREATH: such a place inside a piece that otherwise belongs to one step of the clock.
+export const BREATH = 'breath';
+export function* thinkRun(G, B) {
+  if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5 || G.stats.fights.length !== run.fights)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true);
+  try {
+    const gauge = latelyRun(G, G.sys[B.side]); while (!gauge.next().done) yield* aside(); if (!B.st.rules) return mull(G, B); run ??= { t: G.t, fights: G.stats.fights.length, go: ponder(G, B) }; let r;
+    do { trials.n = 0; r = run.go.next(); while (!r.done && r.value === BREATH) { const n = trials.n; yield* aside(); trials.n = n; r = run.go.next(); } } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run);
+  } finally { R.thinking(false); }
 }
+function* aside() { const k = R.thinking(false); yield; R.thinking(true, k); } // what was looked up once for this thought is put aside, and is there again afterwards
 function mull(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st; s.nerve = st.dare; const w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
   if (s.offer) R.learn(G, i, bestTech(s, w));
@@ -78,6 +86,6 @@ export function hoped(G, s, x, base, inc, y, away) {
   return away && top !== s ? v * WITS.behind * (.5 + .5 * Math.min(1, R.between(x, top) / WITS.away)) : v;
 }
 const sure = new WeakMap(); // how a fight for a place would go is worked out once every three years
-export function beats(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; trials.n++; const v = beats1(G, s, x); M[x.id] = { t: G.t, v }; return v > need; }
-const beats1 = (G, s, x) => trial(s, R.guardOf(G, x)).margin; // against the guards that stand there, or a stand-in of the same kind, made once a year for everybody
+export const beats = (G, s, x, need) => whole(beatsRun(G, s, x, need));
+export function* beatsRun(G, s, x, need = .1) { let M = sure.get(s); if (!M) sure.set(s, (M = {})); const q = M[x.id]; if (q && G.t - q.t < 2.4 + (x.id % 5) * .3) return q.v > need; trials.n++; const go = R.guardRun(G, x); let r; while (!(r = go.next()).done) yield BREATH; /* against the guards that stand there, or a stand-in of the same kind, made once a year for everybody */ const v = trial(s, r.value).margin; M[x.id] = { t: G.t, v }; return v > need; }
 export { planet };

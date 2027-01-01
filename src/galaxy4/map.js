@@ -43,10 +43,12 @@ export function makeMap(seed, homes = [], seen = [], size = 'standard') {
     return { nodes, legends, rumoured, lane, rnd };
   }
 }
+const less = (a, b) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]), push = (H, x) => { let i = H.length; H.push(x); while (i) { const q = (i - 1) >> 1; if (!less(x, H[q])) break; H[i] = H[q]; i = q; } H[i] = x; };
+const pop = (H) => { const top = H[0], x = H.pop(), n = H.length; if (n) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= n) break; if (c + 1 < n && less(H[c + 1], H[c])) c++; if (!less(H[c], x)) break; H[i] = H[c]; i = c; } H[i] = x; } return top; };
 // Shortest ways over the lanes, remembered. avoid(id): true for places to go round if there is any other way.
 // lanes: a set of lanes to go round as well ('a,b'), with its own name in lanes.key.
 export function ways(map, from, avoid = null, lanes = null) {
   const N = map.nodes.length, M = (map.kept ??= { ways: new Map(), lanes: map.nodes.map((n) => n.to.map((b) => map.lane(n.id, b))) }); let key = String(from); const shy = Array(N).fill(0); if (avoid) for (let a = 0; a < N; a++) if (a !== from && avoid(a)) { shy[a] = 300; key += '.' + a; } if (lanes?.size) key += '|' + lanes.key; const got = M.ways.get(key); if (got) return got; if (M.ways.size > 3000) M.ways.clear();
-  const d = Array(N).fill(1e9), back = Array(N).fill(-1), done = Array(N).fill(false); d[from] = 0; for (;;) { let a = -1; for (let i = 0; i < N; i++) if (!done[i] && d[i] < 1e9 && (a < 0 || d[i] < d[a])) a = i; if (a < 0) break; done[a] = true; const to = map.nodes[a].to; for (let q = 0; q < to.length; q++) { const b = to[q], v = d[a] + shy[a] + M.lanes[a][q] + (lanes?.has(a + ',' + b) ? 300 : 0); if (v < d[b]) { d[b] = v; back[b] = a; } } }
+  const d = Array(N).fill(1e9), back = Array(N).fill(-1), done = Array(N).fill(false); d[from] = 0; const heap = [[0, from]]; /* the nearest place still open comes first, of two equally near the one with the lower number: the same order as looking through all of them each time, which took a tenth of all the rivals' thinking */ for (;;) { const top = pop(heap); if (!top) break; const a = top[1]; if (done[a]) continue; done[a] = true; const to = map.nodes[a].to; for (let q = 0; q < to.length; q++) { const b = to[q], v = d[a] + shy[a] + M.lanes[a][q] + (lanes?.has(a + ',' + b) ? 300 : 0); if (v < d[b]) { d[b] = v; back[b] = a; if (v < 1e9) push(heap, [v, b]); } } }
   const o = { d, path: (to) => { if (d[to] >= 1e9) return null; const p = [to]; while (p[0] !== from) p.unshift(back[p[0]]); return p; } }; M.ways.set(key, o); return o;
 }

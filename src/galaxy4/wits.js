@@ -3,7 +3,7 @@ import { CALL, CALLINGS, PRICE, SITE, TIME, WITS } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, read, trial } from './core.js';
 import { guess, might } from './strength.js';
-import { arms, as, beats, bestBuild, bestCall, bestTech, chased, comet, gone, hoped, SOME, sort, SUITS, trials, value, want } from './brain.js';
+import { arms, as, beatsRun, BREATH, bestBuild, bestCall, bestTech, chased, comet, gone, hoped, SOME, sort, SUITS, trials, value, want } from './brain.js';
 import * as R from './game.js';
 
 const LATE = 58, rarity = (id) => byId[id].rarity, commons = (s) => live(s).filter((x) => rarity(x.p.id) === 'common').length;
@@ -50,8 +50,8 @@ export function drawHeart(G, sides, set) {
 }
 
 // The world it saves for: the best rare or legendary one it knows, as long as it can be paid for within a few years. With the climbing price every other world it takes first makes that one dearer.
-export function dream(G, B, s, w, st, ahead, inc) {
-  if (B.dream && G.t < B.dream.till) return B.dream; let best = null; const few = st.rules.commons && (R.free(s) || commons(s) > 1), swap = ((st.rules.swap && G.t > WITS.mid) || (st.rules.late && G.t >= WITS.late)) && !R.free(s); if (few || swap) for (const n of G.nodes) if (n.world && !R.gated(n) && n.taken < 0 && n.known[s.side] && (swap || rarity(n.world) !== 'common') && !(n.hold?.[s.side] > G.t)) { const y = R.years(G, s, n.id), c = R.priceOf(n.world, s), wait = (c - s.energy) / Math.max(1, inc); if (y == null || y > 14 || wait > WITS.save) continue; const g = gainOf(G, s, n.world, w, st, ahead, B.no), v = g.v / (4 + Math.max(y, wait)); if (g.v > 0 && (!best || v > best.v) && (!n.guardK || n.done || beats(G, s, n))) best = { id: n.id, c, v, gain: g.v, world: n.world }; }
+export function* dream(G, B, s, w, st, ahead, inc) {
+  if (B.dream && G.t < B.dream.till) return B.dream; let best = null; const few = st.rules.commons && (R.free(s) || commons(s) > 1), swap = ((st.rules.swap && G.t > WITS.mid) || (st.rules.late && G.t >= WITS.late)) && !R.free(s); if (few || swap) for (const n of G.nodes) if (n.world && !R.gated(n) && n.taken < 0 && n.known[s.side] && (swap || rarity(n.world) !== 'common') && !(n.hold?.[s.side] > G.t)) { yield BREATH; const y = R.years(G, s, n.id), c = R.priceOf(n.world, s), wait = (c - s.energy) / Math.max(1, inc); if (y == null || y > 14 || wait > WITS.save) continue; const g = gainOf(G, s, n.world, w, st, ahead, B.no), v = g.v / (4 + Math.max(y, wait)); if (g.v > 0 && (!best || v > best.v) && (!n.guardK || n.done || beats(G, s, n))) best = { id: n.id, c, v, gain: g.v, world: n.world }; }
   return (B.dream = { ...best, till: G.t + 1.5 });
 }
 
@@ -75,7 +75,7 @@ export function* ponder(G, B) {
   if (G.t >= CALL.from && !s.call) { const luck = G.rnd(); if (L.early) { const n = { energy: 0, food: 0, science: 0 }; for (const x of read(s).on) for (const k in n) n[k] += (x.earn[k] ?? 0) * w[k]; R.setCall(G, i, SUITS[Object.keys(n).sort((a, b) => n[a] - n[b])[0]]); } else R.setCall(G, i, bestCall(s, w, luck)); }
   for (const n of G.nodes) if (n.found?.[i] && !n.known[i]) R.survey(G, i, n.id);
   for (const m of s.moons.slice()) { let best = null; const base = value(s, w); for (const { p, r } of live(s)) { if (p.moon || byId[p.id].kinds.includes(m)) continue; const q = s.rings.slice(); q[r] = { ...p, moon: m }; const v = value(as(s, q), w) - base; if (!best || v > best.v) best = { v, r }; } if (best) R.setMoon(G, i, best.r, m); else break; }
-  if (G.t > (B.sorted ?? 0)) { B.sorted = G.t + 4; if (st.still) st.still(s, w); else R.order(G, i, sort(s, w).rings); }
+  if (G.t > (B.sorted ?? 0)) { B.sorted = G.t + 4; if (st.still) st.still(s, w); else R.order(G, i, sort(s, w).rings); yield BREATH; }
 
   const n = s.at != null ? G.nodes[s.at] : null, price = (id) => R.priceOf(id, s); let saving = 0, hoard = 0;
   const here = R.heartHere(G), gate = R.heartGate(G), core = L.heart && here;
@@ -89,7 +89,8 @@ export function* ponder(G, B) {
   // On its way to the Heart, to stand there when it opens
   if (mine && !G.heart && s.hunt == null) { const y = s.at === 0 ? 0 : R.years(G, s, 0); if (y != null) { if (G.t + y >= TIME.heart - WITS.before - 3) saving = Math.max(saving, price(HEART)); if (G.t + y >= TIME.heart - WITS.before) { if (s.at === 0) B.goal = { id: 0, wait: true }; else if (B.goal?.id !== 0 || (!s.path.length && !s.leg)) { B.goal = { id: 0 }; R.send(G, i, 0); } } } }
   const goal = B.goal && !B.goal.wait && G.nodes[B.goal.id]; if (goal?.world && goal.known[i] && goal.taken < 0 && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, price(goal.world)); if (goal?.type === 'elite' && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, price(SOME));
-  if ((L.commons || L.swap || war) && G.t > WITS.from) { const d = dream(G, B, s, w, st, ahead, inc()); if (d.id != null && G.nodes[d.id].taken < 0) hoard = d.c; }
+  if ((L.commons || L.swap || war) && G.t > WITS.from) { const d = yield* dream(G, B, s, w, st, ahead, inc()); if (d.id != null && G.nodes[d.id].taken < 0) hoard = d.c; }
+  yield BREATH;
   const still = chased(G, i); /* the first player is after it: nothing that makes it stronger at once */
   if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w, still); if (!(still && arms(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } })) && !B.goal?.wait && s.energy - c >= hoard && (!o || q > o.q)) R.raiseCall(G, i); }
   const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w, still) : null; if (b && s.energy - b.c >= Math.max(hoard, B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal?.id ?? 0) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
@@ -102,17 +103,17 @@ export function* ponder(G, B) {
   const I = read(s).L, base = value(s, w), hurt = I.reduce((a, x) => a + x.p.hp, 0) / Math.max(1, I.reduce((a, x) => a + x.wall, 0)), opts = []; if (hurt < (war ? WITS.rest : .6) && left > 3) return void (s.path.length || R.send(G, i, null));
   let keen = L.heart ? !!mine : B.heart > 2, pull = L.heart ? (keen ? 6 : 0) : B.heart;
   for (const x of G.nodes) if (x.seen[i] && x.id !== s.at) {
-    if (trials.n > 0) yield;
+    if (trials.n > 0) yield; else yield BREATH;
     const cm = comet(G, s, x, w); if (cm) opts.push({ ...cm, v: cm.v * (.9 + G.rnd() * .2) });
     let v = 0, y = null, gn = null;
     if (x.world && x.taken < 0 && (!x.heart || G.heart)) {
       y = R.years(G, s, x.id); if (y == null) continue; if (R.gated(x) && ((gate && gate.side !== i) || G.t + y + TIME.gate > TIME.years - 2)) continue;
       if (x.known[i]) { const g = gainOf(G, s, x.world, w, st, ahead, B.no); gn = g; const c = billOf(s, B, x.world); if (g.v <= base * (g.swap ? (L.commons && s.energy > c * 2 ? .01 : .05) : .01)) continue; if (!first(s, B, x.world, g)) continue; const wait = Math.max(0, (c - s.energy) / Math.max(1, inc())); v = g.v * Math.min(1, (left - y) / 12) * 9 / (4 + Math.max(y, wait)); if (L.commons && G.t > WITS.mid && R.free(s) && rarity(x.world) === 'common') v *= WITS.hold; } else v = base * .2 * (R.free(s) ? 2 : 1) / (1.5 + y);
       if (x.heart && here) { if (!L.heart) { pull = B.heart ??= G.rnd() < .7 ? 6 : 1.5; keen = pull > 2; } if (!pull) continue; v = Math.max(v, base * .1 / (1 + y * .2)) * pull; }
-      if (x.guardK && !x.done && !beats(G, s, x, x.heart && here && pull > 2 ? -.08 : .1)) continue;
+      if (x.guardK && !x.done && !(yield* beatsRun(G, s, x, x.heart && here && pull > 2 ? -.08 : .1))) continue;
     } else if ((x.type === 'moon' || x.type === 'wreck') && !x.done) { y = R.years(G, s, x.id); if (y == null || y > 9) continue; v = (x.type === 'moon' ? base * .08 * (live(s).some((q) => !q.p.moon) ? 1 : 0) : x.gift * .3 * R.lift(s, 'energy')) * 3 / (1.5 + y); }
-    else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !beats(G, s, x)) continue; v = (14 + G.t * .4) * R.campLift(G, s, x) * Math.min(1.5, st.war) / (2 + y); if (end) v *= .5; }
-    else if (x.type === 'elite') { y = R.years(G, s, x.id); if (y == null) continue; v = hoped(G, s, x, base, inc(), y, L.commons); if (!v || !beats(G, s, x)) continue; }
+    else if (x.type === 'camp' && !x.done && G.t > 6) { y = R.years(G, s, x.id); if (y == null || y > 7 || hurt < .85 || !(yield* beatsRun(G, s, x))) continue; v = (14 + G.t * .4) * R.campLift(G, s, x) * Math.min(1.5, st.war) / (2 + y); if (end) v *= .5; }
+    else if (x.type === 'elite') { y = R.years(G, s, x.id); if (y == null) continue; v = hoped(G, s, x, base, inc(), y, L.commons); if (!v || !(yield* beatsRun(G, s, x))) continue; }
     else if (x.type === 'empty' || x.type === 'beacon' || x.done) { y = R.years(G, s, x.id); if (y == null || x.to.every((q) => G.nodes[q].seen[i])) continue; v = .5 / (1 + y); }
     if (v > 0) opts.push({ x, v: v * (.9 + G.rnd() * .2), y, g: gn });
   }
