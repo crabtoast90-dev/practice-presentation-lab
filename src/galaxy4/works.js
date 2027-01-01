@@ -4,7 +4,7 @@ import { read } from './core.js';
 import { fmt, list, pc } from './words.js';
 import { byId } from './worlds.js';
 
-const full = (v) => (v >= 1000 && v < 10000 ? Math.round(v).toLocaleString('en-US') : fmt(v)), RK = Object.keys(RES);
+const full = (v) => (v >= 1000 && v < 100000 ? Math.round(v).toLocaleString('en-US') : fmt(v)), RK = Object.keys(RES);
 const as = (sys, r, o) => read({ ...sys, rings: sys.rings.map((p, i) => (i === r ? { ...p, ...o } : p)), dirty: true, info: null });
 // how: new (what it would do on a free planet), great (what making it Great adds to the plain one), has (what the one that stands there does now).
 export function worksNow(sys, r, b, how) {
