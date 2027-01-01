@@ -1842,6 +1842,15 @@ Brian: "Lets change 6 piece water bonus to mend all your planets at half the hea
 
 **Order:** kickoff 67, `prototypes/2026-12-31-open-galaxy-six-water/` in the studio repository. A sitting, about an hour and a quarter, $0.
 
+### A button that says the capital can be raised (2026-12-31, in the design room)
+Brian: "Lets add a button to tell you when you can afford a Capital upgrade"
+
+**What the page does today** *(Claude, `canCall` in `main.js`, `CALL` in `data.js`)*: from year 22 the capital takes a calling, which can be raised four times for Energy: 130, 300, 600 and 1,100. When the next raise is affordable the small Capital box at the bottom left is marked, and nothing else says so.
+
+*(My calls in the order, his to change:)* "a Capital upgrade" is the next raise of the calling; the button is there while the raise is affordable, names the price and takes him to it in one press; it does not stop the years and opens nothing by itself; the session lists what else such a button could serve and builds only the capital's.
+
+**Order:** kickoff 68, `prototypes/2026-12-31-open-galaxy-capital-button/` in the studio repository. A sitting, about 40 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
