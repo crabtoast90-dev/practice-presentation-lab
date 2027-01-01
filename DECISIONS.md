@@ -1888,6 +1888,15 @@ Everything below is Claude's. The game began on rules 26 and went on under rules
 - **Targets:** leader of year 60 won; holder of the Heart won; strongest over second strongest 12.0 at most (year 64, over The Orrery), 2.9 at the end.
 - **No rival came for him;** he began all four fights, as in his two games before.
 
+### The probes show where they are going from the first moment (2026-12-31, in the design room)
+Brian, with a picture of year 0 on his phone: "When I start a game, I can't see where my probes are planning to go. We should show the normal indicators they have once they start moving right away"
+
+**What the game does today** *(Claude, `tick` in `game.js`, the Probes box in `main.js`, rules number 30)*: a probe that explores by itself chooses where to go only while the years are running. A new game opens in year 0 with the years waiting, so both probes sit beside the star without a way drawn, and the Probes box says "nothing in reach", its words for no probe being out.
+
+*(My calls in the order, his to change:)* the same holds whenever the years wait and a probe could go somewhere; the probes go where they would have gone, so whole games play out as before.
+
+**Order:** kickoff 69, `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/` in the studio repository. A sitting, about 30 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
