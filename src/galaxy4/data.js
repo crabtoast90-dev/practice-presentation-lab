@@ -58,7 +58,7 @@ export const ADDS = { gardens: 'food', observatory: 'science' };   // the resour
 // What a building does on a world of this rarity, in words, without a planet to look at: for the help page and the documents. A share is of all the planet has, because every bonus counts on all the others (BONUS.times). What it does for one planet in numbers: workLine in works.js.
 export function buildLine(b, w, great = false) {
   const [a, g, o] = worksOf(b, w), v = p(great ? g : a);
-  if (b === 'foundry') return great ? `Its trait earns ${v} more, and the traits of the planets beside it ${p(o)} more` : `The trait of this planet earns ${v} more`;
+  if (b === 'foundry') return great ? `Its trait earns ${v} more, and the planets beside it earn ${p(o)} more from their traits` : `The trait of this planet earns ${v} more`;
   if (ADDS[b]) return `+${great ? g : a} ${RES[ADDS[b]].name} a year`; if (b === 'arsenal') return `+${v} Strike${great ? ', and it hits every enemy planet' : ''}`;
   if (b === 'bastion') return `+${v} Health${great ? `, and +${p(o)} Health for the planets beside it` : ''}`; return great ? `The planets beside it still lend it ${v} of their Strike, and all your other planets ${p(o)}` : `The planets beside it lend it ${v} of their Strike`;
 }
