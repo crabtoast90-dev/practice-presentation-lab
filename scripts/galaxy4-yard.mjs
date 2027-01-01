@@ -1,12 +1,12 @@
 // The yardstick: whole games of the fourth open galaxy with the stand-in for Brian (src/galaxy4/standin.js) in the first seat, or in any other, and with any rules of the rivals switched on or off. One line a game into a file, then tables.
 //   node scripts/galaxy4-yard.mjs [--first=like|rival|early] [--size=standard|large] [--n=40] [--from=1] [--more=press,spend] [--less=late] [--foes=fierce] [--w=4] [--keep=file.jsonl] [--like=fight:16]
-// first: who sits in the first seat: like, the stand-in; early, the stand-in going for rivals before year 40 whenever it expects to win; rival, a rival of that difficulty without its bonuses. more, less: rules of the rivals switched on or off (press~strong gives a rule another way of working; all four, and the first seat too if it is a rival). like: numbers of the stand-in, to try others.
+// first: who sits in the first seat: like, the stand-in; early, the stand-in going for rivals before year 40 whenever it expects to win; rival, a rival of that difficulty without its bonuses. more, less: rules of the rivals switched on or off (all four, and the first seat too if it is a rival). like: numbers of the stand-in, to try others.
 // keep: games already in that file are not played again.
 //   node scripts/galaxy4-yard.mjs --beside=before.jsonl,after.jsonl     the same maps of two such files beside each other (several files with + between)
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'; import { appendFileSync, existsSync, readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 import * as R from '../src/galaxy4/game.js'; import { live, read } from '../src/galaxy4/core.js'; import { byId, HEART } from '../src/galaxy4/worlds.js'; import { makeBrain, think, wits } from '../src/galaxy4/brain.js'; import * as S from '../src/galaxy4/standin.js';
 const list = (x) => (x ? x.split(',').filter(Boolean) : []);
-export const rulesOf = (foes, more = [], less = []) => ({ ...wits(foes), ...Object.fromEntries(more.map((k) => [k.split('~')[0], k.split('~')[1] ?? true])), ...Object.fromEntries(less.map((k) => [k, false])) });
+export const rulesOf = (foes, more = [], less = []) => ({ ...wits(foes), ...Object.fromEntries(more.map((k) => [k, true])), ...Object.fromEntries(less.map((k) => [k, false])) });
 export const styleOf = (who, rules) => (who === 'like' ? { mind: S.ponder } : who === 'early' ? { mind: S.ponder, eager: true } : { rules });
 // kinds: for each seat its own rules; seats left out play with `rules`.
 export function play(seed, { size = 'standard', foes = 'fierce', first = 'like', more = [], less = [], kinds = null, fair = false, dt = .05 } = {}) {
