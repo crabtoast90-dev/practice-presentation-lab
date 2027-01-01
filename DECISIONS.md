@@ -2253,6 +2253,16 @@ Brian, in full: "Okay, for now, let's keep the capital callings as they are, exc
 
 **What follows** *(Claude)*: the four raises took 130, 300, 600 and 1,100 Energy, 2,130 together, which a system now keeps for planets and buildings; the button that says the capital can be raised (his, 2026-12-31) has nothing left to say; the people of the capital still raise the capital's own income, but no longer its calling, so feeding the capital is worth less than it was. *(My calls for the order, his to change:)* the calling is still chosen in year 22; how fast it grows is set so that it is worth about what it is today to a system that raised it as he did in his logged games (level 2 near year 33, 3 near 43, 4 near 52, 5 near 75), and reported to him.
 
+### The calling in year 20, the Heart in year 60, and the calling 30% under what he had (2027-01-01, in the design room)
+Brian, in full: "Couple minor adjustments from your notes. Let's change the calling year from 22 to 20. I think it's weird that it's 22. Let's actually change the year the heart opens to year 60 as well. We should have clean numbers for important actions the player needs to remember. For the growth by year, I don't want you to try and match the values that I had in my games where I was upgrading it. Those are games where I had extra energy and was upgrading it. I'd like the values to be a bit lower than that. We could target, let's say, 30% lower than the output I was getting in those games."
+
+**Decided:**
+- **The capital's calling is chosen in year 20** (22 today).
+- **The Heart opens in year 60** (58 today). His rule: "We should have clean numbers for important actions the player needs to remember."
+- **What a calling gives, by the year, is about 30% under what he got in his logged games,** where he raised it with Energy to spare. It takes back Claude's call of the entry above (to match those games).
+
+**The other fixed years today** *(Claude, `data.js` at rules number 38; all round already)*: the capital's own income grows every 10 years; strong raiders at the edge from year 50; every system flies faster from year 50 and again at 60, 70 and 80; the game ends in year 90. A system has to stay 5 years at the Heart to open its gate (unchanged).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
