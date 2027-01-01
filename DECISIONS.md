@@ -1915,6 +1915,13 @@ Brian: "Burn damage is currently not calculated in the end of combat damage repo
 
 **Order:** kickoff 70, `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/` in the studio repository. A sitting, about 1 hour, $0.
 
+**Built (2027-01-01, kickoff 70; rules number 32 stays, no fight comes out differently):**
+- Brian's way, as ordered: the Health the Burn really took, shared by the Burn each planet laid. Strikes, bounces and Burn of all planets together are what the enemy lost to your system.
+- Both things seen while reading were real and are put right: the last tick of Burn went to the innermost planet; what a planet took from Mirador counted as damage it dealt. *(my call)* The other half of that: what **your** Mirador throws back was counted for the enemy; it is Mirador's damage now, whichever of your planets was hit.
+- *(my call)* The Burn is the striped end of a planet's bar, with its number under it ("868 by Burn"). A planet without Burn looks as before. A planet's place in the list goes by the whole.
+- Measured beside it, not built: following every bit of Burn from who laid it to where it hurt (20 made-up and played fights, rules number 31). In most fights a planet's Damage differs by less than 10%; the widest gap was 28% (Brian's fight of year 84: Eldrane 17k his way, 13k followed), always with one much stronger Fire planet beside it. Brian's way favours Burn that was laid and had no time to hurt. *(Claude's opinion: keep his way.)*
+- The enemy's side is not in the report. *(Claude's opinion: leave it out.)*
+
 ### The Prestige set's lines lose ", not 25%" and ", not 60%" (2026-12-31, in the design room)
 Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% more Prestige, not 25%", "6 You earn 100% more Prestige, not 60%"): "We should remove the ", not 25/60%" portion here. Tell me if that was an intentional change from Kelly"
 
@@ -1923,6 +1930,8 @@ Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% mo
 **What the tail did:** the figures for four and six are the whole figure, in place of the one before, not added to it. Without the tail nothing on the panel says so.
 
 **Order:** a block for a running session, handed to Brian. The Prestige lines only; the Food line waits for his word.
+
+**Live 2027-01-01** (session of kickoff 70): "You earn 60% more Prestige", "You earn 100% more Prestige", on the panel, the help page and in `DESIGN-galaxy4.md`. No number changed, rules number 32 stays, no check read the lines. *(Claude's opinion: with four, the lines for two and four are both lit, so the panel alone no longer says that 60% replaces 25%.)*
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
@@ -2753,7 +2762,7 @@ Brian, shown why Hollin's "+50% beside a Food planet" gave 29%: "I think we shou
 
 - **The rule:** traits, home, neighbours, sets, buildings, callings, people and technologies multiply each other, for what a planet's trait earns, its Strike and its Health, and a trait with its set for Burn, Armour and Mending. Hollin at home beside Food with nine people: 4 x 1.5 x 1.5 x 1.48 = 13.3 Science, before 11.8.
 - **Within one line things are still added up:** three other Fire planets at 40% each are +120% *(my call: compounding each planet would make six of a kind run away)*. Gardens, Observatory and Monuments still add fixed amounts that only technologies and resource sets raise, as before.
-- **Words:** buildings say "+150% Health", "+70% Strike", "the planets beside it earn 30% more from their traits"; Details and "Why this much?" list the bonuses with "Each counts on everything above it."; How to play says it in one sentence.
+- **Words:** buildings say "+150% Health", "+70% Strike", "the planets beside it earn 30% more of their own resource"; Details and "Why this much?" list the bonuses with "Each counts on everything above it."; How to play says it in one sentence.
 - **No number was changed** *(my call)*, because games kept their pace. 24 Standard maps against Fierce, the same maps before and after, with the lower numbers of rules number 29 in: sixth world in year 44.5 and 43.0, buildings 11.4 and 11.9, the winner 1.4 and 1.5 times the second, about 15% more earned a year in year 60. Before those lower numbers, 16 Large maps: sixth world 46.1 and 41.7, buildings 11.5 and 12.5, winner 6.0 and 6.2 times.
 - **On systems of his and Kelly's played games:** 0 to 8% more Prestige a year; some fight with up to 43% more Strike, rivals' with up to 68%.
 - Strength not fitted anew: the higher number wins 90.0% of test fights. The fight look tests keep the old sum.

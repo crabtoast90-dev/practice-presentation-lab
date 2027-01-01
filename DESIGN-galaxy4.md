@@ -214,7 +214,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Energy** | You earn 25% more Energy | Everything costs 15% less | Everything costs 35% less |
 | **Food** | You earn 25% more Food | Each person adds 8% to earnings, Strike and Health, not 6% | Each person adds 12% to earnings, Strike and Health |
 | **Science** | You earn 25% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
-| **Prestige** | You earn 25% more Prestige | You earn 60% more Prestige, not 25% | You earn 100% more Prestige, not 60% |
+| **Prestige** | You earn 25% more Prestige | You earn 60% more Prestige | You earn 100% more Prestige |
 
 **"You earn more"** (Brian, 2026-12-31: "simplify this to say you gain more of X and have it apply to things like comets and combat"). Whatever says so, a technology, the set of a resource or one of the two worlds that raise everything, raises all you get of that resource: what planets, buildings and the capital earn, comets, wrecks, camps, won fights and Prestige taken from a rival. These lines multiply each other, and each thing is raised once, by the lines of its own resource. The capital's own Shining Capital, Metropolis, being at home and the Foundry raise only the place they name. The Prestige that The Long Loan makes of Energy is raised by nothing more.
 
@@ -239,7 +239,7 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
 | **Foundry** | The trait of this planet earns 25% more | The trait of this planet earns 35% more | The trait of this planet earns 45% more |
-| **Great Foundry** | Its trait earns 40% more, and the planets beside it earn 20% more from their traits | Its trait earns 55% more, and the planets beside it earn 30% more from their traits | Its trait earns 75% more, and the planets beside it earn 40% more from their traits |
+| **Great Foundry** | Its trait earns 40% more, and the planets beside it earn 20% more of their own resource | Its trait earns 55% more, and the planets beside it earn 30% more of their own resource | Its trait earns 75% more, and the planets beside it earn 40% more of their own resource |
 | **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
 | **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
 | **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
