@@ -1915,6 +1915,24 @@ Brian: "Burn damage is currently not calculated in the end of combat damage repo
 
 **Order:** kickoff 70, `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/` in the studio repository. A sitting, about 1 hour, $0.
 
+**Built (2027-01-01, kickoff 70; rules number 32 stays, no fight comes out differently):**
+- Brian's way, as ordered: the Health the Burn really took, shared by the Burn each planet laid. Strikes, bounces and Burn of all planets together are what the enemy lost to your system.
+- Both things seen while reading were real and are put right: the last tick of Burn went to the innermost planet; what a planet took from Mirador counted as damage it dealt. *(my call)* The other half of that: what **your** Mirador throws back was counted for the enemy; it is Mirador's damage now, whichever of your planets was hit.
+- *(my call)* The Burn is the striped end of a planet's bar, with its number under it ("868 by Burn"). A planet without Burn looks as before. A planet's place in the list goes by the whole.
+- Measured beside it, not built: following every bit of Burn from who laid it to where it hurt (20 made-up and played fights, rules number 31). In most fights a planet's Damage differs by less than 10%; the widest gap was 28% (Brian's fight of year 84: Eldrane 17k his way, 13k followed), always with one much stronger Fire planet beside it. Brian's way favours Burn that was laid and had no time to hurt. *(Claude's opinion: keep his way.)*
+- The enemy's side is not in the report. *(Claude's opinion: leave it out.)*
+
+### The Prestige set's lines lose ", not 25%" and ", not 60%" (2026-12-31, in the design room)
+Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% more Prestige, not 25%", "6 You earn 100% more Prestige, not 60%"): "We should remove the ", not 25/60%" portion here. Tell me if that was an intentional change from Kelly"
+
+**Where it came from** *(Claude, `data.js` and its history, rules number 32)*: not from Kelly. The session of kickoff 58, "You earn more", wrote it on 2026-12-31 when the lines for four and six changed from what is added "on top" to the whole figure; its report shows the wording in its table of lines before and after. No note of Kelly's about these lines is recorded. The line for four Food has a tail of the same kind ("Each person adds 13% to earnings, Strike and Health, not 10%"), written the same day by the session that made people multiply.
+
+**What the tail did:** the figures for four and six are the whole figure, in place of the one before, not added to it. Without the tail nothing on the panel says so.
+
+**Order:** a block for a running session, handed to Brian. The Prestige lines only; the Food line waits for his word.
+
+**Live 2027-01-01** (session of kickoff 70): "You earn 60% more Prestige", "You earn 100% more Prestige", on the panel, the help page and in `DESIGN-galaxy4.md`. No number changed, rules number 32 stays, no check read the lines. *(Claude's opinion: with four, the lines for two and four are both lit, so the panel alone no longer says that 60% replaces 25%.)*
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -2711,3 +2729,43 @@ Brian's words stand above in "A Shadow strike counts once for every planet it hi
 - **The freeze** lasts half a second (one before), on the card of the keyword too. The switch for the old rule brings the full second back, so that it plays the game exactly as it was. *(my call)*
 - **Strength:** the systems it is measured on keep the rule they were chosen with, and the scale stays, so the number of a system without such a planet is the number it was. *(my call)*
 - **Together with six Water** (kickoff 67, merged the same evening): every mending of a bounce goes the way of any other, so with six Water it reaches all planets, half for those not hurt most; when nobody is hurt it quickens a planet without that speed. Strength fitted again on both, right in 90.2%. *(my call)*
+
+## Six Water mends and quickens every planet, and whom a Water strike mends (kickoff 67, 2027-01-01, rules number 32)
+Brian, 2026-12-31: "Lets change 6 piece water bonus to mend all your planets at half the heal and turn rate value on every attack". In the session, 2027-01-01: "Currently it chooses which planet to mend by which planet has the most raw health missing, lets change it to heal the one with the most percent health healing." And: "For six losing to four more than it wins, perhaps the half effect speed is preventing the stronger effect being provided? A stronger value (direct heal) should always apply the full value, overwriting the lower value. Additionally, what is happening currently if every planet is full health when a Water planet strikes? Does it not mend at all? It should still mend a random planet that doesn't have the buff."
+
+- **Every Water strike** mends the planet that misses the largest share of its Health, and quickens it. If nobody is hurt, a planet without that speed gets it, at random.
+- **Six Water:** that planet gets all of it (40% faster), every other planet half of both (20% faster), hurt or not. It takes the place of the old six (Mending 75% stronger, mended planets 60% faster).
+- *(my call)* A second Water planet still adds half as much as the first, the strongest first. With three quarters instead of half, six beats four 90% of the time.
+- *(my call)* One speed for each Water planet: a planet it mends again gets the time anew, not a second helping.
+- *(my call)* The random planet is drawn alike whenever the same two systems fight, so a forecast and its fight agree. With six it goes to a planet without the full speed.
+- *(my call)* Cordelia charges only planets that were really mended, as before. Ondine's steam still goes by raw Health missing.
+- *(my call)* On the page the speed all share is said once under the system; only planets that are faster carry a number. One wave runs from the star instead of six threads.
+
+Trial fights, 400 systems of years 45 to 72 with their worlds exchanged, both sides, chance about ±5 points:
+
+| Six Water wins against | Before | Everyone at half (the first try) | Now |
+|---|---|---|---|
+| its own four | 61% | 41% | 73% |
+| six Fire | 57% | 42% | 64% |
+| six Ice | 30% | 32% | 46% |
+| six Light | 67% | 53% | 76% |
+| six Shadow | 62% | 74% | 87% |
+| Mended in a fight, of all its Health | 69% | 57% | 105% |
+| One mending, of a planet's Health, on average | 6.9% | 2.3% | 3.8% |
+| Its planets turn faster, on average | 37% | 44% | 58% |
+| Length of a fight | 13.6 s | 13.7 s | 13.8 s |
+
+- Six against four of their own, for comparison: Fire 79%, Shadow 77%, Ice 69%, Light 36%.
+- Speed with six Water: each planet at least 20% to 39%, at most 79%; the outermost 79% on average (before 95%), by thirds of the fight all planets 56%, 61%, 56%.
+- Quickening only planets that were really mended (the other reading): 54% against four, 42% speed on average, slow at the start (34%).
+- Choosing by share instead of raw Health alone makes no difference that can be measured.
+
+Whole games against Fierce, the same 29 maps of each size before and after, without the changes of kickoffs 68 and 69. Six Water is rare: 1 to 4 systems in 145 at year 60.
+
+| | Standard before | now | Large before | now |
+|---|---|---|---|---|
+| Leader of year 60 wins (he wants about 50%) | 52% | 28% | 55% | 34% |
+| Four Water at the end, points above average | +16 ±25 (14) | +27 ±22 (19) | +23 ±21 (21) | +28 ±21 (21) |
+| Six Water at year 60 wins its game | 0 of 1 | 3 of 4 | 2 of 4 | 2 of 3 |
+
+The leader's share fell by 22 points over both sizes (58 games, chance about ±18): perhaps real, perhaps not; the night's run has to say. Strength fitted again: the higher one wins 89.8% of 9,540 fights (bar 89%). With both switches off, 3 whole games and 400 maps as before (617 comparisons).

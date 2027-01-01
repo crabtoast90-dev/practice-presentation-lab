@@ -7,8 +7,15 @@ Built and measured; waiting for a game by Brian. Tables, opinion and the numbers
 - **Switch:** `?hits=old`, `HITS=old`; it brings back the freeze of a full second too. A game kept that way is kept apart, its log says `hitsOld`. Proof that nothing else changed: `HITS=old node scripts/galaxy4-same.mjs --old=<a worktree of rules 32>`.
 - **Strength:** the systems of the ladder keep the rule they were chosen with (`once`), and the scale is the one from before, so a system without such a planet has the Strength it had. Only the quick guess (`FIT`) was fitted anew. With the ladder itself playing the new rule the check fell to 87%.
 - **The freeze:** `ICE.freeze` half a second (Brian, 2026-12-31). `?freeze=1` a second.
-- **Kickoff 67 (six Water mends everybody at half)** touches the same lines: `heal` and `again` in `strike`. With it every hit of a Shadow and Water planet would mend everybody.
+- **With six Water** (kickoff 67): every mending goes through `waters` in `core.js`, called once for each planet hit by `heal` and `again`; so with six Water each bounce mends and quickens everybody, half for those not hurt most.
 - **Check:** `--part=hits`.
+
+## Burn in the report after a fight (kickoff 70, 2027-01-01, no change of rules)
+In the game. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/REPORT.md`.
+- **Counting:** `src/galaxy4/report.js` (`begin`, `add`, `result`, `close`); the page calls it from `begins`, `count`, `work`, `ends` in `main.js`. `core.js` writes into `sys.fire` (`laid` by ring, `took`) only while that is there; it is left out of kept games and logs (`DROP`).
+- **Mirror:** a blow thrown back carries `back`, the ring of the world with the rule (Mirador), not of the planet that was hit. The 3D stage still says that the planet that was hit throws it back.
+- **A new way to hurt** in `core.js` must either come as a hit of an act or go through `sys.fire.took`, or the check fails.
+- **Check:** `scripts/galaxy4-report.mjs` (two seconds, prints old and new for 20 fights), `--part=report` (about a minute for both devices). What the enemy lost is measured from outside, by every fall of his Health.
 
 ## The probes show their way while the years wait (kickoff 69, 2027-01-01, no change of rules)
 In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/REPORT.md`.
