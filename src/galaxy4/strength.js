@@ -3,8 +3,8 @@
 // might(sys) measures, about eighteen trial fights, and remembers. guess(sys) is the sum on paper, corrected by what measuring taught it (FIT): for weighing up what somebody might do, hundreds of times in a thought.
 import { copy, live, paper, planet, read, trial, worldOf } from './core.js';
 import { FIT as FIT_29, LADDER, RUNG, SCALE as SCALE_29 } from './ladder.js';
-import { FIT_ONCE, FIT_28, FIT_WAS, SCALE_ONCE, SCALE_28, SCALE_WAS } from './ladder-before.js'; import { HITS, NEW, OLD, WATER } from './elements.js';
-const WET = NEW.water && (WATER.all || WATER.part), FIT_NOW = !WET ? FIT_28 : HITS ? FIT_29 : FIT_ONCE, SCALE_NOW = !WET ? SCALE_28 : HITS ? SCALE_29 : SCALE_ONCE; // Water as it was at rules number 28: fitted as it was then
+import { FIT_ONE, SCALE_ONE, FIT_ONCE, FIT_28, FIT_WAS, SCALE_ONCE, SCALE_28, SCALE_WAS } from './ladder-before.js'; import { HITS, LIGHT, NEW, OLD, WATER } from './elements.js';
+const WET = NEW.water && (WATER.all || WATER.part), FIT_NOW = !WET ? FIT_28 : !HITS ? FIT_ONCE : LIGHT.hold > 1 ? FIT_29 : FIT_ONE, SCALE_NOW = !WET ? SCALE_28 : !HITS ? SCALE_ONCE : LIGHT.hold > 1 ? SCALE_29 : SCALE_ONE; // Water as it was at rules number 28: fitted as it was then
 
 // With all five elements put back, the scale and the corrections of that time; with only some of them, the corrections that belong to those.
 const SCALE = OLD ? SCALE_WAS : SCALE_NOW, OF = { heat: /^heat|jump|burn|nofade|steam/, cold: /^cold|armour|ram/, water: /^water|mend|flood/, shadow: /^shadow|echo|chorus|deep|eclipse/, light: /^light|tech charge|tech dawn|rule chain/ };
