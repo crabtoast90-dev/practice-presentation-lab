@@ -2578,6 +2578,13 @@ Brian's words stand under "Clues give away a legendary world's exact place too f
 - **On the page:** the card of a beacon says until which year it has no clue, and why; its news says so too; How to play has "Clues to legendary worlds" with all of it, the 70% as well.
 - `?clues=old` plays the rule before.
 
+## The journey between places is in the open galaxy's reveals (2027-01-01)
+Brian, after today's reveal with the descent's journey: "Put it in the game".
+- **In `galaxy-4.html`** for every rare and legendary world: music, sounds, held breath, flash and the moment of every name are those of before. Common worlds are as they were. The rules and their number do not change.
+- **His older rule** that nothing darkens before the last name (2026-12-25) still holds, except on the journey itself, which passes a planet in space. *(my call, it follows from his)*
+- **The dark ground behind the words** stays as long as the words do, also while the camera already leaves; on the test page it went too early. *(my call)*
+- **Less movement asked for** (a setting of the device), or a device that cannot draw it: the films melt into each other as before. *(my call)*
+
 ## "You earn more", the lower numbers, and less Prestige from fights (2027-01-01, rules number 29)
 Brian, on the report of kickoff 58: "Okay, you can build your numbers, but I also want to nerf the prestige gain from fights in this case. I think the previous tuning was pretty good around how swingy prestige was later in the game. I don't want it to be the case that you are now getting 40,000 prestige from wins. Let's nerf it to account for how this scales late game. I'll trust you to find a number that makes sense and play it." All numbers here *(my numbers)*; `?earn=old` still plays the game before 'you earn more'; $0.
 - **As proposed:** the set of a resource 25% (40%), four Prestige 60% in all (190%), six 100% (290%); Star Collectors, Irrigation, Shared Archives, Famous Skies 25% (35%), Arcologies 12% (20%), Applied Theory 1.5% (2%); comets two thirds (an Energy comet 244 in year 30, 424 in year 60, raised by what raises Energy); buildings and the capital's levels at their old prices.
@@ -2597,4 +2604,4 @@ Brian, on the report of kickoff 58: "Okay, you can build your numbers, but I als
 | Largest win in any game | 17,278 | 12,542 | 18,484 | 15,301 |
 | Third, fourth, sixth world in year | 8.7, 18.9, 42.1 | 8.8, 18.6, 42.7 | 9.2, 20.1, 42.6 | 9.0, 19.2, 42.5 |
 | Worlds taken, buildings, Great ones | 10.0, 11.8, 10.7 | 9.7, 11.4, 10.3 | 10.3, 11.9, 10.9 | 10.0, 11.5, 10.6 |
-- Measured on the rules as they stood before the clues of kickoff 64 and the new six Water were merged in; those are not in these games.
+- Measured on the rules as they stood before the clues of kickoff 64 and the new six Water were merged in; those are not in these games. Twelve maps of each size played with them: largest win 3,018 (Standard) and 3,836 (Large) in the middle game, 6,708 and 10,325 in any.
