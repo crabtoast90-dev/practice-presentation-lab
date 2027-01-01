@@ -484,3 +484,29 @@ He was first of all five to have one in 8 of 11 games. Under today's rules it is
 
 ### How often Strength rose by a building while he was on his way
 56 chases that ended in a fight. In 16 the rival built or made something Great in between, in 7 that raised its Strength: by 4, 12, 15, 17, 47, 143 and 233% by the quick estimate, which overstates such changes. (Kickoff 76 counted the same logs and Kelly's with the measured Strength: 8 of 60 fights, 27% in the middle one, 71% at most.) Six of the seven were after year 60; the two big ones, in his last two games on Large, were earning buildings turned into fighting ones, which every Fierce rival does from year 66 on. None began because of the chase. He won all seven. Rules number 38 (kickoff 76) has stopped it since. In 17 chases a technology came in between, which he cannot see either and which is still so.
+
+### Three rules on trial, each off in the game
+Switches `spend`, `press`, `away` (`TRIED` in `brain.js`; worked in `wits.js`; numbers `WITS.spend`, `.press`, `.leave`). No difficulty has them. "The stand-in wins" is the same 60 maps with and without the rule (1 to 30 of each size, Fierce). "Rivals against rivals" is two with the rule against three without in one game (Standard, 40% is even). Time is for the four rivals, a step.
+
+| | The stand-in wins (19 of 60 without) | Won back / lost by it | Rivals with the rule win (even: 40%) | Time a step (5.4 ms without, about) |
+|---|---|---|---|---|
+| **spend**: from year 35 on, Energy beyond what it saves for and a year and a half of income goes into buildings that fight; never while anybody is after it | 24 | 9 / 4, chance 27% | SPENDROW | 5.4 |
+| **press**: from year 45 on the strongest rival goes for whoever leads in Prestige, if the forecast says it wins and the way is nine years at most | 32 | 19 / 6, chance 1% | 43% of 30, ±9 | 8.2, longest single step 0.84 s |
+| **away**: a stronger system is within five years, and it expects to lose: it leaves for a place it reaches a year or more before the other | 26 | 11 / 4, chance 12% | 47% of 30, ±9 | 5.2 |
+
+"Won back" are maps the stand-in lost without the rule and won with it. **The 19 of 60 is a low draw and makes every rule look kinder to the stand-in than it is:** with any small change a game goes another way, and all four changed sets came out higher, also the one where only the stand-in changed. Against those three other sets together (75 of 180, 42%) `press` with 53% still stands out, the other two do not.
+
+- **None of the three makes the game harder for a player like him.** That was the hope, and it is not there.
+- **`press` makes it easier, and dear.** An earlier set of 80 maps under rules number 37 said the same (37 wins before, 51 after), but one number of the rules on trial had overwritten a number of today's rivals then, so those games count only as a hint. With it rivals begin 5.5 instead of 4.1 fights a game after year 45, and the best of them is far weaker at year 80. *(My reading, not measured by itself:)* they wear each other down, and whoever leads when it is on is a rival more often than he is. And it costs half as much thinking again.
+- **`spend` does not lie idle less in the end.** Energy lying at year 60 falls by about a sixth; at year 80 it is as before, because by then there is nothing worth buying.
+- **`away` works as meant** (the stand-in gets fewer fights, 4.7 instead of 5.6 a game) **and does not matter**, because it wins as often without them.
+- **Nothing in them acts before year 35**, and `press` not before 45. `away` acts at any time, but only to avoid a fight.
+
+### Does going for rivals early pay?
+The same stand-in, but before year 40 it goes for any rival it expects to beat. It wins **25 of 60** where the patient one wins 19 (won back 12, lost 6; by chance alone 24%): Large 12 instead of 5, Standard 13 instead of 14. It had such a fight in 42 of 60 games, and won every one. Beside the other sets (42%) that is the same. **So no sign that it pays, and no sign that it costs anything either**; to tell a difference of ten points apart takes some 400 games of each, which the night can play. For his wish it is enough to know that it is not clearly the better way to play.
+
+### What I would do *(Claude's opinion)*
+1. **Switch none of the three on now.**
+2. **Teach rivals to go for a legendary world early and to build on its element.** It is his own read, both halves are in the logs, and it is the one difference that is there by year 25, before everything else drifts apart. Standing before one they take it in 88% of cases; they do not save for it and do not go looking.
+3. **Then `spend`, started together with a better use for Energy late in the game** (from year 66 eleven years of income lie there, and the best purchase adds 7%).
+4. **Write `press` anew**: only against a leader who is not itself a rival's rival, or by choosing the first player when he leads. That is a taste call, because it makes rivals single him out.
