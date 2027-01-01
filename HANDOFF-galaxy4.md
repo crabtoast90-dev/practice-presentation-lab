@@ -461,3 +461,11 @@ Brian: "Build it into the game". Switch "How fights look" on the start page and 
 - **The ladder** of Strength keeps the old Light (`once`), so the scale stays.
 - **To watch:** six Light against Fire (95% of trial fights) and against Shadow (20%); Light planets with Shadow moons (88% with four). The night's run shows how often six Light wins whole games.
 - **Check:** `--part=light`.
+
+## The night tells what systems do (2027-01-01, kickoff 75)
+- **Where:** all in `scripts/galaxy4-does.mjs`: what is watched (`watchDoing`, listens through `listen` in `game.js` as the log does, works with copies), the lines (`ROWS`, one entry each), the comparison (`measure`), both tables (`winners`, `nights`), the stand-in's part (`standIn`). `galaxy4-night.mjs` puts it at the end of the night's own file; `WORTH-galaxy4.md` does not have it.
+- **Kept from night to night:** `hero/galaxy4/nightly/what-winners-do.json`, about 7 KB a night. Nights under one number of the rules count together as one. Changing what a line counts without giving it a new key `k` would mix two things under one name.
+- **Proof and cost:** `node scripts/galaxy4-does.mjs --size=standard --from=901` (also `large`): the same game with and without the watcher, every ten years compared, fights added up, share of time it takes.
+- **The stand-in:** give it a name in `KIT` (`galaxy4-play.mjs`): a style as for `makeBrain`, or with `think(G, brain)` a mind of its own. Put that name into `NIGHT.standin.kind`. Rehearse: `plan --games=10 --callings=1 --parts=1 --standin=<name>`, `play`, `gather` without `--push`, in a worktree, because `gather` writes the night's files.
+- **Several shares of a night never mix:** `gather` leaves the new section out when the games were played by an older main (no `do` in a record).
+- **The scheduled task** with the morning message does not read the new section yet; the design room changes it.

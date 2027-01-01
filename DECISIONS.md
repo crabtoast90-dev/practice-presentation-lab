@@ -2058,6 +2058,16 @@ It follows his words of the same night: "I don't want rivals building combat bui
 **Named to him:** a chase kept up from far away for years would keep a rival from buying Strength all that time. The session measures how long his chases last and gives its view on bounding the rule.
 
 **Order:** kickoff 76, `prototypes/2027-01-01-open-galaxy-chased-rivals-do-not-arm/` in the studio repository. A sitting, about 1 hour, $0. Not in the game yet.
+### The night also tells what systems do, not only what they own (kickoff 75, 2027-01-01)
+Brian: "I think we also should extract learnings from the 5000 games per night that aren't specific to the tuning of individual combat or resource types, though that is hard to separate." Built: every game of the night writes down what each of its five systems did, the night's file ends with "What winners do", the same from night to night, and a place for his stand-in beside his target of 40%. No rule of the game and nothing about how the rivals play has changed.
+
+*(my calls)*
+- **34 lines in six groups:** Energy, Strength, building up, fights with systems, on the map, the Heart. Beyond what was asked: Energy unspent on the average of years 40 to 80 (one moment can be a system saving for a world), worlds revealed by year 30, the year all six rings are full, planets given up for better ones, chases that never became a fight, fights others began, Prestige won in fights, raiders beaten.
+- **Two numbers for each line.** The winner beside the other four of its game, as ordered; and the winner beside systems that stood at the same place in Strength and Prestige at that moment. The first is largely a result of being ahead (a leader loses fewer fights and is in less danger); the second is nearer to a way of playing, and it is the one to take rules for rivals from.
+- **The forecast of a fight is the one at the moment of setting out.** At the moment two systems meet, the forecast is the result. Rivals never set out against a system they expect to lose to, so that line says nothing until the stand-in plays.
+- **"Small" and "stays":** a difference under a tenth of what usually lies between the systems of a game is called small however sure it is, because 5,000 games make nearly everything sure. A difference "stays" if it was sure, not small and the same way on both maps in every number of the rules, from three numbers on.
+- **The stand-in's games are left out of all other tables,** so what a planet is worth keeps meaning the same as on other nights; those tables then rest on 4,000 games a map instead of 5,000 (margins an eighth wider).
+- **The stand-in is not on main yet:** its place is ready, `standin.kind` in `NIGHT` is empty.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
