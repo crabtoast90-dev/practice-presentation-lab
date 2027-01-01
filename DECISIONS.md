@@ -2095,6 +2095,13 @@ Ordered above ("Making the rivals better" and "How he plays, for the stand-in").
 - **Thrown away and played again:** the first round of games, because a number of my rule `away` had overwritten one that today's rivals use. The proof that nothing changes with the switches off found it. *(my call)*
 - The night does not use the stand-in yet; it is there under the name `brian`.
 
+### Two rooms work on the game every night: a bug hunt and a polish room (2027-01-01, in the design room)
+Brian: "Another note for today, let's set up some automated polishing and refinement and bug catching sessions. For example, let's just have a room each night go over the UI, 3D combat, and see what it can improve, making sure to ask me for any major changes."
+
+**Set up** *(my calls on how, his to change)*: two scheduled tasks on his account, each a fresh session every night. "Open galaxy: nightly bug hunt" at 2:13 in Los Angeles runs the game's check and plays the page, mends at most three plain bugs and lists the rest. "Open galaxy: nightly polish room" at 3:41 looks at one area a night by a table (the map on a phone, the map on a laptop, the 3D fight twice a week, cards and lists, the reveal and the end page, the written lines), mends at most five small faults with a picture before and after, and puts anything bigger to him. What counts as small, the table, what was done and what waits for his word: `POLISH-galaxy4.md`. They change no rule, no number and nothing of the rivals, make no paid call, and touch no other repository. Their commits begin "Nightly"; a night whose check fails merges nothing.
+
+**Named to him:** these merge to main with nobody awake, and main is the live site; each night costs some of his plan.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
