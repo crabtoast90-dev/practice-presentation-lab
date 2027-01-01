@@ -399,3 +399,88 @@ I would expect the correct fierce winrate target for me to increase over time as
 **His ruling on it, the same night** *(kickoff 76; built the same day)*: "Yes let's stop rival building and capital purchases while you are chasing them if they would immediately increase their strength. Resource purchases (including food buildings) are fine"
 
 **Built** *(kickoff 76, 2027-01-01, rules number 38)*: a rival the first player is chasing buys no building and no raise of its capital that raises its Strength at once, on every level; `chased` and `arms` in `brain.js`, switch `CHASED` in `data.js`, `?chased=old`. In his logs a rival had done so in 14 of 96 chases, in 8 of the 60 that ended in the fight. What still raises a chased rival's Strength: technologies (11 of the 60, by 21% in the middle one), moons (5, 18%), people (31, 3%), another order of its planets (5, 4%), and worlds it takes.
+
+## 11. The yardstick, his seat and theirs, and three rules on trial *(kickoff 74, 2027-01-01; rules number 38)*
+
+His words that ordered it: "We need to think about how to make the rival AI better. I have won 5 in a row on Fierce. We talked about extracting learnings and rules from my logs to apply to the rivals but haven't done that." and, on the plan, "Let's do your suggestions". His words on the target and the limits stand at the head of part 10.
+
+### The stand-in
+`src/galaxy4/standin.js`, built from part 10 first and his logs second. No page loads it. Any of the five seats can have it: `makeBrain(side, { mind: ponder })`; for the night it is called `brian` in `KIT` (`scripts/galaxy4-play.mjs`), not switched on. Some of its numbers were set by looking at the same eleven games it is measured on below (which technologies he takes, how much a loose moon is worth), so the first measure flatters it a little.
+
+**How like him, choice by choice** (11 games against Fierce; each moment rebuilt, one thought; `scripts/galaxy4-standin.mjs`):
+
+| | The stand-in | A Fierce rival |
+|---|---|---|
+| Takes the world he took (88) | 80% | 83% |
+| Learns the technology he learned (177; by chance 32%) | 58% | 54% |
+| Builds something when he built (76) | 76% | 37% |
+| The same building on the same planet | 22% | 5% |
+| Goes after somebody when he did (101 orders; he often gives the same one twice) | 50%, from year 60 on 71% | 35%, 35% |
+| Flies to the same sort of place (308) | 23% | 17% |
+
+**The shape of its games** (80 against Fierce, 40 on each map, `scripts/galaxy4-yard.mjs`; his eleven with `galaxy4-standin.mjs --shape`):
+
+| | The stand-in | Brian |
+|---|---|---|
+| First and second legendary world, middle game | year 22 and 38 | year 16 and 30 |
+| Fights with systems it began, a game | 5.3, 99% won | 4.9, 91% won |
+| of these before year 58 | 19% | 30% |
+| Share of its Prestige taken in fights, middle game | 45% | 46% |
+| Takes the Heart | 65% of games, year 64 | 6 of 11, year 64 |
+| Strength, middle game, year 20 / 40 / 60 | 95 / 990 / 3,700 | 80 / 500 / 1,300 (the scale changed between rules) |
+
+**How often it wins against Fierce at today's rules: 28 of 80, 35%** (Standard 20 of 40, 50%; Large 8 of 40, 20%; chance about 10 points either way for all, 15 for one map). He: 7 of 11, 64%, over many numbers of the rules (Standard 2 of 3, Large 5 of 8), his last five in a row; the target is 40%. So it is a weaker player than he is, above all on Large, and close to where he wants to be himself: what makes it win less should make him win less too, but how much less cannot be read off.
+
+**Where it is unlike him:**
+- It flies elsewhere. He picks up what lies about: of 308 flights 64 went to moons and wrecks and 53 to raider camps; it makes 19 and 41 of those.
+- It builds Arsenals where he builds Relays too (his: 19 Relays, 16 Arsenals, 12 Bastions; its: 3, 41, 4).
+- It knows how he plays around four legendary worlds (Morrow, Orpheon, Calypso, Proserpine). For the other nineteen it only collects the world's element.
+- It takes no gamble and no detour for a hunch, and it sees no clue as a person does.
+- It never begins on Prestige and does not turn to Prestige when it falls behind, which he says he does.
+
+**Where his answers and his logs disagree** (the stand-in follows the answers):
+- **Holding Energy back.** "Holding back in general is bad". In the logs the middle moment has five to seven years of income lying there from year 15 to the end, more than the rivals until year 66, and two to three of his planets have no building until year 58.
+- **Fights before the Heart.** "I don't really think about fights much prior to the heart": 10 of his 54 were before year 45 and 6 between 45 and 58, so about one in three came before the Heart opened.
+- **A Bastion on the outermost planet:** 7 of his 12, the other 5 stood further in.
+- They agree on the rest that can be read off: two or three worlds by year 6, then the legendary one; at the middle for the first time between year 52 and 63 in all nine games in which he went; the nearest beatable rival in 62 of 80 hunts; moving, not standing, in 12 of the 14 fights that came to him.
+
+### From his seat: what a Fierce rival would have done *(11 games, ranked by how often and by what came of it)*
+1. **It would have let most of his fights be.** In 66 of his 101 orders to go after a system it would have gone after nobody, in 10 games. Of the 51 that came to a fight he won 48, for 500 Prestige in the middle one.
+2. **It leaves lying what he picks up.** Flights to moons, wrecks and camps: he 117 of 308, it 11; in 115 it would have stayed where it was. At year 60 he has a moon on 4.0 planets, a rival on 2.6.
+3. **It builds other things at another time.** At 48 of his 76 buildings it would not have built anything; where it builds late it is for earning.
+4. **Standing before a world it does what he did**: 83%, legendary ones 88%. So it is not that it refuses them. It is that it stands before them so much later (below).
+5. **Technologies differ in half of all picks**, with no clear gain or loss in Strength or earnings at once. He takes Star Drive and Famous Skies, it takes The Long Loan and Heralds.
+
+### From their seats: what the rivals did *(the same games, each moment under the rules it was played with; `scripts/galaxy4-seats.mjs --old=`)*
+
+| Middle moment | Years 20-40 | 40-50 | 50-66 | 66-90 |
+|---|---|---|---|---|
+| Strength, he / a rival | 204 / 149 | 700 / 314 | 1,080 / 506 | 5,781 / 1,021 |
+| Energy, Food and Science a year, he / a rival | 132 / 174 | 224 / 347 | 280 / 504 | 401 / 670 |
+| Strength for each of these, he / a rival | 1.7 / 0.8 | 2.6 / 0.9 | 3.3 / 0.9 | 7.8 / 1.3 |
+| Share of buildings that fight, he / a rival | 26% / 4% | 47% / 11% | 61% / 16% | 63% / 39% |
+| Energy lying there, in years of income, he / a rival | 4.7 / 3.2 | 5.8 / 3.1 | 6.6 / 5.4 | 6.9 / 11.4 |
+
+- **They earn more than he does and are weaker.** From year 40 on a rival makes half as much again and has less than half his Strength.
+- **It is the buildings up to the Heart, and the worlds after it.** With every earning building turned into a Great fighting one a rival of year 50 to 60 would be 2.5 times as strong, for about 1,700 Energy and a fifth of its earnings. In year 70 that would be only 1.5 times.
+- **Late there is nothing left to buy.** From year 66 on eleven years of income lie there, and the best single thing it could buy makes it 7% stronger.
+- **The strongest does not press.** From year 45 on a rival was the strongest of all in 170 of 350 moments, and in 126 of those somebody else led in Prestige. It could have beaten that leader by the forecast in 105, and was after the leader in 12.
+- **They do not stand still to be caught.** When he set off after one (74 times expecting to win), it stood still in 14%. But in 76% there was a place it would have reached a year or more before him, and it did not go there. He caught 54 of 74, in 1.6 years.
+
+### His own read, held against the logs
+"They don't play around buying Legendaries early enough and don't plan their longterm build around their early gamestate I expect."
+
+**The logs bear out both halves**, and more clearly than anything else here:
+
+| 11 games | He | A rival |
+|---|---|---|
+| First legendary world (middle game) | year 16 | year 34 |
+| Second | year 30 | year 79 |
+| Has one by year 25 | 82% | 20% |
+| Four or more of the element of its legendary world, year 50 | 50% | 8% |
+| the same, year 75 | 73% | 30% |
+
+He was first of all five to have one in 8 of 11 games. Under today's rules it is no better: in 80 games with the stand-in a rival has its first in year 40 to 43, and 22% have one by year 25.
+
+### How often Strength rose by a building while he was on his way
+56 chases that ended in a fight. In 16 the rival built or made something Great in between, in 7 that raised its Strength: by 4, 12, 15, 17, 47, 143 and 233% by the quick estimate, which overstates such changes. (Kickoff 76 counted the same logs and Kelly's with the measured Strength: 8 of 60 fights, 27% in the middle one, 71% at most.) Six of the seven were after year 60; the two big ones, in his last two games on Large, were earning buildings turned into fighting ones, which every Fierce rival does from year 66 on. None began because of the chase. He won all seven. Rules number 38 (kickoff 76) has stopped it since. In 17 chases a technology came in between, which he cannot see either and which is still so.
