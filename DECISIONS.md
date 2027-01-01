@@ -1723,6 +1723,23 @@ Brian, with a picture of the card ("+6 Food a year. Planets beside it earn 15% m
 
 **Order:** kickoff 61, `prototypes/2026-12-31-open-galaxy-beside-it-line/` in the studio repository. A sitting, about 30 minutes, $0.
 
+### The 3D fight names the planet a shot bounced off, not the one that fired it (2026-12-31)
+Brian, in his logs room, on his game of 2026-12-31 (Standard, Fierce, first, rules 18), pasted into the design room with that room's findings: "Note to check in this log: I fought the Ninefold on year 39 and beat them. At one point during the fight, it said that Orpheon put out a planet, which is and Orpheon is owned by the Ninefold. Yet when I won the fight, all my planets were still alive. None of them were dark. What happened here? I similarly had a fight against them on year 53 where it said at the end that Perena put out Perena. Perhaps bounces from Shadow are being attributed to the planet it bounced from instead of the planet that fired it."
+
+**What the logs room found** *(its findings, from the log `hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Standard_Fierce_1st.txt`)*: confirmed, a fault in the 3D stage: after a Shadow bounce, "puts out" names the planet the shot bounced off. The rules and the flat view have the right one, and no fight's result is affected. It was still there at rules 20. Wrong for 3 of 6 planets put out in the fight of year 39, 6 of 6 in year 54, 3 in year 73, 1 in year 84.
+
+**Order** *(my call: a plain fault, put right without a decision of his)*: kickoff 62, `prototypes/2026-12-31-open-galaxy-3d-fight-who-put-it-out/` in the studio repository. A sitting, about 30 minutes, $0.
+
+### The leader loses a larger share of his Prestige in a fight: noted, he does not think he likes it (2026-12-31, in the design room)
+From the same findings of the logs room: "The leader's larger loss (quiet rule 2): The Vanth lost 30.0% and 25.4% instead of 20%. At a flat 20%, same choices, Brian ends near 15,200 and The Vanth near 15,800."
+
+Brian: "I didn't realize there was a rule that leaders lost more prestige. I don't think I like that. Let's note it for now."
+
+**The rule** *(Claude, `stake` in `game.js`; number 2 in `QUIET-RULES-galaxy4.md`)*: whoever loses a fight to a system gives it 20% of his Prestige, and 6 points more for each time he has the others' average again, at most 35%. A session chose it with the third version. Going through the list that morning he had marked it "Fine". His later word is written beside it there. **Nothing is changed.**
+
+### Nobody attacked him in either game of 2026-12-31 (noted)
+From the same findings of the logs room: "Rivals: none attacked Brian in either game of 2026-12-31. He started all eight fights." He finished first in both. No word of his on it yet; it belongs with what the rivals session (kickoff 59) looked at.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
