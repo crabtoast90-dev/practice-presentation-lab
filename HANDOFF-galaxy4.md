@@ -1,15 +1,23 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Fewer clues early on (kickoff 64, 2027-01-01, rules number 28)
+Built and measured; waiting for a game by Brian. Tables: `DECISIONS.md`, same title. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-fewer-early-clues/REPORT.md`.
+- **The rule:** until year 10 (`HINT.early`) a beacon has a clue only if the last one, whoever gave it, is at least 2.5 years old (`HINT.gap`). Otherwise it brings the Science of a beacon with nothing to tell, and is used up. Clues that come by themselves are never held back, but they count as the last one. `G.told` is the year of the last clue; a kept game from before has none and starts with a free beacon.
+- **Where:** `tooSoon`, `archive`, `touch`, `clue` in `game.js`; the news `oldnews` carries `soon`. Words: `beaconCard`, `beaconEarly`, `cluesTold` in `main.js`.
+- **The rule before:** `?clues=old`, or `CLUES=old` in front of a script: whole games as at rules number 27 (`galaxy4-same.mjs`, both maps).
+- **Measuring:** `scripts/galaxy4-clues.mjs`, states `old`, `now`, `spread` (beacons speak first of the world with the fewest clues, `HINT.spread`, not in the game), `far` (before the 70% rule).
+- **Side effect:** the beacons held back bring Science, so the player has about one technology more in year 10; by year 30 it is gone.
+
 ## "Planets beside it earn more" says of what (kickoff 61, 2026-12-31, no change of rules)
 - **The rule (`eco.lend`):** each planet beside such a world gets the share on what its own trait earns, added to its other bonuses. Six worlds; find them with `w.eco.lend`.
 - **Words:** long in `traitLine` (`words.js`), short in `ecoIf` (`card.js`). On a planet of yours `lendLine` (`works.js`) takes the place of the short one and stands under the long one in Details; `lentTo` gives the neighbour's side, for its sum and for the reasons while choosing a ring. Both read the same system with and without the trait, so they follow any change of the rules.
 - **Check:** wording in `scripts/galaxy4-changes.mjs` (part `probes`, both the lines and the cards of Dandelle and Thalor on the page): a line that says planets beside something earn more, without "of ...", fails. Numbers in `scripts/galaxy4-lines.mjs` (part `paid`): the six worlds on every ring of the played systems, about 1,200 times.
 - **Strike the same way (`war.lend`, seven worlds; Brian, 2027-01-01):** `lendLine`, `lends` and `lentTo` take `'war'` as their last argument; what a Relay or the Crown makes of it is counted in. Tested by `harder` in `galaxy4-lines.mjs`.
 
-## Rivals find legendary worlds (kickoff 59, 2026-12-31, rules number 26; changed 2027-01-01, rules number 28)
-**Brian, 2027-01-01:** the player should hold more legendary worlds than a rival on average on most difficulties, on Fierce about as many. So the rule `claim` (a legendary world counted double) was taken out. Whoever changes the rivals measures it: `scripts/galaxy4-legends.mjs`, the line "The first player holds more than the average rival by"; numbers at the end of part 9.
+## Rivals find legendary worlds (kickoff 59, 2026-12-31, rules number 26; changed 2027-01-01, rules number 29)
+**Brian, 2027-01-01:** the player should hold more legendary worlds than a rival on average on most difficulties, on Fierce about as many. So the rule `claim` (a legendary world counted double) was taken out. and `look` is for Fierce alone. Whoever changes the rivals measures it: `scripts/galaxy4-legends.mjs`, the line "The first player holds more than the average rival by"; numbers at the end of part 9.
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
-- **Where:** two switches, `NEWER` in `brain.js` (Tough and Fierce; Calm is untouched): `look` (probes fly into the dark: last argument of `scout` in `game.js`), `mend` (a goal whose guards somebody else beat). Two more were tried and are not in the game: counting a legendary world double, and saving longer for one.
+- **Where:** two switches, `NEWER` in `brain.js` (Calm is untouched): `look` (Fierce alone; probes fly into the dark: last argument of `scout` in `game.js`), `mend` (a goal whose guards somebody else beat). Two more were tried and are not in the game: counting a legendary world double, and saving longer for one.
 - **The rivals before:** `?rivals=before`, or `RIVALS=before` in front of a script. `RIVALS=before node scripts/galaxy4-same.mjs --old=<copy of rules 25>` finds no difference, both maps. A kept game goes on with the rivals it began with (`begin` in `main.js`).
 - **Measuring:** `scripts/galaxy4-legends.mjs`: whole games before and after, `--why --reasons` the table of reasons, `--foes=even` another difficulty, `--duel=look+mend` two rivals with some of the rules against three without. About twelve games a minute on four cores.
 - **Check:** `--part=minds`. The longest single thoughts are as long as before (99.9% under 40 ms, the longest about 100, two Large games in Node); all thinking together takes a quarter more.

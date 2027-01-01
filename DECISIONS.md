@@ -1831,6 +1831,17 @@ Brian: "Separately, I think the sun duration on the shatter freezing the outmost
 
 It is one second today (`ICE.freeze` in `elements.js`; "sun" read as "stun"). **His call:** half a second. Handed to him as a block to paste into the session of kickoff 63, which is at work in the same file, or into a session of its own if that one has finished.
 
+### Six Water mends and quickens every planet, at half (2026-12-31, in the design room)
+Brian: "Lets change 6 piece water bonus to mend all your planets at half the heal and turn rate value on every attack"
+
+**What Water does today** *(Claude, `strike`, `mendOf`, `fastOf`, `quickOf` in `core.js`, `WATER` in `elements.js`, rules number 27)*: when a Water planet strikes, it mends the one planet that is hurt most, and a planet that was really mended turns and strikes faster for a second and a half: 25% faster, 40% with four Water. A second Water planet quickening the same planet adds half as much as the one before. Six Water today: 60% faster, and all mending 75% stronger on top of two Water.
+
+**His call:** with six Water every attack mends all his planets at half the mending and quickens them at half the value.
+
+*(My calls in the order, his to change:)* it takes the place of what six Water does today; the half is taken from the strike as it is with four Water, so 20% faster for each planet; "on every attack" is read as every strike of a Water planet, and every planet is quickened whether it needed mending or not; it goes together with kickoff 63, where a planet of Shadow and Water mends once for every planet its strike hits; no other number of Water is changed.
+
+**Order:** kickoff 67, `prototypes/2026-12-31-open-galaxy-six-water/` in the studio repository. A sitting, about an hour and a quarter, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -2544,9 +2555,32 @@ Brian, on people multiplying: "This generally seems good, except the jump from o
 - **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
 - Strength was not fitted anew: the higher number wins 89.9% of test fights.
 
-## Rivals no longer count a legendary world double (Brian, 2027-01-01, rules number 28)
+## Fewer clues early on (kickoff 64, 2027-01-01, rules number 28)
+Brian's words stand under "Clues give away a legendary world's exact place too fast since the 70% rule". Both maps. $0.
+
+- **The rule** *(my call)*: until year 10 a beacon has a clue only if your last clue, whoever gave it, is at least 2.5 years old. Otherwise it brings Science, as a beacon with nothing to tell always did. Clues that come by themselves stay. The 70% rule stays.
+- **Counted:** 60 maps of each size under every rule, the automatic player in the first seat, four Fierce rivals, the same maps; the first 35 years, 24 of them to year 50.
+
+| | Standard, before | Standard, now | Standard, spread | Large, before | Large, now | Large, spread |
+|---|---|---|---|---|---|---|
+| clues by year 10 / 20 / 30 | 4.5 / 6.9 / 7.3 | 2.8 / 5.5 / 6.0 | 4.5 / 6.4 / 6.8 | 4.4 / 6.9 / 7.4 | 2.7 / 6.0 / 6.5 | 4.3 / 6.4 / 6.9 |
+| exact places given by year 10 / 20 / 30 | 0.90 / 1.80 / 2.02 | 0.15 / 1.03 / 1.38 | 0.15 / 1.08 / 1.42 | 0.95 / 1.83 / 2.15 | 0.08 / 1.43 / 1.70 | 0.23 / 1.25 / 1.72 |
+| year of the first exact place, middle game (earliest) | 6.6 (2.0) | 13.2 (7.5) | 15.8 (4.5) | 6.9 (2.0) | 11.8 (7.2) | 13.1 (3.8) |
+| games with one before year 8 | 60% | 3% | 7% | 67% | 2% | 12% |
+| first legendary world taken, middle game | 27.8 | 29.3 | 26.9 | 28.6 | 28.9 | 30.6 |
+| legendary worlds in year 30, first player / each rival | 0.65 / 0.56 | 0.55 / 0.58 | 0.75 / 0.57 | 0.65 / 0.52 | 0.62 / 0.53 | 0.55 / 0.55 |
+| the same in year 50 (24 maps) | 1.38 / 0.76 | 1.08 / 0.96 | 1.33 / 0.85 | 1.00 / 0.94 | 1.00 / 0.90 | 1.13 / 0.88 |
+
+- **The first player's legendary worlds:** every difference between before and now is within chance but one: on Standard each rival holds 0.20 more in year 50 (chance moves that 0.11, on 24 maps). The first player's 0.29 fewer there is within chance (0.46).
+- **Tried and not taken** *(my calls; replayed on 54 recorded games)*: beacons silent for the first 6 to 8 years (one clue in all that time, then a burst); every second beacon empty (about a fifth of games still give a place before year 8); no clue by itself in years 2 to 4 (hardly slows anything); the 2.5 years for the whole game (two fifths of games then give no exact place by year 35). Fewer beacons near a home was not tried: it changes every map.
+- **The other way, as many clues spread over the worlds within reach:** slows the exact places just as well, but leaves over four clues by year 10, so it does not do what he asked. Built for measuring only (`HINT.spread`).
+- **Side effect:** the beacons held back bring Science: 3.6 technologies in year 10 on Standard where it was 2.7, 3.4 for 2.6 on Large. By year 30 the difference is gone. Left alone: how much Science they bring is Brian's to change.
+- **On the page:** the card of a beacon says until which year it has no clue, and why; its news says so too; How to play has "Clues to legendary worlds" with all of it, the 70% as well.
+- `?clues=old` plays the rule before.
+
+## Rivals no longer count a legendary world double (Brian, 2027-01-01, rules number 29)
 "Your rules changes generally seem good, except the legendary world counting is double for them. Let's remove that. I don't want this to be the case that now the rivals are over-prioritizing legendaries and the player can't get any of them. Getting legendaries is a fun part of the game, maybe the most fun part of the game. We still want the player to have more legendaries than rivals on average, at least in most difficulties. And fierce, it could be parity."
 - **His target for every later change to rivals:** the player holds more legendary worlds than a rival on average on most difficulties; on Fierce about as many.
-- **Done:** the double weighting is out on Tough and Fierce. Their probes still explore, and they still keep their goal when somebody else beats its guards.
-- **Where it stands in year 50** (48 automatic games each, first player and average rival): Fierce 0.92 and 0.84, Tough 0.98 and 0.85, Calm 1.25 and 0.38 (40 games). Tables: end of part 9 in `RIVALS-answers.md`.
-- Tough keeps the exploring probes too, although its lead is small: he had approved them, and a person finds more than these players. *(my call)*
+- **Done:** the double weighting is out on Tough and Fierce. Both still keep their goal when somebody else beats its guards.
+- **On Tough the probes of rivals no longer explore the dark either, only on Fierce** *(my call, for his target)*: with them the player and a rival held about as many on Tough too (0.92 and 0.85 in year 50, 72 games).
+- **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.11 and 0.63 (36), Fierce 0.86 and 0.83 (36). Tables: end of part 9 in `RIVALS-answers.md`.

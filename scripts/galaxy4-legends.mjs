@@ -6,7 +6,7 @@ import { isMainThread, parentPort, Worker, workerData } from 'node:worker_thread
 import * as D from '../src/galaxy4/data.js'; import * as R from '../src/galaxy4/game.js'; import * as C from '../src/galaxy4/core.js'; import * as B from '../src/galaxy4/brain.js'; import * as W from '../src/galaxy4/wits.js'; import { byId, HEART } from '../src/galaxy4/worlds.js';
 export const NEWER = B.NEWER ?? []; const arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, has = (k) => process.argv.includes('--' + k), EL = Object.keys(D.KINDS), RS = Object.keys(D.RES);
 for (const s of arg('set', '').split(',').filter(Boolean)) { const [k, v] = s.split(':'), path = k.split('.'); let o = D; while (path.length > 1) o = o[path.shift()]; o[path[0]] = +v; }
-export const rulesOf = (state, foes = 'fierce') => { const o = B.wits(foes); for (const k of NEWER) delete o[k]; for (const k of state === 'old' ? [] : state === 'new' ? NEWER : state.split('+')) o[k] = true; return o; };
+export const rulesOf = (state, foes = 'fierce') => { const o = B.wits(foes); for (const k of NEWER) delete o[k]; if (state === 'new') return B.wits(foes, false); for (const k of state === 'old' ? [] : state.split('+')) o[k] = true; return o; };
 export const legendary = (id) => byId[id].rarity === 'legendary' && id !== HEART, holds = (s) => C.live(s).filter((x) => legendary(x.p.id)).length;
 // The legendary worlds that can be had before year 50: neither in dust, nor behind the strong raiders, nor taken.
 export const open = (G) => G.nodes.filter((n) => n.world && !n.heart && n.taken < 0 && legendary(n.world) && !G.elites?.some((e) => e.node === n.id));

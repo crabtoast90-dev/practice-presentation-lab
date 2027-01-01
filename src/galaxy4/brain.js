@@ -12,7 +12,7 @@ const NAMES = Object.keys(BUILD);
 // The rules of 2026-12-31, by which rivals go after legendary worlds. ?rivals=before (RIVALS=before in front of a script) plays the rivals of the day before, without them.
 export const NEWER = ['look', 'mend'], ALL = ['commons', 'swap', 'early', 'heart', 'late', 'awake', 'cross', 'bill', ...NEWER];
 const BEFORE = (new URLSearchParams(globalThis.location?.search ?? '').get('rivals') ?? globalThis.process?.env?.RIVALS) === 'before';
-export const wits = (foes, before = BEFORE) => Object.fromEntries(ALL.filter((k) => (k !== 'late' || foes === 'fierce') && !(before && NEWER.includes(k))).map((k) => [k, true])); // the rules of a difficulty: fighting first late is what sets Fierce apart (Brian, 2026-12-26)
+export const wits = (foes, before = BEFORE) => Object.fromEntries(ALL.filter((k) => (!['late', 'look'].includes(k) || foes === 'fierce') && !(before && NEWER.includes(k))).map((k) => [k, true])); // the rules of a difficulty: fighting first late is what sets Fierce apart (Brian, 2026-12-26), and so are probes that fly into the dark (2027-01-01): on Tough the player is to hold more legendary worlds than a rival, on Fierce about as many
 // style: rules: Brian's rules of play, by name (wits.js); without them this file thinks. war: how much strength counts; mix: true takes whatever is best; kin: how much it prefers its own two traits; still: a stubborn way to order the rings.
 export function makeBrain(side, style) { return { side, next: .3 + side * .13, st: { war: 1, mix: false, kin: 1.8, dare: .12, still: null, ...style } }; }
 export const WANT = { energy: [1.5, -1.35], food: [1.55, -1.6], science: [1.25, -1.15], prestige: [.7, 1.5], might: [.5, 1.1] };
