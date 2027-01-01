@@ -5,7 +5,7 @@
 - From: Kelly, with his Claude (star-caravan). January 1, 2027.
 - Checked against: rules number 40, commit `ef5385d6`. Line numbers are from that commit; if they have moved, search for the text in the "Now" column.
 - Kelly has said yes to every line under "New" in parts 2 to 7, except where a row says otherwise. Parts 8 and 9 are notes and questions for Brian.
-- **Second version, January 1, 2027, evening.** How to play has no tables any more (Brian). Everything else on it kept its wording. Rows that say **WAITING** are out of date since rules number 39 (buildings, Relay, the capital): leave those texts as they are in the game for now.
+- **Second version, January 1, 2027, evening.** How to play has no tables any more (Brian). Everything else on it kept its wording. The lines about buildings, the Relay, the capital and Aurelune are new, written for rules number 39 and 40.
 - The tables in this file are only for reading it. On the page these are headings with plain text under them.
 - This is only the wording. No page was built and no line has been seen on screen yet, so check that long ones fit, on a phone too.
 
@@ -172,7 +172,7 @@ The short line is `SHORT` in `card.js`; the long one is `RULES` in `words.js`. K
 | Perenna | `winters` | +2% Strike on each planet for every year you hold it, up to +80% | Each of your planets gains +2% Strike for every year you've owned it, up to +80%. |
 | Proserpine | `tribute` | Prestige planets also earn Energy and Science, 35% of their trait each | Your Prestige planets also earn Energy and Science, each equal to 35% of their Prestige. |
 | Gemina | `double` | +1 to each of your elements and resources, towards their sets | Each element and resource you own counts as 1 extra planet toward its set bonuses. |
-| Aurelune | `gate` | All your planets count as beside each other: more earnings, Strike and Charges for neighbours reach all, and a trait finds what it asks for beside it on any ring | All your planets count as neighboring planets. |
+| Aurelune | `gate` | All your planets count as beside each other: more earnings, Strike and Charges for neighbours reach all, and a trait finds what it asks for beside it on any ring | All your planets count as neighboring planets, except for Relays. |
 | Morrow | `deep` | Echoes reach one planet further, at full strength | Your Echoes bounce to 1 more enemy planet, at 100% strength instead of (50%). |
 | Corvane | `eclipse` | Your Echoes hit as hard as a strike with one Charge | Your Echoes are (1.7) times as strong. |
 | Ondine | `steam` | Your Burn also mends your planets | 50% of your Burn's damage also heals your planet with the lowest % Health. |
@@ -184,7 +184,7 @@ The short line is `SHORT` in `card.js`; the long one is `RULES` in `words.js`. K
 | Cordelia | `pulse` | A planet you mend is also charged | When a Water planet heals one of your planets, that planet gains a Charge. |
 | Cynosure | `prism` | Every planet is at home on every ring and earns 50% more there. Sets of two count as four, sets of four as six | Your planets are always at home. Set bonuses need fewer planets: 1 for the two bonus, 2 for the four, 4 for the six. |
 
-Aurelune is WAITING: she leaves Relays out on purpose, so Kelly's line has to say so. Ondine depends on problem 2 in part 8.
+Ondine depends on problem 2 in part 8.
 
 ## 7. Messages, buttons and pages
 
@@ -297,28 +297,28 @@ The "Now" column holds a piece of the old text to search for, not always the who
 |---|---|---|
 | `main.js` 310 | `You will be told when you can afford` | The game will pause when you can afford (Eldrane). |
 | `main.js` 298 | `The game will pause as soon as you have enough.` | The game will pause when you have enough Energy. |
-| `main.js` 148 | `You lose the building of the planet it replaces.` | WAITING: rules number 39 changed this. New wording comes from Kelly. |
+| `main.js` 148 | `The building of the planet it replaces moves to the new one.` | Its building, moon and people move to the new planet. |
 | `main.js` 428 | `` came back to you.`; note(t `` | (Eldrane) is already (Fire), so you get your (Fire) moon back. |
 | `main.js` 428 | `A moon to hang again` | Your moon was returned. |
 | `main.js` 330 (and 1 more) | `Really take it down? You get nothing back` | Destroy this building? You get nothing back. |
 | `main.js` 210 | `and more with its people. Nobody can attack it.` | Your star. Earns (5) of every resource a year, and (6) from year (30). More people earn more. |
 | `main.js` 364 | `Your Science reached the next mark. It changes your whole system, for good.` | Choose one. It's permanent. |
 | `main.js` 206 | `your capital chooses what it is best at.` | You can choose a specialization in year (20). |
-| `main.js` 207 | `One of these, for good. Each counts the people living in your capital` | WAITING: rules number 39 changed this. New wording comes from Kelly. |
+| `main.js` 207 | `One of these, for good. It grows every ten years by itself.` | Choose your capital's specialization. This is permanent. It gets stronger every 10 years. |
 | `main.js` 208 | `<b>Your capital is ${/^[aeiou]/i` | Your capital is now a (Monarchy). |
 
 ### The capital's specializations (`CALLINGS` in `data.js`)
 
-The names stay. The line of each is WAITING: since rules number 39 it no longer counts people.
+The numbers are those of year 20. Keep what the page shows today about how each one grows.
 
-| Name now | New name |
-|---|---|
-| Exchange | Free Market |
-| Granary | Agrarian State |
-| Academy | Technocracy |
-| Court | Monarchy |
-| War Council | Military State |
-| Citadel | Protectorate |
+| Now | New name | New line |
+|---|---|---|
+| Exchange | Free Market | Earns (4) Energy a year. |
+| Granary | Agrarian State | Earns (4) Food a year. |
+| Academy | Technocracy | Earns (4) Science a year. |
+| Court | Monarchy | Earns (3) Prestige a year. |
+| War Council | Military State | All your planets have (10%) more Strike. |
+| Citadel | Protectorate | All your planets have (15%) more Health. |
 
 ### Tips for new players
 
@@ -402,8 +402,14 @@ Line 577 (`HOW`) and line 635 (`$('#help')`) of `main.js`. This replaces all of 
 | Light | Each time a Light planet hits, neighboring planets gain a Charge. A planet's next hit uses all its Charges and is (70%) stronger for each one. Max Charges: (2). |
 | Shadow | When a Shadow planet hits, the hit bounces to the next enemy planet inward at (50%) strength. Everything the hit does carries over. |
 | Clues | Some legendary planets are hidden. Each takes 3 clues to find: a large gold ring, a smaller one, then its exact location. You get 3 clues automatically by year 33, and beacons give more. |
-| Your capital | WAITING: rules number 39 changed this. New wording comes from Kelly. |
-| Buildings, and the six lines under it | WAITING: rules number 39 changed this. New wording comes from Kelly. |
+| Your capital | Earns 3 of every resource a year, plus 1 more every 10 years. Each new person there adds (6%). In year 20, choose a permanent specialization. It gets stronger every 10 years until year 80. |
+| Buildings | One per planet. Each can be upgraded once. If you replace the planet, its building moves to the new one. Every building or upgrade you buy makes the next one cost 15% more. |
+| Foundry | Planet earns 35% more resources. Upgraded: 95% more. |
+| Gardens | +5 Food a year. Upgraded: +14 Food a year. |
+| Observatory | +6 Science a year. Upgraded: +16 Science a year. |
+| Arsenal | Planet has +70% Strike. Upgraded: +125% Strike and gains Barrage. |
+| Bastion | Planet has +150% Health. Upgraded: +400% Health. |
+| Relay | When this planet attacks, the next planet inward also attacks, at 40% strength. Upgraded: the next planets inward and outward both attack, at 60% strength. Relays don't trigger other Relays. |
 | Finding planets | Press a resource at the top to highlight planets that earn it. You can also pick an element in the bar below. Press it again to clear. |
 | Planet library | Every planet in the game |
 
