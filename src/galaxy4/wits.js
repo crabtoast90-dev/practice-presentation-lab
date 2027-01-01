@@ -98,6 +98,7 @@ export function* ponder(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st, L = st.rules, own = s.build, inc = () => read(s).tot.energy * (1 + R.boost(G, s, 'energy')), young = L.early && G.t < WITS.early, ahead = young ? WITS.ahead : 0;
   if (L.heart && !(G.suitors ??= []).includes(i)) G.suitors.push(i);
   const w = want(G, st); if (young) w.prestige *= WITS.prestige; const lead = Math.max(...G.sys.map((q) => q.score)), left = TIME.years - G.t, war = L.late && G.t >= WITS.late, end = L.late && left <= WITS.end;
+  if (L.soon && G.t < WITS.soon.till && !live(s).some(({ p }) => rarity(p.id) === 'legendary')) w.energy *= WITS.soon.energy; // the first one is paid in Energy, so until then Energy comes first
   s.nerve = war ? WITS.dare : st.dare; if (war) w.might *= WITS.war;
   if (s.offer) R.learn(G, i, bestTech(s, w));
   for (const p of s.probes) if (p.at != null && !p.path.length) R.scout(G, i, p, own?.el, !!L.look);
