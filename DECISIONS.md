@@ -2037,6 +2037,15 @@ Let's do your suggestions"
 
 **Not ordered yet:** switching any rule of the rivals on, and Fierce's bonuses. They wait for the tables and for his review of buildings and technologies.
 
+### How he plays, for the stand-in: nine answers, and a rule for chased rivals (2027-01-01, in the design room)
+Brian: "Feel free to ask me questions to help the standin". Nine questions were asked; his answers stand word for word in `RIVALS-answers.md`, part 10.
+
+**In short** *(Claude's summary; his words are the record)*: before the Heart he hardly looks for fights, only a rival within two places of his way that he is stronger than, or when his build is capped around year 45 to 50; he gets as strong as he can for the Heart, is there at 58 if clearly strongest and by 63 at the latest, and fights as much as he can afterwards, the nearest on his way to whoever has the most Prestige. Chased by a stronger system he runs. He spends on a legendary world first, a rare one that fits second, then buildings, and holds Energy back only on the way to a rare or legendary world. Two planets fast, detours for a set allowed; from three on he angles for a legendary world. He still never opens on Prestige.
+
+**A rule for the rivals, his words:** "I don't want rivals building combat buildings in response to the player chasing them, it's important that when you decide to chase from seeing you have a strength advantage as the player that that strength advantage only changes from visible actions like taking a planet." *(Claude, read in `brain.js` and `wits.js` at rules number 37:)* nothing there builds because a chase has begun; a rival does build whenever it has the Energy, so its Strength can still rise while he is on his way. Whether that is to stop too is put to him. The rule of kickoff 74 that turns unspent Energy into Strength must never be set off by a chase.
+
+**His offer:** a line on each of the 23 legendary worlds and how he plays around it, for the rivals to use. Open.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

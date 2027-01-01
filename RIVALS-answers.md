@@ -347,3 +347,51 @@ Legendary worlds held, **the first player and one rival on average** (half the g
 - **Tough:** 24 more games with probes into the dark (rules 28) gave 0.79 and 0.85 in year 50, so over 72 games about even, which is not what Brian asked for. Without them the lead is back, so they are for Fierce alone.
 - **The double weighting was a small part of it:** most of the change comes from the exploring probes.
 - **A person gets more than these players.** In his last four games against the Fierce rivals before, Brian held two or three in year 45. In his game of 2026-12-31 on Large (`..._1st_b.txt`, rules 26 and 28, so against rivals with the double weighting) he held two from year 30 on; the four rivals two between them until year 50, eight in year 60.
+
+## 10. For the stand-in: nine questions and his answers *(2027-01-01)*
+
+Asked in the design room so that a stand-in player can be built that plays as he does (kickoff 74, KellyNToast1 `prototypes/2027-01-01-open-galaxy-rivals-yardstick/`). The questions are Claude's; the answers are Brian's text exactly as he wrote it. Before them, the same night, on making the rivals better:
+
+"They never come for you: I think this would improve them in some mid-late games where there are 1-2 players stronger, in many games though I get ahead early in strength off a Legendary and stay ahead, so they are correct not to come for me. I also don't really want it to be optimal for aggression to be good before year 40-50 except in rare cases. I want the early game to be about assembling your build, and its default bag game theory in a free for all to prioritize putting one enemy down instead of building yourself up. Definitely agree on the strongest rival not pressing.
+
+I would expect the correct fierce winrate target for me to increase over time as I get better and better at the game. For now we can set it to 40%."
+
+1. **Starting a fight.** What do you need to see before you go for a rival: the forecast alone, or a margin on top of it? Do you ever take a close one, and when?
+
+   Brian: "I don't really think about fights much prior to the heart. If there is an enemy within 2 nodes on the way to where I'm going I'll take a quick detour to beat them if I'm stronger. In rare cases my build felt capped with what was available or in reach before the heart around year 45-50, so I go fight while I wait for the Heart. In general my goal is to get a strong for the heart as possible, take it, then fight as much as possible once I have it (prioritizing the highest prestige enemies)."
+
+2. **Choosing the target.** Among rivals you can beat, whom do you pick: the one with the most Prestige, the nearest, the weakest? How many years will you fly for a fight, and do you go back to the same rival once the truce ends?
+
+   Brian: "Combination of most prestige and nearest. Usually nearest as I make my way to the most prestige"
+
+3. **Being chased.** When a stronger system comes for you, what do you do: run, and where to, or stand?
+
+   Brian: "Run. If there is a planet I can run to with a significant strength increase I might go there. I'll also consider if I can construct combat buildings to turn the fight. Note: I don't want rivals building combat buildings in response to the player chasing them, it's important that when you decide to chase from seeing you have a strength advantage as the player that that strength advantage only changes from visible actions like taking a planet. "
+
+4. **Spending.** With Energy in hand, what comes first: a new world, a Great building, raising the capital, or holding it for a legendary world you know of? How much do you hold back, and for what?
+
+   Brian: "Legendary first, Rare that fits my build second. If those aren't on the table or I have extra (including calculating that I can spend on a building now and still have enough when I reach the planet), then I spend on buildings. If I need strength past early game, I'll go for a Bastion on my outermost planet (ideally a Rare or Legendary) and/or whatever gives more strength between Arsenal and Relay on my best DPS. If building for economic value, I'll prioritize the resource I have least of (excluding Prestige), including with my Capital. This is usurped in priority if I have an economic build around Legendary, for example if I have Calypso early I will take food Capital and prioritize upgrading it, maybe build a couple food buildings as well, and prioritize 4 food set bonus. Holding back in general is bad, and should only be done while traveling to a rare or legendary to make sure you can afford it. "
+
+5. **Swapping and placing.** When your rings are full, which planet leaves? How far do you go by the card's Strength number, and where does your own judgement overrule it? How do you decide who sits outermost?
+
+   Brian: "I mostly play towards legendaries and 4/6 combat set bonuses. I will often identity 1-2 Legendaries with powerful combat build arounds and focus on optimizing them. For example if I have Morrow I'll highly prioritize 4/6 Shadow, or if I have Orpheon I'll highly prioritize Relays and Arsenals. There are few enough Legendaries in the game I could pretty easily describe how id play around getting each of them for the Rivals to use."
+
+6. **The first twenty years.** Where do you fly, and how do raiders, comets, beacons and clues weigh against each other?
+
+   Brian: "Buy 2 planets fast, can take minor distance inefficiencies or detours to get set bonuses, whether it's economic or combat. Once you have 3 start Angling for a Legendary if possible (usually is). Can pick up Rare as well if closer or on the way. If short on Energy for the Legendary, get wrecks or Raiders on the way or near the Legendary to get enough ASAP."
+
+7. **The Heart.** When do you set off for it, what has to be true, and what do you do in the years after you have it?
+
+   Brian: "I aim to be there right at 58 if I'm clearly strongest, ok to be a bit late to pickup a key planet before, as long as I reach by year 63."
+
+8. **What has changed since Dec 25.** You wrote then that you never open on Prestige, and yesterday you won a game on six Prestige planets. What else do you now do differently, and which callings and technologies do you always or never take?
+
+   Brian: "That is still true. I have won 2 games with 6 Prestige, neither time did I open on it. I only go for Prestige planets early if they fit an element set bonus im going, or there's a nearby Prestige build around Legendary, such as Proserpine. I'm also more likely to pivot into Prestige if I'm behind on strength and don't expect to contest the heart."
+
+9. **Your own read.** What one or two things do you do that the rivals don't?
+
+   Brian: "They don't play around buying Legendaries early enough and don't plan their longterm build around their early gamestate I expect."
+
+**A rule for the rivals inside answer 3** *(his words; not built yet)*: "I don't want rivals building combat buildings in response to the player chasing them, it's important that when you decide to chase from seeing you have a strength advantage as the player that that strength advantage only changes from visible actions like taking a planet."
+
+**His offer in answer 5:** a line for each legendary world on how he plays around it. The 23 of rules number 37: Argent, Hestia, Phaedra, Orpheon, Calypso, Valdris, Mirador, Gemina, Eldrane, Nivane, Celestine, Cordelia, Thetis, Perenna, Proserpine, Aurelune, Morrow, Ondine, Kharon, Isolde, Nereid, Corvane, Cynosure. Given so far: Morrow (four and six Shadow), Orpheon (Relays and Arsenals), Calypso (a Food capital raised early, Food buildings, four Food), Proserpine (a Prestige build).
