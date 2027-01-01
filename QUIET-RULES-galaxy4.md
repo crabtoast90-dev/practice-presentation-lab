@@ -77,7 +77,7 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 |---|---|---|---|---|---|---|
 | 29 | **Technology offers lean to what you own.** Beside a technology that belongs to no trait, one for a trait you do not own is rare; one for a trait you own often comes much more easily | None .2 times as likely, one planet 1.7, two 4, four 10 | No | Session, V2 | Tilts | Fine |
 | 30 | Strong technologies only come after the third, and then half again as often. Never two of one trait in an offer, at most one that only fights | 3; 1.5 times | No | Session, V2 (in part no record) | Tilts | Fine |
-| 31 | Each technology costs more Science than the last. Nobody gets near the last of the 56 (until 2027-01-01, with 35, the last three were never offered) | 18, then 35% more each | The next price | No record | Tilts | Fine |
+| 31 | Each technology costs more Science than the last. Nobody gets near the last of the 58 (until 2027-01-01, with 35, the last three were never offered) | 18, then 35% more each | The next price | No record | Tilts | Fine |
 | 32 | A world nobody has taken gains people by itself, so late finds start stronger | One every 9 years; the Heart starts with 6 | Its people are shown, not that they grow | Session, first version | Small | Fine |
 | 33 | A world that replaces another keeps the larger number of people of the two | - | The new number, before you take it | Session, first version | Small | Fine |
 | 34 | A world you give up keeps one person, and anybody can take it at once, you too | - | Its card | Brian, 2026-12-31 (until then closed to you for 3 years); the one person: no record | Small | **Taken out** |
