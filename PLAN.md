@@ -518,3 +518,9 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] On a planet of his: what the planets beside it really gain, in numbers, on both cards.
 - [x] The check fails for a line of this kind without its "of what", and for a number that the planet does not gain.
 - [x] "Strike 20% harder" in numbers on a planet of his too (Brian, 2027-01-01).
+
+## Open galaxy 4, zooming out freezes the game (Brian's kickoff 65, 2026-12-31)
+
+- [x] The freeze made to happen, its cause found and put right.
+- [x] The game goes on when a picture of the map fails or is slow (`src/galaxy4/guard.js`, `main.js`).
+- [x] A check that zooms all the way out and in on laptop and phone (`--part=zoom`).

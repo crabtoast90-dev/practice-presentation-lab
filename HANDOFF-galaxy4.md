@@ -1,5 +1,12 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Zooming out froze the game (kickoff 65, 2026-12-31, no change of rules)
+
+- **Cause:** `view.js` had two methods named `back`; the second (a world that stands back, from "a resource pressed dims the worlds without it", b133fb70) replaced the first (pointer to place on the map). The camera became not-a-number at the first turn of the wheel away from your system, `draw` threw, and `loop` never asked for another picture. The second is now `dims`.
+- **Net:** `guard.js`, used in `frame` through `picture`; `loop` catches whatever else `frame` throws (`fault` in `main.js`, which writes it into the debug report through `wrong`). Costs a ten-thousandth of a millisecond a picture. A new method of `View` that draws a piece belongs in `PIECES` there.
+- **Check:** `scripts/galaxy4-zoom.mjs`, `--part=zoom`. It plays on Kelly's log of 2026-12-29 and takes the rivals' old aims out first (next point).
+- **Found, not touched:** in games begun before 2026-12-30 a rival's saved aim does not name its world, and today's rivals stop with an error over it (`billOf` in `wits.js`): the years stand still, buttons answer. Cannot happen in games begun with rules 11 or later. `--part=signs` is red on main with and without this change: "Gemina does not fit and stays bright".
+
 ## The journey between the places of a reveal (2027-01-01, no change of rules)
 In the game by Brian's word. Tried out on `reveal-look.html?seq=trip`; the game's own copy depends on nothing there.
 - **Where:** `src/galaxy4/journey.js`, numbers `JOURNEY` at its top; `R.trip` in `reveal.js`. `?journey=off` is the reveal of before.
@@ -21,7 +28,7 @@ Built and measured; waiting for a game by Brian. Tables: `DECISIONS.md`, same ti
 - **Check:** wording in `scripts/galaxy4-changes.mjs` (part `probes`, both the lines and the cards of Dandelle and Thalor on the page): a line that says planets beside something earn more, without "of ...", fails. Numbers in `scripts/galaxy4-lines.mjs` (part `paid`): the six worlds on every ring of the played systems, about 1,200 times.
 - **Strike the same way (`war.lend`, seven worlds; Brian, 2027-01-01):** `lendLine`, `lends` and `lentTo` take `'war'` as their last argument; what a Relay or the Crown makes of it is counted in. Tested by `harder` in `galaxy4-lines.mjs`.
 
-## Rivals find legendary worlds (kickoff 59, 2026-12-31, rules number 26; changed 2027-01-01, rules number 29)
+## Rivals find legendary worlds (kickoff 59, 2026-12-31, rules number 26; changed 2027-01-01, rules number 30)
 **Brian, 2027-01-01:** the player should hold more legendary worlds than a rival on average on most difficulties, on Fierce about as many. So the rule `claim` (a legendary world counted double) was taken out, and `look` is for Fierce alone. Whoever changes the rivals measures it: `scripts/galaxy4-legends.mjs`, the line "The first player holds more than the average rival by"; numbers at the end of part 9.
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
 - **Where:** two switches, `NEWER` in `brain.js` (Calm is untouched): `look` (Fierce alone; probes fly into the dark: last argument of `scout` in `game.js`), `mend` (a goal whose guards somebody else beat). Two more were tried and are not in the game: counting a legendary world double, and saving longer for one.
@@ -31,8 +38,9 @@ Built and measured; waiting for a game by Brian. Why, tables and what each rule 
 - **Failing on main before this session, not touched:** one line of `--part=cross` on the laptop (in Brian's game of 2026-12-28 no chase of more than eight years).
 
 ## "You earn more" counts for everything you get (kickoff 58, 2026-12-31, rules number 25)
-Built and measured; waiting for Brian's numbers (Prestige runs away, see `DECISIONS.md`, same title) and for a game by him.
-- **Switch:** `EARN` in `data.js`, `?earn=old`, `EARN=old` before a script. Off, the game is the one of rules 24: rule, words, camps of people, prices of buildings and of the capital's levels. Whole games then play out alike (`galaxy4-same.mjs`, both maps).
+Built and measured; the lower numbers of 2027-01-01 (rules number 29, `DECISIONS.md`, "'You earn more', the lower numbers") are in; waiting for a game by Brian.
+- **What a lost fight costs** shrinks with the years: `FIGHT.fade` in `data.js`, `fading` and `stake` in `game.js`. A win over a system pays at most `FIGHT.most` times that: whoever reckons with it uses `R.rise`, not `R.lift`.
+- **Switch:** `EARN` in `data.js`, `?earn=old`, `EARN=old` before a script. Off, the game is the one of rules 24: rule, words, camps of people, every number of the sets, technologies, comets, fights and of Nereid and Thetis. Whole games then play out alike (`galaxy4-same.mjs`, both maps).
 - **By the year:** `x.M` (planets) and `hub.M` (capital) in `core.js`: technologies, Arcologies, Applied Theory, the set of the resource (`moreOf`) and the two worlds that raise everything, each multiplied with the others.
 - **At once:** `lift(system, resource)` is the same product; whatever hands something over goes through `get` in `game.js`, never `give`. A new prize that calls `give` breaks the promise of every such line.
 - **The Long Loan** is a quarter of the raised Energy (`loanOf`), and no Prestige line raises it again, as before.

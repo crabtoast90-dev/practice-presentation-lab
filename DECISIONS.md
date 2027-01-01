@@ -1842,6 +1842,15 @@ Brian: "Lets change 6 piece water bonus to mend all your planets at half the hea
 
 **Order:** kickoff 67, `prototypes/2026-12-31-open-galaxy-six-water/` in the studio repository. A sitting, about an hour and a quarter, $0.
 
+### A button that says the capital can be raised (2026-12-31, in the design room)
+Brian: "Lets add a button to tell you when you can afford a Capital upgrade"
+
+**What the page does today** *(Claude, `canCall` in `main.js`, `CALL` in `data.js`)*: from year 22 the capital takes a calling, which can be raised four times for Energy: 130, 300, 600 and 1,100. When the next raise is affordable the small Capital box at the bottom left is marked, and nothing else says so.
+
+*(My calls in the order, his to change:)* "a Capital upgrade" is the next raise of the calling; the button is there while the raise is affordable, names the price and takes him to it in one press; it does not stop the years and opens nothing by itself; the session lists what else such a button could serve and builds only the capital's.
+
+**Order:** kickoff 68, `prototypes/2026-12-31-open-galaxy-capital-button/` in the studio repository. A sitting, about 40 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -2585,9 +2594,43 @@ Brian, after today's reveal with the descent's journey: "Put it in the game".
 - **The dark ground behind the words** stays as long as the words do, also while the camera already leaves; on the test page it went too early. *(my call)*
 - **Less movement asked for** (a setting of the device), or a device that cannot draw it: the films melt into each other as before. *(my call)*
 
-## Rivals no longer count a legendary world double (Brian, 2027-01-01, rules number 29)
+## "You earn more", the lower numbers, and less Prestige from fights (2027-01-01, rules number 29)
+Brian, on the report of kickoff 58: "Okay, you can build your numbers, but I also want to nerf the prestige gain from fights in this case. I think the previous tuning was pretty good around how swingy prestige was later in the game. I don't want it to be the case that you are now getting 40,000 prestige from wins. Let's nerf it to account for how this scales late game. I'll trust you to find a number that makes sense and play it." All numbers here *(my numbers)*; `?earn=old` still plays the game before 'you earn more'; $0.
+- **As proposed:** the set of a resource 25% (40%), four Prestige 60% in all (190%), six 100% (290%); Star Collectors, Irrigation, Shared Archives, Famous Skies 25% (35%), Arcologies 12% (20%), Applied Theory 1.5% (2%); comets two thirds (an Energy comet 244 in year 30, 424 in year 60, raised by what raises Energy); buildings and the capital's levels at their old prices.
+- **A lost fight costs** 15% of the loser's Prestige until year 30, then less every year, 7.5% from year 60 on (20% in every year before); when far ahead at most 26%, late 13% (35%).
+- **A win pays at most three times what the loser loses.** A new rule. Without it the largest win in 28 Large games, at a late share of 9%, was 46,851: a few systems earn 4 to 8 times the Prestige. The card says so where it cuts.
+- **Nereid and Thetis raise half as much:** 0.5% for each person (1%), 1.5% for each technology (3%). Since kickoff 58 they multiplied everything instead of adding to the traits, a session's choice, and made single systems run away (one game ended at 944,000, one win paid 47 times what was lost).
+- **Whole games against Fierce, the same maps, the game before 'you earn more' and now:**
+
+| | Standard (40) before | now | Large (28) before | now |
+|---|---|---|---|---|
+| Leader of year 60 wins | 33% | 38% | 43% | 57% |
+| Holder of the Heart at the end wins | 75% | 73% | 67% | 61% |
+| Prestige of the winner, middle game | 30,045 | 24,628 | 40,792 | 32,899 |
+| Winner against second, middle game | 1.6 times | 1.4 times | 1.6 times | 1.5 times |
+| Of the winner's Prestige, from fights | 26% | 20% | 21% | 19% |
+| Largest win of a game, middle game | 3,839 | 3,611 | 4,684 | 4,141 |
+| Largest win in any game | 17,278 | 12,542 | 18,484 | 15,301 |
+| Third, fourth, sixth world in year | 8.7, 18.9, 42.1 | 8.8, 18.6, 42.7 | 9.2, 20.1, 42.6 | 9.0, 19.2, 42.5 |
+| Worlds taken, buildings, Great ones | 10.0, 11.8, 10.7 | 9.7, 11.4, 10.3 | 10.3, 11.9, 10.9 | 10.0, 11.5, 10.6 |
+- Measured on the rules as they stood before the clues of kickoff 64 and the new six Water were merged in; those are not in these games. Twelve maps of each size played with them: largest win 3,018 (Standard) and 3,836 (Large) in the middle game, 6,708 and 10,325 in any.
+
+## Zooming out freezes the game (2026-12-31)
+
+Kickoff 65. No rule changes, the number of the rules stays.
+
+- 2026-12-31: Brian: "as soon as I zoom out, it is frozen." Cause: the function that says which place on the map lies under the mouse had been replaced, without any error, by a new one with the same name, made for "a resource pressed at the top dims the worlds without it" (commit b133fb70, live 2026-12-31 from about 12:49 in Los Angeles). A turn of the wheel with the mouse away from your own system, in or out, sent the view to nowhere, the picture failed, and no further picture was ever asked for. Neither Calypso, the waiting, the screen nor the graphics card had a part in it. Put right by giving the new function its own name; live 2026-12-31.
+- 2026-12-31: The same fault sent your system to the wrong place when it was ordered into the dark, between places. Right again too.
+- 2026-12-31: A kept game is not harmed: where the map was looking is not kept with it.
+- 2026-12-31: The game goes on when its picture fails: a view that is lost goes back to where it was; a piece that cannot be drawn is left out for half a minute and the rest is drawn; if nothing can be drawn, the last good view is tried again after a short pause, at most 2 seconds. Buttons and years go on, and the debug panel's report says what happened. *(my call)*
+- 2026-12-31: Two pictures in a row of more than 0.4 seconds: the next one waits three times as long as the last took, at most 4 seconds, so that buttons answer in between. *(my call)*
+- 2026-12-31: One thing this cannot do: end a single picture that never finishes. The browser gives the page no way to. *(my call)*
+- 2026-12-31: New part `zoom` of the check, about a minute on each device: four years of a played game, all the way out and in four ways, orders into the dark, and the picture broken in four ways. With the old fault put back it fails. *(my call)*
+
+## Rivals no longer count a legendary world double (Brian, 2027-01-01, rules number 30)
 "Your rules changes generally seem good, except the legendary world counting is double for them. Let's remove that. I don't want this to be the case that now the rivals are over-prioritizing legendaries and the player can't get any of them. Getting legendaries is a fun part of the game, maybe the most fun part of the game. We still want the player to have more legendaries than rivals on average, at least in most difficulties. And fierce, it could be parity."
 - **His target for every later change to rivals:** the player holds more legendary worlds than a rival on average on most difficulties; on Fierce about as many.
 - **Done:** the double weighting is out on Tough and Fierce. Both still keep their goal when somebody else beats its guards.
 - **On Tough the probes of rivals no longer explore the dark either, only on Fierce** *(my call, for his target)*: with them the player and a rival held about as many on Tough too (0.92 and 0.85 in year 50, 72 games).
 - **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.11 and 0.63 (36), Fierce 0.86 and 0.83 (36). Tables: end of part 9 in `RIVALS-answers.md`.
+

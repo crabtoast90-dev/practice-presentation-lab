@@ -211,10 +211,10 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Water** | Mending is 75% stronger | Planets you mend turn 40% faster | Mending is another 75% stronger, and planets you mend turn 60% faster |
 | **Light** | Light planets strike 60% harder | Charged strikes hit 2.5 times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit three times as hard, three 3.5 times |
 | **Shadow** | Echoes bounce on to the next two enemy planets, at three quarters strength | Echoes bounce on to the next four enemy planets | Echoes bounce on to every enemy planet |
-| **Energy** | You earn 40% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | You earn 40% more Food | Each person adds 8% to earnings, Strike and Health, not 6% | Each person adds 12% to earnings, Strike and Health |
-| **Science** | You earn 40% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
-| **Prestige** | You earn 40% more Prestige | You earn 190% more Prestige, not 40% | You earn 290% more Prestige, not 190% |
+| **Energy** | You earn 25% more Energy | Everything costs 15% less | Everything costs 35% less |
+| **Food** | You earn 25% more Food | Each person adds 8% to earnings, Strike and Health, not 6% | Each person adds 12% to earnings, Strike and Health |
+| **Science** | You earn 25% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
+| **Prestige** | You earn 25% more Prestige | You earn 60% more Prestige, not 25% | You earn 100% more Prestige, not 60% |
 
 **"You earn more"** (Brian, 2026-12-31: "simplify this to say you gain more of X and have it apply to things like comets and combat"). Whatever says so, a technology, the set of a resource or one of the two worlds that raise everything, raises all you get of that resource: what planets, buildings and the capital earn, comets, wrecks, camps, won fights and Prestige taken from a rival. These lines multiply each other, and each thing is raised once, by the lines of its own resource. The capital's own Shining Capital, Metropolis, being at home and the Foundry raise only the place they name. The Prestige that The Long Loan makes of Energy is raised by nothing more.
 
@@ -232,9 +232,9 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 
 | World | Building | Making it Great |
 |---|---|---|
-| Common | 100 Energy | 420 Energy |
-| Rare | 145 Energy | 565 Energy |
-| Legendary | 200 Energy | 780 Energy |
+| Common | 80 Energy | 290 Energy |
+| Rare | 115 Energy | 390 Energy |
+| Legendary | 160 Energy | 540 Energy |
 
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
@@ -261,7 +261,7 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 
 The capital is your star. It cannot be attacked, does not fight, and makes the same of everything each year: 3 Energy, Food, Science and Prestige in years 0 to 9, 1 more of each every 10 years, 11 from year 80 on (Brian, 2026-12-30: "This is the baseline output of your capital."). It has people like a planet, and they raise this as they raise a planet.
 
-**In year 22** it takes one calling, for good. It can then be raised four times, for 160, 430, 850, 1600 Energy. Every calling pays by the people living in the capital.
+**In year 22** it takes one calling, for good. It can then be raised four times, for 130, 300, 600, 1100 Energy. Every calling pays by the people living in the capital.
 
 | Calling | For each person in the capital, level 1 to 5 |
 |---|---|
@@ -300,16 +300,16 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Resonance** | Shadow | early | Your Echoes hit 50% harder |
 | **Nightfall** | Shadow | early | Shadow planets strike 25% more often |
 | **Chorus** | Shadow | strong | Your Echoes come back, and hit the outermost enemy planet once more |
-| **Star Collectors** | Energy | early | You earn 35% more Energy |
+| **Star Collectors** | Energy | early | You earn 25% more Energy |
 | **Bulk Orders** | Energy | early | Buildings cost 30% less |
 | **The Long Loan** | Energy | strong | A quarter of all the Energy you earn comes as Prestige as well |
-| **Irrigation** | Food | early | You earn 35% more Food |
+| **Irrigation** | Food | early | You earn 25% more Food |
 | **Settlers** | Food | early | Every world you take arrives with 4 more people |
 | **Metropolis** | Food | strong | A planet or capital with 10 people or more earns 20% more of everything, and such a planet strikes 20% harder |
-| **Shared Archives** | Science | early | You earn 35% more Science |
+| **Shared Archives** | Science | early | You earn 25% more Science |
 | **Survey Corps** | Science | early | Each world you reveal brings Science, more every year |
-| **Applied Theory** | Science | strong | You earn 2% more of everything for each technology you have |
-| **Famous Skies** | Prestige | early | You earn 35% more Prestige |
+| **Applied Theory** | Science | strong | You earn 1.5% more of everything for each technology you have |
+| **Famous Skies** | Prestige | early | You earn 25% more Prestige |
 | **Heralds** | Prestige | early | Winning a fight brings Prestige, more every year |
 | **Monuments** | Prestige | strong | Every Great building brings 6 Prestige a year |
 | **Hardened Crust** | any system | early | All your planets have 30% more Health |
@@ -319,7 +319,7 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Star Drive** | any system | early | Your system travels 40% faster |
 | **Shining Capital** | any system | early | Your capital earns 60% more of everything |
 | **Terraforming** | any system | strong | The traits of planets at home earn 100% more instead of 50% |
-| **Arcologies** | any system | strong | You earn 20% more of everything |
+| **Arcologies** | any system | strong | You earn 12% more of everything |
 
 ## 14. Prices
 
@@ -372,7 +372,7 @@ What makes the map fair holds on both: every sector has places and lanes of its 
 
 - **What you see:** places within 2 jumps of your system and one jump of a probe. An unknown world is a light in the colour of its element. It has to be **revealed** by a probe or your system before it can be bought.
 - **Dust** hides 7 worlds of each sector until year 30, 46, 62, never the two beside a home. The map says when a cloud clears.
-- **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. Only systems catch them, by passing (Brian, 2026-12-31: "comets can only be picked up by your system and are highly valuable"). The first one there takes: Energy (96 + 9 for each year of the game), Science (72 + 7.2 for each year of the game) or Prestige (60 + 9.6 for each year of the game).
+- **Comets,** on Standard, come from year 9 on, one every 1.7 years, at most 7 at a time, and stay 8 years. Only systems catch them, by passing (Brian, 2026-12-31: "comets can only be picked up by your system and are highly valuable"). The first one there takes: Energy (64 + 6 for each year of the game), Science (48 + 4.8 for each year of the game) or Prestige (40 + 6.4 for each year of the game).
 - **Rumours.** On Standard three or four of the legendary worlds can be heard of. The first clue draws a wide ring on the map, the second a narrow one, the third shows the place. Clues come by themselves three times, between years 2 and 4, between years 14 and 18, between years 28 and 33, another year in each game, and from beacons, which speak of the nearest legendary world still open. No clue is about a world further from your home than 70% of the way across the map (Brian, 2026-12-31). No clue is ever about a world that a dust cloud still hides; a rumour that could only be about such a world waits until a cloud clears. (Brian, 2026-12-27, after flying to a hidden one on Large.) Until year 10 a beacon has a clue only if the last one, whoever gave it, is at least 2.5 years old (Brian, 2026-12-31: fewer clues early on). A beacon without a clue gives 10 Science plus 1 for each year.
 - A legendary world without a rumour looks like any other light. Its guards are not announced either: flying there can be an ambush. (Brian: "lets remove that symbol and just accept you can get ambushed by raiders at undiscovered legendaries".)
 
@@ -441,7 +441,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 
 ## 20. Prestige at stake
 
-Losing to a rival costs 20% of all your Prestige. The winner gets that much, raised by everything that says "You earn more Prestige". If you are ahead it costs more: 6% more for each time you have as much again as the others on average, up to 35%. Both amounts stand on a rival's card before you attack.
+Losing to a rival costs 15% of all your Prestige until year 30, then less every year, down to 7.5% from year 60 on, because what raises Prestige grows with the years. The winner gets that much, raised by everything that says "You earn more Prestige". If you are ahead it costs more: 4.5% more for each time you have as much again as the others on average, up to 26% (from year 60 on 2.3% and 13%). A win never pays more than 3 times what the loser loses. Both amounts stand on a rival's card before you attack.
 
 This is the main way back for whoever trails, and the reason to be strong when you lead. Raiders never take Prestige.
 
