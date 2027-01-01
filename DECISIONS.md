@@ -2954,3 +2954,15 @@ Brian: "Fix Cynosure being takeable if left somewhere other than the middle"
 - Only the middle has a gate. Left anywhere else, Cynosure is taken like any world, for its price and at once, by you and by rivals. *(my call: no gate and no wait there)*
 - Left in the middle again, it needs the gate again. *(my call)*
 - Ten whole games on Standard play out as before: it is seldom left behind. The number of the rules went up because such a case, set up by hand, is now part of what the number is made from.
+
+## The map late in the game on a phone (kickoff 72, 2027-01-01, no change of rules)
+Brian's words and the design room's figures stand under "The map lags on a phone in the middle and late game". Report with all tables: KellyNToast1 `prototypes/2026-12-31-open-galaxy-map-lag-on-phones/REPORT.md`. $0.
+- **Where the time went:** the rivals' thinking first, then the boards and the Strength numbers around the map, the rules, and making raiders as strong as the year asks for. Raiders on the map cost next to nothing to fly and a seventh of the picture at most.
+- **Mended, games as before:** on the slowed phone 33 pictures a second instead of 5.5, and the years pass twice as fast, near the pace they should. Sixteen whole games and 440 maps play out the same. Rules number 37 stays.
+- **The page took one step of the rules with every picture,** not 6, 12 or 25 a second as noted in the design room.
+- **How it was mended** *(my calls)*: trial fights are worked out a shorter way; a long thought or a new raider stops half-way for a picture, and any press first lets it finish; Strength is measured on another core; boards are written less often when the phone is busy, at the latest every quarter of a second; raiders' small pictures take turns being repainted.
+- **One difference on the page** *(my call)*: the stand-in of a guard that runs out is made anew up to a fiftieth of a year earlier than before, so that it does not hold up the picture. Automatic games are not touched.
+- **The debug report** says of every slow moment what it was made of and how many bands were on the map.
+- **The limit of the check** *(my call)*: a second of late play at the middle speed, with 30 pictures, may cost the slowed phone at most 600 ms of work. Part `pace`.
+- **The number of raiders, how they act and how often rivals think are not touched.** What each change would do is in the report; it waits for Brian.
+- **Confirmed:** the Heart's guard counts as one of the roaming bands, so once it stands on the map one band fewer roams. Not changed.
