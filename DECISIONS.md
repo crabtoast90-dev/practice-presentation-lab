@@ -2294,6 +2294,15 @@ Brian, after the technologies: "Now that we have the technologies ironed out, I 
 - **Kickoff 78, 23 more technologies** (`prototypes/2027-01-01-open-galaxy-more-technologies/`; about 3 hours, $0), to run beside it *(my call: two orders, so neither takes a whole evening; the two technologies that lean on building prices come last)*. He had not marked the draft of the 23 when it was written; the session may change a draft that does not work and says so.
 - Neither is in the game yet. His line on each of the 19 open legendary worlds is still to come.
 
+### His line on every legendary world, for the rivals (2027-01-01, in the design room)
+Brian gave a line on how he plays around each of the 23 legendary worlds, "that the rivals can use". His words in full, each line beside the world's own rule, and where today's building changes touch them: `RIVALS-answers.md`, part 12.
+
+- **Checked against the rules** *(Claude)*: every line agrees with what its world does; nothing to correct.
+- **With the new Relay:** "any case where I talked about giving an arsenal, you should also consider having a planet with a relay, 1 slot outer of it to empower it further."
+- **Noted, no action:** four legendary worlds pay off a heavy Food build (Calypso, Hestia, Nivane, Nereid) against two for Prestige, one for Science and none for Energy: "if we create more legendary planets, let's try and even this out a little bit."
+- *(My call, his to change, handed to him for kickoff 77's session:)* Aurelune does not widen a Relay.
+- **Order:** kickoff 79, `prototypes/2027-01-01-open-galaxy-legendary-lines/` in the studio repository: the stand-in learns all 23 lines (it knew four), and the rivals get them as a rule on trial, in no difficulty until he has seen the tables. About 3 hours, $0. Not in the game yet.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
