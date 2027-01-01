@@ -162,7 +162,7 @@ There are **143 worlds**: 86 common, 34 rare, 23 legendary. Each has a name, a k
 | Rare | the same, and one of the two is of rare strength | 84 Energy | 185 |
 | Legendary | one ordinary, one rare, and a **unique** one that changes a rule | 182 Energy | 235 |
 
-**Traits that earn** make one or two resources, and may add a condition: more beside a certain trait, from a number of people on, as the innermost or outermost planet, for each year with you (up to 100%), for each other planet of a kind; they may also help their neighbours or pay each time you win a fight.
+**Traits that earn** make one or two resources, and may add a condition: more beside a certain trait, from a number of people on, as the innermost or outermost planet, for each year with you (up to 100%), for each other planet of a kind; they may also make the planets beside them earn more, each of its own resource, whatever that is, or pay each time you win a fight.
 
 **Traits that fight** have one or two elements and a Strike, and may add conditions: more beside a certain trait, more while outermost, more for its neighbours. Some also have more Health, or one of these, which stand beside the Strike as named keywords:
 
@@ -212,7 +212,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Light** | Light planets strike 60% harder | Charged strikes hit 2.5 times as hard | Charges pile up on a planet, up to three. Its next strike spends them all: two hit three times as hard, three 3.5 times |
 | **Shadow** | Echoes bounce on to the next two enemy planets, at three quarters strength | Echoes bounce on to the next four enemy planets | Echoes bounce on to every enemy planet |
 | **Energy** | You earn 25% more Energy | Everything costs 15% less | Everything costs 35% less |
-| **Food** | You earn 25% more Food | Each person adds 7% to earnings, Strike and Health, not 6% | Each person adds 10% to earnings, Strike and Health |
+| **Food** | You earn 25% more Food | Each person adds 8% to earnings, Strike and Health, not 6% | Each person adds 12% to earnings, Strike and Health |
 | **Science** | You earn 25% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
 | **Prestige** | You earn 25% more Prestige | You earn 60% more Prestige, not 25% | You earn 100% more Prestige, not 60% |
 

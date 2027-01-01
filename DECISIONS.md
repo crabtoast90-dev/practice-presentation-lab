@@ -1712,6 +1712,90 @@ Everything below is Claude's, rebuilt on the game at rules 18. All four fights w
 - **Strong raiders:** four of five beaten (The Vanth year 58.5, The Cael 63.3 and 85.0, Brian 78.0). His gave him Eldrane with twelve years to use it.
 - **Strongest over second strongest:** 9.7 at most (year 90, he over The Ninefold); the limit is 30.
 
+### "Planets beside it earn 15% more" does not say of what (2026-12-31, in the design room)
+Brian, with a picture of the card ("+6 Food a year. Planets beside it earn 15% more"): "The screenshot says planets beside it earn 15% more, but I'm pretty sure that only applies to 15% more food. We need to make that clear." And: "To make it easier for you to find, this is the common planet Dandelle."
+
+**What the rule does** *(Claude, read from `core.js` and tried on rules number 26)*: the opposite of what he took it to mean. A planet beside such a world earns 15% more of whatever its own trait earns, Energy, Science, Prestige or Food; the world's own Food is not raised. With Dandelle between them, Brimhold's Energy went from 6.75 to 7.425 a year and Kiln's Science from 5 to 5.75; with a plain Food world in Dandelle's place they earned 6.75 and 5. The 15% is a share of the trait's own amount: on Brimhold, which also has 50% for being at home, what the page showed rose by 10%. Dandelle has the same kind of line for fights, "Planets beside it strike 20% harder".
+
+**His call:** the line has to make clear what is raised. The rule stays.
+
+*(My calls in the order, his to strike:)* every world that carries the line is reworded, wherever the line is shown; where the page is about one of his planets beside such a world, the line passes the test the buildings pass since kickoff 55; the check fails for a line of this kind without its "of what".
+
+**Order:** kickoff 61, `prototypes/2026-12-31-open-galaxy-beside-it-line/` in the studio repository. A sitting, about 30 minutes, $0.
+
+### The 3D fight names the planet a shot bounced off, not the one that fired it (2026-12-31)
+Brian, in his logs room, on his game of 2026-12-31 (Standard, Fierce, first, rules 18), pasted into the design room with that room's findings: "Note to check in this log: I fought the Ninefold on year 39 and beat them. At one point during the fight, it said that Orpheon put out a planet, which is and Orpheon is owned by the Ninefold. Yet when I won the fight, all my planets were still alive. None of them were dark. What happened here? I similarly had a fight against them on year 53 where it said at the end that Perena put out Perena. Perhaps bounces from Shadow are being attributed to the planet it bounced from instead of the planet that fired it."
+
+**What the logs room found** *(its findings, from the log `hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Standard_Fierce_1st.txt`)*: confirmed, a fault in the 3D stage: after a Shadow bounce, "puts out" names the planet the shot bounced off. The rules and the flat view have the right one, and no fight's result is affected. It was still there at rules 20. Wrong for 3 of 6 planets put out in the fight of year 39, 6 of 6 in year 54, 3 in year 73, 1 in year 84.
+
+**Order** *(my call: a plain fault, put right without a decision of his)*: kickoff 62, `prototypes/2026-12-31-open-galaxy-3d-fight-who-put-it-out/` in the studio repository. A sitting, about 30 minutes, $0.
+
+**Built** *(kickoff 62, 2026-12-31)*: the 3D stage takes who put a planet out from what the rules tell (`deeds` in `fight3d-elements.js`), never from where a shot was drawn from. Wrong since the bounces came in with the reworked elements (rules number 14, 2026-12-30). No rule changed.
+- *(my calls)* A bounce reads "Chiara's Echo puts out Ravel", because its light really comes from the planet it bounced off and the line alone would seem to contradict it. A blow thrown back by Mirador's rule reads "Calder throws the blow back and puts out Verdane". Burn, passed on or not, still reads "Hollowell burns out": nobody struck. All others (shatter, Charges, Relay, Orpheon, Argent) were right and stay "X puts out Y".
+- *(my calls)* Found on the way and put right on the stage: with Chorus and one planet left, the bounce started and ended at the same planet and could not be seen, now it comes from the one that fired; a mirror threw every bounce back a second time; the fight ended on the screen before the last planet put out by a mirror fell; a blow at all planets bounced on from the innermost, and a shatter showed there, now both at the outermost; a bounce is as wide as the strike it belongs to.
+- **Held against the rules** by `scripts/galaxy4-who.mjs` (`--part=fight3d-who`, a quarter of a minute): 13 fights, his four of that game among them, 100 planets put out. The stage as it was fails it, with "Perenna puts out Perenna".
+
+### The leader loses a larger share of his Prestige in a fight: noted, he does not think he likes it (2026-12-31, in the design room)
+From the same findings of the logs room: "The leader's larger loss (quiet rule 2): The Vanth lost 30.0% and 25.4% instead of 20%. At a flat 20%, same choices, Brian ends near 15,200 and The Vanth near 15,800."
+
+Brian: "I didn't realize there was a rule that leaders lost more prestige. I don't think I like that. Let's note it for now."
+
+**The rule** *(Claude, `stake` in `game.js`; number 2 in `QUIET-RULES-galaxy4.md`)*: whoever loses a fight to a system gives it 20% of his Prestige, and 6 points more for each time he has the others' average again, at most 35%. A session chose it with the third version. Going through the list that morning he had marked it "Fine". His later word is written beside it there. **Nothing is changed.**
+
+### Nobody attacked him in either game of 2026-12-31 (noted)
+From the same findings of the logs room: "Rivals: none attacked Brian in either game of 2026-12-31. He started all eight fights." He finished first in both. No word of his on it yet; it belongs with what the rivals session (kickoff 59) looked at.
+
+### A Shadow strike counts once for every planet it hits, for all of its planet's elements (2026-12-31, in the design room)
+Brian: "If a planet is shadow, tell me its interaction with all other elements. If it's also water, does it heal multiple times? If it's also fire, does it burn multiple times? We checked this, it does. If it's also ice, does it trigger 2 counts for the shatter? I want this to be true in all cases. It should also double charge with light."
+
+**What the game does today** *(Claude, read from `strike` in `core.js` and `elements.js`, rules number 26; the rule's own note there: "A bounce is the same strike, weaker: Charge, Burn and shatter go with it, and it counts as no strike of its own.")*: a Shadow strike hits the front planet and bounces on to the planets behind it at half strength, three quarters with a set: one planet, two with two Shadow, four with four, five with six. For a planet that is Shadow and something else:
+
+| also | today | as he wants it |
+|---|---|---|
+| Fire | Every planet hit is left burning, by the strength of its hit | The same. Nothing to change |
+| Water | Mends once for the strike, by the strike's own strength; the bounces mend nothing | Mends once for every planet hit |
+| Ice | Counts once towards the shatter and puts its Armour once. If it is the fourth strike, the whole strike shatters, bounces too, and the front planet freezes | Every planet hit counts towards the shatter |
+| Light | Charges the planets beside it once. A charged strike's bounces are charged too | Charges once for every planet hit |
+
+Thirteen worlds are Shadow and one other element: Bellona, Kharon (Fire); Orpheon, Tenebra (Ice); Morwen, Nereid (Water); Chiara, Tarantelle, Corvane (Light); Cynosure is all five. A moon can make any of the 32 Shadow worlds one.
+
+**Named to him with the order** *(Claude)*: with six Shadow a strike hits up to six planets, so a planet of Shadow and Ice would make the count of four on every strike, and a planet of Shadow and Water would mend up to about 4.75 times as much as today if a bounce mends by its own strength. A planet holds one Charge unless he has six Light, where they pile up to three, so more Charges from one strike do something only there.
+
+**His call:** what is true of Fire is to be true in all cases, and Light charges again for each.
+
+*(My calls in the order, his to change:)* a bounce mends by the bounce's strength, as it burns by it; "in all cases" takes in the Armour an Ice strike puts; the hit that makes the count is the one that shatters and freezes; no number of the elements is changed, the session measures and proposes.
+
+**Order:** kickoff 63, `prototypes/2026-12-31-open-galaxy-shadow-hits-count/` in the studio repository. A sitting, about two hours, $0.
+
+### Clues give away a legendary world's exact place too fast since the 70% rule (2026-12-31, in the design room)
+Brian: "With the new rule that you can't get hints for legendaries that are too far away, we're now revealing the exact location of legendaries far too fast. We need to reduce the number of hints. In the early game."
+
+**What the game does** *(Claude, `clue` and the beacons in `game.js`, rules number 26)*: three clues about one legendary world give its exact place. A clue comes by itself three times in a game (between years 2 and 4, 14 and 18, 28 and 33), each about a world not yet spoken of, and one from every beacon his probes or system reach. Since the 70% rule a beacon speaks of the world nearest his home that still has a clue open; before it, a beacon spoke first of a world of its own, dealt round the map.
+
+**Counted** (the first 34 years of seven games on each map, automatic players, the same maps with the rule and without it):
+
+| | Standard, today | Standard, before | Large, today | Large, before |
+|---|---|---|---|---|
+| beacons read by year 10 / 20 / 30 | 3.1 / 5.6 / 8.6 | 3.0 / 6.1 / 8.6 | 3.7 / 7.3 / 10.4 | 3.6 / 6.9 / 9.7 |
+| clues by year 10 / 20 / 30 | 3.9 / 5.7 / 6.0 | 4.0 / 6.4 / 7.1 | 4.7 / 7.4 / 8.1 | 4.6 / 7.1 / 8.1 |
+| exact places given by year 10 / 20 / 30 | 0.6 / 1.4 / 1.4 | 0.1 / 1.1 / 1.7 | 1.1 / 2.1 / 2.6 | 0.4 / 1.4 / 2.1 |
+| year of the first exact place, middle game (earliest) | 6.8 (4.5) | 13.2 (4.5) | 7.4 (3.1) | 10.1 (3.1) |
+
+So he is right that exact places come far sooner, about twice as soon. The number of clues has not risen: the same clues now pile up on one world. A map has 15 beacons on Standard and 20 on Large; 2.7 and 5.9 rumoured worlds lie within the 70%.
+
+**His call:** fewer clues in the early game.
+
+*(My calls in the order, his to change:)* the aim is the pace from before the rule, the first exact place about year 12 and rarely before year 8; how the early clues are made fewer is the session's to choose; it also measures the other way, the same clues spread over the worlds within reach, gives its opinion, and builds his.
+
+**Order:** kickoff 64, `prototypes/2026-12-31-open-galaxy-fewer-early-clues/` in the studio repository. A sitting, about an hour, $0.
+
+### Zooming out freezes the game (2026-12-31)
+Brian, while playing (rules 26): "Critical bug. I left it on the final reveal screen where it reveals the legendary trait for Calypso for quite a while. Over 30 seconds. After I finish the reveal, I am trying to zoom out with the mouse wheel, and when it zooms out, it shows nothing and the game seems to be frozen. I've tried clicking play, refreshing, nothing happens. It's frozen. Refreshing does show the original camera view and map that I can see, but again, as soon as I zoom out, it is frozen. If I don't zoom out, I can continue playing, which I will now. When I have the log, I'll let you know." And: "It seems like this is just a bug with zoom out in general."
+
+**Tried in the design room** *(Claude; the current main on a machine without a graphics card, the wheel turned out fourteen to sixteen steps each time)*: a new game at year 12 on Standard; five Large maps at year 6 with every free world marked as found, Calypso among them; Large at year 38 and Standard at year 38 on a screen of 1920 by 1080 at one and a half and one and a quarter times scaling. The page went on answering every time, with no error and the whole map drawn. **It could not be made to happen here.** It hangs on his game, his screen or card, or something these tries did not reach.
+
+**Order** *(my call: a fault that stops play goes first)*: kickoff 65, `prototypes/2026-12-31-open-galaxy-zoom-out-freeze/` in the studio repository. It rebuilds his game from the log when he has it, puts the cause right, and makes the game go on answering whenever the map's picture fails.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -2405,3 +2489,21 @@ Brian: "Playing on Fierce, I feel like the computer is not contesting me enough 
 - The repair stays although it moves no number. *(my call)*
 - `?rivals=before` plays the rivals of the day before; a kept game goes on with the rivals it began with. *(my call)*
 - Fierce got harder with this, and its bonuses were left alone: that is Brian's to say. *(my call)*
+
+## Every line that helps the planets beside it says of what (kickoff 61, 2026-12-31; no rule changes, rules number 26 stays)
+Brian's words stand under "'Planets beside it earn 15% more' does not say of what". Built as he said; $0, no balance run.
+- **Short line (the card):** "Planets beside it earn 15% more of their own resource", before "Planets beside it earn 15% more". **Long line (Details, the end of a reveal, the list of worlds, the start page, the planet library, the documents):** "The planets beside it earn 15% more of their own resource, whatever that is: Energy, Food, Science or Prestige." *(my call)*
+- **Six worlds carry it:** Halden, Auric, Dandelle and Thalor (rare) with 15%, Rill and Magnolia (rare) with 10%. No legendary world does.
+- **With you, numbers instead of the share:** the card of such a world says "Beside it, Kindle gains 1 Food a year"; the sum of the neighbour says "Beside Dandelle: 1 Food a year"; a world you could take says what your planets would gain, under Details; the reasons while you choose a ring say "Brimhold earns +0.7 Energy: beside Dandelle". With nobody beside it the card keeps the rule. *(my call)*
+- **Where the old line was not what he then saw:** nearly everywhere. With Dandelle in every place of the systems in the played games, the "15%" showed as 10% in year 12 and 8% in years 41 and 81 (the middle of 211, 421 and 428 neighbours); only about one in ten saw 15%. The share is added to being at home and the other bonuses of that planet, and is not multiplied with them. The rule stays.
+- **The little arrow above your planets** from such a world to its neighbour had the colour of the world's own resource, so Dandelle's was Food green whatever it raised. It now has the colour of what it raises there. *(my call: it told the same wrong story)*
+- **How to play** did not carry the rule; one sentence under "What earns" does now. *(my call)*
+- **Its twin, "Planets beside it strike 20% harder", is as it was** (he understood it). It is a share of the same sort: on a planet with other bonuses it shows as less.
+
+## Four and six Food worlds give more (2027-01-01, rules number 27)
+Brian, on people multiplying: "This generally seems good, except the jump from only 6 to 7% on for food seems too low to satisfaction for a for-set piece. Let's either drop the base to 5% or buff the 4 to 8%. If we do buff the 4 to 8%, then we should probably buff the 6 piece a little bit as well."
+
+- **Chosen of his two ways** *(my call)*: each person adds 6% as before, 8% with four Food worlds (was 7%), 12% with six (was 10%): a third more, then double, the same steps the sets had before people multiplied.
+- **Why not 5%:** it takes from everybody. On the same 60 Standard maps against Fierce, a system earned 1,151 a year in year 60 with 5%, 1,296 before, 1,365 with 8 and 12.
+- **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
+- Strength was not fitted anew: the higher number wins 89.9% of test fights.

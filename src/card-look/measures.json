@@ -72,8 +72,8 @@
   },
   "replace": {
    "today": {
-    "words": 112,
-    "pieces": 33,
+    "words": 120,
+    "pieces": 32,
     "small": 12,
     "scroll": true,
     "tall": 448,
@@ -470,8 +470,8 @@
   },
   "replace": {
    "today": {
-    "words": 121,
-    "pieces": 35,
+    "words": 120,
+    "pieces": 32,
     "small": 12,
     "scroll": true,
     "tall": 604,
@@ -519,9 +519,9 @@
     "pieces": 36,
     "small": 14,
     "scroll": false,
-    "tall": 469,
+    "tall": 440,
     "wide": 378,
-    "room": 0.54,
+    "room": 0.51,
     "where": {
      "earns": 0,
      "fights": 0,

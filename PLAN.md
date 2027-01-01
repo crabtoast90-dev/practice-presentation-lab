@@ -510,3 +510,8 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [ ] Look score of each version, laptop and phone: Brian
 - [ ] Look score of each version, laptop and phone: Kelly
 - [ ] Brian picks what goes into the game
+
+## Open galaxy 4, "Planets beside it earn more" says of what (Brian's kickoff 61, 2026-12-31)
+- [x] The short and the long line, for all six worlds that carry it, and everywhere they are shown. No rule changes.
+- [x] On a planet of his: what the planets beside it really gain, in numbers, on both cards.
+- [x] The check fails for a line of this kind without its "of what", and for a number that the planet does not gain.

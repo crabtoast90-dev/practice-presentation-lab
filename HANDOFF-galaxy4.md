@@ -1,5 +1,11 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## "Planets beside it earn more" says of what (kickoff 61, 2026-12-31, no change of rules)
+- **The rule (`eco.lend`):** each planet beside such a world gets the share on what its own trait earns, added to its other bonuses. Six worlds; find them with `w.eco.lend`.
+- **Words:** long in `traitLine` (`words.js`), short in `ecoIf` (`card.js`). On a planet of yours `lendLine` (`works.js`) takes the place of the short one and stands under the long one in Details; `lentTo` gives the neighbour's side, for its sum and for the reasons while choosing a ring. Both read the same system with and without the trait, so they follow any change of the rules.
+- **Check:** wording in `scripts/galaxy4-changes.mjs` (part `probes`, both the lines and the cards of Dandelle and Thalor on the page): a line that says planets beside something earn more, without "of ...", fails. Numbers in `scripts/galaxy4-lines.mjs` (part `paid`): the six worlds on every ring of the played systems, about 1,200 times.
+- **Not done:** "Planets beside it strike 20% harder" still tells the share on a planet of yours.
+
 ## Rivals go after legendary worlds (kickoff 59, 2026-12-31, rules number 26)
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
 - **Where:** three switches, `NEWER` in `brain.js` (Tough and Fierce; Calm is untouched): `look` (probes fly into the dark: last argument of `scout` in `game.js`), `claim` (`keenOn` in `wits.js`), `mend` (a goal whose guards somebody else beat). Number `WITS.claim`. A fourth, saving longer for a legendary world, was tried and is not in the game.
@@ -339,7 +345,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 
 ## People multiply everything else (Dec 31, 2026, rules number 21)
 - **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
-- **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`.
+- **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`. Since rules number 27 (Jan 1, 2027) 6%, 8% with four Food worlds, 12% with six.
 - **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs --back=fit` finds no difference then (`fit` because Strength was fitted anew).
 - **Open:** bonuses still add up with each other, so a line of +50% gives 36% on a usual late planet (`scripts/galaxy4-shares.mjs`).
 
@@ -375,6 +381,8 @@ Brian: "Build it into the game". Switch "How fights look" on the start page and 
 - **The test pages' old numbers** (`src/fight-look/rules-then.js`) belong to those pages alone. The game loads the same stage: if `bout.js` or `stage.js` ever imported them, switching the 3D fight on would change the rules of a running game. The check looks.
 - **No wait:** `ahead3` in `main.js` names the most likely foes about every second (whom you hunt, who hunts you, who is near, raiders) and their globes are fetched while the years run. Not ready within `F3.late`: that fight is shown flat.
 - Globes `public/galaxy4-fight3d/<id>-256.webp`, 24 MB for all 143, made by `tools/fight-look-3d/pack.py game`; **a new world needs its globe there too**. Raiders use the burnt world Cinder in their element's colour (`lump`).
+- **Who put a planet out** (2026-12-31): `told3` in `fight3d-elements.js` writes it down from the rules' own report, `fall` uses it, `fell` in `fight3d.js` has the words. A shot's `me` is only where it is drawn from. Anything new that puts planets out from elsewhere goes into both, and into a fight in `scripts/galaxy4-who.mjs` (`--part=fight3d-who`), which compares every name, every trail's start and what the camera looks at with the rules.
+- **Known fault of the check, not of the game:** `--part=fight3d-real` fails since some change before 2026-12-31's evening: in its game (seed 5, year 45) all of the player's planets are dark when it starts the fight, so the fight is over at once. It needs `fresh` first, as the other parts do.
 - The debug report has a line "3D fights": pictures a second in the last fight, longest wait, quality, how long it took to open.
 - Check `--part=fight3d` (pieces `fight3d-one`, `-two`, `-three`, `-hands`, `-real`): every kind of fight twice, flat and in 3D, to the same end; pause, speeds, skip, two in a row, pictures missing. Pictures of any fight: `scripts/galaxy4-fight3d-look.mjs`.
 - Brian's phone, on the test page: 60 frames a second (2026-12-30); inside the game not read yet. Not built: full looks for six Water, Light and Shadow.
