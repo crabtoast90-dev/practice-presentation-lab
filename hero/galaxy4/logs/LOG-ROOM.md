@@ -6,6 +6,27 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 
 **The thirtyfold target (Brian, 2026-12-31), in place of the line in the room's prompt:** "if the strongest player is more than 30 times stronger than the second strongest player, then the game is too multiplicative." Measured as the strongest system's Strength over the second strongest's, every year from year 10; a system whose planets are dark counts with its last Strength while lit. How much one system grows through a game is not a target. Logs under rules 1 to 5 hold an older Strength, worked out on paper and not by trial fights, so their ratios do not compare well with later ones.
 
+**The Fierce target (Brian, 2027-01-01):** "I would expect the correct fierce winrate target for me to increase over time as I get better and better at the game. For now we can set it to 40%." Every log of his against Fierce is held against it, and the count below is brought up to date with it.
+
+**What is a fault in the rivals and what is not (Brian, 2027-01-01):** rivals that do not come for him while he is the stronger are right. The fault to look for is the strongest rival not pressing in the middle and late game (from about year 40 to 50). So with every log: who was strongest from year 45 on, and, where that was a rival, whom it went for and how often. Before about year 40 aggression should not be the best play, but for rare cases. (`DECISIONS.md`, "Making the rivals better: his target and his limits (2027-01-01, in the design room)".)
+
+## Brian's games against Fierce, won and played (target 40%)
+Only games whose log is filed here. A game played across several numbers of the rules counts under the last.
+
+| Rules number | Won | Played | Games |
+|---|---|---|---|
+| 2 | 0 | 1 | 12-27 Large 4th |
+| 3 | 1 | 3 | 12-27 Large 2nd, 12-28 Standard 1st, 12-28 Standard 5th |
+| 6 | 1 | 1 | 12-28 Large 1st |
+| 11 | 0 | 1 | 12-30 Large 4th |
+| 15 | 1 | 1 | 12-31 Large 1st |
+| 18 (begun on 16) | 1 | 1 | 12-31 Standard 1st |
+| 28 (begun on 26) | 1 | 1 | 12-31 Large 1st, `_b` |
+| 36 (one begun on 30) | 2 | 2 | 12-31 Large 1st, `_c` and `_d` |
+| **All** | **7** | **11** | **64%**; Standard 2 of 3, Large 5 of 8 |
+
+Were 40% true all along, 7 or more wins in 11 would come about one time in ten, so the count alone does not prove that Fierce is too easy; the last five games, all won, point that way (one time in a hundred).
+
 ## 2026-12-31, Brian, Large, Fierce, 1st (fourth Large game of the day), rules number 36 (game at 37)
 - **Log:** `open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st_d.txt`, on the phone, by Google Drive. Rebuilt on rules 36 (dcf488a); all twelve of his fights with rivals replay to the same winner and length.
 - **Standing:** Brian 31,207, The Vanth 26,332, The Cael 21,303, The Orrery 11,386, The Ninefold 10,746.
@@ -13,6 +34,7 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 - **What he said:** too much Energy, several legendary worlds and Great buildings by mid game; "a bit too multiplicative and resource rich"; "the current rival AI cannot keep up".
 - **Found:** Energy: the most of his games until year 30, after that not; from year 40 on two rivals made more than he did, by year 50 three. Multiplying: every bonus counting on all others gives him 25% more Strength in year 50 and 64% in year 76; the Heart about three times at once. Rivals: in year 60 all building places and the capital of three of them were full and Great, mostly for earning, and The Cael had 4,542 Energy lying and a Strength of 362 against his 6,111.
 - **Targets:** leader of year 60 (The Cael) did not win; holder of the Heart won; late wins paid 816 to 4,259; strongest over second strongest 26.4 at most (year 70), 18.4 with damage from fights left out.
+- **By his word of 2027-01-01:** he was the strongest from year 45 to the end, so that nobody came for him was right, not a fault.
 
 ## 2026-12-31, Brian, Large, Fierce, 1st (third Large game of the day), rules number 30, 31 from year 37.9, 36 from year 49.4 (game at 36)
 - **Log:** `open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st_c.txt`, on the phone, by Google Drive. Rebuilt on rules 30 (cdc6564) and 36 (dcf488a); all four of his fights with rivals replay to the same winner and length.
@@ -52,6 +74,6 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 - Whoever took the Heart won 9 of 12, and ended as the strongest system in 11 of 12. The other is Brian on 2026-12-30, whose planets were dark at the end.
 - Whoever led in year 60 won 4 of 12 (Kelly's game and Brian's first three Large ones of 2026-12-31).
 - Six of the eight wins had no lost fight with a rival (11, 7, 4, 4, 4 and 12 won). The other two are Brian's Prestige wins, of 2026-12-28 and the third Large one of 2026-12-31. In both the system that took the Heart did not come for him afterwards.
-- In the five games of 2026-12-31 a rival came for Brian once (The Ninefold, year 31); he began 26 of the 28 fights, one came about by chance.
-- Brian has won five games in a row against Fierce (rules 15 to 36), after two wins in six before.
+- In the five games of 2026-12-31 a rival came for Brian once (The Ninefold, year 31); he began 26 of the 28 fights, one came about by chance. In four of the five he was the strongest for most or all of the time from year 45, so that was right (Brian, 2027-01-01). The fault is in the third Large one: The Cael, strongest from year 65 to the end, won one fight with a rival in those 25 years (year 87) and never came for him.
+- Brian has won five games in a row against Fierce (rules 15 to 36), after two wins in six before: 7 of 11, his target is 40% (table at the top).
 - Strongest over second strongest, at its widest: 20.7 (rules 3, year 90), **45.5** (rules 2, year 90, The Ninefold over The Cael), 14.0 (rules 3), 3.5 (rules 3), 5.3 (rules 6), 6.9 (Kelly, rules 7), 5.2 (rules 11), 11.9 (rules 15), 9.7 (rules 18), 12.0 (rules 28), **566** (rules 36, year 86, The Cael over Brian), 26.4 (rules 36, year 70). Over 30 twice in 12 games; once in the 8 since Strength is measured by trial fights.
