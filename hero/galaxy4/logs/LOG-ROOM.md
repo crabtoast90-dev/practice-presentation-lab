@@ -6,6 +6,14 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 
 **The thirtyfold target (Brian, 2026-12-31), in place of the line in the room's prompt:** "if the strongest player is more than 30 times stronger than the second strongest player, then the game is too multiplicative." Measured as the strongest system's Strength over the second strongest's, every year from year 10; a system whose planets are dark counts with its last Strength while lit. How much one system grows through a game is not a target. Logs under rules 1 to 5 hold an older Strength, worked out on paper and not by trial fights, so their ratios do not compare well with later ones.
 
+## 2026-12-31, Brian, Large, Fierce, 1st (fourth Large game of the day), rules number 36 (game at 37)
+- **Log:** `open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st_d.txt`, on the phone, by Google Drive. Rebuilt on rules 36 (dcf488a); all twelve of his fights with rivals replay to the same winner and length.
+- **Standing:** Brian 31,207, The Vanth 26,332, The Cael 21,303, The Orrery 11,386, The Ninefold 10,746.
+- **What decided it:** four Energy planets by year 14, which paid for Orpheon in year 20; twelve wins over rivals without a loss, 19,666 of his Prestige; the Heart in year 63; The Cael, far ahead in year 60, beaten by him four times (five counting year 36).
+- **What he said:** too much Energy, several legendary worlds and Great buildings by mid game; "a bit too multiplicative and resource rich"; "the current rival AI cannot keep up".
+- **Found:** Energy: the most of his games until year 30, after that not; from year 40 on two rivals made more than he did, by year 50 three. Multiplying: every bonus counting on all others gives him 25% more Strength in year 50 and 64% in year 76; the Heart about three times at once. Rivals: in year 60 all building places and the capital of three of them were full and Great, mostly for earning, and The Cael had 4,542 Energy lying and a Strength of 362 against his 6,111.
+- **Targets:** leader of year 60 (The Cael) did not win; holder of the Heart won; late wins paid 816 to 4,259; strongest over second strongest 26.4 at most (year 70), 18.4 with damage from fights left out.
+
 ## 2026-12-31, Brian, Large, Fierce, 1st (third Large game of the day), rules number 30, 31 from year 37.9, 36 from year 49.4 (game at 36)
 - **Log:** `open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st_c.txt`, on the phone, by Google Drive. Rebuilt on rules 30 (cdc6564) and 36 (dcf488a); all four of his fights with rivals replay to the same winner and length.
 - **Standing:** Brian 22,104, The Vanth 14,061, The Orrery 12,502, The Cael 11,570, The Ninefold 11,280.
@@ -40,9 +48,10 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 - **What he then weighed and dropped:** +1 count to every set in place of the Heart's whole step. The Heart stays as it is "for now": rules 17 already says plainly what it does, and Gemina has that rule. (`DECISIONS.md`, "The Heart's rule stays as it is".)
 - **Targets:** leader of year 60 won; holder of the Heart won; the strongest stood at most 11.9 times above the second strongest (Brian over The Cael, year 78), 5.5 times at the end: inside the limit of 30.
 
-## What repeats (11 games, rules 2 to 36: a hint, not proof)
-- Whoever took the Heart won 8 of 11, and ended as the strongest system in 10 of 11. The other is Brian on 2026-12-30, whose planets were dark at the end.
-- Whoever led in year 60 won 4 of 11 (Kelly's game and Brian's three Large ones of 2026-12-31).
-- Five of the seven wins had no lost fight with a rival (11, 7, 4, 4 and 4 won). The other two are Brian's Prestige wins, of 2026-12-28 and the third Large one of 2026-12-31. In both the system that took the Heart did not come for him afterwards.
-- In the four games of 2026-12-31 a rival came for Brian once (The Ninefold, year 31); he began the other fifteen fights.
-- Strongest over second strongest, at its widest: 20.7 (rules 3, year 90), **45.5** (rules 2, year 90, The Ninefold over The Cael), 14.0 (rules 3), 3.5 (rules 3), 5.3 (rules 6), 6.9 (Kelly, rules 7), 5.2 (rules 11), 11.9 (rules 15), 9.7 (rules 18), 12.0 (rules 28), **566** (rules 36, year 86, The Cael over Brian). Over 30 twice in 11 games; once in the 7 since Strength is measured by trial fights.
+## What repeats (12 games, rules 2 to 36: a hint, not proof)
+- Whoever took the Heart won 9 of 12, and ended as the strongest system in 11 of 12. The other is Brian on 2026-12-30, whose planets were dark at the end.
+- Whoever led in year 60 won 4 of 12 (Kelly's game and Brian's first three Large ones of 2026-12-31).
+- Six of the eight wins had no lost fight with a rival (11, 7, 4, 4, 4 and 12 won). The other two are Brian's Prestige wins, of 2026-12-28 and the third Large one of 2026-12-31. In both the system that took the Heart did not come for him afterwards.
+- In the five games of 2026-12-31 a rival came for Brian once (The Ninefold, year 31); he began 26 of the 28 fights, one came about by chance.
+- Brian has won five games in a row against Fierce (rules 15 to 36), after two wins in six before.
+- Strongest over second strongest, at its widest: 20.7 (rules 3, year 90), **45.5** (rules 2, year 90, The Ninefold over The Cael), 14.0 (rules 3), 3.5 (rules 3), 5.3 (rules 6), 6.9 (Kelly, rules 7), 5.2 (rules 11), 11.9 (rules 15), 9.7 (rules 18), 12.0 (rules 28), **566** (rules 36, year 86, The Cael over Brian), 26.4 (rules 36, year 70). Over 30 twice in 12 games; once in the 8 since Strength is measured by trial fights.

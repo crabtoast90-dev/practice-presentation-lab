@@ -1997,6 +1997,17 @@ Brian, with a picture of the Finds chapter (Eldrane 437, Cynosure 1.2k and Skerr
 
 **Order:** kickoff 73, `prototypes/2026-12-31-open-galaxy-finds-show-every-resource/` in the studio repository. A sitting, about 45 minutes, $0.
 
+### Brian's fourth Large game of 2026-12-31 (Fierce, first): Energy early, twelve fights won, rivals rich and weak (2026-12-31, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st_d.txt`, phone): "Log, got 4 Energy early, multiple legendaries, heart, won easily. Felt like I had too much Energy, I had multiple legendaries and great buildings by mid game. I think the game is a bit too multiplicative and resource rich currently. Also I've won several Fierce games in a row, the current rival AI cannot keep up"
+
+Nothing was decided or changed. Found by Claude, rebuilt on rules number 36, all twelve fights replayed right:
+- **Energy.** Spent and held together: 1,087 by year 20 (the next of the twelve games on file 734) and 1,863 by year 30 (next 1,638); by year 60 5,967, where his game of 2026-12-30 had 6,648. What planets and capital make a year, he and the best rival: year 14 58 and 32, year 30 72 and 101, year 40 81 and 162, year 50 89 and 321, year 60 102 and 381. From year 70 to 87 he bought nothing and his Energy grew from 64 to about 2,900.
+- **Legendary worlds and Great buildings.** Eldrane in year 14, Orpheon 20, Morrow 46, the Heart 63; four Great buildings by year 40, two of them given up with their worlds by year 48. In year 50 he held three legendary worlds, the rivals 0, 0, 1 and 1.
+- **Multiplying.** With bonuses added up instead of multiplied (`BONUS.times` off, nothing else) his Strength is 2,570 and not 3,202 in year 50, 4,443 and not 6,111 in year 63, 32,427 and not 53,028 in year 76. The Heart in Silvane's place: 6,111 to 17,834 before anything else changed. Without Orpheon in year 50: 594.
+- **Gap.** 26.4 in year 70 as it is measured (The Ninefold was down), 18.4 with damage left out, 11.6 with bonuses added up.
+- **Rivals.** In year 60 The Vanth, The Cael and The Ninefold had every place built and Great and the capital at its fifth step. The Cael: six buildings that earn, none that fight, Strength 362, 4,542 Energy unspent; at the end 15,702. None of the four attacked him.
+- **Against the record:** the strong automatic player wins 25% against Fierce (rules number 24 on) and won 2 of 20 with "you earn more"; Brian has won five in a row.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
