@@ -1,5 +1,5 @@
 // What a building does for one planet, in one line, worked out by the rules themselves: the same system is read with and without it (Brian, 2026-12-31, of the Bastion: "It says increases health by 3 times, but when I actually buy it, it only increases health by less than 100%. Let's fix the tooltip."). A share is only ever told without a planet (buildLine in data.js, for the help page and the documents), and there it says of what. scripts/galaxy4-lines.mjs holds both against the rules.
-import { ADDS, buildLine, RES, worksOf } from './data.js';
+import { ADDS, buildLine, ONLY, RES, SAME, worksOf } from './data.js';
 import { read } from './core.js';
 import { fmt, list, pc } from './words.js';
 import { byId } from './worlds.js';
@@ -17,11 +17,12 @@ function beside(L, say, sum, tail = '') { const on = L.filter((q) => say(q)); re
 const walls = (L) => beside(L, (q) => (q.wall > .5 ? full(q.wall) : ''), (on) => full(on.reduce((a, q) => a + q.wall, 0))), earns = (L) => beside(L, (q) => earned(q.earn), (on) => earned(Object.fromEntries(RK.map((k) => [k, on.reduce((a, q) => a + q.earn[k], 0)]))), ' a year');
 export function workLine(sys, r, b, how) {
   const { a, z, big, near, others } = worksNow(sys, r, b, how), more = how === 'great' ? ' more' : '', grown = (v, w, name, f = fmt) => (how === 'has' ? `${f(w - v)} of its ${f(w)} ${name} come from it` : `+${f(w - v)}${more} ${name} (${f(v)}\u00a0→\u00a0${f(w)})`);
-  if (b === 'bastion') return grown(Math.round(a.wall), Math.round(z.wall), 'Health', full) + (big ? walls(others) : '');
-  if (b === 'arsenal') return grown(a.strike, z.strike, 'Strike', full) + (big ? ', and it hits every enemy planet' : '');
+  if (b === 'bastion') return grown(Math.round(a.wall), Math.round(z.wall), 'Health', full) + (big && !SAME.on ? walls(others) : '');
+  if (b === 'arsenal') return grown(a.strike, z.strike, 'Strike', full) + (!big ? '' : !SAME.on ? ', and it hits every enemy planet' : z.twice ? '. Every enemy planet takes half as much again' : ', and it gives Barrage');
+  if (b === 'relay' && SAME.on) { if (sys.rings[r].dark) return 'It sets nobody off while its planet is dark'; const on = read(sys).on, j = z.j, L = [on[j - 1], big && on[j + 1]].filter(Boolean).map((x) => x.w.name), v = pc(worksOf('relay', z.w)[+big]); return L.length ? `When this planet fires, ${list(L)} also ${L.length > 1 ? 'fire' : 'fires'}, at ${v}${how === 'great' && on[j - 1] ? `, not ${pc(worksOf('relay', z.w)[0])}` : ''}. ${ONLY}` : `No planet is further ${big ? 'in or out' : 'in'}, so it sets nobody off`; }
   if (b === 'relay') { if (sys.rings[r].dark) return 'Nobody lends it Strike while it is dark'; const l = big ? 'all your other planets' : list(near.map((x) => x.w.name)); return z.strike - a.strike < .05 && !near.length ? 'No planet is beside it to lend it Strike' : `${grown(a.strike, z.strike, 'Strike', full)}, lent by ${sys.side ? l.replace('your', 'its') : l}`; }
   if (ADDS[b]) { const k = ADDS[b], d = (z.earn[k] ?? 0) - (a.earn[k] ?? 0); return how === 'has' ? `${fmt(d)} ${RES[k].name} a year come from it` : `+${fmt(d)}${more} ${RES[k].name} a year`; }
-  if (!big) return buildLine(b, z.w); return `It earns ${pc(worksOf(b, z.w)[1])} more${how === 'great' ? ` (now ${pc(worksOf(b, z.w)[0])})` : ''}${earns(others)}`;
+  if (!big) return buildLine(b, z.w); return `It earns ${pc(worksOf(b, z.w)[1])} more${how === 'great' ? ` (now ${pc(worksOf(b, z.w)[0])})` : ''}${SAME.on ? '' : earns(others)}`;
 }
 // ---- A world whose planets beside it earn more of their own resource (eco.lend) or strike harder (war.lend), on a planet: what they really gain, not the share (Brian, 2026-12-31: "15% more" of what? 2027-01-01: "Strike in numbers too"). Worked out like a building: the same system is read with and without that trait. part: eco or war.
 function unlent(sys, id, part) { const w = byId[id], t = w[part]; w[part] = { ...t, lend: 0 }; try { return read({ ...sys, dirty: true, info: null }); } finally { w[part] = t; } }

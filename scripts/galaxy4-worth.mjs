@@ -2,10 +2,10 @@
 //   node scripts/galaxy4-worth.mjs [folder or log files] [--out=file]      (without either: every log in hero/galaxy4/logs, written to TABLES.md there)
 // What is written down of a game: galaxy4-record.mjs. The last two: galaxy4-learned.mjs. All but the resources are counted from run to run in PILE, which starts again when the number of the rules changes.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'; import { basename, join } from 'node:path'; import { fileURLToPath } from 'node:url';
-import { CALLINGS, FOES, RES, SIZES } from '../src/galaxy4/data.js'; import { TECHS } from '../src/galaxy4/tech.js'; import { byId, HEART, WORLDS } from '../src/galaxy4/worlds.js'; import { VERSION } from '../src/galaxy4/version.js';
+import { BUILD, CALLINGS, FOES, RES, SIZES } from '../src/galaxy4/data.js'; import { TECHS } from '../src/galaxy4/tech.js'; import { byId, HEART, WORLDS } from '../src/galaxy4/worlds.js'; import { VERSION } from '../src/galaxy4/version.js';
 import { learnt, places, RK, snap, standing, YEARS } from './galaxy4-record.mjs';
-import { cell, FEW, has, many, mark, mean, pc, pts, sign } from './galaxy4-tables.mjs'; import { callings, countCalls, countDeal, countTech, HEAD_CALL, HEAD_TECH, newCalls, newDeal, newTech, technologies } from './galaxy4-learned.mjs'; export { dealt } from './galaxy4-learned.mjs'; import { levels } from './galaxy4-record.mjs'; import { sets } from './galaxy4-sets.mjs'; export { sets, HEAD_SETS } from './galaxy4-sets.mjs';
-export const PILE = 'hero/galaxy4/planet-wins.json', HEAD = ['### What each resource is worth', '### What each planet is worth', HEAD_TECH, HEAD_CALL];
+import { cell, FEW, has, many, mark, mean, pc, pts, sign } from './galaxy4-tables.mjs'; import { callings, countCalls, countDeal, countTech, countWorks, HEAD_CALL, HEAD_TECH, HEAD_WORKS, newCalls, newDeal, newTech, newWorks, technologies, works } from './galaxy4-learned.mjs'; export { dealt } from './galaxy4-learned.mjs'; import { levels } from './galaxy4-record.mjs'; import { sets } from './galaxy4-sets.mjs'; export { sets, HEAD_SETS } from './galaxy4-sets.mjs';
+export const PILE = 'hero/galaxy4/planet-wins.json', HEAD = ['### What each resource is worth', '### What each planet is worth', HEAD_TECH, HEAD_CALL, HEAD_WORKS];
 // ---- Resources
 // rows of one year: for each game its systems, each { n: worlds earning each, e: earned a year, win, odd: which special first player, or null }
 export const gamesOf = (recs, y) => recs.filter((r) => r.y[y]).map((r) => ({ map: r.map, S: r.y[y].map((v, i) => ({ n: v.slice(0, 4), e: v.slice(4), win: +(r.win === i), odd: i === 0 && (r.kind !== 'std' || r.foes !== 'equal') ? r.kind : null })) }));
@@ -40,12 +40,12 @@ export function resources(recs, { who = 'the computer players' } = {}) {
 }
 
 // ---- Planets
-export const newPart = () => ({ games: 0, maps: {}, cells: {}, worlds: {}, tech: newTech(), calls: newCalls(), deal: newDeal() });
+export const newPart = () => ({ games: 0, maps: {}, cells: {}, worlds: {}, tech: newTech(), calls: newCalls(), works: newWorks(), deal: newDeal() });
 // Adds games to a part of the pile. A game already in it (same map, same way of playing) is not counted twice. Games with a dealt calling go into a count of their own.
 export function count(part, recs) {
   let added = 0; for (const r of recs) {
     if (r.deal) continue;
-    if (has(part.maps[r.kind], r.map)) continue; mark(part.maps[r.kind] ??= [], r.map); added++; part.games++; countTech(part.tech ??= newTech(), r); countCalls(part.calls ??= newCalls(), r); const W = (id) => (part.worlds[id] ??= { on: 0, taken: 0, held: 0, wins: 0, place: 0, year: 0, takers: 0, won: 0, cells: {} }); for (const id of new Set([...r.in, ...r.home])) W(id).on++;
+    if (has(part.maps[r.kind], r.map)) continue; mark(part.maps[r.kind] ??= [], r.map); added++; part.games++; countTech(part.tech ??= newTech(), r); countCalls(part.calls ??= newCalls(), r); countWorks(part.works ??= newWorks(), r); const W = (id) => (part.worlds[id] ??= { on: 0, taken: 0, held: 0, wins: 0, place: 0, year: 0, takers: 0, won: 0, cells: {} }); for (const id of new Set([...r.in, ...r.home])) W(id).on++;
     const seen = new Set(), last = {}; for (const [id, side, t, s, p] of r.takes) { const w = W(id); if (!(id in last)) w.taken++; last[id] = [side, t]; if (seen.has(id + side)) continue; seen.add(id + side); const c = cell(t, s, p), win = +(r.win === side); w.takers++; w.won += win; w.cells[c] = (w.cells[c] ?? 0) + 1; const q = part.cells[c] ??= [0, 0]; q[0]++; q[1] += win; }
     for (const [id, [side, t]] of Object.entries(last)) if (r.end[side].includes(id)) { const w = W(id); w.held++; w.wins += +(r.win === side); w.place += r.place[side]; w.year += t; }
   } for (const w of Object.values(part.worlds)) w.year = +w.year.toFixed(1); countDeal(part.deal ??= newDeal(), recs.filter((r) => r.deal)); return added;
@@ -67,7 +67,7 @@ export function planets(part, { who = 'the computer players', pile = true } = {}
   return { text: L.join('\n'), rows: R };
 }
 // The five sections of a run, in their order. recs: the games of this run, without those with a dealt calling (null: without the resources, when they are worked out already).
-export const sections = (part, recs, o) => [...(recs ? [resources(recs, o).text] : []), planets(part, o).text, technologies(part, o), callings(part, o), ...(recs ? [sets(recs, o)] : [])]; // the set bonuses come last, from the games of this run like the resources
+export const sections = (part, recs, o) => [...(recs ? [resources(recs, o).text] : []), planets(part, o).text, technologies(part, o), callings(part, o), works(part, o), ...(recs ? [sets(recs, o)] : [])]; // the set bonuses come last, from the games of this run like the resources
 // Puts the sections at the end of a part of a file: whatever stood there of them before goes.
 export const withWorth = (text, two) => `${text.split('\n' + HEAD[0])[0].trimEnd()}\n\n${two.join('\n\n')}\n`;
 
@@ -75,7 +75,7 @@ export const withWorth = (text, two) => `${text.split('\n' + HEAD[0])[0].trimEnd
 const WORTH = 'WORTH-galaxy4.md'; export function saveWorth(size, foes, four) { const H = (s, f) => `## ${FOES[f].name}, ${SIZES[s].name} map`, me = H(size, foes), T = '# What each resource, planet, technology and calling of the capital is worth, by difficulty\n\nMade every night on GitHub\'s machines (`.github/workflows/nightly.yml`), or by `npm run galaxy4-sim -- --foes=fierce --kinds=std --n=200` (and with `--size=large`): the first player thinks like the rivals but has no bonus. The same between equals: `BALANCE-galaxy4.md`.\n', old = existsSync(WORTH) ? readFileSync(WORTH, 'utf8').split(/\n(?=## )/).slice(1).map((x) => x.trimEnd()) : [], at = (x) => Object.keys(SIZES).findIndex((s) => x.split('\n')[0].includes(SIZES[s].name + ' map')); writeFileSync(WORTH, [T, ...[...old.filter((x) => !x.startsWith(me + '\n')), `${me}\n\n${four.join('\n\n')}`].sort((a, b) => at(a) - at(b))].join('\n') + '\n'); }
 
 // What a balance file lacks of the four sections, for each size of map; the check fails when this is not empty.
-export const lacks = (text) => { const [one, two = ''] = text.split('\n## The Large map\n'), o = []; for (const [n, x] of [['Standard', one], ['Large', two]]) HEAD.forEach((h, i) => { const s = x.split(`\n${h}\n`)[1]?.split('\n### ')[0] ?? ''; if (![() => RK.every((k) => s.includes(`| ${RES[k].name} | ${YEARS[1]} |`)), () => s.match(/^\|/gm)?.length > WORLDS.length, () => TECHS.every((t) => s.includes(`\n| ${t.name} |`)), () => Object.values(CALLINGS).every((c) => s.includes(`\n| ${c.name} |`))][i]()) o.push(`"${h.slice(4)}" for ${n}`); }); return o; };
+export const lacks = (text) => { const [one, two = ''] = text.split('\n## The Large map\n'), o = []; for (const [n, x] of [['Standard', one], ['Large', two]]) HEAD.forEach((h, i) => { const s = x.split(`\n${h}\n`)[1]?.split('\n### ')[0] ?? ''; if (![() => RK.every((k) => s.includes(`| ${RES[k].name} | ${YEARS[1]} |`)), () => s.match(/^\|/gm)?.length > WORLDS.length, () => TECHS.every((t) => s.includes(`\n| ${t.name} |`)), () => Object.values(CALLINGS).every((c) => s.includes(`\n| ${c.name} |`)), () => !s || ['', 'Great '].every((g) => Object.values(BUILD).every((b) => s.includes(`\n| ${g}${b.name} |`))) /* not there at all before the first night that counted them, 2027-01-01 */][i]()) o.push(`"${h.slice(4)}" for ${n}`); }); return o; };
 
 // ---- Games people played, from their logs
 export async function fromLog(text) {
