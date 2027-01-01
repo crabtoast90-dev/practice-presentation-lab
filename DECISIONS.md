@@ -1862,6 +1862,15 @@ Brian, added to kickoff 68: "Remove the mechanic of Comets burning out, now that
 - Everything else stays: one every 1.7 years (Large 1.4), at most 7 at once (Large 9). So once 7 lie there no new one comes until one is caught. *(my call: no number touched)*
 - 14 maps of Standard, five equal computer players, before and after: comets caught a game by the first player 1.1 and 1.8 (chance alone moves that 0.8), by each rival 1.8 and 2.5 (0.4); comets that appear 48 and 18. Fights between systems 13.1 and 10.9 (1.3), perhaps fewer. Nothing else moved beyond chance. No balance run, by his order; `BALANCE-galaxy4.md` still shows the rules before.
 
+### A simple high score before the game ships (2026-12-31, in the design room)
+Brian: "Another thing we should add before the game ships, a simple high score. Players should be able to see what their high scores are all time and know when they've bested their previous high score."
+
+**What the game keeps today** *(Claude, read from the page's files)*: between games the browser keeps the game in progress, the settings, and the logs of finished games until they are saved. Nothing is kept of how earlier games ended, so there is no best score to beat and nothing to show.
+
+**On the list:** `SHIPPING.md` has it as an open item. **Not ordered yet.**
+
+**Named to him, for his own answers before it is built** *(no view of the design room's given)*: what the score is (final Prestige, or something that also counts the place); whether there is one list or one for each map and each strength of the rivals, since Prestige on Large against Calm and on Standard against Fierce are not the same feat; how many games it keeps and what stands beside each (date, place, map, rivals, the six planets); where he learns that he has beaten his best (on the end page only, or also during the last years); and that a list kept in the browser is lost when the browser's data is cleared and does not follow him to another device or from the web page to the phone's app.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
