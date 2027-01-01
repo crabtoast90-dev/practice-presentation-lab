@@ -1,5 +1,13 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Fewer clues early on (kickoff 64, 2027-01-01, rules number 28)
+Built and measured; waiting for a game by Brian. Tables: `DECISIONS.md`, same title. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-fewer-early-clues/REPORT.md`.
+- **The rule:** until year 10 (`HINT.early`) a beacon has a clue only if the last one, whoever gave it, is at least 2.5 years old (`HINT.gap`). Otherwise it brings the Science of a beacon with nothing to tell, and is used up. Clues that come by themselves are never held back, but they count as the last one. `G.told` is the year of the last clue; a kept game from before has none and starts with a free beacon.
+- **Where:** `tooSoon`, `archive`, `touch`, `clue` in `game.js`; the news `oldnews` carries `soon`. Words: `beaconCard`, `beaconEarly`, `cluesTold` in `main.js`.
+- **The rule before:** `?clues=old`, or `CLUES=old` in front of a script: whole games as at rules number 27 (`galaxy4-same.mjs`, both maps).
+- **Measuring:** `scripts/galaxy4-clues.mjs`, states `old`, `now`, `spread` (beacons speak first of the world with the fewest clues, `HINT.spread`, not in the game), `far` (before the 70% rule).
+- **Side effect:** the beacons held back bring Science, so the player has about one technology more in year 10; by year 30 it is gone.
+
 ## "Planets beside it earn more" says of what (kickoff 61, 2026-12-31, no change of rules)
 - **The rule (`eco.lend`):** each planet beside such a world gets the share on what its own trait earns, added to its other bonuses. Six worlds; find them with `w.eco.lend`.
 - **Words:** long in `traitLine` (`words.js`), short in `ecoIf` (`card.js`). On a planet of yours `lendLine` (`works.js`) takes the place of the short one and stands under the long one in Details; `lentTo` gives the neighbour's side, for its sum and for the reasons while choosing a ring. Both read the same system with and without the trait, so they follow any change of the rules.

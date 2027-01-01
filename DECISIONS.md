@@ -2554,3 +2554,26 @@ Brian, on people multiplying: "This generally seems good, except the jump from o
 - **Why not 5%:** it takes from everybody. On the same 60 Standard maps against Fierce, a system earned 1,151 a year in year 60 with 5%, 1,296 before, 1,365 with 8 and 12.
 - **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
 - Strength was not fitted anew: the higher number wins 89.9% of test fights.
+
+## Fewer clues early on (kickoff 64, 2027-01-01, rules number 28)
+Brian's words stand under "Clues give away a legendary world's exact place too fast since the 70% rule". Both maps. $0.
+
+- **The rule** *(my call)*: until year 10 a beacon has a clue only if your last clue, whoever gave it, is at least 2.5 years old. Otherwise it brings Science, as a beacon with nothing to tell always did. Clues that come by themselves stay. The 70% rule stays.
+- **Counted:** 60 maps of each size under every rule, the automatic player in the first seat, four Fierce rivals, the same maps; the first 35 years, 24 of them to year 50.
+
+| | Standard, before | Standard, now | Standard, spread | Large, before | Large, now | Large, spread |
+|---|---|---|---|---|---|---|
+| clues by year 10 / 20 / 30 | 4.5 / 6.9 / 7.3 | 2.8 / 5.5 / 6.0 | 4.5 / 6.4 / 6.8 | 4.4 / 6.9 / 7.4 | 2.7 / 6.0 / 6.5 | 4.3 / 6.4 / 6.9 |
+| exact places given by year 10 / 20 / 30 | 0.90 / 1.80 / 2.02 | 0.15 / 1.03 / 1.38 | 0.15 / 1.08 / 1.42 | 0.95 / 1.83 / 2.15 | 0.08 / 1.43 / 1.70 | 0.23 / 1.25 / 1.72 |
+| year of the first exact place, middle game (earliest) | 6.6 (2.0) | 13.2 (7.5) | 15.8 (4.5) | 6.9 (2.0) | 11.8 (7.2) | 13.1 (3.8) |
+| games with one before year 8 | 60% | 3% | 7% | 67% | 2% | 12% |
+| first legendary world taken, middle game | 27.8 | 29.3 | 26.9 | 28.6 | 28.9 | 30.6 |
+| legendary worlds in year 30, first player / each rival | 0.65 / 0.56 | 0.55 / 0.58 | 0.75 / 0.57 | 0.65 / 0.52 | 0.62 / 0.53 | 0.55 / 0.55 |
+| the same in year 50 (24 maps) | 1.38 / 0.76 | 1.08 / 0.96 | 1.33 / 0.85 | 1.00 / 0.94 | 1.00 / 0.90 | 1.13 / 0.88 |
+
+- **The first player's legendary worlds:** every difference between before and now is within chance but one: on Standard each rival holds 0.20 more in year 50 (chance moves that 0.11, on 24 maps). The first player's 0.29 fewer there is within chance (0.46).
+- **Tried and not taken** *(my calls; replayed on 54 recorded games)*: beacons silent for the first 6 to 8 years (one clue in all that time, then a burst); every second beacon empty (about a fifth of games still give a place before year 8); no clue by itself in years 2 to 4 (hardly slows anything); the 2.5 years for the whole game (two fifths of games then give no exact place by year 35). Fewer beacons near a home was not tried: it changes every map.
+- **The other way, as many clues spread over the worlds within reach:** slows the exact places just as well, but leaves over four clues by year 10, so it does not do what he asked. Built for measuring only (`HINT.spread`).
+- **Side effect:** the beacons held back bring Science: 3.6 technologies in year 10 on Standard where it was 2.7, 3.4 for 2.6 on Large. By year 30 the difference is gone. Left alone: how much Science they bring is Brian's to change.
+- **On the page:** the card of a beacon says until which year it has no clue, and why; its news says so too; How to play has "Clues to legendary worlds" with all of it, the 70% as well.
+- `?clues=old` plays the rule before.
