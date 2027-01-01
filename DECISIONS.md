@@ -2516,6 +2516,7 @@ Brian's words stand under "'Planets beside it earn 15% more' does not say of wha
 - **The little arrow above your planets** from such a world to its neighbour had the colour of the world's own resource, so Dandelle's was Food green whatever it raised. It now has the colour of what it raises there. *(my call: it told the same wrong story)*
 - **How to play** did not carry the rule; one sentence under "What earns" does now. *(my call)*
 - **Its twin, "Planets beside it strike 20% harder", is as it was** (he understood it). It is a share of the same sort: on a planet with other bonuses it shows as less.
+- **Strike in numbers too (2027-01-01).** Asked whether the strike line should give real numbers on a planet of his as well, Brian: "Strike in numbers too". The card of Quill, Nacre, Elysia, Candela, Dandelle, Lucerne or Argent with you says "Beside it, Kindle gains 3 Strike"; the neighbour's sum "Beside Dandelle: 3 Strike"; while choosing a ring, "Kindle gains 3 Strike: beside Dandelle". On the map the rule stays as it was. In the played games 979 of 1,824 neighbours gained less than the share the line named. No rule changes.
 
 ## Four and six Food worlds give more (2027-01-01, rules number 27)
 Brian, on people multiplying: "This generally seems good, except the jump from only 6 to 7% on for food seems too low to satisfaction for a for-set piece. Let's either drop the base to 5% or buff the 4 to 8%. If we do buff the 4 to 8%, then we should probably buff the 6 piece a little bit as well."
