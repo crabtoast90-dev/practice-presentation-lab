@@ -11,7 +11,7 @@ if (!isMainThread && workerData === 'galaxy4-bands') {
     const S = STATES[state], Z = D.SIZES[size], was = { bands: Z.bands, raid: Z.raid }, next = (Z.raid ?? D.RAID.every) * (S.every ?? 1); if (S.bands != null) Z.bands = S.bands; if (S.every) Z.raid = next;
     const G = R.newGame({ seed: seed * 13 + 1, size, foes: 'fierce', auto: true, keen: [0, 1, 2, 3, 4].map((i) => i > 0) }), brains = G.sys.map((s) => B.makeBrain(s.side, { rules: B.wits('fierce') })), o = { state, seed, size, fights: 0, met: 0, lost: 0, energy: 0, stolen: 0, bands: 0, guards: 0, steps: 0, ms: {}, late: 0 }; P.take();
     while (!G.over) {
-      const heart = S.heart && G.raiders.find((r) => r.guard === 0); if (heart) Z.bands = (was.bands ?? 2 * D.SIDES) + 1; else if (S.heart) Z.bands = was.bands; R.tick(G, .05);
+      const heart = S.heart && G.raiders.find((r) => r.guard === 0); if (heart) Z.bands = (was.bands ?? 2 * D.SIDES) + 1; else if (S.heart) Z.bands = was.bands; P.time('rules', () => R.tick(G, .05));
       if (S.guards) { const near = new Set(G.sys.flatMap((s) => [...(s.at != null ? R.near(G, s.at, 1).keys() : [s.leg.a, s.leg.b]), ...s.path.slice(0, 1)])); G.raiders = G.raiders.filter((r) => r.guard == null || r.elite || r.guard === 0 || near.has(r.guard)); }
       for (const b of brains) { const t = b.next; P.time('rivals', () => B.think(G, b)); if (S.think && b.next !== t && b.next > G.t + .3) b.next = G.t + S.think; }
       for (const e of G.news) { if (e.k !== 'fightEnd') continue; const { a, b } = e.f, r = a.raider ? a : b.raider ? b : null, beat = (e.win ? b : a) === r; if (!r) continue; o.fights++; if (r.guard == null) { o.met++; if (beat) o.lost++; } if (beat) o.stolen += e.pays.energy; else o.energy += e.pays.energy; } G.news.length = 0;

@@ -38,7 +38,7 @@ const wrongs = (r) => r.report.split('\nERRORS')[1].split('\nSLOW MOMENTS')[0].s
 // ---- The check (--part=pace): what a second of late play asks of a phone
 // The years run at the middle speed (a quarter of a year a second) and 30 pictures are drawn. Counted: everything the rivals and the rules need for those years, and for each picture the map (the middle one of all pictures: the cloud draws without a card, and a few of its pictures wait for that) with everything else the page does. 1,000 ms would be a phone with nothing to spare. Before 2027-01-01 it was about 2,000.
 // Another machine, or one with other work beside this, is slower or faster: a piece of plain arithmetic (spin) is timed on the same page, and the result is put in proportion to what that takes here, SPIN ms.
-export const PLAY = { years: .25, pictures: 30 }, SPIN = 47, PACE_LIMIT = 900;
+export const PLAY = { years: .25, pictures: 30 }, SPIN = 47, PACE_LIMIT = 600;
 export function second(runs) {
   const L = runs.flatMap((r) => r.L), all = (k) => L.reduce((a, x) => a + (x.parts[k] ?? 0), 0), years = L.reduce((a, x) => a + x.years, 0), mid = (Q) => Q.sort((a, b) => a - b)[Q.length >> 1] ?? 0, k = runs[0].spin ? SPIN / (runs.reduce((a, r) => a + r.spin, 0) / runs.length) : 1;
   const game = ['rivals', 'rules', 'raiders', 'made', 'fights'].reduce((a, n) => a + all(n), 0) / years * PLAY.years * k, rivals = all('rivals') / years * PLAY.years * k, map = mid(L.map((x) => x.parts.picture ?? 0)) * PLAY.pictures * k, page = (L.reduce((a, x) => a + x.cost, 0) - ['rivals', 'rules', 'raiders', 'made', 'fights', 'picture'].reduce((a, n) => a + all(n), 0)) / L.length * PLAY.pictures * k;
