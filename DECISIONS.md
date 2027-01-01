@@ -3248,3 +3248,13 @@ His words are in the five entries of this day from the design room; kickoff 77 p
 - **Small calls of mine:** a game kept from before counts its standing buildings as bought; rivals weigh the callings as they will be in year 40; a calling grows also while you chase its owner.
 - **For his word, the Great buildings:** the Great step costs five times a plain building and gives about twice as much on the earning ones, about as much on the fighting ones. Proposal in KellyNToast1 `prototypes/2027-01-01-open-galaxy-buildings-and-capital/REPORT.md`. Nothing raised.
 - **To watch:** in 16 automatic games a map against Fierce the automatic first player won 1 of 32 (8 of 32 before), place 3.9 on average (3.0). Likely cause *(not proven)*: Energy no longer lies about unspent, so the extra Energy a Fierce rival earns now buys it something. The night after has the numbers.
+
+## His lines for the legendary worlds, played by rivals on trial and by the stand-in (kickoff 79, 2027-01-01, no change of rules)
+Words and orders are Brian's (`RIVALS-answers.md`, part 12); the readings, tables and opinion are in part 13. Nothing is switched on in any difficulty, and today's rivals play exactly as before.
+- **The stand-in plays all 23 lines** from now on, in the night as well (Brian).
+- **How each open line was read:** the table at the head of part 13 *(my calls)*. Those most worth his look: "early" for Aurelune and Morrow is before year 35; Valdris fights more only from year 45, so that fighting is not the best way to play before that; with Perenna a system sits on its planets from year 30 on, except for a legendary world in the place of a common one.
+- **Two lines that pull apart:** the one whose sets are furthest along leads, the other counts 40% *(my call)*.
+- **A line weighs much until year 45 and a fifth of that from year 60 on** *(my call, after trying seven settings on 24 maps)*.
+- **His building lines are on,** with the new Relay one ring outside a planet with an Arsenal (Brian), because kickoff 77 was in before this was measured.
+- **Result:** rivals with the lines build the sets half again to twice as often and win no more games; the stand-in wins 32 of 60 against them, 31 against today's.
+- **For his word:** whether `soon` and `lines` go on for Fierce for the look of it. My advice: not as a way to make it harder. And his line for Eldrane, which the games do not bear out.
