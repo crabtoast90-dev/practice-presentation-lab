@@ -2689,5 +2689,5 @@ Kickoff 65. No rule changes, the number of the rules stays.
 - **His target for every later change to rivals:** the player holds more legendary worlds than a rival on average on most difficulties; on Fierce about as many.
 - **Done:** the double weighting is out on Tough and Fierce. Both still keep their goal when somebody else beats its guards.
 - **On Tough the probes of rivals no longer explore the dark either, only on Fierce** *(my call, for his target)*: with them the player and a rival held about as many on Tough too (0.92 and 0.85 in year 50, 72 games).
-- **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.11 and 0.63 (36), Fierce 0.86 and 0.83 (36). Tables: end of part 9 in `RIVALS-answers.md`.
+- **Where it stands in year 50**, first player and average rival, automatic games: Calm 1.25 and 0.38 (40), Tough 1.18 and 0.64 (40), Fierce 0.93 and 0.78 (40; within chance of even). Tables: end of part 9 in `RIVALS-answers.md`.
 
