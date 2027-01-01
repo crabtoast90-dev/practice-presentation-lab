@@ -1,5 +1,15 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## 23 more technologies (kickoff 78, 2027-01-01, rules number 41)
+All in the game, 58 technologies. Table with numbers, worth and changes to the draft: `DECISIONS.md`, "The 23 technologies as built"; report: KellyNToast1 `prototypes/2027-01-01-open-galaxy-more-technologies/REPORT.md`.
+- **Patrons and Master Builders** go by kickoff 77's prices (`WORK` in `data.js`): Patrons is paid by `patrons` in `build` and `makeGreat`, Master Builders takes one off `WORK.great` in `workPrice` (all in `game.js`). With `?works=old` Master Builders does nothing.
+- **Where:** list, lines and amounts `tech.js` (`MORE` holds what is not in a technology's own `fx`). In a fight `core.js`: `opening` (Tinderbox, Spring Tide, Afterimage, in the first step), `strike` (Cold Snap, `splinter` for Shards, Twin Strike at its end), `gone` (Backdraft), `winds` (Second Wind, a strike without hits), `light` and `pileOf` (Overcharge). By the year `read` and `readBare` (Wonders, Pageants, Veterans, Long Watch). At once `game.js`: Jubilee in `ticks`, Field Tests and Salvage in the end of a fight (`pays.field`, `pays.salvage`), `cometFor`, `freeNext`. A rival's guess at what pays later: `later` in `brain.js` (`OFTEN`, `FUTURE`).
+- **On the page:** `nowOf` in `main.js` says what one comes to today; Tinderbox has a line of its own in the report after a fight.
+- **Switch:** `?techs=old`, or `TECHS=old` before a script: the 35 before, whole games as before (`TECHS=old node scripts/galaxy4-same.mjs --old=<a worktree of the older game>`). An element put back with `?elements=old:` leaves out its two. Trying numbers: `TECHS_SET=tinder.tinder:.3,MORE.field:20/2`.
+- **Nothing of their own in the picture, flat or 3D:** Backdraft, Spring Tide, Lightspeed, Afterimage, Veterans, Long Watch. They show as strikes, speed and damage the picture has already.
+- **Check:** `scripts/galaxy4-techs.mjs` (rules, two seconds), `--part=techs` (rules and page); each has to be seen with its technology and must not be without it. `offers`: how often a build is offered its own. `fights`: Strength added.
+- **Fit of Strength:** done anew for the new technologies, scale kept; the test's systems come from games with them (`strength-systems.json.gz`). Right in 90.4% of fights, the bar is 89. `FIT_39` in `ladder-before.js` is the fit for `?techs=old`.
+
 ## Buildings and the capital (kickoff 77, 2027-01-01, rules number 39)
 In the game; waiting for a game by Brian and for his word on the Great buildings. Tables and opinions: KellyNToast1 `prototypes/2027-01-01-open-galaxy-buildings-and-capital/REPORT.md`; his words `DECISIONS.md`, the entries of that day.
 - **Switch:** `SAME.on` in `data.js`, `?works=old`, `WORKS=old`; a log's head then says `worksOld`. It puts back what buildings do and cost, the lost building of a replaced planet, the calling and its raises (with the button), and the Heart in year 58. `SITE`, `WORKS_WAS`, `per` and `CALL.cost` are only read then.

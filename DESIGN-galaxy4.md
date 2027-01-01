@@ -276,44 +276,68 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 - Strong ones appear after your third technology.
 - A choice can be left open; Science goes on piling up.
 - **The dividing line:** a technology makes something you do stronger; only legendary worlds break rules.
+- **Five for each element and each resource, the rest for everybody** (Brian, 2027-01-01). The newer ones pay for something you do or own (a world revealed, a birth, a fight won, a legendary world held) rather than adding one more share on top of everything: the game multiplies enough already.
 
 | Technology | Belongs to | When | What it does |
 |---|---|---|---|
 | **Kindling** | Fire | early | Your Burn is 50% stronger |
 | **Wildfire** | Fire | early | Fire planets strike 25% more often |
 | **Flashover** | Fire | strong | When an enemy planet goes dark, another 50% of its Burn passes on |
+| **Tinderbox** | Fire | early | Every enemy planet starts a fight with Burn worth 25% of its Health |
+| **Backdraft** | Fire | strong | When an enemy planet goes dark, all your Fire planets strike at once |
 | **Tempered Ice** | Ice | early | You put up twice as much Armour |
 | **Glacier Plates** | Ice | early | Every planet starts a fight with Armour worth 50% of its Health |
 | **Brittle Cold** | Ice | strong | Every third Ice hit shatters, not every fourth |
+| **Cold Snap** | Ice | early | The first hit of every Ice planet in a fight shatters |
+| **Shards** | Ice | strong | A shatter also hits the enemy planets beside its target, at 50% strength |
 | **Deep Wells** | Water | early | Your mending is 50% stronger |
 | **Undertow** | Water | early | Water planets strike 25% more often |
 | **Flood** | Water | strong | Planets you mend turn another 30% faster |
+| **Spring Tide** | Water | early | For the first 8 seconds of a fight all your planets turn as fast as if just mended |
+| **Second Wind** | Water | strong | The first time a planet of yours falls below 30% of its Health in a fight, it is mended by 30% |
 | **Great Lenses** | Light | early | Light planets strike 25% more often |
 | **Focus** | Light | early | Charged strikes hit 40% harder |
 | **First Light** | Light | strong | All your planets start a fight charged, and Light planets strike 40% harder |
+| **Overcharge** | Light | early | A planet holds one more Charge, and Light planets give two at a time |
+| **Lightspeed** | Light | strong | A planet with a Charge turns 35% faster |
 | **Resonance** | Shadow | early | Your Echoes hit 50% harder |
 | **Nightfall** | Shadow | early | Shadow planets strike 25% more often |
-| **Chorus** | Shadow | strong | Your Echoes come back, and hit the outermost enemy planet once more |
+| **Chorus** | Shadow | strong | Your Echoes bounce on to one more enemy planet |
+| **Afterimage** | Shadow | early | Shadow planets strike the moment a fight begins |
+| **Twin Strike** | Shadow | strong | Every strike of a Shadow planet is followed by a second one at 40% strength |
 | **Star Collectors** | Energy | early | You earn 25% more Energy |
 | **Bulk Orders** | Energy | early | Buildings cost 30% less |
 | **The Long Loan** | Energy | strong | A quarter of all the Energy you earn comes as Prestige as well |
+| **Prospectors** | Energy | early | Each world you reveal brings Energy, more every year |
+| **Patrons** | Energy | strong | Every building you buy brings Prestige worth 25% of its price |
 | **Irrigation** | Food | early | You earn 25% more Food |
 | **Settlers** | Food | early | Every world you take arrives with 4 more people |
 | **Metropolis** | Food | strong | A planet or capital with 10 people or more earns 20% more of everything, and such a planet strikes 20% harder |
+| **Census** | Food | early | Every person born on your planets or in your capital brings Science, more every year |
+| **Jubilee** | Food | strong | In year 10, 20, 30 and so on, each of your planets gains 2 people |
 | **Shared Archives** | Science | early | You earn 25% more Science |
 | **Survey Corps** | Science | early | Each world you reveal brings Science, more every year |
 | **Applied Theory** | Science | strong | You earn 1.5% more of everything for each technology you have |
+| **Field Tests** | Science | early | Winning a fight brings Science, more every year |
+| **Breakthrough** | Science | strong | Every fifth technology you learn is free |
 | **Famous Skies** | Prestige | early | You earn 25% more Prestige |
 | **Heralds** | Prestige | early | Winning a fight brings Prestige, more every year |
 | **Monuments** | Prestige | strong | Every Great building brings 6 Prestige a year |
+| **Wonders** | Prestige | early | Every legendary world you hold brings 15 Prestige a year |
+| **Pageants** | Prestige | strong | Every set bonus you hold brings 4 Prestige a year |
 | **Hardened Crust** | any system | early | All your planets have 30% more Health |
-| **Siege Craft** | any system | early | All your planets strike 25% harder |
+| **Siege Craft** | any system | early | All your planets strike 15% harder |
 | **Slingshot** | any system | strong | In a fight all your planets turn and strike 4% faster with every second |
 | **Ambush** | any system | strong | For the first 6 seconds of a fight you strike twice as often |
 | **Star Drive** | any system | early | Your system travels 40% faster |
 | **Shining Capital** | any system | early | Your capital earns 60% more of everything |
 | **Terraforming** | any system | strong | The traits of planets at home earn 100% more instead of 50% |
 | **Arcologies** | any system | strong | You earn 12% more of everything |
+| **Salvage** | any system | early | Beating raiders brings Energy, more every year |
+| **Comet Catchers** | any system | early | Comets give you twice as much |
+| **Veterans** | any system | strong | All your planets strike 3% harder for every fight you have won, up to 30% |
+| **Long Watch** | any system | strong | A planet you have held for 30 years earns 25% more and strikes 15% harder |
+| **Master Builders** | any system | strong | A Great building costs four times a building, not five times |
 
 ## 14. Prices
 
@@ -622,29 +646,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 24 games on 24 maps (numbers 1 to 24), rules number 33. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 16 games on 16 maps (numbers 1 to 16), rules number 41. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 22% (74) | 16% (43) | 33% (3, too few) | -0.06 | too few |
-| Energy | 60 | 25% (55) | 14% (56) | 22% (9, too few) | -0.15 | too few |
-| Food | 30 | 11% (61) | 28% (53) | 33% (6, too few) | +0.16 | too few |
-| Food | 60 | 13% (54) | 27% (48) | 22% (18, too few) | +0.12 | too few |
-| Science | 30 | 19% (69) | 19% (47) | 50% (4, too few) | +0.04 | too few |
-| Science | 60 | 19% (63) | 20% (51) | 33% (6, too few) | +0.05 | too few |
-| Prestige | 30 | 22% (102) | 12% (17, too few) | 0% (1, too few) | -0.01 | too few |
-| Prestige | 60 | 13% (62) | 29% (49) | 22% (9, too few) | +0.13 | too few |
+| Energy | 30 | 22% (49) | 18% (28, too few) | 0% (3, too few) | -0.07 | too few |
+| Energy | 60 | 22% (37) | 22% (37) | 0% (6, too few) | -0.06 | too few |
+| Food | 30 | 14% (43) | 26% (35) | 50% (2, too few) | +0.08 | too few |
+| Food | 60 | 16% (31) | 24% (37) | 17% (12, too few) | +0.02 | too few |
+| Science | 30 | 25% (44) | 11% (35) | 100% (1, too few) | -0.02 | too few |
+| Science | 60 | 24% (38) | 15% (39) | 33% (3, too few) | -0.09 | too few |
+| Prestige | 30 | 16% (62) | 33% (18, too few) | - (0) | +0.18 | too few |
+| Prestige | 60 | 11% (44) | 31% (29, too few) | 29% (7, too few) | +0.18 | too few |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 53 | 45 | too few | - | too few | too few |
-| Energy | 60 | 212 | 143 | too few | - | too few | too few |
-| Food | 30 | 78 | 57 | too few | - | too few | too few |
-| Food | 60 | 199 | 153 | too few | - | too few | too few |
-| Science | 30 | 66 | 66 | too few | - | too few | too few |
-| Science | 60 | 158 | 152 | too few | - | too few | too few |
-| Prestige | 30 | 35 | 34 | too few | - | too few | too few |
-| Prestige | 60 | 205 | 129 | too few | - | too few | too few |
+| Energy | 30 | 41 | 44 | too few | - | too few | too few |
+| Energy | 60 | 119 | 105 | too few | - | too few | too few |
+| Food | 30 | 63 | 53 | too few | - | too few | too few |
+| Food | 60 | 133 | 130 | too few | - | too few | too few |
+| Science | 30 | 58 | 58 | too few | - | too few | too few |
+| Science | 60 | 115 | 139 | too few | - | too few | too few |
+| Prestige | 30 | 50 | 33 | too few | - | too few | too few |
+| Prestige | 60 | 172 | 123 | too few | - | too few | too few |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -737,29 +761,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 
 #### What each resource is worth
 
-From 40 games on 40 maps (numbers 1 to 40), rules number 26. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 16 games on 16 maps (numbers 1 to 16), rules number 41. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 17% (124) | 24% (63) | 31% (13, too few) | +0.17 | too few |
-| Energy | 60 | 18% (85) | 20% (98) | 29% (17, too few) | +0.06 | too few |
-| Food | 30 | 16% (101) | 22% (88) | 45% (11, too few) | +0.12 | too few |
-| Food | 60 | 13% (83) | 22% (86) | 32% (31) | +0.17 | too few |
-| Science | 30 | 19% (118) | 18% (73) | 44% (9, too few) | +0.05 | too few |
-| Science | 60 | 23% (102) | 14% (79) | 32% (19, too few) | +0.02 | too few |
-| Prestige | 30 | 22% (173) | 8% (26, too few) | 0% (1, too few) | -0.20 | too few |
-| Prestige | 60 | 30% (107) | 10% (68) | 4% (25, too few) | -0.29 | too few |
+| Energy | 30 | 25% (48) | 11% (28, too few) | 25% (4, too few) | -0.13 | too few |
+| Energy | 60 | 26% (39) | 17% (36) | 0% (5, too few) | -0.18 | too few |
+| Food | 30 | 21% (38) | 21% (39) | 0% (3, too few) | -0.04 | too few |
+| Food | 60 | 26% (27, too few) | 15% (39) | 21% (14, too few) | -0.05 | too few |
+| Science | 30 | 13% (38) | 24% (41) | 100% (1, too few) | +0.22 | too few |
+| Science | 60 | 15% (33) | 23% (43) | 25% (4, too few) | +0.11 | too few |
+| Prestige | 30 | 20% (61) | 22% (18, too few) | 0% (1, too few) | +0.18 | too few |
+| Prestige | 60 | 10% (39) | 28% (36) | 40% (5, too few) | +0.27 | too few |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 69 | 61 | too few | - | too few | too few |
-| Energy | 60 | 239 | 288 | too few | - | too few | too few |
-| Food | 30 | 84 | 74 | too few | - | too few | too few |
-| Food | 60 | 330 | 254 | too few | - | too few | too few |
-| Science | 30 | 85 | 80 | too few | - | too few | too few |
-| Science | 60 | 287 | 280 | too few | - | too few | too few |
-| Prestige | 30 | 34 | 42 | too few | - | too few | too few |
-| Prestige | 60 | 247 | 333 | too few | - | too few | too few |
+| Energy | 30 | 38 | 46 | too few | - | too few | too few |
+| Energy | 60 | 149 | 123 | too few | - | too few | too few |
+| Food | 30 | 56 | 64 | too few | - | too few | too few |
+| Food | 60 | 224 | 162 | too few | - | too few | too few |
+| Science | 30 | 77 | 57 | too few | - | too few | too few |
+| Science | 60 | 164 | 155 | too few | - | too few | too few |
+| Prestige | 30 | 46 | 33 | too few | - | too few | too few |
+| Prestige | 60 | 239 | 133 | too few | - | too few | too few |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.

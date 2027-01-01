@@ -246,6 +246,7 @@ ${Object.values(CALLINGS).map((c) => row(`**${c.name}**`, c.res === 'strike' ? '
 - Strong ones appear after your third technology.
 - A choice can be left open; Science goes on piling up.
 - **The dividing line:** a technology makes something you do stronger; only legendary worlds break rules.
+- **Five for each element and each resource, the rest for everybody** (Brian, 2027-01-01). The newer ones pay for something you do or own (a world revealed, a birth, a fight won, a legendary world held) rather than adding one more share on top of everything: the game multiplies enough already.
 
 ${head('Technology', 'Belongs to', 'When', 'What it does')}
 ${[...Object.keys(KINDS), ...Object.keys(RES), null].map(tech).join('\n')}

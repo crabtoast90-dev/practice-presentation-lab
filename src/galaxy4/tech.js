@@ -1,5 +1,5 @@
 // The technologies: one of three at each mark of Science. tag: the trait it belongs to (an element or a resource), or null; the more of that trait you carry, the likelier it is offered. tier 2 ones appear later. Technologies make what you have stronger; only legendary worlds break a rule.
-import { FIRE, HITS, ICE, NEW, SHADOW, WATER } from './elements.js';
+import { FIRE, HITS, ICE, NEW, OLD, SHADOW, WATER } from './elements.js';
 import { EARN } from './data.js';
 export const TECHS = [
   { id: 'kindling', tag: 'heat', tier: 1, name: 'Kindling', line: 'Your Burn is 50% stronger', fx: { burn: .5 } }, { id: 'wildfire', tag: 'heat', tier: 1, name: 'Wildfire', line: 'Fire planets strike 25% more often', fx: { quick: ['heat', .25] } }, { id: 'flashover', tag: 'heat', tier: 2, name: 'Flashover', line: 'When an enemy planet goes dark, its Burn jumps to the next one, twice as strong', fx: { jump: 2 } },
@@ -24,3 +24,42 @@ if (NEW.shadow) { now('resonance', { line: `Your Echoes hit ${p(SHADOW.echo)} ha
 // What raises a resource raises everything you get of it (Brian, 2026-12-31, EARN in data.js); the words above are those of the game before.
 // Their numbers came down with it: 35, 20 and 2% until 2027-01-01 (Brian: "you can build your numbers").
 if (EARN.all) { for (const t of TECHS) if (t.fx.earn) t.fx.earn = [t.fx.earn[0], .25]; techBy.arcology.fx.all = .12; techBy.theory.fx.theory = .015; for (const t of TECHS) if (t.fx.earn) now(t.id, { line: `You earn ${p(t.fx.earn[1])} more ${t.fx.earn[0][0].toUpperCase()}${t.fx.earn[0].slice(1)}` }); now('arcology', { line: `You earn ${p(techBy.arcology.fx.all)} more of everything` }); now('theory', { line: `You earn ${+(techBy.theory.fx.theory * 100).toFixed(1)}% more of everything for each technology you have` }); now('bank', { line: 'A quarter of all the Energy you earn comes as Prestige as well' }); }
+
+// ---- The 23 of 2027-01-01 (Brian: "I really just want more of them"; DECISIONS.md, "More technologies"): five for each element and each resource.
+// ?techs=old on the page, TECHS=old before a script: the 35 before them, with Chorus and Siege Craft as they were. An element that is put back keeps only its old three; with all five put back none of the new ones is there.
+const old = (new URLSearchParams(globalThis.location?.search ?? '').get('techs') ?? globalThis.process?.env?.TECHS) === 'old' || OLD;
+export const MORE = { on: !old, patron: .25 /* Patrons: this share of a building's price comes back as Prestige */,
+  // what comes at once: so much, and more for each year of the game (then raised like all a system gets, get in game.js)
+  prospect: [8, .7], census: [3, .25], field: [15, 1.5], salvage: [30, 2.5],
+  jubilee: { every: 10, people: 2 }, free: 5 /* every so many-th technology costs nothing */, comets: 2,
+  low: .3 /* Second Wind: below this share of its Health */, watch: { years: 30, earn: .25, strike: .15 }, vets: .3 /* Veterans: at most */ };
+export const grows = (q, t) => Math.round(q[0] + q[1] * t);
+if (MORE.on) {
+  const add = (tag, tier, id, name, line, fx, war) => { if (tag in NEW && !NEW[tag]) return; const t = { id, tag, tier, ...(war ? { war: 1 } : {}), name, line, fx }; TECHS.push(t); techBy[id] = t; };
+  add('heat', 1, 'tinder', 'Tinderbox', `Every enemy planet starts a fight with Burn worth ${p(.25)} of its Health`, { tinder: .25 });
+  add('heat', 2, 'draft', 'Backdraft', 'When an enemy planet goes dark, all your Fire planets strike at once', { draft: 1 });
+  add('cold', 1, 'snap', 'Cold Snap', 'The first hit of every Ice planet in a fight shatters', { snap: 1 });
+  add('cold', 2, 'shards', 'Shards', `A shatter also hits the enemy planets beside its target, at ${p(.5)} strength`, { shard: .5 });
+  add('water', 1, 'tide', 'Spring Tide', 'For the first 8 seconds of a fight all your planets turn as fast as if just mended', { tide: 8 });
+  add('water', 2, 'wind', 'Second Wind', `The first time a planet of yours falls below ${p(MORE.low)} of its Health in a fight, it is mended by ${p(.3)}`, { wind: .3 });
+  add('light', 1, 'overcharge', 'Overcharge', 'A planet holds one more Charge, and Light planets give two at a time', { hold: 1, give: 1 });
+  add('light', 2, 'lightspeed', 'Lightspeed', `A planet with a Charge turns ${p(.35)} faster`, { rush: .35 });
+  add('shadow', 1, 'afterimage', 'Afterimage', 'Shadow planets strike the moment a fight begins', { after: 1 });
+  add('shadow', 2, 'twin', 'Twin Strike', `Every strike of a Shadow planet is followed by a second one at ${p(.4)} strength`, { twin: .4 });
+  add('energy', 1, 'prospectors', 'Prospectors', 'Each world you reveal brings Energy, more every year', { prospect: 1 });
+  add('energy', 2, 'patrons', 'Patrons', `Every building you buy brings Prestige worth ${p(MORE.patron)} of its price`, { patron: MORE.patron });
+  add('food', 1, 'census', 'Census', 'Every person born on your planets or in your capital brings Science, more every year', { census: 1 });
+  add('food', 2, 'jubilee', 'Jubilee', `In year 10, 20, 30 and so on, each of your planets gains ${MORE.jubilee.people} people`, { jubilee: 1 });
+  add('science', 1, 'field', 'Field Tests', 'Winning a fight brings Science, more every year', { field: 1 });
+  add('science', 2, 'breakthrough', 'Breakthrough', 'Every fifth technology you learn is free', { free: 1 });
+  add('prestige', 1, 'wonders', 'Wonders', 'Every legendary world you hold brings 15 Prestige a year', { wonder: 15 });
+  add('prestige', 2, 'pageants', 'Pageants', 'Every set bonus you hold brings 4 Prestige a year', { pageant: 4 });
+  add(null, 1, 'salvage', 'Salvage', 'Beating raiders brings Energy, more every year', { salvage: 1 });
+  add(null, 1, 'catchers', 'Comet Catchers', 'Comets give you twice as much', { comets: 1 });
+  add(null, 2, 'veterans', 'Veterans', `All your planets strike ${p(.03)} harder for every fight you have won, up to ${p(MORE.vets)}`, { vet: .03 }, 1);
+  add(null, 2, 'watch', 'Long Watch', `A planet you have held for ${MORE.watch.years} years earns ${p(MORE.watch.earn)} more and strikes ${p(MORE.watch.strike)} harder`, { watch: 1 });
+  add(null, 2, 'master', 'Master Builders', 'A Great building costs four times a building, not five times', { master: 1 });
+  now('guns', { line: 'All your planets strike 15% harder', fx: { strike: .15 } });
+  if (NEW.shadow) now('chorus', { line: 'Your Echoes bounce on to one more enemy planet', fx: { chorus: 1, far: 1 } }); // chorus alone: as it was, for the systems of the ladder (once in core.js)
+}
+for (const s of (globalThis.process?.env?.TECHS_SET ?? '').split(',').filter(Boolean)) { const [k, v] = s.split(':'), [id, f] = k.split('.'); if (id === 'MORE') MORE[f] = v.includes('/') ? v.split('/').map(Number) : +v; else techBy[id].fx[f] = +v; } // for tuning: TECHS_SET=tinder.tinder:.3,MORE.field:20/2
