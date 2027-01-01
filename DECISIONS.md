@@ -1862,6 +1862,41 @@ Brian, added to kickoff 68: "Remove the mechanic of Comets burning out, now that
 - Everything else stays: one every 1.7 years (Large 1.4), at most 7 at once (Large 9). So once 7 lie there no new one comes until one is caught. *(my call: no number touched)*
 - 14 maps of Standard, five equal computer players, before and after: comets caught a game by the first player 1.1 and 1.8 (chance alone moves that 0.8), by each rival 1.8 and 2.5 (0.4); comets that appear 48 and 18. Fights between systems 13.1 and 10.9 (1.3), perhaps fewer. Nothing else moved beyond chance. No balance run, by his order; `BALANCE-galaxy4.md` still shows the rules before.
 
+### A simple high score before the game ships (2026-12-31, in the design room)
+Brian: "Another thing we should add before the game ships, a simple high score. Players should be able to see what their high scores are all time and know when they've bested their previous high score."
+
+**What the game keeps today** *(Claude, read from the page's files)*: between games the browser keeps the game in progress, the settings, and the logs of finished games until they are saved. Nothing is kept of how earlier games ended, so there is no best score to beat and nothing to show.
+
+**On the list:** `SHIPPING.md` has it as an open item. **Not ordered yet.**
+
+**Named to him, for his own answers before it is built** *(no view of the design room's given)*: what the score is (final Prestige, or something that also counts the place); whether there is one list or one for each map and each strength of the rivals, since Prestige on Large against Calm and on Standard against Fierce are not the same feat; how many games it keeps and what stands beside each (date, place, map, rivals, the six planets); where he learns that he has beaten his best (on the end page only, or also during the last years); and that a list kept in the browser is lost when the browser's data is cleared and does not follow him to another device or from the web page to the phone's app.
+
+### Brian's second Large game of 2026-12-31 (Fierce, first): why Thetis out-hits the Heart, and Prestige that ran away (2026-12-31, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2026-12-31_Large_Fierce_1st_b.txt`, laptop): "Here's a game log of another win. I don't understand why Thetis was doing so much damage in this game. Even after I got Cynoshar and gave it a great arsenal, Thetis was still over doubling Cynoshar's damage. Please explain that to me. Also, this is a case of the new increases to prestige gain getting way out of hand later in the game. I think we already have changes to address this, but I want to get back to the old tuning where prestige swings and fights were more in the 3,000 to 5,000 range at the end of the game, instead of 70,000, 80,000."
+
+Everything below is Claude's. The game began on rules 26 and went on under rules 28 from year 42.5; each fight is rebuilt on its own number. Three of the four fights with rivals replay to the log's length, the last one 0.2 seconds short; the winner is right in all.
+
+- **How it ended:** Brian 293,511, The Vanth 58,273, The Ninefold 19,108, The Cael 18,444, The Orrery 12,846. He led from year 40 on.
+- **Thetis against Cynosure, damage as the page's table counts it:** 89,192 to 54,054 in year 68, 34,000 to 12,967 in year 75 (2.6 times), 111,281 to 70,211 in year 81. One strike of Cynosure is the stronger by about half (776 to 516 in year 75). Two things turn that round:
+  1. **Growth, 12%:** each strike of Thetis in a fight is 12% of the first one harder than the one before. Its 18th is three times its first. It starts again in every fight.
+  2. **Charge, from Cynosure itself:** Cynosure fights as Light too and charges the planets beside it at every strike. On the innermost ring it has one neighbour, Thetis, and strikes more often than Thetis does, so every strike of Thetis was charged (2.5 times as hard). Cynosure's neighbour is no Light planet, so Cynosure was charged once in a fight.
+  Year 75 with no Growth: Thetis 5,394, Cynosure 11,070. With no Charge: 7,226 and 11,174. With neither: 1,264 and 9,145. That fight is the widest because The Vanth's Armour swallowed the early strikes of both, and only late, grown ones came through.
+- **Both had a Great Arsenal,** so both hit every planet; that did not set them apart.
+- **The table leaves Burn out.** It is headed "Damage" and counts strikes alone. Measured against the Health the losers had, at least about half of what put them out in year 68 was Burn, nearly nine tenths in year 75, about seven tenths in year 81. The same at rules 30.
+- **Why wins paid so much:** the losers lost 2,647, 7,746 and 3,465; he got 26,943, 84,230 and 38,912, because everything that raises Prestige multiplied it 10 to 11 times: four Prestige planets 190%, Shining Capital 60%, Thetis 57 to 66%, Applied Theory 38 to 44%, Famous Skies 35%, Metropolis 20%, Arcologies 20%.
+- **Already changed by rules 29,** which this game did not have. The same three moments under the game at rules 30: 2,979, 8,715 and 3,897. The 8,715 comes from a rival with 36,247 Prestige, itself a sum of the old rule. Whole games measured for rules 29: the largest win of a game is 3,611 (Standard) and 4,141 (Large) in the middle game, 12,542 and 15,301 in the most extreme one.
+- **Targets:** leader of year 60 won; holder of the Heart won; strongest over second strongest 12.0 at most (year 64, over The Orrery), 2.9 at the end.
+- **No rival came for him;** he began all four fights, as in his two games before.
+
+### The probes show where they are going from the first moment (2026-12-31, in the design room)
+Brian, with a picture of year 0 on his phone: "When I start a game, I can't see where my probes are planning to go. We should show the normal indicators they have once they start moving right away"
+
+**What the game does today** *(Claude, `tick` in `game.js`, the Probes box in `main.js`, rules number 30)*: a probe that explores by itself chooses where to go only while the years are running. A new game opens in year 0 with the years waiting, so both probes sit beside the star without a way drawn, and the Probes box says "nothing in reach", its words for no probe being out.
+
+*(My calls in the order, his to change:)* the same holds whenever the years wait and a probe could go somewhere; the probes go where they would have gone, so whole games play out as before.
+
+**Order:** kickoff 69, `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/` in the studio repository. A sitting, about 30 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
