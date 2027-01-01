@@ -214,7 +214,7 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 | **Energy** | You earn 25% more Energy | Everything costs 15% less | Everything costs 35% less |
 | **Food** | You earn 25% more Food | Each person adds 8% to earnings, Strike and Health, not 6% | Each person adds 12% to earnings, Strike and Health |
 | **Science** | You earn 25% more Science | Choose from four technologies | Every technology you choose brings a second one from the same choice |
-| **Prestige** | You earn 25% more Prestige | You earn 60% more Prestige, not 25% | You earn 100% more Prestige, not 60% |
+| **Prestige** | You earn 25% more Prestige | You earn 60% more Prestige | You earn 100% more Prestige |
 
 **"You earn more"** (Brian, 2026-12-31: "simplify this to say you gain more of X and have it apply to things like comets and combat"). Whatever says so, a technology, the set of a resource or one of the two worlds that raise everything, raises all you get of that resource: what planets, buildings and the capital earn, comets, wrecks, camps, won fights and Prestige taken from a rival. These lines multiply each other, and each thing is raised once, by the lines of its own resource. The capital's own Shining Capital, Metropolis, being at home and the Foundry raise only the place they name. The Prestige that The Long Loan makes of Energy is raised by nothing more.
 

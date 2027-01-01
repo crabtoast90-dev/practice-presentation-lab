@@ -1915,6 +1915,13 @@ Brian: "Burn damage is currently not calculated in the end of combat damage repo
 
 **Order:** kickoff 70, `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/` in the studio repository. A sitting, about 1 hour, $0.
 
+**Built (2027-01-01, kickoff 70; rules number 32 stays, no fight comes out differently):**
+- Brian's way, as ordered: the Health the Burn really took, shared by the Burn each planet laid. Strikes, bounces and Burn of all planets together are what the enemy lost to your system.
+- Both things seen while reading were real and are put right: the last tick of Burn went to the innermost planet; what a planet took from Mirador counted as damage it dealt. *(my call)* The other half of that: what **your** Mirador throws back was counted for the enemy; it is Mirador's damage now, whichever of your planets was hit.
+- *(my call)* The Burn is the striped end of a planet's bar, with its number under it ("868 by Burn"). A planet without Burn looks as before. A planet's place in the list goes by the whole.
+- Measured beside it, not built: following every bit of Burn from who laid it to where it hurt (20 made-up and played fights, rules number 31). In most fights a planet's Damage differs by less than 10%; the widest gap was 28% (Brian's fight of year 84: Eldrane 17k his way, 13k followed), always with one much stronger Fire planet beside it. Brian's way favours Burn that was laid and had no time to hurt. *(Claude's opinion: keep his way.)*
+- The enemy's side is not in the report. *(Claude's opinion: leave it out.)*
+
 ### The Prestige set's lines lose ", not 25%" and ", not 60%" (2026-12-31, in the design room)
 Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% more Prestige, not 25%", "6 You earn 100% more Prestige, not 60%"): "We should remove the ", not 25/60%" portion here. Tell me if that was an intentional change from Kelly"
 
@@ -1923,6 +1930,8 @@ Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% mo
 **What the tail did:** the figures for four and six are the whole figure, in place of the one before, not added to it. Without the tail nothing on the panel says so.
 
 **Order:** a block for a running session, handed to Brian. The Prestige lines only; the Food line waits for his word.
+
+**Live 2027-01-01** (session of kickoff 70): "You earn 60% more Prestige", "You earn 100% more Prestige", on the panel, the help page and in `DESIGN-galaxy4.md`. No number changed, rules number 32 stays, no check read the lines. *(Claude's opinion: with four, the lines for two and four are both lit, so the panel alone no longer says that 60% replaces 25%.)*
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".

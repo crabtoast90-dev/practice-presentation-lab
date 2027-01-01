@@ -524,3 +524,10 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] The freeze made to happen, its cause found and put right.
 - [x] The game goes on when a picture of the map fails or is slow (`src/galaxy4/guard.js`, `main.js`).
 - [x] A check that zooms all the way out and in on laptop and phone (`--part=zoom`).
+
+## Open galaxy 4, Burn in the report after a fight (Brian's kickoff 70, 2026-12-31)
+
+- [x] Burn counted and shared by what each planet laid, inside its Damage, told apart on the bar.
+- [x] The last tick of Burn and blows thrown back by Mirador go to the right planet.
+- [x] A check that holds the planets' Damage against what the enemy lost (`--part=report`).
+- [x] The lines for four and six Prestige end after "more Prestige" (Brian's added note).
