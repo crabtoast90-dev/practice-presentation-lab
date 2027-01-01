@@ -239,7 +239,7 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | Building | On a common world | On a rare world | On a legendary world |
 |---|---|---|---|
 | **Foundry** | The trait of this planet earns 25% more | The trait of this planet earns 35% more | The trait of this planet earns 45% more |
-| **Great Foundry** | Its trait earns 40% more, and the traits of the planets beside it 20% more | Its trait earns 55% more, and the traits of the planets beside it 30% more | Its trait earns 75% more, and the traits of the planets beside it 40% more |
+| **Great Foundry** | Its trait earns 40% more, and the planets beside it earn 20% more from their traits | Its trait earns 55% more, and the planets beside it earn 30% more from their traits | Its trait earns 75% more, and the planets beside it earn 40% more from their traits |
 | **Gardens** | +4 Food a year | +5 Food a year | +7 Food a year |
 | **Great Gardens** | +10 Food a year | +14 Food a year | +19 Food a year |
 | **Observatory** | +5 Science a year | +6 Science a year | +8 Science a year |
