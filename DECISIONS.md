@@ -1784,6 +1784,13 @@ So he is right that exact places come far sooner, about twice as soon. The numbe
 
 **Order:** kickoff 64, `prototypes/2026-12-31-open-galaxy-fewer-early-clues/` in the studio repository. A sitting, about an hour, $0.
 
+### Zooming out freezes the game (2026-12-31)
+Brian, while playing (rules 26): "Critical bug. I left it on the final reveal screen where it reveals the legendary trait for Calypso for quite a while. Over 30 seconds. After I finish the reveal, I am trying to zoom out with the mouse wheel, and when it zooms out, it shows nothing and the game seems to be frozen. I've tried clicking play, refreshing, nothing happens. It's frozen. Refreshing does show the original camera view and map that I can see, but again, as soon as I zoom out, it is frozen. If I don't zoom out, I can continue playing, which I will now. When I have the log, I'll let you know." And: "It seems like this is just a bug with zoom out in general."
+
+**Tried in the design room** *(Claude; the current main on a machine without a graphics card, the wheel turned out fourteen to sixteen steps each time)*: a new game at year 12 on Standard; five Large maps at year 6 with every free world marked as found, Calypso among them; Large at year 38 and Standard at year 38 on a screen of 1920 by 1080 at one and a half and one and a quarter times scaling. The page went on answering every time, with no error and the whole map drawn. **It could not be made to happen here.** It hangs on his game, his screen or card, or something these tries did not reach.
+
+**Order** *(my call: a fault that stops play goes first)*: kickoff 65, `prototypes/2026-12-31-open-galaxy-zoom-out-freeze/` in the studio repository. It rebuilds his game from the log when he has it, puts the cause right, and makes the game go on answering whenever the map's picture fails.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
