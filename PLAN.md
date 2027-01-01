@@ -515,3 +515,4 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] The short and the long line, for all six worlds that carry it, and everywhere they are shown. No rule changes.
 - [x] On a planet of his: what the planets beside it really gain, in numbers, on both cards.
 - [x] The check fails for a line of this kind without its "of what", and for a number that the planet does not gain.
+- [x] "Strike 20% harder" in numbers on a planet of his too (Brian, 2027-01-01).
