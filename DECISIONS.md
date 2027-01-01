@@ -2318,7 +2318,7 @@ Every number here is *(my call)*, and so is every change to the draft. Fighting 
 | Long Watch | after three | A planet you have held for 30 years earns 25% more and strikes 15% harder | 28% of earnings, about 9% Strength |
 | Master Builders (off) | after three | A Great building costs four times a building, not five times | 20% off every Great building |
 
-**Also:** Siege Craft 15% (was 25), about 11% Strength. Chorus: "Your Echoes bounce on to one more enemy planet", 6, 5, 0%. With six Shadow an Echo already reaches everybody, so there Chorus now adds nothing (before, it sent the Echo back to the front planet and was worth something there). Brian chose the line; whether that is all right is his to say.
+**Also:** Siege Craft 15% (was 25), about 11% Strength. Chorus: "Your Echoes bounce on to one more enemy planet", 6, 5, 0%. With six Shadow an Echo already reaches everybody, so there Chorus now adds nothing (before, it sent the Echo back to the front planet and was worth something there). Brian chose the line; whether that is all right is his to say. For a strong Shadow system the old Chorus was worth a good deal more: The Cael in year 66 of one of his own games measured 6,430 with it and measures 3,942 now.
 
 **What changed from the draft, and why** *(my calls)*:
 - **Second Wind** was "the first time one would go dark, it is mended to 30%". That is nearly the rule of the legendary Phoenix worlds (the first planet lost comes back). Now it acts before a planet is lost, once for each planet.

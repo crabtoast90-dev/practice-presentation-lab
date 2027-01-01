@@ -8,7 +8,7 @@
 - **Switch:** `?techs=old`, or `TECHS=old` before a script: the 35 before, whole games as before (`TECHS=old node scripts/galaxy4-same.mjs --old=<a worktree of the older game>`). An element put back with `?elements=old:` leaves out its two. Trying numbers: `TECHS_SET=tinder.tinder:.3,MORE.field:20/2`.
 - **Nothing of their own in the picture, flat or 3D:** Backdraft, Spring Tide, Lightspeed, Afterimage, Veterans, Long Watch. They show as strikes, speed and damage the picture has already.
 - **Check:** `scripts/galaxy4-techs.mjs` (rules, two seconds), `--part=techs` (rules and page); each has to be seen with its technology and must not be without it. `offers`: how often a build is offered its own. `fights`: Strength added.
-- **Fit of Strength:** done anew for the new technologies, scale kept; the test's systems come from games with them (`strength-systems.json.gz`). Right in 89.3% of fights, the bar is 89.
+- **Fit of Strength:** done anew for the new technologies, scale kept; the test's systems come from games with them (`strength-systems.json.gz`). Right in 90% of fights, the bar is 89. Of Brian's seven fights, the one of year 66.3 now goes to The Cael, whose Strength with the new Chorus is measured at 3,942 and was 6,430.
 
 ## A yardstick for the rivals (kickoff 74, 2027-01-01, no change of rules)
 Measuring only; nothing in the game is different. Tables and opinion: `RIVALS-answers.md`, part 11; KellyNToast1 `prototypes/2027-01-01-open-galaxy-rivals-yardstick/REPORT.md`.
