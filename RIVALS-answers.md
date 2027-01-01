@@ -490,15 +490,15 @@ Switches `spend`, `press`, `away` (`TRIED` in `brain.js`; worked in `wits.js`; n
 
 | | The stand-in wins (19 of 60 without) | Won back / lost by it | Rivals with the rule win (even: 40%) | Time a step (5.4 ms without, about) |
 |---|---|---|---|---|
-| **spend**: from year 35 on, Energy beyond what it saves for and a year and a half of income goes into buildings that fight; never while anybody is after it | 24 | 9 / 4, chance 27% | SPENDROW | 5.4 |
+| **spend**: from year 35 on, Energy beyond what it saves for and a year and a half of income goes into buildings that fight; never while anybody is after it | 24 | 9 / 4, chance 27% | 39% of 80, ±5 (50% in the first 30, 32% in the next 50) | 5.4 |
 | **press**: from year 45 on the strongest rival goes for whoever leads in Prestige, if the forecast says it wins and the way is nine years at most | 32 | 19 / 6, chance 1% | 43% of 30, ±9 | 8.2, longest single step 0.84 s |
 | **away**: a stronger system is within five years, and it expects to lose: it leaves for a place it reaches a year or more before the other | 26 | 11 / 4, chance 12% | 47% of 30, ±9 | 5.2 |
 
-"Won back" are maps the stand-in lost without the rule and won with it. **The 19 of 60 is a low draw and makes every rule look kinder to the stand-in than it is:** with any small change a game goes another way, and all four changed sets came out higher, also the one where only the stand-in changed. Against those three other sets together (75 of 180, 42%) `press` with 53% still stands out, the other two do not.
+"Won back" are maps the stand-in lost without the rule and won with it. **The 19 of 60 is a low draw and makes every rule look kinder to the stand-in than it is:** with any small change a game goes another way, and all four changed sets came out higher, also the one where only the stand-in changed. Against those three other sets together (75 of 180, 42%) `press` with 53% is still the highest, though that alone could be chance (11%); the other two are the same as without.
 
 - **None of the three makes the game harder for a player like him.** That was the hope, and it is not there.
-- **`press` makes it easier, and dear.** An earlier set of 80 maps under rules number 37 said the same (37 wins before, 51 after), but one number of the rules on trial had overwritten a number of today's rivals then, so those games count only as a hint. With it rivals begin 5.5 instead of 4.1 fights a game after year 45, and the best of them is far weaker at year 80. *(My reading, not measured by itself:)* they wear each other down, and whoever leads when it is on is a rival more often than he is. And it costs half as much thinking again.
-- **`spend` does not lie idle less in the end.** Energy lying at year 60 falls by about a sixth; at year 80 it is as before, because by then there is nothing worth buying.
+- **`press` makes it easier, and dear.** An earlier set of 80 maps under rules number 37 said the same (37 wins before, 51 after), but one number of the rules on trial had overwritten a number of today's rivals then, so those games count only as a hint. With it rivals begin 5.5 instead of 4.1 fights a game after year 45, and the best of them is far weaker at year 80. The reason is in the same games: from year 45 on a rival leads in Prestige 86% of the time. So of the fights that `press` sends the strongest to, 97 went to a leading rival (59 without it) and 6 to the stand-in while it led (1 without it). They wear each other down. And it costs half as much thinking again.
+- **`spend` does not lie idle less in the end.** Energy lying at year 60 falls by about a sixth; at year 80 it is nearly as before, because by then there is nothing worth buying.
 - **`away` works as meant** (the stand-in gets fewer fights, 4.7 instead of 5.6 a game) **and does not matter**, because it wins as often without them.
 - **Nothing in them acts before year 35**, and `press` not before 45. `away` acts at any time, but only to avoid a fight.
 
@@ -507,6 +507,6 @@ The same stand-in, but before year 40 it goes for any rival it expects to beat. 
 
 ### What I would do *(Claude's opinion)*
 1. **Switch none of the three on now.**
-2. **Teach rivals to go for a legendary world early and to build on its element.** It is his own read, both halves are in the logs, and it is the one difference that is there by year 25, before everything else drifts apart. Standing before one they take it in 88% of cases; they do not save for it and do not go looking.
-3. **Then `spend`, started together with a better use for Energy late in the game** (from year 66 eleven years of income lie there, and the best purchase adds 7%).
-4. **Write `press` anew**: only against a leader who is not itself a rival's rival, or by choosing the first player when he leads. That is a taste call, because it makes rivals single him out.
+2. **Teach rivals to go for a legendary world early and to build on its element.** It is his own read, both halves are in the logs, and it is the one difference that is there by year 25, before everything else drifts apart. Standing before one they take it in 88% of cases, so the fault lies before that: in getting there, and with the Energy in hand.
+3. **If one of the three, then `spend` first:** it costs no time and breaks nothing, but by itself it wins nothing either. I would only do it together with a better use for Energy late in the game (from year 66 eleven years of income lie there, and the best purchase adds 7%).
+4. **Leave `press` as it is asked for, or make it a question of taste.** A rule that goes for whoever leads mostly hits other rivals. One that presses only the first player would make it harder for him, but then the rivals single him out. That is his call.

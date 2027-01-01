@@ -2081,6 +2081,18 @@ Brian: "I think we also should extract learnings from the 5000 games per night t
 
 **The trial** (104 games a map, rules number 37, too few for anything but the clearest lines), against systems that stood alike: winners took their first legendary world about 5 years earlier, began about one more fight, spent 3 to 4 years fewer near a system they would lose to, and took the Heart far more often. Fights before year 40 and fights against the leader made no difference, and neither did unspent Energy: all five hoard alike (about 30% of everything ever earned lies there in year 70). *(Claude's view:)* the night cannot show a fault that every rival shares; for that it takes the stand-in, his logs, or one rule changed on one rival.
 
+### A yardstick for the rivals (kickoff 74, 2027-01-01)
+Ordered above ("Making the rivals better" and "How he plays, for the stand-in"). Nothing about how rivals play has changed; rules number 38 stays. All tables: `RIVALS-answers.md`, part 11.
+
+- **The stand-in** wins 28 of 80 games against Fierce (35%; his target 40%, his own record 7 of 11). It follows his nine answers where they and the logs disagree. *(my call, as he ordered)*
+- **The places where his answers and his logs disagree** are told to him, not settled: how much Energy he holds back, fights before the Heart, where his Bastions stand.
+- **His own read holds:** first legendary world in year 16 for him, year 34 for a rival; four planets of its element at year 50 in half of his games, in 8% of theirs.
+- **Three rules for the rivals stay off** (`spend`, `press`, `away`): none makes it harder for the stand-in, and `press` makes it easier. My advice is to switch none on and to work on early legendary worlds first. His to decide.
+- **Going for rivals before year 40** shows no clear gain: 25 of 60 wins against 19, which can be chance.
+- A fourth rule I had begun (no fighting buildings while the player chases) was taken out again, because kickoff 76 put it into the game the same night. *(my call)*
+- **Thrown away and played again:** the first round of games, because a number of my rule `away` had overwritten one that today's rivals use. The proof that nothing changes with the switches off found it. *(my call)*
+- The night does not use the stand-in yet; it is there under the name `brian`.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

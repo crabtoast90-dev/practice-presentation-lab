@@ -42,7 +42,7 @@ function arm(G, i, s, keep) {
   if (!best || best.up < WITS.arm || !better(s, best)) return false; R.raze(G, i, best.r); if (!R.build(G, i, best.r, best.b)) return false; if (best.great) R.makeGreat(G, i, best.r); return true;
 }
 
-// Three rules on trial (kickoff 74, 2027-01-01), each a switch that is off in the game: no difficulty has them (TRIED in brain.js). How much each is worth stands in part 10 of RIVALS-answers.md.
+// Three rules on trial (kickoff 74, 2027-01-01), each a switch that is off in the game: no difficulty has them (TRIED in brain.js). How much each is worth stands in part 11 of RIVALS-answers.md.
 // spend: from WITS.spend.from on, Energy it has no use for (what lies there beyond what it saves for and WITS.spend.years of its earnings) goes into Strength at once: a building that only earns gives way to one that fights, as it does late in the game anyway. Never while anybody is after it: whoever sets off because he is stronger must find the Strength he saw, unless it changes by something he can see, like a world taken (Brian, 2027-01-01).
 const idle = (s, keep, inc) => s.energy - keep > inc * WITS.spend.years;
 // press: from WITS.press.from on the strongest of all rivals goes for whoever leads in Prestige (or comes next, if it leads itself), when it expects to win and is there in time. Before that year the rule does nothing, so that nobody gains from coming early.
