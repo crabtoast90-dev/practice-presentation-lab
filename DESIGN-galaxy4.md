@@ -628,29 +628,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 40 games on 40 maps (numbers 1 to 40), rules number 26. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 24 games on 24 maps (numbers 1 to 24), rules number 33. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 19% (114) | 22% (74) | 17% (12, too few) | +0.02 | too few |
-| Energy | 60 | 20% (90) | 19% (85) | 24% (25, too few) | 0.00 | too few |
-| Food | 30 | 16% (94) | 23% (96) | 30% (10, too few) | +0.15 | too few |
-| Food | 60 | 15% (71) | 20% (98) | 29% (31) | +0.10 | too few |
-| Science | 30 | 19% (120) | 21% (70) | 20% (10, too few) | 0.00 | too few |
-| Science | 60 | 16% (110) | 25% (79) | 18% (11, too few) | +0.08 | too few |
-| Prestige | 30 | 23% (165) | 6% (35) | - (0) | -0.18 | too few |
-| Prestige | 60 | 26% (116) | 15% (65) | 0% (19, too few) | -0.22 | too few |
+| Energy | 30 | 22% (74) | 16% (43) | 33% (3, too few) | -0.06 | too few |
+| Energy | 60 | 25% (55) | 14% (56) | 22% (9, too few) | -0.15 | too few |
+| Food | 30 | 11% (61) | 28% (53) | 33% (6, too few) | +0.16 | too few |
+| Food | 60 | 13% (54) | 27% (48) | 22% (18, too few) | +0.12 | too few |
+| Science | 30 | 19% (69) | 19% (47) | 50% (4, too few) | +0.04 | too few |
+| Science | 60 | 19% (63) | 20% (51) | 33% (6, too few) | +0.05 | too few |
+| Prestige | 30 | 22% (102) | 12% (17, too few) | 0% (1, too few) | -0.01 | too few |
+| Prestige | 60 | 13% (62) | 29% (49) | 22% (9, too few) | +0.13 | too few |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 68 | 66 | too few | - | too few | too few |
-| Energy | 60 | 276 | 276 | too few | - | too few | too few |
-| Food | 30 | 93 | 77 | too few | - | too few | too few |
-| Food | 60 | 344 | 299 | too few | - | too few | too few |
-| Science | 30 | 85 | 79 | too few | - | too few | too few |
-| Science | 60 | 305 | 239 | too few | - | too few | too few |
-| Prestige | 30 | 33 | 43 | too few | - | too few | too few |
-| Prestige | 60 | 164 | 324 | too few | - | too few | too few |
+| Energy | 30 | 53 | 45 | too few | - | too few | too few |
+| Energy | 60 | 212 | 143 | too few | - | too few | too few |
+| Food | 30 | 78 | 57 | too few | - | too few | too few |
+| Food | 60 | 199 | 153 | too few | - | too few | too few |
+| Science | 30 | 66 | 66 | too few | - | too few | too few |
+| Science | 60 | 158 | 152 | too few | - | too few | too few |
+| Prestige | 30 | 35 | 34 | too few | - | too few | too few |
+| Prestige | 60 | 205 | 129 | too few | - | too few | too few |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.

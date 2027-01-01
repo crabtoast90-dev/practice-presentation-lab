@@ -2770,7 +2770,7 @@ Whole games against Fierce, the same 29 maps of each size before and after, with
 
 The leader's share fell by 22 points over both sizes (58 games, chance about ±18): perhaps real, perhaps not; the night's run has to say. Strength fitted again: the higher one wins 89.8% of 9,540 fights (bar 89%). With both switches off, 3 whole games and 400 maps as before (617 comparisons).
 
-## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 34)
+## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 35)
 Brian, shown why Hollin's "+50% beside a Food planet" gave 29%: "I think we should change the rule. If Hollin says it gives 50% more for being beside a food planet, that should apply to all the bonuses Hollin is getting, not just the base 4 science. Let's update that rule and update the text to reflect it."
 
 - **The rule:** traits, home, neighbours, sets, buildings, callings, people and technologies multiply each other, for what a planet's trait earns, its Strike and its Health, and a trait with its set for Burn, Armour and Mending. Hollin at home beside Food with nine people: 4 x 1.5 x 1.5 x 1.48 = 13.3 Science, before 11.8.
