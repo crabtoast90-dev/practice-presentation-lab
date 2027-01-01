@@ -2095,6 +2095,14 @@ Ordered above ("Making the rivals better" and "How he plays, for the stand-in").
 - **Thrown away and played again:** the first round of games, because a number of my rule `away` had overwritten one that today's rivals use. The proof that nothing changes with the switches off found it. *(my call)*
 - The night does not use the stand-in yet; it is there under the name `brian`.
 
+### His answers to the yardstick (2027-01-01)
+Brian, dictated: "1. Yes, you may build the early legendary role. 2. Yes, let's have the stand enjoy the nightly games. 3. I don't want extra rules for the rivals to press specifically the player. It's fine to press the leader, but I don't want the player to be particularly targeted. No, we can hold off on technologies holding during a chase." *(Claude reads "role" as rule and "the stand enjoy" as the stand-in join.)*
+
+- **The early legendary rule** is built behind a switch that stays off, and measured; see `RIVALS-answers.md`, part 11.
+- **The stand-in plays in the night** from now on: 1,000 of the 5,000 games on each map, as the night was laid out for it.
+- **No rule singles out the player.** A rule that goes for whoever leads is allowed.
+- **Technologies** still come to a rival while the player chases it.
+
 ### Two rooms work on the game every night: a bug hunt and a polish room (2027-01-01, in the design room)
 Brian: "Another note for today, let's set up some automated polishing and refinement and bug catching sessions. For example, let's just have a room each night go over the UI, 3D combat, and see what it can improve, making sure to ask me for any major changes."
 
