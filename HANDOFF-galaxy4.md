@@ -1,10 +1,11 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
-## Rivals go after legendary worlds (kickoff 59, 2026-12-31, rules number 26)
+## Rivals find legendary worlds (kickoff 59, 2026-12-31, rules number 26; changed 2027-01-01, rules number 27)
+**Brian, 2027-01-01:** the player should hold more legendary worlds than a rival on average on most difficulties, on Fierce about as many. So the rule `claim` (a legendary world counted double) was taken out. Whoever changes the rivals measures it: `scripts/galaxy4-legends.mjs`, the line "The first player holds more than the average rival by"; numbers at the end of part 9.
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
-- **Where:** three switches, `NEWER` in `brain.js` (Tough and Fierce; Calm is untouched): `look` (probes fly into the dark: last argument of `scout` in `game.js`), `claim` (`keenOn` in `wits.js`), `mend` (a goal whose guards somebody else beat). Number `WITS.claim`. A fourth, saving longer for a legendary world, was tried and is not in the game.
+- **Where:** two switches, `NEWER` in `brain.js` (Tough and Fierce; Calm is untouched): `look` (probes fly into the dark: last argument of `scout` in `game.js`), `mend` (a goal whose guards somebody else beat). Two more were tried and are not in the game: counting a legendary world double, and saving longer for one.
 - **The rivals before:** `?rivals=before`, or `RIVALS=before` in front of a script. `RIVALS=before node scripts/galaxy4-same.mjs --old=<copy of rules 25>` finds no difference, both maps. A kept game goes on with the rivals it began with (`begin` in `main.js`).
-- **Measuring:** `scripts/galaxy4-legends.mjs`: whole games before and after, `--why --reasons` the table of reasons, `--duel=look+claim` two rivals with some of the rules against three without. About twelve games a minute on four cores.
+- **Measuring:** `scripts/galaxy4-legends.mjs`: whole games before and after, `--why --reasons` the table of reasons, `--foes=even` another difficulty, `--duel=look+mend` two rivals with some of the rules against three without. About twelve games a minute on four cores.
 - **Check:** `--part=minds`. The longest single thoughts are as long as before (99.9% under 40 ms, the longest about 100, two Large games in Node); all thinking together takes a quarter more.
 - **Failing on main before this session, not touched:** one line of `--part=cross` on the laptop (in Brian's game of 2026-12-28 no chase of more than eight years).
 

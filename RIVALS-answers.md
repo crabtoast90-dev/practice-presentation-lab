@@ -326,3 +326,20 @@ Brian: "Playing on Fierce, I feel like the computer is not contesting me enough 
 - The rivals take about one legendary world more here too.
 - Who wins says little in these 80 games: since "you earn more" the last fights decide a game. The strong first player wins 2 of 20 now, 4 of 20 before; the leader of year 60 wins 23%, before 25%.
 - Strength of a rival in year 50: 617, 459, 619, 572; before 620, 559, 599, 680. Lower in Large with the strong first player by more than chance, not in the 160 games above. The night's run will tell.
+
+**The double weighting taken out again** *(Brian, 2027-01-01; rules number 27)*: "Your rules changes generally seem good, except the legendary world counting is double for them. Let's remove that. [...] Getting legendaries is a fun part of the game, maybe the most fun part of the game. We still want the player to have more legendaries than rivals on average, at least in most difficulties. And fierce, it could be parity." In the game now: **look** and **mend**. What stands above about "the new rules" was measured with the double weighting still in.
+
+Legendary worlds held, **the first player and one rival on average** (48 games in each row, 24 for each map, half with the automatic and half with the strong first player, the same maps; in brackets how far chance can move the difference in year 50):
+
+| | Year 30 | Year 50 | Year 60 | Year 85 |
+|---|---|---|---|---|
+| Fierce, rivals before | 0.69 and 0.42 | 1.13 and 0.70 (0.26) | 1.25 and 0.92 | 1.73 and 1.35 |
+| Fierce, with the double weighting | 0.58 and 0.58 | 0.90 and 0.93 (0.29) | 1.06 and 1.08 | 1.52 and 1.71 |
+| **Fierce now** | 0.50 and 0.48 | **0.92 and 0.84** (0.27) | 1.08 and 0.98 | 1.71 and 1.57 |
+| Tough, rivals before | 0.67 and 0.32 | 1.19 and 0.67 (0.30) | 1.33 and 0.86 | 1.92 and 1.49 |
+| **Tough now** | 0.65 and 0.41 | **0.98 and 0.85** (0.24) | 1.19 and 0.99 | 1.67 and 1.53 |
+| Calm, unchanged (40 games) | 0.57 and 0.18 | 1.25 and 0.38 (0.30) | 1.48 and 0.56 | 1.85 and 1.04 |
+
+- **Fierce is at parity.** The four together hold 3.4 in year 50; before this day's work 2.8, with the double weighting 3.7.
+- **Tough leaves the first player a small lead**, in year 50 within chance, in year 30 beyond it. With the rivals before, the lead was 0.5. To widen it: leave `look` out on Tough (`wits` in `brain.js`), the numbers of the row above.
+- **A person gets more than these players.** In his last four games against the Fierce rivals before, Brian held two or three in year 45; the automatic ones about one in year 50.

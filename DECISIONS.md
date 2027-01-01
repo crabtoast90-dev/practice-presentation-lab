@@ -2405,3 +2405,10 @@ Brian: "Playing on Fierce, I feel like the computer is not contesting me enough 
 - The repair stays although it moves no number. *(my call)*
 - `?rivals=before` plays the rivals of the day before; a kept game goes on with the rivals it began with. *(my call)*
 - Fierce got harder with this, and its bonuses were left alone: that is Brian's to say. *(my call)*
+
+## Rivals no longer count a legendary world double (Brian, 2027-01-01, rules number 27)
+"Your rules changes generally seem good, except the legendary world counting is double for them. Let's remove that. I don't want this to be the case that now the rivals are over-prioritizing legendaries and the player can't get any of them. Getting legendaries is a fun part of the game, maybe the most fun part of the game. We still want the player to have more legendaries than rivals on average, at least in most difficulties. And fierce, it could be parity."
+- **His target for every later change to rivals:** the player holds more legendary worlds than a rival on average on most difficulties; on Fierce about as many.
+- **Done:** the double weighting is out on Tough and Fierce. Their probes still explore, and they still keep their goal when somebody else beats its guards.
+- **Where it stands in year 50** (48 automatic games each, first player and average rival): Fierce 0.92 and 0.84, Tough 0.98 and 0.85, Calm 1.25 and 0.38 (40 games). Tables: end of part 9 in `RIVALS-answers.md`.
+- Tough keeps the exploring probes too, although its lead is small: he had approved them, and a person finds more than these players. *(my call)*

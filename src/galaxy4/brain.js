@@ -10,7 +10,7 @@ import { ponder } from './wits.js';
 const LATE = 58; // from here on everybody would rather bring the leader down
 const NAMES = Object.keys(BUILD);
 // The rules of 2026-12-31, by which rivals go after legendary worlds. ?rivals=before (RIVALS=before in front of a script) plays the rivals of the day before, without them.
-export const NEWER = ['look', 'claim', 'mend'], ALL = ['commons', 'swap', 'early', 'heart', 'late', 'awake', 'cross', 'bill', ...NEWER];
+export const NEWER = ['look', 'mend'], ALL = ['commons', 'swap', 'early', 'heart', 'late', 'awake', 'cross', 'bill', ...NEWER];
 const BEFORE = (new URLSearchParams(globalThis.location?.search ?? '').get('rivals') ?? globalThis.process?.env?.RIVALS) === 'before';
 export const wits = (foes, before = BEFORE) => Object.fromEntries(ALL.filter((k) => (k !== 'late' || foes === 'fierce') && !(before && NEWER.includes(k))).map((k) => [k, true])); // the rules of a difficulty: fighting first late is what sets Fierce apart (Brian, 2026-12-26)
 // style: rules: Brian's rules of play, by name (wits.js); without them this file thinks. war: how much strength counts; mix: true takes whatever is best; kin: how much it prefers its own two traits; still: a stubborn way to order the rings.
