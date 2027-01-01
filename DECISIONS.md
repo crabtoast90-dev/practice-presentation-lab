@@ -2102,6 +2102,15 @@ Brian: "Another note for today, let's set up some automated polishing and refine
 
 **Named to him:** these merge to main with nobody awake, and main is the live site; each night costs some of his plan.
 
+### fal answered: the Muse Video 2 films may be used in the sold game (2027-01-01, in the design room)
+Brian, with the e-mail from fal Support of 2026-12-31: "Fal responded to our email about being able to use the clips for a paid product. 1 task down."
+
+**What it says, in sum** (the whole of it is summed up in `CREDITS.md`; a plain reading, not legal advice): the films made with Muse Video 2 can be used in the paid game, its trailer and its store pages; H3 Max Turbo and Nano Banana 3 Edit likewise; the agreement is with fal under its Terms of Service; no credit is asked for; the films carry an invisible mark that they are AI-made, which fal suggests leaving in place; the stores have their own rules on saying that a game holds AI content; fal claims no rights in the films and cannot promise that they can be protected by copyright.
+
+**Checked against the ledgers** *(Claude)*: fal vouches for the model's marking since 2026-12-22; all 73 calls to Muse Video 2 in `COSTS.md` were made from 2026-12-23 to 2026-12-26. So no film has to be made again.
+
+**Records:** the item in `SHIPPING.md` is ticked; two small ones follow from the answer and are listed there (what each store asks about AI content; the films' invisible mark in the copies the game plays). The rule that no new film is made with Muse Video 2 until the answer is in `CREDITS.md` has run out; which model makes new films is unchanged (Nano Banana 3 Edit and H3 Max Turbo) unless he says otherwise.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
