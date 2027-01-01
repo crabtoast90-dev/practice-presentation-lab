@@ -1,5 +1,5 @@
 // What Brian's lines for the legendary worlds (src/galaxy4/lines.js) are worth to a rival: whole games of five rivals, two of them with one set of rules on trial and three with another, all paid alike. Even is 40%. One line a game into a file, then tables.
-//   node scripts/galaxy4-legend-lines.mjs --duel=soon,lines/soon,round [--n=80] [--from=1] [--size=standard] [--w=4] [--keep=file.jsonl] [--pull=1:.2]      the rules before the slash against those behind it; nothing behind it: the rivals of today
+//   node scripts/galaxy4-legend-lines.mjs --duel=soon,lines/soon,round [--n=80] [--from=1] [--size=standard] [--w=4] [--keep=file.jsonl] [--pull=1:.2] [--works=off]      the rules before the slash against those behind it; nothing behind it: the rivals of today
 //   node scripts/galaxy4-legend-lines.mjs --deal=argent,hestia|all [--year=14] [--n=4] [--keep=file.jsonl]      each map twice: in that year all five are handed the same legendary world (on a map without it), and once all five play his line for it, once all five hold it and play as today: what each line by itself is worth
 //   node scripts/galaxy4-legend-lines.mjs --against=tried.jsonl,control.jsonl      the same maps and the same two seats in two such files, seat by seat: the control is a duel of the old rules with themselves. Much sharper than wins: the two seats of 24 maps won 25% with the same rules as everybody else
 //   node scripts/galaxy4-legend-lines.mjs --yard=today.jsonl,round.jsonl,lines.jsonl      games of galaxy4-yard.mjs (the stand-in against Fierce rivals; several files with + between): a column each
@@ -10,10 +10,10 @@ import { WITS } from '../src/galaxy4/data.js'; import { BUILDINGS, builds, kept,
 const arg = (k, d = null) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, list = (x) => (x ? x.split(',').filter(Boolean) : []), mean = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : NaN), log = (x) => Math.log10(Math.max(1, x));
 const PAIRS = [[0, 1], [2, 3], [4, 0], [1, 2], [3, 4], [0, 2], [1, 3], [2, 4], [3, 0], [4, 1]];
 export function duel({ seed, size = 'standard', a, b, deal = null, all = null }) { const pair = PAIRS[seed % 10], o = play(seed, { size, pair, deal, kinds: [0, 1, 2, 3, 4].map((i) => ({ rules: rulesOf('fierce', all ?? (pair.includes(i) ? a : b)) })) }); if (all) o.on = all.join(); return o; }
-if (!isMainThread && workerData?.legend) { if (workerData.pull != null) WITS.lines.pull = workerData.pull.split(':').map(Number); if (workerData.place != null) WITS.lines.place = +workerData.place; parentPort.on('message', (j) => parentPort.postMessage(duel(j))); parentPort.postMessage(null); }
-export async function games(jobs, { keep = null, w = 4, pull = null, place = null } = {}) {
+if (!isMainThread && workerData?.legend) { if (workerData.works === 'off') BUILDINGS.on = false; if (workerData.pull != null) WITS.lines.pull = workerData.pull.split(':').map(Number); if (workerData.place != null) WITS.lines.place = +workerData.place; parentPort.on('message', (j) => parentPort.postMessage(duel(j))); parentPort.postMessage(null); }
+export async function games(jobs, { keep = null, w = 4, pull = null, place = null, works = null } = {}) {
   const key = (o) => [o.size ?? 'standard', o.seed, o.deal?.[1] ?? '', o.on ?? o.all?.join() ?? ''].join(), had = keep && existsSync(keep) ? readFileSync(keep, 'utf8').trim().split('\n').filter(Boolean).map((x) => JSON.parse(x)) : [], want = new Set(jobs.map(key)), all = had.filter((o) => want.has(key(o))), done = new Set(all.map(key)), todo = jobs.filter((j) => !done.has(key(j))); let k = 0;
-  await Promise.all(Array.from({ length: Math.min(w, todo.length) }, () => new Promise((ok, no) => { const q = new Worker(fileURLToPath(import.meta.url), { workerData: { legend: true, pull, place } }); q.on('error', no); q.on('message', (o) => { if (o) { all.push(o); if (keep) appendFileSync(keep, JSON.stringify(o) + '\n'); } if (k < todo.length) q.postMessage(todo[k++]); else { q.terminate(); ok(); } }); }))); return all;
+  await Promise.all(Array.from({ length: Math.min(w, todo.length) }, () => new Promise((ok, no) => { const q = new Worker(fileURLToPath(import.meta.url), { workerData: { legend: true, pull, place, works } }); q.on('error', no); q.on('message', (o) => { if (o) { all.push(o); if (keep) appendFileSync(keep, JSON.stringify(o) + '\n'); } if (k < todo.length) q.postMessage(todo[k++]); else { q.terminate(); ok(); } }); }))); return all;
 }
 // The two with the rules on trial beside the three without, in the same games. The margins are of the difference, from game to game.
 export function table(all) {
@@ -52,7 +52,7 @@ export function lineRules() {
 }
 const read1 = (f) => readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((x) => JSON.parse(x));
 if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
-  const t0 = Date.now(), how = { keep: arg('keep'), w: +arg('w', 4), pull: arg('pull'), place: arg('place') }, from = +arg('from', 1), year = +arg('year', 14), n = +arg('n', arg('deal') ? 4 : 80);
+  const t0 = Date.now(), how = { keep: arg('keep'), w: +arg('w', 4), pull: arg('pull'), place: arg('place'), works: arg('works') }, from = +arg('from', 1), year = +arg('year', 14), n = +arg('n', arg('deal') ? 4 : 80);
   if (process.argv.includes('--check')) { const L = lineRules(); for (const [ok, t] of L) console.log(ok ? 'ok ' : 'NOT', t); process.exit(L.every((x) => x[0]) ? 0 : 1); }
   else if (arg('against')) { const [A, B] = arg('against').split(',').map((f) => f.split('+').flatMap(read1)), d = against(A, B); console.log(`${d.n} maps: the two win ${d.won[0]}, and ${d.won[1]} in the control; ${d.text}`); }
   else if (arg('yard')) console.log(yards(arg('yard').split(',').map((f) => f.split('+').flatMap(read1))));

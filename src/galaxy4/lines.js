@@ -6,6 +6,7 @@
 // ring: who goes where: carry (this world is one of the two innermost planets), wall (the toughest planet outermost), crown (rare and legendary planets anywhere but outermost), home (as many planets at home as can be).
 // works: how much rather it builds something somewhere (BUILDINGS below): carry, wall and crown as above, all, or the name of a building. call: the calling of its capital. fights: [from which year on, how many times as much a fight counts].
 import { read } from './core.js';
+import { SAME } from './data.js';
 import { byId, HEART } from './worlds.js';
 
 const ALL = { heat: [.12, .3, .33], cold: [.12, .3, .33], water: [.12, .3, .33], light: [.12, .3, .33], shadow: [.12, .3, .33], energy: [.12, .3, .3], food: [.12, .3, .3], science: [.12, .3, .3], prestige: [.12, .3, .33] };
@@ -37,8 +38,8 @@ export const LINES = {
 // What holds for all of them. six: what six of a resource adds over four counts in full until the first year and nothing from the second on ("$6 of economic resource can often be a trap. For late in the game."), but for the lines marked arms, where six Prestige planets are the fighting power or the point. power: from year 40 on a line adds nothing to a change that costs more than this share of Strength ("You need combat power").
 // other: with several legendary worlds the line whose sets are furthest along leads and the others count this share; lines without sets to speak of (built below `small`) never lead and always count in full, and so do everybody's rings and buildings. soon: how much a line counts before its world is there.
 export const ALWAYS = { six: [40, 60], power: [40, .85], other: .4, small: .5, soon: .6 };
-// Buildings, in his words: "any case where I talked about giving an arsenal, you should also consider having a planet with a relay, 1 slot outer of it to empower it further". Meant for the buildings of kickoff 77 (a Relay fires the next planet inward, a Great Bastion works on its own planet only); off: nobody builds by his lines but for the Food buildings beside Calypso, and the stand-in's Orpheon builds Arsenals and Relays as it did before. relay: how much rather it puts a Relay one planet outside a carry that has its Arsenal.
-export const BUILDINGS = { on: false, relay: 1.4 };
+// Buildings, in his words: "any case where I talked about giving an arsenal, you should also consider having a planet with a relay, 1 slot outer of it to empower it further". For the buildings of rules number 39 (a Relay sets off the next planet inward, a Great one also the next outward, a Great Bastion works on its own planet only); off (with the old buildings, ?works=old): nobody builds by his lines but for the Food buildings beside Calypso, and the stand-in's Orpheon builds Arsenals and Relays as it did before. relay: how much rather it puts a Relay one planet outside one that should have an Arsenal and has it.
+export const BUILDINGS = { on: SAME.on, relay: 1.4 };
 
 const RES = new Set(['energy', 'food', 'science', 'prestige']), top = (L) => Object.values(L).reduce((a, q) => a + q[2], 0);
 // How far along a set is: n planets of a kind, as the sets count them (with the Heart one counts as two, two as four, four as six).
@@ -75,6 +76,6 @@ export const kept = (P, id, gone) => (!gone || P.keep === 1 || (byId[id].rarity 
 // How much rather it would put this building on this ring.
 export function builds(P, s, r, b) {
   let m = 1; const I = read(s), on = I.on, x = I.at[r], carry = (q) => { const c = on.find((y) => y.p.id === q.id); return c && c.j < 2 ? c : null; };
-  for (const q of P.L) { const W = q.A.works; if (!W || !on.some((y) => y.p.id === q.id)) continue; if (W[b]) m *= W[b]; if (!BUILDINGS.on || !x || x.p.dark) continue; const last = x === on.at(-1); if (W.all) m *= W.all; if (W.carry) { const c = carry(q); if (c && b === 'arsenal' && c === x) m *= W.carry; if (c && b === 'relay' && x.j === c.j + 1 && c.p.b === 'arsenal') m *= BUILDINGS.relay; } if (W.wall && b === 'bastion' && last) m *= W.wall; if (W.crown && !last && b === 'arsenal') m *= W.crown; }
+  for (const q of P.L) { const W = q.A.works; if (!W || !on.some((y) => y.p.id === q.id)) continue; if (W[b]) m *= W[b]; if (!BUILDINGS.on || !x || x.p.dark) continue; const last = x === on.at(-1); if (W.all) m *= W.all; if (W.carry) { const c = carry(q); if (c && b === 'arsenal' && c === x) m *= W.carry; if (c && b === 'relay' && x.j === c.j + 1 && c.p.b === 'arsenal') m *= BUILDINGS.relay; } if (W.wall && b === 'bastion' && last) m *= W.wall; if (W.crown && !last) { if (b === 'arsenal') m *= W.crown; if (b === 'relay' && on[x.j - 1]?.p.b === 'arsenal') m *= BUILDINGS.relay; } }
   return m;
 }
