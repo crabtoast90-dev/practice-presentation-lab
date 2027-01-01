@@ -1922,6 +1922,8 @@ Brian: "Burn damage is currently not calculated in the end of combat damage repo
 - Measured beside it, not built: following every bit of Burn from who laid it to where it hurt (20 made-up and played fights, rules number 31). In most fights a planet's Damage differs by less than 10%; the widest gap was 28% (Brian's fight of year 84: Eldrane 17k his way, 13k followed), always with one much stronger Fire planet beside it. Brian's way favours Burn that was laid and had no time to hurt. *(Claude's opinion: keep his way.)*
 - The enemy's side is not in the report. *(Claude's opinion: leave it out.)*
 
+**Followed exactly instead of shared out (2027-01-01).** Brian: "Oh if you have a reliable way of tracing the exact burn damage let's use that instead of my method". Burn of several planets adds up on the planet it lies on (Brian: "It should"; it always did, no rule changed), and all of it hurts and fades alike. So each planet is credited with what the Burn it laid really took off, also after it has passed on. Strikes and Burn of all planets are still what the enemy lost. The sharing above is gone.
+
 ### The Prestige set's lines lose ", not 25%" and ", not 60%" (2026-12-31, in the design room)
 Brian, with a picture of the Prestige set's panel in year 49 ("4 You earn 60% more Prestige, not 25%", "6 You earn 100% more Prestige, not 60%"): "We should remove the ", not 25/60%" portion here. Tell me if that was an intentional change from Kelly"
 

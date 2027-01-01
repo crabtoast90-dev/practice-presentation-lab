@@ -12,9 +12,9 @@ Built and measured; waiting for a game by Brian. Tables, opinion and the numbers
 
 ## Burn in the report after a fight (kickoff 70, 2027-01-01, no change of rules)
 In the game. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-burn-in-the-fight-report/REPORT.md`.
-- **Counting:** `src/galaxy4/report.js` (`begin`, `add`, `result`, `close`); the page calls it from `begins`, `count`, `work`, `ends` in `main.js`. `core.js` writes into `sys.fire` (`laid` by ring, `took`) only while that is there; it is left out of kept games and logs (`DROP`).
+- **Counting:** `src/galaxy4/report.js` (`begin`, `add`, `result`, `close`); the page calls it from `begins`, `count`, `work`, `ends` in `main.js`. `core.js` follows every bit of Burn from the planet that laid it to where it hurt (`laid`, `burnt`, `passed`, into `sys.fire`: `on` what lies where and whose, `took` by ring) only while that is there; it is left out of kept games and logs (`DROP`).
 - **Mirror:** a blow thrown back carries `back`, the ring of the world with the rule (Mirador), not of the planet that was hit. The 3D stage still says that the planet that was hit throws it back.
-- **A new way to hurt** in `core.js` must either come as a hit of an act or go through `sys.fire.took`, or the check fails.
+- **A new way to hurt** in `core.js` must either come as a hit of an act or go through `burnt`, and whatever changes `p.burn` must say so to `laid` or `passed`, or the check fails.
 - **Check:** `scripts/galaxy4-report.mjs` (two seconds, prints old and new for 20 fights), `--part=report` (about a minute for both devices). What the enemy lost is measured from outside, by every fall of his Health.
 
 ## The probes show their way while the years wait (kickoff 69, 2027-01-01, no change of rules)
