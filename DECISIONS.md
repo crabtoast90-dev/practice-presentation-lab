@@ -2163,6 +2163,23 @@ And, on the order of work: "Let's hold off on doing kickoffs until we're done wi
 - **A Relay on the innermost ring does nothing;** a Great one there fires the planet outside it *(my reading of "inner and outer")*.
 - **Kickoff 77 was not started** and stays held.
 
+### What buildings cost: 80 Energy, each one bought makes the next 15% dearer, Great is three times; buildings move with a replaced planet (2027-01-01, in the design room)
+Brian asked first: "before we move on from buildings to capital, I need you to tell me the exact mechanisms of how building cost works. Now that we are going back to buildings are the same cost for every type, what is the cost? What raises it? What's the difference in cost between a default building and a great building?"
+
+**What he was told** *(Claude, `game.js` and `data.js` at rules number 38)*: a fixed price by the rarity of the world (80 and 290 Energy on a common one, 115 and 390 on a rare one, 160 and 540 on a legendary one; the Great price is paid on top of the building); nothing raises it since 2026-12-30; Bulk Orders takes 30% off and four or six Energy planets 15% or 35%, multiplied; one building a planet; taking one down is free and gives nothing back; a replaced planet takes its building with it; rivals pay what he pays. Before 2026-12-30: 48 and 115, each planet and building owned making the next 12% dearer.
+
+Brian, in full: "I want to bring back buildings, increasing the cost of subsequent buildings. But I do not want it to interact with planet purchases. Let's say every building purchased increases the price of subsequent buildings by 15% for now, compared to the old 12%. The starting price can be 80. And the price for a great building can always be 3 times the price of a normal building. Purchasing great buildings also counts as a building increasing cost by 15%. Let's also bring back buildings carrying over when a planet is replaced. And add a simple button. And the details are far down on the page, similar to hanging a moon, that lets you replace your current building with a different one. This is an advanced player option, does not need to be featured prominently, but it should be there. It seems like maybe we have it, since you said tearing one down is free and gives nothing back. A new one costs full price. If that's there, then great. Let's go with these rules for now."
+
+**Decided, "for now":**
+- **A building costs 80 Energy on every planet.** Every building bought makes the next 15% dearer; making one Great counts as a building bought. Planets bought do not raise it, and buildings do not raise the price of planets.
+- **Making a building Great costs three times what a building costs at that moment** *(my reading of "always")*.
+- **A replaced planet's building moves to the new planet,** Great or not. This takes back his ruling of 2026-12-30 ("It can be a sunk cost to give up a planet that you put a building on").
+- **Changing a building for another:** a plain button low on the planet's card. It is there already: "take it down", asked twice ("Really take it down? You get nothing back"), after which another can be built at the price of the moment.
+
+**What that comes to** *(Claude)*: six buildings one after the other cost 80, 92, 106, 122, 140 and 161 Energy, 701 together. Made Great after that: 555, 638, 734, 844, 971 and 1,117, 4,859 together; all twelve 5,560. Today six Great buildings cost 2,220 on common worlds, 3,030 on rare ones and 4,200 on legendary ones. Bulk Orders and the Energy set still take their share off *(unchanged; he did not speak of them)*.
+
+**Open, put to him:** whether a building taken down still counts among those bought. By his words ("every building purchased") it does *(my reading, and what the order will say unless he says otherwise)*: each change of mind then makes all later buildings 15% dearer for good. Before 2026-12-30 the price went by what a system owned, so a building taken down made the next cheaper again.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
