@@ -1762,6 +1762,28 @@ Thirteen worlds are Shadow and one other element: Bellona, Kharon (Fire); Orpheo
 
 **Order:** kickoff 63, `prototypes/2026-12-31-open-galaxy-shadow-hits-count/` in the studio repository. A sitting, about two hours, $0.
 
+### Clues give away a legendary world's exact place too fast since the 70% rule (2026-12-31, in the design room)
+Brian: "With the new rule that you can't get hints for legendaries that are too far away, we're now revealing the exact location of legendaries far too fast. We need to reduce the number of hints. In the early game."
+
+**What the game does** *(Claude, `clue` and the beacons in `game.js`, rules number 26)*: three clues about one legendary world give its exact place. A clue comes by itself three times in a game (between years 2 and 4, 14 and 18, 28 and 33), each about a world not yet spoken of, and one from every beacon his probes or system reach. Since the 70% rule a beacon speaks of the world nearest his home that still has a clue open; before it, a beacon spoke first of a world of its own, dealt round the map.
+
+**Counted** (the first 34 years of seven games on each map, automatic players, the same maps with the rule and without it):
+
+| | Standard, today | Standard, before | Large, today | Large, before |
+|---|---|---|---|---|
+| beacons read by year 10 / 20 / 30 | 3.1 / 5.6 / 8.6 | 3.0 / 6.1 / 8.6 | 3.7 / 7.3 / 10.4 | 3.6 / 6.9 / 9.7 |
+| clues by year 10 / 20 / 30 | 3.9 / 5.7 / 6.0 | 4.0 / 6.4 / 7.1 | 4.7 / 7.4 / 8.1 | 4.6 / 7.1 / 8.1 |
+| exact places given by year 10 / 20 / 30 | 0.6 / 1.4 / 1.4 | 0.1 / 1.1 / 1.7 | 1.1 / 2.1 / 2.6 | 0.4 / 1.4 / 2.1 |
+| year of the first exact place, middle game (earliest) | 6.8 (4.5) | 13.2 (4.5) | 7.4 (3.1) | 10.1 (3.1) |
+
+So he is right that exact places come far sooner, about twice as soon. The number of clues has not risen: the same clues now pile up on one world. A map has 15 beacons on Standard and 20 on Large; 2.7 and 5.9 rumoured worlds lie within the 70%.
+
+**His call:** fewer clues in the early game.
+
+*(My calls in the order, his to change:)* the aim is the pace from before the rule, the first exact place about year 12 and rarely before year 8; how the early clues are made fewer is the session's to choose; it also measures the other way, the same clues spread over the worlds within reach, gives its opinion, and builds his.
+
+**Order:** kickoff 64, `prototypes/2026-12-31-open-galaxy-fewer-early-clues/` in the studio repository. A sitting, about an hour, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
