@@ -1897,6 +1897,13 @@ Brian, with a picture of year 0 on his phone: "When I start a game, I can't see 
 
 **Order:** kickoff 69, `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/` in the studio repository. A sitting, about 30 minutes, $0.
 
+**Built (2027-01-01, no rule changed):** year 0 shows both dotted ways, and the Probes box says "both exploring". *(My calls:)*
+- The probes get no order while the years wait. The page asks the game's own rule where each would go and draws the answer, so it follows at once if something you do in the pause changes it, and no game plays out differently.
+- The arrowhead of a resting probe points the way it will fly.
+- The card of the place says "One flies here as soon as the years run."
+- "Nothing in reach" stands there only when a probe at rest has nowhere to go; the same with the years running.
+- In whole games the probes rest with somewhere to go only in year 0: after every later arrival they choose again in the same instant. The other two cases are shown and checked all the same.
+
 ### Burn counts in the report after a fight (2026-12-31, in the design room)
 Brian: "Burn damage is currently not calculated in the end of combat damage report at all. Let's address that. I know accurately assessing burn damage is difficult because it depends on how many stacks they already had. I think we can simply calculate the total burn damage dealt by your system and then what percentage of the raw burn was added by each planet, and credit them with the corresponding percentage of the total burn damage"
 

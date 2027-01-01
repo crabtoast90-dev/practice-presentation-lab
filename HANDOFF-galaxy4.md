@@ -1,5 +1,11 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## The probes show their way while the years wait (kickoff 69, 2027-01-01, no change of rules)
+In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-probes-show-their-way-at-the-start/REPORT.md`.
+- **Where:** `heading(G)` in `src/galaxy4/probes.js` calls the rules' own `scout` on copies of the resting probes and hands back those with somewhere to go (`path`, `to`). It never writes into the game, and the log does not hear of it. A change to `scout` is followed by itself.
+- **Used by:** `model()` in `main.js` (`next`), drawn in `view.js` with the same `trail` as a probe on its way, and the turn of the arrowhead; the Probes box in `hud`; the card of a place in `nodeCard`.
+- **Check:** `scripts/galaxy4-heading.mjs`, in `--part=probes`: whole games (what was shown against where they flew, and the game unchanged by the question), and on the page year 0, at rest after an arrival, a kept game opened again, nothing left to look at.
+
 ## A button for the capital, and comets that stay (kickoff 68, 2027-01-01, rules number 30)
 In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-capital-button/REPORT.md`.
 - **The button:** `raiseButton` in `main.js`, called with Technologies from `hud`, so it hides whenever Technologies does. There while `me.call && canCall()`. `#raise` beside Technologies from 1,440 wide, above it on narrower laptops; `#raise2` in the dock on upright phones, where Technologies shrinks to sign and number, so the dock stays as high as it was. Press: the capital's card, the years halt as with the Capital box. The glow of the first time: `stats.raiseSeen`, class `first`.
