@@ -2107,7 +2107,7 @@ Brian, dictated: "1. Yes, you may build the early legendary role. 2. Yes, let's 
 - **Cause:** the freeze after a shatter. Every planet a strike of Ice hits counts, with Brittle Cold every third hit shatters and freezes, and strikes of Ice and Shadow hit many planets at once. Hibernia, Nivane, Orpheon and the Heart together keep the whole enemy frozen. In a trial fight against copies up to ten million times as strong it does not strike once, so no opponent is too strong and the number has no real end: 6 with 26 zeros. With the freeze off the same system has 570,000.
 - **How rare:** 1 of 800 systems of 32 whole games stood above ten million. Of 440 automatic games (some under rules on trial) 10 had one above thirty million, three times a rival's.
 - **Changed *(my call)*, no rule and no result:** measuring such a system takes 0.4 to 0.5 seconds instead of 1.7 to 2.1, because its steps grow after 30 trial fights in a row that all go the same way (`LEAP` in `strength.js`). 800 of 800 systems keep their number exactly, 155 comparisons of fights and whole games are the same, the rules stay number 38. On a page slowed to a quarter, where the rules ask at once (the gate of the Heart, the draw for it), the pause goes from 9.5 to 1.9 seconds.
-- **Open, his call:** the cure. A planet that thaws cannot be frozen again for a moment. Tried in a copy, on the same 800 systems:
+- **The cure, his call** (2027-01-01: "Yes you can implement this rule"): a quarter of a second, in the game since rules number 39 (`ICE.rest` in `elements.js`; `?thaw=old` plays the rule before, and with it 155 comparisons of fights and whole games are the same as at number 38). A shatter on a planet that is still safe hits as hard as ever and only does not freeze. Said in the word Shatter. What was tried: A planet that thaws cannot be frozen again for a moment. Tried in a copy, on the same 800 systems:
 
 | | This system | Systems with four or more Ice, the middle one | Changed by more than 5%, of those with one to three Ice |
 |---|---|---|---|
@@ -2117,7 +2117,8 @@ Brian, dictated: "1. Yes, you may build the early legendary role. 2. Yes, let's 
 | Until it has struck once | 680,000 | 14% weaker | 34% |
 
 Systems without Ice do not change at all. My advice is the quarter of a second. Ice wins about as often as the other elements today (20% where 20% is even), so it will win a little less.
-- The board prints such a number in full ("5.9941717299467504e+23k"). That goes away with the cure.
+- The board prints such a number in full ("5.9941717299467504e+23k"). That went away with the cure.
+- **The early legendary rule:** "Yes after tonight." It goes on for Fierce once the night of 2027-01-02 has been played with today's rivals under rules number 39, so that there is something to hold it against.
 
 ### Two rooms work on the game every night: a bug hunt and a polish room (2027-01-01, in the design room)
 Brian: "Another note for today, let's set up some automated polishing and refinement and bug catching sessions. For example, let's just have a room each night go over the UI, 3D combat, and see what it can improve, making sure to ask me for any major changes."
