@@ -1988,6 +1988,15 @@ Brian: "I'm noticing in mobile my game is lagging a bit on the map, and there ar
 
 **Order:** kickoff 72, `prototypes/2026-12-31-open-galaxy-map-lag-on-phones/` in the studio repository: where a second of late play goes on a slowed phone, mending what leaves whole games as they are, a table of what would change the course of a game (fewer raiders first), the debug panel's report split into rivals, rules and picture, and a limit in the check. A sitting, about 2.5 hours, $0.
 
+### The end page's Finds show what each world earned most of (2026-12-31, in the design room)
+Brian, with a picture of the Finds chapter (Eldrane 437, Cynosure 1.2k and Skerry 262 Prestige; Orpheon, Morrow and Silvane without a number): "We should show the greatest amount of any resource earned per planet in this screen, not just prestige"
+
+**What the game does today** *(Claude, `mark` in `main.js`, `finds` in `end.js`, rules number 37)*: once a year the page adds up the Prestige each planet and the capital earned, and nothing else a planet earns. The chapter shows up to six worlds, legendary first, and a number only beside those among the six biggest earners of Prestige.
+
+*(My calls in the order, his to change:)* the line of where the Prestige came from stays about Prestige, the score; a game begun before the change shows what was counted and never a wrong number; the totals are held against what the rules gave on two of his logged games.
+
+**Order:** kickoff 73, `prototypes/2026-12-31-open-galaxy-finds-show-every-resource/` in the studio repository. A sitting, about 45 minutes, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
