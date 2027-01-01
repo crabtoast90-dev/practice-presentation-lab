@@ -6,6 +6,7 @@ import { live, paper, planet, read, trial } from './core.js';
 import { guess, latelyRun, might } from './strength.js';
 import { whole } from './pace.js';
 import * as R from './game.js';
+import { grows, MORE } from './tech.js';
 import { ponder } from './wits.js';
 
 const LATE = 58; // from here on everybody would rather bring the leader down
@@ -22,7 +23,7 @@ export const want = (G, st) => { const k = G.t / TIME.years, w = {}; for (const 
 export function value(sys, w) { const T = read(sys).tot; return T.energy * w.energy + T.food * w.food + T.science * w.science + T.prestige * w.prestige + 4 * Math.pow(weigh(sys), .62) * w.might; }
 // Strength of what a rival has not got yet (another world, order, building or technology). Hundreds of these come up in one thought, far too many to fight out, so it takes the guess, corrected by how far the guess is off for the system it has now (gauge: measured every second year, lately in strength.js). Before it gives up a world for Strength, a trial fight against its old self still has to say yes (better in wits.js).
 export const weigh = (sys) => guess(sys) * (sys.gauge ?? 1);
-export const as = (s, rings, more = {}) => ({ side: s.side, lean: true, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, gauge: s.gauge, ...more });
+export const as = (s, rings, more = {}) => ({ side: s.side, lean: true, dirty: true, rings, hub: s.hub, tech: s.tech, call: s.call, year: s.year, gauge: s.gauge, ...(s.won && s.tech.includes('veterans') ? { wins: s.won } : {}), ...more });
 export const SUITS = { energy: 'market', food: 'granary', science: 'academy', prestige: 'court' };
 export function bestCall(s, w, luck = 1) { if (s.build && luck < .45) return SUITS[s.build.res]; if (s.build && luck < .7) return w.might > .6 ? 'arms' : 'shield';  let best = null; for (const k of Object.keys(CALLINGS)) { const v = value(as(s, s.rings, { call: { k, lv: 2 } }), w); if (!best || v > best.v) best = { v, k }; } return best.k; } // judged by its second level, because it is for good
 const liking = (st, b, id) => { if (st.mix || !b) return 1; const w = byId[id]; return (w.kinds.includes(b.el) ? st.kin : 1 / Math.sqrt(st.kin)) * (w.res.includes(b.res) ? st.kin : 1 / Math.sqrt(st.kin)); };
@@ -38,7 +39,10 @@ export function gainOf(G, s, id, w, st) { // what taking a world would add, and 
   const base = value(s, w); let best = null; const full = !R.free(s);
   for (let r = 0; r < 6; r++) { const there = s.rings[r]; if (!full && there) continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const v = value(as(s, m), w) - base; if (!best || v > best.v) best = { v, at: r, swap: full }; } if (!best) return { v: 0 }; best.v *= liking(st, s.build, id); return best;
 }
-export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: NEW.heat ? .04 : .1, theory: .04 }[id] ?? 0) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
+// What a technology will bring that shows in nothing yet, for a rival choosing one. Often: how many times a year it comes about from year 15 on, counted in eight games of 2027-01-01 (worlds revealed, people born, fights won, raiders beaten); so much a year is weighed like any income. FUTURE: a flat taste for the others, as for the technologies before them.
+const OFTEN = { prospectors: ['prospect', 'energy', .6], census: ['census', 'science', 1.45], field: ['field', 'science', .12], salvage: ['salvage', 'energy', .085] }, FUTURE = { jubilee: .07, breakthrough: .05, catchers: .04, veterans: .03, watch: .03, wonders: .03, pageants: .02 };
+const later = (s, w, id, base) => { const q = OFTEN[id]; return q ? q[2] * grows(MORE[q[0]], (s.year ?? 0) + 8) * R.lift(s, q[1]) * w[q[1]] / base : 0; };
+export function bestTech(s, w, kind) { let best = null; const base = value(s, w), I = read(s); for (const id of s.offer) { const T = R.techBy[id], v = (value(as(s, s.rings, { tech: [...s.tech, id] }), w) - base) / base + ({ survey: .05, settlers: .06, bulk: .07, heralds: .06, drive: .05, flashover: NEW.heat ? .04 : .1, theory: .04, ...FUTURE }[id] ?? 0) + later(s, w, id, base) + (T.tag ? I.n[T.tag] * .015 : 0); if (!best || v > best.v) best = { v, id }; } void kind; return best.id; }
 // By Brian's rules a thought is spread over a few steps of the clock, one trial fight or so in each, so that the picture never waits for it (st.whole: in one go). A fight in between ends it: nothing it was weighing up is true any more.
 const open = new WeakMap(); export const trials = { n: 0 };
 export const think = (G, B) => whole(thinkRun(G, B));
@@ -78,7 +82,7 @@ function mull(G, B) {
   if (!opts.length) return; const o = opts.sort((a, b2) => b2.v - a.v)[0]; if (o.hunt != null) { if (R.hunt(G, i, o.hunt)) { B.huntTill = G.t + 9; B.goal = null; } } else { B.goal = { id: o.x.id, ...(o.comet ? { comet: true } : {}) }; R.send(G, i, o.x.id); }
 }
 // A comet, for a system that gets there. What it brings comes at once, so it counts like that much a year for one year in WITS.comet, on the scale of a world: gain a year, less for the years on the way. eager: only for trying other numbers against each other (scripts/galaxy4-probes.mjs --eager).
-export function comet(G, s, x, w) { if (!x.comet || COMET.probes) return null; const y = R.years(G, s, x.id); if (y == null || (COMET.life && y > x.comet.till - G.t - .1) || G.t + y > TIME.years - .5) return null; return { x, y, comet: true, v: R.cometGives(x.comet.res, G.t + y) * R.lift(s, x.comet.res) * w[x.comet.res] / (s.eager ?? WITS.comet) * 9 / (4 + y) }; }
+export function comet(G, s, x, w) { if (!x.comet || COMET.probes) return null; const y = R.years(G, s, x.id); if (y == null || (COMET.life && y > x.comet.till - G.t - .1) || G.t + y > TIME.years - .5) return null; return { x, y, comet: true, v: R.cometFor(s, x.comet.res, G.t + y) * R.lift(s, x.comet.res) * w[x.comet.res] / (s.eager ?? WITS.comet) * 9 / (4 + y) }; }
 export const gone = (G, goal) => !!goal.comet && !G.nodes[goal.id].comet; // the comet it was flying for: somebody caught it
 // Strong raiders: a legendary world lies behind them, and nobody knows which. So it counts what such a world is worth on the average, less the longer the way or the saving for it takes. away: for a rival that is not leading a place near the leader counts for less (Brian, 2026-12-30: "the people who aren't winning can go to different areas than the person who is winning").
 export const SOME = WORLDS.find((w) => w.rarity === 'legendary' && w.id !== HEART).id; // any of them, for the price

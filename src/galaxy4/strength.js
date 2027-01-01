@@ -3,9 +3,10 @@
 // might(sys) measures, about eighteen trial fights, and remembers. guess(sys) is the sum on paper, corrected by what measuring taught it (FIT): for weighing up what somebody might do, hundreds of times in a thought.
 import { copy, live, paper, planet, read, trial, worldOf } from './core.js';
 import { whole } from './pace.js';
+import { MORE } from './tech.js';
 import { FIT as FIT_29, LADDER, RUNG, SCALE as SCALE_29 } from './ladder.js';
-import { FIT_ONE, SCALE_ONE, FIT_ONCE, FIT_28, FIT_WAS, SCALE_ONCE, SCALE_28, SCALE_WAS } from './ladder-before.js'; import { HITS, LIGHT, NEW, OLD, WATER } from './elements.js';
-const WET = NEW.water && (WATER.all || WATER.part), FIT_NOW = !WET ? FIT_28 : !HITS ? FIT_ONCE : LIGHT.hold > 1 ? FIT_29 : FIT_ONE, SCALE_NOW = !WET ? SCALE_28 : !HITS ? SCALE_ONCE : LIGHT.hold > 1 ? SCALE_29 : SCALE_ONE; // Water as it was at rules number 28: fitted as it was then
+import { FIT_38, FIT_ONE, SCALE_ONE, FIT_ONCE, FIT_28, FIT_WAS, SCALE_ONCE, SCALE_28, SCALE_WAS } from './ladder-before.js'; import { HITS, LIGHT, NEW, OLD, WATER } from './elements.js';
+const WET = NEW.water && (WATER.all || WATER.part), FIT_NOW = !WET ? FIT_28 : !HITS ? FIT_ONCE : LIGHT.hold > 1 ? (MORE.on ? FIT_29 : FIT_38) : FIT_ONE, SCALE_NOW = !WET ? SCALE_28 : !HITS ? SCALE_ONCE : LIGHT.hold > 1 ? SCALE_29 : SCALE_ONE; // Water as it was at rules number 28: fitted as it was then
 
 // With all five elements put back, the scale and the corrections of that time; with only some of them, the corrections that belong to those.
 const SCALE = OLD ? SCALE_WAS : SCALE_NOW, OF = { heat: /^heat|jump|burn|nofade|steam/, cold: /^cold|armour|ram/, water: /^water|mend|flood/, shadow: /^shadow|echo|chorus|deep|eclipse/, light: /^light|tech charge|tech dawn|rule chain/ };
@@ -18,8 +19,8 @@ function rung(j, n) { let s = steps[j].get(n); if (!s) { const k = +Math.exp(n *
 // Everything about a system that its Strength depends on, as one line of text. Years only count, in whole ones, for the one rule that grows with them.
 const ageOf = (sys, p) => Math.min(60, Math.max(0, Math.floor((sys.year ?? 0) - p.took + 1e-6)));
 export function keyOf(sys) {
-  const L = live(sys), on = L.filter((x) => !x.p.dark), old = on.some((x) => worldOf(x.p).rules.includes('winters')), won = on.some((x) => worldOf(x.p).rules.includes('trophy'));
-  return `${L.map(({ p, r }) => `${r}${p.id}${p.b ?? ''}${p.great ? '!' : ''}${p.moon ?? ''}${p.dark ? '*' : p.pop}${old ? '@' + ageOf(sys, p) : ''}${p.w ? `~${p.w.war.pow}~${p.w.hull}` : ''}`).join()}|${(sys.tech ?? []).join()}|${sys.call ? `${sys.call.k}${sys.call.lv}x${sys.hub?.pop}` : ''}|${won ? sys.won ?? 0 : ''}`;
+  const know = sys.tech ?? [], L = live(sys), on = L.filter((x) => !x.p.dark), old = on.some((x) => worldOf(x.p).rules.includes('winters')), won = on.some((x) => worldOf(x.p).rules.includes('trophy'));
+  return `${L.map(({ p, r }) => `${r}${p.id}${p.b ?? ''}${p.great ? '!' : ''}${p.moon ?? ''}${p.dark ? '*' : p.pop}${old ? '@' + ageOf(sys, p) : ''}${p.w ? `~${p.w.war.pow}~${p.w.hull}` : ''}`).join()}|${(sys.tech ?? []).join()}|${sys.call ? `${sys.call.k}${sys.call.lv}x${sys.hub?.pop}` : ''}|${won ? sys.won ?? 0 : ''}${know.includes('veterans') ? 'v' + Math.min(99, sys.wins ?? sys.won ?? 0) : ''}${know.includes('watch') ? 'w' + on.map(({ p }) => +(ageOf(sys, p) >= MORE.watch.years)).join('') : ''}`;
 }
 // One fight at a time, so that the page can spread the work over several pictures: each yield is a trial fight done.
 const NEAR = 2; // how many rungs away the stretching of the fight (square) is still good enough; further off it is worked out anew
@@ -66,6 +67,7 @@ export function proofSoon(a, b) { const k = pair(a, b), v = had.get(k); if (v !=
 
 // ---- The guess
 // What a system has that the sum on paper misjudges: sets of the elements, rules of single worlds, technologies and buildings that matter in a fight, how many planets it has.
-const FIGHTS = ['strike', 'hull', 'burn', 'armour', 'ram', 'mend', 'charge', 'echo', 'chorus', 'spin', 'ambush', 'dawn', 'plated', 'jump', 'flood', 'flash', 'crack', 'flow']; // what technologies add to a fight
-export function traits(I) { const o = [], n = I.on.length; for (const k of ['heat', 'cold', 'water', 'light', 'shadow']) { if (I.sets[k]) o.push([k + I.sets[k], 1]); if (I.n[k]) o.push([k, I.n[k] / n]); } for (const k in I.rule) o.push(['rule ' + k, 1]); for (const k of FIGHTS) if (typeof I.T[k] === 'number' && I.T[k]) o.push(['tech ' + k, 1]); for (const x of I.on) { for (const k in x.w.war) if (typeof x.w.war[k] === 'number' && k !== 'pow') o.push(['war ' + k, 1 / n]); if (['arsenal', 'bastion', 'relay'].includes(x.p.b)) o.push([`b ${x.p.b}${x.p.great ? '!' : ''}`, 1 / n]); } if (I.sets.heat > 2 && I.rule.steam) o.push(['heat3 steam', 1]); if (I.sets.cold > 1 && (I.T.ram || I.T.crack)) o.push(['cold2 ram', 1]); if (HITS) for (const x of I.on) if (x.k.includes('shadow')) for (const k of ['cold', 'water', 'light']) if (x.k.includes(k) && (k !== 'light' || I.sets.light > 2)) o.push(['each ' + k, 1 / n]); o.push(['planets' + n, 1]); return o; }
+const SHARE = { draft: 'heat', snap: 'cold', shard: 'cold', after: 'shadow', twin: 'shadow', hold: 'light', rush: 'light' }; // those that count for the planets of one element: by how many of all there are
+const FIGHTS = ['tinder', 'tide', 'wind', 'strike', 'hull', 'burn', 'armour', 'ram', 'mend', 'charge', 'echo', 'chorus', 'spin', 'ambush', 'dawn', 'plated', 'jump', 'flood', 'flash', 'crack', 'flow']; // what technologies add to a fight
+export function traits(I) { const o = [], n = I.on.length; for (const k of ['heat', 'cold', 'water', 'light', 'shadow']) { if (I.sets[k]) o.push([k + I.sets[k], 1]); if (I.n[k]) o.push([k, I.n[k] / n]); } for (const k in I.rule) o.push(['rule ' + k, 1]); for (const k of FIGHTS) if (typeof I.T[k] === 'number' && I.T[k]) o.push(['tech ' + k, 1]); for (const k in SHARE) if (I.T[k] && I.n[SHARE[k]]) o.push(['tech ' + k, I.n[SHARE[k]] / n]); for (const x of I.on) { for (const k in x.w.war) if (typeof x.w.war[k] === 'number' && k !== 'pow') o.push(['war ' + k, 1 / n]); if (['arsenal', 'bastion', 'relay'].includes(x.p.b)) o.push([`b ${x.p.b}${x.p.great ? '!' : ''}`, 1 / n]); } if (I.sets.heat > 2 && I.rule.steam) o.push(['heat3 steam', 1]); if (I.sets.cold > 1 && (I.T.ram || I.T.crack)) o.push(['cold2 ram', 1]); if (HITS) for (const x of I.on) if (x.k.includes('shadow')) for (const k of ['cold', 'water', 'light']) if (x.k.includes(k) && (k !== 'light' || I.sets.light > 2)) o.push(['each ' + k, 1 / n]); o.push(['planets' + n, 1]); return o; }
 export function guess(sys) { const v = paper(sys); if (!v) return 0; let c = FIT.all ?? 0; for (const [k, w] of traits(sys.info)) c += (FIT[k] ?? 0) * w; return v * Math.exp(c); }
