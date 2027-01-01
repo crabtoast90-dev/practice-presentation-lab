@@ -2008,6 +2008,11 @@ Nothing was decided or changed. Found by Claude, rebuilt on rules number 36, all
 - **Rivals.** In year 60 The Vanth, The Cael and The Ninefold had every place built and Great and the capital at its fifth step. The Cael: six buildings that earn, none that fight, Strength 362, 4,542 Energy unspent; at the end 15,702. None of the four attacked him.
 - **Against the record:** the strong automatic player wins 25% against Fierce (rules number 24 on) and won 2 of 20 with "you earn more"; Brian has won five in a row.
 
+### Next in the design room: buildings and technologies (2026-12-31, in the design room)
+Brian: "On the docket for tomorrow: building and technology design review"
+
+His no-anchoring rule holds for it: the design room brings the facts and names the areas, and gives a view on an area only after his own. *(My call:)* a sheet of facts is made ready on the morning of 2027-01-01 from the rules as they stand then and from that night's run: every building and technology, what it does and costs, how often it is bought or learned and how often its holders win, and what changed in the last days. Held items that belong to it: Star Drive stays at 40% "for now" (kickoff 66 withdrawn); the Bastion's line and the rule that people multiply everything else (2026-12-31); every bonus of a planet counting on all its others (2027-01-01 by the rules' date).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
