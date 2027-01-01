@@ -2182,6 +2182,8 @@ Brian, in full: "I want to bring back buildings, increasing the cost of subseque
 
 **Open, put to him:** whether a building taken down still counts among those bought. By his words ("every building purchased") it does *(my reading, and what the order will say unless he says otherwise)*: each change of mind then makes all later buildings 15% dearer for good. Before 2026-12-30 the price went by what a system owned, so a building taken down made the next cheaper again.
 
+**His answer:** "And yes, a building you took down still counts towards the 15%." Every building ever bought counts, Great steps too, whatever became of it.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
