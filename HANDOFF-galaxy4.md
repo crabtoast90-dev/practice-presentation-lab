@@ -1,5 +1,12 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## A button for the capital, and comets that stay (kickoff 68, 2027-01-01, rules number 30)
+In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-capital-button/REPORT.md`.
+- **The button:** `raiseButton` in `main.js`, called with Technologies from `hud`, so it hides whenever Technologies does. There while `me.call && canCall()`. `#raise` beside Technologies from 1,440 wide, above it on narrower laptops; `#raise2` in the dock on upright phones, where Technologies shrinks to sign and number, so the dock stays as high as it was. Press: the capital's card, the years halt as with the Capital box. The glow of the first time: `stats.raiseSeen`, class `first`.
+- **The Capital box:** gold edge while a raise can be paid (`can`), no pulsing; it pulses only while a calling can be chosen (`new`).
+- **Comets:** `COMET.life` 0. `n.comet.from` is when it came; `till` exists only under the old rule and is ignored in kept games. New ones come only while fewer than `COMET.most` lie there. The news that a comet burnt out is gone from `prize.js`.
+- **Check:** `--part=capital` (15 seconds a device); comets in `probes` and `gone`.
+
 ## Zooming out froze the game (kickoff 65, 2026-12-31, no change of rules)
 
 - **Cause:** `view.js` had two methods named `back`; the second (a world that stands back, from "a resource pressed dims the worlds without it", b133fb70) replaced the first (pointer to place on the map). The camera became not-a-number at the first turn of the wheel away from your system, `draw` threw, and `loop` never asked for another picture. The second is now `dims`.
@@ -28,7 +35,7 @@ Built and measured; waiting for a game by Brian. Tables: `DECISIONS.md`, same ti
 - **Check:** wording in `scripts/galaxy4-changes.mjs` (part `probes`, both the lines and the cards of Dandelle and Thalor on the page): a line that says planets beside something earn more, without "of ...", fails. Numbers in `scripts/galaxy4-lines.mjs` (part `paid`): the six worlds on every ring of the played systems, about 1,200 times.
 - **Strike the same way (`war.lend`, seven worlds; Brian, 2027-01-01):** `lendLine`, `lends` and `lentTo` take `'war'` as their last argument; what a Relay or the Crown makes of it is counted in. Tested by `harder` in `galaxy4-lines.mjs`.
 
-## Rivals find legendary worlds (kickoff 59, 2026-12-31, rules number 26; changed 2027-01-01, rules number 30)
+## Rivals find legendary worlds (kickoff 59, 2026-12-31, rules number 26; changed 2027-01-01, rules number 31)
 **Brian, 2027-01-01:** the player should hold more legendary worlds than a rival on average on most difficulties, on Fierce about as many. So the rule `claim` (a legendary world counted double) was taken out, and `look` is for Fierce alone. Whoever changes the rivals measures it: `scripts/galaxy4-legends.mjs`, the line "The first player holds more than the average rival by"; numbers at the end of part 9.
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
 - **Where:** two switches, `NEWER` in `brain.js` (Calm is untouched): `look` (Fierce alone; probes fly into the dark: last argument of `scout` in `game.js`), `mend` (a goal whose guards somebody else beat). Two more were tried and are not in the game: counting a legendary world double, and saving longer for one.
