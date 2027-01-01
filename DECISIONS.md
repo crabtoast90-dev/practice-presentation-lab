@@ -1730,6 +1730,11 @@ Brian, in his logs room, on his game of 2026-12-31 (Standard, Fierce, first, rul
 
 **Order** *(my call: a plain fault, put right without a decision of his)*: kickoff 62, `prototypes/2026-12-31-open-galaxy-3d-fight-who-put-it-out/` in the studio repository. A sitting, about 30 minutes, $0.
 
+**Built** *(kickoff 62, 2026-12-31)*: the 3D stage takes who put a planet out from what the rules tell (`deeds` in `fight3d-elements.js`), never from where a shot was drawn from. Wrong since the bounces came in with the reworked elements (rules number 14, 2026-12-30). No rule changed.
+- *(my calls)* A bounce reads "Chiara's Echo puts out Ravel", because its light really comes from the planet it bounced off and the line alone would seem to contradict it. A blow thrown back by Mirador's rule reads "Calder throws the blow back and puts out Verdane". Burn, passed on or not, still reads "Hollowell burns out": nobody struck. All others (shatter, Charges, Relay, Orpheon, Argent) were right and stay "X puts out Y".
+- *(my calls)* Found on the way and put right on the stage: with Chorus and one planet left, the bounce started and ended at the same planet and could not be seen, now it comes from the one that fired; a mirror threw every bounce back a second time; the fight ended on the screen before the last planet put out by a mirror fell; a blow at all planets bounced on from the innermost, and a shatter showed there, now both at the outermost; a bounce is as wide as the strike it belongs to.
+- **Held against the rules** by `scripts/galaxy4-who.mjs` (`--part=fight3d-who`, a quarter of a minute): 13 fights, his four of that game among them, 100 planets put out. The stage as it was fails it, with "Perenna puts out Perenna".
+
 ### The leader loses a larger share of his Prestige in a fight: noted, he does not think he likes it (2026-12-31, in the design room)
 From the same findings of the logs room: "The leader's larger loss (quiet rule 2): The Vanth lost 30.0% and 25.4% instead of 20%. At a flat 20%, same choices, Brian ends near 15,200 and The Vanth near 15,800."
 
@@ -1790,6 +1795,41 @@ Brian, while playing (rules 26): "Critical bug. I left it on the final reveal sc
 **Tried in the design room** *(Claude; the current main on a machine without a graphics card, the wheel turned out fourteen to sixteen steps each time)*: a new game at year 12 on Standard; five Large maps at year 6 with every free world marked as found, Calypso among them; Large at year 38 and Standard at year 38 on a screen of 1920 by 1080 at one and a half and one and a quarter times scaling. The page went on answering every time, with no error and the whole map drawn. **It could not be made to happen here.** It hangs on his game, his screen or card, or something these tries did not reach.
 
 **Order** *(my call: a fault that stops play goes first)*: kickoff 65, `prototypes/2026-12-31-open-galaxy-zoom-out-freeze/` in the studio repository. It rebuilds his game from the log when he has it, puts the cause right, and makes the game go on answering whenever the map's picture fails.
+
+### Star Drive comes down to 30%, and a chase from close has to gain (2026-12-31, in the design room)
+Brian: "I just tried to chase down the orrery, and I was not faster than them, even though I was on very close to them. I'm guessing this is because they had warp drive, which I believe gives 40% move speed, and so does chasing. We should retune this a little bit so that you can still chase someone down from close even if they have warp drive, though it takes longer. I've been feeling warp drive is overtuned, so we could probably just nerf it to 30%."
+
+**What the rules do today** *(Claude, `speedOf` and `close` in `game.js`, `FIGHT.chase` and `FIGHT.gain`, rules number 27)*: Star Drive is 40%, as he thought. The chase is not 30% on top of the chaser's own speed: a chaser flies 30% faster than **the faster of the two**, so it gains on any prey, Star Drive or not. But only while it is within two places of its prey, counted along the lanes (his own rule of 2026-12-28, "nobody should chase just to travel faster"). Farther off it flies at its own speed, and a prey with Star Drive is 40% faster than a chaser without. What looks close on the map can be three places or more by the lanes.
+
+**Tried in the rules** (a system flying away from its chaser, three Large maps, years 30 and 55; the flight was steered crudely, so the years are rough): from one place apart the prey was caught in 0.3 to 1.9 years, with Star Drive or without; from two places in 0.5 to 7.8 years; from three places mostly in 5 to 12 years; from five places a prey with Star Drive against a chaser without was caught in one game of three, and in the others the gap doubled in fourteen years (70 to 142, 79 to 142).
+
+**Star Drive in the tables** (the night of 2026-12-31, rules 15, 10,000 games of automatic players, before systems flew faster from year 50): about half of all systems learned it, and those won 17% and 18% of their games where a fifth is even; allowing for who learned it, +1 ±1. Automatic players do not chase or keep away as he does.
+
+**What happened in his own chase is not known yet**: the log of that game had not come.
+
+**His call:** Star Drive 30%; a chase from close catches even a prey with Star Drive, though it takes longer.
+
+*(My calls in the order, his to change:)* "close" becomes what looks close on the map and not two places by the lanes, the session proposing the measure and the number; his rule of 2026-12-28 holds; the session first rebuilds his chase from the log if it is there.
+
+**Order:** kickoff 66, `prototypes/2026-12-31-open-galaxy-star-drive-and-the-chase/` in the studio repository. A sitting, about an hour and a half, $0.
+
+### Kickoff 66 is withdrawn; Star Drive stays at 40% for now (2026-12-31, in the design room)
+Brian, a few minutes after kickoff 66 was handed over: "Let's forget this kickoff then. Though we should investigate why I was not catching them, because it was not multiple places by the lane. I was in the same lane as them. We can hold off on nerfing Star Drive for now."
+
+The entry above, "Star Drive comes down to 30%, and a chase from close has to gain", is **not in force**: Star Drive stays at 40%, and "close" stays two places by the lanes. Its explanation of his chase, that what looked close was three places or more by the lanes, was wrong: he was on the same lane.
+
+### Why a chase on the same lane did not catch: two ways found in the rules (2026-12-31, in the design room)
+**Tried in the rules** *(Claude; rules number 27, Large maps, chaser one place behind its prey on one line of lanes, the prey with Star Drive unless said)*:
+- **The rule works when the prey only flies away.** The chaser flew 25 a year against the prey's 20 in year 40 (34 against 26 in year 62) and caught it on five maps of five, after 1.2, 2.6, 3.1, 3.3 and 4.0 years. It gains about 5 a year on a lane that is about 20 long, so a chase from one lane back takes years even when nothing is wrong.
+- **A prey that is itself chasing somebody near it cannot be caught.** Then it too flies 30% faster than the faster of its pair: chaser 25, prey 24 a year with Star Drive; 18 and 18 without. The gap does not close. The rule was written for one chaser and one prey (Brian, 2026-12-28: "nobody should chase just to travel faster"); nobody decided what happens when the prey is a chaser too.
+- **Within six years of a fight between the two, the chase is refused** ("calm"), and a system that only follows gets no chase speed and no fight.
+
+**Not known:** which of these, or something else, happened in his chase of The Orrery. The log of that game has not come; a block with the questions to ask it was handed to him for the logs room. **Nothing is ordered or changed.**
+
+### The freeze of a shatter lasts half a second (2026-12-31, in the design room)
+Brian: "Separately, I think the sun duration on the shatter freezing the outmost planet is too long. It doesn't need to be long to be satisfying. Let's reduce it by half. I think it's 1 second, so 0.5 seconds."
+
+It is one second today (`ICE.freeze` in `elements.js`; "sun" read as "stun"). **His call:** half a second. Handed to him as a block to paste into the session of kickoff 63, which is at work in the same file, or into a session of its own if that one has finished.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
@@ -2494,8 +2534,17 @@ Brian's words stand under "'Planets beside it earn 15% more' does not say of wha
 - **The little arrow above your planets** from such a world to its neighbour had the colour of the world's own resource, so Dandelle's was Food green whatever it raised. It now has the colour of what it raises there. *(my call: it told the same wrong story)*
 - **How to play** did not carry the rule; one sentence under "What earns" does now. *(my call)*
 - **Its twin, "Planets beside it strike 20% harder", is as it was** (he understood it). It is a share of the same sort: on a planet with other bonuses it shows as less.
+- **Strike in numbers too (2027-01-01).** Asked whether the strike line should give real numbers on a planet of his as well, Brian: "Strike in numbers too". The card of Quill, Nacre, Elysia, Candela, Dandelle, Lucerne or Argent with you says "Beside it, Kindle gains 3 Strike"; the neighbour's sum "Beside Dandelle: 3 Strike"; while choosing a ring, "Kindle gains 3 Strike: beside Dandelle". On the map the rule stays as it was. In the played games 979 of 1,824 neighbours gained less than the share the line named. No rule changes.
 
-## Rivals no longer count a legendary world double (Brian, 2027-01-01, rules number 27)
+## Four and six Food worlds give more (2027-01-01, rules number 27)
+Brian, on people multiplying: "This generally seems good, except the jump from only 6 to 7% on for food seems too low to satisfaction for a for-set piece. Let's either drop the base to 5% or buff the 4 to 8%. If we do buff the 4 to 8%, then we should probably buff the 6 piece a little bit as well."
+
+- **Chosen of his two ways** *(my call)*: each person adds 6% as before, 8% with four Food worlds (was 7%), 12% with six (was 10%): a third more, then double, the same steps the sets had before people multiplied.
+- **Why not 5%:** it takes from everybody. On the same 60 Standard maps against Fierce, a system earned 1,151 a year in year 60 with 5%, 1,296 before, 1,365 with 8 and 12.
+- **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
+- Strength was not fitted anew: the higher number wins 89.9% of test fights.
+
+## Rivals no longer count a legendary world double (Brian, 2027-01-01, rules number 28)
 "Your rules changes generally seem good, except the legendary world counting is double for them. Let's remove that. I don't want this to be the case that now the rivals are over-prioritizing legendaries and the player can't get any of them. Getting legendaries is a fun part of the game, maybe the most fun part of the game. We still want the player to have more legendaries than rivals on average, at least in most difficulties. And fierce, it could be parity."
 - **His target for every later change to rivals:** the player holds more legendary worlds than a rival on average on most difficulties; on Fierce about as many.
 - **Done:** the double weighting is out on Tough and Fierce. Their probes still explore, and they still keep their goal when somebody else beats its guards.
