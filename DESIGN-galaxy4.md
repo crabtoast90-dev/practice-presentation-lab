@@ -441,7 +441,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 
 ## 20. Prestige at stake
 
-Losing to a rival costs 15% of all your Prestige until year 30, then less every year, down to 9% from year 60 on, because what raises Prestige grows with the years. The winner gets that much, raised by everything that says "You earn more Prestige". If you are ahead it costs more: 4.5% more for each time you have as much again as the others on average, up to 26% (from year 60 on 2.7% and 15.6%). Both amounts stand on a rival's card before you attack.
+Losing to a rival costs 15% of all your Prestige until year 30, then less every year, down to 7.5% from year 60 on, because what raises Prestige grows with the years. The winner gets that much, raised by everything that says "You earn more Prestige". If you are ahead it costs more: 4.5% more for each time you have as much again as the others on average, up to 26% (from year 60 on 2.3% and 13%). A win never pays more than 3 times what the loser loses. Both amounts stand on a rival's card before you attack.
 
 This is the main way back for whoever trails, and the reason to be strong when you lead. Raiders never take Prestige.
 
