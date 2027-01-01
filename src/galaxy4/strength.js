@@ -11,7 +11,7 @@ const FIT = OLD ? FIT_WAS : { ...FIT_NOW }; if (!OLD) for (const k in OF) if (!N
 
 const whole = (s) => { s.thick = 1; s.dirty = true; for (const x of read(s).L) x.p.hp = x.p.dark ? 0 : x.wall; return s; };
 const steps = LADDER.map(() => new Map()); // the rungs made so far
-function rung(j, n) { let s = steps[j].get(n); if (!s) { const k = Math.exp(n * RUNG), L = LADDER[j]; steps[j].set(n, s = whole({ ...L, side: 1, bare: true, rings: L.rings.map((p) => (p ? planet(p.id, { ...p, w: { ...p.w, hull: p.w.hull * k, war: { ...p.w.war, pow: p.w.war.pow * k } } }) : null)) })); } return s; }
+function rung(j, n) { let s = steps[j].get(n); if (!s) { const k = +Math.exp(n * RUNG).toPrecision(12), /* rounded, because Chrome and Node differ in the last digit of a power, and a fight on a knife's edge then fell one way here and the other way there */ L = LADDER[j]; steps[j].set(n, s = whole({ ...L, side: 1, bare: true, rings: L.rings.map((p) => (p ? planet(p.id, { ...p, w: { ...p.w, hull: p.w.hull * k, war: { ...p.w.war, pow: p.w.war.pow * k } } }) : null)) })); } return s; }
 
 // Everything about a system that its Strength depends on, as one line of text. Years only count, in whole ones, for the one rule that grows with them.
 const ageOf = (sys, p) => Math.min(60, Math.max(0, Math.floor((sys.year ?? 0) - p.took + 1e-6)));

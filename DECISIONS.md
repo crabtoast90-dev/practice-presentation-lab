@@ -1851,6 +1851,17 @@ Brian: "Lets add a button to tell you when you can afford a Capital upgrade"
 
 **Order:** kickoff 68, `prototypes/2026-12-31-open-galaxy-capital-button/` in the studio repository. A sitting, about 40 minutes, $0.
 
+**Built (2027-01-01, rules number 30 because of the comets below):**
+- It reads "Raise capital 130" and under it "War Council to level 2". Beside Technologies on wide laptops, above it on narrower ones, in the row of the probes on an upright phone, where Technologies then shows only its sign and number. *(my call)*
+- It glows for a few seconds the first time in a game, never again. One press opens the capital's card, which halts the years as the Capital box always did. *(my call)*
+- The Capital box keeps a gold edge while a raise can be paid and no longer pulses for it; it still pulses when a calling can first be chosen. One thing moves at a time. *(my call)*
+
+### Comets no longer burn out (2027-01-01)
+Brian, added to kickoff 68: "Remove the mechanic of Comets burning out, now that player systems must go for them, it feels terrible to fly for one and have it burn out before you reach it."
+- A comet stays until a system catches it, also in a kept game. A rival can still get there first, and then the game stops and says so, as before.
+- Everything else stays: one every 1.7 years (Large 1.4), at most 7 at once (Large 9). So once 7 lie there no new one comes until one is caught. *(my call: no number touched)*
+- 14 maps of Standard, five equal computer players, before and after: comets caught a game by the first player 1.1 and 1.8 (chance alone moves that 0.8), by each rival 1.8 and 2.5 (0.4); comets that appear 48 and 18. Fights between systems 13.1 and 10.9 (1.3), perhaps fewer. Nothing else moved beyond chance. No balance run, by his order; `BALANCE-galaxy4.md` still shows the rules before.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -2615,7 +2626,19 @@ Brian, on the report of kickoff 58: "Okay, you can build your numbers, but I als
 | Worlds taken, buildings, Great ones | 10.0, 11.8, 10.7 | 9.7, 11.4, 10.3 | 10.3, 11.9, 10.9 | 10.0, 11.5, 10.6 |
 - Measured on the rules as they stood before the clues of kickoff 64 and the new six Water were merged in; those are not in these games. Twelve maps of each size played with them: largest win 3,018 (Standard) and 3,836 (Large) in the middle game, 6,708 and 10,325 in any.
 
-## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 30)
+## Zooming out freezes the game (2026-12-31)
+
+Kickoff 65. No rule changes, the number of the rules stays.
+
+- 2026-12-31: Brian: "as soon as I zoom out, it is frozen." Cause: the function that says which place on the map lies under the mouse had been replaced, without any error, by a new one with the same name, made for "a resource pressed at the top dims the worlds without it" (commit b133fb70, live 2026-12-31 from about 12:49 in Los Angeles). A turn of the wheel with the mouse away from your own system, in or out, sent the view to nowhere, the picture failed, and no further picture was ever asked for. Neither Calypso, the waiting, the screen nor the graphics card had a part in it. Put right by giving the new function its own name; live 2026-12-31.
+- 2026-12-31: The same fault sent your system to the wrong place when it was ordered into the dark, between places. Right again too.
+- 2026-12-31: A kept game is not harmed: where the map was looking is not kept with it.
+- 2026-12-31: The game goes on when its picture fails: a view that is lost goes back to where it was; a piece that cannot be drawn is left out for half a minute and the rest is drawn; if nothing can be drawn, the last good view is tried again after a short pause, at most 2 seconds. Buttons and years go on, and the debug panel's report says what happened. *(my call)*
+- 2026-12-31: Two pictures in a row of more than 0.4 seconds: the next one waits three times as long as the last took, at most 4 seconds, so that buttons answer in between. *(my call)*
+- 2026-12-31: One thing this cannot do: end a single picture that never finishes. The browser gives the page no way to. *(my call)*
+- 2026-12-31: New part `zoom` of the check, about a minute on each device: four years of a played game, all the way out and in four ways, orders into the dark, and the picture broken in four ways. With the old fault put back it fails. *(my call)*
+
+## Open galaxy 4: every bonus counts on all the others (2027-01-01, rules number 31)
 Brian, shown why Hollin's "+50% beside a Food planet" gave 29%: "I think we should change the rule. If Hollin says it gives 50% more for being beside a food planet, that should apply to all the bonuses Hollin is getting, not just the base 4 science. Let's update that rule and update the text to reflect it."
 
 - **The rule:** traits, home, neighbours, sets, buildings, callings, people and technologies multiply each other, for what a planet's trait earns, its Strike and its Health, and a trait with its set for Burn, Armour and Mending. Hollin at home beside Food with nine people: 4 x 1.5 x 1.5 x 1.48 = 13.3 Science, before 11.8.

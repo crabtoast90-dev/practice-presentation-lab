@@ -1,5 +1,19 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## A button for the capital, and comets that stay (kickoff 68, 2027-01-01, rules number 30)
+In the game; waiting for a game by Brian. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-capital-button/REPORT.md`.
+- **The button:** `raiseButton` in `main.js`, called with Technologies from `hud`, so it hides whenever Technologies does. There while `me.call && canCall()`. `#raise` beside Technologies from 1,440 wide, above it on narrower laptops; `#raise2` in the dock on upright phones, where Technologies shrinks to sign and number, so the dock stays as high as it was. Press: the capital's card, the years halt as with the Capital box. The glow of the first time: `stats.raiseSeen`, class `first`.
+- **The Capital box:** gold edge while a raise can be paid (`can`), no pulsing; it pulses only while a calling can be chosen (`new`).
+- **Comets:** `COMET.life` 0. `n.comet.from` is when it came; `till` exists only under the old rule and is ignored in kept games. New ones come only while fewer than `COMET.most` lie there. The news that a comet burnt out is gone from `prize.js`.
+- **Check:** `--part=capital` (15 seconds a device); comets in `probes` and `gone`.
+
+## Zooming out froze the game (kickoff 65, 2026-12-31, no change of rules)
+
+- **Cause:** `view.js` had two methods named `back`; the second (a world that stands back, from "a resource pressed dims the worlds without it", b133fb70) replaced the first (pointer to place on the map). The camera became not-a-number at the first turn of the wheel away from your system, `draw` threw, and `loop` never asked for another picture. The second is now `dims`.
+- **Net:** `guard.js`, used in `frame` through `picture`; `loop` catches whatever else `frame` throws (`fault` in `main.js`, which writes it into the debug report through `wrong`). Costs a ten-thousandth of a millisecond a picture. A new method of `View` that draws a piece belongs in `PIECES` there.
+- **Check:** `scripts/galaxy4-zoom.mjs`, `--part=zoom`. It plays on Kelly's log of 2026-12-29 and takes the rivals' old aims out first (next point).
+- **Found, not touched:** in games begun before 2026-12-30 a rival's saved aim does not name its world, and today's rivals stop with an error over it (`billOf` in `wits.js`): the years stand still, buttons answer. Cannot happen in games begun with rules 11 or later. `--part=signs` is red on main with and without this change: "Gemina does not fit and stays bright".
+
 ## The journey between the places of a reveal (2027-01-01, no change of rules)
 In the game by Brian's word. Tried out on `reveal-look.html?seq=trip`; the game's own copy depends on nothing there.
 - **Where:** `src/galaxy4/journey.js`, numbers `JOURNEY` at its top; `R.trip` in `reveal.js`. `?journey=off` is the reveal of before.
@@ -362,7 +376,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
 - **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`. Since rules number 27 (Jan 1, 2027) 6%, 8% with four Food worlds, 12% with six.
 - **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs --back=fit` finds no difference then (`fit` because Strength was fitted anew).
-- **Closed on Jan 1, 2027 (rules number 30):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number 29. Details list the bonuses one under another, "Each counts on everything above it".
+- **Closed on Jan 1, 2027 (rules number 31):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number 30. Details list the bonuses one under another, "Each counts on everything above it".
 
 ## What a building's line says (Dec 31, 2026, kickoff 55)
 - **State:** in the game. No rule or number changed; whole games play out the same.
