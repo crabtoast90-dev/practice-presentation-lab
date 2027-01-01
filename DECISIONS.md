@@ -2238,6 +2238,21 @@ Asked how much more a matching planet gets, whether a Foundry multiplies the cal
 
 **Facts given with the answer** *(Claude; the night of 2027-01-01, rules number 38, and his 11 logged games)*: in the fair test (200 maps, each played six times with another calling dealt to the first player) the six callings won between 11.5% and 17.5% of games, each ±4 to 5 points, none apart from another by more than chance; that test compares callings with each other and never a game with a calling against one without. He raised his capital to the top level in 7 of his 11 games; the four raises cost 2,130 Energy together, where the buildings decided today cost 8,800 for all twelve purchases. Computer players choose only Exchange, Granary and Academy.
 
+### The callings stay, grow with the year, and are no longer raised (2027-01-01, in the design room)
+**Claude's view, which he asked for:** the lean-in shape is a fifth thing that multiplies, on sets, technologies, legendary worlds and buildings, and only becomes a lean by multiplying; three ways on were put to him (drop the choice and keep the raises as a plain lift of the capital's own income, which Claude leaned to; leave the callings as they are; build the lean-in shape and weaken sets and Foundries).
+
+Brian, in full: "Okay, for now, let's keep the capital callings as they are, except with 2 adjustments. 1, I don't want them to scale per person. It's weird that the capital callings scale only with food. I guess they scale with energy as well, but honestly, I don't love the capital calling upgrades as a choice. I feel like understanding when you're supposed to make that choice over a building choice is very difficult and obtuse. Let's simply have the capital calling output scale with year and not have an upgrade. Secondly, I think this is already the case, but just to make sure, capital output should be multiplied by things like technologies or set bonuses. Let's make these simple changes."
+
+**Decided, "for now":**
+- **The six callings stay as they are** in what they give. The lean-in shape of the entries above is dropped.
+- **A calling no longer pays by the people in the capital.**
+- **A calling is no longer raised for Energy.** What it gives grows with the year.
+- **What the capital puts out is multiplied by technologies and set bonuses.**
+
+**What the game does today on his second point** *(Claude, `core.js` at rules number 38)*: it is already so. What a calling earns is raised by everything that says "You earn more" of its resource (the set of that resource, technologies such as Irrigation, Shining Capital, worlds that raise everything), and so is the capital's own income. The War Council and the Citadel are a share of Strike or Health on every planet and count with the planet's other bonuses.
+
+**What follows** *(Claude)*: the four raises took 130, 300, 600 and 1,100 Energy, 2,130 together, which a system now keeps for planets and buildings; the button that says the capital can be raised (his, 2026-12-31) has nothing left to say; the people of the capital still raise the capital's own income, but no longer its calling, so feeding the capital is worth less than it was. *(My calls for the order, his to change:)* the calling is still chosen in year 22; how fast it grows is set so that it is worth about what it is today to a system that raised it as he did in his logged games (level 2 near year 33, 3 near 43, 4 near 52, 5 near 75), and reported to him.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
