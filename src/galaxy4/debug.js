@@ -5,7 +5,7 @@ import { three } from './fight3d-switch.js';
 import { VERSION } from './version.js';
 const errors = [], hitches = [], past = [], began = performance.now(), q = new URLSearchParams(location.search), clock = () => { const s = Math.floor((performance.now() - began) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const state = () => { try { return window.__galaxy?.state() ?? {}; } catch { return {}; } }, year = () => { const t = window.__galaxy?.G?.t; return t == null ? 'no game' : `year ${t.toFixed(1)}`; }, n0 = (x) => Math.round(x);
-const wrong = (text, more = '') => { text = String(text).slice(0, 300); const old = errors.find((e) => e.text === text); if (old) { old.times++; old.last = clock(); return; } if (errors.length < 40) errors.push({ text, more: String(more).slice(0, 900), at: clock(), year: year(), times: 1 }); };
+export const wrong = (text, more = '') => { text = String(text).slice(0, 300); const old = errors.find((e) => e.text === text); if (old) { old.times++; old.last = clock(); return; } if (errors.length < 40) errors.push({ text, more: String(more).slice(0, 900), at: clock(), year: year(), times: 1 }); };
 addEventListener('error', (e) => { if (e.target && e.target !== window) { const u = e.target.src || e.target.href; if (u) wrong(`Did not load: ${u.split('/').slice(-2).join('/').slice(0, 120)}`); } else wrong(e.message, e.error?.stack ?? ''); }, true);
 addEventListener('unhandledrejection', (e) => { if (e.reason?.name !== 'AbortError') wrong(`${e.reason?.message ?? e.reason}`, e.reason?.stack ?? ''); });
 { const was = console.error; console.error = (...a) => { wrong(a.map((x) => x?.message ?? x).join(' '), a.find((x) => x?.stack)?.stack ?? ''); was.apply(console, a); }; }

@@ -1,5 +1,12 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Zooming out froze the game (kickoff 65, 2026-12-31, no change of rules)
+
+- **Cause:** `view.js` had two methods named `back`; the second (a world that stands back, from "a resource pressed dims the worlds without it", b133fb70) replaced the first (pointer to place on the map). The camera became not-a-number at the first turn of the wheel away from your system, `draw` threw, and `loop` never asked for another picture. The second is now `dims`.
+- **Net:** `guard.js`, used in `frame` through `picture`; `loop` catches whatever else `frame` throws (`fault` in `main.js`, which writes it into the debug report through `wrong`). Costs a ten-thousandth of a millisecond a picture. A new method of `View` that draws a piece belongs in `PIECES` there.
+- **Check:** `scripts/galaxy4-zoom.mjs`, `--part=zoom`. It plays on Kelly's log of 2026-12-29 and takes the rivals' old aims out first (next point).
+- **Found, not touched:** in games begun before 2026-12-30 a rival's saved aim does not name its world, and today's rivals stop with an error over it (`billOf` in `wits.js`): the years stand still, buttons answer. Cannot happen in games begun with rules 11 or later. `--part=signs` is red on main with and without this change: "Gemina does not fit and stays bright".
+
 ## The journey between the places of a reveal (2027-01-01, no change of rules)
 In the game by Brian's word. Tried out on `reveal-look.html?seq=trip`; the game's own copy depends on nothing there.
 - **Where:** `src/galaxy4/journey.js`, numbers `JOURNEY` at its top; `R.trip` in `reveal.js`. `?journey=off` is the reveal of before.

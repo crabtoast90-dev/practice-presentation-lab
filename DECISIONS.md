@@ -2614,3 +2614,15 @@ Brian, on the report of kickoff 58: "Okay, you can build your numbers, but I als
 | Third, fourth, sixth world in year | 8.7, 18.9, 42.1 | 8.8, 18.6, 42.7 | 9.2, 20.1, 42.6 | 9.0, 19.2, 42.5 |
 | Worlds taken, buildings, Great ones | 10.0, 11.8, 10.7 | 9.7, 11.4, 10.3 | 10.3, 11.9, 10.9 | 10.0, 11.5, 10.6 |
 - Measured on the rules as they stood before the clues of kickoff 64 and the new six Water were merged in; those are not in these games. Twelve maps of each size played with them: largest win 3,018 (Standard) and 3,836 (Large) in the middle game, 6,708 and 10,325 in any.
+
+## Zooming out freezes the game (2026-12-31)
+
+Kickoff 65. No rule changes, the number of the rules stays.
+
+- 2026-12-31: Brian: "as soon as I zoom out, it is frozen." Cause: the function that says which place on the map lies under the mouse had been replaced, without any error, by a new one with the same name, made for "a resource pressed at the top dims the worlds without it" (commit b133fb70, live 2026-12-31 from about 12:49 in Los Angeles). A turn of the wheel with the mouse away from your own system, in or out, sent the view to nowhere, the picture failed, and no further picture was ever asked for. Neither Calypso, the waiting, the screen nor the graphics card had a part in it. Put right by giving the new function its own name; live 2026-12-31.
+- 2026-12-31: The same fault sent your system to the wrong place when it was ordered into the dark, between places. Right again too.
+- 2026-12-31: A kept game is not harmed: where the map was looking is not kept with it.
+- 2026-12-31: The game goes on when its picture fails: a view that is lost goes back to where it was; a piece that cannot be drawn is left out for half a minute and the rest is drawn; if nothing can be drawn, the last good view is tried again after a short pause, at most 2 seconds. Buttons and years go on, and the debug panel's report says what happened. *(my call)*
+- 2026-12-31: Two pictures in a row of more than 0.4 seconds: the next one waits three times as long as the last took, at most 4 seconds, so that buttons answer in between. *(my call)*
+- 2026-12-31: One thing this cannot do: end a single picture that never finishes. The browser gives the page no way to. *(my call)*
+- 2026-12-31: New part `zoom` of the check, about a minute on each device: four years of a played game, all the way out and in four ways, orders into the dark, and the picture broken in four ways. With the old fault put back it fails. *(my call)*
