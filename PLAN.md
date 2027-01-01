@@ -478,7 +478,8 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Three quieter ways on one timetable: drum roll, swell, hush
 - [x] Brian on drum roll, swell and hush: "all worse than today's version" (2026-12-31)
 - [x] Today's reveal, music and sounds, with the descent's journey between the places
-- [ ] Brian and Kelly score today with the journey, sound on, beside today's
+- [x] Brian: "Put it in the game" (2027-01-01); in `galaxy-4.html`, rare and legendary worlds
+- [ ] Brian and Kelly score the look of a reveal with the journey, in the game, sound on
 - [ ] Pictures a second on a real phone (`?debug`), above all the one that is picked
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
 
@@ -515,3 +516,4 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] The short and the long line, for all six worlds that carry it, and everywhere they are shown. No rule changes.
 - [x] On a planet of his: what the planets beside it really gain, in numbers, on both cards.
 - [x] The check fails for a line of this kind without its "of what", and for a number that the planet does not gain.
+- [x] "Strike 20% harder" in numbers on a planet of his too (Brian, 2027-01-01).

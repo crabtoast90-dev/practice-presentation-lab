@@ -1,10 +1,25 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## The journey between the places of a reveal (2027-01-01, no change of rules)
+In the game by Brian's word. Tried out on `reveal-look.html?seq=trip`; the game's own copy depends on nothing there.
+- **Where:** `src/galaxy4/journey.js`, numbers `JOURNEY` at its top; `R.trip` in `reveal.js`. `?journey=off` is the reveal of before.
+- **How:** everything runs on the plan and the music of before. From 1.3 s before a change of film until 2.1 s after it the canvas `#fx` draws the film as a soft patch on the planet (`away`, class `own` on `#film`) and `cam` moves camera and sun. It lies inside `#film`, under the dark ground of the words.
+- **Nothing tells the rarity:** the first film is slowed only from 7.2 s on, and the canvas is made for every world.
+- **Check:** `scripts/galaxy4-journey.mjs`, `--part=journey` (about a minute a device): sounds, names and landings against `?journey=off`; pictures with the same script.
+
+## Fewer clues early on (kickoff 64, 2027-01-01, rules number 28)
+Built and measured; waiting for a game by Brian. Tables: `DECISIONS.md`, same title. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-fewer-early-clues/REPORT.md`.
+- **The rule:** until year 10 (`HINT.early`) a beacon has a clue only if the last one, whoever gave it, is at least 2.5 years old (`HINT.gap`). Otherwise it brings the Science of a beacon with nothing to tell, and is used up. Clues that come by themselves are never held back, but they count as the last one. `G.told` is the year of the last clue; a kept game from before has none and starts with a free beacon.
+- **Where:** `tooSoon`, `archive`, `touch`, `clue` in `game.js`; the news `oldnews` carries `soon`. Words: `beaconCard`, `beaconEarly`, `cluesTold` in `main.js`.
+- **The rule before:** `?clues=old`, or `CLUES=old` in front of a script: whole games as at rules number 27 (`galaxy4-same.mjs`, both maps).
+- **Measuring:** `scripts/galaxy4-clues.mjs`, states `old`, `now`, `spread` (beacons speak first of the world with the fewest clues, `HINT.spread`, not in the game), `far` (before the 70% rule).
+- **Side effect:** the beacons held back bring Science, so the player has about one technology more in year 10; by year 30 it is gone.
+
 ## "Planets beside it earn more" says of what (kickoff 61, 2026-12-31, no change of rules)
 - **The rule (`eco.lend`):** each planet beside such a world gets the share on what its own trait earns, added to its other bonuses. Six worlds; find them with `w.eco.lend`.
 - **Words:** long in `traitLine` (`words.js`), short in `ecoIf` (`card.js`). On a planet of yours `lendLine` (`works.js`) takes the place of the short one and stands under the long one in Details; `lentTo` gives the neighbour's side, for its sum and for the reasons while choosing a ring. Both read the same system with and without the trait, so they follow any change of the rules.
 - **Check:** wording in `scripts/galaxy4-changes.mjs` (part `probes`, both the lines and the cards of Dandelle and Thalor on the page): a line that says planets beside something earn more, without "of ...", fails. Numbers in `scripts/galaxy4-lines.mjs` (part `paid`): the six worlds on every ring of the played systems, about 1,200 times.
-- **Not done:** "Planets beside it strike 20% harder" still tells the share on a planet of yours.
+- **Strike the same way (`war.lend`, seven worlds; Brian, 2027-01-01):** `lendLine`, `lends` and `lentTo` take `'war'` as their last argument; what a Relay or the Crown makes of it is counted in. Tested by `harder` in `galaxy4-lines.mjs`.
 
 ## Rivals go after legendary worlds (kickoff 59, 2026-12-31, rules number 26)
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
@@ -346,7 +361,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
 - **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
 - **Rule:** `read()` in `core.js`: `folk` makes the people's share, `x.folk` for earnings, first in `x.MC` and `x.MH` for Strike and Health, `hub.folk` for the capital. Numbers `POP`, `TWO.fold`, `SIX.fold` in `data.js`. Since rules number 27 (Jan 1, 2027) 6%, 8% with four Food worlds, 12% with six.
 - **Before:** `POP.apart:0,POP.each:.1,TWO.fold:.13,SIX.fold:.2` in `--here=` or `--set=`; `galaxy4-same.mjs --back=fit` finds no difference then (`fit` because Strength was fitted anew).
-- **Closed on Jan 1, 2027 (rules number 28):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number 27. Details list the bonuses one under another, "Each counts on everything above it".
+- **Closed on Jan 1, 2027 (rules number 29):** every bonus counts on all the others, so each line gives all it says. Switch `BONUS.times`; with `--here=BONUS.times:0` games are those of rules number 28. Details list the bonuses one under another, "Each counts on everything above it".
 
 ## What a building's line says (Dec 31, 2026, kickoff 55)
 - **State:** in the game. No rule or number changed; whole games play out the same.
