@@ -342,7 +342,8 @@ export const ring = (r) => (r.clue === 1 ? { x: r.spot[0], y: r.spot[1], r: 36 }
 export const hard = (G) => (G.old && FOES[G.foes].was) || sizeOf(G).foes?.[G.foes] || FOES[G.foes]; // the numbers of this difficulty; old: the game as it was scored, with the rivals of then and what they earned
 // How much more a rival earns than you would, by resource: the same for all four, but for Energy, which also stands for what its lower prices used to save it (Brian, 2026-12-31).
 export const boost = (G, s, k = 'prestige') => { if (s.hand != null) return k === 'food' ? 0 : s.hand; if (!s.side || G.fair) return 0; const H = hard(G), [a, b] = (k === 'energy' && H.energy) || H.boost; return G.old && k === 'food' ? 0 : a + (b - a) * Math.min(1, G.t / 60); };
-export const stake = (G, s) => { const o = G.sys.filter((x) => x !== s), a = Math.max(1, o.reduce((n, x) => n + x.score, 0) / o.length); return Math.min(FIGHT.top, FIGHT.share + FIGHT.more * Math.max(0, s.score / a - 1)); }; // what share of its Prestige it loses with a fight: the further ahead, the more
+export const fading = (t, [from, to, least] = FIGHT.fade) => 1 - (1 - least) * Math.min(1, Math.max(0, (t - from) / (to - from))); // the share at stake shrinks with the years, because what raises Prestige grows with them
+export const stake = (G, s) => { const o = G.sys.filter((x) => x !== s), a = Math.max(1, o.reduce((n, x) => n + x.score, 0) / o.length); return Math.min(FIGHT.top, FIGHT.share + FIGHT.more * Math.max(0, s.score / a - 1)) * fading(G.t); }; // what share of its Prestige it loses with a fight: the further ahead, the more
 
 export const second = (G, i = 0) => Math.max(1, ...G.sys.filter((s) => s.side !== i).map((s) => s.score));
 
