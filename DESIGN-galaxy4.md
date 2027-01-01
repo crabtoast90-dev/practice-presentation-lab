@@ -162,7 +162,7 @@ There are **143 worlds**: 86 common, 34 rare, 23 legendary. Each has a name, a k
 | Rare | the same, and one of the two is of rare strength | 84 Energy | 185 |
 | Legendary | one ordinary, one rare, and a **unique** one that changes a rule | 182 Energy | 235 |
 
-**Traits that earn** make one or two resources, and may add a condition: more beside a certain trait, from a number of people on, as the innermost or outermost planet, for each year with you (up to 100%), for each other planet of a kind; they may also help their neighbours or pay each time you win a fight.
+**Traits that earn** make one or two resources, and may add a condition: more beside a certain trait, from a number of people on, as the innermost or outermost planet, for each year with you (up to 100%), for each other planet of a kind; they may also make the planets beside them earn more, each of its own resource, whatever that is, or pay each time you win a fight.
 
 **Traits that fight** have one or two elements and a Strike, and may add conditions: more beside a certain trait, more while outermost, more for its neighbours. Some also have more Health, or one of these, which stand beside the Strike as named keywords:
 
