@@ -1975,6 +1975,19 @@ Everything below is Claude's. The game began on rules 30, went on under 31 from 
 - **One fight lasted 37.1 seconds** (year 76.3, he over The Ninefold); at 40 it ends by time.
 - **Targets:** leader of year 60 won (Brian, 5,726 to 5,455); holder of the Heart did not.
 
+### The map lags on a phone in the middle and late game; how many raiders there are (2026-12-31, in the design room)
+Brian: "I'm noticing in mobile my game is lagging a bit on the map, and there are tons of Raiders in mid- late game. We need to be very cautious of this and reducing raiders seems like a good candidate"
+
+**How many there are** *(Claude, `RAID` and `SIZES` in `data.js`, the wave in `game.js`, rules number 36; three automatic games on Standard against Fierce, scratch)*: every 6 years (5 on Large) one band leaves a camp in each of the five sectors, as long as fewer than 10 roam (12 on Large) and the sector has a camp left; a band stays until it is beaten. Roaming bands stand at that limit from year 10 to the end. Guards become bands when a system comes near their place and then stay: 2 to 4 in year 10, 12 to 16 in year 50. Strong raiders from year 50, up to 5. Together 25 to 30 bands from year 40, with 55 to 77 planets around years 60 to 70. Of 25 camps 18 to 23 are still there at the end.
+
+**What they cost, a first look on a cloud machine without a graphics card:** of the picture of the whole map (units of `scripts/galaxy4-draw.mjs`, Kelly's game of 2026-12-29) the raiders are 7% in year 59 and 9% in year 87. Of the computing of one step late on (two automatic games), the rivals' thinking is about two thirds and the rules about one third; with no roaming bands at all the rules cost about a third less, which is about a tenth of the whole step. The page makes 6, 12 or 25 steps a second at its three speeds. Where the time goes on a real phone is not measured.
+
+**Seen while reading, to confirm:** the limit of roaming bands seems to count the Heart's guard as one of them.
+
+**Not changed:** the number of raiders. Standard is scored; it waits for his word and for the session's table of what each kind of fewer would buy.
+
+**Order:** kickoff 72, `prototypes/2026-12-31-open-galaxy-map-lag-on-phones/` in the studio repository: where a second of late play goes on a slowed phone, mending what leaves whole games as they are, a table of what would change the course of a game (fewer raiders first), the debug panel's report split into rivals, rules and picture, and a limit in the check. A sitting, about 2.5 hours, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
