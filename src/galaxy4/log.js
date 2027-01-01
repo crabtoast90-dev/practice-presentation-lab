@@ -9,7 +9,7 @@ import { might } from './strength.js';
 import { VERSION } from './version.js';
 import * as R from './game.js';
 
-const DROP = new Set(['info', 'fight', 'acts', 'dirty', 'burnt', 'held', 'lap']); // worked out from the rest, or only for the eye
+const DROP = new Set(['info', 'fight', 'acts', 'dirty', 'burnt', 'held', 'fire', 'lap']); // worked out from the rest, or only for the eye
 const OUT = new Set(['map', 'rnd', 'news', 'stats', 'fight', 'raiders']);
 const small = (v) => (Number.isInteger(v) ? v : Number.isFinite(v) ? Math.round(v * 1e4) / 1e4 : null), skip = (k, v) => v === undefined || typeof v === 'function' || DROP.has(k), deep = (v) => v !== null && typeof v === 'object';
 export function plain(v) { if (Array.isArray(v)) return v.map((x) => (x === undefined ? null : plain(x))); if (deep(v)) { const o = {}; for (const k in v) if (!skip(k, v[k])) o[k] = plain(v[k]); return o; } return typeof v === 'number' ? small(v) : v; }
