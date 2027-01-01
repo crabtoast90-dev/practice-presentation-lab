@@ -1730,6 +1730,11 @@ Brian, in his logs room, on his game of 2026-12-31 (Standard, Fierce, first, rul
 
 **Order** *(my call: a plain fault, put right without a decision of his)*: kickoff 62, `prototypes/2026-12-31-open-galaxy-3d-fight-who-put-it-out/` in the studio repository. A sitting, about 30 minutes, $0.
 
+**Built** *(kickoff 62, 2026-12-31)*: the 3D stage takes who put a planet out from what the rules tell (`deeds` in `fight3d-elements.js`), never from where a shot was drawn from. Wrong since the bounces came in with the reworked elements (rules number 14, 2026-12-30). No rule changed.
+- *(my calls)* A bounce reads "Chiara's Echo puts out Ravel", because its light really comes from the planet it bounced off and the line alone would seem to contradict it. A blow thrown back by Mirador's rule reads "Calder throws the blow back and puts out Verdane". Burn, passed on or not, still reads "Hollowell burns out": nobody struck. All others (shatter, Charges, Relay, Orpheon, Argent) were right and stay "X puts out Y".
+- *(my calls)* Found on the way and put right on the stage: with Chorus and one planet left, the bounce started and ended at the same planet and could not be seen, now it comes from the one that fired; a mirror threw every bounce back a second time; the fight ended on the screen before the last planet put out by a mirror fell; a blow at all planets bounced on from the innermost, and a shatter showed there, now both at the outermost; a bounce is as wide as the strike it belongs to.
+- **Held against the rules** by `scripts/galaxy4-who.mjs` (`--part=fight3d-who`, a quarter of a minute): 13 fights, his four of that game among them, 100 planets put out. The stage as it was fails it, with "Perenna puts out Perenna".
+
 ### The leader loses a larger share of his Prestige in a fight: noted, he does not think he likes it (2026-12-31, in the design room)
 From the same findings of the logs room: "The leader's larger loss (quiet rule 2): The Vanth lost 30.0% and 25.4% instead of 20%. At a flat 20%, same choices, Brian ends near 15,200 and The Vanth near 15,800."
 

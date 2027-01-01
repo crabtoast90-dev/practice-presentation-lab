@@ -22,7 +22,7 @@ export function truth({ you, rival }) {
   return { said, seen, dark: both.map((s) => s.rings.map((p) => +!!p?.dark).join('')), first };
 }
 const NEED = ['echo', 'echo at the same planet', 'passed Burn', 'Burn', 'mirror', 'shatter', 'piled Charges', 'charged', 'struck']; // each of these has to put out at least one planet, or the check proves nothing about it
-export async function whoPage({ open, fail, fits, name, summaries, OUT, ready }) {
+export async function whoPage({ open, fail, name, summaries, OUT, ready }) {
   const L = fights().map(([what, f]) => [what, f, truth(f)]), all = {}; let told = 0; for (const [, , T] of L) for (const k in T.seen) all[k] = (all[k] ?? 0) + T.seen[k]; for (const k of NEED) if (!all[k]) fail(`fight3d who: no planet is put out by "${k}" in these fights any more: choose others`);
   const { page, context } = await open('fight3d who', 'galaxy-4.html?test&q=low&notips&go&year=8&seed=5&fight3d=1'); await ready(page); const shots = { echo: 0, mirror: 0 };
   for (const [what, f, T] of L) {
@@ -34,9 +34,11 @@ export async function whoPage({ open, fail, fits, name, summaries, OUT, ready })
     }, { ...f, you: plain(f.you), rival: plain(f.rival) });
     for (const b of got.bad.slice(0, 4)) fail(`fight3d who: ${what}: ${b}`); if (!got.ended) fail(`fight3d who: ${what}: never ended`); if (got.dark.join() !== T.dark.join()) fail(`fight3d who: ${what}: dark on the stage ${got.dark}, by the rules ${T.dark}`);
     for (const k of new Set([...Object.keys(T.said), ...Object.keys(got.said)])) { told++; if (got.said[k] !== T.said[k]) fail(`fight3d who: ${what}: the stage says "${got.said[k] ?? 'nothing'}", the rules "${T.said[k] ?? 'nothing'}"`); }
-    // One picture of each new line, as it stands on the screen.
-    for (const [k, n] of [['Echo', 'echo'], ['throws', 'mirror']]) if (!shots[n] && got.at[k]) { shots[n] = 1; await page.evaluate(async (k) => { const it = window.__galaxy.three.it, S = it.stage, el = it.el.querySelector('.say'); it.el.hidden = false; it.c.style.opacity = 1; document.body.classList.add('stage3', 'fight3'); S.start(false); for (let n = 0; n < 9000 && !(el.textContent.includes(k) && S.hold?.age > .2); n++) S.frame(1 / 60); S.mute = false; S.frame(1 / 60); S.mute = true; }, k); await page.waitForTimeout(700); await page.screenshot({ path: join(OUT, `${name}-fight3d-who-${n}.png`) }); await fits?.(page, `fight3d who ${n}`); }
+    for (const [k, n] of [['Echo', 'echo'], ['throws', 'mirror']]) if (!shots[n] && got.at[k]) shots[n] = { f: { ...f, you: plain(f.you), rival: plain(f.rival) }, k };
   }
+  // One picture of each new line as it stands on the screen: on the page of the legendary planets, which has the same stage and strip and nothing else over them.
+  await page.goto(new URL('fight-legends.html?test&q=low', page.url()).href); await page.waitForFunction(() => window.__legends?.ready);
+  for (const [n, q] of Object.entries(shots)) if (q) { await page.evaluate(async ({ f, k }) => { const S = __legends.stage, d = S.d, r = d.render, el = document.querySelector('.say'); for (const s of [f.you, f.rival]) { s.dirty = true; for (const p of s.rings) if (p) delete p.w; } await S.load(f); d.render = () => {}; S.start(false); for (let n = 0; n < 9000 && !(el.textContent.includes(k) && S.hold?.age > .2); n++) S.frame(1 / 60); d.render = r; S.frame(1 / 60); }, q); await page.waitForTimeout(600); const out = await page.evaluate((k) => { const el = document.querySelector('.say'), b = el.getBoundingClientRect(); return !el.textContent.includes(k) || el.scrollWidth > innerWidth || b.left < 0 || b.right > innerWidth + 1 || b.top < 0 || b.bottom > innerHeight; }, q.k); if (out) fail(`fight3d who: the line of the ${n} does not fit the screen`); await page.screenshot({ path: join(OUT, `${name}-fight3d-who-${n}.png`) }); }
   await context.close(); summaries.push(`[${name}] fight3d who: ${told} planets put out in ${L.length} fights, their names held against the rules (${Object.entries(all).map(([k, n]) => `${k} ${n}`).join(', ')})`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) for (const [what, f] of fights()) { const T = truth(f); console.log(`\n${what}: ${JSON.stringify(T.seen)}, dark ${T.dark.join(' and ')}`); for (const k in T.said) console.log('  ', T.said[k]); }
