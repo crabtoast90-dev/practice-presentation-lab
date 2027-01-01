@@ -2216,6 +2216,21 @@ Brian, in full: "Assessing your pitches. Number 1, I think this is cool. I don't
 
 **Facts given with the answer** *(Claude, `core.js` and `worlds.js` at rules number 38)*: a world's own trait earns 4.3 to 5.1 a year of its resource on a common world and 6.1 to 6.3 on a legendary one, before people and bonuses; an amount a building adds (Gardens, Observatory) comes after the planet's people and its Foundry and is raised only by what says "You earn more"; 17 of the 143 worlds make two resources.
 
+### The callings: every planet earns the calling's resource, more on a planet that already makes it (2027-01-01, in the design room)
+**Claude's view, which he asked for:** agreed with his lean; four points put to him: how strong the lean is (24 Food a year with no Food planet against 48 with six; if that is too little, triple on a Food planet), where the amount is added (as Gardens add, or into the planet's trait), that Energy and Prestige on every planet cut across his words on buildings of the same day, and that the fighting callings need their own "doubled if" (the building: Arsenal for the War Council, Bastion for the Citadel). Smaller: the calling no longer pays by the people in the capital and the raises lift the number; the rules he liked in the second idea are set aside as a later top level.
+
+Brian, in full: "I think we need the increased lean if we just say +4 food for planet. That isn't really any different from the current shape of the capital callings, where you can use it to supplement your shortcomings. In terms of where the amount is added, I want it to be into the planet's trait. It should be multiplied. For example, if I have irrigations and I get the +4 food, I should be getting +5 or 6, not just the +4. I don't highly value the number going up by exactly 4 after you take it on the planet. Your specific wording of on the trait throws me off a little, though, because I would not want it to show, if you look at the planet's economic trait. That would imply that it is now a food planet if you've taken a food calling, and you should have 6 food by default, which is not how it should work. I am fine with energy and prestige on planets from the capital calling. The fighting callings double diff is a little awkward, I agree. I think your suggestion of using the building makes sense, though. We can go with that for now. Also agreed on your smaller points. Does everything line up here? Do you have any more questions?"
+
+**Decided:**
+- **The four earning callings:** every planet earns an amount of the calling's resource, and a planet that already makes that resource earns more of it, by more than double ("we need the increased lean").
+- **The amount is multiplied** by what multiplies a planet's earnings. It is not the planet's trait: it does not show in the trait, and it does not make the planet a planet of that resource, so it counts towards no set.
+- **Energy and Prestige on every planet from a calling are fine.**
+- **The fighting callings,** "for now": every planet strikes harder with the War Council, more so on a planet with an Arsenal; every planet has more Health with the Citadel, more so on a planet with a Bastion.
+- **The calling no longer pays by the people in the capital;** the four raises lift its number.
+- **Set aside:** one rule of its own for a calling (Academy, Court, War Council were the ones he liked) as a possible top level later.
+
+**A correction Claude owed him:** an amount added as Gardens add is already raised by Irrigation and by the set of its resource (whatever says "You earn more"); what it is not raised by is the planet's own people and its Foundry. So his example with Irrigation holds either way; the real difference of "into the trait" is people and the Foundry.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
