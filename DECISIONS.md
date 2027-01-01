@@ -2405,3 +2405,11 @@ Brian: "Playing on Fierce, I feel like the computer is not contesting me enough 
 - The repair stays although it moves no number. *(my call)*
 - `?rivals=before` plays the rivals of the day before; a kept game goes on with the rivals it began with. *(my call)*
 - Fierce got harder with this, and its bonuses were left alone: that is Brian's to say. *(my call)*
+
+## Four and six Food worlds give more (2027-01-01, rules number 27)
+Brian, on people multiplying: "This generally seems good, except the jump from only 6 to 7% on for food seems too low to satisfaction for a for-set piece. Let's either drop the base to 5% or buff the 4 to 8%. If we do buff the 4 to 8%, then we should probably buff the 6 piece a little bit as well."
+
+- **Chosen of his two ways** *(my call)*: each person adds 6% as before, 8% with four Food worlds (was 7%), 12% with six (was 10%): a third more, then double, the same steps the sets had before people multiplied.
+- **Why not 5%:** it takes from everybody. On the same 60 Standard maps against Fierce, a system earned 1,151 a year in year 60 with 5%, 1,296 before, 1,365 with 8 and 12.
+- **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
+- Strength was not fitted anew: the higher number wins 89.9% of test fights.
