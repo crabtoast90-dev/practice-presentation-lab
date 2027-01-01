@@ -1,10 +1,18 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Fewer clues early on (kickoff 64, 2027-01-01, rules number 28)
+Built and measured; waiting for a game by Brian. Tables: `DECISIONS.md`, same title. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-fewer-early-clues/REPORT.md`.
+- **The rule:** until year 10 (`HINT.early`) a beacon has a clue only if the last one, whoever gave it, is at least 2.5 years old (`HINT.gap`). Otherwise it brings the Science of a beacon with nothing to tell, and is used up. Clues that come by themselves are never held back, but they count as the last one. `G.told` is the year of the last clue; a kept game from before has none and starts with a free beacon.
+- **Where:** `tooSoon`, `archive`, `touch`, `clue` in `game.js`; the news `oldnews` carries `soon`. Words: `beaconCard`, `beaconEarly`, `cluesTold` in `main.js`.
+- **The rule before:** `?clues=old`, or `CLUES=old` in front of a script: whole games as at rules number 27 (`galaxy4-same.mjs`, both maps).
+- **Measuring:** `scripts/galaxy4-clues.mjs`, states `old`, `now`, `spread` (beacons speak first of the world with the fewest clues, `HINT.spread`, not in the game), `far` (before the 70% rule).
+- **Side effect:** the beacons held back bring Science, so the player has about one technology more in year 10; by year 30 it is gone.
+
 ## "Planets beside it earn more" says of what (kickoff 61, 2026-12-31, no change of rules)
 - **The rule (`eco.lend`):** each planet beside such a world gets the share on what its own trait earns, added to its other bonuses. Six worlds; find them with `w.eco.lend`.
 - **Words:** long in `traitLine` (`words.js`), short in `ecoIf` (`card.js`). On a planet of yours `lendLine` (`works.js`) takes the place of the short one and stands under the long one in Details; `lentTo` gives the neighbour's side, for its sum and for the reasons while choosing a ring. Both read the same system with and without the trait, so they follow any change of the rules.
 - **Check:** wording in `scripts/galaxy4-changes.mjs` (part `probes`, both the lines and the cards of Dandelle and Thalor on the page): a line that says planets beside something earn more, without "of ...", fails. Numbers in `scripts/galaxy4-lines.mjs` (part `paid`): the six worlds on every ring of the played systems, about 1,200 times.
-- **Not done:** "Planets beside it strike 20% harder" still tells the share on a planet of yours.
+- **Strike the same way (`war.lend`, seven worlds; Brian, 2027-01-01):** `lendLine`, `lends` and `lentTo` take `'war'` as their last argument; what a Relay or the Crown makes of it is counted in. Tested by `harder` in `galaxy4-lines.mjs`.
 
 ## Rivals go after legendary worlds (kickoff 59, 2026-12-31, rules number 26)
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
@@ -15,7 +23,7 @@ Built and measured; waiting for a game by Brian. Why, tables and what each rule 
 - **Failing on main before this session, not touched:** one line of `--part=cross` on the laptop (in Brian's game of 2026-12-28 no chase of more than eight years).
 
 ## "You earn more" counts for everything you get (kickoff 58, 2026-12-31, rules number 25)
-Built and measured; the lower numbers of 2027-01-01 (rules number 28, `DECISIONS.md`, "'You earn more', the lower numbers") are in; waiting for a game by Brian.
+Built and measured; the lower numbers of 2027-01-01 (rules number 29, `DECISIONS.md`, "'You earn more', the lower numbers") are in; waiting for a game by Brian.
 - **What a lost fight costs** shrinks with the years: `FIGHT.fade` in `data.js`, `fading` and `stake` in `game.js`. A win over a system pays at most `FIGHT.most` times that: whoever reckons with it uses `R.rise`, not `R.lift`.
 - **Switch:** `EARN` in `data.js`, `?earn=old`, `EARN=old` before a script. Off, the game is the one of rules 24: rule, words, camps of people, every number of the sets, technologies, comets, fights and of Nereid and Thetis. Whole games then play out alike (`galaxy4-same.mjs`, both maps).
 - **By the year:** `x.M` (planets) and `hub.M` (capital) in `core.js`: technologies, Arcologies, Applied Theory, the set of the resource (`moreOf`) and the two worlds that raise everything, each multiplied with the others.

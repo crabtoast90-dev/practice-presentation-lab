@@ -1796,6 +1796,52 @@ Brian, while playing (rules 26): "Critical bug. I left it on the final reveal sc
 
 **Order** *(my call: a fault that stops play goes first)*: kickoff 65, `prototypes/2026-12-31-open-galaxy-zoom-out-freeze/` in the studio repository. It rebuilds his game from the log when he has it, puts the cause right, and makes the game go on answering whenever the map's picture fails.
 
+### Star Drive comes down to 30%, and a chase from close has to gain (2026-12-31, in the design room)
+Brian: "I just tried to chase down the orrery, and I was not faster than them, even though I was on very close to them. I'm guessing this is because they had warp drive, which I believe gives 40% move speed, and so does chasing. We should retune this a little bit so that you can still chase someone down from close even if they have warp drive, though it takes longer. I've been feeling warp drive is overtuned, so we could probably just nerf it to 30%."
+
+**What the rules do today** *(Claude, `speedOf` and `close` in `game.js`, `FIGHT.chase` and `FIGHT.gain`, rules number 27)*: Star Drive is 40%, as he thought. The chase is not 30% on top of the chaser's own speed: a chaser flies 30% faster than **the faster of the two**, so it gains on any prey, Star Drive or not. But only while it is within two places of its prey, counted along the lanes (his own rule of 2026-12-28, "nobody should chase just to travel faster"). Farther off it flies at its own speed, and a prey with Star Drive is 40% faster than a chaser without. What looks close on the map can be three places or more by the lanes.
+
+**Tried in the rules** (a system flying away from its chaser, three Large maps, years 30 and 55; the flight was steered crudely, so the years are rough): from one place apart the prey was caught in 0.3 to 1.9 years, with Star Drive or without; from two places in 0.5 to 7.8 years; from three places mostly in 5 to 12 years; from five places a prey with Star Drive against a chaser without was caught in one game of three, and in the others the gap doubled in fourteen years (70 to 142, 79 to 142).
+
+**Star Drive in the tables** (the night of 2026-12-31, rules 15, 10,000 games of automatic players, before systems flew faster from year 50): about half of all systems learned it, and those won 17% and 18% of their games where a fifth is even; allowing for who learned it, +1 ±1. Automatic players do not chase or keep away as he does.
+
+**What happened in his own chase is not known yet**: the log of that game had not come.
+
+**His call:** Star Drive 30%; a chase from close catches even a prey with Star Drive, though it takes longer.
+
+*(My calls in the order, his to change:)* "close" becomes what looks close on the map and not two places by the lanes, the session proposing the measure and the number; his rule of 2026-12-28 holds; the session first rebuilds his chase from the log if it is there.
+
+**Order:** kickoff 66, `prototypes/2026-12-31-open-galaxy-star-drive-and-the-chase/` in the studio repository. A sitting, about an hour and a half, $0.
+
+### Kickoff 66 is withdrawn; Star Drive stays at 40% for now (2026-12-31, in the design room)
+Brian, a few minutes after kickoff 66 was handed over: "Let's forget this kickoff then. Though we should investigate why I was not catching them, because it was not multiple places by the lane. I was in the same lane as them. We can hold off on nerfing Star Drive for now."
+
+The entry above, "Star Drive comes down to 30%, and a chase from close has to gain", is **not in force**: Star Drive stays at 40%, and "close" stays two places by the lanes. Its explanation of his chase, that what looked close was three places or more by the lanes, was wrong: he was on the same lane.
+
+### Why a chase on the same lane did not catch: two ways found in the rules (2026-12-31, in the design room)
+**Tried in the rules** *(Claude; rules number 27, Large maps, chaser one place behind its prey on one line of lanes, the prey with Star Drive unless said)*:
+- **The rule works when the prey only flies away.** The chaser flew 25 a year against the prey's 20 in year 40 (34 against 26 in year 62) and caught it on five maps of five, after 1.2, 2.6, 3.1, 3.3 and 4.0 years. It gains about 5 a year on a lane that is about 20 long, so a chase from one lane back takes years even when nothing is wrong.
+- **A prey that is itself chasing somebody near it cannot be caught.** Then it too flies 30% faster than the faster of its pair: chaser 25, prey 24 a year with Star Drive; 18 and 18 without. The gap does not close. The rule was written for one chaser and one prey (Brian, 2026-12-28: "nobody should chase just to travel faster"); nobody decided what happens when the prey is a chaser too.
+- **Within six years of a fight between the two, the chase is refused** ("calm"), and a system that only follows gets no chase speed and no fight.
+
+**Not known:** which of these, or something else, happened in his chase of The Orrery. The log of that game has not come; a block with the questions to ask it was handed to him for the logs room. **Nothing is ordered or changed.**
+
+### The freeze of a shatter lasts half a second (2026-12-31, in the design room)
+Brian: "Separately, I think the sun duration on the shatter freezing the outmost planet is too long. It doesn't need to be long to be satisfying. Let's reduce it by half. I think it's 1 second, so 0.5 seconds."
+
+It is one second today (`ICE.freeze` in `elements.js`; "sun" read as "stun"). **His call:** half a second. Handed to him as a block to paste into the session of kickoff 63, which is at work in the same file, or into a session of its own if that one has finished.
+
+### Six Water mends and quickens every planet, at half (2026-12-31, in the design room)
+Brian: "Lets change 6 piece water bonus to mend all your planets at half the heal and turn rate value on every attack"
+
+**What Water does today** *(Claude, `strike`, `mendOf`, `fastOf`, `quickOf` in `core.js`, `WATER` in `elements.js`, rules number 27)*: when a Water planet strikes, it mends the one planet that is hurt most, and a planet that was really mended turns and strikes faster for a second and a half: 25% faster, 40% with four Water. A second Water planet quickening the same planet adds half as much as the one before. Six Water today: 60% faster, and all mending 75% stronger on top of two Water.
+
+**His call:** with six Water every attack mends all his planets at half the mending and quickens them at half the value.
+
+*(My calls in the order, his to change:)* it takes the place of what six Water does today; the half is taken from the strike as it is with four Water, so 20% faster for each planet; "on every attack" is read as every strike of a Water planet, and every planet is quickened whether it needed mending or not; it goes together with kickoff 63, where a planet of Shadow and Water mends once for every planet its strike hits; no other number of Water is changed.
+
+**Order:** kickoff 67, `prototypes/2026-12-31-open-galaxy-six-water/` in the studio repository. A sitting, about an hour and a quarter, $0.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -2499,6 +2545,7 @@ Brian's words stand under "'Planets beside it earn 15% more' does not say of wha
 - **The little arrow above your planets** from such a world to its neighbour had the colour of the world's own resource, so Dandelle's was Food green whatever it raised. It now has the colour of what it raises there. *(my call: it told the same wrong story)*
 - **How to play** did not carry the rule; one sentence under "What earns" does now. *(my call)*
 - **Its twin, "Planets beside it strike 20% harder", is as it was** (he understood it). It is a share of the same sort: on a planet with other bonuses it shows as less.
+- **Strike in numbers too (2027-01-01).** Asked whether the strike line should give real numbers on a planet of his as well, Brian: "Strike in numbers too". The card of Quill, Nacre, Elysia, Candela, Dandelle, Lucerne or Argent with you says "Beside it, Kindle gains 3 Strike"; the neighbour's sum "Beside Dandelle: 3 Strike"; while choosing a ring, "Kindle gains 3 Strike: beside Dandelle". On the map the rule stays as it was. In the played games 979 of 1,824 neighbours gained less than the share the line named. No rule changes.
 
 ## Four and six Food worlds give more (2027-01-01, rules number 27)
 Brian, on people multiplying: "This generally seems good, except the jump from only 6 to 7% on for food seems too low to satisfaction for a for-set piece. Let's either drop the base to 5% or buff the 4 to 8%. If we do buff the 4 to 8%, then we should probably buff the 6 piece a little bit as well."
@@ -2508,7 +2555,30 @@ Brian, on people multiplying: "This generally seems good, except the jump from o
 - **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
 - Strength was not fitted anew: the higher number wins 89.9% of test fights.
 
-## "You earn more", the lower numbers, and less Prestige from fights (2027-01-01, rules number 28)
+## Fewer clues early on (kickoff 64, 2027-01-01, rules number 28)
+Brian's words stand under "Clues give away a legendary world's exact place too fast since the 70% rule". Both maps. $0.
+
+- **The rule** *(my call)*: until year 10 a beacon has a clue only if your last clue, whoever gave it, is at least 2.5 years old. Otherwise it brings Science, as a beacon with nothing to tell always did. Clues that come by themselves stay. The 70% rule stays.
+- **Counted:** 60 maps of each size under every rule, the automatic player in the first seat, four Fierce rivals, the same maps; the first 35 years, 24 of them to year 50.
+
+| | Standard, before | Standard, now | Standard, spread | Large, before | Large, now | Large, spread |
+|---|---|---|---|---|---|---|
+| clues by year 10 / 20 / 30 | 4.5 / 6.9 / 7.3 | 2.8 / 5.5 / 6.0 | 4.5 / 6.4 / 6.8 | 4.4 / 6.9 / 7.4 | 2.7 / 6.0 / 6.5 | 4.3 / 6.4 / 6.9 |
+| exact places given by year 10 / 20 / 30 | 0.90 / 1.80 / 2.02 | 0.15 / 1.03 / 1.38 | 0.15 / 1.08 / 1.42 | 0.95 / 1.83 / 2.15 | 0.08 / 1.43 / 1.70 | 0.23 / 1.25 / 1.72 |
+| year of the first exact place, middle game (earliest) | 6.6 (2.0) | 13.2 (7.5) | 15.8 (4.5) | 6.9 (2.0) | 11.8 (7.2) | 13.1 (3.8) |
+| games with one before year 8 | 60% | 3% | 7% | 67% | 2% | 12% |
+| first legendary world taken, middle game | 27.8 | 29.3 | 26.9 | 28.6 | 28.9 | 30.6 |
+| legendary worlds in year 30, first player / each rival | 0.65 / 0.56 | 0.55 / 0.58 | 0.75 / 0.57 | 0.65 / 0.52 | 0.62 / 0.53 | 0.55 / 0.55 |
+| the same in year 50 (24 maps) | 1.38 / 0.76 | 1.08 / 0.96 | 1.33 / 0.85 | 1.00 / 0.94 | 1.00 / 0.90 | 1.13 / 0.88 |
+
+- **The first player's legendary worlds:** every difference between before and now is within chance but one: on Standard each rival holds 0.20 more in year 50 (chance moves that 0.11, on 24 maps). The first player's 0.29 fewer there is within chance (0.46).
+- **Tried and not taken** *(my calls; replayed on 54 recorded games)*: beacons silent for the first 6 to 8 years (one clue in all that time, then a burst); every second beacon empty (about a fifth of games still give a place before year 8); no clue by itself in years 2 to 4 (hardly slows anything); the 2.5 years for the whole game (two fifths of games then give no exact place by year 35). Fewer beacons near a home was not tried: it changes every map.
+- **The other way, as many clues spread over the worlds within reach:** slows the exact places just as well, but leaves over four clues by year 10, so it does not do what he asked. Built for measuring only (`HINT.spread`).
+- **Side effect:** the beacons held back bring Science: 3.6 technologies in year 10 on Standard where it was 2.7, 3.4 for 2.6 on Large. By year 30 the difference is gone. Left alone: how much Science they bring is Brian's to change.
+- **On the page:** the card of a beacon says until which year it has no clue, and why; its news says so too; How to play has "Clues to legendary worlds" with all of it, the 70% as well.
+- `?clues=old` plays the rule before.
+
+## "You earn more", the lower numbers, and less Prestige from fights (2027-01-01, rules number 29)
 Brian, on the report of kickoff 58: "Okay, you can build your numbers, but I also want to nerf the prestige gain from fights in this case. I think the previous tuning was pretty good around how swingy prestige was later in the game. I don't want it to be the case that you are now getting 40,000 prestige from wins. Let's nerf it to account for how this scales late game. I'll trust you to find a number that makes sense and play it." All numbers here *(my numbers)*; `?earn=old` still plays the game before 'you earn more'; $0.
 - **As proposed:** the set of a resource 25% (40%), four Prestige 60% in all (190%), six 100% (290%); Star Collectors, Irrigation, Shared Archives, Famous Skies 25% (35%), Arcologies 12% (20%), Applied Theory 1.5% (2%); comets two thirds (an Energy comet 244 in year 30, 424 in year 60, raised by what raises Energy); buildings and the capital's levels at their old prices.
 - **A lost fight costs** 15% of the loser's Prestige until year 30, then less every year, 7.5% from year 60 on (20% in every year before); when far ahead at most 26%, late 13% (35%).
@@ -2527,3 +2597,4 @@ Brian, on the report of kickoff 58: "Okay, you can build your numbers, but I als
 | Largest win in any game | 17,278 | 12,542 | 18,484 | 15,301 |
 | Third, fourth, sixth world in year | 8.7, 18.9, 42.1 | 8.8, 18.6, 42.7 | 9.2, 20.1, 42.6 | 9.0, 19.2, 42.5 |
 | Worlds taken, buildings, Great ones | 10.0, 11.8, 10.7 | 9.7, 11.4, 10.3 | 10.3, 11.9, 10.9 | 10.0, 11.5, 10.6 |
+- Measured on the rules as they stood before the clues of kickoff 64 and the new six Water were merged in; those are not in these games.
