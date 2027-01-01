@@ -2,12 +2,14 @@
 
 ## A yardstick for the rivals (kickoff 74, 2027-01-01, no change of rules)
 Measuring only; nothing in the game is different. Tables and opinion: `RIVALS-answers.md`, part 11; KellyNToast1 `prototypes/2027-01-01-open-galaxy-rivals-yardstick/REPORT.md`.
-- **The stand-in for Brian:** `src/galaxy4/standin.js`, his nine answers as numbers (`LIKE`) and a mind of its own. Any seat can have it: `makeBrain(side, { mind: ponder })` (`mind` is asked in `thinkRun`, `brain.js`). `LIKE.eager` is the one that goes for rivals early. In the night it is `brian` in `KIT` (`galaxy4-play.mjs`); to let it play put that name into `NIGHT.standin.kind`. No page loads it.
+- **The stand-in for Brian:** `src/galaxy4/standin.js`, his nine answers as numbers (`LIKE`) and a mind of its own. Any seat can have it: `makeBrain(side, { mind: ponder })` (`mind` is asked in `thinkRun`, `brain.js`). `LIKE.eager` is the one that goes for rivals early. In the night it is `brian` in `KIT` (`galaxy4-play.mjs`), named in `NIGHT.standin.kind` since 2027-01-01 by Brian's word; it picks its own first world there (`opens`). No page loads it.
 - **Whole games with it:** `node scripts/galaxy4-yard.mjs --first=like|early|rival --size=large|standard --n=40 [--more=press] [--less=...] --keep=file`, about ten minutes for 40; two sets on the same maps side by side `--beside=before,after` (several files with `+`).
 - **How like him:** `node scripts/galaxy4-standin.mjs` (`--who=like,rival`: every choice of his logs asked anew; `--shape`: his games).
 - **What the rivals did in his games:** `node scripts/galaxy4-seats.mjs --old=<folder with one copy of src per number of the rules>`; without the right rules a log cannot be rebuilt.
 - **Trap in the logs:** `entries()` of a read log hands out one object that changes; whoever keeps a moment has to copy it at once (`structuredClone(e.at)`).
-- **Three rules on trial:** `TRIED` in `brain.js`, worked at the end of the buying and before the choice of a goal in `ponder` (`wits.js`), numbers `WITS.spend`, `.press`, `.leave`. `WITS.away` is another thing and older (how near the leader is for a goal to count less): a new number in `WITS` needs a name nobody has.
+- **Going for a legendary world early** (`soon`, `round`, off, 2027-01-01): `aim`, `spares`, `coreOf` in `wits.js`, numbers `WITS.soon`, `WITS.round`; `B.aim` is the world it goes for. Measured in part 11.
+- **Five rules on trial:** `TRIED` in `brain.js`, worked at the end of the buying and before the choice of a goal in `ponder` (`wits.js`), numbers `WITS.spend`, `.press`, `.leave` for the other three. `WITS.away` is another thing and older (how near the leader is for a goal to count less): a new number in `WITS` needs a name nobody has.
+- **Seen, not changed:** six worlds together (Hibernia, Nivane, Orpheon, Marigold, Morrow and the Heart, with moons of other elements) give a Strength of 10 to the power of 26 by the game's own measure, and measuring it takes over a second and a half in one go; a fight or a thought about that system would hold the page up.
 - **Games go apart fast:** the same map with one small change is another game by year 60. Sixty maps show a difference of about 20 points and no less; anything finer belongs to the night.
 
 ## The map late in the game on a phone (kickoff 72, 2027-01-01, no change of rules)

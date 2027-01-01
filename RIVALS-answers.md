@@ -510,3 +510,35 @@ The same stand-in, but before year 40 it goes for any rival it expects to beat. 
 2. **Teach rivals to go for a legendary world early and to build on its element.** It is his own read, both halves are in the logs, and it is the one difference that is there by year 25, before everything else drifts apart. Standing before one they take it in 88% of cases, so the fault lies before that: in getting there, and with the Energy in hand.
 3. **If one of the three, then `spend` first:** it costs no time and breaks nothing, but by itself it wins nothing either. I would only do it together with a better use for Energy late in the game (from year 66 eleven years of income lie there, and the best purchase adds 7%).
 4. **Leave `press` as it is asked for, or make it a question of taste.** A rule that goes for whoever leads mostly hits other rivals. One that presses only the first player would make it harder for him, but then the rivals single him out. That is his call. *(His answer, 2027-01-01: "I don't want extra rules for the rivals to press specifically the player. It's fine to press the leader, but I don't want the player to be particularly targeted.")*
+
+### The early legendary rule *(ordered by Brian the same day, off in the game; rules number 38)*
+Brian: "Yes, you may build the early legendary role." Two switches, meant to go together (`soon`, `round` in `TRIED`, `brain.js`; worked in `wits.js`; numbers `WITS.soon`, `WITS.round`).
+- **soon:** from two planets and year 3 until year 50 a rival without a legendary world picks the one it can have soonest for what it brings, among those it knows and whose guards it beats. Until it has one, Energy counts two and a half times as much for it, it buys nothing that puts that world off, and it sets out when the Energy will be there on arrival.
+- **round:** once it holds one, it builds on that world's elements instead of the one it began with, and worlds that carry them count a quarter more.
+- **No world counts double.** That was taken out by his word (part 9), and this does not bring it back.
+
+**What stood in the way** (24 maps, rivals with a first version of `soon`): in years 10 to 15 a rival makes 13 to 16 Energy a year and the stand-in 26 to 31, while the cheapest one it knows costs about 244. In year 10 40% knew of none and 38% only of guarded ones. That is why Energy comes first now.
+
+**Rivals against rivals**, two with both rules against three without, 80 Standard games: those with them win **49%, ±5.5, where 40% is even**. They hold 1.18 legendary worlds in year 60 against 0.88. Of all rules tried in this part, the only one that makes a rival better beyond chance.
+
+**With the stand-in**, 60 maps (41 to 70 of each size), none of them used to find the numbers:
+
+| | Today | soon | **soon and round** |
+|---|---|---|---|
+| Rivals with a legendary world by year 25 | 18% ±4 | 34% ±5 | **34% ±5** |
+| by year 35 | 45% ±5 | 56% ±5 | 55% ±5 |
+| Held by a rival, year 30 / 50 | 0.39 / 0.70 | 0.50 / 0.72 | 0.50 / 0.77 |
+| Held by the stand-in, year 30 / 50 | 1.17 / 1.77 | 1.03 / 1.80 | 1.05 / 1.82 |
+| Four or more planets of its element, a rival, year 50 | 20% ±4 | 17% ±4 | 23% ±5 |
+| A rival's Strength, tens to the power of, year 75 | 3.09 ±.15 | 2.75 ±.16 | 2.95 ±.16 |
+| The stand-in wins | 27 | 31 | 29 |
+| Thinking, a step | 4.0 ms | 3.7 ms | 3.6 ms |
+
+- **They get their first one earlier,** nearly twice as many by year 25, and it costs no time to think.
+- **The player keeps his lead in legendary worlds**, as Brian wants it: about 1.8 against 0.8 in year 50.
+- **`soon` alone makes rivals weaker later on.** `round` makes up for most of it, so the two belong together.
+- **The stand-in does not win less often.** 29 against 27 of 60 says nothing either way; better rivals beat each other first.
+- **They still do not build around it much**: 23% against 20% is within chance.
+- **There is a ceiling:** Standard has six of the early legendary worlds and Large ten, for five systems, so rivals cannot all have one by year 25.
+
+**My opinion:** switch both on for Fierce, after the night's games have been seen with today's rivals once, so that there is something to hold it against. It is the first rule that makes rivals better players, and it does not take legendary worlds from him. It will not by itself bring him to 40%. Strength is still missing after that: in the middle game the stand-in is several times as strong as a typical rival.

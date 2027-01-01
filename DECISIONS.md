@@ -2098,7 +2098,7 @@ Ordered above ("Making the rivals better" and "How he plays, for the stand-in").
 ### His answers to the yardstick (2027-01-01)
 Brian, dictated: "1. Yes, you may build the early legendary role. 2. Yes, let's have the stand enjoy the nightly games. 3. I don't want extra rules for the rivals to press specifically the player. It's fine to press the leader, but I don't want the player to be particularly targeted. No, we can hold off on technologies holding during a chase." *(Claude reads "role" as rule and "the stand enjoy" as the stand-in join.)*
 
-- **The early legendary rule** is built behind a switch that stays off, and measured; see `RIVALS-answers.md`, part 11.
+- **The early legendary rule** is built as two switches that stay off, `soon` and `round`, and measured (`RIVALS-answers.md`, part 11): twice as many rivals have a legendary world by year 25, and rivals with the rule win 49% where 40% is even. The stand-in wins as often as before. My advice is to switch both on for Fierce; his word is open. Energy before everything until the first one is in hand is *(my call)*, and so is that the two go together.
 - **The stand-in plays in the night** from now on: 1,000 of the 5,000 games on each map, as the night was laid out for it.
 - **No rule singles out the player.** A rule that goes for whoever leads is allowed.
 - **Technologies** still come to a rival while the player chases it.
