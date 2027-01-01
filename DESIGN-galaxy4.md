@@ -228,20 +228,20 @@ A moon carries one element. Hung on a planet, it lets that planet fight with tha
 
 One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
 
-**A building does and costs the same on every planet** (Brian, 2027-01-01; from 2026-12-30 until then it went by the rarity of its world). The first costs 80 Energy. **Every building ever bought makes the next 15% dearer**; making one Great counts as buying one, and one that was taken down or lost still counts. Making one Great costs 5 times what a building costs at that moment. Worlds do not make buildings dearer, nor buildings worlds. Bulk Orders and the Energy set take their share off.
+**A building does and costs the same on every planet** (Brian, 2027-01-01; from 2026-12-30 until then it went by the rarity of its world). The first costs 80 Energy. **Buildings grow dearer by the same rule as worlds** (Brian, the same evening: "Cost scales with gold spent on buildings, just as planet cost scales with gold spent on planets"): for every 100 Energy of buildings ever bought, counted at the first price and not at what was paid, the next one costs 20% of its first price more. So a building adds 16%, and making one Great 80%. One that was taken down or lost still counts. Making one Great costs 5 times what a building costs at that moment. Worlds do not make buildings dearer, nor buildings worlds. Bulk Orders and the Energy set take their share off.
 
-| Buildings bought before | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 |
-|---|---|---|---|---|---|---|---|---|---|
-| The next building, Energy | 80 | 92 | 106 | 122 | 140 | 161 | 185 | 245 | 324 |
-| Making one Great, Energy | 400 | 460 | 529 | 608 | 700 | 805 | 925 | 1,224 | 1,618 |
+| Bought before | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 6 and 1 made Great | 6 and 3 made Great | 6 and 6 made Great |
+|---|---|---|---|---|---|---|---|---|---|---|
+| The next building, Energy | 80 | 93 | 106 | 118 | 131 | 144 | 157 | 221 | 349 | 541 |
+| Making one Great, Energy | 400 | 464 | 528 | 592 | 656 | 720 | 784 | 1,104 | 1,744 | 2,704 |
 
 | Building | What it does | Great |
 |---|---|---|
-| **Foundry** | The trait of this planet earns 35% more | Its trait earns 95% more |
-| **Gardens** | +5 Food a year | +14 Food a year |
-| **Observatory** | +6 Science a year | +16 Science a year |
-| **Arsenal** | +70% Strike | +125% Strike, and it gives Barrage. If it has Barrage already, every enemy planet takes half as much again |
-| **Bastion** | +150% Health | +400% Health |
+| **Foundry** | The trait of this planet earns 35% more | Its trait earns 130% more |
+| **Gardens** | +5 Food a year | +20 Food a year |
+| **Observatory** | +6 Science a year | +24 Science a year |
+| **Arsenal** | +70% Strike | +200% Strike, and it gives Barrage. If it has Barrage already, every enemy planet takes half as much again |
+| **Bastion** | +150% Health | +600% Health |
 | **Relay** | When this planet fires, your next planet inward also fires, at 40%. Relays don't trigger other Relays | When this planet fires, your next planets inward and outward also fire, at 60%. Relays don't trigger other Relays |
 
 - **Every bonus counts on all the others** (Brian, 2027-01-01): 50% more is 50% more of all the planet has, whether from a trait, its home, a neighbour, a set, a building, a calling, its people or a technology. Something counted ("for each other planet") is added up within its own line first. The card of a planet also says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
@@ -320,7 +320,7 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 - Common world 34, rare 84, legendary 182. Buildings: section 11.
 - **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs 50% of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
 - **Common ones are the cheap way:** after four common worlds a rare one costs 141 Energy, after four legendary ones 390.
-- Buildings and the capital's calling grow dearer with nothing.
+- Buildings grow dearer with the Energy spent on buildings, by the same rule (see Buildings).
 - Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
 - If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
 

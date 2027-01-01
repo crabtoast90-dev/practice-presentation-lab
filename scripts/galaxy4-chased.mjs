@@ -19,7 +19,7 @@ export function chasedRules() {
     const T = { ups: 0, free: 0, after: 0, other: 0, eco: 0 }; for (const seed of [3, 5]) for (const year of [30, 72]) for (const call of ['arms', 'market']) {
       // everything else stands still (no clock but the one of the thoughts), so what changes its Strength is what it buys; the order of its planets and its technologies are left out of it
       const run = (hunter) => { const { G, s } = rich(foes, seed, year, call), b = brain(foes); b.sorted = 1e9; for (const q of G.sys) q.hunt = null; if (hunter != null) G.sys[hunter].hunt = 1; s.at = null; s.leg = { a: s.home, b: G.nodes[s.home].to[0], d: 1 }; const m = might(like(s)), was = has(s); think(G, b, 8); return { G, s, b, up: might(like(s)) > m * UP, war: wars(s), was, now: has(s) }; };
-      const a = run(0), n = run(null), o = run(2); T.ups += a.up || a.war > 0; T.free += n.war > 0; T.other += o.now === n.now; T.eco += a.now !== a.was; a.G.sys[0].hunt = null; think(a.G, a.b, 8); T.after += wars(a.s) > 0;
+      const a = run(0), n = run(null), o = run(2); T.ups += a.up || a.war > 0; T.free += n.war > 0; T.other += o.now === n.now; T.eco += a.now !== a.was; a.G.sys[0].hunt = null; a.s.energy = 5000; /* what it bought while chased may have emptied its purse */ think(a.G, a.b, 8); T.after += wars(a.s) > 0;
     }
     const name = D.FOES[foes].name ?? foes; ok(!T.ups && T.free > 5, `${name}: chased by you it never buys Strength (8 systems, ${T.free} of them would have)`); ok(T.eco > 0, `${name}: chased it still buys what only earns (${T.eco} of 8)`); ok(T.after >= T.free, `${name}: the chase over, it buys again (${T.after} of 8)`); ok(T.other === 8, `${name}: chased by another rival it buys as ever`);
   }

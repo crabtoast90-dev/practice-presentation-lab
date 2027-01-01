@@ -43,7 +43,7 @@ const better = (s, g) => { const a = fresh(copy(as(s, g.rings))), b = fresh(copy
 // Late: every building that only earns can give way to one that fights, when the Energy is there for it.
 function arm(G, i, s, keep) {
   const purse = s.energy - keep, m0 = guess(s); let best = null;
-  for (const { p, r } of live(s)) { if (p.dark || !p.b || ['arsenal', 'relay', 'bastion'].includes(p.b)) continue; const c1 = R.buildPrice(s, p), c2 = c1 + R.buildPrice(s, p, true) * (SAME.on ? 1 + WORK.more : SITE.on ? 1 : 1.15); if (purse < c1) continue; for (const b of ['arsenal', 'relay', 'bastion']) { const m = s.rings.slice(), great = purse >= c2; m[r] = { ...p, b, great }; const t = as(s, m), up = guess(t) / Math.max(1, m0); if (!best || up > best.up) best = { r, b, up, great, rings: m }; } }
+  for (const { p, r } of live(s)) { if (p.dark || !p.b || ['arsenal', 'relay', 'bastion'].includes(p.b)) continue; const c1 = R.buildPrice(s, p), c2 = c1 + (SAME.on ? R.workPrice(s, true, WORK.first) : R.buildPrice(s, p, true) * (SITE.on ? 1 : 1.15)); if (purse < c1) continue; for (const b of ['arsenal', 'relay', 'bastion']) { const m = s.rings.slice(), great = purse >= c2; m[r] = { ...p, b, great }; const t = as(s, m), up = guess(t) / Math.max(1, m0); if (!best || up > best.up) best = { r, b, up, great, rings: m }; } }
   if (!best || best.up < WITS.arm || !better(s, best)) return false; R.raze(G, i, best.r); if (!R.build(G, i, best.r, best.b)) return false; if (best.great) R.makeGreat(G, i, best.r); return true;
 }
 

@@ -6,6 +6,7 @@ import { FIRE, ICE, LIGHT, SHADOW, WATER } from '../../src/galaxy4/elements.js';
 import { WORLDS } from '../../src/galaxy4/worlds.js';
 import { KEYS } from '../../src/galaxy4/words.js';
 const { TIME, RES, RINGS, HOME, POP, HUB, KINDS, BURN, ARMOUR, MEND, CHARGE, PILE, ECHO, TWO, SETS, BUILD, WORKS, WORK, BARRAGE, STEPS, buildLine, CALL, CALLINGS, PRICE, FOES, HEAR, HULL, TECH, TRAVEL, FASTER, PROBE, HINT, FIGHT, RAID, LOOT, LOOSE, MAP, DUST, COMET, RIVALS, BUILDS, WITS, SIZES } = D;
+const SPENT = [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [6, 1], [6, 3], [6, 6]];   // buildings bought, and how many of them were made Great: what the next one costs then
 const pc = (v) => `${+(v * 100).toFixed(1)}%`, row = (...a) => `| ${a.join(' | ')} |`, head = (...a) => `${row(...a)}\n|${a.map(() => '---').join('|')}|`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (r) => WORLDS.filter((w) => w.rarity === r).length, S = MAP.planets, up = ([a, b]) => `${a} + ${b} for each year of the game`, at = ([a, b], y) => Math.round(a + b * y);
 const per = MAP.sector, kinds = { 'known by their element at first sight: common worlds': S.common, 'rare worlds': S.rare };
@@ -212,10 +213,10 @@ A moon carries one element. Hung on a planet, it lets that planet fight with tha
 
 One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
 
-**A building does and costs the same on every planet** (Brian, 2027-01-01; from 2026-12-30 until then it went by the rarity of its world). The first costs ${WORK.first} Energy. **Every building ever bought makes the next ${pc(WORK.more)} dearer**; making one Great counts as buying one, and one that was taken down or lost still counts. Making one Great costs ${WORK.great} times what a building costs at that moment. Worlds do not make buildings dearer, nor buildings worlds. Bulk Orders and the Energy set take their share off.
+**A building does and costs the same on every planet** (Brian, 2027-01-01; from 2026-12-30 until then it went by the rarity of its world). The first costs ${WORK.first} Energy. **Buildings grow dearer by the same rule as worlds** (Brian, the same evening: "Cost scales with gold spent on buildings, just as planet cost scales with gold spent on planets"): for every 100 Energy of buildings ever bought, counted at the first price and not at what was paid, the next one costs ${pc(WORK.climb)} of its first price more. So a building adds ${pc(WORK.climb * WORK.first / 100)}, and making one Great ${pc(WORK.climb * WORK.first * WORK.great / 100)}. One that was taken down or lost still counts. Making one Great costs ${WORK.great} times what a building costs at that moment. Worlds do not make buildings dearer, nor buildings worlds. Bulk Orders and the Energy set take their share off.
 
-${head('Buildings bought before', ...[0, 1, 2, 3, 4, 5, 6, 8, 10])}
-${[1, WORK.great].map((m, i) => row(i ? 'Making one Great, Energy' : 'The next building, Energy', ...[0, 1, 2, 3, 4, 5, 6, 8, 10].map((n) => Math.round(WORK.first * m * (1 + WORK.more) ** n).toLocaleString('en-US')))).join('\n')}
+${head('Bought before', ...SPENT.map(([n, g]) => (g ? `${n} and ${g} made Great` : n)))}
+${[1, WORK.great].map((m, i) => row(i ? 'Making one Great, Energy' : 'The next building, Energy', ...SPENT.map(([n, g]) => Math.round(WORK.first * m * (1 + WORK.climb * WORK.first * (n + g * WORK.great) / 100)).toLocaleString('en-US')))).join('\n')}
 
 ${head('Building', 'What it does', 'Great')}
 ${Object.entries(BUILD).map(([k, b]) => row(`**${b.name}**`, ...[false, true].map((g) => buildLine(k, { rarity: 'rare' }, g)))).join('\n')}
@@ -255,7 +256,7 @@ ${[...Object.keys(KINDS), ...Object.keys(RES), null].map(tech).join('\n')}
 - Common world ${PRICE.common}, rare ${PRICE.rare}, legendary ${PRICE.legendary}. Buildings: section 11.
 - **Worlds grow dearer with the worlds you took:** for every 100 Energy of worlds taken in this game, counted at the list price and not at what you paid, the next world costs ${pc(PRICE.climb)} of its list price more. A world you gave up still counts, the Heart counts as a legendary one, the world you begin with counts for nothing (Brian, 2026-12-30: "the solve here is to have planets go up in price based on gold that you spend on planets, not on buildings").
 - **Common ones are the cheap way:** after four common worlds a rare one costs ${Math.round(PRICE.rare * (1 + PRICE.climb * 4 * PRICE.common / 100))} Energy, after four legendary ones ${Math.round(PRICE.rare * (1 + PRICE.climb * 4 * PRICE.legendary / 100))}.
-- Buildings and the capital's calling grow dearer with nothing.
+- Buildings grow dearer with the Energy spent on buildings, by the same rule (see Buildings).
 - Four and six Energy planets make everything cheaper, the technology Bulk Orders only buildings.
 - If you stand at a world you cannot pay for yet, you can ask to be told: the years run on and stop when you have enough.
 
