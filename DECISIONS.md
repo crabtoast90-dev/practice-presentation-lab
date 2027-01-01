@@ -2013,6 +2013,8 @@ Brian: "On the docket for tomorrow: building and technology design review"
 
 His no-anchoring rule holds for it: the design room brings the facts and names the areas, and gives a view on an area only after his own. *(My call:)* a sheet of facts is made ready on the morning of 2027-01-01 from the rules as they stand then and from that night's run: every building and technology, what it does and costs, how often it is bought or learned and how often its holders win, and what changed in the last days. Held items that belong to it: Star Drive stays at 40% "for now" (kickoff 66 withdrawn); the Bastion's line and the rule that people multiply everything else (2026-12-31); every bonus of a planet counting on all its others (2027-01-01 by the rules' date).
 
+**Added to the same day** (Brian, 2027-01-01): "Add the legendary strategy lines to tomorrow's docket". His line on each legendary world and how he plays around it, for the rivals and the stand-in (`RIVALS-answers.md`, part 10, his offer in answer 5). Four are given (Morrow, Orpheon, Calypso, Proserpine); nineteen are open. *(My call:)* the morning's sheet lists the nineteen with what each does by the rules of that morning, so he can say a line to each.
+
 ### The rivals cannot keep up: how to go about making them better (2026-12-31, in the design room)
 Brian, with the log room's notes (`hero/galaxy4/logs/LOG-ROOM.md`): "We need to think about how to make the rival AI better. I have won 5 in a row on Fierce. We talked about extracting learnings and rules from my logs to apply to the rivals but haven't done that. I think we also should extract learnings from the 5000 games per night that aren't specific to the tuning of individual combat or resource types, though that is hard to separate. How do you think we should go about improving the AI for rivals?"
 
@@ -2045,6 +2047,39 @@ Brian: "Feel free to ask me questions to help the standin". Nine questions were 
 **A rule for the rivals, his words:** "I don't want rivals building combat buildings in response to the player chasing them, it's important that when you decide to chase from seeing you have a strength advantage as the player that that strength advantage only changes from visible actions like taking a planet." *(Claude, read in `brain.js` and `wits.js` at rules number 37:)* nothing there builds because a chase has begun; a rival does build whenever it has the Energy, so its Strength can still rise while he is on his way. Whether that is to stop too is put to him. The rule of kickoff 74 that turns unspent Energy into Strength must never be set off by a chase.
 
 **His offer:** a line on each of the 23 legendary worlds and how he plays around it, for the rivals to use. Open.
+
+### A rival he is chasing does not buy Strength (2027-01-01, in the design room)
+Brian, asked whether a rival's ordinary buying should stop too while he is on his way to it: "Yes let's stop rival building and capital purchases while you are chasing them if they would immediately increase their strength. Resource purchases (including food buildings) are fine"
+
+It follows his words of the same night: "I don't want rivals building combat buildings in response to the player chasing them, it's important that when you decide to chase from seeing you have a strength advantage as the player that that strength advantage only changes from visible actions like taking a planet."
+
+*(My calls in the order, his to change:)* it holds for the player's chases, as he said it, and what it would change between rivals is reported, not built; "at once" goes by the game's own measure of Strength, not by a list of buildings; taking a world stays allowed, being visible; technologies, moons and people stay as they are and are counted; the rule goes on the list of quiet rules.
+
+**Named to him:** a chase kept up from far away for years would keep a rival from buying Strength all that time. The session measures how long his chases last and gives its view on bounding the rule.
+
+**Order:** kickoff 76, `prototypes/2027-01-01-open-galaxy-chased-rivals-do-not-arm/` in the studio repository. A sitting, about 1 hour, $0. Built the same day, see below.
+
+**Built (kickoff 76, 2027-01-01, rules number 38):**
+- While the first player chases a rival, it buys no building, makes none Great and raises its capital no further if that would raise its Strength at once. On Calm, Tough and Fierce. The moment the chase ends, however it ends, it buys as ever.
+- "At once" is asked of the game's own measure: what changes nothing in a fight is free; what the quick estimate of Strength calls a gain is refused; where the two disagree trial fights decide. *(my call)*
+- A planet holds one building, so a planet where the rival would rather have one that fights is left free until the chase is over, not filled with one that earns. Otherwise a chase of two years would weaken it for the whole game. *(my call)*
+- Late in the game Fierce tears down buildings that earn to put up ones that fight; during a chase it does not. *(my call, follows from the rule)*
+- Choosing the calling of the capital (year 22, free) waits too, if it is one that fights; in practice only Calm ever chooses such a one. *(my call)*
+- Not bounded, and not told on the page: both reported to Brian with an opinion, for his word.
+- Measured in the twelve logs (eleven of his games, one of Kelly's): 96 chases of a rival, 60 ended in the fight; in 14 (8 of those with a fight) the rival bought Strength on the way, 27% in the middle one of the eight and 71% at most. All of it buildings, never the capital.
+
+### The night also tells what systems do, not only what they own (kickoff 75, 2027-01-01)
+Brian: "I think we also should extract learnings from the 5000 games per night that aren't specific to the tuning of individual combat or resource types, though that is hard to separate." Built: every game of the night writes down what each of its five systems did, the night's file ends with "What winners do", the same from night to night, and a place for his stand-in beside his target of 40%. No rule of the game and nothing about how the rivals play has changed.
+
+*(my calls)*
+- **34 lines in six groups:** Energy, Strength, building up, fights with systems, on the map, the Heart. Beyond what was asked: Energy unspent on the average of years 40 to 80 (one moment can be a system saving for a world), worlds revealed by year 30, the year all six rings are full, planets given up for better ones, chases that never became a fight, fights others began, Prestige won in fights, raiders beaten.
+- **Two numbers for each line.** The winner beside the other four of its game, as ordered; and the winner beside systems that stood at the same place in Strength and Prestige at that moment. The first is largely a result of being ahead (a leader loses fewer fights and is in less danger); the second is nearer to a way of playing, and it is the one to take rules for rivals from.
+- **The forecast of a fight is the one at the moment of setting out.** At the moment two systems meet, the forecast is the result. Rivals never set out against a system they expect to lose to, so that line says nothing until the stand-in plays.
+- **"Small" and "stays":** a difference under a tenth of what usually lies between the systems of a game is called small however sure it is, because 5,000 games make nearly everything sure. A difference "stays" if it was sure, not small and the same way on both maps in every number of the rules, from three numbers on.
+- **The stand-in's games are left out of all other tables,** so what a planet is worth keeps meaning the same as on other nights; those tables then rest on 4,000 games a map instead of 5,000 (margins an eighth wider).
+- **The stand-in is not on main yet:** its place is ready, `standin.kind` in `NIGHT` is empty.
+
+**The trial** (104 games a map, rules number 37, too few for anything but the clearest lines), against systems that stood alike: winners took their first legendary world about 5 years earlier, began about one more fight, spent 3 to 4 years fewer near a system they would lose to, and took the Heart far more often. Fights before year 40 and fights against the leader made no difference, and neither did unspent Energy: all five hoard alike (about 30% of everything ever earned lies there in year 70). *(Claude's view:)* the night cannot show a fault that every rival shares; for that it takes the stand-in, his logs, or one rule changed on one rival.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".

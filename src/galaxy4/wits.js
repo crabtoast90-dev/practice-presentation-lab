@@ -3,7 +3,7 @@ import { CALL, CALLINGS, PRICE, SITE, TIME, WITS } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, read, trial } from './core.js';
 import { guess, might } from './strength.js';
-import { as, beats, bestBuild, bestCall, bestTech, comet, gone, hoped, SOME, sort, SUITS, trials, value, want } from './brain.js';
+import { arms, as, beats, bestBuild, bestCall, bestTech, chased, comet, gone, hoped, SOME, sort, SUITS, trials, value, want } from './brain.js';
 import * as R from './game.js';
 
 const LATE = 58, rarity = (id) => byId[id].rarity, commons = (s) => live(s).filter((x) => rarity(x.p.id) === 'common').length;
@@ -46,9 +46,10 @@ function arm(G, i, s, keep) {
 // spend: from WITS.spend.from on, Energy it has no use for (what lies there beyond what it saves for and WITS.spend.years of its earnings) goes into Strength at once: a building that only earns gives way to one that fights, as it does late in the game anyway. Never while anybody is after it: whoever sets off because he is stronger must find the Strength he saw, unless it changes by something he can see, like a world taken (Brian, 2027-01-01).
 const idle = (s, keep, inc) => s.energy - keep > inc * WITS.spend.years;
 // press: from WITS.press.from on the strongest of all rivals goes for whoever leads in Prestige (or comes next, if it leads itself), when it expects to win and is there in time. Before that year the rule does nothing, so that nobody gains from coming early.
-export function pressing(G, i) {
+// whom: 'strong' is a variant of it: not whoever leads, but the strongest of the others, which is where the next winner comes from as often as not.
+export function pressing(G, i, whom) {
   if (G.t < WITS.press.from) return null; const s = G.sys[i], all = G.sys.map((q) => might(q)); if (G.sys.some((q) => q.side && q !== s && all[q.side] > all[i])) return null;
-  const o = G.sys.filter((q) => q !== s && live(q).some((x) => !x.p.dark)).sort((a, b) => b.score - a.score)[0]; if (!o || R.calm(s, o) > 0 || all[i] < all[o.side] * WITS.press.over) return null; if (trial(s, o).margin <= WITS.press.dare) return null;
+  const o = G.sys.filter((q) => q !== s && live(q).some((x) => !x.p.dark)).sort((a, b) => (whom === 'strong' ? all[b.side] - all[a.side] : b.score - a.score))[0]; if (!o || R.calm(s, o) > 0 || all[i] < all[o.side] * WITS.press.over) return null; if (trial(s, o).margin <= WITS.press.dare) return null;
   const y = R.reach(G, i, o.side, R.between(s, o), true); return y == null || y > WITS.press.years ? null : o;
 }
 // away: when a stronger system is coming for it and it expects to lose, it leaves for a place that it reaches well before the other: for the best of what it could do there, or else simply out of reach.
@@ -106,13 +107,14 @@ export function* ponder(G, B) {
   if (mine && !G.heart && s.hunt == null) { const y = s.at === 0 ? 0 : R.years(G, s, 0); if (y != null) { if (G.t + y >= TIME.heart - WITS.before - 3) saving = Math.max(saving, price(HEART)); if (G.t + y >= TIME.heart - WITS.before) { if (s.at === 0) B.goal = { id: 0, wait: true }; else if (B.goal?.id !== 0 || (!s.path.length && !s.leg)) { B.goal = { id: 0 }; R.send(G, i, 0); } } } }
   const goal = B.goal && !B.goal.wait && G.nodes[B.goal.id]; if (goal?.world && goal.known[i] && goal.taken < 0 && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, price(goal.world)); if (goal?.type === 'elite' && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, price(SOME));
   if ((L.commons || L.swap || war) && G.t > WITS.from) { const d = dream(G, B, s, w, st, ahead, inc()); if (d.id != null && G.nodes[d.id].taken < 0) hoard = d.c; }
-  if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w); if (!B.goal?.wait && s.energy - c >= hoard && (!o || q > o.q)) R.raiseCall(G, i); }
-  const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w) : null; if (b && s.energy - b.c >= Math.max(hoard, B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal?.id ?? 0) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
-  if (war && G.t > (B.armed ?? 0) && left > 3) { yield; if (!arm(G, i, s, Math.max(saving, hoard))) B.armed = G.t + 2; else B.sorted = 0; }
+  const still = chased(G, i); /* the first player is after it: nothing that makes it stronger at once */
+  if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w, still); if (!(still && arms(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } })) && !B.goal?.wait && s.energy - c >= hoard && (!o || q > o.q)) R.raiseCall(G, i); }
+  const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w, still) : null; if (b && s.energy - b.c >= Math.max(hoard, B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal?.id ?? 0) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
+  if (war && !still && G.t > (B.armed ?? 0) && left > 3) { yield; if (chased(G, i)) { /* the chase began in this very moment */ } else if (!arm(G, i, s, Math.max(saving, hoard))) B.armed = G.t + 2; else B.sorted = 0; }
   if (L.spend && !war && !G.sys.some((o) => o.hunt === i) && G.t >= WITS.spend.from && G.t > (B.armed ?? 0) && !b && idle(s, Math.max(saving, hoard), inc())) { yield; if (!arm(G, i, s, Math.max(saving, hoard))) B.armed = G.t + 2; else B.sorted = 0; }
   if (L.away && G.t > (B.looked ?? 0) && !(gate?.side === i && !gate.open && s.at === 0)) { B.looked = G.t + WITS.leave.every; const c = coming(G, s); if (c) { yield; const id = refuge(G, s, c.o); if (id != null) { s.hunt = null; B.goal = null; B.gone = G.t + WITS.leave.stay; if (s.path.at(-1) !== id) R.send(G, i, id); return; } } }
   if (L.away && G.t < (B.gone ?? 0) && (s.path.length || s.leg)) return;
-  if (L.press && s.hunt == null && G.t > (B.pressed ?? 0) && !(gate?.side === i && !gate.open)) { B.pressed = G.t + WITS.press.every; yield; const whole = read(s).L, o = whole.reduce((a, x) => a + x.p.hp, 0) > WITS.press.rest * whole.reduce((a, x) => a + x.wall, 0) ? pressing(G, i) : null; if (o && R.hunt(G, i, o.side)) { B.huntTill = G.t + WITS.press.years + 2; B.goal = null; return; } }
+  if (L.press && s.hunt == null && G.t > (B.pressed ?? 0) && !(gate?.side === i && !gate.open)) { B.pressed = G.t + WITS.press.every; yield; const whole = read(s).L, o = whole.reduce((a, x) => a + x.p.hp, 0) > WITS.press.rest * whole.reduce((a, x) => a + x.wall, 0) ? pressing(G, i, L.press) : null; if (o && R.hunt(G, i, o.side)) { B.huntTill = G.t + WITS.press.years + 2; B.goal = null; return; } }
   if (B.goal?.wait && n?.id === B.goal.id) return;
   if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (gone(G, B.goal) || G.nodes[B.goal.id].taken >= 0 || (B.goal.id && G.nodes[B.goal.id].done && !(L.mend && G.nodes[B.goal.id].world)) || (!B.goal.id && gate && gate.side !== i))) B.goal = null; else if (s.hunt == null && (mine && B.goal?.id === 0 || G.rnd() > .15)) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
 

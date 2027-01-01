@@ -28,6 +28,12 @@ Rules of the current game (`galaxy-4.html`, rules number 33, 2027-01-01, with th
 | 11 | In year 48 Tough and Fierce rivals draw whether they go for the Heart, and again every 4 years; if nobody would, the strongest goes | 95% if clearly strongest (one and a half times the next), 55% if close, 20% if weaker | No | A weighted chance: Brian. The numbers: session; two other sets lie in `RIVALS-answers.md` and were never chosen between. They played alike | Tilts | Fine |
 | 12 | From year 66 Fierce puts fighting first: rebuilds for it, takes closer fights, goes in half hurt | Strength counts 1.3 times; fights from 45% Health, before 85% | No | The rule Brian, 2026-12-26; the numbers a session | Tilts | Fine, as long as being hurt counts in its chance to win (checked: it does) |
 
+Since rules number 38 (2027-01-01):
+
+| | The rule | Number | Told | Who decided | Weight | Brian |
+|---|---|---|---|---|---|---|
+| 51 | **A rival you are chasing buys nothing that makes it stronger at once:** no building that fights, no raise of a War Council or a Citadel. What only earns it may buy, and worlds, technologies, moons and people can still make it stronger. It ends with your chase. Only for your chases, not for those of rivals | No limit in years or distance | No | Brian, 2027-01-01; that a planet where it wants a building that fights stays free until then, and that it tears nothing down for one: session, kickoff 76 | Tilts a little | "that strength advantage only changes from visible actions like taking a planet" |
+
 Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rivals fly two probes that explore by themselves, as you do (Brian, 2026-12-31; until rules number 26 theirs only went to lights they had already seen), and get nothing from beacons or rumours; those only ever help you (no record). Rivals keep out of the way of systems and raiders they would lose to (session, 2026-12-28; told in part).
 
 ## Fights

@@ -392,6 +392,10 @@ I would expect the correct fierce winrate target for me to increase over time as
 
    Brian: "They don't play around buying Legendaries early enough and don't plan their longterm build around their early gamestate I expect."
 
-**A rule for the rivals inside answer 3** *(his words; not built yet)*: "I don't want rivals building combat buildings in response to the player chasing them, it's important that when you decide to chase from seeing you have a strength advantage as the player that that strength advantage only changes from visible actions like taking a planet."
+**A rule for the rivals inside answer 3** *(his words; built the same day, rules number 38)*: "I don't want rivals building combat buildings in response to the player chasing them, it's important that when you decide to chase from seeing you have a strength advantage as the player that that strength advantage only changes from visible actions like taking a planet."
 
 **His offer in answer 5:** a line for each legendary world on how he plays around it. The 23 of rules number 37: Argent, Hestia, Phaedra, Orpheon, Calypso, Valdris, Mirador, Gemina, Eldrane, Nivane, Celestine, Cordelia, Thetis, Perenna, Proserpine, Aurelune, Morrow, Ondine, Kharon, Isolde, Nereid, Corvane, Cynosure. Given so far: Morrow (four and six Shadow), Orpheon (Relays and Arsenals), Calypso (a Food capital raised early, Food buildings, four Food), Proserpine (a Prestige build).
+
+**His ruling on it, the same night** *(kickoff 76; built the same day)*: "Yes let's stop rival building and capital purchases while you are chasing them if they would immediately increase their strength. Resource purchases (including food buildings) are fine"
+
+**Built** *(kickoff 76, 2027-01-01, rules number 38)*: a rival the first player is chasing buys no building and no raise of its capital that raises its Strength at once, on every level; `chased` and `arms` in `brain.js`, switch `CHASED` in `data.js`, `?chased=old`. In his logs a rival had done so in 14 of 96 chases, in 8 of the 60 that ended in the fight. What still raises a chased rival's Strength: technologies (11 of the 60, by 21% in the middle one), moons (5, 18%), people (31, 3%), another order of its planets (5, 4%), and worlds it takes.

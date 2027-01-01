@@ -2,7 +2,7 @@
 // A log is one JSON file, a line for each entry. An entry: n (its number), t (the year), k (what it is), the details in plain words and ids, and for decisions and fights the moment: f (in full) or d (only what has changed since the moment before). A moment is { G: the game as pack() keeps it, B: the rivals' minds, P: plain numbers that need no rules to be read }.
 // How a change is written: a plain value replaces the old one, [value] puts in something bigger, [] takes it out, {...} goes one level deeper, "#" is the new length of a list.
 import { BACK, HITS, NEW, WATER } from './elements.js';
-import { BUILD, CALL, EARN, FASTER, RIVALS, SIDES, TIME } from './data.js';
+import { BUILD, CALL, CHASED, EARN, FASTER, RIVALS, SIDES, TIME } from './data.js';
 import { byId } from './worlds.js';
 import { leftOf, read } from './core.js';
 import { might } from './strength.js';
@@ -83,7 +83,7 @@ export function makeLog(G, { brains = [], write = () => {}, n = 0 } = {}) {
   return L;
 }
 // The top of a file. hooks: what stood in the address and changes the game. from: the year the log begins, when that is not the first.
-export const headOf = (G, o = {}) => ({ game: 'open-galaxy-4', version: VERSION, ...(BACK.length ? { elementsBack: BACK } : {}), ...(FASTER.on ? {} : { fasterOff: 1 }), ...(EARN.all ? {} : { earnOld: 1 }), ...(HITS || !NEW.shadow ? {} : { hitsOld: 1 }), ...(WATER.all ? {} : { sixWaterOld: 1 }), ...(WATER.part ? {} : { mendPickOld: 1 }), map: { seed: G.seed, size: G.size ?? 'standard' }, rivals: G.foes, oldRivals: !!G.old, probes: G.sys[0].probes.length, years: TIME.years, sides: SIDES, buildings: Object.fromEntries(Object.entries(BUILD).map(([k, b]) => [k, b.name])), ...o });
+export const headOf = (G, o = {}) => ({ game: 'open-galaxy-4', version: VERSION, ...(BACK.length ? { elementsBack: BACK } : {}), ...(FASTER.on ? {} : { fasterOff: 1 }), ...(EARN.all ? {} : { earnOld: 1 }), ...(CHASED.on ? {} : { chasedOld: 1 }), ...(HITS || !NEW.shadow ? {} : { hitsOld: 1 }), ...(WATER.all ? {} : { sixWaterOld: 1 }), ...(WATER.part ? {} : { mendPickOld: 1 }), map: { seed: G.seed, size: G.size ?? 'standard' }, rivals: G.foes, oldRivals: !!G.old, probes: G.sys[0].probes.length, years: TIME.years, sides: SIDES, buildings: Object.fromEntries(Object.entries(BUILD).map(([k, b]) => [k, b.name])), ...o });
 export const fileOf = (head, lines) => `{"head":${JSON.stringify(head)},\n"log":[\n${lines.join(',\n')}\n]}\n`;
 
 // ---- Reading

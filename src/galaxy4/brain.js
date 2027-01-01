@@ -1,9 +1,9 @@
 // Plays a side: the four rivals, and the automatic players of the balance runs. One plan at a time, thought over a few times a year.
 import { NEW } from './elements.js';
-import { BUILD, CALL, CALLINGS, COMET, ELITE, TIME, WITS } from './data.js';
+import { BUILD, CALL, CALLINGS, CHASED, COMET, ELITE, TIME, WITS } from './data.js';
 import { byId, HEART, WORLDS } from './worlds.js';
-import { live, planet, read, trial } from './core.js';
-import { guess, lately } from './strength.js';
+import { live, paper, planet, read, trial } from './core.js';
+import { guess, lately, might } from './strength.js';
 import * as R from './game.js';
 import { ponder } from './wits.js';
 
@@ -26,7 +26,13 @@ export const SUITS = { energy: 'market', food: 'granary', science: 'academy', pr
 export function bestCall(s, w, luck = 1) { if (s.build && luck < .45) return SUITS[s.build.res]; if (s.build && luck < .7) return w.might > .6 ? 'arms' : 'shield';  let best = null; for (const k of Object.keys(CALLINGS)) { const v = value(as(s, s.rings, { call: { k, lv: 2 } }), w); if (!best || v > best.v) best = { v, k }; } return best.k; } // judged by its second level, because it is for good
 const liking = (st, b, id) => { if (st.mix || !b) return 1; const w = byId[id]; return (w.kinds.includes(b.el) ? st.kin : 1 / Math.sqrt(st.kin)) * (w.res.includes(b.res) ? st.kin : 1 / Math.sqrt(st.kin)); };
 export function sort(s, w) { let rings = s.rings.slice(), v = value(as(s, rings), w); for (let go = true, n = 0; go && n < 5; n++) { go = false; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 6; j++) { if (!rings[i] && !rings[j]) continue; const t = rings.slice(); [t[i], t[j]] = [t[j], t[i]]; const q = value(as(s, t), w); if (q > v * 1.001) { v = q; rings = t; go = true; } } } return { rings, v }; }
-export function bestBuild(s, w) { const base = value(s, w); let best = null; for (const { p, r } of live(s)) { if (p.dark) continue; const c1 = R.buildPrice(s, p), c2 = R.buildPrice(s, p, true); if (!p.b) for (const b of NAMES) { const m = s.rings.slice(); m[r] = { ...p, b }; const v = value(as(s, m), w) - base, q = v / Math.pow(c1, .8); if (!best || q > best.q) best = { r, b, c: c1, v, q }; } else if (!p.great) { const m = s.rings.slice(); m[r] = { ...p, great: true }; const v = value(as(s, m), w) - base, q = v / Math.pow(c2, .8); if (!best || q > best.q) best = { r, great: true, c: c2, v, q }; } } return best; }
+// Is this rival the one the first player is chasing? Then it buys nothing that raises its Strength at once (CHASED in data.js). Asked anew at every purchase, so it buys again the moment the chase is over.
+export const chased = (G, i) => CHASED.on && i > 0 && G.sys[0].hunt === i;
+// Would this raise its Strength at once? By the game's own measure and not by a list of buildings: nothing that leaves the sum on paper alone is ever felt in a fight; what the guess calls a gain is one; only where the two disagree trial fights decide (a few hundredths of a second, rare).
+export function arms(s, rings, more = {}) { const a = as(s, s.rings, { won: s.won }), b = as(s, rings, { won: s.won, ...more }); if (Math.abs(paper(b) - paper(a)) <= 1e-9 * paper(a)) return false; return guess(b) > guess(a) * (1 + 1e-9) || might(b) > might(a) * (1 + 1e-9); }
+// The building a chased rival may buy. A planet holds one building for good, so one where it would rather have a building that fights is left for after the chase, not filled with something else.
+function calmBuild(s, w) { const base = value(s, w); let best = null; for (const { p, r } of live(s)) { if (p.dark || p.great) continue; const great = !!p.b, c = R.buildPrice(s, p, great); let top = null; for (const b of great ? [p.b] : NAMES) { const m = s.rings.slice(); m[r] = { ...p, b, great }; const v = value(as(s, m), w) - base, q = v / Math.pow(c, .8); if (!top || q > top.q) top = { r, ...(great ? { great } : { b }), c, v, q, m }; } if ((!best || top.q > best.q) && !arms(s, top.m)) best = top; } return best; }
+export function bestBuild(s, w, still = false) { if (still) return calmBuild(s, w); const base = value(s, w); let best = null; for (const { p, r } of live(s)) { if (p.dark) continue; const c1 = R.buildPrice(s, p), c2 = R.buildPrice(s, p, true); if (!p.b) for (const b of NAMES) { const m = s.rings.slice(); m[r] = { ...p, b }; const v = value(as(s, m), w) - base, q = v / Math.pow(c1, .8); if (!best || q > best.q) best = { r, b, c: c1, v, q }; } else if (!p.great) { const m = s.rings.slice(); m[r] = { ...p, great: true }; const v = value(as(s, m), w) - base, q = v / Math.pow(c2, .8); if (!best || q > best.q) best = { r, great: true, c: c2, v, q }; } } return best; }
 export function gainOf(G, s, id, w, st) { // what taking a world would add, and on which ring
   const base = value(s, w); let best = null; const full = !R.free(s);
   for (let r = 0; r < 6; r++) { const there = s.rings[r]; if (!full && there) continue; const m = s.rings.slice(); m[r] = { ...R.arrival(G, s, id, full ? there : null), hp: 1 }; const v = value(as(s, m), w) - base; if (!best || v > best.v) best = { v, at: r, swap: full }; } if (!best) return { v: 0 }; best.v *= liking(st, s.build, id); return best;
@@ -42,7 +48,7 @@ function mull(G, B) {
   B.next = G.t + .32; const i = B.side, s = G.sys[i], st = B.st; s.nerve = st.dare; const w = want(G, st), own = s.build, inc = () => read(s).tot.energy;
   if (s.offer) R.learn(G, i, bestTech(s, w));
   for (const p of s.probes) if (p.at != null && !p.path.length) R.scout(G, i, p, own?.el);
-  if (G.t >= CALL.from && !s.call) R.setCall(G, i, bestCall(s, w, G.rnd()));
+  if (G.t >= CALL.from && !s.call) { const k = bestCall(s, w, G.rnd()); if (!(chased(G, i) && arms(s, s.rings, { call: { k, lv: 1 } }))) R.setCall(G, i, k); }
   for (const n of G.nodes) if (n.found?.[i] && !n.known[i]) R.survey(G, i, n.id);
   for (const m of s.moons.slice()) { let best = null; const base = value(s, w); for (const { p, r } of live(s)) { if (p.moon || byId[p.id].kinds.includes(m)) continue; const q = s.rings.slice(); q[r] = { ...p, moon: m }; const v = value(as(s, q), w) - base; if (!best || v > best.v) best = { v, r }; } if (best) R.setMoon(G, i, best.r, m); else break; }
   if (G.t > (B.sorted ?? 0)) { B.sorted = G.t + 4; if (st.still) st.still(s, w); else R.order(G, i, sort(s, w).rings); }
@@ -50,8 +56,9 @@ function mull(G, B) {
   if (n && R.takeable(G, i, n.id)) { const g = gainOf(G, s, n.world, w, st), c = R.priceOf(n.world, s); if (g.v > (g.swap ? value(s, w) * .04 : 0)) { if (s.energy >= c) { if (R.capture(G, i, g.at)) { B.sorted = 0; B.goal = null; } } else if ((c - s.energy) / Math.max(1, inc()) < 6) { saving = c; B.goal = { id: n.id, wait: true }; } else B.goal = null; } else if (B.goal?.id === n.id) B.goal = null; }
   const here = R.heartHere(G), gate = R.heartGate(G); if (gate?.side === i && !gate.open && s.at === 0 && G.t + TIME.gate - gate.t < TIME.years - 1) { saving = R.priceOf(G.nodes[0].world, s); B.goal = { id: 0, wait: true }; } // opening the gate of the Heart: it stays, and saves up
   const goal = B.goal && !B.goal.wait && G.nodes[B.goal.id]; if (goal?.world && goal.known[i] && goal.taken < 0 && (R.years(G, s, goal.id) ?? 9) < 5) saving = Math.max(saving, R.priceOf(goal.world, s));
-  if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w); if (!B.goal?.wait && (!o || q > o.q)) R.raiseCall(G, i); }
-  const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w) : null; if (b && s.energy - b.c >= (B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal.id) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
+  const still = chased(G, i); /* the first player is after it: nothing that makes it stronger at once */
+  if (s.call && s.call.lv < CALL.cost.length && s.energy >= R.callPrice(s)) { const c = R.callPrice(s), v = value(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), w) - value(s, w), q = v / Math.pow(c, .8), o = bestBuild(s, w, still); if (!(still && arms(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } })) && !B.goal?.wait && (!o || q > o.q)) R.raiseCall(G, i); }
+  const b = R.planets(s) > 1 || G.t > 9 ? bestBuild(s, w, still) : null; if (b && s.energy - b.c >= (B.goal?.wait ? saving : saving ? Math.max(0, saving - inc() * (R.years(G, s, B.goal.id) ?? 0)) : 0)) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); }
   if (B.goal?.wait && n?.id === B.goal.id) return;
   if (s.path.length || s.leg) { if (s.hunt == null && B.goal && (gone(G, B.goal) || G.nodes[B.goal.id].taken >= 0 || (B.goal.id && G.nodes[B.goal.id].done) || (!B.goal.id && gate && gate.side !== i))) B.goal = null; else if (s.hunt == null && G.rnd() > .15) return; if (s.hunt != null && G.t < (B.huntTill ?? 0)) return; }
   // Where next?
