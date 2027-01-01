@@ -1,5 +1,11 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## "Planets beside it earn more" says of what (kickoff 61, 2026-12-31, no change of rules)
+- **The rule (`eco.lend`):** each planet beside such a world gets the share on what its own trait earns, added to its other bonuses. Six worlds; find them with `w.eco.lend`.
+- **Words:** long in `traitLine` (`words.js`), short in `ecoIf` (`card.js`). On a planet of yours `lendLine` (`works.js`) takes the place of the short one and stands under the long one in Details; `lentTo` gives the neighbour's side, for its sum and for the reasons while choosing a ring. Both read the same system with and without the trait, so they follow any change of the rules.
+- **Check:** wording in `scripts/galaxy4-changes.mjs` (part `probes`, both the lines and the cards of Dandelle and Thalor on the page): a line that says planets beside something earn more, without "of ...", fails. Numbers in `scripts/galaxy4-lines.mjs` (part `paid`): the six worlds on every ring of the played systems, about 1,200 times.
+- **Not done:** "Planets beside it strike 20% harder" still tells the share on a planet of yours.
+
 ## Rivals go after legendary worlds (kickoff 59, 2026-12-31, rules number 26)
 Built and measured; waiting for a game by Brian. Why, tables and what each rule was worth: `RIVALS-answers.md`, part 9. Report: KellyNToast1 `prototypes/2026-12-31-open-galaxy-rivals-and-legendary-worlds/REPORT.md`.
 - **Where:** three switches, `NEWER` in `brain.js` (Tough and Fierce; Calm is untouched): `look` (probes fly into the dark: last argument of `scout` in `game.js`), `claim` (`keenOn` in `wits.js`), `mend` (a goal whose guards somebody else beat). Number `WITS.claim`. A fourth, saving longer for a legendary world, was tried and is not in the game.

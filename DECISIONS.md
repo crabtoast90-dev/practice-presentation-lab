@@ -2484,3 +2484,13 @@ Brian: "Playing on Fierce, I feel like the computer is not contesting me enough 
 - The repair stays although it moves no number. *(my call)*
 - `?rivals=before` plays the rivals of the day before; a kept game goes on with the rivals it began with. *(my call)*
 - Fierce got harder with this, and its bonuses were left alone: that is Brian's to say. *(my call)*
+
+## Every line that helps the planets beside it says of what (kickoff 61, 2026-12-31; no rule changes, rules number 26 stays)
+Brian's words stand under "'Planets beside it earn 15% more' does not say of what". Built as he said; $0, no balance run.
+- **Short line (the card):** "Planets beside it earn 15% more of their own resource", before "Planets beside it earn 15% more". **Long line (Details, the end of a reveal, the list of worlds, the start page, the planet library, the documents):** "The planets beside it earn 15% more of their own resource, whatever that is: Energy, Food, Science or Prestige." *(my call)*
+- **Six worlds carry it:** Halden, Auric, Dandelle and Thalor (rare) with 15%, Rill and Magnolia (rare) with 10%. No legendary world does.
+- **With you, numbers instead of the share:** the card of such a world says "Beside it, Kindle gains 1 Food a year"; the sum of the neighbour says "Beside Dandelle: 1 Food a year"; a world you could take says what your planets would gain, under Details; the reasons while you choose a ring say "Brimhold earns +0.7 Energy: beside Dandelle". With nobody beside it the card keeps the rule. *(my call)*
+- **Where the old line was not what he then saw:** nearly everywhere. With Dandelle in every place of the systems in the played games, the "15%" showed as 10% in year 12 and 8% in years 41 and 81 (the middle of 211, 421 and 428 neighbours); only about one in ten saw 15%. The share is added to being at home and the other bonuses of that planet, and is not multiplied with them. The rule stays.
+- **The little arrow above your planets** from such a world to its neighbour had the colour of the world's own resource, so Dandelle's was Food green whatever it raised. It now has the colour of what it raises there. *(my call: it told the same wrong story)*
+- **How to play** did not carry the rule; one sentence under "What earns" does now. *(my call)*
+- **Its twin, "Planets beside it strike 20% harder", is as it was** (he understood it). It is a share of the same sort: on a planet with other bonuses it shows as less.
