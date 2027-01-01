@@ -478,7 +478,8 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Three quieter ways on one timetable: drum roll, swell, hush
 - [x] Brian on drum roll, swell and hush: "all worse than today's version" (2026-12-31)
 - [x] Today's reveal, music and sounds, with the descent's journey between the places
-- [ ] Brian and Kelly score today with the journey, sound on, beside today's
+- [x] Brian: "Put it in the game" (2027-01-01); in `galaxy-4.html`, rare and legendary worlds
+- [ ] Brian and Kelly score the look of a reveal with the journey, in the game, sound on
 - [ ] Pictures a second on a real phone (`?debug`), above all the one that is picked
 - [ ] The chosen sequence goes into the game (`HANDOFF-reveal-look.md`)
 
@@ -500,6 +501,7 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [x] Why they left them lying: a table of reasons, automatic games and Brian's own
 - [x] Tough and Fierce think differently, each change measured alone; today's rivals behind `?rivals=before`
 - [x] Before and after in 160 whole games on both maps
+- [x] Counting a legendary world double taken out (Brian, 2027-01-01); the player ahead on Calm and Tough, even on Fierce
 - [ ] Brian plays a game on Fierce and says whether he is contested enough
 - [ ] Brian decides: is Fierce too hard now, and should its bonuses come down
 
