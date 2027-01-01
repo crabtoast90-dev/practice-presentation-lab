@@ -2507,3 +2507,23 @@ Brian, on people multiplying: "This generally seems good, except the jump from o
 - **Why not 5%:** it takes from everybody. On the same 60 Standard maps against Fierce, a system earned 1,151 a year in year 60 with 5%, 1,296 before, 1,365 with 8 and 12.
 - **Whole games, the same maps:** systems with four or five Food worlds in year 60 win 22% (59), before 20% (49), with 5% and 7% 31% (54); all within chance. With six there are too few to say (8 and 10). The winner has 5.2 times the second's Prestige, before 4.8; that gap came with "you earn more", not with this.
 - Strength was not fitted anew: the higher number wins 89.9% of test fights.
+
+## "You earn more", the lower numbers, and less Prestige from fights (2027-01-01, rules number 28)
+Brian, on the report of kickoff 58: "Okay, you can build your numbers, but I also want to nerf the prestige gain from fights in this case. I think the previous tuning was pretty good around how swingy prestige was later in the game. I don't want it to be the case that you are now getting 40,000 prestige from wins. Let's nerf it to account for how this scales late game. I'll trust you to find a number that makes sense and play it." All numbers here *(my numbers)*; `?earn=old` still plays the game before 'you earn more'; $0.
+- **As proposed:** the set of a resource 25% (40%), four Prestige 60% in all (190%), six 100% (290%); Star Collectors, Irrigation, Shared Archives, Famous Skies 25% (35%), Arcologies 12% (20%), Applied Theory 1.5% (2%); comets two thirds (an Energy comet 244 in year 30, 424 in year 60, raised by what raises Energy); buildings and the capital's levels at their old prices.
+- **A lost fight costs** 15% of the loser's Prestige until year 30, then less every year, 7.5% from year 60 on (20% in every year before); when far ahead at most 26%, late 13% (35%).
+- **A win pays at most three times what the loser loses.** A new rule. Without it the largest win in 28 Large games, at a late share of 9%, was 46,851: a few systems earn 4 to 8 times the Prestige. The card says so where it cuts.
+- **Nereid and Thetis raise half as much:** 0.5% for each person (1%), 1.5% for each technology (3%). Since kickoff 58 they multiplied everything instead of adding to the traits, a session's choice, and made single systems run away (one game ended at 944,000, one win paid 47 times what was lost).
+- **Whole games against Fierce, the same maps, the game before 'you earn more' and now:**
+
+| | Standard (40) before | now | Large (28) before | now |
+|---|---|---|---|---|
+| Leader of year 60 wins | 33% | 38% | 43% | 57% |
+| Holder of the Heart at the end wins | 75% | 73% | 67% | 61% |
+| Prestige of the winner, middle game | 30,045 | 24,628 | 40,792 | 32,899 |
+| Winner against second, middle game | 1.6 times | 1.4 times | 1.6 times | 1.5 times |
+| Of the winner's Prestige, from fights | 26% | 20% | 21% | 19% |
+| Largest win of a game, middle game | 3,839 | 3,611 | 4,684 | 4,141 |
+| Largest win in any game | 17,278 | 12,542 | 18,484 | 15,301 |
+| Third, fourth, sixth world in year | 8.7, 18.9, 42.1 | 8.8, 18.6, 42.7 | 9.2, 20.1, 42.6 | 9.0, 19.2, 42.5 |
+| Worlds taken, buildings, Great ones | 10.0, 11.8, 10.7 | 9.7, 11.4, 10.3 | 10.3, 11.9, 10.9 | 10.0, 11.5, 10.6 |

@@ -15,8 +15,8 @@ Built and measured; waiting for a game by Brian. Why, tables and what each rule 
 - **Failing on main before this session, not touched:** one line of `--part=cross` on the laptop (in Brian's game of 2026-12-28 no chase of more than eight years).
 
 ## "You earn more" counts for everything you get (kickoff 58, 2026-12-31, rules number 25)
-Built and measured; the lower numbers of 2027-01-01 (rules number 27, `DECISIONS.md`, "'You earn more', the lower numbers") are in; waiting for a game by Brian.
-- **What a lost fight costs** shrinks with the years: `FIGHT.fade` in `data.js`, `fading` and `stake` in `game.js`.
+Built and measured; the lower numbers of 2027-01-01 (rules number 28, `DECISIONS.md`, "'You earn more', the lower numbers") are in; waiting for a game by Brian.
+- **What a lost fight costs** shrinks with the years: `FIGHT.fade` in `data.js`, `fading` and `stake` in `game.js`. A win over a system pays at most `FIGHT.most` times that: whoever reckons with it uses `R.rise`, not `R.lift`.
 - **Switch:** `EARN` in `data.js`, `?earn=old`, `EARN=old` before a script. Off, the game is the one of rules 24: rule, words, camps of people, every number of the sets, technologies, comets, fights and of Nereid and Thetis. Whole games then play out alike (`galaxy4-same.mjs`, both maps).
 - **By the year:** `x.M` (planets) and `hub.M` (capital) in `core.js`: technologies, Arcologies, Applied Theory, the set of the resource (`moreOf`) and the two worlds that raise everything, each multiplied with the others.
 - **At once:** `lift(system, resource)` is the same product; whatever hands something over goes through `get` in `game.js`, never `give`. A new prize that calls `give` breaks the promise of every such line.
