@@ -12,7 +12,7 @@ const kindsOf = (p) => { const w = byId[p.id]; return p.moon && !w.kinds.include
 // How many planets carry each trait, without the one that would go.
 const held = (s, gone = null) => { const n = {}; for (const { p } of live(s)) if (p !== gone) for (const k of [...kindsOf(p), ...byId[p.id].res]) n[k] = (n[k] ?? 0) + 1; return n; };
 
-// round, on trial: the elements of the legendary world it holds (the Heart does not count), the one it has most planets of first. It builds on those instead of on the element it set out with.
+// round (Fierce, since 2027-01-02): the elements of the legendary world it holds (the Heart does not count), the one it has most planets of first. It builds on those instead of on the element it set out with.
 export function coreOf(s, gone = null) { const n = held(s, gone), L = live(s).filter(({ p }) => p !== gone && p.id !== HEART && rarity(p.id) === 'legendary'); return L.length ? [...new Set(L.flatMap(({ p }) => byId[p.id].kinds))].sort((a, b) => (n[b] ?? 0) - (n[a] ?? 0)) : null; }
 // How much it cares for a world: its two favourite traits, as before; but from year WITS.mid on a rare or legendary world is never marked down for lying outside them.
 function liking(st, s, id, gone, year) {
@@ -50,7 +50,7 @@ function arm(G, i, s, keep, lean = null) {
   if (!best || best.up < WITS.arm || !better(s, best)) return false; R.raze(G, i, best.r); if (!R.build(G, i, best.r, best.b)) return false; if (best.great) R.makeGreat(G, i, best.r); return true;
 }
 
-// Three rules on trial (kickoff 74, 2027-01-01), each a switch that is off in the game: no difficulty has them (TRIED in brain.js). How much each is worth stands in part 11 of RIVALS-answers.md.
+// Rules of kickoff 74 (2027-01-01), each a switch. soon and round are on for Fierce since 2027-01-02 (SOON in brain.js); spend, press and away are on trial, in no difficulty (TRIED). How much each is worth stands in part 11 of RIVALS-answers.md.
 // spend: from WITS.spend.from on, Energy it has no use for (what lies there beyond what it saves for and WITS.spend.years of its earnings) goes into Strength at once: a building that only earns gives way to one that fights, as it does late in the game anyway. Never while anybody is after it: whoever sets off because he is stronger must find the Strength he saw, unless it changes by something he can see, like a world taken (Brian, 2027-01-01).
 const idle = (s, keep, inc) => s.energy - keep > inc * WITS.spend.years;
 // press: from WITS.press.from on the strongest of all rivals goes for whoever leads in Prestige (or comes next, if it leads itself), when it expects to win and is there in time. Before that year the rule does nothing, so that nobody gains from coming early.
@@ -79,7 +79,7 @@ export function* dream(G, B, s, w, st, ahead, inc) {
   return (B.dream = { ...best, till: G.t + 1.5 });
 }
 
-// soon, on trial (Brian, 2027-01-01: rivals do not "play around buying Legendaries early enough"): a rival that has none yet picks the legendary world it can have soonest for what it brings, among those it knows and whose guards it beats, and then buys only what does not put that off. It leaves when the Energy will be there on arrival. No world counts double for it: that was taken out by his word.
+// soon (Fierce, since 2027-01-02; Brian, 2027-01-01: rivals do not "play around buying Legendaries early enough"): a rival that has none yet picks the legendary world it can have soonest for what it brings, among those it knows and whose guards it beats, and then buys only what does not put that off. It leaves when the Energy will be there on arrival. No world counts double for it: that was taken out by his word.
 export function* aim(G, B, s, w, st, ahead, inc) {
   const A = WITS.soon; if (G.t < A.from || G.t > A.till || R.planets(s) < A.planets || live(s).some(({ p }) => rarity(p.id) === 'legendary')) return (B.aim = null); if (B.aim && G.t < B.aim.till && G.nodes[B.aim.id].taken < 0) return B.aim; let best = null;
   for (const n of G.nodes) if (n.world && n.taken < 0 && n.known[s.side] && rarity(n.world) === 'legendary' && !R.gated(n) && n.world !== HEART && !(n.hold?.[s.side] > G.t)) { yield BREATH; const y = n.id === s.at ? 0 : R.years(G, s, n.id), c = R.priceOf(n.world, s), wait = Math.max(0, (c - s.energy) / Math.max(1, inc)); if (y == null || Math.max(y, wait) > A.save) continue; const g = gainOf(G, s, n.world, w, st, ahead, B.no), v = g.v / (4 + Math.max(y, wait)); if (g.v > 0 && (!best || v > best.v) && (!n.guardK || n.done || (yield* beatsRun(G, s, n)))) best = { id: n.id, world: n.world, v, y }; }
