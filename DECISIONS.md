@@ -2945,6 +2945,13 @@ Brian, with a phone picture of Proserpine's card in year 30 (the line "each equa
 
 **Ordered as kickoff 86.** *(My calls in it: "nerf if needed" is read as bringing her to about where the other legendary planets stand, the session choosing the share and naming it with two others beside it; which effects are "similar" is read as any effect that takes a share of another amount a planet earns, strikes with or has, the session listing every one, changing the clear ones and leaving doubtful ones for him.)*
 
+### The button to upgrade a building says what Strength it adds (2027-01-02, in the design room)
+Brian, with a phone picture of Proserpine's card (the button "Upgrade its Arsenal", price 602, he has 344): "When upgrading a combat building, I can't see how much my strength will increase".
+
+**What is there today** *(Claude, from the code)*: the change is worked out, but shown on the card's second tab and not beside the button; its Strength is left out when the change is small or a trial fight does not bear it out.
+
+**Ordered** *(my call on the way)*: as number 1 in `POLISH-galaxy4.md` for the nightly polish room, which does it before its night's area: the change stands beside the price on the button, for an upgrade and for each building offered, also when he cannot afford it; a fighting building never shows a blank.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
