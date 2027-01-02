@@ -2362,6 +2362,17 @@ Brian: "design call, we can move forward with the 3D combat as what we plan to s
 
 **Order:** kickoff 80, `prototypes/2027-01-01-open-galaxy-3d-fights-by-default/` in the studio repository. About 2.5 hours, $0. Not in the game yet.
 
+### The Charge tooltip is too long and should not tell the set bonuses (2027-01-01, in the design room)
+Brian, with a picture of his phone (year 6, the Light set's panel open, the tooltip of Charge over it): "This charge tooltip is too long, it especially does not need to describe the 4 and 6 set bonus effects."
+
+**Decided:** the tooltip of Charge is shortened, and what four and six Light do leaves it. The set's own panel, which stood right under the tooltip in his picture, already says both.
+
+**What the tooltips are today** *(Claude, `KEYS` in `words.js`, rules number 43)*: Charge has 352 letters and spaces, of which the two sentences on four and six Light are 136. Mending is the longest with 472 and tells what six Water does in the same way. Echo has 308, Shatter 339, Health 261, Strength 231, Armour 219, Barrage 218, Burn 207; the other nine have 61 to 128.
+
+*(My calls in the order, his to change:)* the same goes for every keyword: a tooltip says what the keyword does in two short sentences at most and never what a set adds, so Mending loses six Water too, and Echo, Shatter and the other long ones are cut to what a player needs at a glance; what is cut and true goes to the help page, or to the list of quiet rules if it is told nowhere else. Proposed for Charge: "When this planet strikes, it puts a Charge on the planets beside it. A planet holds up to two, and its next strike spends them: each makes it hit 70% harder."
+
+**Order:** kickoff 81, `prototypes/2027-01-01-open-galaxy-shorter-keyword-tooltips/` in the studio repository. About 45 minutes, $0. Not in the game yet.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
