@@ -27,8 +27,8 @@ export const total = (A) => (BONUS.times ? times(A) : 1 + A.reduce((a, q) => a +
 // Technologies that count what a system has: planets it has held for long enough, fights it has won (wins: told along by brain.js for what a rival only weighs up), bonuses of sets (two, four and six of a kind are three).
 // The neighbour of x on the next ring, d = -1 inward, 1 outward; on: the planets that are not knocked out, x.j: its place among them. Nobody there, or only a planet further away: none (NEXT in data.js). once: a system of the ladder, which keeps the rule it was chosen with.
 export const beside = (on, x, d, once = false) => { const y = on[x.j + d]; return y && (once || !NEXT.on || y.r === x.r + d) ? y : undefined; };
-// Argent's Chain of Light: who gains the Charge a planet used. The planet on the very next ring inward; an empty ring or a knocked out planet stops it, and so does the sun: from ring 1 it goes nowhere (Brian, 2027-01-02: "Stop at empty rings", "Stop at ring 1"). Until rules number 48: the next planet inward however far away, and the outermost one after the innermost.
-export const chainTo = (on, x, once = false) => { const y = once || !NEXT.on ? on[x.j - 1] ?? on.at(-1) : beside(on, x, -1); return y === x ? undefined : y; };
+// Argent's Chain of Light: who gains the Charge a planet used. The next planet inward that is not knocked out, however far away: empty rings and knocked out planets are skipped, so that it works throughout a fight; the innermost planet passes nothing on (Brian, 2027-01-02). The one thing that does not go by NEXT. Until rules number 48 (and for a system of the ladder) the innermost one handed it round to the outermost.
+export const chainTo = (on, x, once = false) => { const y = on[x.j - 1] ?? (once || !NEXT.on ? on.at(-1) : undefined); return y === x ? undefined : y; };
 export const longHeld = (T, year, p) => !!T.watch && year - p.took >= MORE.watch.years - 1e-6, vetsOf = (T, sys) => (T.vet ? Math.min(MORE.vets, T.vet * (sys.wins ?? sys.won ?? 0)) : 0);
 export const bonusesOf = (sets) => { let n = 0; for (const k in sets) n += sets[k]; return n; };
 
