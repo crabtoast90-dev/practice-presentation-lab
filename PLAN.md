@@ -541,4 +541,6 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] Brian's look score for the combo: 4.4.
 - [x] Brian's look scores: 4.5 for all three moves.
 - [x] The moment of the hit in three new versions beside today's, for all three moves (Brian, 2027-01-02: "Yes, build the three versions side by side"): A she never slows, B the blade drags, C A with a robot hit harder.
-- [ ] Brian picks one, per move if he likes; it replaces today's, with its early stops.
+- [x] Brian picks A for all three moves: 4.8 combo, 4.8 slash, 4.6 cuts. Its early stops are baked.
+- [ ] The page opens on A and stops early in A (kickoff 87, which works on the same page).
+- [ ] Open, not ordered: the underhand swing of the two quick cuts lacks leverage.

@@ -3007,6 +3007,98 @@ Nothing new is decided; what he saw is ordered as kickoff 86. Found by Claude, r
 
 **The first look at kickoff 84 in a game of his** *(one game)*: the winner has 12,988 where the last two Standard and Large games of the day before ended at 18,091 and 41,754; nobody has more than 1,985 Energy left (before: up to 7,806 for him and 6,022 for The Orrery); the widest gap in Strength is 16.8, with a rival holding the Heart.
 
+### Shares count bonuses is in: Proserpine takes 20% (2027-01-02, kickoff 86, rules number 52)
+In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is built: `HANDOFF-galaxy4.md`, top.
+
+**The rule** *(Brian)*: each of her Prestige planets earns Energy and Science, each exactly the share of the Prestige that planet stands at, with every bonus in it. Nothing raises it again. **The share is 20%** *(my call; it was 35% of the trait's Prestige and of Monuments, then raised)*.
+
+**What she adds a year, Energy and as much Science** (the middle one of 40 systems from eight whole games, each put together to hold that many Prestige planets, her among them; "before" is Energy; Science):
+
+| Year | Prestige planets | Before | 15% | **20%** | 25% | 35% |
+|---|---|---|---|---|---|---|
+| 30 | 2 | 10.7; 10.1 | 5.3 | **7.1** | 8.9 | 12.4 |
+| 30 | 4 | 19.1; 19.2 | 12.7 | **16.9** | 21.1 | 29.8 |
+| 30 | 6 | 28.4; 28.3 | 23.6 | **31.5** | 39.7 | 56.3 |
+| 50 | 2 | 14.3; 15.8 | 7.4 | **9.9** | 12.4 | 17.9 |
+| 50 | 4 | 25.3; 28.4 | 17.4 | **23.2** | 29.4 | 41.3 |
+| 50 | 6 | 34.4; 38.9 | 30.6 | **41.4** | 52.4 | 75.4 |
+| 80 | 2 | 21.8; 19.4 | 11.0 | **14.9** | 18.8 | 27.1 |
+| 80 | 4 | 38.7; 38.3 | 25.9 | **34.9** | 43.8 | 63.0 |
+| 80 | 6 | 52.2; 53.5 | 44.2 | **59.7** | 75.7 | 109 |
+
+**Why 20%** *(mine)*: with four Prestige planets she gives about what she gave before, with two less, with six more. That is the shape Brian asked for, without making her stronger for everybody who finds her. In whole games she then sits where the other legendary planets sit (below). 15% takes from her even with six; 25% gives more than before from four on and about half again as much with six; 35% about doubles her with six.
+
+**In whole games** (Standard, five rivals paid alike; in year 25 the system she suits best is handed her, and the same map is played without her beside it; 30 maps for each share):
+
+| Handed | The system wins | The same system without it | Its share of all Prestige at the end, points more |
+|---|---|---|---|
+| Proserpine, before | 60% | 43% | +7.3 ±2.1 |
+| Proserpine, 15% | 50% | 43% | +4.1 ±2.2 |
+| **Proserpine, 20%** | 43% | 43% | **+5.5 ±2.4** |
+| Proserpine, 25% | 47% | 43% | +4.3 ±1.9 |
+| Proserpine, 35% | 53% | 43% | +7.7 ±2.2 |
+| All other legendary planets (63 games) | 40% | 17% | +4.3 ±1.3 |
+
+**Read with care:** who wins moves by about ten points either way from chance alone, so the wins do not tell 15, 20 and 25% apart. What can be read: the old rule and 35% stand above the other legendary planets, 15 to 25% stand where those stand. The choice between 15, 20 and 25% rests on the table of earnings. The night counts holders in thousands of games from its next run on. *(Played with rules numbers 47 and the new share, before neighbors and Argent changed.)*
+
+**In his own game of today** (third place, rebuilt from the log), her part a year, Energy and Science: year 30 with three Prestige planets 13.4 and 14.1 before, 11.7 each now; year 50 with four 24.4 and 25.5, now 23.4 each; year 88 with five 28.9 and 30.1, now 33.5 each.
+
+**Is six Prestige her best build?** By what it earns, yes, and more clearly than before. Energy and Science together a year, and Prestige:
+
+| Year | Build with her, six planets | Energy and Science before | Now | Prestige |
+|---|---|---|---|---|
+| 30 | 6 Prestige | 94 | **101** | 183 |
+| 30 | 4 Prestige, 2 Energy | 108 | 101 | 110 |
+| 30 | 4 Prestige, 2 Science | 111 | 103 | 109 |
+| 50 | 6 Prestige | 159 | **174** | 266 |
+| 50 | 4 Prestige, 2 Energy | 184 | 173 | 165 |
+| 50 | 4 Prestige, 2 Science | 184 | 172 | 172 |
+| 80 | 6 Prestige | 266 | **303** | 403 |
+| 80 | 4 Prestige, 2 Energy | 301 | 290 | 271 |
+| 80 | 4 Prestige, 2 Science | 311 | 305 | 263 |
+
+Before, a pair of another resource beside four Prestige brought 13 to 18% more Energy and Science than six Prestige did. Now the two are within 4% of each other, and six Prestige earns about 50 to 70% more Prestige on top.
+
+**In who wins,** it points the same way (40 maps each; in year 40 a system gets six planets with her in it):
+
+| Build given in year 40 | Wins before | Wins now | Share of all Prestige at the end, before | Now |
+|---|---|---|---|---|
+| 6 Prestige | 45% | **53%** | 30.7 ±1.5 | **29.4 ±1.1** |
+| 4 Prestige, 2 Energy | 48% | 40% | 28.2 ±1.8 | 26.1 ±1.3 |
+| 4 Prestige, 2 Science | 45% | 40% | 27.5 ±1.3 | 27.8 ±1.7 |
+
+The difference is about the size of chance (eight points either way), so it is a sign and no proof. The computer players also do not keep to the build: of six Prestige planets about three are left at the end, so the games show her less at six than a player who commits would.
+
+**Every effect that takes a share of another amount** *(the reading of it is mine: a share of something that is there, not "+15% Strike", which is a bonus)*:
+
+| Effect | Takes a share of | Before bonuses? | Raised again? | Done |
+|---|---|---|---|---|
+| **Proserpine** | Prestige of each Prestige planet | **Yes** | **Yes** | **Every bonus, 20%, not raised** |
+| The Long Loan (25%) | Energy a planet, the capital or a single gain brings | No | No | Stays |
+| Orpheon (30%) | Strike of all other planets | No | No | Stays |
+| Mirador (30%) | Damage of each hit on the outermost planet | No | No | Stays |
+| Phaedra (60%), coming back after a fight (half) | Health of the planet | No | No | Stays |
+| Ondine (50%) | Damage Burn does | No | No | Stays |
+| Echo, Relay, Shards, Twin Strike, Barrage, a charged strike | The strike itself | No | No | Stays |
+| Six Ice | Armor of all planets | No | No | Stays |
+| Glacier Plates | Health of each planet | No | No | Stays |
+| Burn that moves on | Burn on the planet knocked out | No | No | Stays |
+| Prestige from a won fight | Prestige of the loser | No | Yes, by "you earn more" | Stays, Brian's word of 2026-12-31 |
+| Patrons (25%) | Price paid for a building | No | Yes, by "you earn more Prestige" | **For Brian** |
+| Burn, Armor, Healing of each element | Strike of the planet | No | Yes, by the bonuses of Burn, Armor and Healing, which is what those are for | Stays |
+| Armor and Healing once more | The same Strike, but not the extra of a hit that shatters | Partly | as above | **For Brian** |
+| Tinderbox (25%), Second Wind (30%) | Health | No | Yes, by the bonuses of Burn and Healing | Stays |
+| Foundry | What the planet's trait earns; Monuments, Wonders and a building's own Food or Science are left out | Partly | as all bonuses | **For Brian** |
+
+So no other effect was taken before bonuses outright, none had to change and no other share came down.
+
+**Left for Brian, and what each would do:**
+1. **Patrons** says "equal to 25% of its price" and pays more once Prestige is raised: with four Prestige planets and Famous Skies, 50%. Not raised it would be exactly the 25% it says, half of today's gain for a Prestige build and the same for everybody else. It is "you earn more", so this order kept off it.
+2. **Armor and Healing from a hit that shatters.** Every fourth Ice hit is twice as strong, 3.5 times with four Ice, but leaves the Armor of a plain one. Counting it means 25% more Armor for Ice, 63% more with four Ice. Fights would turn over and Strength would have to be fitted anew. My advice: leave it.
+3. **Foundry** says the planet earns more resources, and does not raise the Prestige Monuments and Wonders give that planet. Counting them: 35% of 6 and of 15, so about 2 and 5 Prestige a year before other bonuses, and 7 and 18 for an Upgraded one. Small; the Upgraded one on a legendary planet would be noticeable.
+
+**My calls in it:** the share; that her two amounts and The Long Loan's are worked out together, so that both lines are true to the number (her planets' Prestige is then 5% higher than without the circle); one line in a Prestige planet's Details and a part "20% of its Prestige, by Proserpine" in the sum; that the capital's Prestige does not count, as it is no planet. **Rivals and the stand-in** judge her by what the rules say a system earns with her, so they follow without a rule of their own. **Strength:** she does nothing in a fight; the fit and the scale have not moved.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -3945,7 +4037,8 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 - Hits stop the picture for about 0.06 s; the pose after the last stab is shortened; no strike is *(my call)*.
 - 2027-01-02, Brian on the combo: **4.4**, "a much improved result"; the hands look a little off. He added $25 to fal and wants a detailed report for the workflow room, with time and cost of repeating and scaling the method.
 - 2027-01-02, Brian on all three moves after the repairs: **4.5 for everything**. "The biggest remaining issue is the hit moment and followthrough, the stuttering on the target robot doesn't feel natural for the swordswoman. Still, this is very good and something I'd be fine shipping for basically anything but a main character in 3d combat."
-- 2027-01-02, Brian: "Yes, build the three versions side by side." The moment of the hit, for all three moves, beside today's, which stays as scored. **Waiting for his pick.**
+- 2027-01-02, Brian: "Yes, build the three versions side by side." The moment of the hit, for all three moves, beside today's, which stays as scored.
+- 2027-01-02, Brian picks **A, she never slows**, for all three moves: "A looks fantastic for all of these and is the clear winner! I'd give it 4.8 for the four-hit combo and overhead slash, 4.6 for the two quick cuts because the underhand swing still looks a little unnatural/lacking in leverage." Scores: **4.8 combo, 4.8 slash, 4.6 cuts**. He had not seen kickoff 87's version D.
 - *(My calls)* None of the three holds her: even a tenth of a second at a fifth of her speed reads as a stutter, because her hips stop too. In B the sword and arms lag by up to 0.03 s and catch up within 0.17 s. In C the robot's snap is about twice as hard and the camera shakes more. The slash stuck for a moment in the clip itself; that is evened out in all three. "All four" shows them at once. Early stops work only in today's version until one is chosen.
 - The hands, in all moves: elbow and fist are now turned together over the whole move so that no wrist bends past about 80 degrees (it was up to 107), and knees and elbows change side smoothly *(my call)*.
 - Draft 2 of the cuts goes into 1080p *(my call)*. In that clip she slides backwards on standing feet after the second cut; her feet stay where they are on the page *(my call)*.
@@ -3954,7 +4047,7 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 ## Neighbors no longer skip anything, in the game (kickoff 85, 2027-01-02, rules number 48, Argent 50)
 Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rule as decided in the design room on 2027-01-01 is in `galaxy-4.html`; `?neighbors=old` plays the game before it. No number was changed.
 - **A neighbor is the planet on the very next ring;** an empty ring or a knocked out planet breaks the link. Light's Charges, the 48 worlds that work on neighbors, the Relay, and Shards on the enemy's side.
-- **Argent's Chain of Light skips empty rings and knocked out planets; it ends at the innermost planet** (Brian, 2027-01-02, rules number 52): "lets let it skip an empty slot and chain to the next inward planet. Reviewing the text, it says next inward planet, not adjacent, and I'd like to let it work throughout the fight [...] We can still prevent chaining from 6-1 or 1-6". It is the one thing that does not go by the rule of this entry. Before that, the same day: "Keep Argent as is", then "Stop at empty rings" (number 50) and "Stop at ring 1" (number 51), of which only the last still holds. `?neighbors=old` plays the chain that went round as well.
+- **Argent's Chain of Light skips empty rings and knocked out planets; it ends at the innermost planet** (Brian, 2027-01-02, rules number 53): "lets let it skip an empty slot and chain to the next inward planet. Reviewing the text, it says next inward planet, not adjacent, and I'd like to let it work throughout the fight [...] We can still prevent chaining from 6-1 or 1-6". It is the one thing that does not go by the rule of this entry. Before that, the same day: "Keep Argent as is", then "Stop at empty rings" (number 50) and "Stop at ring 1" (number 51), of which only the last still holds. `?neighbors=old` plays the chain that went round as well.
 - **The systems of the Strength ladder keep the old rule** *(my call)*, so they measure as before. The quick estimate was fitted anew; the scale did not move. Right in 89.6% of fights on top of kickoff 84 (the bar is 89%, 89.8% without this rule).
 - **Rivals and the stand-in know it by themselves:** they weigh every ring by the game's own rules. No new rule for them.
 - **Wording** *(my calls, for Kelly)*: part 11 of `FOR-REVIEW-kelly-galaxy-4-wording.md`.
