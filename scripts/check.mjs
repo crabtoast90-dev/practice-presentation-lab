@@ -47,6 +47,7 @@ import { registryOperationCheck } from './registry-operation-check.mjs';
 import { figureTestCheck } from './figure-test-check.mjs';
 import { swordswomanCheck } from './swordswoman-check.mjs';
 import { videoFitCheck } from './swordswoman-video-fit-check.mjs';
+import { scalingCheck } from './video-fit-scaling-check.mjs';
 
 const RUNS = 'check-output';
 const KEEP = 10;
@@ -995,6 +996,7 @@ if (want('registry-squad') && (!DEVICE || DEVICE === 'laptop')) await registrySq
 if (want('registry-operation') && (!DEVICE || DEVICE === 'laptop')) await registryOperationCheck({ browser, base, name: 'laptop-registry-operation', opts: DEVICES.laptop[0], part: PART, failures, summaries, log, OUT, loadMs: TARGET.loadMs }).catch((e) => failures.push(`[laptop-registry-operation] stopped: ${e.message.slice(0, 400)}`));
 if (want('swordswoman')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await swordswomanCheck({ browser, base, name: `${name}-swordswoman`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART });
 if (want('swordswoman-video-fit')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await videoFitCheck({ browser, base, name: `${name}-swordswoman-video-fit`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
+if (want('video-fit-scaling')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await scalingCheck({ browser, base, name: `${name}-video-fit-scaling`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('suno')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await sunoCheck({ browser, base, name: `${name}-suno`, opts, touch, failures, summaries, OUT, loadMs: TARGET.loadMs });
 if (want('rhythm')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await rhythmCheck({ browser, base, name: `${name}-rhythm`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');

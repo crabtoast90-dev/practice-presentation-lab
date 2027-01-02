@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Swordswoman · moves for a whole cast</title>
+<link rel="preload" href="./swordswoman/her.bin" as="fetch" crossorigin>
+<link rel="preload" href="./video-fit-scaling/knight.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="./video-fit-scaling/style.css">
+</head>
+<body>
+<main><canvas id="stage" aria-label="A fighter and a training robot"></canvas></main>
+<header>
+ <div><h1>Moves for a whole cast</h1><nav><a href="./swordswoman-video-fit.html">The page before: fitted to video</a></nav></div>
+ <div class="group" aria-label="Camera"><button data-cam="high">High camera</button><button data-cam="close">Close camera</button></div>
+</header>
+<div id="status" role="status">Loading…</div>
+<footer>
+ <div class="row" id="parts"></div>
+ <div class="row"><b>Play</b><span id="moves"></span></div>
+ <div class="row"><b>Show</b><span id="ways"></span></div>
+ <div class="row"><button id="slow" aria-pressed="false">Quarter speed</button><input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="Move through the move"></div>
+</footer>
+<script type="module" src="./video-fit-scaling/page.js"></script>
+</body></html>
