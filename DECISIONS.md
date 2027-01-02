@@ -2532,6 +2532,23 @@ Shown his what-if, Brian: "Ok lets drop the price scaling to 10% per 100 Energy 
 
 With a Great step at three buildings and 30 and 35: 259 Energy, 11 and 9 years; first after six 355, 15 and 13; second 413, 17 and 15; third 470, 20 and 17. Six buildings cost 576 Energy together; all twelve purchases 6,528 at five buildings a step, 3,571 at three.
 
+### The Great earning buildings give 20% more: the numbers (2027-01-01, in the design room)
+Shown that a Great step stays outside 15 years, Brian: "lets buff the great economic building output by 20% then and run the numbers".
+
+**Decided:** Great Gardens 24 Food, Great Observatory 28.8 Science, Great Foundry 156% (20, 24 and 130% today). With the entry above: buildings grow dearer by 10%, Gardens 6, Observatory 7; a Great step stays at five buildings. **Nothing is ordered yet.**
+
+**The numbers** *(Claude; a Great step adds 18 Food or 21.8 Science; a year's gain against the Energy paid, no bonuses)*:
+
+| A Great step bought | Energy | Gardens | Observatory |
+|---|---|---|---|
+| Straight after one building | 432 | 24 years | 20 years |
+| After three buildings | 496 | 28 | 23 |
+| First after six buildings | 592 | 33 | 27 |
+| Second after six | 752 | 42 | 34 |
+| Third after six | 912 | 51 | 42 |
+
+All twelve purchases 6,528 Energy. A Great Foundry on the planet of his last game (its trait earning 38 a year): 464 Energy after two buildings for 46 a year more, 10 years; 592 after six, 13 years. So the Foundry keeps the rule, and the two with a fixed amount do not at any point: the step costs five buildings and adds three buildings' worth. At three buildings a step, with these outputs: 259 Energy straight after one building, 14 and 12 years; first after six 355, 20 and 16.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
