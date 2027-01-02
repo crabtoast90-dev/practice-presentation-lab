@@ -21,7 +21,7 @@ export const withElements = (Stage) => class extends Stage {
     if (e.burnt) return; if (e.wind) this.tell?.('wind', me, `Second Wind: ${me.w.name} heals itself`); else if (e.twin) this.tell?.('twin', me, `Twin Strike: ${me.w.name} attacks again`);
     else if (this.due[i] >= this.now.t && e.kinds.includes('heat') && !e.set && !this.told?.has('draft') && this.speed <= 2) { if (this.ui.legend?.(this, me, 'Backdraft: all Fire planets attack right away', true)) this.told.add('draft'); }
     else if (T.after && this.now.t < .2 && e.kinds.includes('shadow')) this.tell?.('after', me, 'Afterimage: Shadow planets attack right away'); else if (T.snap && e.shatter && me.p.n === 1) this.tell?.('snap', me, 'Cold Snap: the first hit shatters');
-    if (e.hits.filter((h) => h.side !== e.side && !h.hop && h.shard == null).length > 2) this.tell?.('barrage', me, this.now.info(i).at[e.r]?.twice ? `${me.w.name} hits all enemy planets, 50% harder` : `${me.w.name} hits all enemy planets`);
+    if (e.hits.filter((h) => h.side !== e.side && !h.hop && h.shard == null).length > 2) this.tell?.('barrage', me, this.now.info(i).at[e.r]?.twice ? `${me.w.name} hits all enemy planets, 50% stronger` : `${me.w.name} hits all enemy planets`);
   }
   // What stands from the first moment on, or for as long as it lasts.
   stands() {

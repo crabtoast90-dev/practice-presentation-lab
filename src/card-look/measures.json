@@ -2,8 +2,8 @@
  "laptop": {
   "guarded": {
    "today": {
-    "words": 113,
-    "pieces": 29,
+    "words": 81,
+    "pieces": 27,
     "small": 12,
     "scroll": true,
     "tall": 448,
@@ -72,8 +72,8 @@
   },
   "replace": {
    "today": {
-    "words": 120,
-    "pieces": 32,
+    "words": 114,
+    "pieces": 33,
     "small": 12,
     "scroll": true,
     "tall": 448,
@@ -134,7 +134,7 @@
   },
   "common": {
    "today": {
-    "words": 58,
+    "words": 60,
     "pieces": 21,
     "small": 12,
     "scroll": true,
@@ -196,8 +196,8 @@
   },
   "mine": {
    "today": {
-    "words": 121,
-    "pieces": 36,
+    "words": 129,
+    "pieces": 37,
     "small": 12,
     "scroll": true,
     "tall": 448,
@@ -262,7 +262,7 @@
   },
   "heart": {
    "today": {
-    "words": 209,
+    "words": 167,
     "pieces": 44,
     "small": 12,
     "scroll": true,
@@ -278,7 +278,7 @@
     }
    },
    "halves": {
-    "words": 102,
+    "words": 101,
     "pieces": 60,
     "small": 14,
     "scroll": false,
@@ -294,7 +294,7 @@
     }
    },
    "strip": {
-    "words": 92,
+    "words": 91,
     "pieces": 50,
     "small": 14,
     "scroll": false,
@@ -310,7 +310,7 @@
     }
    },
    "rows": {
-    "words": 95,
+    "words": 94,
     "pieces": 50,
     "small": 14,
     "scroll": false,
@@ -328,13 +328,13 @@
   },
   "long": {
    "today": {
-    "words": 113,
-    "pieces": 33,
+    "words": 143,
+    "pieces": 39,
     "small": 12,
     "scroll": true,
-    "tall": 448,
+    "tall": 642,
     "wide": 452,
-    "room": 0.22,
+    "room": 0.31,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -345,7 +345,7 @@
     }
    },
    "halves": {
-    "words": 86,
+    "words": 85,
     "pieces": 45,
     "small": 14,
     "scroll": false,
@@ -362,7 +362,7 @@
     }
    },
    "strip": {
-    "words": 77,
+    "words": 76,
     "pieces": 36,
     "small": 14,
     "scroll": false,
@@ -379,7 +379,7 @@
     }
    },
    "rows": {
-    "words": 79,
+    "words": 78,
     "pieces": 35,
     "small": 14,
     "scroll": false,
@@ -400,8 +400,8 @@
  "phone": {
   "guarded": {
    "today": {
-    "words": 98,
-    "pieces": 27,
+    "words": 96,
+    "pieces": 29,
     "small": 12,
     "scroll": true,
     "tall": 604,
@@ -470,8 +470,8 @@
   },
   "replace": {
    "today": {
-    "words": 120,
-    "pieces": 32,
+    "words": 114,
+    "pieces": 33,
     "small": 12,
     "scroll": true,
     "tall": 604,
@@ -532,7 +532,7 @@
   },
   "common": {
    "today": {
-    "words": 58,
+    "words": 60,
     "pieces": 21,
     "small": 12,
     "scroll": true,
@@ -594,7 +594,7 @@
   },
   "mine": {
    "today": {
-    "words": 84,
+    "words": 83,
     "pieces": 32,
     "small": 12,
     "scroll": true,
@@ -660,13 +660,13 @@
   },
   "heart": {
    "today": {
-    "words": 209,
+    "words": 167,
     "pieces": 44,
     "small": 12,
     "scroll": true,
-    "tall": 830,
+    "tall": 604,
     "wide": 378,
-    "room": 0.95,
+    "room": 0.69,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -676,7 +676,7 @@
     }
    },
    "halves": {
-    "words": 72,
+    "words": 71,
     "pieces": 32,
     "small": 14,
     "scroll": false,
@@ -692,7 +692,7 @@
     }
    },
    "strip": {
-    "words": 92,
+    "words": 91,
     "pieces": 50,
     "small": 14,
     "scroll": false,
@@ -708,7 +708,7 @@
     }
    },
    "rows": {
-    "words": 95,
+    "words": 94,
     "pieces": 50,
     "small": 14,
     "scroll": false,
@@ -726,8 +726,8 @@
   },
   "long": {
    "today": {
-    "words": 113,
-    "pieces": 33,
+    "words": 134,
+    "pieces": 37,
     "small": 12,
     "scroll": true,
     "tall": 604,
@@ -743,7 +743,7 @@
     }
    },
    "halves": {
-    "words": 64,
+    "words": 63,
     "pieces": 26,
     "small": 14,
     "scroll": false,
@@ -760,7 +760,7 @@
     }
    },
    "strip": {
-    "words": 77,
+    "words": 76,
     "pieces": 36,
     "small": 14,
     "scroll": false,
@@ -777,7 +777,7 @@
     }
    },
    "rows": {
-    "words": 79,
+    "words": 78,
     "pieces": 35,
     "small": 14,
     "scroll": false,
@@ -806,15 +806,15 @@
   "most": {
    "today": {
     "tall": 726,
-    "world": "vesper"
+    "world": "gemina"
    },
    "halves": {
     "tall": 519,
-    "world": "vesper"
+    "world": "gemina"
    },
    "strip": {
     "tall": 606,
-    "world": "vesper"
+    "world": "gemina"
    },
    "rows": {
     "tall": 633,
