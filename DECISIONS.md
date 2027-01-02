@@ -2450,6 +2450,7 @@ Every line of parts 2 to 7 of his file is in, his four layout wishes too; where 
 - **"Choose Monarchy":** a press on one of the six only picks it, the button under them settles it. The future amounts stand there only for years still to come.
 - **Lines drawn on the map and in the fight follow the same words;** the small verse of a trait ("Two worlds, one harvest") and all names stay.
 - **The check looks at whatever the pages show,** not only at the written lines.
+- **Shortened to fit:** "You captured legendary Proserpine." on the end page, and the capital's choice names no years already past *(my call)*.
 - **Ondine and Proserpine:** true since kickoff 82, which merged first. Proserpine's line says "before bonuses" as well *(my call)*.
 - Found while rewriting and set right, the old lines were untrue: the next building was said to be 15% dearer (16%), and the Food panel said you can give one planet more Food (it is shared evenly).
 ### Brian's first game on the new buildings and technologies (Large, Fierce, fifth): a lost legendary world, three lost fights, The Cael out of reach (2027-01-01, in the game logs room)
