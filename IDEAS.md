@@ -193,3 +193,8 @@ Brian means to ship it on Steam and mobile. He asked how easy several languages 
 - **Swordswoman, if the video route passes** *(Claude's notes)*: looser, longer cloth and loose hair made into her model, since she has only a tight bun and one cloak; a face that moves.
 - **Smaller moves** *(Claude's note, not tried)*: two thirds of a move's file is cloak and hair worked out beforehand. Worked out on the player's machine instead, a move would be about 30 to 60 KB at 30 pictures a second; the risk is cloth that goes through her at the fast cuts.
 - **A bank of reactions** *(Claude's note)*: the robot's falls as named pieces (folds at the waist, goes to its knees, thrown on its back, spun aside) that take the blow's place, direction and force, so that an attack picks one and nobody writes one per attack.
+
+## From the swordswoman's playable fight (2027-01-02)
+- **A block or a dodge** *(Claude's note)*: the robot's wind-up already reads; nothing answers it yet.
+- **The robot takes a blow on its own blade** *(Claude's note)*: today swords never meet.
+- **Two enemies at once** *(Claude's note)*: nobody knows yet whom she turns to.

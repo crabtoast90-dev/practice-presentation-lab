@@ -4088,3 +4088,11 @@ Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rul
 - **Repaired at once** *(my call)*: on the ground the left fist was rolled half a turn the wrong way with the elbow in the air, the right elbow was aimed upward, and both hands were set for a spot she slides past. Now the arms travel with her and lie out to the sides, elbows on the floor.
 - 2027-01-02, Brian on the repaired fall: "The arm is improved, still looks slightly wrong (moves a little and bends after she's already fallen), I'd say the fall is a 4.3 now". Two causes, both gone: the arms took 0.3 s longer to open than she took to land, and the last moment of every move eases the hands back into the fighting stance, also when she lies on the floor.
 - 2027-01-02, Brian, final on the fall: **4.5**, "Fall goes to 4.5, satisfied".
+
+## The swordswoman in a playable fight (kickoff 88, 2027-01-02)
+- **Her step takes the whole correction, the robot at most 18 cm** *(my call)*: up to 62 cm further or 50 cm shorter before a blow, spread over the whole wind-up. Beyond that she swings where she stands and misses.
+- **A miss stays a miss** *(my call)*: a blow lands only when the blade (or boot) in the picture touches the body in the picture.
+- **Standing, walking, running and getting up are code, not clips** *(my call)*: no clip of them exists and the budget was $0.
+- **The robot's sword swings aside when it is hit or getting up** *(my call)*, and is turned away wherever it would run through her: two fresh viewers named that fault first.
+- **Her fall, her early stops and the Knight's combo are the versions of the other two rooms** *(my call)*, which had repaired the same moves on the same day; on the fall the sword is led round her head once more.
+- **The Knight as a second enemy was left out** *(my call)*: the order said only if time was left, and the faults between her and the robot came first.

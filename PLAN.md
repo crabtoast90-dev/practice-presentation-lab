@@ -547,7 +547,7 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] Her, her skeleton and all moves as one file for Blender (`art-library/swordswoman/`).
 - [x] The sword no longer goes through her own legs on the way to the combo's second hit; all three moves tested against her real body and cloak.
 - [x] Stopped early, she no longer takes the sword through her own shoulder or chest on the way back to rest; the Knight's combo is clear of his leg and his shoulder plate.
-- [ ] Open, not ordered: the Knight's overhead slash goes through his own head (0.86 to 0.88 and 1.02 to 1.21 s); `c-sweep` goes through her left arm and chest (0.37 to 0.46 s), `c-low` through head and cloak (0.07 to 0.13 s), both of the second page.
+- [ ] Open, not ordered: the Knight's overhead slash goes through his own head (0.86 to 0.88 and 1.02 to 1.21 s); (the sweep and the diagonal, open here too until 2027-01-02, were put right in kickoff 88).
 - [x] Brian's final scores: 4.8 combo (main character quality), 4.7 slash, 4.6 cuts with the new swing (class and enemy quality).
 
 ## Moves for a whole cast, from the fitted swordswoman (Brian's kickoff 87, 2027-01-02)
@@ -560,3 +560,11 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] The fall, 3.9 "because arm is disfigured on the ground": both arms repaired.
 - [x] The fall with the arms repaired: 4.3 (Brian). Its last complaint, arms moving after she has fallen, repaired too: 4.5 ("Fall goes to 4.5, satisfied").
 - [ ] Left out: resting stance, walk and run from code or a library (step 5 of the kickoff, only if time was left).
+
+## The swordswoman in a playable fight (Brian's kickoff 88, 2027-01-02)
+- [x] Free repairs: the sweep led by the hips, no blade through her own body in the sweep, the diagonal, the heavy hit and the fall; the Knight with the reworked underhand swing.
+- [x] `swordswoman-fight.html`: she stands, walks, runs, six attacks, is hit three ways, gets up; the robot walks up, strikes, reacts, gets up; two cameras, quarter speed, keys and touch.
+- [x] Distance correction; attacks tried from too near, too far, walking, mid-swing, from the side, struck in mid-attack.
+- [x] Filmed, two rounds of fresh viewers, their worst faults repaired.
+- [ ] Brian's two look scores: high camera, close camera.
+- [ ] Left out: the Knight as a second enemy.

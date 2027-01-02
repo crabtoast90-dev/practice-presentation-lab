@@ -16,3 +16,5 @@ All tools in `tools/video-fit-scaling/`, run from the repository's root; working
 Check: `npm run check -- --only=video-fit-scaling` (add `--no-build --device=laptop|phone`; one device at a time, two at once time out).
 
 Known and left: blades pass through bodies without resistance (A is Brian's choice); the Knight's cape is stiff in the fast turns; nobody gets up again, the page fades to a fresh robot. The two quick cuts here are A without the new underhand swing of kickoff 86 (`u-cuts`), which Brian finds better: put it in when these moves are next made. Not done: stance, walk, run.
+
+Changed by kickoff 88 (2027-01-02): the sweep is led by the hips (`hero/video-fit-scaling/hand-sweep.json`); the Knight's quick cuts are made from `u-cuts` (`FROM` in `second.py`); in `c-sweep`, `c-low`, `h-heavy` and `h-fall` the blade is led round her own body by `tools/swordswoman-fight/past_body.py`, **to be run again after those moves are made anew**: `h-fall .8 1.18`, `c-low .01 .30`, `h-heavy .66 1.14 room=.075`, `c-sweep .28 .50 room=.05 arms=L`. `r-cuts` was left: its page still shows the older cuts.
