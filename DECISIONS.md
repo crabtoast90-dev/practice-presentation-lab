@@ -2373,6 +2373,22 @@ Brian, with a picture of his phone (year 6, the Light set's panel open, the tool
 
 **Order:** kickoff 81, `prototypes/2027-01-01-open-galaxy-shorter-keyword-tooltips/` in the studio repository. About 45 minutes, $0. Not in the game yet.
 
+### Kelly's wording for the whole page: found, and read before kickoff 81 (2027-01-01, in the design room)
+Brian: "Kelly left a list of tooltip/ text fix suggestions, find and assess these before I do kickoff 81".
+
+**Where it is:** not in the studio repository's `game-logs/open-galaxy/`, where Kelly's Claude said it went, but here, on the branch `for-review/kelly-galaxy-4-wording`, as `FOR-REVIEW-kelly-galaxy-4-wording.md` (467 lines, three commits of 2027-01-01; checked by its writer against rules number 40). It changes nothing in the game: "This is a proposal... Brian decides what goes in: all of it, some of it, or none."
+
+**What it holds** *(Claude's reading)*: twelve words changed everywhere on the page (world to planet, Armour to Armor, mend to heal, "strikes X% harder" to "has X% more Strike", "turns and strikes" to "attacks faster", beside to neighboring, goes dark to knocked out, Great to Upgraded, calling to specialization, take to capture, fetch to collect, the years to time); a new line for each of 35 technologies, the 27 set bonuses, the 18 keyword tooltips and four resources, the 23 unique rules; some 150 messages, buttons and tips; new names for the six callings (Free Market, Agrarian State, Technocracy, Monarchy, Military State, Protectorate); How to play rewritten without tables; four faults found on the way; four layout wishes; four questions for Brian.
+
+**Held against rules number 43** *(Claude)*:
+- Its tooltip of Charge is what Brian asked for the same evening: two sentences, live numbers, no set. All 18 tooltips are cut the same way. So kickoff 81 as written would do a part of this a second time, in other words.
+- Out of date: the 23 technologies of rules number 41 have no line; Siege Craft is 15% now and Chorus has a new rule; "capital upgrades" stands in three lines (four and six Energy, the Energy resource) and the capital is no longer raised; Barrage twice is not in Barrage's tooltip.
+- Cut from tooltips and true: what mending does when nobody is hurt and how several Water planets add up, the quarter second after a thaw, that Health counts several times over late in the game, how Strength is found. They need a place on How to play or in `QUIET-RULES-galaxy4.md`.
+- No line has been seen on a screen.
+- Its four faults: the way back through raiders that would beat you, with "There is no way round" (known in the check since before, never mended); Ondine's Burn mends the planet missing most Health, not the lowest share; Corvane's line on a Shadow planet's card; Proserpine's 35% leaves out Monuments.
+
+**Kickoff 81 is held** until Brian has said what of Kelly's list goes in; one order for the wording then takes its place.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
