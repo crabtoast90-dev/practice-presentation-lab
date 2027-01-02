@@ -2513,6 +2513,25 @@ Six buildings cost 595 Energy together (672 today), all twelve purchases 7,255 (
 
 **What it shows:** plain buildings come inside 15 years for the first three (Observatory for all six). No Great step does: the cheapest is 22 and 19 years, because the step costs five buildings and adds three buildings' worth. With the what-if and a Great step at three times a building, not five, the cheapest Great step is 13 and 11 years and the first after six buildings 19 and 16.
 
+### Buildings grow dearer by 10%, Gardens give 6 Food and an Observatory 7 Science (2027-01-01, in the design room)
+Shown his what-if, Brian: "Ok lets drop the price scaling to 10% per 100 Energy spent and drop the base output back down to 6 Food and 7 Science".
+
+**Decided:**
+- **Buildings grow dearer by 10% for every 100 Energy of buildings bought** (20% today).
+- **Gardens give 6 Food and an Observatory 7 Science** (5 and 6 today; 6.5 and 7.8 in the what-if).
+
+**Not said, and put to him:** what the Great Gardens, the Great Observatory and the Foundry give, and what a Great step costs. They decide whether a Great earning building comes inside his 15 years.
+
+**Worked out** *(Claude; a year's gain against the Energy paid, no bonuses)*: plain, first building 80 Energy, 13 and 11 years; third 93, 16 and 13; sixth 112, 19 and 16. A Great step at five buildings:
+
+| Great Gardens and Observatory give | Straight after one building | First after six buildings | Second | Third |
+|---|---|---|---|---|
+| 20 and 24, as today | 432 Energy: 31 and 25 years | 592: 42 and 35 | 752: 54 and 44 | 912: 65 and 54 |
+| 26 and 31, the what-if | 432: 22 and 18 | 592: 30 and 25 | 752: 38 and 31 | 912: 46 and 38 |
+| 36 and 42 | 432: 14 and 12 | 592: 20 and 17 | 752: 25 and 21 | 912: 30 and 26 |
+
+With a Great step at three buildings and 30 and 35: 259 Energy, 11 and 9 years; first after six 355, 15 and 13; second 413, 17 and 15; third 470, 20 and 17. Six buildings cost 576 Energy together; all twelve purchases 6,528 at five buildings a step, 3,571 at three.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
