@@ -2492,6 +2492,87 @@ A Great step adds 15 Food or 18 Science to what the plain building gave. In his 
 
 **Put to him, not decided:** how the rule is kept. Either the price of an earning building is capped at 15 years of what it adds on that planet (the rule as a rule of the game, whatever else is tuned later), or the numbers are set so that it comes out (earning buildings outside the growth, the Great Gardens and Observatory raised or their step made cheaper). No order yet.
 
+### The 15 years are kept by retuning the numbers; a first what-if (2027-01-01, in the design room)
+Asked whether the rule is kept by a cap on the price or by retuned numbers, Brian: "Lets retune the numbers, don't implement yet, but what would it look like if we cut building price scaling by 40% and buffed outputs by 30%?"
+
+**Decided:** the numbers are retuned; no cap. **Nothing is ordered yet.**
+
+**His what-if, worked out** *(Claude; "price scaling" read as the share by which buildings grow dearer, 20% to 12% for every 100 Energy of buildings bought; outputs of the three earning buildings up 30%: Gardens 6.5 Food and 26 Great, Observatory 7.8 Science and 31.2 Great, Foundry 45.5% and 169% Great; a year's gain against the Energy paid, no bonuses)*:
+
+| Bought as | Energy today | With the what-if | Gardens, years: today, what-if | Observatory, years: today, what-if |
+|---|---|---|---|---|
+| The first building | 80 | 80 | 16, 12 | 13, 10 |
+| The third building | 106 | 95 | 21, 15 | 18, 12 |
+| The sixth building | 144 | 118 | 29, 18 | 24, 15 |
+| A Great step straight after one building | 464 | 438 | 31, 22 | 26, 19 |
+| A Great step after three buildings | 592 | 515 | 39, 26 | 33, 22 |
+| The first Great step after six buildings | 784 | 630 | 52, 32 | 44, 27 |
+| The sixth Great step | 2,384 | 1,590 | 159, 82 | 132, 68 |
+
+Six buildings cost 595 Energy together (672 today), all twelve purchases 7,255 (10,176).
+
+**What it shows:** plain buildings come inside 15 years for the first three (Observatory for all six). No Great step does: the cheapest is 22 and 19 years, because the step costs five buildings and adds three buildings' worth. With the what-if and a Great step at three times a building, not five, the cheapest Great step is 13 and 11 years and the first after six buildings 19 and 16.
+
+### Buildings grow dearer by 10%, Gardens give 6 Food and an Observatory 7 Science (2027-01-01, in the design room)
+Shown his what-if, Brian: "Ok lets drop the price scaling to 10% per 100 Energy spent and drop the base output back down to 6 Food and 7 Science".
+
+**Decided:**
+- **Buildings grow dearer by 10% for every 100 Energy of buildings bought** (20% today).
+- **Gardens give 6 Food and an Observatory 7 Science** (5 and 6 today; 6.5 and 7.8 in the what-if).
+
+**Not said, and put to him:** what the Great Gardens, the Great Observatory and the Foundry give, and what a Great step costs. They decide whether a Great earning building comes inside his 15 years.
+
+**Worked out** *(Claude; a year's gain against the Energy paid, no bonuses)*: plain, first building 80 Energy, 13 and 11 years; third 93, 16 and 13; sixth 112, 19 and 16. A Great step at five buildings:
+
+| Great Gardens and Observatory give | Straight after one building | First after six buildings | Second | Third |
+|---|---|---|---|---|
+| 20 and 24, as today | 432 Energy: 31 and 25 years | 592: 42 and 35 | 752: 54 and 44 | 912: 65 and 54 |
+| 26 and 31, the what-if | 432: 22 and 18 | 592: 30 and 25 | 752: 38 and 31 | 912: 46 and 38 |
+| 36 and 42 | 432: 14 and 12 | 592: 20 and 17 | 752: 25 and 21 | 912: 30 and 26 |
+
+With a Great step at three buildings and 30 and 35: 259 Energy, 11 and 9 years; first after six 355, 15 and 13; second 413, 17 and 15; third 470, 20 and 17. Six buildings cost 576 Energy together; all twelve purchases 6,528 at five buildings a step, 3,571 at three.
+
+### The Great earning buildings give 20% more: the numbers (2027-01-01, in the design room)
+Shown that a Great step stays outside 15 years, Brian: "lets buff the great economic building output by 20% then and run the numbers".
+
+**Decided:** Great Gardens 24 Food, Great Observatory 28.8 Science, Great Foundry 156% (20, 24 and 130% today). With the entry above: buildings grow dearer by 10%, Gardens 6, Observatory 7; a Great step stays at five buildings. **Nothing is ordered yet.**
+
+**The numbers** *(Claude; a Great step adds 18 Food or 21.8 Science; a year's gain against the Energy paid, no bonuses)*:
+
+| A Great step bought | Energy | Gardens | Observatory |
+|---|---|---|---|
+| Straight after one building | 432 | 24 years | 20 years |
+| After three buildings | 496 | 28 | 23 |
+| First after six buildings | 592 | 33 | 27 |
+| Second after six | 752 | 42 | 34 |
+| Third after six | 912 | 51 | 42 |
+
+All twelve purchases 6,528 Energy. A Great Foundry on the planet of his last game (its trait earning 38 a year): 464 Energy after two buildings for 46 a year more, 10 years; 592 after six, 13 years. So the Foundry keeps the rule, and the two with a fixed amount do not at any point: the step costs five buildings and adds three buildings' worth. At three buildings a step, with these outputs: 259 Energy straight after one building, 14 and 12 years; first after six 355, 20 and 16.
+
+### Four faults Kelly found, mended (2027-01-02, kickoff 82, rules number 44)
+- **The way back through raiders.** A system between two places, sent somewhere new, now weighs going on against turning back by who stands in the way too, both ends of its lane included. It was wrong in both directions: turning back into raiders behind it, and flying on into raiders ahead when turning back was clear. The rule holds for rivals as well, whose way is worked out by the same lines *(my call: the same fault, and two rules for one thing would be worse)*.
+- **"There is no way round" is said only when it is true.** 17 whole games, about 208,000 trips asked for: before, said 238 times, 63 of them wrongly, and 461 trips led needlessly through raiders that would win; now said 171 times, never wrongly, and no such trip. Raiders a system passes while they leave it alone (four years after it lost to some) are no longer announced as a fight *(my call)*.
+- **No safe way round a rival:** wrong in a known share of cases since before the elements were reworked. From the Heart the search found no way at all, because it took the Heart itself for a place to avoid. Now 0 of 55 such trips in 13 games are wrong; the limit in `--part=meet` is back at 1 in 10.
+- **Ondine's Burn mends the planet with the smallest share of its Health left,** as Water does (the design room's call, Brian's to take back). It picks another planet in about half of all moments and hardly changes who wins: 3,200 trial fights each, 52.1% to 52.9% in systems as they stood in whole games, 24.8% to 24.1% with five Fire planets beside her, 21.1% to 20.8% with three Fire and two Water. The 64 recorded systems that really had her win 74.6% before and 74.7% now (3,840 fights). Single close fights do turn: Brian's of year 41.9, one of the seven the check plays again, had gone to The Cael since kickoff 77 and is his again, as in his game.
+- **Corvane:** the card of a Shadow planet gives the strength the Echo really has, with the Charge in it, and no longer says ", charged".
+- **Proserpine:** the rule stays. Her short line now reads "each 35% of their trait's Prestige", and where a planet's earnings are added up it says "its trait's Prestige, by Proserpine".
+- **For Brian, should he want her to count all of a planet's Prestige:** in 74 systems of whole games with four or more Prestige planets, hers or with her put in, what is added by Monuments and the like alone gives 5 to 9% more Energy and Science. Counting everything, set bonuses and technologies too, more than doubles the system's Energy and Science (about +130% of each), because they multiply her share once as Prestige and again as Energy. Claude's advice: leave it, or count Monuments only.
+- Kelly's wording was not on main yet, so these lines are in today's words; kickoff 81 takes them over.
+
+### The Great Foundry a quarter down, and the building numbers go in (2027-01-01, in the design room)
+Shown the table above, Brian: "lets nerf great foundry by 25% and go with this for now".
+
+**Decided, and ordered as kickoff 83:**
+- Buildings grow dearer by 10% for every 100 Energy of buildings bought at their first price (20% today).
+- Gardens 6 Food (5), Observatory 7 Science (6).
+- Great Gardens 24 Food (20), Great Observatory 28.8 Science (24).
+- Great Foundry 117% (130% today). *(Read as a quarter off the 156% he had just been shown, which is a tenth under today's. My reading, his to correct.)*
+- Unchanged: the first price of 80 Energy, a Great step at five buildings, the plain Foundry at 35%, the three fighting buildings, Master Builders.
+
+**Where that leaves his rule of 15 years** *(Claude; a year's gain against the Energy paid, no bonuses)*: a plain Gardens or Observatory 13 and 11 years as the first building, 19 and 16 as the sixth. A Great Foundry on the planet of his last game (its trait earning 38 a year) 464 Energy after two buildings for 31 a year more, 15 years; 592 after six, 19 years. A Great Gardens or Great Observatory 24 and 20 years at the cheapest and longer after that (table above). So the Great steps of the two with a fixed amount stay outside the rule "for now", by his word. Kickoff 83 counts the real years in whole games, with every bonus, so the next change has them.
+
+**Not answered, and so unchanged:** what a Great step costs, and whether the button to build says in how many years a building pays for itself.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
