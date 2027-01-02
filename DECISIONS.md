@@ -3960,3 +3960,7 @@ Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rul
 - **Wording** *(my calls, for Kelly)*: part 11 of `FOR-REVIEW-kelly-galaxy-4-wording.md`.
 - **Two tests asked for the old Relay rule** and now ask for the new one; a third read "the neighboring planet also attacks" as a line that does not say what the neighbor gets, and now knows it.
 - **Measured:** tables in KellyNToast1 `prototypes/2027-01-01-open-galaxy-neighbors-no-skipping/REPORT.md`. In short: an early rule. Around years 10 to 20 about two systems in five had a link across a gap, from year 60 on hardly any. A system with one loses about a tenth of its Strength. Over 280 maps the stand-in wins 39% with it and 39% without it; in the 110 of them played with kickoff 84 in, 30% and 37%, which is within chance and is for the night to settle. The long balance table was not made anew: the next night does it.
+
+## Moves for a whole cast, from the fitted swordswoman (Brian's kickoff 87, 2027-01-02)
+- **Version D of the hit, "one clean cut"** *(my call)*: as A, she never slows, and after each cut the blade only ever loses speed. A still had a second burst after the first quick cut, B a dip and a burst. Until Brian picks, later steps of this kickoff use D.
+- **"Four at once" shows today, A, B and D** *(my call)*: C differs from A only in the robot.
