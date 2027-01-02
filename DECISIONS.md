@@ -2695,6 +2695,17 @@ Brian: "lets try and reduce energy scaling throughout the game by about 30% , wi
 - **One-time payments are large:** raiders paid him 1,191 in his 60s and 2,846 of the 6,608 he took in in his 70s. They are raised by the Energy set and Energy technologies, but not by people.
 - **Rivals:** with every bonus cut by 22% The Orrery loses 44% of its Energy in year 80, The Cael 39%, The Ninefold 30%, The Vanth 19%; the more a system has stacked, the more it loses.
 
+### Late Energy: where the cut lands, and the order for it (2027-01-01, in the design room)
+Brian pasted the game logs room's summary of the three entries above. Asked three things the order needed, he chose from the answers offered:
+
+- **People, being at home, and the technologies that raise everything:** "Less of everything". One number for each bonus, as today; Food, Science and Prestige fall with Energy.
+- **One-time Energy (raiders, comets, Salvage, Prospectors):** "Cut by the same share".
+- **Prices:** "No, Energy cut only". "Scale up costs" is not part of this order; prices stay as kickoff 83 leaves them.
+
+**Ordered as kickoff 84,** with the Heart's change and the five points of Prestige: every bonus that raises Energy about 22% smaller, so that a year brings him about 30% less Energy from the middle of the game on and little less early. Left alone *(the game logs room's reading, which he was told)*: what traits make, the capital's own income, the Heart's own "at home".
+
+*(My calls in the order: one kickoff for all three, each behind its own switch so that a game can be played with and without it; the session rounds the cuts to numbers that read cleanly and names each.)*
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
