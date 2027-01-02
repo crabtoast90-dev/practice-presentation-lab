@@ -1,5 +1,6 @@
 """Every move as it is played, 60 pictures a second: resting stance, the clip at double speed (held poses shortened), back to the resting stance; the robot beside her.
 python3 tools/swordswoman-video-fit/bake.py stance.json out_folder clip.pkl ...      then cloth.mjs adds the cloak."""
+from scipy.optimize import brentq
 import sys, pickle
 from track import *
 from robot import robot as readrobot, rchain, RO, floorwise, RR, lowest
@@ -81,6 +82,21 @@ def knees(C):
         for c, d, m in zip(C, D, mid): c['knee'] = dict(c['knee'], **{s: m + d * .4})
 
 
+# What happens at the moment of a blow. Today: her whole body slows to a fifth for 0.07 s and jumps back to full speed (Brian: "stuttering"). The three tries:
+# a: she never slows, the robot alone answers. b: as a, but sword, arms and a part of her trunk drag through the robot and catch up, hips and legs go on. c: as a, and the robot answers faster and harder.
+DRAG = dict(most=.030, rise=.07, fall=.17, spine=.15, chest=.35)
+def unheld(k, hits, hard, flow=()):
+    """Her clock without the holds, and the robot's own clock beside it: for the blow itself it runs as it always did, and gives back the saved time before the next one."""
+    if flow:          # stretches of the clip where the blade itself sticks or jumps: [from, to, how fast]
+        x = np.unique(np.r_[k[:, 1], [f for a, b, _ in flow for f in (a, b)]]); k = np.stack([np.interp(x, k[:, 1], k[:, 0]), x], 1)
+    t = [0.]
+    for (a, fa), (b, fb) in zip(k, k[1:]): r = (fb - fa) / (b - a) / 48; q = [v for x, y, v in flow if x <= (fa + fb) / 2 <= y]; t.append(t[-1] + ((fb - fa) / 48 / q[0] if q else (fb - fa) / 48 if r < .5 else b - a))
+    new = np.array(t); to = lambda x: float(np.interp(x, k[:, 0], new)) if x < k[-1, 0] else x - k[-1, 0] + new[-1]
+    blows = [h['t'] for h in hits if h['kind'] != 'land']; P = [(0., 0.)]
+    for h in blows: P += [(to(h), h)] + ([(to(h) + .09, h + .15), (to(h) + .28, h + .30)] if hard else [(to(h) + .05, h + .10), (to(h) + .25, h + .26)])
+    P += [(P[-1][0] + .5, P[-1][1] + .5), (P[-1][0] + 9, P[-1][1] + 9)]; P = np.array(P); return np.stack([new, k[:, 1]], 1), to, PchipInterpolator(P[:, 0], P[:, 1]), [(to(h['t']), h['kind']) for h in hits if h['kind'] in ('cut', 'thrust')]
+
+
 def write(name, C, B, info):
     if name != 'stance': knees(C)
     n = len(C); pos = np.zeros((n, len(BONES), 3), np.float32); rot = np.zeros((n, len(BONES), 4), np.float32); sw = np.zeros((n, 7), np.float32); hd = np.zeros((n, 2, 7), np.float32); rp = np.zeros((n, 3), np.float32); rr = np.zeros((n, len(RO), 4), np.float32); worst = dict(short=0, sink=0, wristL=0, wristR=0)
@@ -108,15 +124,23 @@ def write(name, C, B, info):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); n = len(SF) - 1; zero = (np.array([0, RJ0 := .97, 2.05]), UPRIGHT); write('stance', [stand(i / FPS, np.zeros(3)) for i in range(n + 1)], [zero] * (n + 1), dict(root=[0, 0, 0], loop=True))
     for path in sys.argv[3:]:
-        q = pickle.load(open(path, 'rb')); clip = clipn(path); H_ = q['HND']; tr = Track(q); bot = Bot(readrobot(clip)) if 'robot' in H_ else None; k = np.array(H_['time'], float); F = PchipInterpolator(k[:, 0], k[:, 1]); rz = H_['robot']['stand']; still = (np.array([0, .97, rz]), UPRIGHT); base = {s: np.array(SF[0]['pos'][IX['toe' + s]]) for s in 'LR'}
+        path, _, ver = path.partition('@'); q = pickle.load(open(path, 'rb')); clip = clipn(path); H_ = q['HND']; tr = Track(q); bot = Bot(readrobot(clip)) if 'robot' in H_ else None; k = np.array(H_['time'], float); k0 = k; F0 = PchipInterpolator(k[:, 0], k[:, 1]); to = robot_at = lambda x: x; blows = []
+        if ver: k, to, robot_at, blows = unheld(k, H_['hits'], ver == 'c', H_.get('flow', ()))
+        F = PchipInterpolator(k[:, 0], k[:, 1]); rz = H_['robot']['stand']; still = (np.array([0, .97, rz]), UPRIGHT); base = {s: np.array(SF[0]['pos'][IX['toe' + s]]) for s in 'LR'}
         def her(t):
             c = tr.controls(float(F(min(t, k[-1, 0]))))
+            if ver == 'b' and (lag := max([DRAG['most'] * soft((t - h + .012) / DRAG['rise']) * (1 - soft((t - h + .012 - DRAG['rise']) / DRAG['fall'])) for h, _ in blows])) > 1e-5:
+                at = lambda w: tr.controls(float(F(min(t - lag * w, k[-1, 0])))); z = at(1); c['grip'] = z['grip'] - z['pel'] + c['pel']; c['blade'], c['edge'] = z['blade'], z['edge']
+                for w, names in ((DRAG['spine'], ('spine',)), (DRAG['chest'], ('chest', 'clavL', 'clavR'))): y = at(w); c['rot'] = dict(c['rot'], **{b: y['rot'][b] for b in names})
             if t < .15: b = stand(0, np.zeros(3)); w = soft(t / .15); d = mix(b, c, w); d['ball'], d['foot'], d['down'] = c['ball'], {s: mixrot(b['foot'][s], c['foot'][s], w) for s in 'LR'}, c['down']; c = d
             return c
         A = H_['robot'].get('answer'); A = PchipInterpolator(*np.array(A, float).T) if A else (lambda f: f); first = H_['robot'].get('start', H_['robot']['frames'][0]); th = H_['robot'].get('thrown')
         far = Zv * H_['robot'].get('shift', 0); moved = lambda q_: (q_[0] + far, q_[1])
+        if ver == 'c':
+            H_['robot']['jolt'] = [[a, b * 2.2, c * 2.2] for a, b, c in H_['robot'].get('jolt', [])] + [[h['t'], *{'kick': (18, 0), 'thrust': (-16, 0)}[h['kind']]] for h in H_['hits'] if h['kind'] in ('kick', 'thrust')]
+            if th: th.update(back=th['back'] * 1.3, up=th['up'] * 1.3)
         def its(t):
-            f = float(F(min(t, k[-1, 0])))
+            t = float(robot_at(t)); f = float(F0(min(t, k0[-1, 0])))
             if f < first: return still
             T, r = rise(still, moved(bot(float(A(f)))), min(1, (f - first) / .8)); T = T.copy(); body = [b for b in RO if b[:-1] not in ('uarm', 'farm', 'hand')]; low = lowest(T, r, body if th and t > th['t'] else None); fly = 0
             if th and t > th['t']:          # lying, its body rests on the floor and an arm that would hang through is laid on it
@@ -147,10 +171,12 @@ if __name__ == '__main__':
                 r = turn(b_ * w if up else a_ * soft((t - FL_ - .05) / .4))
             return T, r
         for name, e in H_['play'].items():
+            if ver and name != clip: continue          # early stops come once one of the three is chosen
+            if ver: e = dict(e, until=to(e['until']))
             N0 = int(round(e.get('from', 0) * FPS)); N = int(round(e['until'] * FPS)); root = np.array([0, 0, e['root']]); C = [her(i / FPS) for i in range(N + 1)]; B = [its(i / FPS) for i in range(N + 1)]; m = int(round(e['home'] * FPS)); bk = e.get('brake'); brake = lambda i: N / FPS + (bk * (1 - np.exp(-i / FPS / bk)) if bk else i / FPS); C += home(lambda i: her(brake(i)) if brake(i) < k[-1, 0] else tr.controls(k[-1, 1]),        # 'brake': what she was doing runs on for that moment only
                 root, m, e['steps'], e.get('lift', .07), via=e.get('via')); hold = e.get('follow', .35); end = its(N / FPS + hold)
             for i in range(1, m + 1):
                 t = i / FPS
                 if e.get('lies'): B.append(its(N / FPS + t))
                 else: u = soft((t - hold * .5) / (m / FPS - hold * .5)); a = its(N / FPS + min(t, hold)); g = np.array([0, .97, a[0][2]]); B.append(rise(a, (g, UPRIGHT), u * .96))
-            info = dict(root=[0, 0, e['root']], clip=clip, hits=[dict(h) for h in H_['hits'] if h['t'] <= N / FPS + .02], map=[round(float(F(min(i / FPS, k[-1, 0]))), 3) for i in range(len(C))], stops=H_.get('stops', {}), stand=rz, cam=H_['cam']); write(name, C[N0:], B[N0:], dict(info, start=N0))
+            info = dict(root=[0, 0, e['root']], clip=clip, hits=[dict(h, t=to(h['t']) if h['kind'] != 'land' else float(brentq(lambda x: robot_at(x) - h['t'], 0, 9)) if ver else h['t']) for h in H_['hits'] if h['t'] <= N / FPS + (.3 if ver else .02)], map=[round(float(F(min(i / FPS, k[-1, 0]))), 3) for i in range(len(C))], stops={} if ver else H_.get('stops', {}), stand=rz, cam=H_['cam']); write((ver + '-' if ver else '') + name, C[N0:], B[N0:], dict(info, start=N0))

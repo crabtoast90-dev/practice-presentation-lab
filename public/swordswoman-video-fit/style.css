@@ -25,3 +25,8 @@ input{flex:1;min-width:120px;accent-color:#e9d3a6}
 @media (min-width: 1000px) { footer { flex-flow: row wrap; justify-content: center; align-items: center; gap: 6px 18px; width: max-content; max-width: min(1000px, calc(100vw - 24px)); bottom: 8px; padding: 7px 14px } footer .row, footer .row span { flex-wrap: nowrap; white-space: nowrap } footer button { min-height: 34px } #seek { width: 130px } }
 @media (max-width: 999px) { body.compare main { top: 64px } footer .row { gap: 6px } footer button { min-height: 36px } footer .row span { gap: 6px } }
 @media (max-width: 700px) { footer button { padding: 0 9px; font-size: 13px } .row b { display: none } #compares::before { content: 'Compare'; font-size: 13px; color: #c9ced6 } }
+/* the four versions of the hit at once */
+#names { display: none; position: absolute; inset: 0; grid-template: 1fr 1fr / 1fr 1fr; pointer-events: none } .four #names { display: grid }
+#names i { font-style: normal; font-size: 14px; align-self: end; justify-self: start; margin: 0 0 10px 10px; background: #15171bb0; border-radius: 6px; padding: 4px 10px }
+.four header h1, .four nav { display: none } .four header { padding: 10px } .four header { justify-content: center } .four #compare-row, .four #stop { display: none }
+@media (max-width: 700px) { #hits::before { content: 'Hit'; font-size: 13px; color: #c9ced6 } #names i { font-size: 12px; margin: 0 0 6px 6px; padding: 3px 7px } }

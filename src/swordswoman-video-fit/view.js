@@ -27,9 +27,10 @@ export function makeView(canvas, fig) {
     flash.position.copy(hit.at); flash.scale.setScalar(Math.max(.001, B[3]) * (.7 + age * 4)); flash.material.opacity = Math.max(0, 1 - age / .085) * .85; lamp.position.copy(hit.at);
   }
   const cam = new T.PerspectiveCamera(34, 16 / 9, .1, 60), look = new T.Vector3(); let w = 2, h = 1; function size(W, H, ratio = 1) { w = W; h = H; r.setPixelRatio(ratio); r.setSize(W, H, false); }
-  function draw(which, mid, off, shake, clip) {
+  function draw(which, mid, off, shake, clip, part) {
+    const [px, py, pw, ph] = part ?? [0, 0, w, h]; r.setScissorTest(!!part); r.setViewport(px, py, pw, ph); r.setScissor(px, py, pw, ph);
     if (which === 'clip') { const c = CLIP[clip]; cam.position.set(c.at[0], c.at[1], c.at[2] + off); cam.fov = c.fov; cam.aspect = 16 / 9; look.set(c.to[0], c.to[1], c.to[2] + off); cam.lookAt(look); cam.setViewOffset(1920, 1080, 0, BAND[0], 1920, BAND[1]); }
-    else { const c = CAMS[which], z = mid; cam.clearViewOffset(); cam.aspect = w / h; const wide = Math.max(1, 1.45 / cam.aspect); cam.fov = 2 * Math.atan(Math.tan(c.fov * Math.PI / 360) * wide) * 180 / Math.PI; const sx = shake * Math.sin(shake * 9000), sy = shake * Math.cos(shake * 7100); cam.position.set(c.at[0], c.at[1] + sy, c.at[2] + z + sx); look.set(c.to[0], c.to[1] + sy, c.to[2] + z + sx); cam.lookAt(look); }
+    else { const c = CAMS[which], z = mid; cam.clearViewOffset(); cam.aspect = pw / ph; const wide = Math.max(1, 1.45 / cam.aspect) * (part ? 1.12 : 1); cam.fov = 2 * Math.atan(Math.tan(c.fov * Math.PI / 360) * wide) * 180 / Math.PI; const sx = shake * Math.sin(shake * 9000), sy = shake * Math.cos(shake * 7100); cam.position.set(c.at[0], c.at[1] + sy, c.at[2] + z + sx); look.set(c.to[0], c.to[1] + sy, c.to[2] + z + sx); cam.lookAt(look); }
     cam.updateProjectionMatrix(); const m = which === 'clip' ? off + 2 : mid + .8; key.position.set(at[0], at[1], at[2] + m); key.target.position.set(0, .8, m); rim.position.set(3, 3.4, -3.4 + m); rim.target.position.set(0, 1, m); floor.position.z = dome.position.z = Math.round(m); r.render(s, cam);
   }
   return { r, s, cam, size, draw, arc, spark, shakeAt: (kind, age) => age >= 0 && age < SHAKE.time ? SHAKE[kind] * (1 - age / SHAKE.time) ** 2 : 0 };

@@ -540,4 +540,5 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] Two quick cuts; can be left after the first.
 - [x] Brian's look score for the combo: 4.4.
 - [x] Brian's look scores: 4.5 for all three moves.
-- [ ] Open, not ordered: the moment of the hit and the follow-through. She stutters on the robot.
+- [x] The moment of the hit in three new versions beside today's, for all three moves (Brian, 2027-01-02: "Yes, build the three versions side by side"): A she never slows, B the blade drags, C A with a robot hit harder.
+- [ ] Brian picks one, per move if he likes; it replaces today's, with its early stops.
