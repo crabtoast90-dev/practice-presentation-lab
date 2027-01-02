@@ -3012,41 +3012,41 @@ In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is
 
 **The rule** *(Brian)*: each of her Prestige planets earns Energy and Science, each exactly the share of the Prestige that planet stands at, with every bonus in it. Nothing raises it again. **The share is 20%** *(my call; it was 35% of the trait's Prestige and of Monuments, then raised)*.
 
-**What she adds a year, Energy and as much Science** (the middle one of 40 systems from eight whole games, each put together to hold that many Prestige planets, her among them; "before" is Energy, Science is within one of it):
+**What she adds a year, Energy and as much Science** (the middle one of 40 systems from eight whole games, each put together to hold that many Prestige planets, her among them; "before" is Energy; Science):
 
 | Year | Prestige planets | Before | 15% | **20%** | 25% | 35% |
 |---|---|---|---|---|---|---|
-| 30 | 2 | 10.5 | 5.3 | **7.1** | 8.9 | 12.4 |
-| 30 | 4 | 19.5 | 12.8 | **17.0** | 21.3 | 30.3 |
-| 30 | 6 | 28.1 | 23.6 | **31.5** | 39.4 | 56.0 |
-| 50 | 2 | 14.2 | 7.6 | **10.3** | 13.0 | 18.8 |
-| 50 | 4 | 25.1 | 17.1 | **22.9** | 28.7 | 41.2 |
-| 50 | 6 | 36.4 | 31.7 | **42.3** | 52.9 | 74.7 |
-| 80 | 2 | 20.0 | 12.0 | **16.0** | 20.2 | 29.0 |
-| 80 | 4 | 37.7 | 27.1 | **36.3** | 46.0 | 64.4 |
-| 80 | 6 | 48.5 | 45.3 | **60.4** | 75.5 | 106 |
+| 30 | 2 | 10.7; 10.1 | 5.3 | **7.1** | 8.9 | 12.4 |
+| 30 | 4 | 19.1; 19.2 | 12.7 | **16.9** | 21.1 | 29.8 |
+| 30 | 6 | 28.4; 28.3 | 23.6 | **31.5** | 39.7 | 56.3 |
+| 50 | 2 | 14.3; 15.8 | 7.4 | **9.9** | 12.4 | 17.9 |
+| 50 | 4 | 25.3; 28.4 | 17.4 | **23.2** | 29.4 | 41.3 |
+| 50 | 6 | 34.4; 38.9 | 30.6 | **41.4** | 52.4 | 75.4 |
+| 80 | 2 | 21.8; 19.4 | 11.0 | **14.9** | 18.8 | 27.1 |
+| 80 | 4 | 38.7; 38.3 | 25.9 | **34.9** | 43.8 | 63.0 |
+| 80 | 6 | 52.2; 53.5 | 44.2 | **59.7** | 75.7 | 109 |
 
 **Why 20%** *(mine)*: with four Prestige planets she gives about what she gave before, with two less, with six more. That is the shape Brian asked for, without making her stronger for everybody who finds her. In whole games she then sits where the other legendary planets sit (below). 15% takes from her even with six; 25% gives more than before from four on and about half again as much with six; 35% about doubles her with six.
 
 **In whole games:** still being counted this morning; the table follows.
 
-**In his own game of today** (third place, rebuilt from the log), her part a year, Energy and Science: year 30 with three Prestige planets 13.2 and 13.7 before, 11.6 each now; year 50 with four 23.9 and 24.9, now 23.0 each; year 88 with five 28.7 and 29.9, now 33.3 each.
+**In his own game of today** (third place, rebuilt from the log), her part a year, Energy and Science: year 30 with three Prestige planets 13.4 and 14.1 before, 11.7 each now; year 50 with four 24.4 and 25.5, now 23.4 each; year 88 with five 28.9 and 30.1, now 33.5 each.
 
 **Is six Prestige her best build?** By what it earns, yes, and more clearly than before. Energy and Science together a year, and Prestige:
 
 | Year | Build with her, six planets | Energy and Science before | Now | Prestige |
 |---|---|---|---|---|
-| 30 | 6 Prestige | 89 | **95** | 187 |
-| 30 | 4 Prestige, 2 Energy | 101 | 92 | 111 |
-| 30 | 4 Prestige, 2 Science | 102 | 96 | 108 |
-| 50 | 6 Prestige | 157 | **169** | 268 |
-| 50 | 4 Prestige, 2 Energy | 174 | 166 | 165 |
-| 50 | 4 Prestige, 2 Science | 187 | 177 | 165 |
-| 80 | 6 Prestige | 278 | **299** | 421 |
-| 80 | 4 Prestige, 2 Energy | 292 | 303 | 272 |
-| 80 | 4 Prestige, 2 Science | 311 | 310 | 270 |
+| 30 | 6 Prestige | 94 | **101** | 183 |
+| 30 | 4 Prestige, 2 Energy | 108 | 101 | 110 |
+| 30 | 4 Prestige, 2 Science | 111 | 103 | 109 |
+| 50 | 6 Prestige | 159 | **174** | 266 |
+| 50 | 4 Prestige, 2 Energy | 184 | 173 | 165 |
+| 50 | 4 Prestige, 2 Science | 184 | 172 | 172 |
+| 80 | 6 Prestige | 266 | **303** | 403 |
+| 80 | 4 Prestige, 2 Energy | 301 | 290 | 271 |
+| 80 | 4 Prestige, 2 Science | 311 | 305 | 263 |
 
-Before, a pair of another resource beside four Prestige brought 5 to 19% more Energy and Science than six Prestige did. Now the two are within 5% of each other, and six Prestige earns 55 to 75% more Prestige on top.
+Before, a pair of another resource beside four Prestige brought 13 to 18% more Energy and Science than six Prestige did. Now the two are within 4% of each other, and six Prestige earns about 50 to 70% more Prestige on top.
 
 **In who wins:** still being counted this morning; the table follows.
 
