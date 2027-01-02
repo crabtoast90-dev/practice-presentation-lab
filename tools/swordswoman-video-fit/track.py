@@ -28,12 +28,14 @@ class Track:
         for a, b, c, d, *v in s.q['HND'].get('weight', []): T = T + np.array(v) * soft((f - a) / (b - a)) * soft((d - f) / (d - c))
         g = s.G(f)
         for a, b, c, d, *v in s.q['HND'].get('drive', []): w = soft((f - a) / (b - a)) * soft((d - f) / (d - c)); T = T + np.array(v[:3]) * w; g = g + np.array(v[:3]) * w * .7; r = {k: (R.from_rotvec(X * np.radians(v[3]) * w * LEAN[k]).as_matrix() @ m if k in LEAN else m) for k, m in r.items()}        # the body behind the blow: hips by so much, the trunk tips forward by so many degrees
+        V = s.q['HND'].get('travel'); far = lambda k: sum(z * soft((f - a) / (b - a)) for a, b, z in V[k]) if V else 0.; T = T + Zv * far('body'); g = g + Zv * far('body')        # a longer step than the clip's
         pos = {'pelvis': T}
         for b in ORDER[1:]: pos[b] = pos[PAR[b]] + r[PAR[b]] @ (rest[b] - rest[PAR[b]])
         ball, foot, down = {}, {}, {}
         for k in 'LR':
             p = s.standing(k, f); ball[k] = s.ball[k](f) if p is None else p
             for a, b, c, e, *v in s.q['HND'].get('place', {}).get(k, []): ball[k] = ball[k] + np.array(v) * soft((f - a) / (b - a)) * soft((e - f) / (e - c))
+            if V: ball[k] = ball[k] + Zv * far(k) + Y * .035 * sum(np.sin(np.pi * np.clip((f - a) / (b - a), 0, 1)) for a, b, _ in V[k])
             near = min([0 if a <= f <= b else min(abs(f - a), abs(f - b)) for a, b, _ in s.down[k]]); down[k] = float(np.clip(1 - near / 4, 0, 1)); foot[k] = s.foot(k, r['foot' + k], f, down[k])
         d = nrm(s.D(f)); return dict(pel=T, rot={b: r[b] for b in ('pelvis', 'spine', 'chest', 'neck', 'head', 'clavL', 'clavR')}, grip=g, blade=d, edge=s.E(f), elbow={k: pos['farm' + k] for k in 'LR'}, knee={k: pos['shin' + k] for k in 'LR'}, ball=ball, foot=foot, down=down)
 

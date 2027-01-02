@@ -132,7 +132,7 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 | 5 | Cold | 0.37 |
 | 6 (outermost) | Cold | 0.33 |
 
-- **At home:** a planet on a ring of its own climate earns 45% more. Whoever holds the Heart has every planet at home on every ring, and each earns 100% more for it (Brian, 2027-01-01; until then 50%, and the Heart made every set count as one step further).
+- **At home:** a planet on a ring of its own climate earns 50% more. Whoever holds the Heart has every planet at home on every ring, and each earns 100% more for it (Brian, 2027-01-01; until then 50%, and the Heart made every set count as one step further).
 - **Inner planets strike more often. The outermost planet is hit first.** So a ring is a choice between earning, hitting and standing in front.
 - **Beside** means the planet on the very next ring, inward and outward. A free ring or a planet that is knocked out breaks the link (Brian, 2027-01-01: "I don't like neighboring skipping empty rings, remove that").
 - Planets can be rearranged at any time outside a fight, free, by dragging. Before you let go, the page shows what you gain and lose, in numbers and in words: who helps whom now, who no longer does.
@@ -333,7 +333,7 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Ambush** | any system | strong | For the first 6 seconds of a fight you strike twice as often |
 | **Star Drive** | any system | early | Your system travels 40% faster |
 | **Shining Capital** | any system | early | Your capital earns 45% more of everything |
-| **Terraforming** | any system | strong | The traits of planets at home earn 80% more instead of 45% |
+| **Terraforming** | any system | strong | The traits of planets at home earn 80% more instead of 50% |
 | **Arcologies** | any system | strong | You earn 9% more of everything |
 | **Salvage** | any system | early | Beating raiders brings Energy, more every year |
 | **Comet Catchers** | any system | early | Comets give you twice as much |

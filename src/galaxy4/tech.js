@@ -63,7 +63,7 @@ if (MORE.on) {
   if (NEW.shadow) now('chorus', { line: 'Your Echoes bounce on to one more enemy planet', fx: { chorus: 1, far: 1 } }); // chorus alone: as it was, for the systems of the ladder (once in core.js)
 }
 // What raises Energy gives about a fifth to a quarter less (LESS in data.js): Star Collectors, all that raises everything, and what Prospectors and Salvage bring at once. [technology, effect, number]
-export const THIN = [['collectors', 'earn', ['energy', .2]], ['metropolis', 'metro', .15], ['arcology', 'all', .09], ['theory', 'theory', .01], ['capital', 'capital', .45], ['terraform', 'home', .35]];
+export const THIN = [['collectors', 'earn', ['energy', .2]], ['metropolis', 'metro', .15], ['arcology', 'all', .09], ['theory', 'theory', .01], ['capital', 'capital', .45], ['terraform', 'home', .3]];
 if (LESS.on) {
   for (const [id, k, v] of THIN) techBy[id].fx = { ...techBy[id].fx, [k]: v };
   MORE.watch.earn = .2; MORE.prospect = [7, .6]; MORE.salvage = [28, 2];

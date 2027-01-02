@@ -611,6 +611,6 @@ Most lines only changed their number. These are new or say something else than t
 
 - The Heart's unique power: All your planets are at home on any ring, and get +100% resources for it. (Before: Your planets are always at home. Set bonuses need fewer planets: 1 for the two bonus, 2 for the four, 4 for the six.)
 - The planet library and its card there: All your planets are at home on every ring and earn 100% more there.
-- Terraforming, while you hold the Heart: Planets on a ring that matches their climate get +135% resources. (Without the Heart: +80%.)
-- A planet that earns more with the years (Tarn): Earns 2.5% more for each year you've owned it, up to 80%.
+- Terraforming, while you hold the Heart: Planets on a ring that matches their climate get +130% resources. (Without the Heart: +80%.)
+- A planet that earns more with the years (Tarn): Earns 2.5% more for each year you've owned it, up to 100%.
 - Six and four Food planets: Each person adds 6.5% resources, Strike and Health. With six: 9.5%.

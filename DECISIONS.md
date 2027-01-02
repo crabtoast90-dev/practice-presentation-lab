@@ -2833,6 +2833,14 @@ Asked two edges, he chose from the answers offered:
 
 **Ordered as kickoff 85.**
 
+### Being at home is back at 50%, Tarn counts up to 100% again (Brian, 2027-01-02, rules number 49)
+Brian, on the numbers of kickoff 84: "Planet at home needs to go back to 50%, this is not a number to change lightly. Terraformed can stay nerfed. Tarn should also go back to up to 100%. The rest look fine".
+- **At home:** 45% is 50% again. It changes only by his word.
+- **Terraformed:** stays at 80% in all, so Terraforming itself now adds 30% and not 35%. With the Heart that makes 130%, before 135% *(my call)*.
+- **Tarn:** up to 100% again. The step stays at 2.5% a year, so it is full after 40 years, before kickoff 84 after 33 *(my reading: he named only the top)*.
+- **His game of 2027-01-01 played through again, Energy a year with all three changes, against the rules before kickoff 84:** 9% less in year 11, 13% in year 20, 16% in year 30, 27% in years 50 and 61, 24% in year 80 (rules 47: 11, 15, 17, 30, 30, 24).
+- Everything else of kickoff 84 stands as listed below.
+
 ### Less late Energy is in, with the Heart and the five points (2027-01-02, kickoff 84, rules number 47)
 All three changes of the order above are in `galaxy-4.html`, on both maps, each with a switch: `?heart=old`, `?stake=old`, `?energy=old`. How they are built: `HANDOFF-galaxy4.md`.
 
@@ -3934,6 +3942,10 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 - The robot's movement is read from the clip like hers, at $1.58 for the combo, so it answers each blow as it does in the clip *(my call)*.
 - Where the fresh viewers found the clip itself weak, she leaves it on purpose *(my call)*: a deeper knee and a rising, opening body in the second cut, a straight leg that reaches the robot in the kick, a robot that flies back and lands with a bounce.
 - Hits stop the picture for about 0.06 s; the pose after the last stab is shortened; no strike is *(my call)*.
+- 2027-01-02, Brian on the combo: **4.4**, "a much improved result"; the hands look a little off. He added $25 to fal and wants a detailed report for the workflow room, with time and cost of repeating and scaling the method.
+- The hands, in all moves: elbow and fist are now turned together over the whole move so that no wrist bends past about 80 degrees (it was up to 107), and knees and elbows change side smoothly *(my call)*.
+- Draft 2 of the cuts goes into 1080p *(my call)*. In that clip she slides backwards on standing feet after the second cut; her feet stay where they are on the page *(my call)*.
+- The robot falls faster than in the clip after the rising cut and lies flat, in the combo too *(my calls)*, after a fresh viewer found the falls weightless.
 
 ## Neighbors no longer skip anything, in the game (kickoff 85, 2027-01-02, rules number 48, Argent 50)
 Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rule as decided in the design room on 2027-01-01 is in `galaxy-4.html`; `?neighbors=old` plays the game before it. No number was changed.
