@@ -1,8 +1,8 @@
 // Every number of the page. Moves themselves come from tools/swordswoman-video-fit/ as finished files.
 export const DIR = './swordswoman-video-fit/', HER = './swordswoman/', FPS = 60;
 export const MOVES = [{ id: 'combo', name: 'Four-hit combo', stops: ['combo-1', 'combo-2', 'combo-3'] }, { id: 'slash', name: 'Overhead slash' }, { id: 'cuts', name: 'Two quick cuts', stops: ['cuts-1'] }];
-// the moment of a blow in five ways; k: how hard the camera shakes
-export const HITS = [{ id: '', name: 'Today', k: 1 }, { id: 'a', name: 'A: she never slows', k: 1 }, { id: 'b', name: 'B: blade drags', k: 1 }, { id: 'c', name: 'C: robot hit harder', k: 1.7 }, { id: 'd', name: 'D: one clean cut', k: 1 }];
+// the moment of a blow in six ways (u: A, with the underhand swing driven from legs and hips; its other two moves are A's); k: how hard the camera shakes
+export const HITS = [{ id: '', name: 'Today', k: 1 }, { id: 'a', name: 'A: she never slows', k: 1 }, { id: 'b', name: 'B: blade drags', k: 1 }, { id: 'c', name: 'C: robot hit harder', k: 1.7 }, { id: 'd', name: 'D: one clean cut', k: 1 }, { id: 'u', name: 'A + new underhand', k: 1, only: 'cuts' }];
 export const CAMS = {
   high: { name: 'High', at: [-4.7, 5.5, -2.9], to: [0, .5, .55], fov: 24, follow: .9 },
   close: { name: 'Close', at: [-4.1, 1.0, -.35], to: [0, .78, 1.0], fov: 39, follow: 1 },

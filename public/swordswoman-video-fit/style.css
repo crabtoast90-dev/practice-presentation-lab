@@ -30,3 +30,4 @@ input{flex:1;min-width:120px;accent-color:#e9d3a6}
 #names i { font-style: normal; font-size: 14px; align-self: end; justify-self: start; margin: 0 0 10px 10px; background: #15171bb0; border-radius: 6px; padding: 4px 10px }
 .four header h1, .four nav { display: none } .four header { padding: 10px } .four header { justify-content: center } .four #compare-row, .four #stop { display: none }
 @media (max-width: 700px) { #hits::before { content: 'Hit'; font-size: 13px; color: #c9ced6 } #names i { font-size: 12px; margin: 0 0 6px 6px; padding: 3px 7px } }
+@media (min-width: 900px) { footer { width: max-content; max-width: calc(100% - 24px) } }

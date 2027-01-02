@@ -4,6 +4,16 @@ from fit import *
 LEAN = dict(pelvis=.35, spine=.7, chest=1., neck=.6, head=.25, clavL=1., clavR=1.)
 
 
+def lever(L, f, r, T, g):
+    """Strength from the ground up, where a clip swings with the arms alone. Every row is [frame, value ...], followed smoothly, nothing outside the rows:
+    hip [up, forward] in metres; turn [pelvis, spine, chest] in degrees, so the hips can lead and the chest follow; lean: the trunk forward in degrees; hands: how much of the way to her chest they are kept."""
+    at = lambda k: [float(PchipInterpolator([v[0] for v in L[k]], [v[i] for v in L[k]])(np.clip(f, L[k][0][0], L[k][-1][0]))) for i in range(1, len(L[k][0]))]
+    up, on = at('hip'); a, b, c = at('turn'); le, = at('lean'); h, = at('hands'); yaw = dict(pelvis=a, spine=b, chest=c, clavL=c, clavR=c, neck=c * .4, head=0)
+    r = {k: R.from_rotvec(Y * np.radians(yaw[k])).as_matrix() @ R.from_rotvec(X * np.radians(le) * LEAN[k]).as_matrix() @ m if k in LEAN else m for k, m in r.items()}; T = T + np.array([0, up, on]); q = T.copy(); last = 'pelvis'
+    for k in ('spine', 'chest'): q = q + r[last] @ (rest[k] - rest[last]); last = k
+    g = g + np.array([0, up * .6, on]); return r, T, g + (q - g) * h
+
+
 class Track:
     def __init__(s, q):
         s.q = q; t = q['t']; s.t = t; s.rot = {b: Turn(t, q['rot'][:, ix[b]]) for b in ORDER}; H_ = q['HND']
@@ -28,6 +38,7 @@ class Track:
         for a, b, c, d, *v in s.q['HND'].get('weight', []): T = T + np.array(v) * soft((f - a) / (b - a)) * soft((d - f) / (d - c))
         g = s.G(f)
         for a, b, c, d, *v in s.q['HND'].get('drive', []): w = soft((f - a) / (b - a)) * soft((d - f) / (d - c)); T = T + np.array(v[:3]) * w; g = g + np.array(v[:3]) * w * .7; r = {k: (R.from_rotvec(X * np.radians(v[3]) * w * LEAN[k]).as_matrix() @ m if k in LEAN else m) for k, m in r.items()}        # the body behind the blow: hips by so much, the trunk tips forward by so many degrees
+        if (L := s.q['HND'].get('lever')): r, T, g = lever(L, f, r, T, g)
         V = s.q['HND'].get('travel'); far = lambda k: sum(z * soft((f - a) / (b - a)) for a, b, z in V[k]) if V else 0.; T = T + Zv * far('body'); g = g + Zv * far('body')        # a longer step than the clip's
         pos = {'pelvis': T}
         for b in ORDER[1:]: pos[b] = pos[PAR[b]] + r[PAR[b]] @ (rest[b] - rest[PAR[b]])

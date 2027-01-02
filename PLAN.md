@@ -543,4 +543,6 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] The moment of the hit in three new versions beside today's, for all three moves (Brian, 2027-01-02: "Yes, build the three versions side by side"): A she never slows, B the blade drags, C A with a robot hit harder.
 - [x] Brian picks A for all three moves: 4.8 combo, 4.8 slash, 4.6 cuts. Its early stops are baked.
 - [ ] The page opens on A and stops early in A (kickoff 87, which works on the same page).
-- [ ] Open, not ordered: the underhand swing of the two quick cuts lacks leverage.
+- [x] The underhand swing of the two quick cuts driven from legs and hips, beside the one he scored 4.6.
+- [x] Her, her skeleton and all moves as one file for Blender (`art-library/swordswoman/`).
+- [ ] Brian's score for the new underhand swing.

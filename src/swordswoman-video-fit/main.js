@@ -3,7 +3,7 @@ import * as T from 'three';
 import { DIR, MOVES, HITS, BLEND, FADE, SLOW, TRAIL, CAMS } from './data.js';
 import { loadFigure, loadMove, sample, blend } from './figure.js';
 import { makeView } from './view.js';
-const FOUR = HITS.filter((h) => h.id !== 'c');          // side by side: C differs from A only in the robot
+const FOUR = ['', 'a', 'd', 'u'].map((i) => HITS.find((h) => h.id === i));          // side by side
 const $ = (i) => document.getElementById(i), Q = new URLSearchParams(location.search), TEST = Q.has('test'), canvas = $('stage'), video = $('clip');
 const S = { move: 'stance', t: 0, off: 0, rOff: 0, old: null, stop: 0, slow: false, loose: !Q.has('stiff'), cam: Q.get('cam') === 'close' ? 'close' : 'high', compare: '', fade: 1, swap: -1, paused: false, mid: 0, v: '', all: false, last: 'combo' }; let fig, view, M = {}; const V = {}; const A = {}, Bf = {}, C0 = {};
 const need = async (id) => M[id] ??= await loadMove(id), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -14,7 +14,7 @@ function hitsOf(m) {          // where each blow lands: on the blade (or her boo
     const s0 = sample(m, t - .03, {}), tip = (z) => new T.Vector3(z.a[so], z.a[so + 1], z.a[so + 2]).add(new T.Vector3(0, .9, 0).applyQuaternion(new T.Quaternion().fromArray(z.a, so + 3).normalize())), dir = h.kind === 'cut' ? tip(s).sub(tip(s0)).normalize() : new T.Vector3(0, .15, 1); if (h.kind === 'land') { best = [0, r.clone().setY(.02)]; } return { ...h, t, at: best[1], dir, seed: i + 1, off: best[0] }; }).filter(Boolean);
 }
 const cur = (v = S.v) => (v && V[v]?.[S.move]) || M[S.move];          // the move as the chosen version of the hit plays it
-const version = async (v) => { if (v && !V[v]) { const L = await Promise.all(MOVES.map((m) => loadMove(`${v}-${m.id}`))); V[v] = Object.fromEntries(L.map((m, i) => [MOVES[i].id, m])); } };
+const version = async (v) => { if (v && !V[v]) { const L = await Promise.all(MOVES.map((m) => loadMove(`${(HITS.find((h) => h.id === v).only ?? m.id) === m.id ? v : 'a'}-${m.id}`))); V[v] = Object.fromEntries(L.map((m, i) => [MOVES[i].id, m])); } };
 async function pick(v) {          // another version: the same move again at once, so the two can be held against each other
   S.want = v; $('status').textContent = 'Loading…'; await Promise.all((v === 'all' ? FOUR.map((h) => h.id) : [v]).map(version)); if (S.want !== v) return; $('status').textContent = ''; if (S.move !== 'stance') rest(); S.all = v === 'all'; S.v = S.all ? '' : v; S.compare = ''; fit(); await play(S.last);
 }
