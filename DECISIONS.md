@@ -3086,7 +3086,7 @@ The difference is about the size of chance (eight points either way), so it is a
 | Prestige from a won fight | Prestige of the loser | No | Yes, by "you earn more" | Stays, Brian's word of 2026-12-31 |
 | Patrons (25%) | Price paid for a building | No | Yes, by "you earn more Prestige" | Stays, Brian 2027-01-02: "Leave patrons" |
 | Burn, Armor, Healing of each element | Strike of the planet | No | Yes, by the bonuses of Burn, Armor and Healing, which is what those are for | Stays |
-| Armor and Healing once more | The same Strike, but not the extra of a hit that shatters | Partly | as above | **For Brian** |
+| Armor and Healing once more | The same Strike, but not the extra of a hit that shatters | Partly | as above | Stays, Brian 2027-01-02: "leave the shatter as it is" |
 | Tinderbox (25%), Second Wind (30%) | Health | No | Yes, by the bonuses of Burn and Healing | Stays |
 | Foundry | What the planet's trait earns; Monuments, Wonders and a building's own Food or Science are left out | Partly | as all bonuses | **Counted since rules number 54**, below |
 
@@ -3099,7 +3099,7 @@ So no other effect was taken before bonuses outright, none had to change and no 
 
 **My calls in it:** the share; that her two amounts and The Long Loan's are worked out together, so that both lines are true to the number (her planets' Prestige is then 5% higher than without the circle); one line in a Prestige planet's Details and a part "20% of its Prestige, by Proserpine" in the sum; that the capital's Prestige does not count, as it is no planet. **Rivals and the stand-in** judge her by what the rules say a system earns with her, so they follow without a rule of their own. **Strength:** she does nothing in a fight; the fit and the scale have not moved.
 
-**Brian's answers (the same day):** "Leave patrons, count/buff the Foundry case"; the shattering hit he asked to have explained first, so it stays as it is until he decides.
+**Brian's answers (the same day):** "Leave patrons, count/buff the Foundry case"; the shattering hit he asked to have explained first, then: "leave the shatter as it is". Armor and Healing go by the normal hit.
 
 ### A Foundry raises everything its planet earns (2027-01-02, kickoff 86, rules number 54)
 - **The rule:** a Foundry's 35%, 117% Upgraded, now also counts on the Prestige Monuments and Wonders bring its planet, and on what Isolde brings a planet at home *(Isolde is my call: the line says "more resources", so it had to be all of them)*. Once only, before "you earn more", as for the rest. The line on the card stays and is now true to the number. Switch `FOUNDRY` in `data.js`, `?foundry=old`.
