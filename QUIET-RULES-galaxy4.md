@@ -84,6 +84,8 @@ Smaller ones: Tough and Fierce never begin with a Prestige planet (Brian). Rival
 | 35 | Each person costs more Food than the last | 3.5 + 1.4 × people to the power of 1.65 | When the next one comes | No record; Brian saw it on 2026-12-30 and called it "a powerful tuning lever" | Tilts | Fine |
 | 36 | Wrecks are worth more with the years; so is a beacon with nothing to tell | Doubled by year 30, tripled by 60; 10 Science and 1 a year; both raised by what raises your Energy and Science | A wreck's worth before, a beacon's afterwards | No record | Small | Fine |
 | 45 | The Prestige The Long Loan makes of Energy is raised by no line of Prestige, whether the Energy came by the year or at once. The Energy was raised already | A quarter | "A quarter of all the Energy you earn"; not that nothing raises it again | As before; for Energy that comes at once: Brian, 2026-12-31 | Small | - |
+| 55 | The Energy and Science Proserpine brings are raised by nothing: no set, no technology, no Unique, not by what says "you earn more". They were counted on Prestige that has every bonus already | 20% of a planet's Prestige | "each equal to 20% of their Prestige", on her card; Details of each Prestige planet and the sum at the top show the two amounts; not that nothing raises them | Brian, 2027-01-02: "don't raise it again"; the 20% a session, kickoff 86 | Small | His own |
+| 56 | With Proserpine and The Long Loan together, the Energy she brings counts for the Loan, and the Prestige the Loan makes counts for her. Both lines stay true to the number; together they make a little more than one after the other | Prestige of her planets 5% more than without the circle | No | Session, kickoff 86 | Small | - |
 
 ## The map
 

@@ -614,3 +614,11 @@ Most lines only changed their number. These are new or say something else than t
 - Terraforming, while you hold the Heart: Planets on a ring that matches their climate get +130% resources. (Without the Heart: +80%.)
 - A planet that earns more with the years (Tarn): Earns 2.5% more for each year you've owned it, up to 100%.
 - Six and four Food planets: Each person adds 6.5% resources, Strike and Health. With six: 9.5%.
+
+### Proserpine counts every bonus (rules number 49, January 2, 2027)
+
+"Before bonuses" is gone. Her line is the one Kelly wrote, with a new number:
+
+- Proserpine: Your Prestige planets also earn Energy and Science, each equal to 20% of their Prestige.
+- Details of each of your Prestige planets, while you own her: +3.4 Energy and +3.4 Science: 20% of its 16.8 Prestige, by Proserpine.
+- The sum behind your Energy and your Science, at each of those planets: 20% of its Prestige, by Proserpine +3.4
