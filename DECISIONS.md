@@ -2450,7 +2450,7 @@ Every line of parts 2 to 7 of his file is in, his four layout wishes too; where 
 - **"Choose Monarchy":** a press on one of the six only picks it, the button under them settles it. The future amounts stand there only for years still to come.
 - **Lines drawn on the map and in the fight follow the same words;** the small verse of a trait ("Two worlds, one harvest") and all names stay.
 - **The check looks at whatever the pages show,** not only at the written lines.
-- **Two of Kelly's lines run ahead of the rules** (Ondine, Proserpine): left as he wrote them, kickoff 82 settles both.
+- **Ondine and Proserpine:** true since kickoff 82, which merged first. Proserpine's line says "before bonuses" as well *(my call)*.
 - Found while rewriting and set right, the old lines were untrue: the next building was said to be 15% dearer (16%), and the Food panel said you can give one planet more Food (it is shared evenly).
 ### Brian's first game on the new buildings and technologies (Large, Fierce, fifth): a lost legendary world, three lost fights, The Cael out of reach (2027-01-01, in the game logs room)
 Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2027-01-01_Large_Fierce_5th.txt`, phone): "First game today after some major changes. The rival AI change was noticeable, I had a slow start greeding for an early legendary. It was contested and I lost it, they in fact had 6 planets including 2 legendaries to my 3 planets at that point, which felt a bit unfairly accelerated. They then bullied me, chasing me down and defeating me three times in short succession. This is more bullying of the player early than we'd want long term, though it might be fine for the hardest difficulty depending how many we have. I spent the whole game desperately trying to recover in strength, and didn't manage to until I got Argent with 6 light on year 80, which was too late. I was also being a bit lazy with my energy this game playing on phone while watching tv. I did notice it felt like great buildings might be overpriced once you've spent some on buildings, we should keep an eye on this especially for the flat output ones like gardens or observatory, they need to be worth building sometimes"
@@ -2557,6 +2557,37 @@ Shown that a Great step stays outside 15 years, Brian: "lets buff the great econ
 | Third after six | 912 | 51 | 42 |
 
 All twelve purchases 6,528 Energy. A Great Foundry on the planet of his last game (its trait earning 38 a year): 464 Energy after two buildings for 46 a year more, 10 years; 592 after six, 13 years. So the Foundry keeps the rule, and the two with a fixed amount do not at any point: the step costs five buildings and adds three buildings' worth. At three buildings a step, with these outputs: 259 Energy straight after one building, 14 and 12 years; first after six 355, 20 and 16.
+
+### Four faults Kelly found, mended (2027-01-02, kickoff 82, rules number 44)
+- **The way back through raiders.** A system between two places, sent somewhere new, now weighs going on against turning back by who stands in the way too, both ends of its lane included. It was wrong in both directions: turning back into raiders behind it, and flying on into raiders ahead when turning back was clear. The rule holds for rivals as well, whose way is worked out by the same lines *(my call: the same fault, and two rules for one thing would be worse)*.
+- **"There is no way round" is said only when it is true.** 17 whole games, about 208,000 trips asked for: before, said 238 times, 63 of them wrongly, and 461 trips led needlessly through raiders that would win; now said 171 times, never wrongly, and no such trip. Raiders a system passes while they leave it alone (four years after it lost to some) are no longer announced as a fight *(my call)*.
+- **No safe way round a rival:** wrong in a known share of cases since before the elements were reworked. From the Heart the search found no way at all, because it took the Heart itself for a place to avoid. Now 0 of 55 such trips in 13 games are wrong; the limit in `--part=meet` is back at 1 in 10.
+- **Ondine's Burn mends the planet with the smallest share of its Health left,** as Water does (the design room's call, Brian's to take back). It picks another planet in about half of all moments and hardly changes who wins: 3,200 trial fights each, 52.1% to 52.9% in systems as they stood in whole games, 24.8% to 24.1% with five Fire planets beside her, 21.1% to 20.8% with three Fire and two Water. The 64 recorded systems that really had her win 74.6% before and 74.7% now (3,840 fights). Single close fights do turn: Brian's of year 41.9, one of the seven the check plays again, had gone to The Cael since kickoff 77 and is his again, as in his game.
+- **Corvane:** the card of a Shadow planet gives the strength the Echo really has, with the Charge in it, and no longer says ", charged".
+- **Proserpine:** the rule stays. Her short line now reads "each 35% of their trait's Prestige", and where a planet's earnings are added up it says "its trait's Prestige, by Proserpine".
+- **For Brian, should he want her to count all of a planet's Prestige:** in 74 systems of whole games with four or more Prestige planets, hers or with her put in, what is added by Monuments and the like alone gives 5 to 9% more Energy and Science. Counting everything, set bonuses and technologies too, more than doubles the system's Energy and Science (about +130% of each), because they multiply her share once as Prestige and again as Energy. Claude's advice: leave it, or count Monuments only.
+- Kelly's wording was not on main yet, so these lines are in today's words; kickoff 81 takes them over.
+
+### Proserpine counts Monuments too (Brian, 2027-01-01, rules number 45)
+Asked whether she stays as she is or also counts Monuments, Brian: "Count Monuments too".
+- **The rule:** each Prestige planet earns Energy and Science, each 35% of its trait's Prestige and of the 6 Prestige Monuments brings it for a Great building: 2.1 more of each, before what raises the system's earnings. Off with `ONES.toll` 0.
+- **Monuments alone** *(my reading of his word)*: Wonders and whatever else adds Prestige still do not count, nor do set bonuses and Prestige technologies.
+- **What it brings:** systems of whole games with four or more Prestige planets, hers or with her put in, that knew Monuments (10 systems, about three Great buildings each): about 9 more Energy and 9 more Science a year, 6.6% and 4.5%; at most 10% in any. Less than the 5 to 9% told him before, which had Wonders in it. Who wins was not measured: she comes up too rarely for a short test; the nightly tables will show it.
+- **Her line:** "each worth 35% of its trait's Prestige, Monuments included"; where a planet's earnings are added up, a row of its own, "Monuments, by Proserpine".
+
+### The Great Foundry a quarter down, and the building numbers go in (2027-01-01, in the design room)
+Shown the table above, Brian: "lets nerf great foundry by 25% and go with this for now".
+
+**Decided, and ordered as kickoff 83:**
+- Buildings grow dearer by 10% for every 100 Energy of buildings bought at their first price (20% today).
+- Gardens 6 Food (5), Observatory 7 Science (6).
+- Great Gardens 24 Food (20), Great Observatory 28.8 Science (24).
+- Great Foundry 117% (130% today). *(Read as a quarter off the 156% he had just been shown, which is a tenth under today's. My reading, his to correct.)*
+- Unchanged: the first price of 80 Energy, a Great step at five buildings, the plain Foundry at 35%, the three fighting buildings, Master Builders.
+
+**Where that leaves his rule of 15 years** *(Claude; a year's gain against the Energy paid, no bonuses)*: a plain Gardens or Observatory 13 and 11 years as the first building, 19 and 16 as the sixth. A Great Foundry on the planet of his last game (its trait earning 38 a year) 464 Energy after two buildings for 31 a year more, 15 years; 592 after six, 19 years. A Great Gardens or Great Observatory 24 and 20 years at the cheapest and longer after that (table above). So the Great steps of the two with a fixed amount stay outside the rule "for now", by his word. Kickoff 83 counts the real years in whole games, with every bonus, so the next change has them.
+
+**Not answered, and so unchanged:** what a Great step costs, and whether the button to build says in how many years a building pays for itself.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".

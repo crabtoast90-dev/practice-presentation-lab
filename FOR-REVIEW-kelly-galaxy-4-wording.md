@@ -475,7 +475,7 @@ January 1, 2027, in the design room. In general: "In general let's take his chan
 3. Strength: "No, strength shown to the player should assume all planets active and full health." Nothing changes.
 4. Glacier Plates and Hardened Crust: "No need to change."
 
-The problems in part 8 have an order of their own (kickoff 82). Until it has merged, the lines of Ondine and Proserpine stand as Kelly wrote them, ahead of the rule.
+The four problems in part 8 are solved (kickoff 82, rules numbers 44 and 45). Ondine's line stands as Kelly wrote it, and is true now. Proserpine's got two words more: "Your Prestige planets also earn Energy and Science, each equal to 35% of their Prestige **before bonuses**." Monuments count now; set bonuses and technologies like Heralds do not.
 
 ### Kelly's lines that went in changed, because a rule had changed since
 
