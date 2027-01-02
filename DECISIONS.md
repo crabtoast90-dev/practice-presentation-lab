@@ -2118,7 +2118,7 @@ Brian, dictated: "1. Yes, you may build the early legendary role. 2. Yes, let's 
 
 Systems without Ice do not change at all. My advice is the quarter of a second. Ice wins about as often as the other elements today (20% where 20% is even), so it will win a little less.
 - The board prints such a number in full ("5.9941717299467504e+23k"). That went away with the cure.
-- **The early legendary rule:** "Yes after tonight." It goes on for Fierce once the night of 2027-01-02 has been played with today's rivals under rules number 40, so that there is something to hold it against.
+- **The early legendary rule:** "Yes after tonight." It goes on for Fierce once the night of 2027-01-02 has been played with today's rivals under rules number 40, so that there is something to hold it against. **Done on 2027-01-02, rules number 55.** That night was played with rules number 54, because other sessions had changed the rules by then; its first run was lost to such a change and it was played again *(my call to wait for it)*. On today's rules rivals get their first one earlier mainly on Large, win no more games than without it, and the player still takes more than a rival (`RIVALS-answers.md`, part 11). Tough and Calm are as before; `?rivals=slow` plays the rivals before *(my call)*.
 
 ### Two rooms work on the game every night: a bug hunt and a polish room (2027-01-01, in the design room)
 Brian: "Another note for today, let's set up some automated polishing and refinement and bug catching sessions. For example, let's just have a room each night go over the UI, 3D combat, and see what it can improve, making sure to ask me for any major changes."

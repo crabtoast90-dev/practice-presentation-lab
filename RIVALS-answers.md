@@ -511,7 +511,7 @@ The same stand-in, but before year 40 it goes for any rival it expects to beat. 
 3. **If one of the three, then `spend` first:** it costs no time and breaks nothing, but by itself it wins nothing either. I would only do it together with a better use for Energy late in the game (from year 66 eleven years of income lie there, and the best purchase adds 7%).
 4. **Leave `press` as it is asked for, or make it a question of taste.** A rule that goes for whoever leads mostly hits other rivals. One that presses only the first player would make it harder for him, but then the rivals single him out. That is his call. *(His answer, 2027-01-01: "I don't want extra rules for the rivals to press specifically the player. It's fine to press the leader, but I don't want the player to be particularly targeted.")*
 
-### The early legendary rule *(ordered by Brian the same day, off in the game; rules number 38)*
+### The early legendary rule *(ordered by Brian the same day; measured at rules number 38, on for Fierce since number 55, see the next heading)*
 Brian: "Yes, you may build the early legendary role." Two switches, meant to go together (`soon`, `round` in `TRIED`, `brain.js`; worked in `wits.js`; numbers `WITS.soon`, `WITS.round`).
 - **soon:** from two planets and year 3 until year 50 a rival without a legendary world picks the one it can have soonest for what it brings, among those it knows and whose guards it beats. Until it has one, Energy counts two and a half times as much for it, it buys nothing that puts that world off, and it sets out when the Energy will be there on arrival.
 - **round:** once it holds one, it builds on that world's elements instead of the one it began with, and worlds that carry them count a quarter more.
@@ -542,6 +542,27 @@ Brian: "Yes, you may build the early legendary role." Two switches, meant to go 
 - **There is a ceiling:** Standard has six of the early legendary worlds and Large ten, for five systems, so rivals cannot all have one by year 25.
 
 **My opinion:** switch both on for Fierce, after the night's games have been seen with today's rivals once, so that there is something to hold it against. It is the first rule that makes rivals better players, and it does not take legendary worlds from him. It will not by itself bring him to 40%. Strength is still missing after that: in the middle game the stand-in is several times as strong as a typical rival.
+
+### The early legendary rule is on for Fierce *(Brian: "Yes after tonight."; 2027-01-02, rules number 55)*
+The night of 2027-01-02 (rules number 54, today's rivals) came first: the stand-in wins **43%** on Standard (40 to 46) and **30%** on Large (27 to 33), 1,000 games each. Then the same 80 maps (101 to 140 of each size) with the stand-in in the first seat, on those rules:
+
+| | Before | With the rule |
+|---|---|---|
+| Rivals with a legendary world by year 25, Standard / Large | 26% / 13% | 28% / 30% |
+| both maps | 19% ±5 | **29% ±4** |
+| both maps, by year 35 | 44% ±5 | 51% ±5 |
+| Taken by a rival, year 30 / 50 / 90 | .37 / .70 / 1.83 | .47 / .81 / 1.94 |
+| Taken by the stand-in, year 30 / 50 / 90 | .75 / 1.70 / 2.33 | .74 / 1.44 / 2.14 |
+| The stand-in wins | 23 of 80 | 19 of 80 (17 lost that were won, 13 the other way; chance) |
+| A rival's Energy a year, year 40, Standard / Large | 64 / 69 | 73 / 84 |
+| its Food a year, year 40 | 87 / 90 | 71 / 76 |
+| Thinking of four rivals, a step | 5.3 ms | 5.0 ms |
+
+- **Earlier, as meant, but almost only on Large.** On Standard nothing can be seen by year 25.
+- **Brian's condition holds:** the player still takes more legendary worlds than a rival. On Standard it is level at the end (1.93 against 1.88), on Large 2.35 against 1.99.
+- **They do not win more.** Two with the rule against three without, 80 Standard games: 40.0%; the same seats with everybody on the old rules: 45.0%; 40% is even. So the 49% of part 11 was the luck of the seats, as part 13 says.
+- **The rivals before:** `?rivals=slow` (`RIVALS=slow` before a script); with it 155 comparisons of fights and whole games are the same as at number 54.
+- **Opinion *(Claude's)*:** it changes how rivals look, not how hard they are. The next night has 1,000 games on each map to say whether the stand-in wins less; for Large, already at 30%, that is the number to read. If it drops further there, switch it off on Large first.
 
 ## 12. His line on every legendary world *(2027-01-01, in the design room)*
 
