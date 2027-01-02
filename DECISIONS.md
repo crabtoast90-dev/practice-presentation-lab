@@ -3007,6 +3007,79 @@ Nothing new is decided; what he saw is ordered as kickoff 86. Found by Claude, r
 
 **The first look at kickoff 84 in a game of his** *(one game)*: the winner has 12,988 where the last two Standard and Large games of the day before ended at 18,091 and 41,754; nobody has more than 1,985 Energy left (before: up to 7,806 for him and 6,022 for The Orrery); the widest gap in Strength is 16.8, with a rival holding the Heart.
 
+### Shares count bonuses is in: Proserpine takes 20% (2027-01-02, kickoff 86, rules number 49)
+In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is built: `HANDOFF-galaxy4.md`, top.
+
+**The rule** *(Brian)*: each of her Prestige planets earns Energy and Science, each exactly the share of the Prestige that planet stands at, with every bonus in it. Nothing raises it again. **The share is 20%** *(my call; it was 35% of the trait's Prestige and of Monuments, then raised)*.
+
+**What she adds a year, Energy and as much Science** (the middle one of 40 systems from eight whole games, each put together to hold that many Prestige planets, her among them; "before" is Energy, Science is within one of it):
+
+| Year | Prestige planets | Before | 15% | **20%** | 25% | 35% |
+|---|---|---|---|---|---|---|
+| 30 | 2 | 10.5 | 5.3 | **7.1** | 8.9 | 12.4 |
+| 30 | 4 | 19.5 | 12.8 | **17.0** | 21.3 | 30.3 |
+| 30 | 6 | 28.1 | 23.6 | **31.5** | 39.4 | 56.0 |
+| 50 | 2 | 14.2 | 7.6 | **10.3** | 13.0 | 18.8 |
+| 50 | 4 | 25.1 | 17.1 | **22.9** | 28.7 | 41.2 |
+| 50 | 6 | 36.4 | 31.7 | **42.3** | 52.9 | 74.7 |
+| 80 | 2 | 20.0 | 12.0 | **16.0** | 20.2 | 29.0 |
+| 80 | 4 | 37.7 | 27.1 | **36.3** | 46.0 | 64.4 |
+| 80 | 6 | 48.5 | 45.3 | **60.4** | 75.5 | 106 |
+
+**Why 20%** *(mine)*: with four Prestige planets she gives about what she gave before, with two less, with six more. That is the shape Brian asked for, without making her stronger for everybody who finds her. In whole games she then sits where the other legendary planets sit (below). 15% takes from her even with six; 25% gives more than before from four on and about half again as much with six; 35% about doubles her with six.
+
+@@HAND@@
+
+**In his own game of today** (third place, rebuilt from the log), her part a year, Energy and Science: year 30 with three Prestige planets 13.2 and 13.7 before, 11.6 each now; year 50 with four 23.9 and 24.9, now 23.0 each; year 88 with five 28.7 and 29.9, now 33.3 each.
+
+**Is six Prestige her best build?** By what it earns, yes, and more clearly than before. Energy and Science together a year, and Prestige:
+
+| Year | Build with her, six planets | Energy and Science before | Now | Prestige |
+|---|---|---|---|---|
+| 30 | 6 Prestige | 89 | **95** | 187 |
+| 30 | 4 Prestige, 2 Energy | 101 | 92 | 111 |
+| 30 | 4 Prestige, 2 Science | 102 | 96 | 108 |
+| 50 | 6 Prestige | 157 | **169** | 268 |
+| 50 | 4 Prestige, 2 Energy | 174 | 166 | 165 |
+| 50 | 4 Prestige, 2 Science | 187 | 177 | 165 |
+| 80 | 6 Prestige | 278 | **299** | 421 |
+| 80 | 4 Prestige, 2 Energy | 292 | 303 | 272 |
+| 80 | 4 Prestige, 2 Science | 311 | 310 | 270 |
+
+Before, a pair of another resource beside four Prestige brought 5 to 19% more Energy and Science than six Prestige did. Now the two are within 5% of each other, and six Prestige earns 55 to 75% more Prestige on top.
+
+@@BUILDS@@
+
+**Every effect that takes a share of another amount** *(the reading of it is mine: a share of something that is there, not "+15% Strike", which is a bonus)*:
+
+| Effect | Takes a share of | Before bonuses? | Raised again? | Done |
+|---|---|---|---|---|
+| **Proserpine** | Prestige of each Prestige planet | **Yes** | **Yes** | **Every bonus, 20%, not raised** |
+| The Long Loan (25%) | Energy a planet, the capital or a single gain brings | No | No | Stays |
+| Orpheon (30%) | Strike of all other planets | No | No | Stays |
+| Mirador (30%) | Damage of each hit on the outermost planet | No | No | Stays |
+| Phaedra (60%), coming back after a fight (half) | Health of the planet | No | No | Stays |
+| Ondine (50%) | Damage Burn does | No | No | Stays |
+| Echo, Relay, Shards, Twin Strike, Barrage, a charged strike | The strike itself | No | No | Stays |
+| Six Ice | Armor of all planets | No | No | Stays |
+| Glacier Plates | Health of each planet | No | No | Stays |
+| Burn that moves on | Burn on the planet knocked out | No | No | Stays |
+| Prestige from a won fight | Prestige of the loser | No | Yes, by "you earn more" | Stays, Brian's word of 2026-12-31 |
+| Patrons (25%) | Price paid for a building | No | Yes, by "you earn more Prestige" | **For Brian** |
+| Burn, Armor, Healing of each element | Strike of the planet | No | Yes, by the bonuses of Burn, Armor and Healing, which is what those are for | Stays |
+| Armor and Healing once more | The same Strike, but not the extra of a hit that shatters | Partly | as above | **For Brian** |
+| Tinderbox (25%), Second Wind (30%) | Health | No | Yes, by the bonuses of Burn and Healing | Stays |
+| Foundry | What the planet's trait earns; Monuments, Wonders and a building's own Food or Science are left out | Partly | as all bonuses | **For Brian** |
+
+So no other effect was taken before bonuses outright, none had to change and no other share came down.
+
+**Left for Brian, and what each would do:**
+1. **Patrons** says "equal to 25% of its price" and pays more once Prestige is raised: with four Prestige planets and Famous Skies, 50%. Not raised it would be exactly the 25% it says, half of today's gain for a Prestige build and the same for everybody else. It is "you earn more", so this order kept off it.
+2. **Armor and Healing from a hit that shatters.** Every fourth Ice hit is twice as strong, 3.5 times with four Ice, but leaves the Armor of a plain one. Counting it means 25% more Armor for Ice, 63% more with four Ice. Fights would turn over and Strength would have to be fitted anew. My advice: leave it.
+3. **Foundry** says the planet earns more resources, and does not raise the Prestige Monuments and Wonders give that planet. Counting them: 35% of 6 and of 15, so about 2 and 5 Prestige a year before other bonuses, and 7 and 18 for an Upgraded one. Small; the Upgraded one on a legendary planet would be noticeable.
+
+**My calls in it:** the share; that her two amounts and The Long Loan's are worked out together, so that both lines are true to the number (her planets' Prestige is then 5% higher than without the circle); one line in a Prestige planet's Details and a part "20% of its Prestige, by Proserpine" in the sum; that the capital's Prestige does not count, as it is no planet. **Rivals and the stand-in** judge her by what the rules say a system earns with her, so they follow without a rule of their own. **Strength:** she does nothing in a fight; the fit and the scale have not moved.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
