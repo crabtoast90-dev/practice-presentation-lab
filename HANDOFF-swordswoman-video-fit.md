@@ -1,6 +1,6 @@
 # Swordswoman moved by a video: handoff
 
-Page `swordswoman-video-fit.html` (static, in `public/`). Kickoff 86, in KellyNToast1 `prototypes/2027-01-01-swordswoman-video-fit/`. Done: four-hit combo (Brian: 4.4), overhead slash, two quick cuts (both not yet scored). How long and how much one more move takes: `WORKFLOW-REPORT.md` in that folder.
+Page `swordswoman-video-fit.html` (static, in `public/`). Kickoff 86, in KellyNToast1 `prototypes/2027-01-01-swordswoman-video-fit/`. Done: four-hit combo overhead slash, two quick cuts: **4.5 for all three** (Brian, 2027-01-02). Next to repair: the moment of the hit. Brian: she stutters on the robot. Likely cause: the held picture of about 0.06 s written into `time` in each `hand-<move>.json`, which slows her whole body to about a fifth and then lets go. How long and how much one more move takes: `WORKFLOW-REPORT.md` in that folder.
 
 **One move, in order** (all in `tools/swordswoman-video-fit/`; words in `hero/swordswoman-video-fit/prompts.json`)
 1. First frame: `scene.py` renders her and the robot (`first-combo.jpg`, `first-near.jpg` for the slash and the cuts).

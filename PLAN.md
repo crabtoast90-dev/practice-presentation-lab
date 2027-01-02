@@ -539,4 +539,5 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] Overhead slash.
 - [x] Two quick cuts; can be left after the first.
 - [x] Brian's look score for the combo: 4.4.
-- [ ] Brian's look scores for the slash and the two quick cuts.
+- [x] Brian's look scores: 4.5 for all three moves.
+- [ ] Open, not ordered: the moment of the hit and the follow-through. She stutters on the robot.
