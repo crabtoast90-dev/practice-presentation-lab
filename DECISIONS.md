@@ -3257,7 +3257,8 @@ Words and orders are Brian's (`RIVALS-answers.md`, part 12); the readings, table
 - **A line weighs much until year 45 and a fifth of that from year 60 on** *(my call, after trying seven settings on 24 maps)*.
 - **His building lines are on,** with the new Relay one ring outside a planet with an Arsenal (Brian), because kickoff 77 was in before this was measured.
 - **Result:** rivals with the lines build the sets half again to twice as often and win no more games; the stand-in wins 32 of 60 against them, 31 against today's.
-- **For his word:** whether `soon` and `lines` go on for Fierce for the look of it. My advice: not as a way to make it harder. And his line for Eldrane, which the games do not bear out.
+- **Brian's answer (2027-01-01): "Keep lines off".** Rivals do not play the lines in any difficulty; the rule stays on trial, and the stand-in goes on playing them.
+- **Still for his word:** his line for Eldrane, which the games do not bear out.
 
 ## The Great buildings are stronger, and buildings grow dearer as worlds do (2027-01-01, rules number 42)
 Brian, after kickoff 77's report: "Yeah you can buff the great buildings. Let's also adjust the building cost increase rule to match the planet cost increase rule: Cost scales with gold spent on buildings, just as planet cost scales with gold spent on planets".
