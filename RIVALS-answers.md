@@ -715,6 +715,8 @@ Two measures. **By following:** all systems of these games that held the world f
 - **Too seldom followed to say:** Aurelune, Mirador, Perenna, Celestine (ten to twelve systems each came half-way), Valdris (nearly everybody wins two fights).
 
 ### My opinion *(Claude's)*
+**Brian's answer, 2027-01-01: "Keep lines off".** The rule stays on trial.
+
 1. **Do not switch `lines` on for Fierce as a way to make it harder.** It would not be. Nothing here says that the player would win less.
 2. **If you want rivals that look as if they know what their legendary world is for, it is ready and costs nothing:** then `soon` and `lines` together, never `lines` alone, and in the place of `round`. They get a first legendary world earlier (36% instead of 20% by year 25), build around it nearly as you do, and you still hold more than twice as many. That is a question of taste, not of difficulty.
 3. **I no longer stand behind "switch `soon` and `round` on" of part 11.** That 49% had no control for the luck of the seats, and the stand-in does not win less against them here either.
