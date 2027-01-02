@@ -2920,6 +2920,7 @@ All three changes of the order above are in `galaxy-4.html`, on both maps, each 
 - **Fierce is not easier.** All five lose about alike, and a rival's bonus for the difficulty was not cut. The stand-in wins 44% and 39% before, which is no measurable change.
 - **The Heart's holder wins less, and that is the one target that got worse.** It is the Heart's change alone (57 to 41%); the five points bring some of it back.
 - **Attacking early does not pay more.** A win before year 40 pays 135 and 147 Prestige, before 162 and 160, because everybody has less to take; the five points by themselves would have made it 209 and 198. A system that won a fight before year 40 goes on to win 24% of the time, 30% before, where a fifth is even. Fights before year 40: 1.9 and 1.5 a game, now 2.2 and 1.5.
+- **A stand-in that goes looking for fights before year 40 does worse.** On the same 40 Standard maps it wins 30%, the ordinary one 50%; before the change 48% and 45%. So fighting early is not the best way to play.
 - **Energy still piles up at the end, but about a third of what it was.** Between year 80 and 90 the winner lays by about 1,060, before about 3,470: by then all six planets and buildings are bought, so dearer prices would not catch it.
 
 **My opinion** *(Claude; nothing of it is decided)*:
@@ -2927,6 +2928,21 @@ All three changes of the order above are in `galaxy-4.html`, on both maps, each 
 2. **The Heart is next.** It asks for the longest way and five years at its gate, and its holder now wins 46%. I would first let him play it, then give it something of its own rather than sets, for example Prestige for each year it is held, since he lost his third game of that day on Prestige, not on Strength.
 3. **What is left over after year 80** wants something to buy that can be bought again and again, not a higher price for what is bought once.
 4. **If the game feels slow in the middle,** the first numbers to give back are Metropolis and Arcologies: they carry most of the cut in years 40 to 60.
+
+**The years in which a building pays for itself, counted again** (he waited for this before deciding on the Great ones; the same 15 maps on each size as for kickoff 83, numbers of the buildings unchanged):
+
+| Middle building, Standard, Large | Years with rules 46 | Years now | Inside 15 years now |
+|---|---|---|---|
+| Gardens | 11, 11 | 12, 11 | 87%, 96% |
+| Observatory | 8, 8 | 8, 7 | 100%, 99% |
+| Foundry | 10, 8 | 10, 8 | 75%, 90% |
+| Great Gardens | 26, 25 | 28, 24 | 4%, 11% |
+| Great Observatory | 17, 17 | 16, 17 | 37%, 43% |
+| Great Foundry | 18, 16 | 22, 15 | 30%, 49% |
+
+Nearly unchanged: a smaller bonus makes a building add less, and fewer bought before it makes it cheaper. So the question on the Great ones stands as it was, and the set advised in kickoff 83 (dearer by 5%; Great ones 36 Food, 34 Science, 150%) can be decided on. It was not tried on these rules; it would leave more Energy lying.
+
+**The balance run** (144 games a map, all computer players, two sets of 16 maps, `BALANCE-galaxy4.md`): what a resource, planet, technology, calling, building or set is worth has not shifted in a way these games could show. Prestige is still the only resource that goes with winning beyond chance. The Heart's holder wins 53% there, 16 points more than others who stood alike. No building and no calling stands out. Holders of four Light planets in year 60 win 38% on Standard and 26% on Large, four Shadow planets 30% on both, where systems with as many planets win 9 to 17 and 5 to 10 points less. The strongest in year 60 wins 47% and 31%, the leader in Prestige 44% and 59%.
 
 ### The year 60 measure by Strength is in the balance run and the night (2027-01-02, kickoff 84)
 From rules number 47 on, "the strongest in year 60 wins" stands where "leader at year 60 wins" stood, and the leader in Prestige in a second line. Strength as the game measures it, every planet lit and at full Health. **A tie** goes to the system with more Prestige, then to the one that comes first *(my call; it has not come up in any game counted here)*. In the night's file it is a part of its own, "Who is ahead in year 60, and wins", with one line for each night.
