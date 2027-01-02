@@ -2600,7 +2600,7 @@ These are his words for the design room; this room changed nothing in the game. 
 - **Energy by decade, taken in and spent:** years 20 to 30 819 and 656; 30 to 40 2,054 and 1,983; 40 to 50 2,187 and 1,210; 50 to 60 3,658 and 4,541; 60 to 70 4,411 and 3,339; 70 to 80 6,608 and 4,631; 80 to 90 4,077 and 0. Nothing bought after year 75.3; 7,806 left.
 - **Why it grows:** in year 84.5 Eldrane's trait of 6.5 made 88 a year: at home, 23 people, six Energy, Star Collectors, Metropolis, Arcologies, Applied Theory and Long Watch each multiply the others. He held four Energy planets; the Heart's step made them count as six.
 - **Costs fall as well:** the same step gave him the discount of six Energy planets on everything he buys. From year 66.3 to 69.4 a legendary world went from 848 to 659 for him and a building from 502 to 376, although what he bought in between made both dearer.
-- **Prestige of rivals:** year 50 The Ninefold 285 and The Orrery 242 a year, year 79.6 843 and 770, year 89.8 The Orrery 924. A lost fight costs the loser about 13% late in the game: The Ninefold lost 2,206 in year 75.2, The Orrery 2,489 in 82.7, each about 2.6 to 3.2 years of its own earnings.
+- **Prestige of rivals:** year 50 The Ninefold 285 and The Orrery 242 a year, year 79.6 843 and 770, year 89.8 The Orrery 924. A lost fight cost the loser 7.5 to 10% late in the game *(corrected the same evening; 13% was first written here)*: The Ninefold lost 2,206 in year 75.2, The Orrery 2,489 in 82.7, each about 2.6 to 3.2 years of its own earnings.
 - **The Orrery's last rise was a third fights:** wins over other rivals paid it 15,507 in all, 13,092 of that after year 87, at the limit of three times what the loser loses.
 - **His change to the Heart, tried on a copy** (sets no longer a step up; at home 100% and not 50%, for all his planets as today):
 
@@ -2625,6 +2625,26 @@ Brian, on the report of his second game of the day: "I'm fine with some lead win
 - **The Heart's rule, which he took for +1 count:** it is still a whole step for every set (he dropped the +1 count on 2026-12-31, entry "The Heart's rule stays as it is"). Gemina is the one with +1 count.
 - **What the step did in this game** *(Claude, rules number 44)*: with Cynosure he had four Energy planets, which worked as six, and two Prestige planets (Helion and Cynosure), which worked as four. Before it he had three and one. So what a win paid him went from 1.37 to 2.20 times what the loser lost. With Cynosure and no step, or with +1 count, it would have been 1.72.
 - **For his suspicion:** his six late wins paid 31,118 with the Heart and would have paid 19,450 without it, 37% less. The Orrery was paid 3.00 times, the most there is, without the Heart, so a higher pay for everybody helps Prestige builds as well.
+
+### The Heart loses its set bonus; a won fight takes 5% more of the loser's Prestige (2027-01-01, in the game logs room)
+Brian: "Ok lets change the heart to only have the home unique effect and remove the extra set bonus, and lets increase the % of prestige taken on victory by 5% of prestige for now"
+
+**Decided; not built here** (the game logs room changes nothing in the game), **for the design room to order:**
+- **The Heart no longer lifts set bonuses.** Its unique effect is that every planet is at home on every ring. *(Read with his words of the same evening, "increased to 100% bonus": at home earns 100% more and not 50% while you hold it. His to correct.)*
+- **The loser of a fight loses 5% more of its Prestige,** "for now". *(Read as five points more in every year, so 10% becomes 15%. His to correct.)* What the winner is paid grows with it, for him and for rivals.
+
+**What the second one comes to** *(Claude, rules number 44, his second game of the day, the same fights and no knock-on counted)*. Today the share is 15% early, up to 26% for a leader, and shrinks to half of that between years 30 and 60.
+
+| | Today | 5 points, shrinking with the years like the rest | 5 full points |
+|---|---|---|---|
+| The Ninefold, year 75.2, had 22,767: loses | 2,206 (9.7%) | 2,775 (12.2%) | 3,344 (14.7%) |
+| The Orrery, year 82.7, had 27,477: loses | 2,489 (9.1%) | 3,176 (11.6%) | 3,863 (14.1%) |
+| His six late wins pay, the Heart as today | 31,119 | 39,667 | 48,215 |
+| His six late wins pay, the Heart changed | 24,312 | 30,990 | 37,668 |
+| The Orrery's four wins after year 70 pay | 14,713 | 19,503 | 24,293 |
+
+- With five full points The Orrery needs about 5 years to earn a loss back, and not 3.2; The Ninefold 4, and not 2.6.
+- The Heart's changed rule by itself is measured in the entry of that game: Strength about 60% down, Energy 5 to 8% up, because being at home raises earnings alone.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
