@@ -1,11 +1,20 @@
-// The switch for fights on the 3D stage (Brian, 2026-12-30: "Build it into the game"): off unless the player turns it on, and as long as it is off nothing of it is loaded and the fight is today's. Everything else is in fight3d.js.
-const KEY = 'galaxy4.fight3d', q = new URLSearchParams(location.search); let mine = null; try { mine = JSON.parse(localStorage.getItem(KEY)); } catch { /* private window */ }
+// Fights are shown on the 3D stage (Brian, 2027-01-01: "we can move forward with the 3D combat as what we plan to ship"). This loads it behind the page; everything else is in fight3d.js. There is no switch any more: whoever once chose "Flat" gets the stage too.
+// The flat fight (view.js) stays, FROZEN, only for when the stage cannot show a fight: a browser that cannot draw it, globes or the stage itself not there in time, a graphics card that stopped. Nobody keeps it up: nothing new needs a flat look, and the two need not look alike. Whether it goes altogether is Brian's word before shipping (SHIPPING.md).
+// For testing: ?fight3d=0 shows every fight flat. With ?test the clock stands still between steps and the stage is loaded only if asked for (?test&fight3d). The look tests that run the game in a frame (walled off from kept games, __walled) keep the page as it was scored.
+const q = new URLSearchParams(location.search), WAIT = [3, 20, 60]; // seconds before the stage is tried again after it failed, the first, the second and the third time in a row
+try { localStorage.removeItem('galaxy4.fight3d'); } catch { /* private window */ }
 export const three = {
-  on: q.has('fight3d') ? q.get('fight3d') !== '0' : !!mine, it: null, why: '', coming: null,
-  // Loads the stage behind the page. deps: what it needs of the page.
-  open(deps) { this.deps ??= deps; if (!this.on || this.it || this.coming) return this.coming; this.why = ''; return (this.coming = import('./fight3d.js').then(async (m) => { const it = new m.Fight3d(this.deps); await it.prepare(); if (this.on) this.it = it; else it.end(); }).catch((e) => this.fail(e)).finally(() => { this.coming = null; this.told?.(); })); },
-  fail(e) { this.it?.end(); this.it = null; this.on = false; this.why = /webgl/i.test(e?.message ?? '') ? 'This browser cannot draw the 3D stage, so fights stay flat.' : 'The 3D stage did not load, so fights stay flat. Reload the page to try again.'; console.warn('3D fights off:', e?.message ?? e); this.told?.(); },
-  set(v) { this.on = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* only for this visit then */ } if (v) this.open(); else if (this.it && !this.it.busy) { this.it.end(); this.it = null; } this.told?.(); },
-  html() { return `<div class="foes f3pick" role="group" aria-label="How fights look">${[[false, 'Flat', 'as they are now'], [true, '3D stage', 'a trial: Fire and Ice have their full looks, the other elements follow']].map(([v, n, l]) => `<button data-fight3="${+v}" aria-pressed="${this.on === v}"><b>${n}</b><small>${l}</small></button>`).join('')}</div><p class="soft f3why" ${this.why ? '' : 'hidden'}>${this.why}</p>`; },
+  on: q.has('fight3d') ? q.get('fight3d') !== '0' : !q.has('test') && !window.__walled, it: null, coming: null, tries: 0, flat: [], shown: [], // for the debug report, one line a fight: why it was shown flat, how it ran on the stage
+  // deps: what it needs of the page.
+  open(deps) {
+    this.deps ??= deps; if (!this.on || this.it || this.coming) return this.coming; let it = null;
+    return (this.coming = import('./fight3d.js').then(async (m) => { it = new m.Fight3d(this.deps); it.onlost = (e) => { it.broken = e; if (this.it === it) this.fail(e); }; it.onflat = (e) => this.flat.push(e); it.onshown = (e) => this.shown.push(e); await it.prepare(); if (it.broken) throw it.broken; this.it = it; }).catch((e) => { it?.end(); this.fail(e); }).finally(() => { this.coming = null; }));
+  },
+  // It did not load, or the card stopped (phones take it away from a page that was in the background). A fight that is on goes on flat from where it stands, and the stage is made anew, unless this browser cannot draw it at all.
+  fail(e) {
+    const it = this.it; this.it = null; if (it) { if (it.fights) this.tries = 0; if (it.busy) it.give(e); it.end(); } console.warn('3D fights:', e?.message ?? e); this.why = e?.message ?? String(e);
+    if (/creating webgl/i.test(this.why) || this.tries >= WAIT.length) { this.on = false; return; } const again = () => { if (document.hidden) document.addEventListener('visibilitychange', again, { once: true }); else setTimeout(() => this.open(), WAIT[this.tries++] * 1000); }; again();
+  },
+  // A fight begins before the stage is there.
+  miss() { if (this.on) this.flat.push(this.coming ? 'the stage was not open yet' : 'the stage was being made anew'); },
 };
-three.told = () => { for (const b of document.querySelectorAll('[data-fight3]')) b.setAttribute('aria-pressed', !!+b.dataset.fight3 === three.on); for (const p of document.querySelectorAll('.f3why')) { p.textContent = three.why; p.hidden = !three.why; } };

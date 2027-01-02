@@ -23,7 +23,7 @@ This file is what carries over from night to night. Each session reads it first 
 |---|---|
 | Monday | The map and its boards on a phone held upright |
 | Tuesday | The map and its boards on a laptop |
-| Wednesday | A fight on the 3D stage (`?fight3d`), phone and laptop |
+| Wednesday | A fight, which is on the 3D stage for everybody (with `?test` add `&fight3d`), phone and laptop. Never the flat fight: it is frozen |
 | Thursday | Cards of worlds, planets and rivals; the Worlds list; technologies; the capital |
 | Friday | The reveal and the journey to it; the end page |
 | Saturday | The start page, the menu, help and tips, and every written line against the rules |
