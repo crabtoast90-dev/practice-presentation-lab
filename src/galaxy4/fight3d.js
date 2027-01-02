@@ -12,6 +12,7 @@ import { byId } from './worlds.js';
 import { look } from './view.js';
 import { everyOf } from './core.js';
 import { withElements } from './fight3d-elements.js';
+import { withLooks } from './fight3d-looks.js';
 import { NEW } from './elements.js';
 import './fight3d.css';
 
@@ -46,7 +47,7 @@ export class Mine extends Maps {
 }
 // A raider's world is on the map a broken lump with something burning in the cracks: here a burnt world whose cracks glow in its element's colour.
 const LUMP = 'cinder', known = (id) => (byId[id] ? id : LUMP), lump = (w) => { const c = KINDS[w.kinds[0]].color; return { ...BASE, ...byId[LUMP].globe, glow: c, glowDay: 1.5, glowNight: 2.4, cloudOn: 0, air: c }; };
-export class GameStage extends withElements(withLegends(Stage)) { charges = 4; /* six Light and Overcharge: a planet can hold four */ team(b) { super.team(b); for (const o of this.all) if (!byId[o.id]) { o.id = LUMP; o.globe = lump(o.w); } } make(file, live = false) { return again(file, live ? this.beside : null); } pads(tall) { return F3.pads(tall); } show() { if (!this.mute) super.show(); } } // mute: for the check, which only wants to see some of the pictures
+export class GameStage extends withLooks(withElements(withLegends(Stage))) { charges = 4; /* six Light and Overcharge: a planet can hold four */ team(b) { super.team(b); for (const o of this.all) if (!byId[o.id]) { o.id = LUMP; o.globe = lump(o.w); o.lump = true; } } make(file, live = false) { return again(file, live ? this.beside : null); } pads(tall) { return F3.pads(tall); } show() { if (!this.mute) super.show(); } } // mute: for the check, which only wants to see some of the pictures
 
 // The line when a planet goes dark: who did it, and how, where the picture alone would point at another planet.
 export const fell = ({ w }, by, how) => (!by ? `Burn knocks out ${w.name}` : how === 'echo' ? `${by.w.name}’s Echo knocks out ${w.name}` : how === 'mirror' ? `${by.w.name} reflects the damage and knocks out ${w.name}` : `${by.w.name} knocks out ${w.name}`);

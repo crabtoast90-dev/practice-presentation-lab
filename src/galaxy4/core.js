@@ -25,7 +25,7 @@ export const lift = (sys, k) => { if (!EARN.all) return 1; const I = read(sys); 
 export const total = (A) => (BONUS.times ? times(A) : 1 + A.reduce((a, q) => a + q[1], 0)), pair = (a = 0, b = 0) => (BONUS.times ? (1 + a) * (1 + b) : 1 + a + b);
 
 // Technologies that count what a system has: planets it has held for long enough, fights it has won (wins: told along by brain.js for what a rival only weighs up), bonuses of sets (two, four and six of a kind are three).
-const longHeld = (T, year, p) => !!T.watch && year - p.took >= MORE.watch.years - 1e-6, vetsOf = (T, sys) => (T.vet ? Math.min(MORE.vets, T.vet * (sys.wins ?? sys.won ?? 0)) : 0);
+export const longHeld = (T, year, p) => !!T.watch && year - p.took >= MORE.watch.years - 1e-6, vetsOf = (T, sys) => (T.vet ? Math.min(MORE.vets, T.vet * (sys.wins ?? sys.won ?? 0)) : 0);
 export const bonusesOf = (sets) => { let n = 0; for (const k in sets) n += sets[k]; return n; };
 
 // Everything about a system that only changes when something is moved, built, learned, born, knocked out or returns. Kept until dirty. year: how old the game is, for traits that grow with age.

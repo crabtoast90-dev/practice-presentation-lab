@@ -3,7 +3,7 @@ import * as T from 'three';
 import * as S from './glsl.js';
 import { Maps, noise } from './maps.js';
 import { QUALITY, SKY, STEPS, TOUCH_MAP } from './data.js';
-export const K = { glow: 0, fire: 1, smoke: 2, flare: 3, ring: 4, spark: 5, hollow: 6, frost: 7, splash: 8, sun: 9, halo: 10, steam: 11, mirror: 12 }, B = { fire: 0, ice: 1, water: 2, light: 3, shadow: 4, link: 5 };
+export const K = { glow: 0, fire: 1, smoke: 2, flare: 3, ring: 4, spark: 5, hollow: 6, frost: 7, splash: 8, sun: 9, halo: 10, steam: 11, mirror: 12, field: 13, crest: 14, ball: 15 }, B = { fire: 0, ice: 1, water: 2, light: 3, shadow: 4, link: 5 };
 const lin = (h) => { const c = new T.Color(h); return new T.Vector3(c.r, c.g, c.b); }, PRE = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendEquation: T.AddEquation };
 const MOST = { sprites: 440, shards: 380, beams: 60, rings: 12 }, SEG = 22;
 export class Draw {
