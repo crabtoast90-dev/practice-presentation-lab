@@ -3,6 +3,7 @@ import { NEW } from './elements.js';
 import { BUILD, CALL, CALLINGS, CHASED, COMET, ELITE, SAME, TIME, WITS } from './data.js';
 import { byId, HEART, WORLDS } from './worlds.js';
 import { live, paper, planet, read, trial } from './core.js';
+import { ponder as twin } from './standin.js'; // rivals that play as Brian does (st.like)
 import { guess, latelyRun, might } from './strength.js';
 import { whole } from './pace.js';
 import * as R from './game.js';
@@ -53,7 +54,7 @@ export const BREATH = 'breath';
 export function* thinkRun(G, B) {
   if (G.over || G.fight) return; let run = open.get(B); if (run && (G.t < run.t || G.t - run.t > .5 || G.stats.fights.length !== run.fights)) { open.delete(B); run = null; } if (!run && G.t < B.next) return; R.thinking(true);
   try {
-    const gauge = latelyRun(G, G.sys[B.side]); while (!gauge.next().done) yield* aside(); if (!B.st.rules && !B.st.mind) return mull(G, B); run ??= { t: G.t, fights: G.stats.fights.length, go: (B.st.mind ?? ponder)(G, B) }; /* mind: another way of thinking altogether, for measuring (standin.js) */ let r;
+    if (!B.st.like) { const gauge = latelyRun(G, G.sys[B.side]); while (!gauge.next().done) yield* aside(); } /* rivals that play as Brian does judge by the quick guess alone */ if (!B.st.rules && !B.st.mind && !B.st.like) return mull(G, B); run ??= { t: G.t, fights: G.stats.fights.length, go: (B.st.mind ?? (B.st.like ? twin : ponder))(G, B) }; /* mind: another way of thinking altogether, for measuring (standin.js) */ let r;
     do { trials.n = 0; r = run.go.next(); while (!r.done && r.value === BREATH) { const n = trials.n; yield* aside(); trials.n = n; r = run.go.next(); } } while (B.st.whole && !r.done); if (r.done) open.delete(B); else open.set(B, run);
   } finally { R.thinking(false); }
 }

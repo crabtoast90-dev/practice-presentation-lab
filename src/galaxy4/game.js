@@ -45,7 +45,7 @@ export const near = (G, id, jumps) => { const d = new Map([[id, 0]]), q = [id]; 
 
 // ---- Travel. A thing on the lanes has at (a place) or leg { a, b, d }, and path: the places still to come.
 export const sizeOf = (G) => SIZES[G.size ?? 'standard'];
-const paceOf = (G, u) => (u.raider ? RAID.speed : TRAVEL.speed * swift(G.t) * (sizeOf(G).speed ?? 1) * (read(u).T.speed ?? 1) * (read(u).rule.prism ? 1 + ONES.rush : 1));
+export const paceOf = (G, u) => (u.raider ? RAID.speed : TRAVEL.speed * swift(G.t) * (sizeOf(G).speed ?? 1) * (read(u).T.speed ?? 1) * (read(u).rule.prism ? 1 + ONES.rush : 1));
 export const prey = (G, h) => (h == null ? null : typeof h === 'number' ? G.sys[h] : G.raiders.find((r) => r.id === h) ?? null); // whom a chase is after: a side, or the name of a band of raiders
 const speedOf = (G, u) => { const f = u.raider ? null : prey(G, u.hunt); return f && close(G, u, f) ? Math.max(paceOf(G, u), paceOf(G, f)) * FIGHT.chase : paceOf(G, u); }; // near its prey a chaser gains on it, however fast it is; farther off it flies at its ordinary speed (Brian, 2026-12-28: nobody should chase just to travel faster)
 // Years of flight are not distance over speed when a system flies into a year in which all systems get faster (FASTER in data.js). In both, x is years at the speed of today, and wait how many years from now it sets out.

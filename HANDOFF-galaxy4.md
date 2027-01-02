@@ -23,7 +23,10 @@ In the game; waiting for a game by Brian. The same evening he had the Great buil
 - **The night** counts buildings (`works` in `galaxy4-learned.mjs`, written down by `bought` in `galaxy4-record.mjs`); a building that moved with a replaced planet is not counted again.
 
 ## The stand-in as the new Fierce, a test (2027-01-01, no change of rules)
-`scripts/galaxy4-fierce.mjs` plays whole games with none, one, two or four of the rivals thinking as the stand-in (`kin` and `even` of `play` in `galaxy4-yard.mjs`). Result and opinion: `RIVALS-answers.md`, part 14. Not in the game. Before it could be: its thought is one piece of work with up to hundreds of trial readings (`gain`, `works`, `sorted` in `standin.js`) and takes 17.7 ms a step for four, today's rivals 3.3; `target` and `works` want the same `yield` places as `wits.js`; a brain is kept in the game as plain data, so `mind` cannot be stored in `st` as a function and needs a name.
+`scripts/galaxy4-fierce.mjs` plays whole games with none, one, two or four of the rivals thinking as the stand-in (`kin` and `even` of `play` in `galaxy4-yard.mjs`). Result and opinion: `RIVALS-answers.md`, part 14. Since the same night it can be played: `?rivals=like` (part 15).
+- **Where:** `st.like` of a rival's mind, plain data, so kept games and logs carry it on (`G.like`, `likeRivals` at the top of a log); `brain.js` then runs `ponder` of `standin.js` and measures no Strength. `LIKE` in `main.js` sets it, for Fierce only.
+- **Cheap because of:** `REST`, `resting`, `KEEP`, `LOOKS`, `pause`, `far`, `likely` in `standin.js`, all only for systems in `LAZY` (rivals with `st.like`). In the player's seat the stand-in plays exactly as before; `mind` still gives a rival the slow one (`slow` of `play` in `galaxy4-yard.mjs`).
+- **Measuring:** `play` counts stretches of thinking without a place for a picture (`bit`, `over`); on a slowed phone `node scripts/galaxy4-pace.mjs --like`, beside the same without it. Check: `--part=minds`.
 
 ## Brian's lines for the legendary worlds (kickoff 79, 2027-01-01, no change of rules)
 Off in every difficulty; the stand-in plays them, also in the night. Measured: rivals with them build the sets and win no more; Brian: "Keep lines off" (2027-01-01). Tables and opinion: `RIVALS-answers.md`, part 13; KellyNToast1 `prototypes/2027-01-01-open-galaxy-legendary-lines/REPORT.md`.

@@ -3288,4 +3288,5 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 ## The stand-in tried as the new Fierce (Brian asked for the test, 2027-01-01, no change of rules)
 - **Nothing is switched on.** 440 games, `RIVALS-answers.md`, part 14. Four stand-ins with the extra earnings of Fierce: the player's seat wins 15% instead of 35%. Without the extra earnings 44%. One or two among today's rivals change little.
 - **In a rival's seat it keeps the rule about chases** and gets no clues *(my call)*.
-- **For his word:** make it ready to be played (its thinking is five times too slow for phones), behind a switch, and let him play it.
+- **Brian, the same day:** "Id like to use this, but I'm very worried about the thinking time", and "I am definitely willing to sacrifice how often they check strength to reduce lag, both around the heart and otherwise". Done: they think as cheaply as today's rivals, on a slowed phone about half, and are still harder (`RIVALS-answers.md`, part 15). What they check less often: *(my calls)*, listed there.
+- **Playable with `galaxy-4.html?rivals=like`** *(my call: an address and a line on the start page, no fourth difficulty)*. Fierce itself has not changed. **For his word, after playing:** whether they become Fierce.

@@ -755,3 +755,26 @@ His question: "Could we not use the standin as the new fierce then?" Nothing is 
 2. **Brian has to play it.** It catches the player about five times as often, and the Heart becomes hard to get. Whether that is a better game no simulation can say. If it is too much, the extra earnings are the dial: between none (44%) and all (15%).
 
 If it becomes Fierce, the stand-in in the player's seat is no longer an independent yardstick: it would play against itself.
+
+## 15. The same rivals, thinking as cheaply as today's *(2027-01-01, rules number 43; can be played with `?rivals=like`)*
+Brian: "Id like to use this, but I'm very worried about the thinking time." And: "I am definitely willing to sacrifice how often they check strength to reduce lag, both around the heart and otherwise".
+
+What they do less *(my calls)*: they never measure anybody's exact Strength, also before the Heart (they take the quick guess); under way or waiting they think everything over every 1.5 years, or at once when something has changed for them; a guard they have weighed up counts for about 5 years; of all worlds they know they look up the way to the 6 most promising. Every longer thought can stop for a picture.
+
+The same 80 maps as in part 14, the stand-in in the player's seat:
+
+| | Today's Fierce | Part 14, slow | **Now, fast** |
+|---|---|---|---|
+| The player's seat wins | 35% ±10 | 15% ±8 | **21% ±9** |
+| Its place on average | 2.6 | 3.4 | 3.2 |
+| A rival's Strength, year 40 / 60 / 75 (the middle one) | 206 / 543 / 1,031 | 688 / 2,714 / 4,524 | 732 / 2,588 / 3,900 |
+| Rivals catch the player, a game (before year 40) | .5 (.2) | 2.4 (.2) | 1.6 (.1) |
+| Of all fights rivals begin, against the player (even: 25%) | 9% | 28% | 24% |
+| The Heart goes to the player | 68% | 16% | 20% |
+| Legendary worlds by year 50, player / a rival | 1.57 / .72 | 1.29 / .88 | 1.50 / .81 |
+| Thinking of four rivals, a step | 3.3 ms | 17.7 ms | **3.3 ms** |
+| The same on a slowed phone, late in the game, a second of play | 42 ms | not measured | **24 ms** |
+
+Against today's Fierce: 20 maps lost that were won, 9 the other way (by chance alone 6%). 21% and 15% are within chance of each other. On the slowed phone no wait over a tenth of a second came from the rivals, with either kind.
+
+**Opinion *(Claude's)*:** the thinking is no longer a reason against them. Whether the game is better with them only playing it can tell.
