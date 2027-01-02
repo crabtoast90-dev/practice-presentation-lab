@@ -615,7 +615,7 @@ Most lines only changed their number. These are new or say something else than t
 - A planet that earns more with the years (Tarn): Earns 2.5% more for each year you've owned it, up to 100%.
 - Six and four Food planets: Each person adds 6.5% resources, Strike and Health. With six: 9.5%.
 
-### Proserpine counts every bonus (rules number 51, January 2, 2027)
+### Proserpine counts every bonus (rules number 52, January 2, 2027)
 
 "Before bonuses" is gone. Her line is the one Kelly wrote, with a new number:
 

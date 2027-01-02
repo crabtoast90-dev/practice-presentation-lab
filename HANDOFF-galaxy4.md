@@ -1,9 +1,9 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
-## Shares count bonuses: Proserpine (kickoff 86, 2027-01-02, rules number 51)
+## Shares count bonuses: Proserpine (kickoff 86, 2027-01-02, rules number 52)
 In the game. Numbers before and after, the shares beside it, the list of every effect that takes a share: `DECISIONS.md`, "Shares count bonuses is in"; report: KellyNToast1 `prototypes/2027-01-02-open-galaxy-shares-count-bonuses/REPORT.md`.
 - **The rule:** `tithe` in `core.js`, called last for each planet, once in `read` and once in `readBare`. Each planet whose trait earns Prestige also earns Energy and Science, each exactly `ONES.tribute` (20%) of the Prestige it stands at. Nothing may come after it in those two places, or it would raise or miss something. With The Long Loan the two amounts stand on each other; they are worked out together.
-- **Switch:** `SHARES` in `data.js`, `?shares=old`, `SHARES=old`: 35% of the trait's Prestige and of Monuments, raised again, and the line "before bonuses". A log's head says `sharesOld`. With it whole games play as with rules number 50.
+- **Switch:** `SHARES` in `data.js`, `?shares=old`, `SHARES=old`: 35% of the trait's Prestige and of Monuments, raised again, and the line "before bonuses". A log's head says `sharesOld`. With it whole games play as with rules number 51.
 - **Where it shows:** `uniqueLine` (`wording.js`); one line in Details of each Prestige planet (`x.tithe`, class `due`, in `earnsMore`, `main.js`); a part "20% of its Prestige, by Proserpine" in `sources`.
 - **Measuring:** `scripts/galaxy4-proserpine.mjs`: `--adds` (what she adds with 2, 4 and 6 Prestige planets and what other builds earn with her; a minute), `--hand` (a legendary world handed to a system in year 25, the same map without it beside it), `--builds` (six Prestige against four and another pair). Try a share with `ONES_SET=tribute:.25` before any script.
 - **Proof:** `scripts/galaxy4-earn-check.mjs` (84 systems, both ways of working it out, the sum, the page; `--part=earn`).
@@ -26,7 +26,7 @@ In the game. Kelly's proposal with Brian's answers and every line Kelly has not 
 - **The capital's choice** (`callings`, `pressCall` in `main.js`): two groups, a press picks, a button settles it.
 - **How to play** is `howTo()` in `main.js`, the start page's short form `HOW`.
 - **The check:** `scripts/galaxy4-wording.mjs`; the written lines in `--part=words`, and `watchWords` on every page any part opens, drawn text too. It found "Armour" on the map, which reading the files had missed.
-- **Since kickoff 82** (rules numbers 44 and 45) the lines of Ondine and Proserpine are true; hers said "before bonuses" until rules number 51 (top of this page), which counts every bonus.
+- **Since kickoff 82** (rules numbers 44 and 45) the lines of Ondine and Proserpine are true; hers said "before bonuses" until rules number 52 (top of this page), which counts every bonus.
 
 ## 23 more technologies (kickoff 78, 2027-01-01, rules number 41)
 All in the game, 58 technologies. Table with numbers, worth and changes to the draft: `DECISIONS.md`, "The 23 technologies as built"; report: KellyNToast1 `prototypes/2027-01-01-open-galaxy-more-technologies/REPORT.md`.
@@ -586,7 +586,7 @@ Built on 2026-12-30 as a switch, on trial until 2027-01-02.
 - **What the page says of raiders on the way:** `through` names only those there would be a fight with: not those it passes while raiders leave it alone (`truce`, `shun`), and during a chase it asks for the way without the chase, as `trip` does.
 - **Proof:** `scripts/galaxy4-ways.mjs` (Kelly's case, both ends of a lane, shut in at both ends; seconds; in `--part=meet`), `--games=17` whole games against a search of its own over the lanes, `--of=<worktree>` the same for another state of the game (two minutes each).
 - **Ondine** mends through `neediest` in `core.js`, as Water does; her steam on the 3D stage goes to the same planet (`legends.js`). Rule in `scripts/galaxy4-acts.mjs` (`--part=elements`), which also reads Corvane's line on the page.
-- **Proserpine, before rules number 51** (`?shares=old`; the rule now: top of this page): 35% is taken of `x.fame`: her planets' trait with place, people and Foundry, before set bonuses, technologies and Wonders; since rules number 45 what Monuments brings such a planet counts as well (`tollOf` in `core.js`, `ONES.toll` 0 for the rule before). Proof: `scripts/galaxy4-earn-check.mjs`. No fixed game behind the number of the rules meets her, so she is set up by hand in `rare` of `scripts/galaxy4-version.mjs`. Counting more: see `DECISIONS.md`.
+- **Proserpine, before rules number 52** (`?shares=old`; the rule now: top of this page): 35% is taken of `x.fame`: her planets' trait with place, people and Foundry, before set bonuses, technologies and Wonders; since rules number 45 what Monuments brings such a planet counts as well (`tollOf` in `core.js`, `ONES.toll` 0 for the rule before). Proof: `scripts/galaxy4-earn-check.mjs`. No fixed game behind the number of the rules meets her, so she is set up by hand in `rare` of `scripts/galaxy4-version.mjs`. Counting more: see `DECISIONS.md`.
 
 ## Neighbors no longer skip anything (2027-01-02, kickoff 85, rules number 48)
 - **The rule in one place:** `beside(on, x, d, once)` in `core.js`, `d` -1 inward, 1 outward. It gives the planet on the very next ring or nothing. `on` holds only living planets, so a knocked out one breaks the link by itself. `x.near` in `read` and in `readBare` (the second copy) is filled from it; the Relay, Shards (`splinter`), the rivals' sum on paper, the page (`pairs`, `fights`, `gateNews` in `main.js`) and `works.js` ask it too. Never `on[x.j - 1]` for a neighbor again.

@@ -3007,7 +3007,7 @@ Nothing new is decided; what he saw is ordered as kickoff 86. Found by Claude, r
 
 **The first look at kickoff 84 in a game of his** *(one game)*: the winner has 12,988 where the last two Standard and Large games of the day before ended at 18,091 and 41,754; nobody has more than 1,985 Energy left (before: up to 7,806 for him and 6,022 for The Orrery); the widest gap in Strength is 16.8, with a rival holding the Heart.
 
-### Shares count bonuses is in: Proserpine takes 20% (2027-01-02, kickoff 86, rules number 51)
+### Shares count bonuses is in: Proserpine takes 20% (2027-01-02, kickoff 86, rules number 52)
 In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is built: `HANDOFF-galaxy4.md`, top.
 
 **The rule** *(Brian)*: each of her Prestige planets earns Energy and Science, each exactly the share of the Prestige that planet stands at, with every bonus in it. Nothing raises it again. **The share is 20%** *(my call; it was 35% of the trait's Prestige and of Monuments, then raised)*.
@@ -3028,7 +3028,18 @@ In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is
 
 **Why 20%** *(mine)*: with four Prestige planets she gives about what she gave before, with two less, with six more. That is the shape Brian asked for, without making her stronger for everybody who finds her. In whole games she then sits where the other legendary planets sit (below). 15% takes from her even with six; 25% gives more than before from four on and about half again as much with six; 35% about doubles her with six.
 
-**In whole games:** still being counted this morning; the table follows.
+**In whole games** (Standard, five rivals paid alike; in year 25 the system she suits best is handed her, and the same map is played without her beside it; 30 maps for each share):
+
+| Handed | The system wins | The same system without it | Its share of all Prestige at the end, points more |
+|---|---|---|---|
+| Proserpine, before | 60% | 43% | +7.3 ±2.1 |
+| Proserpine, 15% | 50% | 43% | +4.1 ±2.2 |
+| **Proserpine, 20%** | 43% | 43% | **+5.5 ±2.4** |
+| Proserpine, 25% | 47% | 43% | +4.3 ±1.9 |
+| Proserpine, 35% | 53% | 43% | +7.7 ±2.2 |
+| All other legendary planets (63 games) | 40% | 17% | +4.3 ±1.3 |
+
+**Read with care:** who wins moves by about ten points either way from chance alone, so the wins do not tell 15, 20 and 25% apart. What can be read: the old rule and 35% stand above the other legendary planets, 15 to 25% stand where those stand. The choice between 15, 20 and 25% rests on the table of earnings. The night counts holders in thousands of games from its next run on. *(Played with rules numbers 47 and the new share, before neighbors and Argent changed.)*
 
 **In his own game of today** (third place, rebuilt from the log), her part a year, Energy and Science: year 30 with three Prestige planets 13.4 and 14.1 before, 11.7 each now; year 50 with four 24.4 and 25.5, now 23.4 each; year 88 with five 28.9 and 30.1, now 33.5 each.
 
@@ -3048,7 +3059,15 @@ In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is
 
 Before, a pair of another resource beside four Prestige brought 13 to 18% more Energy and Science than six Prestige did. Now the two are within 4% of each other, and six Prestige earns about 50 to 70% more Prestige on top.
 
-**In who wins:** still being counted this morning; the table follows.
+**In who wins,** it points the same way (40 maps each; in year 40 a system gets six planets with her in it):
+
+| Build given in year 40 | Wins before | Wins now | Share of all Prestige at the end, before | Now |
+|---|---|---|---|---|
+| 6 Prestige | 45% | **53%** | 30.7 ±1.5 | **29.4 ±1.1** |
+| 4 Prestige, 2 Energy | 48% | 40% | 28.2 ±1.8 | 26.1 ±1.3 |
+| 4 Prestige, 2 Science | 45% | 40% | 27.5 ±1.3 | 27.8 ±1.7 |
+
+The difference is about the size of chance (eight points either way), so it is a sign and no proof. The computer players also do not keep to the build: of six Prestige planets about three are left at the end, so the games show her less at six than a player who commits would.
 
 **Every effect that takes a share of another amount** *(the reading of it is mine: a share of something that is there, not "+15% Strike", which is a bonus)*:
 
