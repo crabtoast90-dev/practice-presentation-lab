@@ -42,7 +42,7 @@ function step(dt) {
 function ui() {
   const on = S.move !== 'stance'; document.querySelectorAll('[data-move]').forEach((b) => { b.setAttribute('aria-pressed', S.move.startsWith(b.dataset.move)); b.disabled = on; }); document.querySelectorAll('[data-cam]').forEach((b) => b.setAttribute('aria-pressed', !S.compare && S.cam === b.dataset.cam)); document.querySelectorAll('[data-compare]').forEach((b) => b.setAttribute('aria-pressed', S.compare === b.dataset.compare)); $('slow').setAttribute('aria-pressed', S.slow); $('loose').setAttribute('aria-pressed', S.loose); $('loose').textContent = S.loose ? 'Cloth and hair: on' : 'Cloth and hair: off'; $('stop').disabled = !(MOVES.find((v) => v.id === S.move)?.stops) || !!S.stop; $('stop').textContent = S.stop ? 'Stopping…' : 'Stop after this hit'; document.body.classList.toggle('compare', !!S.compare);
 }
-function fit() { const b = canvas.parentElement.getBoundingClientRect(); view.size(Math.max(2, b.width), Math.max(2, b.height), S.ratio ?? Math.min(devicePixelRatio, 1.5)); }
+function fit() { document.body.style.setProperty('--foot', `${Math.ceil(innerHeight - document.querySelector('footer').getBoundingClientRect().top) + 6}px`); const b = canvas.parentElement.getBoundingClientRect(); view.size(Math.max(2, b.width), Math.max(2, b.height), S.ratio ?? Math.min(devicePixelRatio, 1.5)); }
 function compare(id) { S.compare = S.compare === id ? '' : id; if (S.compare) { const src = DIR + 'clip-' + id; if (video.dataset.id !== id) { video.dataset.id = id; video.innerHTML = `<source src="${src}.webm" type="video/webm"><source src="${src}.mp4" type="video/mp4">`; video.load(); } } ui(); fit(); moment(); if (S.compare && S.move === 'stance') play(id); }
 
 try {
