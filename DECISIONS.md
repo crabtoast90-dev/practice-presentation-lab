@@ -3938,7 +3938,7 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 ## Neighbors no longer skip anything, in the game (kickoff 85, 2027-01-02, rules number 48)
 Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rule as decided in the design room on 2027-01-01 is in `galaxy-4.html`; `?neighbors=old` plays the game before it. No number was changed.
 - **A neighbor is the planet on the very next ring;** an empty ring or a knocked out planet breaks the link. Light's Charges, the 48 worlds that work on neighbors, the Relay, and Shards on the enemy's side.
-- **Left as it was** *(my call, for his word)*: Argent's Chain of Light. "The next planet inward gains 1" goes by order, however far away that planet is, and from the innermost to the outermost. It never asked for a neighbor.
+- **Left as it was** (Brian, 2027-01-02: "Keep Argent as is"): Argent's Chain of Light. "The next planet inward gains 1" goes by order, however far away that planet is, and from the innermost to the outermost. It never asked for a neighbor.
 - **The systems of the Strength ladder keep the old rule** *(my call)*, so they measure as before. The quick estimate was fitted anew; the scale did not move. Right in 89.6% of fights on top of kickoff 84 (the bar is 89%, 89.8% without this rule).
 - **Rivals and the stand-in know it by themselves:** they weigh every ring by the game's own rules. No new rule for them.
 - **Wording** *(my calls, for Kelly)*: part 11 of `FOR-REVIEW-kelly-galaxy-4-wording.md`.
