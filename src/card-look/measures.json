@@ -328,13 +328,13 @@
   },
   "long": {
    "today": {
-    "words": 113,
-    "pieces": 33,
+    "words": 134,
+    "pieces": 36,
     "small": 12,
     "scroll": true,
-    "tall": 448,
+    "tall": 642,
     "wide": 452,
-    "room": 0.22,
+    "room": 0.31,
     "where": {
      "unique": 0,
      "earns": 0,
@@ -726,7 +726,7 @@
   },
   "long": {
    "today": {
-    "words": 113,
+    "words": 115,
     "pieces": 33,
     "small": 12,
     "scroll": true,

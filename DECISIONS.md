@@ -2559,6 +2559,13 @@ All twelve purchases 6,528 Energy. A Great Foundry on the planet of his last gam
 - **For Brian, should he want her to count all of a planet's Prestige:** in 74 systems of whole games with four or more Prestige planets, hers or with her put in, what is added by Monuments and the like alone gives 5 to 9% more Energy and Science. Counting everything, set bonuses and technologies too, more than doubles the system's Energy and Science (about +130% of each), because they multiply her share once as Prestige and again as Energy. Claude's advice: leave it, or count Monuments only.
 - Kelly's wording was not on main yet, so these lines are in today's words; kickoff 81 takes them over.
 
+### Proserpine counts Monuments too (Brian, 2027-01-01, rules number 45)
+Asked whether she stays as she is or also counts Monuments, Brian: "Count Monuments too".
+- **The rule:** each Prestige planet earns Energy and Science, each 35% of its trait's Prestige and of the 6 Prestige Monuments brings it for a Great building: 2.1 more of each, before what raises the system's earnings. Off with `ONES.toll` 0.
+- **Monuments alone** *(my reading of his word)*: Wonders and whatever else adds Prestige still do not count, nor do set bonuses and Prestige technologies.
+- **What it brings:** systems of whole games with four or more Prestige planets, hers or with her put in, that knew Monuments (10 systems, about three Great buildings each): about 9 more Energy and 9 more Science a year, 6.6% and 4.5%; at most 10% in any. Less than the 5 to 9% told him before, which had Wonders in it. Who wins was not measured: she comes up too rarely for a short test; the nightly tables will show it.
+- **Her line:** "each worth 35% of its trait's Prestige, Monuments included"; where a planet's earnings are added up, a row of its own, "Monuments, by Proserpine".
+
 ### The Great Foundry a quarter down, and the building numbers go in (2027-01-01, in the design room)
 Shown the table above, Brian: "lets nerf great foundry by 25% and go with this for now".
 
