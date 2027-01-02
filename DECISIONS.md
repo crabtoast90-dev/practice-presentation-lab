@@ -2817,6 +2817,9 @@ Brian: "for the year 60 leader measure, I think we should actually be measuring 
 - **The 15 filed games:** the strongest in year 60 won 8 (53%), the leader in Prestige 5 (33%). The list is in `hero/galaxy4/logs/LOG-ROOM.md`.
 - **Still to be changed, not by this room:** the balance runs and every older figure for "the leader of year 60" (28 and 36%, 43% and so on) go by Prestige and do not compare with this.
 
+### The year 60 measure by Strength: ordered as an addition to kickoff 84 (2027-01-01, in the design room)
+Brian pasted the game logs room's note of the entry above. Kickoff 84 was already running and measures this aim, so the change goes to it as a block for him to paste *(my call)*: wherever the aim "about half" is measured, the system with the most Strength in year 60 is taken, all planets lit and at full Health, with the leader in Prestige beside it once so that older figures can still be read; the line of the balance run and of the night's file changes the same way and says from which number of the rules on it goes by Strength.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
