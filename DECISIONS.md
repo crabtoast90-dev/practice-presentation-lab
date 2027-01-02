@@ -2931,6 +2931,20 @@ All three changes of the order above are in `galaxy-4.html`, on both maps, each 
 ### The year 60 measure by Strength is in the balance run and the night (2027-01-02, kickoff 84)
 From rules number 47 on, "the strongest in year 60 wins" stands where "leader at year 60 wins" stood, and the leader in Prestige in a second line. Strength as the game measures it, every planet lit and at full Health. **A tie** goes to the system with more Prestige, then to the one that comes first *(my call; it has not come up in any game counted here)*. In the night's file it is a part of its own, "Who is ahead in year 60, and wins", with one line for each night.
 
+### Proserpine counts Prestige with its bonuses, and so do effects like hers (2027-01-02, in the design room)
+Brian, with a phone picture of Proserpine's card in year 30 (the line "each equal to 35% of their Prestige before bonuses", the planet earning +32 Prestige, +4.4 Energy, +4.5 Science): "This should not be "before bonuses", we should count bonuses and nerf if needed. Other similar effects should also count bonuses".
+
+**Decided:**
+- **Proserpine's share is taken of a planet's Prestige as it stands, every bonus counted.** This replaces "its trait's Prestige, Monuments included" of rules number 45.
+- **The share comes down if that makes her too strong.** He named no number.
+- **Other effects of the same kind count bonuses too.**
+
+**Whether what she gives is then raised again.** Asked whether the Energy and Science she gives get the system's Energy and Science bonuses on top, he first chose "Yes, raised again", and then: "Actually I changed my mind, don't raise it again. That risks the optimal Proserpine build being a mix of sets instead of 6 Prestige". So it is exactly the share: a planet that shows +32 Prestige shows that share of 32 as Energy and as Science, whatever Energy and Science bonuses the system has. That is an exception to "You earn more" (2026-12-31), by his word, and the aim behind it is his: her best build is six Prestige.
+
+**Known beforehand** *(kickoff 82, rules number 44)*: counting everything and raising it again more than doubled a whole system's Energy and Science. Counting everything without raising it again has not been measured.
+
+**Ordered as kickoff 86.** *(My calls in it: "nerf if needed" is read as bringing her to about where the other legendary planets stand, the session choosing the share and naming it with two others beside it; which effects are "similar" is read as any effect that takes a share of another amount a planet earns, strikes with or has, the session listing every one, changing the clear ones and leaving doubtful ones for him.)*
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
