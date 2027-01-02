@@ -14,7 +14,6 @@
 .fight3:not(.stopped) { --board: 0px; } .fight3:not(.stopped) :is(#mine, #foe, #links) { display: none !important; } .fight3:not(.stopped) #fightbar .bars { display: none; } .fight3:not(.stopped) #fightbar.bout { justify-content: flex-end; bottom: calc(6px + env(safe-area-inset-bottom)); } .fight3:not(.stopped) #hud { bottom: env(safe-area-inset-bottom); } .fight3.stopped #f3 { display: none; }
 .fight3 #fightbar .when { display: none; } .fight3:not(.stopped) #fightbar .at { width: auto !important; flex: none !important; text-shadow: 0 1px 5px #000; }
 @media (max-aspect-ratio: 1/1) { .fight3:not(.stopped) #fightbar.bout { flex-wrap: wrap; gap: 0 10px; padding-left: 146px; } .fight3:not(.stopped) #fightbar button { min-height: 40px; padding: 4px 12px; font-size: 14px; } .fight3:not(.stopped) #fightbar .at { font-size: 12px; } }
-.f3pick { margin-bottom: 8px; }
 /* Ice strikes counted towards the next shatter */
 #f3 .frost { position: absolute; right: 14px; bottom: 8px; display: flex; gap: 5px; } #f3 .frost i { width: 9px; height: 9px; rotate: 45deg; border: 1.5px solid #8cc8ff; opacity: .7; } #f3 .frost i.on { background: #dff0ff; opacity: 1; box-shadow: 0 0 8px #5aaeff; }
 @media (min-aspect-ratio: 1/1) { #f3 .frost { right: auto; left: 22px; bottom: -14px; } #f3 .them .frost { left: auto; right: 22px; } }
