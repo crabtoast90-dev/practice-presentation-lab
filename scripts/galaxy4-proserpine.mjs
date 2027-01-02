@@ -2,7 +2,7 @@
 //   node scripts/galaxy4-proserpine.mjs --adds [--keep=file.jsonl] [--states=old,.15,.25,.35] [--maps=12]      what she adds to systems of whole games in years 30, 50 and 80, put together so that they hold two, four or six Prestige planets with her
 //   node scripts/galaxy4-proserpine.mjs --hand --keep=file.jsonl [--states=old,.15,.25,.35] [--n=60] [--rest=20] [--size=standard] [--year=25] [--w=4]      whole games of five rivals paid alike: in that year the system a legendary world suits best is handed it, on a map without it; the same map is played once with nobody handed anything. rest: so many maps for each of the other legendary worlds
 //   node scripts/galaxy4-proserpine.mjs --table=file.jsonl[,more.jsonl]      only the tables
-//   state: old, the rule until rules number 49; a number, that share by the new rule
+//   state: old, the rule until rules number 50; a number, that share by the new rule
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'; import { appendFileSync, existsSync, readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 import { ONES, SHARES } from '../src/galaxy4/data.js'; import * as R from '../src/galaxy4/game.js'; import { planet, read } from '../src/galaxy4/core.js'; import { HEART, WORLDS, byId } from '../src/galaxy4/worlds.js'; import { play, rulesOf } from './galaxy4-yard.mjs';
 const ME = 'proserpine', arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, mean = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : NaN), se = (l) => { const m = mean(l); return Math.sqrt(mean(l.map((x) => (x - m) ** 2)) / Math.max(1, l.length - 1)); }, med = (l) => l.slice().sort((a, b) => a - b)[l.length >> 1];

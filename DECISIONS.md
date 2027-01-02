@@ -3007,7 +3007,7 @@ Nothing new is decided; what he saw is ordered as kickoff 86. Found by Claude, r
 
 **The first look at kickoff 84 in a game of his** *(one game)*: the winner has 12,988 where the last two Standard and Large games of the day before ended at 18,091 and 41,754; nobody has more than 1,985 Energy left (before: up to 7,806 for him and 6,022 for The Orrery); the widest gap in Strength is 16.8, with a rival holding the Heart.
 
-### Shares count bonuses is in: Proserpine takes 20% (2027-01-02, kickoff 86, rules number 50)
+### Shares count bonuses is in: Proserpine takes 20% (2027-01-02, kickoff 86, rules number 51)
 In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is built: `HANDOFF-galaxy4.md`, top.
 
 **The rule** *(Brian)*: each of her Prestige planets earns Energy and Science, each exactly the share of the Prestige that planet stands at, with every bonus in it. Nothing raises it again. **The share is 20%** *(my call; it was 35% of the trait's Prestige and of Monuments, then raised)*.
