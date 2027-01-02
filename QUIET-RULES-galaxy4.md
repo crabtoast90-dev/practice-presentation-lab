@@ -110,6 +110,21 @@ No record shows Brian or Kelly deciding these, though a player can read them.
 
 No planet carries a moon of an element it has itself, and Cynosure, which has all five, none at all: when such a planet replaces one with that moon, the moon goes back to the spare ones (Brian, 2026-12-31: "we should also kick off any moon that overlaps with the planet that already has that moon type"). That none can be put there by hand follows from it (for Cynosure the design room's call, for the others the session's). The page tells the first before and after it happens, and does not offer the second. The same for rivals. Every system flies 20% faster from year 50 and another 20% from each of years 60, 70 and 80, and raiders and probes do not (Brian, 2026-12-31): the page tells all of it, each step when it comes and the whole in How to play. Every planet's Health is multiplied before a fight so that it lasts ("let's just keep the health rule for now", 2026-12-30). Guards of legendary worlds keep growing with the middle system (rule 1). Prices of rare and legendary worlds, the capital's base income, the strong raiders themselves, the 30% speed of a chase within two places. Gone: whoever trails pays less (Brian, 2026-12-25), and Energy left at the end counting as Prestige (Brian, 2026-12-30, rules number 15).
 
+## What Kelly's wording moved or left out (kickoff 81, 2027-01-01)
+
+Brian's order: what a pop-up note no longer says stands in How to play; what then stands nowhere is listed here. No rule changed.
+
+**Moved to How to play:** that the planets closer in attack more often, how each further Water planet adds half as much speed and a slower boost never replaces a faster one, whom Water quickens when nobody is hurt, that all Ice planets share one count, the quarter second in which a thawed planet can't be frozen, that a Shadow planet's other elements work once for each planet hit, that all Health counts several times over late in the game (it also left the fight screen, Kelly's wish), how Strength is measured, that what a bonus counts is added up first, the limit of 3 times on the Prestige of a win.
+
+**No longer told anywhere:**
+- Barrage: what each planet takes with one to six of them there. The note names both ends, 100% and 41%.
+- Frenzy: the example ("at 5%, after 20 seconds twice as often").
+- In which years the three free clues come (2 to 4, 14 to 18, 28 to 33). The page says "by year 33".
+- Echo: that the other elements work by the strength of each hit. The page says "Everything the hit does carries over."
+- Chase: that it is 30% faster than the quicker of the two. The page says "30% faster than them".
+- Before a fight: why you would lose so much (being far ahead), and by how many percent. The amount counts it, and How to play says that it grows.
+- That a planet which helps the ones beside it gains nothing from that itself.
+
 ## Two lines in the first list that were wrong
 
 The first list (`DECISIONS.md`, 2026-12-30, the design room) said raiders are sized to whoever they meet; it is the middle system (rule 1). And it said the winner's planets are dark for four fifths of 3.5 years; it is 0.8 years (rule 13).

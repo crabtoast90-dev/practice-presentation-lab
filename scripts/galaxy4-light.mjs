@@ -2,6 +2,7 @@
 //   node scripts/galaxy4-light.mjs             the rules, a second
 //   node scripts/galaxy4-light.mjs measure     trial fights before (CHARGES=old) and after, half a minute: Light planets against as many of another element, the worlds of Light and Shadow, Light planets with moons [--n=600]
 //   the page and the 3D stage: npm run check -- --only=galaxy4 --part=light
+import { elementLine, noteOf, setLines } from '../src/galaxy4/wording.js';
 import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import * as C from '../src/galaxy4/core.js'; import { KINDS, SETS } from '../src/galaxy4/data.js'; import { LIGHT, LIGHT_WAS, NEW } from '../src/galaxy4/elements.js'; import { WORLDS, byId } from '../src/galaxy4/worlds.js'; import { KEYS } from '../src/galaxy4/words.js';
 const me = fileURLToPath(import.meta.url), arg = (k, d) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, mean = (L) => L.reduce((a, b) => a + b, 0) / Math.max(1, L.length), P = Object.fromEntries(Object.keys(KINDS).map((k) => [k, WORLDS.filter((w) => w.rarity === 'common' && w.kinds.join() === k && !w.rules.length).map((w) => w.id)]));
 const system = (L, more = {}) => C.fresh({ side: 0, thick: 1, year: 50, won: 0, tech: [], call: null, hub: { pop: 8, food: 0 }, rings: L.map((q) => { const [id, o] = [q].flat(); return C.planet(id, { pop: 6, ...o }); }), dirty: true, ...more });
@@ -14,7 +15,7 @@ export function rules() {
   { const s = made(P.light.slice(0, 6)), seen = []; for (let i = 0; i < 4; i++) { C.strike(s, 2, f); seen.push(held(s)); } say(seen.join() === '110111,220222,330333,330333', `six Light: every strike charges all the others, up to three (${seen.join(', ')})`); s.rings[0].dark = 90; s.dirty = true; for (const p of s.rings) p.charge = 0; C.strike(s, 2, f); say(held(s) === '010111', 'six Light: a dark planet gets none'); }
   { const L = [...P.heat.slice(0, 2), 'chiara', ...P.heat.slice(2, 5)], s = made(L); C.strike(s, 2, f); say(held(s) === '020200', `Light with Shadow works without any set: one strike of ${byId.chiara.name} leaves two Charges on each planet beside it (${held(s)})`); }
   { const s = system(P.light.slice(0, 6)); s.once = true; s.dirty = true; C.ready(s); C.strike(s, 2, f); say(held(s) === '010100' && C.pileOf(C.read(s)) === LIGHT_WAS.six, 'the systems Strength is measured on keep the rule they were chosen with'); }
-  { const T = [KINDS.light.line, ...SETS.light, KEYS.charge[2]].join(' '); say(/70% harder/.test(T) && /110% harder/.test(T) && /charge all your other planets/.test(T) && /up to two/.test(T) && /up to three/.test(T) && !/twice|spends it/.test(T), 'the page says all of it'); }
+  { const T = [elementLine('light'), ...setLines('light'), noteOf('charge')[1]].join(' '); say(/70% stronger/.test(T) && /110% stronger/.test(T) && /to all your other planets/.test(T) && /Max Charges: 2/.test(T) && /Max Charges: 3/.test(T) && !/twice|spends it/.test(T), 'the page says all of it'); }
   return out;
 }
 // On the page and on the 3D stage: six Light charge a planet that is not beside the one that struck, and a planet without six is seen with two Charges.

@@ -29,8 +29,6 @@ This file is what carries over from night to night. Each session reads it first 
 | Saturday | The start page, the menu, help and tips, and every written line against the rules |
 | Sunday | A fight on the 3D stage again, and the report after a fight (the flat fight is no longer kept up: Brian, 2027-01-01) |
 
-**Until kickoff 81 has merged (Kelly's wording for the whole page; Brian, 2027-01-01), neither room changes a written line:** every line on the page is being replaced, and a line mended tonight would be mended against words that are going. Note a faulty line under "Bugs found, not fixed" and leave it. The Saturday room looks at the start page, the menu and the help page for everything but their words.
-
 Brian can change the table by saying so. Something from "Waiting for Brian's word" that he has said yes to comes before the night's area.
 
 ## Waiting for Brian's word

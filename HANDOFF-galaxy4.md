@@ -1,5 +1,14 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Kelly's wording for the whole page (kickoff 81, 2027-01-01, no change of rules, number 43)
+In the game. Kelly's proposal with Brian's answers and every line Kelly has not seen: `FOR-REVIEW-kelly-galaxy-4-wording.md` (parts 10 and 11, **waiting for Kelly's yes**). How a line is written from now on: `WORDING-galaxy4.md`.
+- **Where the lines are:** `src/galaxy4/wording.js` for everything that comes in kinds (technologies, sets, notes on words, unique powers, elements, resources, buildings, specializations, rivals); the rest where it is shown. `techLine`, `setLines`, `noteOf`, `uniqueLine`, `buildingLine`, `callName`, `callLine` take the live numbers of a system (`nums()` in `main.js`).
+- **The old texts stay** in `tech.js`, `data.js`, `elements.js` and `words.js`: the documents, the logs, the night and the rules that can be switched back read them. With any old rule switched on (`NOWADAYS` false) the page shows them.
+- **The capital's choice** (`callings`, `pressCall` in `main.js`): two groups, a press picks, a button settles it.
+- **How to play** is `howTo()` in `main.js`, the start page's short form `HOW`.
+- **The check:** `scripts/galaxy4-wording.mjs`; the written lines in `--part=words`, and `watchWords` on every page any part opens, drawn text too. It found "Armour" on the map, which reading the files had missed.
+- **For kickoff 82:** the lines of Ondine and Proserpine are Kelly's and run ahead of the rules until then.
+
 ## 23 more technologies (kickoff 78, 2027-01-01, rules number 41)
 All in the game, 58 technologies. Table with numbers, worth and changes to the draft: `DECISIONS.md`, "The 23 technologies as built"; report: KellyNToast1 `prototypes/2027-01-01-open-galaxy-more-technologies/REPORT.md`.
 - **Patrons and Master Builders** go by kickoff 77's prices (`WORK` in `data.js`): Patrons is paid by `patrons` in `build` and `makeGreat`, Master Builders takes one off `WORK.great` in `workPrice` (all in `game.js`). With `?works=old` Master Builders does nothing.

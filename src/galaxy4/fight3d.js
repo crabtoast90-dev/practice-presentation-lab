@@ -38,7 +38,7 @@ const LUMP = 'cinder', known = (id) => (byId[id] ? id : LUMP), lump = (w) => { c
 export class GameStage extends withElements(withLegends(Stage)) { team(b) { super.team(b); for (const o of this.all) if (!byId[o.id]) { o.id = LUMP; o.globe = lump(o.w); } } make(file, live = false) { return again(file, live ? this.beside : null); } pads(tall) { return F3.pads(tall); } show() { if (!this.mute) super.show(); } } // mute: for the check, which only wants to see some of the pictures
 
 // The line when a planet goes dark: who did it, and how, where the picture alone would point at another planet.
-export const fell = ({ w }, by, how) => (!by ? `${w.name} burns out` : how === 'echo' ? `${by.w.name}’s Echo puts out ${w.name}` : how === 'mirror' ? `${by.w.name} throws the blow back and puts out ${w.name}` : `${by.w.name} puts out ${w.name}`);
+export const fell = ({ w }, by, how) => (!by ? `Burn knocks out ${w.name}` : how === 'echo' ? `${by.w.name}’s Echo knocks out ${w.name}` : how === 'mirror' ? `${by.w.name} reflects the damage and knocks out ${w.name}` : `${by.w.name} knocks out ${w.name}`);
 
 export class Fight3d {
   constructor({ view, fx, test, q }) {

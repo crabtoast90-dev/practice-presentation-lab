@@ -2413,6 +2413,16 @@ In general let's take his changes and apply their approach to new/ changed conte
 
 **Orders:** kickoff 81 is now the wording, `prototypes/2027-01-01-open-galaxy-kellys-wording/` in the studio repository (about 4 hours, $0; the order for the tooltips alone is replaced and was never started); kickoff 82 the four faults, `prototypes/2027-01-01-open-galaxy-four-faults-kelly-found/` (about 1.5 hours, $0). Neither is in the game yet.
 
+### Kelly's wording is in the game (kickoff 81, 2027-01-01)
+Every line of parts 2 to 7 of his file is in, his four layout wishes too; where a rule had changed since (Siege Craft, Chorus, prices of buildings, the Arsenal) the rule won. Number of the rules still 43. Calls made on the way, all *(my call)*:
+- **The older texts stay in the data** and the page reads new ones from one file, so the documents, the records and the rules that can be switched back keep their words, as Brian asked.
+- **Kelly's tips in the advice before a fight are left out** ("More Burn would help."), after Brian's "steer light".
+- **"Choose Monarchy":** a press on one of the six only picks it, the button under them settles it. The future amounts stand there only for years still to come.
+- **Lines drawn on the map and in the fight follow the same words;** the small verse of a trait ("Two worlds, one harvest") and all names stay.
+- **The check looks at whatever the pages show,** not only at the written lines.
+- **Two of Kelly's lines run ahead of the rules** (Ondine, Proserpine): left as he wrote them, kickoff 82 settles both.
+- Found while rewriting and set right, the old lines were untrue: the next building was said to be 15% dearer (16%), and the Food panel said you can give one planet more Food (it is shared evenly).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
