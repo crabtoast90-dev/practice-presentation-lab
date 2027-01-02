@@ -21,7 +21,10 @@ class Track:
         s.ball = {k: PchipInterpolator(t, q['ball'][k]) for k in 'LR'}; s.down = {}
         for k in 'LR':
             s.down[k] = [(t[a], t[b], np.array([x, .022, z])) for l, a, b, x, z in q['P'] if l == k]
-        s.G = CubicSpline(t, q['G']); s.D = CubicSpline(t, q['D']); e0 = R.from_quat(q['st']['sword'][3:]).as_matrix()[:, 0]
+        s.G = CubicSpline(t, q['G']); s.D = CubicSpline(t, q['D'])
+        if (W := H_.get('depth')):          # a side camera cannot tell toward from away: rows of [frame, blade turned away from the camera in degrees, hands moved away in metres, blade tilted in the picture in degrees], found by clear.py
+            f = np.arange(t[0], t[-1] + .01, .5); W = np.array(W, float); on = lambda i: PchipInterpolator(W[:, 0], W[:, i])(np.clip(f, W[0, 0], W[-1, 0])); d = nrm(s.D(f)); x = np.arcsin(np.clip(d[:, 0], -1, 1)) + np.radians(on(1)); h = np.arctan2(d[:, 1], d[:, 2]) + np.radians(on(3)); yz = np.stack([np.sin(h), np.cos(h)], 1); d = np.c_[np.sin(x), yz * np.cos(x)[:, None]]; g = s.G(f); g[:, 0] += on(2); i = (f >= W[0, 0]) & (f <= W[-1, 0]); D_ = np.where(i[:, None], d, s.D(f)); s.D = CubicSpline(f, D_); s.G = CubicSpline(f, g)
+        e0 = R.from_quat(q['st']['sword'][3:]).as_matrix()[:, 0]
         # the edge leads where the blade moves fast, and lies in the plane of the picture in between, as the guard shows in the clips
         f = np.arange(t[0], t[-1] + .01, .5); d = nrm(s.D(f)); v = s.D(f, 1); v = v - d * (v * d).sum(1, keepdims=True); sp = np.linalg.norm(v, axis=1); E = [e0 - d[0] * (e0 @ d[0])]
         for i in range(1, len(f)):
