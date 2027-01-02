@@ -2559,6 +2559,20 @@ All twelve purchases 6,528 Energy. A Great Foundry on the planet of his last gam
 - **For Brian, should he want her to count all of a planet's Prestige:** in 74 systems of whole games with four or more Prestige planets, hers or with her put in, what is added by Monuments and the like alone gives 5 to 9% more Energy and Science. Counting everything, set bonuses and technologies too, more than doubles the system's Energy and Science (about +130% of each), because they multiply her share once as Prestige and again as Energy. Claude's advice: leave it, or count Monuments only.
 - Kelly's wording was not on main yet, so these lines are in today's words; kickoff 81 takes them over.
 
+### The Great Foundry a quarter down, and the building numbers go in (2027-01-01, in the design room)
+Shown the table above, Brian: "lets nerf great foundry by 25% and go with this for now".
+
+**Decided, and ordered as kickoff 83:**
+- Buildings grow dearer by 10% for every 100 Energy of buildings bought at their first price (20% today).
+- Gardens 6 Food (5), Observatory 7 Science (6).
+- Great Gardens 24 Food (20), Great Observatory 28.8 Science (24).
+- Great Foundry 117% (130% today). *(Read as a quarter off the 156% he had just been shown, which is a tenth under today's. My reading, his to correct.)*
+- Unchanged: the first price of 80 Energy, a Great step at five buildings, the plain Foundry at 35%, the three fighting buildings, Master Builders.
+
+**Where that leaves his rule of 15 years** *(Claude; a year's gain against the Energy paid, no bonuses)*: a plain Gardens or Observatory 13 and 11 years as the first building, 19 and 16 as the sixth. A Great Foundry on the planet of his last game (its trait earning 38 a year) 464 Energy after two buildings for 31 a year more, 15 years; 592 after six, 19 years. A Great Gardens or Great Observatory 24 and 20 years at the cheapest and longer after that (table above). So the Great steps of the two with a fixed amount stay outside the rule "for now", by his word. Kickoff 83 counts the real years in whole games, with every bonus, so the next change has them.
+
+**Not answered, and so unchanged:** what a Great step costs, and whether the button to build says in how many years a building pays for itself.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
