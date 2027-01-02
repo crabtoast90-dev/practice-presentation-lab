@@ -82,7 +82,7 @@ def knees(C):
         for c, d, m in zip(C, D, mid): c['knee'] = dict(c['knee'], **{s: m + d * .4})
 
 
-# What happens at the moment of a blow. Today: her whole body slows to a fifth for 0.07 s and jumps back to full speed (Brian: "stuttering"). The three tries:
+# What happens at the moment of a blow. Today: her whole body slows to a fifth for 0.07 s and jumps back to full speed (Brian: "stuttering"). The three tries, of which Brian chose a (2027-01-02, "the clear winner", 4.8 for the combo and the slash): early stops are baked in the chosen way too.
 # a: she never slows, the robot alone answers. b: as a, but sword, arms and a part of her trunk drag through the robot and catch up, hips and legs go on. c: as a, and the robot answers faster and harder.
 DRAG = dict(most=.030, rise=.07, fall=.17, spine=.15, chest=.35)
 def unheld(k, hits, hard, flow=()):
@@ -171,7 +171,6 @@ if __name__ == '__main__':
                 r = turn(b_ * w if up else a_ * soft((t - FL_ - .05) / .4))
             return T, r
         for name, e in H_['play'].items():
-            if ver and name != clip: continue          # early stops come once one of the three is chosen
             if ver: e = dict(e, until=to(e['until']))
             N0 = int(round(e.get('from', 0) * FPS)); N = int(round(e['until'] * FPS)); root = np.array([0, 0, e['root']]); C = [her(i / FPS) for i in range(N + 1)]; B = [its(i / FPS) for i in range(N + 1)]; m = int(round(e['home'] * FPS)); bk = e.get('brake'); brake = lambda i: N / FPS + (bk * (1 - np.exp(-i / FPS / bk)) if bk else i / FPS); C += home(lambda i: her(brake(i)) if brake(i) < k[-1, 0] else tr.controls(k[-1, 1]),        # 'brake': what she was doing runs on for that moment only
                 root, m, e['steps'], e.get('lift', .07), via=e.get('via')); hold = e.get('follow', .35); end = its(N / FPS + hold)
@@ -179,4 +178,4 @@ if __name__ == '__main__':
                 t = i / FPS
                 if e.get('lies'): B.append(its(N / FPS + t))
                 else: u = soft((t - hold * .5) / (m / FPS - hold * .5)); a = its(N / FPS + min(t, hold)); g = np.array([0, .97, a[0][2]]); B.append(rise(a, (g, UPRIGHT), u * .96))
-            info = dict(root=[0, 0, e['root']], clip=clip, hits=[dict(h, t=to(h['t']) if h['kind'] != 'land' else float(brentq(lambda x: robot_at(x) - h['t'], 0, 9)) if ver else h['t']) for h in H_['hits'] if h['t'] <= N / FPS + (.3 if ver else .02)], map=[round(float(F(min(i / FPS, k[-1, 0]))), 3) for i in range(len(C))], stops={} if ver else H_.get('stops', {}), stand=rz, cam=H_['cam']); write((ver + '-' if ver else '') + name, C[N0:], B[N0:], dict(info, start=N0))
+            info = dict(root=[0, 0, e['root']], clip=clip, hits=[dict(h, t=to(h['t']) if h['kind'] != 'land' else float(brentq(lambda x: robot_at(x) - h['t'], 0, 9)) if ver else h['t']) for h in H_['hits'] if h['t'] <= N / FPS + (.3 if ver and name == clip else .02)], map=[round(float(F(min(i / FPS, k[-1, 0]))), 3) for i in range(len(C))], stops={s: round(to(t), 3) for s, t in H_.get('stops', {}).items()}, stand=rz, cam=H_['cam']); write((ver + '-' if ver else '') + name, C[N0:], B[N0:], dict(info, start=N0))
