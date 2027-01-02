@@ -21,14 +21,23 @@ REL = ('spine', 'pelvis'), ('chest', 'spine'), ('neck', 'chest'), ('head', 'neck
 TRUNK = [('pelvis', (0, -.02, -.02), .115), ('chest', (0, .08, -.02), .125), ('head', (0, .08, -.02), .10)]
 
 
+def flat(sh, lay):
+    """Where her arms come to rest, seen from her shoulders, so they travel with her as she slides: out to the sides and a little towards her feet, elbows down, thumbs outward as a limp arm lies."""
+    o = dict(lay, elbow={})
+    for s, k in (('L', 'left'), ('R', 'grip')):
+        d = nrm(np.array(lay['out'][s], float)); wy = max(.06, sh[s][1] - .34); sag = float(np.clip((sh[s][1] + wy) / 2 - .07, .03, .12)); far = np.sqrt(fit.UP_ ** 2 - sag ** 2) + np.sqrt(fit.LO_ ** 2 - sag ** 2)          # as straight as it takes for the elbow to touch the floor
+        h = sh[s] + d * np.sqrt(max(.01, far ** 2 - (sh[s][1] - wy) ** 2)); h[1] = wy; o['elbow'][s] = (sh[s] + h) / 2 - Y * .3; o[k] = h + d * float(np.linalg.norm(fit.FIST)) * .95
+    return o
+
+
 def her_pose(c, t, base, steps, air=0., T=None, lay=None):
     g = lambda n: c[HX[n]]; tr = lambda b: ry(g(b + 'y')) @ rx(g(b + 'x')) @ rz(g(b + 'z')); r0 = base['rot']; r = {'pelvis': tr('pel') @ r0['pelvis']}; pel = (base['pel'] + [g('px'), g('py'), g('pz')]) if T is None else T; p = {'pelvis': pel}
     for b, q in REL: r[b] = r[q] @ ((tr(b) if b[:4] != 'clav' else np.eye(3)) @ (r0[q].T @ r0[b])); p[b] = p[q] + r[q] @ (HR[b] - HR[q])
     ch0 = base['chest']; loc = lambda x: r['chest'] @ (r0['chest'].T @ (x - ch0)) + p['chest']; way = lambda d: r['chest'] @ tr('b') @ (r0['chest'].T @ d); off = r['chest'] @ np.array([g('gx'), g('gy'), g('gz')]); q = dict(base, pel=pel, rot=r, grip=loc(base['grip']) + off, blade=way(base['blade']), edge=way(base['edge']), elbow={s: loc(base['elbow'][s]) + off * .5 for s in 'LR'})
     sh = p['clavL'] + r['clavL'] @ (HR['uarmL'] - HR['clavL']); bar = sh + r['chest'] @ np.array([.16 + g('lx'), -.30 + g('ly'), .20 + g('lz')]); q['free'] = float(np.clip(g('free'), 0, 1)); bd = r['chest'] @ nrm(np.array([-.25, .55, .8]))
     if lay is not None and g('lay') > 1e-3:          # lying: both hands drop to the floor beside her, the sword still in the right one
-        w = float(np.clip(g('lay'), 0, 1)); q['grip'] = q['grip'] * (1 - w) + lay['grip'] * w; q['blade'] = aim_(nrm(q['blade']), nrm(lay['blade']), w); q['edge'] = nrm(q['edge'] * (1 - w) + np.array(lay['edge']) * w); bar = bar * (1 - w) + lay['left'] * w; bd = aim_(bd, nrm(lay['bar']), w); q['elbow'] = {s: q['elbow'][s] * (1 - w) + np.array(lay['elbow'][s]) * w for s in 'LR'}
-    d = bar - sh; l = np.linalg.norm(d); bar = sh + d * min(1, .50 / max(l, 1e-6)); q['bar'] = (bar, bd)
+        lay = flat({s: p['clav' + s] + r['clav' + s] @ (HR['uarm' + s] - HR['clav' + s]) for s in 'LR'}, lay); w = float(np.clip(g('lay'), 0, 1)); q['grip'] = q['grip'] * (1 - w) + lay['grip'] * w; q['blade'] = aim_(nrm(q['blade']), nrm(lay['blade']), w); q['edge'] = nrm(q['edge'] * (1 - w) + np.array(lay['edge']) * w); bar = bar * (1 - w) + lay['left'] * w; bd = aim_(bd, nrm(lay['bar']), w); q['elbow'] = {s: q['elbow'][s] * (1 - w) + np.array(lay['elbow'][s]) * w for s in 'LR'}
+    d = bar - sh; l = np.linalg.norm(d); bar = sh + d * min(1, (.50 + .14 * float(np.clip(g('lay'), 0, 1))) / max(l, 1e-6)); q['bar'] = (bar, bd)
     if q['grip'][1] < .05: q['grip'] = q['grip'] * [1, 0, 1] + Y * .05
     ty = q['grip'][1] + nrm(q['blade'])[1] * 1.1
     if ty < .03: b = nrm(q['blade']); b = b * [1, 0, 1]; b = nrm(b) * np.sqrt(max(0, 1 - ((.03 - q['grip'][1]) / 1.1) ** 2)); b[1] = (.03 - q['grip'][1]) / 1.1; q['blade'] = b
@@ -50,7 +59,8 @@ def her_pose(c, t, base, steps, air=0., T=None, lay=None):
                 if lo >= 0: break
                 side = nrm(np.cross(an - h, Y) + 1e-9); z = R.from_rotvec(side * max(.01, -lo / .8)).as_matrix(); kn, an, bl_ = h + z @ (kn - h), h + z @ (an - h), h + z @ (bl_ - h); mf = z @ mf
             ball[s] = ball[s] * (1 - w) + bl_ * w; foot[s] = mixrot(foot[s], mf, w); kn_[s] = kn + (kn - (h + an) / 2) * 1.; q['knee'][s] = q['knee'][s] * (1 - w) + kn_[s] * w; down[s] *= 1 - w
-    q['ball'], q['foot'], q['down'] = ball, foot, down; q['low'] = min((p[b] + r[b] @ np.array(o))[1] - th for b, o, th in TRUNK); return q
+    q['ball'], q['foot'], q['down'] = ball, foot, down
+    q['low'] = min((p[b] + r[b] @ np.array(o))[1] - th for b, o, th in TRUNK); return q
 
 
 def play_her(n, base, keys, kicks, steps, fall=None, lay=None, limp={}):
@@ -66,6 +76,14 @@ def play_her(n, base, keys, kicks, steps, fall=None, lay=None, limp={}):
             elif v[1] < 0: v[1] = 0.
             s = abs(v[2]); v[2] *= max(0., s - fall.get('slide', 9.) / FPS) / max(s, 1e-6); v[0] *= .8; q = her_pose(C[f], t, base, steps, max(air, .02), T, lay)
         out.append(q)
+    if lay:          # an elbow that would go into the floor is turned out of it, beginning a few pictures early so that it never jumps
+        up = {s: np.zeros(n) for s in 'LR'}; turned = lambda q, u: dict(q, elbow={s: q['elbow'][s] + np.array([.25 * (1 if s == 'L' else -1), .5, -.5]) * u[s] for s in 'LR'})
+        for f, q in enumerate(out):
+            for s in 'LR':
+                while up[s][f] < 1.2 and pose(turned(q, {k: up[k][f] for k in 'LR'}))[0][IX['farm' + s]][1] < .058: up[s][f] += .05
+        k = 7; hill = np.hanning(2 * k + 3)[1:-1]; hill /= hill.sum()
+        for s in 'LR': u = np.pad(up[s], 2 * k, mode='edge'); u = np.array([u[i - k:i + k + 1].max() for i in range(k, len(u) - k)]); up[s] = np.convolve(u, hill, 'valid')
+        out = [turned(q, {s: up[s][f] for s in 'LR'}) for f, q in enumerate(out)]
     return out, land
 
 
@@ -135,7 +153,7 @@ if __name__ == '__main__':
         t, at, way = hit; spec, end, root = react(t, at, way); n = int(round(end * FPS)) + 1
         if root is not None: n = max(n, 100)
         B, _ = play_robot(n, **swing(t)); lay = None
-        if name == 'fall': z = float(base['pel'][2] + spec['fall']['vz'] * .40 - .42); lay = dict(grip=np.array([-.62, .055, z - .30]), blade=[-.62, 0, -.78], edge=[.78, 0, -.62], left=np.array([.60, .05, z - .12]), bar=[.1, .05, 1], elbow=dict(L=np.array([.48, .30, z - .30]), R=np.array([-.48, .40, z - .35])))
+        if name == 'fall': lay = dict(out=dict(L=[.80, 0, .60], R=[-.86, 0, .50]), blade=[-.55, 0, -.83], edge=[.83, 0, -.55], bar=[.60, .05, -.80])
         C, land = play_her(n, base, lay=lay, **spec)
         if root is not None:          # the last quarter of a second settles exactly into the stance
             m = 16; s1 = dict(base, pel=base['pel'] + Zv * root, grip=base['grip'] + Zv * root, **{k: {s: base[k][s] + Zv * root for s in 'LR'} for k in ('elbow', 'knee', 'ball')})

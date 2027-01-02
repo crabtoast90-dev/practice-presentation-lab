@@ -553,5 +553,7 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] Three attacks from one clip: long thrust, level sweep, low diagonal cut.
 - [x] She is hit, in code: light, heavy with a step back, thrown on her back.
 - [x] The robot's reactions in code, old and new on a switch.
-- [ ] Brian's four look scores: moves on the Knight; three moves from one clip; her being hit; the robot's new reactions.
+- [x] Brian's four look scores (2027-01-02): her moves on the Knight 4.7, three moves from one clip 4.6, her being hit and falling 4.4, the robot's new reactions 4.7.
+- [x] The fall, 3.9 "because arm is disfigured on the ground": both arms repaired.
+- [ ] Brian's score for the fall with the arms repaired.
 - [ ] Left out: resting stance, walk and run from code or a library (step 5 of the kickoff, only if time was left).

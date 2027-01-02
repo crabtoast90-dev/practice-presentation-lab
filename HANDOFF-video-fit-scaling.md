@@ -1,6 +1,6 @@
 # Moves for a whole cast: handoff
 
-Page `video-fit-scaling.html` (static, in `public/`). Kickoff 87, in KellyNToast1 `prototypes/2027-01-02-video-fit-scaling/`. Continues `HANDOFF-swordswoman-video-fit.md`. **Waiting for Brian's four look scores.** He picked A ("she never slows"), so nothing here may slow down at a blow.
+Page `video-fit-scaling.html` (static, in `public/`). Kickoff 87, in KellyNToast1 `prototypes/2027-01-02-video-fit-scaling/`. Continues `HANDOFF-swordswoman-video-fit.md`. **Brian's look scores, 2027-01-02: her moves on the Knight 4.7, three moves from one clip 4.6, her being hit and falling 4.4, the robot's new reactions 4.7** ("hit's are more like 4.6, fall is 3.9 because arm is disfigured on the ground"; the arms are repaired since: `flat` and the end of `play_her` in `struck.py`, the new fall not scored yet). He picked A ("she never slows"), so nothing here may slow down at a blow.
 
 Four parts on the page (`src/video-fit-scaling/data.js`, `PARTS`): her moves on the Knight, three moves from one clip, the robot's reactions new and old, she is hit. Page code `main.js`, loading and the Knight's body `figure.js`. **After any change there run `sh tools/video-fit-scaling/page.sh`.**
 
