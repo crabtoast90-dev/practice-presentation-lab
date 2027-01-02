@@ -2439,6 +2439,29 @@ Nothing was decided or changed. Found by Claude, rebuilt on rules number 43, all
 - **Runaway Strength is back:** The Vanth 390,941 in year 74 against 8,330 for the next with all planets lit. Without the Heart 10,513. At the widest 44 times (year 76).
 - **The strongest rival did not press:** The Vanth, strongest from year 44, set out after nobody from 45 to 79. Its win over The Cael in year 87 paid 11,669 (The Cael lost 6,267, The Vanth's wins count 1.86 times).
 
+### An earning building pays for itself within 15 years (2027-01-01, in the design room)
+Brian, with the game logs room's notes on his first game on the new buildings (entry above; Large, Fierce, fifth): "Log and takeaways. We need to returned costs for buildings, especially greater. Let's have a rule that it should never take more than 15 years for an economic building to pay itself back. This probably means reducing the price increases on buildings as you buy them, which I accept" *(Claude: "returned" and "greater" are his dictation for retuned and Great.)*
+
+**Decided:**
+- **The rule:** an earning building never takes more than 15 years to pay for itself.
+- **He accepts** that buildings then grow dearer more slowly as more are bought.
+
+**What it is today** *(Claude, `WORKS` and `WORK` in `data.js`, rules number 43; a year's gain set against the Energy paid, one for one, as the logs room did)*:
+
+| Bought as | Energy | Gardens (+5 Food, Great +20) | Observatory (+6 Science, Great +24) |
+|---|---|---|---|
+| The first building | 80 | 16 years | 13 years |
+| The sixth building | 144 | 29 years | 24 years |
+| A Great step straight after one building, the cheapest there is | 464 | 31 years | 26 years |
+| The first Great step after six buildings | 784 | 52 years | 44 years |
+| The sixth Great step | 2,384 | 159 years | 132 years |
+
+A Great step adds 15 Food or 18 Science to what the plain building gave. In his game: Observatory 13 years, Foundry 7, Great Foundry 13, Great Observatory 34 (42 without Master Builders). A Foundry on a strong planet is inside the rule already; the two with a fixed amount are not.
+
+**Why slower growth alone does not reach it** *(Claude)*: with no growth at all a Great step still costs 400 Energy, five buildings, for 15 Food or 18 Science a year: 27 and 22 years. And Gardens at 80 Energy for 5 Food are 16 years on the first purchase. So the rule needs the Great step's price or what it gives to move as well, or a price that is held to the rule directly.
+
+**Put to him, not decided:** how the rule is kept. Either the price of an earning building is capped at 15 years of what it adds on that planet (the rule as a rule of the game, whatever else is tuned later), or the numbers are set so that it comes out (earning buildings outside the growth, the Great Gardens and Observatory raised or their step made cheaper). No order yet.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
