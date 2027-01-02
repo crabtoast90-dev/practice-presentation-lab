@@ -12,7 +12,7 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 
 **What a late win pays (Brian, 2027-01-01):** "I'm fine with some lead wins paying more than $5,000. The $3,000 to $5,000 was a general estimate. I think it's appropriate that the win amount scales with how much prestige the person you're fighting has, as well as how much they lose." (Dictated: late wins, no dollars.) So a win over 5,000 is no fault by itself: report it beside the loser's Prestige and how many times the loss the winner was paid. He suspects fights may have to pay a little more, because in the game in which they felt right he held the Heart. Later that evening he decided it: the loser loses 5% more of its Prestige "for now", and the Heart loses its step up for sets (`DECISIONS.md`, "The Heart loses its set bonus"). Not in the game yet: with each log, see whether its rules number has them.
 
-**The year 60 measure (Brian, 2027-01-01):** "for the year 60 leader measure, I think we should actually be measuring who has the highest strength at year 60, not the most prestige". So from now on: the strongest system in year 60 should win about half of all games. A system whose planets are dark counts with its last Strength while lit. The entries below up to rules number 45 still name the leader in Prestige; all 15 games by the new measure:
+**The year 60 measure (Brian, 2027-01-01):** "for the year 60 leader measure, I think we should actually be measuring who has the highest strength at year 60, not the most prestige". So from now on: the strongest system in year 60 should win about half of all games. A system whose planets are dark counts with its last Strength while lit. The entries below up to rules number 45 still name the leader in Prestige; all 16 games by the new measure:
 
 | Rules | Game | Strongest in year 60 | Next | Won? |
 |---|---|---|---|---|
@@ -31,8 +31,9 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 | 43 | 01-01 Large 5th | The Vanth 10,563 | 3,275 | no, 2nd |
 | 44 | 01-01 Large 1st | Brian 6,546 | 736 | yes |
 | 45 | 01-01 Standard 2nd | Brian 23,776 | 11,351 | no, 2nd |
+| 47 | 01-02 Standard 3rd | The Ninefold 1,255 | 1,247 | yes |
 
-8 of 15 (53%); by Prestige it was 5 of 15. Logs under rules 1 to 5 hold the older Strength on paper.
+9 of 16 (56%); by Prestige it was 5 of 16. Logs under rules 1 to 5 hold the older Strength on paper.
 
 ## Brian's games against Fierce, won and played (target 40%)
 Only games whose log is filed here. A game played across several numbers of the rules counts under the last.
@@ -50,9 +51,19 @@ Only games whose log is filed here. A game played across several numbers of the 
 | 43 | 0 | 1 | 01-01 Large 5th |
 | 44 | 1 | 1 | 01-01 Large 1st |
 | 45 | 0 | 1 | 01-01 Standard 2nd |
-| **All** | **8** | **14** | **57%**; Standard 2 of 4, Large 6 of 10 |
+| 47 | 0 | 1 | 01-02 Standard 3rd |
+| **All** | **8** | **15** | **53%**; Standard 2 of 5, Large 6 of 10 |
 
-Were 40% true all along, 8 or more wins in 14 would come about one time in seven, so the count does not prove that Fierce is too easy. From rules 39 on buildings, callings and technologies are others; on those he has played three games, one won and two lost.
+Were 40% true all along, 8 or more wins in 15 would come about one time in five, so the count does not prove that Fierce is too easy. From rules 39 on buildings, callings and technologies are others; on those he has played four games, one won and three lost.
+
+## 2027-01-02, Brian, Standard, Fierce, 3rd, rules number 47 (game at 47)
+- **Log:** `open-galaxy-4_BRIAN_2027-01-02_Standard_Fierce_3rd.txt`, on the phone, by Google Drive. Rebuilt on rules 47; all four of his fights with rivals replay to the same winner and length. Ordinary Fierce. The first game with kickoff 84 in it (less Energy, the Heart without sets, five points more from a win).
+- **Standing:** The Ninefold 12,988, The Vanth 11,991, Brian 11,358, The Orrery 10,883, The Cael 7,654. Four systems within 2,105.
+- **What decided it:** two lost fights with The Ninefold (years 60.6 and 83.5), which cost him 1,781 and paid it 2,439; the turn away from Prestige in year 52.
+- **What he said:** went for Proserpine and six Prestige early, "kind of pivoted away when I saw the effect only applied to base Prestige gain"; close with "random low synergy Legendaries"; "Might have won if I committed to Prestige".
+- **Found:** he is right on both. Her share was taken before bonuses; what is ordered as kickoff 86 would about double it. With four Prestige planets kept from year 52 he ends near 13,800, with six near 15,500, if nothing else changes; his Strength would have been about a third lower with four, and two thirds to three quarters lower with six.
+- **Targets:** strongest in year 60 (The Ninefold, by a hair) won; holder of the Heart (The Ninefold) won; strongest over second strongest 16.8 at most (year 90); the largest win paid 1,613, 1.50 times the loss.
+- **Strongest rival pressing:** yes, for the first time as he wants it. The Ninefold was strongest for most of the time from year 27 on; from year 50 it beat The Vanth, Brian, The Orrery and Brian again, and took the Heart between.
 
 ## 2027-01-01, Brian, Standard, Fierce, 2nd (third game of the day), rules number 45 (game at 46)
 - **Log:** `open-galaxy-4_BRIAN_2027-01-01_Standard_Fierce_2nd.txt`, on the phone, by Google Drive. Rebuilt on rules 45 (the commit before 9be89e4); all seven of his fights with rivals replay to the same winner and length. Ordinary Fierce.
@@ -124,12 +135,12 @@ Were 40% true all along, 8 or more wins in 14 would come about one time in seven
 - **What he then weighed and dropped:** +1 count to every set in place of the Heart's whole step. The Heart stays as it is "for now": rules 17 already says plainly what it does, and Gemina has that rule. (`DECISIONS.md`, "The Heart's rule stays as it is".)
 - **Targets:** leader of year 60 won; holder of the Heart won; the strongest stood at most 11.9 times above the second strongest (Brian over The Cael, year 78), 5.5 times at the end: inside the limit of 30.
 
-## What repeats (15 games, rules 2 to 45: a hint, not proof)
-- Whoever took the Heart won 10 of 15, and ended as the strongest system in 14 of 15. The other is Brian on 2026-12-30, whose planets were dark at the end.
-- Whoever was strongest in year 60 won 8 of 15 (table at the top; aim about half): the player 6 of the 8 times it was the player, a rival 2 of 7. Whoever led in Prestige then won 5 of 15.
+## What repeats (16 games, rules 2 to 47: a hint, not proof)
+- Whoever took the Heart won 11 of 16, and ended as the strongest system in 15 of 16. The other is Brian on 2026-12-30, whose planets were dark at the end.
+- Whoever was strongest in year 60 won 9 of 16 (table at the top; aim about half): the player 6 of the 8 times it was the player, a rival 3 of 8. Whoever led in Prestige then won 5 of 16.
 - Seven of the nine wins had no lost fight with a rival (11, 7, 4, 4, 4, 12 and 9 won). The other two are Brian's Prestige wins, of 2026-12-28 and the third Large one of 2026-12-31. In both the system that took the Heart did not come for him afterwards.
 - In the five games of 2026-12-31 a rival came for Brian once (The Ninefold, year 31); he began 26 of the 28 fights, one came about by chance. In four of the five he was the strongest for most or all of the time from year 45, so that was right (Brian, 2027-01-01). The fault is in the third Large one: The Cael, strongest from year 65 to the end, won one fight with a rival in those 25 years (year 87) and never came for him. The same on 2027-01-01: The Vanth, strongest from year 44, went for nobody from 45 to 79.
-- A rival came for the player and won before year 40 in 4 of 15 games (all Brian's), so the early chase of 2027-01-01 is not new; three lost fights by year 51 are.
+- A rival came for the player and won before year 40 in 4 of 16 games (all Brian's), so the early chase of 2027-01-01 is not new; three lost fights by year 51 are.
 - **Strongest and short of fights:** in both later games of 2027-01-01 he was the strongest by far and a Prestige builder nearly won or did win. After the Heart he needed 9 years to his first fight with a rival in one and 7.6 in the other.
-- Brian had won five games in a row against Fierce (rules 15 to 36), after two wins in six before: with the loss and the win of 2027-01-01 8 of 13, and with the second place of that evening 8 of 14; his target is 40% (table at the top).
-- Strongest over second strongest, at its widest: 20.7 (rules 3, year 90), **45.5** (rules 2, year 90, The Ninefold over The Cael), 14.0 (rules 3), 3.5 (rules 3), 5.3 (rules 6), 6.9 (Kelly, rules 7), 5.2 (rules 11), 11.9 (rules 15), 9.7 (rules 18), 12.0 (rules 28), **566** (rules 36, year 86, The Cael over Brian), 26.4 (rules 36, year 70), **44.3** (rules 43, year 76, The Vanth over Brian), **62.6** (rules 44, year 86, Brian over The Orrery). 10.0 (rules 45, year 70). Over 30 four times in 15 games; three times in the 11 since Strength is measured by trial fights.
+- Brian had won five games in a row against Fierce (rules 15 to 36), after two wins in six before: with the loss and the win of 2027-01-01 8 of 13, and with the second place of that evening 8 of 14, and with the third place of 2027-01-02 8 of 15; his target is 40% (table at the top).
+- Strongest over second strongest, at its widest: 20.7 (rules 3, year 90), **45.5** (rules 2, year 90, The Ninefold over The Cael), 14.0 (rules 3), 3.5 (rules 3), 5.3 (rules 6), 6.9 (Kelly, rules 7), 5.2 (rules 11), 11.9 (rules 15), 9.7 (rules 18), 12.0 (rules 28), **566** (rules 36, year 86, The Cael over Brian), 26.4 (rules 36, year 70), **44.3** (rules 43, year 76, The Vanth over Brian), **62.6** (rules 44, year 86, Brian over The Orrery). 10.0 (rules 45, year 70), 16.8 (rules 47, year 90). Over 30 four times in 16 games; three times in the 12 since Strength is measured by trial fights.

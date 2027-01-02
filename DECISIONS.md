@@ -2920,6 +2920,7 @@ All three changes of the order above are in `galaxy-4.html`, on both maps, each 
 - **Fierce is not easier.** All five lose about alike, and a rival's bonus for the difficulty was not cut. The stand-in wins 44% and 39% before, which is no measurable change.
 - **The Heart's holder wins less, and that is the one target that got worse.** It is the Heart's change alone (57 to 41%); the five points bring some of it back.
 - **Attacking early does not pay more.** A win before year 40 pays 135 and 147 Prestige, before 162 and 160, because everybody has less to take; the five points by themselves would have made it 209 and 198. A system that won a fight before year 40 goes on to win 24% of the time, 30% before, where a fifth is even. Fights before year 40: 1.9 and 1.5 a game, now 2.2 and 1.5.
+- **A stand-in that goes looking for fights before year 40 does worse.** On the same 40 Standard maps it wins 30%, the ordinary one 50%; before the change 48% and 45%. So fighting early is not the best way to play.
 - **Energy still piles up at the end, but about a third of what it was.** Between year 80 and 90 the winner lays by about 1,060, before about 3,470: by then all six planets and buildings are bought, so dearer prices would not catch it.
 
 **My opinion** *(Claude; nothing of it is decided)*:
@@ -2927,6 +2928,21 @@ All three changes of the order above are in `galaxy-4.html`, on both maps, each 
 2. **The Heart is next.** It asks for the longest way and five years at its gate, and its holder now wins 46%. I would first let him play it, then give it something of its own rather than sets, for example Prestige for each year it is held, since he lost his third game of that day on Prestige, not on Strength.
 3. **What is left over after year 80** wants something to buy that can be bought again and again, not a higher price for what is bought once.
 4. **If the game feels slow in the middle,** the first numbers to give back are Metropolis and Arcologies: they carry most of the cut in years 40 to 60.
+
+**The years in which a building pays for itself, counted again** (he waited for this before deciding on the Great ones; the same 15 maps on each size as for kickoff 83, numbers of the buildings unchanged):
+
+| Middle building, Standard, Large | Years with rules 46 | Years now | Inside 15 years now |
+|---|---|---|---|
+| Gardens | 11, 11 | 12, 11 | 87%, 96% |
+| Observatory | 8, 8 | 8, 7 | 100%, 99% |
+| Foundry | 10, 8 | 10, 8 | 75%, 90% |
+| Great Gardens | 26, 25 | 28, 24 | 4%, 11% |
+| Great Observatory | 17, 17 | 16, 17 | 37%, 43% |
+| Great Foundry | 18, 16 | 22, 15 | 30%, 49% |
+
+Nearly unchanged: a smaller bonus makes a building add less, and fewer bought before it makes it cheaper. So the question on the Great ones stands as it was, and the set advised in kickoff 83 (dearer by 5%; Great ones 36 Food, 34 Science, 150%) can be decided on. It was not tried on these rules; it would leave more Energy lying.
+
+**The balance run** (144 games a map, all computer players, two sets of 16 maps, `BALANCE-galaxy4.md`): what a resource, planet, technology, calling, building or set is worth has not shifted in a way these games could show. Prestige is still the only resource that goes with winning beyond chance. The Heart's holder wins 53% there, 16 points more than others who stood alike. No building and no calling stands out. Holders of four Light planets in year 60 win 38% on Standard and 26% on Large, four Shadow planets 30% on both, where systems with as many planets win 9 to 17 and 5 to 10 points less. The strongest in year 60 wins 47% and 31%, the leader in Prestige 44% and 59%.
 
 ### The year 60 measure by Strength is in the balance run and the night (2027-01-02, kickoff 84)
 From rules number 47 on, "the strongest in year 60 wins" stands where "leader at year 60 wins" stood, and the leader in Prestige in a second line. Strength as the game measures it, every planet lit and at full Health. **A tie** goes to the system with more Prestige, then to the one that comes first *(my call; it has not come up in any game counted here)*. In the night's file it is a part of its own, "Who is ahead in year 60, and wins", with one line for each night.
@@ -2951,6 +2967,36 @@ Brian, with a phone picture of Proserpine's card (the button "Upgrade its Arsena
 **What is there today** *(Claude, from the code)*: the change is worked out, but shown on the card's second tab and not beside the button; its Strength is left out when the change is small or a trial fight does not bear it out.
 
 **Ordered** *(my call on the way)*: as number 1 in `POLISH-galaxy4.md` for the nightly polish room, which does it before its night's area: the change stands beside the price on the button, for an upgrade and for each building offered, also when he cannot afford it; a fighting building never shows a blank.
+
+### Brian's first game on rules number 47 (Standard, Fierce, third): Proserpine, and the turn away from Prestige (2027-01-02, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2027-01-02_Standard_Fierce_3rd.txt`, phone): "Log, was going for Proserpine 6 Prestige early, kind of pivoted away when I saw the effect only applied to base Prestige gain not bonus, was close to winning with random low synergy Legendaries. Might have won if I committed to Prestige."
+
+Nothing new is decided; what he saw is ordered as kickoff 86. Found by Claude, rebuilt on rules number 47, all four fights with rivals replayed right:
+
+**What Proserpine gave him, Energy and as much Science a year, before raises of their own:**
+
+| Year | Prestige planets | Today | 35% with every bonus, the capital's Prestige not counted |
+|---|---|---|---|
+| 31 | 3 | 11 | 20 |
+| 49 | 4 | 20 | 40 |
+| 60 | 3 | 15 | 26 |
+| 88 | 5 and Proserpine | 24 | 58 |
+
+- So kickoff 86 at 35% would be 1.6 to 2.5 times as much as today, and more the more of the set he has.
+
+**What the turn cost.** In year 52.1 Perenna took the place of Embry and his four Prestige planets were three again. Lumen (82 to 97 Energy, 4.7 years away) and Meloria (11 years) were known, free, and their guards beatable.
+
+| From year 52 on | Prestige a year, year 60 | 76 | 82 | End |
+|---|---|---|---|---|
+| As played | 167 | 244 | 328 | 11,358 |
+| Four Prestige planets kept | 220 | 314 | 422 | about 13,800 |
+| Six: Lumen from year 58, Meloria from 68 | 231 | 385 | 522 | about 15,500 |
+
+- **Read with care:** people, technologies and buildings as he had them, the same fights lost. With more Prestige he loses more in them and The Ninefold (12,988) gets more, which leaves the second row only just ahead and the third clearly. Strength in year 76: 3,381 as played, 2,386 and 1,047 on the other two ways, so more rivals could have come.
+- **The three legendary worlds he took instead** (Perenna, Morrow, Kharon) cost 2,048 Energy; Wonders made each worth 19 to 26 Prestige a year. Kharon (848) was replaced by a common Prestige world after 7.7 years, which raised him from 328 to 405 a year at once.
+- **The two lost fights:** without them he has about 13,100 and The Ninefold about 10,500.
+
+**The first look at kickoff 84 in a game of his** *(one game)*: the winner has 12,988 where the last two Standard and Large games of the day before ended at 18,091 and 41,754; nobody has more than 1,985 Energy left (before: up to 7,806 for him and 6,022 for The Orrery); the widest gap in Strength is 16.8, with a rival holding the Heart.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
@@ -3893,7 +3939,7 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rule as decided in the design room on 2027-01-01 is in `galaxy-4.html`; `?neighbors=old` plays the game before it. No number was changed.
 - **A neighbor is the planet on the very next ring;** an empty ring or a knocked out planet breaks the link. Light's Charges, the 48 worlds that work on neighbors, the Relay, and Shards on the enemy's side.
 - **Left as it was** *(my call, for his word)*: Argent's Chain of Light. "The next planet inward gains 1" goes by order, however far away that planet is, and from the innermost to the outermost. It never asked for a neighbor.
-- **The systems of the Strength ladder keep the old rule** *(my call)*, so they measure as before. The quick estimate was fitted anew; the scale did not move. Right in 89.9% of fights (the bar is 89%, before 90.3%).
+- **The systems of the Strength ladder keep the old rule** *(my call)*, so they measure as before. The quick estimate was fitted anew; the scale did not move. Right in 89.6% of fights on top of kickoff 84 (the bar is 89%, 89.8% without this rule).
 - **Rivals and the stand-in know it by themselves:** they weigh every ring by the game's own rules. No new rule for them.
 - **Wording** *(my calls, for Kelly)*: part 11 of `FOR-REVIEW-kelly-galaxy-4-wording.md`.
 - **Two tests asked for the old Relay rule** and now ask for the new one; a third read "the neighboring planet also attacks" as a line that does not say what the neighbor gets, and now knows it.
