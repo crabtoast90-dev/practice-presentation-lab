@@ -12,7 +12,7 @@ for a, b in (("hold = grip + bl * HOLD[s]; sh =", "hold, bs = held(c, s, grip, b
     assert src.count(a) == 1, a; src = src.replace(a, b)
 fit.held, fit.aim_ = held, aim_; exec(src, fit.__dict__); bake.pose = pose = fit.pose
 # ---- her springs: what is added to her resting stance
-HS = dict(px=(2.2, .8), py=(3., .7), pz=(2.2, .85), pel=(2.6, .7), spine=(3.2, .6), chest=(3.2, .5), neck=(3.8, .5), head=(4., .45), g=(3., .5), b=(2.7, .42), l=(3., .6), free=(4., 1.), hip=(2.6, .65), kn=(2.8, .65), ft=(4., .8), lay=(2.3, .9))
+HS = dict(px=(2.2, .8), py=(3., .7), pz=(2.2, .85), pel=(2.6, .7), spine=(3.2, .6), chest=(3.2, .5), neck=(3.8, .5), head=(4., .45), g=(3., .5), b=(2.7, .42), l=(3., .6), free=(4., 1.), hip=(2.6, .65), kn=(2.8, .65), ft=(4., .8), lay=(3.4, .95))
 HN = ['px', 'py', 'pz'] + [b + a for b in ('pel', 'spine', 'chest', 'neck', 'head') for a in 'xyz'] + ['gx', 'gy', 'gz', 'bx', 'by', 'bz', 'lx', 'ly', 'lz', 'free', 'lay'] + [a + s + k for s in 'LR' for a, ks in (('hip', 'xz'), ('kn', 'x'), ('ft', 'x')) for k in ks]; HX = {n: i for i, n in enumerate(HN)}
 METRE = {'px', 'py', 'pz', 'gx', 'gy', 'gz', 'lx', 'ly', 'lz', 'free', 'lay'}; hk = lambda n: n if n in HS else next(k for k in sorted(HS, key=len, reverse=True) if n.startswith(k))
 HER = (HN, HX, np.array([HS[hk(n)][0] * 2 * np.pi for n in HN]), np.array([HS[hk(n)][1] for n in HN]), np.array([1. if n in METRE else np.pi / 180 for n in HN]))
@@ -25,7 +25,7 @@ def flat(sh, lay):
     """Where her arms come to rest, seen from her shoulders, so they travel with her as she slides: out to the sides and a little towards her feet, elbows down, thumbs outward as a limp arm lies."""
     o = dict(lay, elbow={})
     for s, k in (('L', 'left'), ('R', 'grip')):
-        d = nrm(np.array(lay['out'][s], float)); wy = max(.06, sh[s][1] - .34); sag = float(np.clip((sh[s][1] + wy) / 2 - .07, .03, .12)); far = np.sqrt(fit.UP_ ** 2 - sag ** 2) + np.sqrt(fit.LO_ ** 2 - sag ** 2)          # as straight as it takes for the elbow to touch the floor
+        d = nrm(np.array(lay['out'][s], float)); wy = max(.06, sh[s][1] - .34); sag = lay['sag'][s]; far = np.sqrt(fit.UP_ ** 2 - sag ** 2) + np.sqrt(fit.LO_ ** 2 - sag ** 2)          # as straight as it takes for the elbow to touch the floor, and always the same: once down, an arm keeps its shape
         h = sh[s] + d * np.sqrt(max(.01, far ** 2 - (sh[s][1] - wy) ** 2)); h[1] = wy; o['elbow'][s] = (sh[s] + h) / 2 - Y * .3; o[k] = h + d * float(np.linalg.norm(fit.FIST)) * .95
     return o
 
@@ -139,7 +139,7 @@ def h_heavy(t, at, way):          # folded over the blow and driven back a step:
     kicks = hpush(t, chesty=420, chestz=380, chestx=60, spinez=220, spinex=40, pz=-2.9, px=-.9, py=-.8, pelz=90, neckx=-220, headx=-260, headz=340, heady=-160, gx=-.8, gy=-.7, bx=80, bz=700, by=-300)
     return dict(keys=keys, kicks=kicks, steps=[('R', t + .04, t + .22, -.10, B - .06, -10, .07), ('L', t + .20, t + .42, .03, B + .04, 6, .07), ('R', t + .50, t + .70, 0, B, 0, .05), ('L', t + .72, t + .88, 0, B, 0, .03)]), t + 1.35, B
 def h_fall(t, at, way):          # bent back over her heels, off her feet, flat on her back; the sword arm drops beside her
-    keys = [(t, dict(pz=-.20, py=-.10, chestx=-20, spinex=-12, neckx=-4, headx=-10, chesty=10, pelx=-16, gy=.12, gz=-.04, bx=-30, bz=-20, free=1, lx=.20, ly=.34, lz=.16, hipLx=20, hipRx=6, knLx=24, knRx=34)), (t + .09, dict(pelx=-62, pely=8, spinex=14, chestx=12, neckx=16, headx=14, chesty=0, hipLx=66, hipRx=46, knLx=52, knRx=60, ftLx=20, ftRx=24, hipLz=8, hipRz=12, lay=.3)), (t + .25, dict(pelx=-88)), (t + .32, dict(lay=1, pelx=-88, spinex=0, chestx=0, neckx=6, headx=2, heady=-16, hipLx=18, knLx=34, hipRx=2, knRx=6, hipLz=6, hipRz=16, ftLx=8, ftRx=26))]
+    keys = [(t, dict(pz=-.20, py=-.10, chestx=-20, spinex=-12, neckx=-4, headx=-10, chesty=10, pelx=-16, gy=.12, gz=-.04, bx=-30, bz=-20, free=1, lx=.20, ly=.34, lz=.16, hipLx=20, hipRx=6, knLx=24, knRx=34)), (t + .09, dict(pelx=-62, pely=8, spinex=14, chestx=12, neckx=16, headx=14, chesty=0, hipLx=66, hipRx=46, knLx=52, knRx=60, ftLx=20, ftRx=24, hipLz=8, hipRz=12, lay=.25)), (t + .17, dict(lay=1)), (t + .25, dict(pelx=-88)), (t + .32, dict(lay=1, pelx=-88, spinex=0, chestx=0, neckx=6, headx=2, heady=-16, hipLx=18, knLx=34, hipRx=2, knRx=6, hipLz=6, hipRz=16, ftLx=8, ftRx=26))]
     kicks = hpush(t, late=.02, chestx=-380, spinex=-120, chesty=90, headx=-320, neckx=220, pelx=-170, pz=-1.0, gy=.8, gz=-.3, bx=-260, lx=1., ly=1.6) + hpush(t + .42, late=.02, chestx=110, neckx=150, headx=-220, hipLx=150, hipRx=190, knLx=120)
     return dict(keys=keys, kicks=kicks, steps=[('R', t + .03, t + .13, -.03, -.16, 0, .03)], fall=dict(t=t + .07, vy=.8, vz=-3.3, slide=10., bounce=.24, let=.14), limp={'pel': (t + .06, 1.75, .85), 'hip': (t + .1, 2., .7)}), t + 1.25, None
 KINDS = dict(light=(light, h_light, 'cut', .40), heavy=(heavy, h_heavy, 'cut', .56), fall=(over, h_fall, 'cut', .56))
@@ -153,7 +153,7 @@ if __name__ == '__main__':
         t, at, way = hit; spec, end, root = react(t, at, way); n = int(round(end * FPS)) + 1
         if root is not None: n = max(n, 100)
         B, _ = play_robot(n, **swing(t)); lay = None
-        if name == 'fall': lay = dict(out=dict(L=[.80, 0, .60], R=[-.86, 0, .50]), blade=[-.55, 0, -.83], edge=[.83, 0, -.55], bar=[.60, .05, -.80])
+        if name == 'fall': lay = dict(out=dict(L=[.80, 0, .60], R=[-.86, 0, .50]), blade=[-.55, 0, -.83], edge=[.83, 0, -.55], bar=[.60, .05, -.80], sag=dict(L=.075, R=.035))
         C, land = play_her(n, base, lay=lay, **spec)
         if root is not None:          # the last quarter of a second settles exactly into the stance
             m = 16; s1 = dict(base, pel=base['pel'] + Zv * root, grip=base['grip'] + Zv * root, **{k: {s: base[k][s] + Zv * root for s in 'LR'} for k in ('elbow', 'knee', 'ball')})

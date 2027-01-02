@@ -557,5 +557,5 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] The robot's reactions in code, old and new on a switch.
 - [x] Brian's four look scores (2027-01-02): her moves on the Knight 4.7, three moves from one clip 4.6, her being hit and falling 4.4, the robot's new reactions 4.7.
 - [x] The fall, 3.9 "because arm is disfigured on the ground": both arms repaired.
-- [ ] Brian's score for the fall with the arms repaired.
+- [x] The fall with the arms repaired: 4.3 (Brian). Its last complaint, arms moving after she has fallen, is repaired too; not scored.
 - [ ] Left out: resting stance, walk and run from code or a library (step 5 of the kickoff, only if time was left).
