@@ -2389,6 +2389,30 @@ Brian: "Kelly left a list of tooltip/ text fix suggestions, find and assess thes
 
 **Kickoff 81 is held** until Brian has said what of Kelly's list goes in; one order for the wording then takes its place.
 
+### Kelly's wording goes in, and new text is written the same way (2027-01-01, in the design room)
+**Put to him** *(Claude's reading of Kelly's proposal, entry above)*: the lines are good and shorter; out of date in places; the twelve word swaps are his call, three of them to think twice about (Great to Upgraded, goes dark to knocked out, the callings' new names); Kelly's four questions.
+
+Brian, in full: "Kelly's 4 questions:
+1. Use
+2. We should steer light here
+3. No, strength shown to the player should assume all planets active and full health.
+4. No need to change.
+
+In general let's take his changes and apply their approach to new/ changed content also"
+
+**Decided:**
+- **Kelly's wording goes into the game,** and what is new or has changed since he wrote it (rules number 40) is written by the same approach.
+- **"Knocked out"** is the word for a beaten planet.
+- **The advice before a fight steers lightly.** *(My reading for the order: the one reason that matters most, in a short line, and no tip.)*
+- **Strength as shown assumes all planets active and at full Health.** It does not drop while planets are hurt. No change.
+- **Glacier Plates and Hardened Crust stay as they are.**
+
+*(My readings of "in general", his to correct:)* all twelve swaps go in, Great to Upgraded among them, and the six callings take Kelly's names (Free Market, Agrarian State, Technocracy, Monarchy, Military State, Protectorate); his four layout wishes go in with the words (resource lines on hover; How to play in plain text; the line on Health counting several times over leaves the fight screen; the capital's choice in two groups with a button to confirm). Only what a player reads changes: names in the code, the documents and the night's tables stay.
+
+**Kelly's four faults** go into an order of their own. *(My calls there:)* Ondine's Burn mends the planet with the lowest share of Health, as Water does since 2027-01-01; Proserpine's rule stays and her line says what is true ("35% of their trait's Prestige").
+
+**Orders:** kickoff 81 is now the wording, `prototypes/2027-01-01-open-galaxy-kellys-wording/` in the studio repository (about 4 hours, $0; the order for the tooltips alone is replaced and was never started); kickoff 82 the four faults, `prototypes/2027-01-01-open-galaxy-four-faults-kelly-found/` (about 1.5 hours, $0). Neither is in the game yet.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
