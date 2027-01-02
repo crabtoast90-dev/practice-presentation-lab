@@ -2706,6 +2706,61 @@ Brian pasted the game logs room's summary of the three entries above. Asked thre
 
 *(My calls in the order: one kickoff for all three, each behind its own switch so that a game can be played with and without it; the session rounds the cuts to numbers that read cleanly and names each.)*
 
+### The building numbers are in, and the years counted (2027-01-02, kickoff 83, rules number 46)
+The six numbers ordered above are in the game, on both maps. *(My calls:)* the Great Observatory gives **29 Science**, not 28.8: the page writes whole numbers from ten up, so a tenth cannot be shown there (the design room's fallback). The rivals needed no change: they weigh every building by the price and the gain the rules give at that moment. Kelly's wording came to main just before the merge, so the numbers stand in his lines (a Great building is called Upgraded there).
+
+**How many years a building really takes,** 60 whole games against Fierce before and after on the same maps (30 on each map, Brian's stand-in and four rivals; all five count). Energy paid against what it adds in the year it is bought, with every bonus, all resources one for one; a Great one against the plain one. "Years" is the middle building.
+
+| Earning building | Years, before: Standard, Large | Years, now: Standard, Large | Inside 15 years, before | Inside 15 years, now | One in ten takes longer than, before and now | Bought by your stand-in, now: Standard, Large |
+|---|---|---|---|---|---|---|
+| Gardens | 15, 15 | **11, 11** | 53% | 92% | 20, 14 | 13, 13 |
+| Observatory | 11, 11 | **8, 8** | 78% | 96% | 18, 12 | 12, 10 |
+| Foundry | 12, 12 | **10, 8** | 66% | 85% | 24, 18 | too few, 10 |
+| Great Gardens | 47, 46 | **26, 25** | 0% | 7% | 77, 39 | 29, 32 |
+| Great Observatory | 33, 32 | **17, 17** | 5% | 39% | 55, 28 | 27, 23 |
+| Great Foundry | 20, 22 | **18, 16** | 29% | 42% | 40, 32 | too few, 19 |
+
+By how many buildings the system had bought before (a Great step counts as one):
+
+| Now, Standard / Large | None | 1 to 2 | 3 to 5 | 6 to 8 | 9 or more |
+|---|---|---|---|---|---|
+| Gardens | 11 / 11 | 11 / 11 | 12 / 11 | 14 / 14 | too few |
+| Observatory | 7 / 7 | 7 / 8 | 8 / 8 | 12 / 11 | too few |
+| Foundry | 7 / 7 | 10 / 6 | 9 / 9 | 11 / 11 | 26 / 19 |
+| Great Gardens | - | too few | 19 / 19 | 23 / 22 | 29 / 29 |
+| Great Observatory | - | too few | 12 / 11 | 16 / 15 | 22 / 21 |
+| Great Foundry | - | too few | 14 / 12 | 19 / 15 | 26 / 25 |
+
+| Before, Standard / Large | None | 1 to 2 | 3 to 5 | 6 to 8 | 9 or more |
+|---|---|---|---|---|---|
+| Gardens | 13 / 13 | 14 / 15 | 15 / 17 | 17 / 24 | too few |
+| Observatory | 9 / 9 | 10 / 10 | 11 / 12 | 21 / 23 | too few |
+| Foundry | 9 / 7 | 10 / 9 | 12 / 11 | 18 / 22 | 50 / 22 |
+| Great Gardens | - | too few | 28 / 31 | 35 / 41 | 62 / 57 |
+| Great Observatory | - | too few | 19 / 20 | 29 / 28 | 41 / 40 |
+| Great Foundry | - | 12 / 10 | 17 / 17 | 24 / 24 | 42 / 30 |
+
+Followed year by year, dark years included, it comes out nearly the same. So the plain ones keep the rule, about nine in ten; **the three Great ones do not**, the Great Gardens least.
+
+**What else moved:**
+- **Buildings bought:** a rival made 7.1 Great ones a game instead of 5.7 (Standard) and 6.1 (Large), the stand-in 5.2 and 5.0 instead of 4.7 and 4.3. Plain ones hardly moved, because six planets hold only six.
+- **Which ones:** the players went from the Foundry to Gardens: Great Foundries 4.8 to 3.2 a game (Standard) and 5.3 to 3.9 (Large), Great Gardens 6.5 to 10.8 and 5.0 to 8.9.
+- **What a building is worth:** no earning building or Great form stands out after the change: systems with a Great one won 17 to 21% on Standard and 14 to 17% on Large, where 20% is even. Differences this small are within chance.
+- **Energy does not pile up less late in the game, rather more.** Lying in year 90, the stand-in 2,424 before and 3,773 now (Standard), 2,785 and 4,183 (Large). In year 60 it was less: 787 to 587, 995 to 833. Buildings are cheaper and there are only twelve purchases.
+- **How often Brian would win:** the stand-in won 28 of 60 against Fierce, 30 of 60 before (Standard 15 of 30, was 18; Large 13 of 30, was 12). That is no measurable change, and too few games to tell 47% from his target of 40%. The night plays 1,000 on each map.
+
+**What would bring the Great ones inside,** ten games on each map with computer players only (Standard, Large):
+
+| Set, everything else as now | Great Gardens inside 15 years | Great Observatory | Great Foundry | Energy lying at the end, a rival: Standard, Large |
+|---|---|---|---|---|
+| As now | 11%, 5% | 51%, 46% | 49%, 43% | 5,633, 6,002 |
+| A Great step costs three buildings, not five | 81%, 77% | 100%, 96% | 73%, 74% | 7,630, 9,032 |
+| A Great step costs four; Great ones 36 Food, 36 Science, 135% | 95%, 90% | 96%, 95% | 62%, 63% | 6,039, 7,980 |
+| Dearer by 5% for every 100 Energy; Great ones 42 Food, 42 Science, 150% | 100%, 97% | 99%, 95% | 76%, 73% | 6,717, 10,009 |
+| **Dearer by 5%; Great ones 36 Food, 34 Science, 150%** | 100%, 98% | 89%, 95% | 76%, 87% | 7,417, 11,247 |
+
+**Opinion** *(Claude)*: the last set is the smallest of the four that brings the two flat ones inside. But I would put it in only after kickoff 84, which cuts late Energy by about 30%, and count the years again first. All four leave more Energy lying than today's numbers, and Brian wants less of it: "We need to scale up costs and scale down energy generation as the game goes on". After that cut, a Foundry on an Energy world also adds less, so its years will rise. No set makes "never more than 15" true for the Foundry, because it multiplies its planet: on a weak planet it is always slow. There the button saying "pays for itself in 22 years" would do more than a number. Of what was not to be touched, the price of a Great step (five buildings) is what keeps the Great ones outside.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
