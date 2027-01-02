@@ -2687,13 +2687,13 @@ Brian: "lets try and reduce energy scaling throughout the game by about 30% , wi
 | His Energy a year falls by | Year 11 | Year 20 | Year 30 | Year 50 | Year 80 |
 |---|---|---|---|---|---|
 | Every bonus cut by 30% | 16% | 21% | 25% | 39% | 38% |
-| Every bonus cut by 22% | 12% | 16% | 19% | 30% | 29% |
+| Every bonus cut by 22% | 12% | 15% | 19% | 30% | 29% |
 
 - **The bonuses multiply each other,** so the same cut on each bites harder the later it is. That is the shape he asked for: little early, much late.
 - **The second row is read as his** ("about 30%"): what a year brings is about 30% lower from the middle of the game on. His to correct.
 - **Most of it is not Energy's alone.** People, being at home and the technologies that raise everything (Metropolis, Arcologies, Applied Theory, Long Watch) raise Prestige, Food and Science too. Cut there, all four resources fall; to touch Energy alone they would have to give less for Energy than for the others, and the page would have to say so.
 - **One-time payments are large:** raiders paid him 1,191 in his 60s and 2,846 of the 6,608 he took in in his 70s. They are raised by the Energy set and Energy technologies, but not by people.
-- **Rivals:** with every bonus cut by 30% The Orrery and The Cael, the two richest, lose about half of theirs in year 80, The Vanth a quarter.
+- **Rivals:** with every bonus cut by 22% The Orrery loses 44% of its Energy in year 80, The Cael 39%, The Ninefold 30%, The Vanth 19%; the more a system has stacked, the more it loses.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
