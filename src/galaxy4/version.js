@@ -1,2 +1,2 @@
 // The number of the rules, at the top of every log: a log can be played on from only with the rules it was made with. Written by scripts/galaxy4-version.mjs, never by hand.
-export const VERSION = { rules: 53, date: '2027-01-02', sum: 'd9ca9b475f29' };
+export const VERSION = { rules: 54, date: '2027-01-02', sum: 'f382dffa777f' };

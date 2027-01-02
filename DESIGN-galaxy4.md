@@ -239,7 +239,7 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 
 | Building | What it does | Great |
 |---|---|---|
-| **Foundry** | The trait of this planet earns 35% more | Its trait earns 117% more |
+| **Foundry** | This planet earns 35% more resources | This planet earns 117% more resources |
 | **Gardens** | +6 Food a year | +24 Food a year |
 | **Observatory** | +7 Science a year | +29 Science a year |
 | **Arsenal** | +70% Strike | +200% Strike, and it gives Barrage. If it has Barrage already, every enemy planet takes half as much again |
