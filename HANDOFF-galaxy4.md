@@ -584,6 +584,6 @@ Built on 2026-12-30 as a switch, on trial until 2027-01-02.
 - **Switch:** `NEXT` in `data.js`, `?neighbors=old`, `NEIGHBORS=old` before a script. Proof that this is the game of before: `NEIGHBORS=old node scripts/galaxy4-same.mjs --old=<a worktree of rules number 47>`.
 - **What keeps the old rule whatever the switch says:** the systems of the Strength ladder (`once`), so the scale stays, and the fight look tests (`src/fight-look/rules-then.js`). The fit with the switch off is `FIT_47` in `ladder-before.js`.
 - **Not built on neighbors, left alone:** Ice's Armor on the outermost, Burn moving on, Echoes, Aurelune.
-- **Argent's Chain of Light** (rules number 50): `chainTo` in `core.js`, asked by `strike` and by the 3D stage (`legends.js`): the very next ring inward, from ring 1 round to ring 6, nobody if that ring is empty or its planet knocked out.
+- **Argent's Chain of Light** (rules number 51): `chainTo` in `core.js`, asked by `strike` and by the 3D stage (`legends.js`): the very next ring inward, from ring 1 nobody (Brian, 2027-01-02: "Stop at ring 1"), nobody if that ring is empty or its planet knocked out.
 - **Script:** `scripts/galaxy4-neighbors.mjs` (rules; `logs`, `trials`, `games --keep=file`, `table --keep=a,b`), page and 3D stage `--part=neighbors`. In automatic games `G.fight` is never there to look at, so knocked out planets in fights are counted by playing fights again in `trials`.
 - **The table of the card test** (`src/card-look/measures.json`) was measured anew: its moments show fewer links.
