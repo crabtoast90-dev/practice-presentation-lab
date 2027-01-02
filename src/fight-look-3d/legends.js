@@ -6,6 +6,7 @@
 //   Argent   (chain)    lightning runs from the planet that struck charged to the next one inward
 import { Vector3 as V } from 'three';
 import { B, K } from './draw.js';
+import { chainTo } from '../galaxy4/core.js';
 
 export const LEGEND = {
   crown: { from: .56, wide: [.10, .24], spire: 7, push: .3, c: [.42, .34, 1.5] },          // the part of its lap from which the outermost planet is fed; how wide the beams are, first and last; how high the light on Orpheon stands, in planets; how much wider the shot is
@@ -27,7 +28,7 @@ export const withLegends = (Stage) => class extends Stage {
   act({ i, e }) {
     if (e.burnt) return super.act({ i, e }); const side = this.now.sys[i].side, own = e.hits.filter((h) => h.side === side) /* what a mirror threw back */, me = this.who(i, e.r), I = this.now.info(i), n = this.shots.length; super.act({ i, e: own.length ? { ...e, hits: e.hits.filter((h) => h.side !== side) } : e }); const s = this.shots.length > n ? this.shots.at(-1) : null; if (s && own.length) { s.back = own; if (own.some((h) => h.dead)) this.wait = s; /* the clock waits for what comes back: it can end the fight */ }
     const crown = this.rule(i, 'crown'); if (crown && s && !e.set && me.r === I.on.at(-1)?.r && I.on.length > 1) { s.pow = Math.min(1.2, s.pow + LEGEND.crown.push); s.crown = true; const c = LEGEND.crown.c; this.bit({ kind: K.ring, o: me, w: me.size * 1.3, to: 2.6, life: .5, c: dim(c, 1.5), n: this.toCam(me.pos), p0: .05, p1: .4 }); this.light(me.pos, c, 2.4, .4, me.size * 2.4); this.gather[i] = 0; }
-    if (e.charged && I.rule.chain) { const on = this.all.filter((o) => o.i === i && (!o.p.dark || o === me)).sort((a, b) => a.r - b.r), j = on.indexOf(me), to = on[j - 1] ?? on.at(-1); if (to && to !== me && e.charge.includes(to.r)) this.pass(me, to); }
+    if (e.charged && I.rule.chain) { const on = this.all.filter((o) => o.i === i && (!o.p.dark || o === me)).sort((a, b) => a.r - b.r), to = chainTo(on, { j: on.indexOf(me), r: me.r }); if (to && to !== me && e.charge.includes(to.r)) this.pass(me, to); }
   }
   pass(a, to) {
     const L = LEGEND.chain; if (this.bolts.length > 7) this.bolts.shift(); this.bolts.push({ a, b: to, age: 0, seed: Math.random(), hit: false }); this.moment(.4); const who = this.rule(a.i, 'chain'); if (who) this.tell('chain', who, `${who.w.name} passes the Charge on`); else this.seenLegends.chain = (this.seenLegends.chain ?? 0) + 1; this.bit({ kind: K.flare, o: a, w: a.size * 1.9, life: .3, c: dim(GOLD, 1.1), rot: .4, front: 1 }); this.light(a.pos, GOLD, 1.2, L.life, a.size * 2);

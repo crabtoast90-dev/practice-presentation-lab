@@ -597,6 +597,8 @@ Written by Claude on January 1, 2027, by the rules in part 1. All of them are in
 - On a planet with a Relay and nobody beside it: "No neighboring planet inward to trigger." With an upgraded one: "No neighboring planet to trigger."
 - The tip about the lines between planets: These lines show which planets help each other. Most only help neighboring planets, on the very next ring.
 
+- Argent, Chain of Light (rules number 50): When a planet uses a Charge, the neighboring planet inward gains 1. On her card: A charged strike gives one Charge to the neighboring planet inward.
+
 ### The list of found planets, the end page and the planet library
 
 - "Planets you've found. 12 revealed in this game. Prices are what each costs you now." "Location unknown. Another system left it somewhere you haven't explored."
