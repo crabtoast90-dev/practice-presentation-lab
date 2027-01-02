@@ -542,7 +542,16 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] Brian's look scores: 4.5 for all three moves.
 - [x] The moment of the hit in three new versions beside today's, for all three moves (Brian, 2027-01-02: "Yes, build the three versions side by side"): A she never slows, B the blade drags, C A with a robot hit harder.
 - [x] Brian picks A for all three moves: 4.8 combo, 4.8 slash, 4.6 cuts. Its early stops are baked.
-- [ ] The page opens on A and stops early in A (kickoff 87, which works on the same page).
+- [x] The page opens on A and stops early in A (kickoff 87, which works on the same page).
 - [x] The underhand swing of the two quick cuts driven from legs and hips, beside the one he scored 4.6.
 - [x] Her, her skeleton and all moves as one file for Blender (`art-library/swordswoman/`).
 - [x] Brian's final scores: 4.8 combo (main character quality), 4.7 slash, 4.6 cuts with the new swing (class and enemy quality).
+
+## Moves for a whole cast, from the fitted swordswoman (Brian's kickoff 87, 2027-01-02)
+- [x] The hit: a fifth version, D, beside the others. Brian picked A; the first page now opens on A and can be stopped early in it.
+- [x] Overhead slash, four-hit combo and two quick cuts on the castle's Knight, no new video.
+- [x] Three attacks from one clip: long thrust, level sweep, low diagonal cut.
+- [x] She is hit, in code: light, heavy with a step back, thrown on her back.
+- [x] The robot's reactions in code, old and new on a switch.
+- [ ] Brian's four look scores: moves on the Knight; three moves from one clip; her being hit; the robot's new reactions.
+- [ ] Left out: resting stance, walk and run from code or a library (step 5 of the kickoff, only if time was left).

@@ -37,7 +37,7 @@ function rest() {          // the same resting stance, where the move ended; the
   const m = cur(); if (S.move !== 'stance') S.off += m?.root?.[2] ?? 0; const same = m?.robotHome; if (same) S.rOff = S.off; Object.assign(S, { move: 'stance', t: 0, old: null, swap: same ? -1 : 0, lie: -1, fade: 1 }); document.body.classList.remove('gone'); ui();
 }
 async function choose(part, way) {          // another part or the other way: at rest, and the last move again at once, so the two can be held against each other
-  const again = part === S.part ? S.last : ''; S.want = way; $('status').textContent = got(restOf(way)) ? '' : 'Loading…'; await need(restOf(way)); if (S.want !== way) return; $('status').textContent = ''; if (S.move !== 'stance') rest(); S.swap = -1; S.fade = 1; S.rOff = S.off; S.part = part; S.way = way; S.last = again; build(); fit(); ui(); if (again) await play(again); part.moves.forEach((m) => need(way.file(m.id)).catch(() => {}));
+  const again = part === S.part ? S.last : ''; S.want = way; $('status').textContent = got(restOf(way)) ? '' : 'Loading…'; await need(restOf(way)); if (S.want !== way) return; $('status').textContent = ''; if (S.move !== 'stance') rest(); S.swap = -1; S.fade = 1; S.rOff = S.off; S.part = part; S.way = way; S.last = again; build(); fit(); ui(); if (again) await play(again); part.moves.forEach((m) => Promise.resolve(need(way.file(m.id))).catch(() => {}));
 }
 function step(dt) {
   S.dt = dt; const k = dt * (S.slow ? SLOW : 1); if (!S.paused) S.t += k; const m = cur();

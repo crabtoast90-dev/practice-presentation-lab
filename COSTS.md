@@ -1862,3 +1862,6 @@ date | service | what | credits | running credits
 2027-01-02 | fal | Swordswoman video fit, 1 call: the two quick cuts in 1080p | $1.48 | this test $15.55
 2027-01-02 | fal | Swordswoman video fit, 73 calls: her pose in 73 frames of the cuts | $1.46 | this test $17.01
 2027-01-02 | fal | Swordswoman video fit, 46 calls: the robot's pose in 46 frames of the cuts | $0.92 | this test $17.93
+2027-01-02 | fal | Video fit for a whole cast (kickoff 87), 2 calls: three attacks in one 9-second clip, 480p drafts | $1.19 | this test $1.19
+2027-01-02 | fal | Video fit for a whole cast, 1 call: the better draft in 1080p (approved in advance, up to $2.50) | $2.21 | this test $3.40
+2027-01-02 | fal | Video fit for a whole cast, 99 calls: her pose in the first frame and 98 frames of the clip | $1.98 | this test $5.38
