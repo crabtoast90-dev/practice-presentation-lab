@@ -2820,6 +2820,19 @@ Brian: "for the year 60 leader measure, I think we should actually be measuring 
 ### The year 60 measure by Strength: ordered as an addition to kickoff 84 (2027-01-01, in the design room)
 Brian pasted the game logs room's note of the entry above. Kickoff 84 was already running and measures this aim, so the change goes to it as a block for him to paste *(my call)*: wherever the aim "about half" is measured, the system with the most Strength in year 60 is taken, all planets lit and at full Health, with the leader in Prestige beside it once so that older figures can still be read; the line of the balance run and of the night's file changes the same way and says from which number of the rules on it goes by Strength.
 
+### Neighboring planets: empty rings and knocked-out planets are no longer skipped (2027-01-01, in the design room)
+Brian asked what the lines between his planets on the strip meant, two of them between planets that were not beside each other (a phone picture of year 9: Tarn on the first ring, two free rings, then Halden, Iris and Maren). Told that "neighboring" means the next planet inward and outward whatever lies between, and that Ice puts Armor on the outermost planet wherever it sits, Brian: "Oh, I don't like neighboring skipping empty rings, remove that".
+
+**Decided:** a neighbor is the planet on the very next ring. An empty ring between two planets breaks the link.
+
+Asked two edges, he chose from the answers offered:
+- **A knocked-out planet in a fight:** "Yes, no skipping at all". The planets on either side of it do not become neighbors.
+- **The Relay:** "Relay changes too". It triggers only a planet on the very next ring inward (Upgraded: inward and outward), and no longer reaches across an empty ring or a knocked-out planet. This replaces the design room's call of kickoff 77.
+
+**Unchanged** *(my reading, his to correct)*: what does not go by neighbors. Ice puts Armor on the outermost planet; Burn moves to the next planet when one is knocked out; an Echo bounces on to the planets behind; a world that makes all your planets neighbors still does. The word means the same on the enemy's side: "neighboring enemy planets" are those on the very next rings.
+
+**Ordered as kickoff 85.**
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
