@@ -1,6 +1,6 @@
 // What the tables of worth (galaxy4-worth.mjs) need to know of one game: a short record, written while the game is played or read from a log. It only looks, always at copies, so a game with it is the same game as without.
 // A record: { size, foes, map, kind, win, place: [place of each side], home: [worlds they began with], in: [every world on the map, and those that strong raiders gave up], y: { 30: [[worlds earning Energy, Food, Science, Prestige, then what it earns of each a year] for each side], 60: ... }, takes: [[world, side, year, standing in Strength, standing in Prestige]], end: [[worlds held at the end] for each side], s: { 30: [[set bonus of each element and resource, 0 to 3, then planets held] for each side], 60: ... },
-//   tech: [[technology, side, year, standing in Strength, standing in Prestige, lead: 0 behind the others in technologies, 1 level, 2 ahead, held: which elements it had two or more planets of, one bit each]], call: [[calling, its level at the end, year chosen, the two standings] or null, for each side], works: [[building, 1 if made Great, side, year, the two standings, the world it stands on]], deal: the calling dealt to the first player, only in games set apart for that }
+//   tech: [[technology, side, year, standing in Strength, standing in Prestige, lead: 0 behind the others in technologies, 1 level, 2 ahead, held: which elements it had two or more planets of, one bit each]], call: [[calling, its level at the end, year chosen, the two standings] or null, for each side], works: [[building, 1 if made Great, side, year, the two standings, the world it stands on]], ahead: [the system with the most Strength in year 60, the one with the most Prestige], deal: the calling dealt to the first player, only in games set apart for that }
 import * as C from '../src/galaxy4/core.js'; import { might as measured } from '../src/galaxy4/strength.js'; import { byId } from '../src/galaxy4/worlds.js'; import * as R from '../src/galaxy4/game.js'; import { KINDS } from '../src/galaxy4/data.js';
 export const YEARS = [30, 60], RK = C.RK, ELS = Object.keys(KINDS);
 const stand = (v) => v.map((x) => v.filter((y) => y > x).length); // 0 is first
@@ -11,6 +11,10 @@ export const holds = (s) => RK.map((k) => s.rings.filter((p) => p && byId[p.id].
 export const SETS = [...ELS, ...RK];
 export function levels(s) { const c = C.copy(s); for (const p of c.rings) if (p) p.dark = 0; const I = C.read(c); return [...SETS.map((k) => I.sets[k] ?? 0), s.rings.filter(Boolean).length]; }
 export const snap = (sys) => sys.map((s) => [...holds(s), ...earns(s)]), might = (s) => s.known ?? measured({ ...s, info: null, dirty: true }); // as the rules last measured it, at most two years ago; it only decides who stands above whom
+// Strength as the game measures it (trial fights, every planet at full Health), with every planet lit too: a fight lost the year before is no lack of Strength.
+export const lit = (s) => { const c = C.copy(s); for (const p of c.rings) if (p) p.dark = 0; c.info = null; c.dirty = true; return measured(c); };
+// Who is ahead in year 60 (Brian, 2027-01-01: "who has the highest strength at year 60, not the most prestige"; in the balance run and the night since rules number 47, before that by Prestige alone). The most Strength; at a tie whoever has more Prestige, then the system that comes first. [the strongest, the leader in Prestige]
+export const ahead60 = (strength, prestige) => { const top = (A, B) => A.map((_, i) => i).sort((a, b) => A[b] - A[a] || B[b] - B[a] || a - b)[0]; return [top(strength, prestige), top(prestige, strength)]; };
 export const standing = (strength, prestige) => [stand(strength), stand(prestige)];
 export const places = (final) => { const o = []; final.forEach((x, i) => { o[x.side] = i + 1; }); return o; };
 // Which elements a system has two or more planets of, loose moons counted as the game counts them; one bit for each.
@@ -27,7 +31,7 @@ export function record(G, head) {
   const look = () => { S = standing(G.sys.map(might), G.sys.map((s) => s.score)); };
   look();
   return {
-    step() { for (const e of G.news) if (e.k === 'took') o.takes.push([e.id, e.side, +e.t.toFixed(1), S[0][e.side], S[1][e.side]]); learnt(o, G.sys, G.t, S, had); bought(o, G.sys, G.t, S, sites); const y = Math.floor(G.t + 1e-6); if (y > year) { year = y; look(); if (YEARS.includes(y)) { o.y[y] = snap(G.sys); (o.s ??= {})[y] = G.sys.map(levels); } } },
+    step() { for (const e of G.news) if (e.k === 'took') o.takes.push([e.id, e.side, +e.t.toFixed(1), S[0][e.side], S[1][e.side]]); learnt(o, G.sys, G.t, S, had); bought(o, G.sys, G.t, S, sites); const y = Math.floor(G.t + 1e-6); if (y > year) { year = y; look(); if (YEARS.includes(y)) { o.y[y] = snap(G.sys); (o.s ??= {})[y] = G.sys.map(levels); } if (y === 60) o.ahead = ahead60(G.sys.map(lit), G.sys.map((s) => s.score)); } },
     done() { const f = R.final(G); o.win = f[0].side; o.place = places(f); o.end = G.sys.map((s) => s.rings.filter(Boolean).map((p) => p.id)); o.in.push(...(G.elites ?? []).filter((e) => e.by != null).map((e) => e.world)); /* a world behind strong raiders counts as on the map once they are beaten */ return o; },
   };
 }

@@ -35,11 +35,16 @@ Brian can change the table by saying so. Something from "Waiting for Brian's wor
 
 Numbered, and a number is never used twice. Newest last.
 
-*(nothing yet)*
+1. **The button to upgrade or choose a building does not say what Strength it adds.** *Brian has said yes: see his answers. It comes before the night's area.* From the design room, 2027-01-02. On a planet's card, tab "The planet", the button "Upgrade its Arsenal" shows the price and what he has, and nothing of what it does (his picture: Proserpine, year about 45, price 602, he has 344, Strength 606). The change is worked out already, but it stands on the second tab, and its Strength is left out when it is small or a trial fight does not bear it out. To do:
+   - Beside the price on that button, what the purchase changes: Strength from what it is to what it will be for a fighting building, what it adds a year for an earning one. Also when he cannot afford it yet.
+   - The same on each building offered under "Choose a building".
+   - Never a blank where a fighting building is meant: where no change of Strength can be shown, a short line says so and why *(the design room's call)*.
+   - Kelly's way for every word (`WORDING-galaxy4.md`); the numbers come from the rules, as the second tab's do today; phone held upright first.
+   - Afterwards the card test is measured anew and the part `cards` of the check is run.
 
 ## Brian's answers
 
-*(nothing yet)*
+- **2027-01-02, in the design room, to number 1** (his own note, with a picture of Proserpine's card): "When upgrading a combat building, I can't see how much my strength will increase". Taken as his yes to showing it on the button.
 
 ## Done
 

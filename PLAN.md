@@ -532,3 +532,10 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] The last tick of Burn and blows thrown back by Mirador go to the right planet.
 - [x] A check that holds the planets' Damage against what the enemy lost (`--part=report`).
 - [x] The lines for four and six Prestige end after "more Prestige" (Brian's added note).
+
+## Swordswoman moved by a video fitted onto her (Brian's kickoff 86, 2027-01-02)
+- [x] Page `swordswoman-video-fit.html`: resting stance, robot that reacts, two cameras, quarter speed, clip above and her below, cloth and hair on and off, links to the three earlier pages.
+- [x] Four-hit combo with all four changes: own first frame, half-speed clip, pose read per frame and put right by hand, cloth and hair last. Can be left after each of the first three hits.
+- [ ] Overhead slash: both drafts made, the second chosen; waits for credit on fal.
+- [ ] Two quick cuts: words ready; waits for credit on fal.
+- [ ] Brian's look score for the combo.

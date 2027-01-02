@@ -63,7 +63,7 @@ export function makeReveal({ stage, sound, test, onEnd, onLeave, helps, homeGive
   const plate = (w) => {
     const p = $('#plate'); p.className = w.rarity + ` n${w.traits.length}`; p.style.setProperty('--w', '#3a3d4d'); hue(w.id).then((c) => { if (R?.w === w) p.style.setProperty('--w', c); });
     $('header', p).innerHTML = `<i>${RARITY[w.rarity]} planet</i><h2>${w.name}</h2><p>${res(w)} ${kinds(w)}</p>`;
-    $('.mid', p).innerHTML = `<p class="hm">${homeOf(w, homeGives())}</p>${listed(w).map(([n, , t], k) => `<section class="${t.type}${t.rare ? ' rare' : ''}" style="--i:${k}"><h3>${n}</h3>${traitTag(t)}<div class="what">${traitLine(t)}</div></section>`).join('')}`; p.hidden = false;
+    $('.mid', p).innerHTML = `<p class="hm">${homeOf(w, homeGives(w))}</p>${listed(w).map(([n, , t], k) => `<section class="${t.type}${t.rare ? ' rare' : ''}" style="--i:${k}"><h3>${n}</h3>${traitTag(t)}<div class="what">${traitLine(t)}</div></section>`).join('')}`; p.hidden = false;
   };
   // A trait lands, without a large sign over the picture (Brian): a ribbon saying how rare it is, its name, its number counting up, how that measures against a common trait, and what it does.
   const stamp = (i, big) => {

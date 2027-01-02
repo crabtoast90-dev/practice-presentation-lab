@@ -1,6 +1,6 @@
 // Every world of the fourth open galaxy. Globes, clips and sounds come from the older pages. Here: its climate and its traits.
 // A trait: [name, its story, { type: 'eco', earn: { energy: 4.5 }, ...twist }] or { type: 'war', el: ['heat'], pow: 8, ...twist } or { type: 'one', rule: 'gate' }. rare: 1 marks a rare trait. The order follows the clips.
-// Twists of an economic trait: near [trait, share] (beside such a planet), city [people, share], inner, outer (share, on the innermost or outermost of your planets), age (share for each year since you took it, up to 100%), many [trait, share] (for each other such planet), lend (planets beside it earn this much more), win { food: 6 } (for each fight you win), gift { energy: 18 } (at once).
+// Twists of an economic trait: near [trait, share] (beside such a planet), city [people, share], inner, outer (share, on the innermost or outermost of your planets), age (share for each year since you took it, up to 100%, or up to top), many [trait, share] (for each other such planet), lend (planets beside it earn this much more), win { food: 6 } (for each fight you win), gift { energy: 18 } (at once).
 // Twists of a combat trait: near, city, many; front (share, while outermost), burn, armour, mend (share), quick (share), all (hits every enemy planet), hull (share), lend (planets beside it strike harder), shelter (their walls), rage (up to this share as it gets hurt), pay (Energy for each planet it puts out). Ones that grow during a fight: grow (this much harder with every strike it makes), grudge (for each of your planets that is dark), whirl (turns and strikes this much faster with every second), surge (all your planets turn faster for each one that is dark).
 import { WORLDS as ONE } from '../planets/worlds.js';
 import { WORLDS_2 } from '../planets/worlds-2.js';
@@ -10,7 +10,7 @@ import { HYBRIDS } from '../galaxy/hybrids.js';
 import { HYBRIDS_3 } from './hybrids.js';
 import { HYBRIDS_4 } from './hybrids-4.js';
 import { HYBRIDS_5 } from './hybrids-5.js';
-import { HULL } from './data.js';
+import { HULL, LESS } from './data.js';
 const E = (earn, more = {}) => ({ type: 'eco', earn, ...more }), C = (el, pow, more = {}) => ({ type: 'war', el: el.split(' '), pow, ...more }), U = (rule) => ({ type: 'one', rule }), R = { rare: 1 };
 const W = {
   // Fire
@@ -184,6 +184,9 @@ const OWN = { cordelia: ['vesper-2', 'thalor-2', 'vesper-3'], ondine: ['cinder-1
 // The older common worlds that had no footage: which trait (0 what it earns, 1 how it fights) their one clip shows. File <world>-<that + 1>.
 const ONCE = { io: 1, sahel: 1, amberley: 1, eyeball: 0, rime: 1, cyan: 0, vitrine: 0, thessaly: 0, bracken: 1, hollin: 0, selene: 0, saffron: 0, nacre: 0, tansy: 0, dewlight: 1, maw: 0, lodestar: 0, verdane: 0, jove: 0, mare: 0, titan: 0 }, SHOWN = { common: 1 }; // a common world shows one of its traits, the others all of theirs
 const rank = (t) => (t.type === 'one' ? 4 : t.rare ? 2 : 0) + (t.type === 'war' ? 1 : 0); // the star of the show comes last: what earns, what fights, the rare one, the unique one
+// Place bonuses of worlds that earn Energy, and of those that raise what stands beside them, as LESS in data.js has them: about a fifth to a quarter smaller. top: where years with you stop counting (100% for all others).
+export const THINNER = { sahel: { inner: .35 }, cyan: { outer: .35 }, librane: { outer: .35 }, jove: { many: ['energy', .17] }, corrin: { many: ['energy', .17] }, dawnmere: { many: ['energy', .17] }, cataline: { many: ['energy', .17] }, tarn: { age: .025, top: .8 }, anthra: { near: ['heat', .4] }, vernelle: { near: ['cold', .35] }, thessaly: { lend: .12 }, auric: { lend: .12 }, soffia: { lend: .12 }, thalor: { lend: .12 }, rill: { lend: .08 }, magnolia: { lend: .08 } };
+if (LESS.on) for (const [id, o] of Object.entries(THINNER)) { const t = W[id].find((x) => x[2]?.type === 'eco')[2]; for (const k in o) if (!(k in t) && k !== 'top') throw new Error(`${id} has no ${k}`); Object.assign(t, o); }
 const KIND = { twolight: 'Polar crown world', twolamp: 'Deep swell world', solenne: 'Giant sun world' }; // kind lines of worlds from the older, scored pages, which keep theirs: a kind line names no element or resource that the world lacks (Brian, 2026-12-31)
 const old = Object.fromEntries([...ONE, ...WORLDS_2, ...NEW_WORLDS, ...MORE_WORLDS, ...HYBRIDS, ...HYBRIDS_3, ...HYBRIDS_4, ...HYBRIDS_5].map((w) => [w.id, w])), clips = (w) => OWN[w.id]?.map((snd, i) => ({ src: `${w.id}-${i + 1}`, snd, trait: i })) ?? FILM[w.id]?.map(([src, snd, trait]) => ({ src, snd, trait })) ?? w.clips ?? [];
 const SOON = /[?&]soon\b/.test(globalThis.location?.search ?? '') || !!globalThis.process?.env?.SOON; // also with the worlds that still wait for their films (soon: true in hybrids-5.js; none today)

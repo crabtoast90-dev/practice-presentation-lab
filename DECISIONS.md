@@ -2833,6 +2833,125 @@ Asked two edges, he chose from the answers offered:
 
 **Ordered as kickoff 85.**
 
+### Less late Energy is in, with the Heart and the five points (2027-01-02, kickoff 84, rules number 47)
+All three changes of the order above are in `galaxy-4.html`, on both maps, each with a switch: `?heart=old`, `?stake=old`, `?energy=old`. How they are built: `HANDOFF-galaxy4.md`.
+
+**Every number** *(the sizes are mine, inside his "about 30%" and "less of everything")*:
+
+| What | Before | Now |
+|---|---|---|
+| The Heart: your sets count for more | yes | no |
+| The Heart: a planet at home earns | 50% more | 100% more |
+| The loser of a fight loses, early; the leader at most | 15%; 26% | 20%; 31% |
+| The same from year 60 on | 7.5%; 13% | 10%; 15.5% |
+| Each person | 6% | 5% |
+| Each person with four, six Food planets | 8%, 12% | 6.5%, 9.5% |
+| A planet at home | 50% | 45% |
+| A terraformed planet, in all (with the Heart) | 100% (150%) | 80% (135%) |
+| Two Energy planets | 25% | 20% |
+| Star Collectors | 25% | 20% |
+| Metropolis (earnings and Strike) | 20% | 15% |
+| Arcologies | 12% | 9% |
+| Applied Theory, each technology | 1.5% | 1% |
+| Long Watch, earnings (Strike stays 15%) | 25% | 20% |
+| Shining Capital | 60% | 45% |
+| Thetis, each technology; Nereid, each person | 1.5%; 0.5% | 1.2%; 0.4% |
+| Oriel, Maren, Librane | 40% | 35% |
+| Bastion, Corrin, Dawnmere, Cataline, each other Energy planet | 20% | 17% |
+| Tarn, each year it is yours | 3%, up to 100% | 2.5%, up to 80% |
+| Anthra beside Fire; Vernelle beside Ice | 50%; 40% | 40%; 35% |
+| Halden, Auric, Dandelle, Thalor, Soffia, to the planets beside them | 15% | 12% |
+| Rill, Magnolia, to the planets beside them | 10% | 8% |
+| Raiders carry, Energy | 14, and 0.7 a year | 12, and 0.6 |
+| Raider camps, Energy | 26, and 1.5 a year | 23, and 1.3 |
+| Roaming raiders' extra Energy | 8, and 0.5 a year | 7, and 0.43 |
+| Comets, Energy | 64, and 6 a year | 56, and 5.2 |
+| Salvage | 30, and 2.5 a year | 28, and 2 |
+| Prospectors | 8, and 0.7 a year | 7, and 0.6 |
+
+- **Not all cuts are 22%** *(my calls)*: being at home 10% and the rules about places about 12%, because they carry the first twenty years; the technologies that raise everything 20 to 33%, because they are nearly half of his late Energy. One-time Energy starts 12 to 14% lower; the bonuses on top of it are smaller too, so what arrives falls by about 17% in year 11, 20% in year 20 and 28% late.
+- **Left alone, on purpose** *(my calls)*: what Proserpine takes from others (35%), the Foundry and the other buildings (kickoff 83), what a specialization gives, wrecks, Energy won from a system, what Fierce gives its rivals on top, every price.
+- **Strength:** fitted anew, and the scale has not moved. Right in 89.8% of fights, the bar is 89; all seven of his own.
+
+**His second game of 2027-01-01 played through again, Energy a year:**
+
+| | Year 11 | 20 | 30 | 41 | 50 | 61 | 69 | 80 |
+|---|---|---|---|---|---|---|---|---|
+| Before | 27.0 | 49.7 | 63.2 | 135 | 188 | 158 | 296 | 336 |
+| The Heart alone | | | | | | | +8% | +6% |
+| Less Energy alone | -11% | -15% | -17% | -26% | -30% | -30% | -34% | -32% |
+| **All three** | **-11%** | **-15%** | **-17%** | **-26%** | **-30%** | **-30%** | **-25%** | **-24%** |
+
+- **On target.** Early it stays inside the 12% and 15%; from year 50 it is 30%. Once he holds the Heart its larger "at home" gives a part back: 24%, or 28% held against the Heart's change alone.
+- **What fell with it, all three, years 11, 20, 50, 80:** Food 6, 9, 19, 16%; Science 1, 4, 16, 40%; Prestige 3, 8, 21, 38%. About half of the late loss in Science and Prestige is the Heart no longer lifting sets. His Strength in year 80: 187,814 before, 49,146 now, nearly all of it the Heart.
+- **Rivals in year 80 of that game:** The Orrery -31%, The Cael -27%, The Vanth -22%, The Ninefold -12%. The game logs room's 44, 39, 19 and 30% counted the cut on everything; the real one leaves flat income alone and is milder where it was deepest.
+
+**Whole games against Fierce, his stand-in in the first seat, the same 40 maps on each size, 400 games in all:**
+
+| Both maps, 80 games each | Target | Before | Heart alone | Five points alone | Less Energy alone | All three |
+|---|---|---|---|---|---|---|
+| The stand-in wins | 40% | 39% | 25% | 49% | 44% | **44%** |
+| The strongest in year 60 wins | half | 44% | 31% | 56% | 51% | **51%** |
+| The leader in Prestige in year 60 wins | | 41% | 50% | 40% | 36% | 45% |
+| Who holds the Heart wins | 80% | 57% | 41% | 68% | 51% | **46%** |
+
+(Chance alone moves each of these by about 11 points.)
+
+| Energy a year, the middle one of all systems | Year 10 | 20 | 40 | 60 | 80 |
+|---|---|---|---|---|---|
+| Standard, before and now | 14.7, 13.6 | 23.9, 19.9 | 72, 54 | 135, 100 | 217, 139 |
+| Large, before and now | 15.6, 14.4 | 26.1, 22.8 | 82, 60 | 139, 99 | 244, 163 |
+
+| Standard; Large | Before | Now |
+|---|---|---|
+| Energy a year in year 80, the winner | 324; 398 | 160; 186 |
+| the other rivals | 216; 290 | 152; 181 |
+| Food, Science, Prestige a year in year 80, the winner | 476, 362, 595; 441, 343, 601 | 171, 181, 235; 218, 196, 311 |
+| the other rivals | 256, 204, 197; 279, 246, 214 | 158, 157, 119; 167, 168, 141 |
+| Technologies learned, the winner; a rival 18.4 and 18.7 before, 17.5 and 17.9 now | 19.1; 19.1 | 17.2; 16.7 |
+| Energy unspent in year 90, the winner | 6,738; 7,560 | 2,335; 2,873 |
+| the other rivals | 3,367; 4,852 | 1,551; 2,262 |
+| A legendary world in years of the winner's Energy, years 20, 40, 60, 80 | 12, 8, 7, 4; 17, 7, 5, 4 | 15, 11, 11, 9; 14, 9, 8, 7 |
+| An Upgraded building, the same years | 18, 9, 9, 6; 22, 8, 8, 5 | 21, 12, 12, 10; 19, 10, 10, 9 |
+| Final score, the winner | 26,889; 29,116 | 13,570; 17,298 |
+| the other rivals | 10,587; 12,666 | 6,992; 8,065 |
+
+- **In whole games the cut grows by itself.** With less Energy a system buys later, and so earns less again: the middle system loses 7 to 8% in year 10, 13 to 17% in year 20, 26 to 29% in year 60 and 33 to 36% in year 80. The winners, who had stacked the most, lose about half in year 80, and games end closer.
+- **Fierce is not easier.** All five lose about alike, and a rival's bonus for the difficulty was not cut. The stand-in wins 44% and 39% before, which is no measurable change.
+- **The Heart's holder wins less, and that is the one target that got worse.** It is the Heart's change alone (57 to 41%); the five points bring some of it back.
+- **Attacking early does not pay more.** A win before year 40 pays 135 and 147 Prestige, before 162 and 160, because everybody has less to take; the five points by themselves would have made it 209 and 198. A system that won a fight before year 40 goes on to win 24% of the time, 30% before, where a fifth is even. Fights before year 40: 1.9 and 1.5 a game, now 2.2 and 1.5.
+- **Energy still piles up at the end, but about a third of what it was.** Between year 80 and 90 the winner lays by about 1,060, before about 3,470: by then all six planets and buildings are bought, so dearer prices would not catch it.
+
+**My opinion** *(Claude; nothing of it is decided)*:
+1. **Leave prices alone now.** Everything bought late already costs the winner half again to twice as many years of Energy as before. Raising prices too would hit years 20 to 40, which he likes.
+2. **The Heart is next.** It asks for the longest way and five years at its gate, and its holder now wins 46%. I would first let him play it, then give it something of its own rather than sets, for example Prestige for each year it is held, since he lost his third game of that day on Prestige, not on Strength.
+3. **What is left over after year 80** wants something to buy that can be bought again and again, not a higher price for what is bought once.
+4. **If the game feels slow in the middle,** the first numbers to give back are Metropolis and Arcologies: they carry most of the cut in years 40 to 60.
+
+### The year 60 measure by Strength is in the balance run and the night (2027-01-02, kickoff 84)
+From rules number 47 on, "the strongest in year 60 wins" stands where "leader at year 60 wins" stood, and the leader in Prestige in a second line. Strength as the game measures it, every planet lit and at full Health. **A tie** goes to the system with more Prestige, then to the one that comes first *(my call; it has not come up in any game counted here)*. In the night's file it is a part of its own, "Who is ahead in year 60, and wins", with one line for each night.
+
+### Proserpine counts Prestige with its bonuses, and so do effects like hers (2027-01-02, in the design room)
+Brian, with a phone picture of Proserpine's card in year 30 (the line "each equal to 35% of their Prestige before bonuses", the planet earning +32 Prestige, +4.4 Energy, +4.5 Science): "This should not be "before bonuses", we should count bonuses and nerf if needed. Other similar effects should also count bonuses".
+
+**Decided:**
+- **Proserpine's share is taken of a planet's Prestige as it stands, every bonus counted.** This replaces "its trait's Prestige, Monuments included" of rules number 45.
+- **The share comes down if that makes her too strong.** He named no number.
+- **Other effects of the same kind count bonuses too.**
+
+**Whether what she gives is then raised again.** Asked whether the Energy and Science she gives get the system's Energy and Science bonuses on top, he first chose "Yes, raised again", and then: "Actually I changed my mind, don't raise it again. That risks the optimal Proserpine build being a mix of sets instead of 6 Prestige". So it is exactly the share: a planet that shows +32 Prestige shows that share of 32 as Energy and as Science, whatever Energy and Science bonuses the system has. That is an exception to "You earn more" (2026-12-31), by his word, and the aim behind it is his: her best build is six Prestige.
+
+**Known beforehand** *(kickoff 82, rules number 44)*: counting everything and raising it again more than doubled a whole system's Energy and Science. Counting everything without raising it again has not been measured.
+
+**Ordered as kickoff 86.** *(My calls in it: "nerf if needed" is read as bringing her to about where the other legendary planets stand, the session choosing the share and naming it with two others beside it; which effects are "similar" is read as any effect that takes a share of another amount a planet earns, strikes with or has, the session listing every one, changing the clear ones and leaving doubtful ones for him.)*
+
+### The button to upgrade a building says what Strength it adds (2027-01-02, in the design room)
+Brian, with a phone picture of Proserpine's card (the button "Upgrade its Arsenal", price 602, he has 344): "When upgrading a combat building, I can't see how much my strength will increase".
+
+**What is there today** *(Claude, from the code)*: the change is worked out, but shown on the card's second tab and not beside the button; its Strength is left out when the change is small or a trial fight does not bear it out.
+
+**Ordered** *(my call on the way)*: as number 1 in `POLISH-galaxy4.md` for the nightly polish room, which does it before its night's area: the change stands beside the price on the button, for an upgrade and for each building offered, also when he cannot afford it; a fighting building never shows a blank.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
@@ -3762,7 +3881,15 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 - **Brian, the same day:** "Id like to use this, but I'm very worried about the thinking time", and "I am definitely willing to sacrifice how often they check strength to reduce lag, both around the heart and otherwise". Done: they think as cheaply as today's rivals, on a slowed phone about half, and are still harder (`RIVALS-answers.md`, part 15). What they check less often: *(my calls)*, listed there.
 - **Playable with `galaxy-4.html?rivals=like`** *(my call: an address and a line on the start page, no fourth difficulty)*. Fierce itself has not changed. **For his word, after playing:** whether they become Fierce.
 
-## Neighbors no longer skip anything, in the game (kickoff 85, 2027-01-02, rules number 47)
+### Swordswoman moved by a video fitted onto her (session of 2027-01-02)
+- 2027-01-02, Brian: the four-hit combo first and finished before anything else, then the overhead slash, then the two quick cuts; the enemy is a plain pale-grey training robot, the same in every clip; budget $40.
+- The stop line moves from $16 to $32, the same four fifths *(my call)*.
+- Draft 2 of the combo and draft 2 of the slash go into 1080p *(my calls)*: in both the blow lands in one clear frame.
+- The robot's movement is read from the clip like hers, at $1.58 for the combo, so it answers each blow as it does in the clip *(my call)*.
+- Where the fresh viewers found the clip itself weak, she leaves it on purpose *(my call)*: a deeper knee and a rising, opening body in the second cut, a straight leg that reaches the robot in the kick, a robot that flies back and lands with a bounce.
+- Hits stop the picture for about 0.06 s; the pose after the last stab is shortened; no strike is *(my call)*.
+
+## Neighbors no longer skip anything, in the game (kickoff 85, 2027-01-02, rules number 48)
 Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rule as decided in the design room on 2027-01-01 is in `galaxy-4.html`; `?neighbors=old` plays the game before it. No number was changed.
 - **A neighbor is the planet on the very next ring;** an empty ring or a knocked out planet breaks the link. Light's Charges, the 48 worlds that work on neighbors, the Relay, and Shards on the enemy's side.
 - **Left as it was** *(my call, for his word)*: Argent's Chain of Light. "The next planet inward gains 1" goes by order, however far away that planet is, and from the innermost to the outermost. It never asked for a neighbor.

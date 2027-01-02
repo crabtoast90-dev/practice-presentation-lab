@@ -60,3 +60,6 @@ hero/registry-operation/sound/
 hero/registry-operation/*.npz
 hero/registry-operation/tmp/
 !hero/registry-operation/master-*.npz
+
+# Swordswoman video fit: answers of paid drafts, only good for a day
+hero/swordswoman-video-fit/draft-*.json

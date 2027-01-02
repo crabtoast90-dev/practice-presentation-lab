@@ -1844,3 +1844,13 @@ date | service | what | credits | running credits
 **Open galaxy, Cordelia's three films, 2026-12-31: $1.33 of its own $2, all fal, nine calls.** Five first pictures ($0.41), four takes ($0.92) for three films. No sounds bought.
 
 **Open galaxy, end screen look test, 2026-12-31: $0.** No paid call.
+
+**The swordswoman moved by a video fitted onto her, 2027-01-02: $9.65 of its own $40, all fal, 176 calls.** No call over $2.50 (one of $2.21, approved in advance). fal ran out of credit on the 1080p slash, which was refused and not charged. Every call: `hero/swordswoman-video-fit/calls.jsonl`.
+
+2027-01-02 | fal | Swordswoman video fit, 4 calls: four drafts at 480p for the slash and the cuts, before the change of plan (three lost to a fault of ours, all with the old dummy) | $2.11 | this test $2.11
+2027-01-02 | fal | Swordswoman video fit, 1 call: the pose of the first frame (SAM 3D Body) | $0.02 | this test $2.13
+2027-01-02 | fal | Swordswoman video fit, 2 calls: two drafts of the four-hit combo, Kling 4.5, 480p, 9 s | $1.19 | this test $3.32
+2027-01-02 | fal | Swordswoman video fit, 1 call: the combo in 1080p | $2.21 | this test $5.53
+2027-01-02 | fal | Swordswoman video fit, 87 calls: her pose in 87 frames | $1.74 | this test $7.27
+2027-01-02 | fal | Swordswoman video fit, 79 calls: the robot's pose in 79 frames | $1.58 | this test $8.85
+2027-01-02 | fal | Swordswoman video fit, 2 calls: two drafts of the overhead slash with the robot, 480p, 6 s | $0.79 | this test $9.65
