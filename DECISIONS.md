@@ -2761,6 +2761,8 @@ Followed year by year, dark years included, it comes out nearly the same. So the
 
 **Opinion** *(Claude)*: the last set is the smallest of the four that brings the two flat ones inside. But I would put it in only after kickoff 84, which cuts late Energy by about 30%, and count the years again first. All four leave more Energy lying than today's numbers, and Brian wants less of it: "We need to scale up costs and scale down energy generation as the game goes on". After that cut, a Foundry on an Energy world also adds less, so its years will rise. No set makes "never more than 15" true for the Foundry, because it multiplies its planet: on a weak planet it is always slow. There the button saying "pays for itself in 22 years" would do more than a number. Of what was not to be touched, the price of a Great step (five buildings) is what keeps the Great ones outside.
 
+**Brian, 2027-01-02: "Wait for kickoff 84."** The Great earning buildings stay as they are until kickoff 84 is in. Then the years are counted again (`node scripts/galaxy4-works.mjs --games --kind=brian --n=15 --state=new`, and the sets above) and he decides with the new table.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
