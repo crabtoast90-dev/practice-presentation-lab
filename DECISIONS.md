@@ -3028,7 +3028,7 @@ In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is
 
 **Why 20%** *(mine)*: with four Prestige planets she gives about what she gave before, with two less, with six more. That is the shape Brian asked for, without making her stronger for everybody who finds her. In whole games she then sits where the other legendary planets sit (below). 15% takes from her even with six; 25% gives more than before from four on and about half again as much with six; 35% about doubles her with six.
 
-@@HAND@@
+**In whole games:** still being counted this morning; the table follows.
 
 **In his own game of today** (third place, rebuilt from the log), her part a year, Energy and Science: year 30 with three Prestige planets 13.2 and 13.7 before, 11.6 each now; year 50 with four 23.9 and 24.9, now 23.0 each; year 88 with five 28.7 and 29.9, now 33.3 each.
 
@@ -3048,7 +3048,7 @@ In `galaxy-4.html`, on both maps; `?shares=old` plays the rule before. How it is
 
 Before, a pair of another resource beside four Prestige brought 5 to 19% more Energy and Science than six Prestige did. Now the two are within 5% of each other, and six Prestige earns 55 to 75% more Prestige on top.
 
-@@BUILDS@@
+**In who wins:** still being counted this morning; the table follows.
 
 **Every effect that takes a share of another amount** *(the reading of it is mine: a share of something that is there, not "+15% Strike", which is a bonus)*:
 
