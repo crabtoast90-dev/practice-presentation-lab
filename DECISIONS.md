@@ -2492,6 +2492,27 @@ A Great step adds 15 Food or 18 Science to what the plain building gave. In his 
 
 **Put to him, not decided:** how the rule is kept. Either the price of an earning building is capped at 15 years of what it adds on that planet (the rule as a rule of the game, whatever else is tuned later), or the numbers are set so that it comes out (earning buildings outside the growth, the Great Gardens and Observatory raised or their step made cheaper). No order yet.
 
+### The 15 years are kept by retuning the numbers; a first what-if (2027-01-01, in the design room)
+Asked whether the rule is kept by a cap on the price or by retuned numbers, Brian: "Lets retune the numbers, don't implement yet, but what would it look like if we cut building price scaling by 40% and buffed outputs by 30%?"
+
+**Decided:** the numbers are retuned; no cap. **Nothing is ordered yet.**
+
+**His what-if, worked out** *(Claude; "price scaling" read as the share by which buildings grow dearer, 20% to 12% for every 100 Energy of buildings bought; outputs of the three earning buildings up 30%: Gardens 6.5 Food and 26 Great, Observatory 7.8 Science and 31.2 Great, Foundry 45.5% and 169% Great; a year's gain against the Energy paid, no bonuses)*:
+
+| Bought as | Energy today | With the what-if | Gardens, years: today, what-if | Observatory, years: today, what-if |
+|---|---|---|---|---|
+| The first building | 80 | 80 | 16, 12 | 13, 10 |
+| The third building | 106 | 95 | 21, 15 | 18, 12 |
+| The sixth building | 144 | 118 | 29, 18 | 24, 15 |
+| A Great step straight after one building | 464 | 438 | 31, 22 | 26, 19 |
+| A Great step after three buildings | 592 | 515 | 39, 26 | 33, 22 |
+| The first Great step after six buildings | 784 | 630 | 52, 32 | 44, 27 |
+| The sixth Great step | 2,384 | 1,590 | 159, 82 | 132, 68 |
+
+Six buildings cost 595 Energy together (672 today), all twelve purchases 7,255 (10,176).
+
+**What it shows:** plain buildings come inside 15 years for the first three (Observatory for all six). No Great step does: the cheapest is 22 and 19 years, because the step costs five buildings and adds three buildings' worth. With the what-if and a Great step at three times a building, not five, the cheapest Great step is 13 and 11 years and the first after six buildings 19 and 16.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
