@@ -2580,6 +2580,34 @@ Shown the table above, Brian: "lets nerf great foundry by 25% and go with this f
 
 **Not answered, and so unchanged:** what a Great step costs, and whether the button to build says in how many years a building pays for itself.
 
+### Brian's second game of 2027-01-01 (Large, Fierce, first): far the strongest, and nearly beaten on Prestige (in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2027-01-01_Large_Fierce_1st.txt`, phone): "Another game, this one I was far far ahead in strength the whole time, yet almost lost to Prestige generation on opponents. Takeaways:
+
+1. I think Energy and Prestige are scaling too quickly, I ran out of things to spend my energy on despite having 5 Legendaries and 6 Great buildings, which is almost the most extreme case possible for spending. I did not have a heavy Energy build either. We need to scale up costs and scale down energy generation as the game goes on, without affecting early game much which is in a good spot. Prestige I think is scaling just a bit too well, I've had a few games recently where I had to beat the Prestige generator multiple times to secure the win, I think beating them twice in late game should suffice the vast majority of the time.
+2. The heart: somewhat conflicting points here but I think we should nerf it (lets just remove the +1 of every set bonus part and have the legendary just be the at home at every location plus increased to 100% bonus as the legendary unique), and I also think it was a mistake for me to take this game. As noted I was way ahead and almost lost to Prestige generation, I didn't actually need to take the heart to secure my dominance here (though it gave me an absurd power booster which is why I want to nerf it), I would have been better off going for fights sooner and keeping my opponents suppressed. I came very close to losing here."
+
+These are his words for the design room; this room changed nothing in the game. Found by Claude, rebuilt on rules number 44, all nine fights with rivals replayed right:
+- **Energy by decade, taken in and spent:** years 20 to 30 819 and 656; 30 to 40 2,054 and 1,983; 40 to 50 2,187 and 1,210; 50 to 60 3,658 and 4,541; 60 to 70 4,411 and 3,339; 70 to 80 6,608 and 4,631; 80 to 90 4,077 and 0. Nothing bought after year 75.3; 7,806 left.
+- **Why it grows:** in year 84.5 Eldrane's trait of 6.5 made 88 a year: at home, 23 people, six Energy, Star Collectors, Metropolis, Arcologies, Applied Theory and Long Watch each multiply the others. He held four Energy planets; the Heart's step made them count as six.
+- **Costs fall as well:** the same step took 22 to 25% off all his prices the moment he had the Heart (legendary world 848 to 659, building 502 to 376), by the share that six Energy planets take off.
+- **Prestige of rivals:** year 50 The Ninefold 285 and The Orrery 242 a year, year 79.6 843 and 770, year 89.8 The Orrery 924. A lost fight costs the loser about 13% late in the game: The Ninefold lost 2,206 in year 75.2, The Orrery 2,489 in 82.7, each about 2.6 to 3.2 years of its own earnings.
+- **The Orrery's last rise was a third fights:** wins over other rivals paid it 15,507 in all, 13,092 of that after year 87, at the limit of three times what the loser loses.
+- **His change to the Heart, tried on a copy** (sets no longer a step up; at home 100% and not 50%, for all his planets as today):
+
+| Year | | Heart today | His change | No Heart (Eyeball kept) |
+|---|---|---|---|---|
+| 67.4 | Strength | 35,166 | 12,553 | 9,542 |
+| 79.6 | Strength | 151,721 | 52,395 | 34,976 |
+| 84.5 | Strength | 164,518 | 66,190 | 40,116 |
+| 84.5 | Energy a year | 346 | 365 | 212 |
+| 84.5 | Prestige a year | 215 | 170 | 75 |
+| | What his six wins after it pay | 31,118 | 24,311 | 19,450 |
+
+  With his change he still wins all six fights. Strongest over second strongest would be about 18 in years 80 and 84.5 instead of 45 to 51. Being at home raises earnings alone, so the 100% gives back the Energy that the lost step takes (without it 291 a year).
+- **Was the Heart a mistake?** The same six wins without it pay 11,668 less, and he won by 1,455; so without the Heart he needed more fights, not the same ones. He fought no rival from year 52.0 to 75.2. Replays from this game with an automatic player in his seat (20 for each; simple, and weaker than he is: 4 wins in 20 where he won): straight to fights from year 52 or 59.5, 0 wins of 40; for the Heart first and then fights, 4 of 20; the same with his change to the Heart, 1 of 20. In 16 replays without him at the Heart a rival took it in 11, nearly always The Orrery, and then won.
+- **Not seen by this log:** whether two late wins suffice most of the time; that takes the night's games with a player who picks his fights.
+- **A purchase lost:** in year 66.3 he made the Observatory that came over to Cynosure Great for 1,633 Energy and took it down at once. It also counts towards the price of everything built after it.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
