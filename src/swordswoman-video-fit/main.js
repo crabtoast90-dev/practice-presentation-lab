@@ -3,6 +3,7 @@ import * as T from 'three';
 import { DIR, MOVES, HITS, BLEND, FADE, SLOW, TRAIL, CAMS } from './data.js';
 import { loadFigure, loadMove, sample, blend } from './figure.js';
 import { makeView } from './view.js';
+const FOUR = HITS.filter((h) => h.id !== 'c');          // side by side: C differs from A only in the robot
 const $ = (i) => document.getElementById(i), Q = new URLSearchParams(location.search), TEST = Q.has('test'), canvas = $('stage'), video = $('clip');
 const S = { move: 'stance', t: 0, off: 0, rOff: 0, old: null, stop: 0, slow: false, loose: !Q.has('stiff'), cam: Q.get('cam') === 'close' ? 'close' : 'high', compare: '', fade: 1, swap: -1, paused: false, mid: 0, v: '', all: false, last: 'combo' }; let fig, view, M = {}; const V = {}; const A = {}, Bf = {}, C0 = {};
 const need = async (id) => M[id] ??= await loadMove(id), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -15,12 +16,12 @@ function hitsOf(m) {          // where each blow lands: on the blade (or her boo
 const cur = (v = S.v) => (v && V[v]?.[S.move]) || M[S.move];          // the move as the chosen version of the hit plays it
 const version = async (v) => { if (v && !V[v]) { const L = await Promise.all(MOVES.map((m) => loadMove(`${v}-${m.id}`))); V[v] = Object.fromEntries(L.map((m, i) => [MOVES[i].id, m])); } };
 async function pick(v) {          // another version: the same move again at once, so the two can be held against each other
-  S.want = v; $('status').textContent = 'Loading…'; await Promise.all((v === 'all' ? HITS.map((h) => h.id) : [v]).map(version)); if (S.want !== v) return; $('status').textContent = ''; if (S.move !== 'stance') rest(); S.all = v === 'all'; S.v = S.all ? '' : v; S.compare = ''; fit(); await play(S.last);
+  S.want = v; $('status').textContent = 'Loading…'; await Promise.all((v === 'all' ? FOUR.map((h) => h.id) : [v]).map(version)); if (S.want !== v) return; $('status').textContent = ''; if (S.move !== 'stance') rest(); S.all = v === 'all'; S.v = S.all ? '' : v; S.compare = ''; fit(); await play(S.last);
 }
 const clone = (s) => ({ a: s.a.slice(), c: s.c.slice() });
 
 function moment() {
-  if (!S.all) return paint(S.v); const b = view.r.getSize(new T.Vector2()), w = b.x / 2, h = b.y / 2; HITS.forEach((v, i) => paint(v.id, [i % 2 * w, i < 2 ? h : 0, w - 1, h - 1]));
+  if (!S.all) return paint(S.v); const b = view.r.getSize(new T.Vector2()), w = b.x / 2, h = b.y / 2; FOUR.forEach((v, i) => paint(v.id, [i % 2 * w, i < 2 ? h : 0, w - 1, h - 1]));
 }
 function paint(v, part) {
   const m = cur(v), s = sample(m, S.move === 'stance' ? S.t % m.time : S.t, A); let o = S.off;
@@ -56,7 +57,7 @@ function compare(id) { if (S.v || S.all) { if (S.move !== 'stance') rest(); S.v 
 try {
   const [f] = await Promise.all([loadFigure(), need('stance')]); fig = f; view = makeView(canvas, fig); fit(); addEventListener('resize', () => { fit(); moment(); });
   const box = $('moves'); for (const m of MOVES) { const b = document.createElement('button'); b.dataset.move = m.id; b.textContent = m.name; b.onclick = () => play(m.id); box.append(b); const c = document.createElement('button'); c.dataset.compare = m.id; c.textContent = m.name; c.onclick = () => compare(m.id); $('compares').append(c); }
-  for (const h of [...HITS, { id: 'all', name: 'All four' }]) { const b = document.createElement('button'); b.dataset.hit = h.id; b.textContent = h.name; b.onclick = () => pick(h.id).catch((e) => { $('status').textContent = 'Something did not load: ' + e.message; }); $('hits').append(b); if (h.id !== 'all') { const l = document.createElement('i'); l.textContent = h.name; $('names').append(l); } }
+  for (const h of [...HITS, { id: 'all', name: 'Four at once' }]) { const b = document.createElement('button'); b.dataset.hit = h.id; b.textContent = h.name; b.onclick = () => pick(h.id).catch((e) => { $('status').textContent = 'Something did not load: ' + e.message; }); $('hits').append(b); if (FOUR.includes(h)) { const l = document.createElement('i'); l.textContent = h.name; $('names').append(l); } }
   document.querySelectorAll('[data-cam]').forEach((b) => b.onclick = () => { S.cam = b.dataset.cam; S.compare = ''; video.pause(); ui(); fit(); moment(); }); $('slow').onclick = () => { S.slow = !S.slow; video.playbackRate = S.slow ? SLOW : 1; ui(); }; $('loose').onclick = () => { S.loose = !S.loose; ui(); moment(); }; $('stop').onclick = stopSoon;
   $('seek').oninput = async () => { const id = S.move === 'stance' ? MOVES[0].id : S.move; await need(id); S.old = null; S.move = id; S.paused = true; S.rOff = S.off; S.fade = 1; S.swap = -1; S.t = $('seek').value * cur().time; if (S.compare) { video.pause(); video.currentTime = S.t; } ui(); moment(); }; $('seek').onchange = () => { S.paused = false; $('seek').blur(); if (S.compare) video.play().catch(() => {}); };
   addEventListener('keydown', (e) => { const n = '123'.indexOf(e.key); if (n >= 0 && MOVES[n]) play(MOVES[n].id); if (e.key === ' ' && S.move !== 'stance') { S.paused = !S.paused; S.paused ? video.pause() : S.compare && video.play(); e.preventDefault(); } });
