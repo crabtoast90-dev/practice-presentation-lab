@@ -1,5 +1,5 @@
 // Small pictures and wording shared by the page of the fourth open galaxy. Every number is shown with its name or its sign, and every sign means one thing.
-import { ARMOUR, BURN, CHARGE, EARN, ECHO, HOME, KINDS, MEND, ONES, POP, RES, RINGS, ZONES, SAME } from './data.js';
+import { ARMOUR, BURN, CHARGE, EARN, ECHO, HOME, KINDS, MEND, NEXT, ONES, POP, RES, RINGS, ZONES, SAME } from './data.js';
 import { FIRE, HITS, ICE, LIGHT, NEW, SHADOW, WATER } from './elements.js';
 import { NOTES, noteOf, NOWADAYS, powerTold, uniqueLine } from './wording.js';
 export const ICONS = {
@@ -44,7 +44,7 @@ export const KEYS = {
   rage: ['Rage', 'rage', 'The more it is hurt, the harder it strikes: up to this much, just before it goes dark.'],
   health: ['Health', 'wall', 'How much a planet can take before it goes dark. In a fight, Armour is used up first. Late in the game strikes outgrow Health, so in a fight the Health on both sides counts several times over; the fight tells you how many. It comes back by itself between fights.'],
   strength: ['Strength', 'might', 'Your whole system in a fight, as one number: how strong an opponent it can just beat, found by trial fights at full Health. Between two systems of about the same Strength either may win; the forecast on a card plays the very fight.'],
-  beside: ['Beside', null, 'The next planet inward and the next one outward. Free rings in between do not matter.'],
+  beside: ['Beside', null, NEXT.on ? 'The planets on the very next ring inward and outward. A free ring or a planet that is knocked out breaks the link.' : 'The next planet inward and the next one outward. Free rings in between do not matter.'],
   home: ['At home', null, `On a ring of its own climate, hot, mild or cold, the trait of a planet earns ${Math.round(HOME * 100)}% more. Terraforming adds to that.`],
 };
 // v: the amount that stands beside the word, for a note that names it. N: what the system has now (numbersOf in works.js).

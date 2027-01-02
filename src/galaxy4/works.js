@@ -1,6 +1,6 @@
 // What a building does for one planet, in one line, worked out by the rules themselves: the same system is read with and without it (Brian, 2026-12-31, of the Bastion: "It says increases health by 3 times, but when I actually buy it, it only increases health by less than 100%. Let's fix the tooltip."). A share is only ever told without a planet (buildLine in data.js, for the help page and the documents), and there it says of what. scripts/galaxy4-lines.mjs holds both against the rules.
 import { ADDS, BARRAGE, buildLine, HOME, ONLY, RES, SAME, worksOf } from './data.js';
-import { chargeOf, echoOf, everyOf, fastOf, mendOf, passOf, pileOf, pushOf, reachOf, read, shatterOf } from './core.js';
+import { beside as nextTo, chargeOf, echoOf, everyOf, fastOf, mendOf, passOf, pileOf, pushOf, reachOf, read, shatterOf } from './core.js';
 import { fmt, list, pc } from './words.js';
 import { byId } from './worlds.js';
 
@@ -21,7 +21,7 @@ export function workLine(sys, r, b, how) {
   const { a, z, big, near, others } = worksNow(sys, r, b, how), more = how === 'great' ? ' more' : '', grown = (v, w, name, f = fmt) => (how === 'has' ? `${f(w - v)} of its ${f(w)} ${name} come from it` : `+${f(w - v)}${more} ${name} (${f(v)}\u00a0→\u00a0${f(w)})`);
   if (b === 'bastion') return grown(Math.round(a.wall), Math.round(z.wall), 'Health', full) + (big && !SAME.on ? walls(others) : '');
   if (b === 'arsenal') return grown(a.strike, z.strike, 'Strike', full) + (!big ? '' : !SAME.on ? ', and it hits every enemy planet' : z.twice ? `. Each enemy planet takes ${pc(BARRAGE.twice - 1)} more damage` : ', and it gains Barrage');
-  if (b === 'relay' && SAME.on) { if (sys.rings[r].dark) return 'Does nothing while its planet is knocked out'; const on = read(sys).on, j = z.j, L = [on[j - 1], big && on[j + 1]].filter(Boolean).map((x) => x.w.name), v = pc(worksOf('relay', z.w)[+big]); return L.length ? `When this planet attacks, ${list(L)} also ${L.length > 1 ? 'attack' : 'attacks'}, at ${v} strength. ${ONLY}` : `No neighboring planet ${big ? '' : 'further in '}to attack with it`; }
+  if (b === 'relay' && SAME.on) { if (sys.rings[r].dark) return 'Does nothing while its planet is knocked out'; const on = read(sys).on, L = [nextTo(on, z, -1), big && nextTo(on, z, 1)].filter(Boolean).map((x) => x.w.name), v = pc(worksOf('relay', z.w)[+big]); return L.length ? `When this planet attacks, ${list(L)} also ${L.length > 1 ? 'attack' : 'attacks'}, at ${v} strength. ${ONLY}` : `No neighboring planet ${big ? '' : 'inward '}to attack with it`; }
   if (b === 'relay') { if (sys.rings[r].dark) return 'Nobody lends it Strike while it is dark'; const l = big ? 'all your other planets' : list(near.map((x) => x.w.name)); return z.strike - a.strike < .05 && !near.length ? 'No planet is beside it to lend it Strike' : `${grown(a.strike, z.strike, 'Strike', full)}, lent by ${sys.side ? l.replace('your', 'its') : l}`; }
   if (ADDS[b]) { const k = ADDS[b], d = (z.earn[k] ?? 0) - (a.earn[k] ?? 0); return how === 'has' ? `${fmt(d)} ${RES[k].name} a year come from it` : `+${fmt(d)}${more} ${RES[k].name} a year`; }
   if (!big) return SAME.on ? `Planet earns ${pc(worksOf(b, z.w)[0])} more resources` : buildLine(b, z.w); return `Planet earns ${pc(worksOf(b, z.w)[1])} more resources${SAME.on ? '' : earns(others)}`;

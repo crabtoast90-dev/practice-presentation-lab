@@ -145,7 +145,7 @@ ${RINGS.map((r, i) => row(i + 1 + (i === 0 ? ' (innermost)' : i === 5 ? ' (outer
 
 - **At home:** a planet on a ring of its own climate earns ${pc(HOME)} more.
 - **Inner planets strike more often. The outermost planet is hit first.** So a ring is a choice between earning, hitting and standing in front.
-- **Beside** means the next planet inward and the next one outward. Free rings in between do not matter.
+- **Beside** means the planet on the very next ring, inward and outward. A free ring or a planet that is knocked out breaks the link (Brian, 2027-01-01: "I don't like neighboring skipping empty rings, remove that").
 - Planets can be rearranged at any time outside a fight, free, by dragging. Before you let go, the page shows what you gain and lose, in numbers and in words: who helps whom now, who no longer does.
 
 **People.** Every planet and the capital have people. **Each person after the first adds ${pc(POP.each)}** to what the place earns, how hard it strikes and how much Health it has.
@@ -225,7 +225,7 @@ ${Object.entries(BUILD).map(([k, b]) => row(`**${b.name}**`, ...[false, true].ma
 - **A replaced planet's building moves to the new planet**, Great or not (Brian, 2027-01-01, taking back "a replaced building is lost" of 2026-12-30). So do its people, and its moon unless the new planet has that element already.
 - A building can be torn down for nothing back, to make room for another. The next one costs what the next one costs.
 - **A Great Foundry and a Great Bastion help only their own planet** (Brian, 2027-01-01). Their numbers were set so that they are worth what they were with the planets beside them: over the systems of 48 played games the best place for a Great Foundry earned the same at 94%, and all the Health a Great Bastion gave came to 391% of its own planet's.
-- **The Relay sets others off.** When its planet fires, your next planet inward fires too, with a Great one the next planet outward as well. "Next" skips empty rings and dark planets. What is set off does all a strike does (Burn, the Ice count, Charges, mending, bounces) at that share of its strength, and it sets nothing off itself. On your innermost planet a plain Relay does nothing. It is the third Relay: the first set others off and Relays in a row set each other off, "by far the best late game building due to their muktiplicative nature"; the second borrowed Strike.
+- **The Relay sets others off.** When its planet fires, your planet on the very next ring inward fires too, with a Great one the one on the next ring outward as well. It reaches across no empty ring and no dark planet (Brian, 2027-01-01: "Relay changes too"). What is set off does all a strike does (Burn, the Ice count, Charges, mending, bounces) at that share of its strength, and it sets nothing off itself. On your innermost planet a plain Relay does nothing. It is the third Relay: the first set others off and Relays in a row set each other off, "by far the best late game building due to their muktiplicative nature"; the second borrowed Strike.
 - **A Great Arsenal gives Barrage.** Each of several enemy planets takes 1 through the root of their number, at least ${pc(BARRAGE.least)}. On a planet that has Barrage already each takes ${BARRAGE.twice} times that, never more than the whole strike: of six, ${pc(Math.max(BARRAGE.least, 1 / Math.sqrt(6)))} becomes ${pc(BARRAGE.twice * Math.max(BARRAGE.least, 1 / Math.sqrt(6)))}.
 
 ## 12. The capital and its calling
@@ -503,7 +503,7 @@ ${row('System', 'A star with its planets, yours or a rival\'s')}
 ${row('Capital', 'The star itself: earns, has people, takes a calling, cannot be attacked')}
 ${row('Ring', 'One of six places for a planet')}
 ${row('At home', 'On a ring of its own climate')}
-${row('Beside', 'The next planet inward or outward')}
+${row('Beside', 'The planet on the very next ring, inward or outward')}
 ${row('Dark', 'Out of Health: earns nothing, does not fight, comes back by itself')}
 ${row('Strike', 'How hard one hit lands')}
 ${row('Health', 'What a planet can take before it goes dark')}

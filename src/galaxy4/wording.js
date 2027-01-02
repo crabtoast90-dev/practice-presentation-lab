@@ -1,7 +1,7 @@
 // What a player reads, in Kelly's words (2027-01-01; the rules they are written by and the list of words: WORDING-galaxy4.md). Every line about a technology, a set, a keyword, a Unique, a building, an element, a resource or the capital stands here and nowhere else, and every number in it comes from the rules.
 // The words before stay where they were (data.js, tech.js, words.js, card.js): the documents written from the data use them, and the page does too as soon as an old rule is played (?earn=old, ?elements=old and the like), because these lines only tell the rules of today. That is NOWADAYS.
 // A line may take N, the numbers a system has now (numbersOf in works.js), so that a player only ever sees the amount he has. Without N it tells those of a system with nothing that changes them.
-import { BARRAGE, BONUS, CALL, CALLINGS, EARN, HOME, KINDS, moreOf, ONES, POP, RES, SAME, SETS, SIX, TWO, WORKS } from './data.js';
+import { BARRAGE, BONUS, CALL, CALLINGS, EARN, HOME, KINDS, moreOf, NEXT, ONES, POP, RES, SAME, SETS, SIX, TWO, WORKS } from './data.js';
 import { BACK, FIRE, HITS, ICE, LIGHT, SHADOW, WATER } from './elements.js';
 import { MORE, techBy } from './tech.js';
 
@@ -72,7 +72,7 @@ const K = {
   quick: (N, v) => ['Haste', `Attacks ${v ? `${v}% ` : ''}faster.`], whirl: (N, v) => ['Frenzy', `Attacks ${v ? `${v}% ` : ''}faster for every second of combat.`], grow: (N, v) => ['Growth', `Gains ${v ? `${v}% ` : ''}Strike each time it attacks. Resets after combat.`],
   grudge: (N, v) => ['Revenge', `Has ${v ? `${v}% ` : ''}more Strike for each of your planets that's knocked out.`], surge: (N, v) => ['Rally', `All your planets attack ${v ? `${v}% ` : ''}faster for each one that's knocked out. Stops if this planet is knocked out.`], rage: (N, v) => ['Rage', `Gains Strike as it loses Health${v ? `, up to ${v}% more` : ''}.`],
   health: () => ['Health', "A planet's total hit points. Armor takes damage first, but Burn ignores Armor. Heals on its own between fights."], strength: () => ['Strength', "Your system's total combat power at full Health."],
-  beside: () => ['Neighboring', "The next planet inward and the next one outward. Empty rings between them don't matter."], home: (N) => ['At home', `On a ring that matches its climate. Gets +${pc(N.home)} resources.`],
+  beside: () => ['Neighboring', NEXT.on ? "The planets on the very next ring inward and outward. An empty ring or a knocked out planet breaks the link." : "The next planet inward and the next one outward. Empty rings between them don't matter."], home: (N) => ['At home', `On a ring that matches its climate. Gets +${pc(N.home)} resources.`],
   shatter: (N) => ['Shatter', `Every ${th(N.every)} Ice hit is ${N.hit} times as strong and freezes the planet it hits for ${secs(ICE.freeze)}. All your Ice planets share one count.`],
 };
 export const noteOf = (k, N, v) => (NOWADAYS ? K[k]({ ...N0, ...N }, v) : null), NOTES = Object.keys(K);
@@ -107,7 +107,7 @@ export const upped = (p, name) => (p.great ? `${SAME.on ? 'Upgraded' : 'Great'} 
 const W = {
   foundry: (a, g) => `Planet earns ${pc(a)} more resources. Upgraded: ${pc(g)} more.`, gardens: (a, g) => `+${a} Food a year. Upgraded: +${g} Food a year.`, observatory: (a, g) => `+${a} Science a year. Upgraded: +${g} Science a year.`,
   arsenal: (a, g) => `Planet has +${pc(a)} Strike. Upgraded: +${pc(g)} Strike and gains Barrage. If it already has Barrage, each enemy planet takes ${pc(BARRAGE.twice - 1)} more damage.`, bastion: (a, g) => `Planet has +${pc(a)} Health. Upgraded: +${pc(g)} Health.`,
-  relay: (a, g) => `When this planet attacks, the next planet inward also attacks, at ${pc(a)} strength. Upgraded: the next planets inward and outward both attack, at ${pc(g)} strength. Relays don't trigger other Relays.`,
+  relay: (a, g) => (NEXT.on ? `When this planet attacks, the neighboring planet inward also attacks, at ${pc(a)} strength. Upgraded: the neighboring planets inward and outward both attack, at ${pc(g)} strength. Relays don't trigger other Relays.` : `When this planet attacks, the next planet inward also attacks, at ${pc(a)} strength. Upgraded: the next planets inward and outward both attack, at ${pc(g)} strength. Relays don't trigger other Relays.`),
 };
 export const buildingLine = (b) => W[b](...WORKS[b]);
 

@@ -545,7 +545,7 @@ Written by Claude on January 1, 2027, by the rules in part 1. All of them are in
 ### Buildings and the capital
 
 - The card of a planet: "Planet earns 35% more resources. **Upgraded:** planet earns 130% more resources." The button: "Upgrade its Foundry".
-- A Relay with nobody to set off: "No neighboring planet further in to attack with it". A building on a knocked out planet: "Does nothing while its planet is knocked out".
+- A Relay with nobody to trigger: "No neighboring planet inward to attack with it" (since rules number 47; "further in" before). A building on a knocked out planet: "Does nothing while its planet is knocked out".
 - Arsenal, second sentence: If it already has Barrage, each enemy planet takes 50% more damage.
 - News: "**The Foundry on Brasier is upgraded.**" and "You can afford a building. Choose a planet to build on."
 - The capital's choice: "Earning" and "Fighting" over the two groups, "28 in year 50, 60 in year 80", the button "Press one to choose it", then "Choose Monarchy".
@@ -589,6 +589,13 @@ Written by Claude on January 1, 2027, by the rules in part 1. All of them are in
 - Raiders and probes keep their speed. Your capital can't be attacked.
 - Strong raiders, added to their mark: They appear at the edge of the map from year 50 on, 5 times in all.
 - A beacon's clue is about the hidden legendary planet closest to your starting point. A beacon without a clue gives Science.
+
+### Neighboring planets no longer skip anything (rules number 47, January 2, 2027)
+
+- The pop-up note for Neighboring, and the same under a new heading "Neighboring planets" in How to play: The planets on the very next ring inward and outward. An empty ring or a knocked out planet breaks the link.
+- Relay: When this planet attacks, the neighboring planet inward also attacks, at 40% strength. Upgraded: the neighboring planets inward and outward both attack, at 60% strength. Relays don't trigger other Relays.
+- On a planet with a Relay and nobody beside it: "No neighboring planet inward to trigger." With an upgraded one: "No neighboring planet to trigger."
+- The tip about the lines between planets: These lines show which planets help each other. Most only help neighboring planets, on the very next ring.
 
 ### The list of found planets, the end page and the planet library
 

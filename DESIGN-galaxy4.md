@@ -134,7 +134,7 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 
 - **At home:** a planet on a ring of its own climate earns 50% more.
 - **Inner planets strike more often. The outermost planet is hit first.** So a ring is a choice between earning, hitting and standing in front.
-- **Beside** means the next planet inward and the next one outward. Free rings in between do not matter.
+- **Beside** means the planet on the very next ring, inward and outward. A free ring or a planet that is knocked out breaks the link (Brian, 2027-01-01: "I don't like neighboring skipping empty rings, remove that").
 - Planets can be rearranged at any time outside a fight, free, by dragging. Before you let go, the page shows what you gain and lose, in numbers and in words: who helps whom now, who no longer does.
 
 **People.** Every planet and the capital have people. **Each person after the first adds 6%** to what the place earns, how hard it strikes and how much Health it has.
@@ -242,13 +242,13 @@ One building to a planet. It can be made **Great** once, for much more. A game h
 | **Observatory** | +7 Science a year | +29 Science a year |
 | **Arsenal** | +70% Strike | +200% Strike, and it gives Barrage. If it has Barrage already, every enemy planet takes half as much again |
 | **Bastion** | +150% Health | +600% Health |
-| **Relay** | When this planet fires, your next planet inward also fires, at 40%. Relays don't trigger other Relays | When this planet fires, your next planets inward and outward also fire, at 60%. Relays don't trigger other Relays |
+| **Relay** | When this planet fires, your planet on the very next ring inward also fires, at 40%. Relays don't trigger other Relays | When this planet fires, your planets on the very next rings inward and outward also fire, at 60%. Relays don't trigger other Relays |
 
 - **Every bonus counts on all the others** (Brian, 2027-01-01): 50% more is 50% more of all the planet has, whether from a trait, its home, a neighbour, a set, a building, a calling, its people or a technology. Something counted ("for each other planet") is added up within its own line first. The card of a planet also says it in numbers: "+470 Health (376 → 846)" (Brian, 2026-12-31).
 - **A replaced planet's building moves to the new planet**, Great or not (Brian, 2027-01-01, taking back "a replaced building is lost" of 2026-12-30). So do its people, and its moon unless the new planet has that element already.
 - A building can be torn down for nothing back, to make room for another. The next one costs what the next one costs.
 - **A Great Foundry and a Great Bastion help only their own planet** (Brian, 2027-01-01). Their numbers were set so that they are worth what they were with the planets beside them: over the systems of 48 played games the best place for a Great Foundry earned the same at 94%, and all the Health a Great Bastion gave came to 391% of its own planet's.
-- **The Relay sets others off.** When its planet fires, your next planet inward fires too, with a Great one the next planet outward as well. "Next" skips empty rings and dark planets. What is set off does all a strike does (Burn, the Ice count, Charges, mending, bounces) at that share of its strength, and it sets nothing off itself. On your innermost planet a plain Relay does nothing. It is the third Relay: the first set others off and Relays in a row set each other off, "by far the best late game building due to their muktiplicative nature"; the second borrowed Strike.
+- **The Relay sets others off.** When its planet fires, your planet on the very next ring inward fires too, with a Great one the one on the next ring outward as well. It reaches across no empty ring and no dark planet (Brian, 2027-01-01: "Relay changes too"). What is set off does all a strike does (Burn, the Ice count, Charges, mending, bounces) at that share of its strength, and it sets nothing off itself. On your innermost planet a plain Relay does nothing. It is the third Relay: the first set others off and Relays in a row set each other off, "by far the best late game building due to their muktiplicative nature"; the second borrowed Strike.
 - **A Great Arsenal gives Barrage.** Each of several enemy planets takes 1 through the root of their number, at least 40%. On a planet that has Barrage already each takes 1.5 times that, never more than the whole strike: of six, 40.8% becomes 61.2%.
 
 ## 12. The capital and its calling
@@ -839,7 +839,7 @@ Worth knowing before suggesting them again.
 | Capital | The star itself: earns, has people, takes a calling, cannot be attacked |
 | Ring | One of six places for a planet |
 | At home | On a ring of its own climate |
-| Beside | The next planet inward or outward |
+| Beside | The planet on the very next ring, inward or outward |
 | Dark | Out of Health: earns nothing, does not fight, comes back by itself |
 | Strike | How hard one hit lands |
 | Health | What a planet can take before it goes dark |

@@ -5,7 +5,7 @@
 // keep: [from which year on it sits on its planets, share of its worth that still counts for a planet that would take one's place]; a legendary world in the place of a common one is free of it.
 // ring: who goes where: carry (this world is one of the two innermost planets), wall (the toughest planet outermost), crown (rare and legendary planets anywhere but outermost), home (as many planets at home as can be).
 // works: how much rather it builds something somewhere (BUILDINGS below): carry, wall and crown as above, all, or the name of a building. call: the calling of its capital. fights: [from which year on, how many times as much a fight counts].
-import { read } from './core.js';
+import { beside, read } from './core.js';
 import { SAME } from './data.js';
 import { byId, HEART } from './worlds.js';
 
@@ -76,6 +76,6 @@ export const kept = (P, id, gone) => (!gone || P.keep === 1 || (byId[id].rarity 
 // How much rather it would put this building on this ring.
 export function builds(P, s, r, b) {
   let m = 1; const I = read(s), on = I.on, x = I.at[r], carry = (q) => { const c = on.find((y) => y.p.id === q.id); return c && c.j < 2 ? c : null; };
-  for (const q of P.L) { const W = q.A.works; if (!W || !on.some((y) => y.p.id === q.id)) continue; if (W[b]) m *= W[b]; if (!BUILDINGS.on || !x || x.p.dark) continue; const last = x === on.at(-1); if (W.all) m *= W.all; if (W.carry) { const c = carry(q); if (c && b === 'arsenal' && c === x) m *= W.carry; if (c && b === 'relay' && x.j === c.j + 1 && c.p.b === 'arsenal') m *= BUILDINGS.relay; } if (W.wall && b === 'bastion' && last) m *= W.wall; if (W.crown && !last) { if (b === 'arsenal') m *= W.crown; if (b === 'relay' && on[x.j - 1]?.p.b === 'arsenal') m *= BUILDINGS.relay; } }
+  for (const q of P.L) { const W = q.A.works; if (!W || !on.some((y) => y.p.id === q.id)) continue; if (W[b]) m *= W[b]; if (!BUILDINGS.on || !x || x.p.dark) continue; const last = x === on.at(-1); if (W.all) m *= W.all; if (W.carry) { const c = carry(q); if (c && b === 'arsenal' && c === x) m *= W.carry; if (c && b === 'relay' && beside(on, x, -1) === c && c.p.b === 'arsenal') m *= BUILDINGS.relay; } if (W.wall && b === 'bastion' && last) m *= W.wall; if (W.crown && !last) { if (b === 'arsenal') m *= W.crown; if (b === 'relay' && beside(on, x, -1)?.p.b === 'arsenal') m *= BUILDINGS.relay; } }
   return m;
 }
