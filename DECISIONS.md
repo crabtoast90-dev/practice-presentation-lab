@@ -2646,6 +2646,28 @@ Brian: "Ok lets change the heart to only have the home unique effect and remove 
 - With five full points The Orrery needs about 5 years to earn a loss back, and not 3.2; The Ninefold 4, and not 2.6.
 - The Heart's changed rule by itself is measured in the entry of that game: Strength about 60% down, Energy 5 to 8% up, because being at home raises earnings alone.
 
+### Late Energy: costs up and earnings down as the game goes on (2027-01-01, in the game logs room)
+Brian, right after the two decisions above: "and lets also do the discussed energy changes". The words he means, of the same evening: "We need to scale up costs and scale down energy generation as the game goes on, without affecting early game much which is in a good spot."
+
+**Decided: the direction. No numbers have been named, here or in the design room,** so there is nothing to build yet. Not built here. It takes up the open problem noted on 2026-12-30 ("too much Energy late").
+
+**What he could buy for how many years of his Energy** *(Claude, rules number 44, his second game of the day, all planets lit)*:
+
+| Year | Energy a year | A legendary world | in years | A Great step | in years |
+|---|---|---|---|---|---|
+| 20 | 50 | 517 | 10.4 | 656 | 13.2 |
+| 30 | 63 | 517 | 8.2 | 976 | 15.4 |
+| 41 | 135 | 580 | 4.3 | 1,210 | 9.0 |
+| 50 | 188 | 580 | 3.1 | 1,482 | 7.9 |
+| 61 | 158 | 848 | 5.4 | 2,448 | 15.5 |
+| 69 | 296 | 659 | 2.2 | 1,882 | 6.4 |
+| 80 | 319 | 767 | 2.4 | 2,298 | 7.2 |
+
+- **Kickoff 83 pulls the other way:** it makes buildings grow dearer by 10% for every 100 Energy and not 20%.
+- **The Heart's change does part of it:** four Energy planets then no longer count as six, and prices are 15% down and not 35%. In year 80 a legendary world would have been about 1,000 for him, 2.9 years of Energy; his Energy itself goes up by 5 to 8%.
+- **Dearer things alone do not use up the surplus once all is bought:** from year 75.3 on he had six Great buildings and bought nothing more, and took in 4,077 in his 80s.
+- **Rivals have it too:** in year 90 The Orrery made 501 a year and The Cael 455, more than he did.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
