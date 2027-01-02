@@ -300,7 +300,7 @@
    "lift": 0.04,
    "lies": true
   },
-  "cuts-1": {
+  "cuts-1": { "carry": true,
    "until": 0.93,
    "home": 0.75,
    "root": 0.4,

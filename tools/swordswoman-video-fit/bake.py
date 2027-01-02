@@ -18,12 +18,21 @@ def stand(t, root): return stance_controls(SF[int(round(t * FPS)) % (len(SF) - 1
 
 
 JOLT = dict(belly=.6, chest=1., head=.5)
-def home(live, root, n, steps, lift=.07, dip=.02, via=None):
+def trunk(c): r = c['rot']; return c['pel'] + r['pelvis'] @ (rest['spine'] - rest['pelvis']) + r['spine'] @ (rest['chest'] - rest['spine']), r['chest']
+def carried(c, a, b, w):
+    """Hands and sword on the way from a to b as her own chest sees them: they turn with her and stay in front of her, where a straight way through the room would lead through her."""
+    L = []
+    for q in (a, b): o, M = trunk(q); L.append((M.T @ (q['grip'] - o), M.T @ nrm(q['blade']), M.T @ q['edge']))
+    (g0, d0, e0), (g1, d1, e1) = L; o, M = trunk(c); e1 = e1 if e0 @ e1 > 0 else -e1; c['grip'], c['blade'], c['edge'] = o + M @ (g0 * (1 - w) + g1 * w), M @ aim_(d0, d1, w), M @ nrm(e0 * (1 - w) + e1 * w)
+
+
+def home(live, root, n, steps, lift=.07, dip=.02, via=None, carry=False):
     """From a moving pose back to the resting stance at root: weight first, then one foot after the other. steps: {foot: (from, to) as parts of the whole}"""
     out = []; c0 = live(0)
     for i in range(1, n + 1):
         u = i / n; a = live(i); b = stand(0, root); w = soft(u); c = mix(a, b, w); ws = soft(min(1, u / .8)); m = mix(a, b, ws); c['grip'], c['blade'], c['edge'] = m['grip'], m['blade'], m['edge']; c['pel'] = c['pel'] - Y * (dip * np.sin(np.pi * u) + .022 * np.exp(-((u - .84) / .1) ** 2))
         if via: c['blade'] = nrm(a['blade'] * (1 - ws) ** 2 + np.array(via) * 2.4 * ws * (1 - ws) + b['blade'] * ws ** 2)
+        if carry: carried(c, a, b, ws)
         for s in 'LR':
             if s in steps: k = (u - steps[s][0]) / (steps[s][1] - steps[s][0]); k = float(np.clip(k, 0, 1)); q = soft(k); c['ball'][s] = c0['ball'][s] * (1 - q) + b['ball'][s] * q + Y * lift * np.sin(np.pi * k) ** 1; c['foot'][s] = mixrot(c0['foot'][s], b['foot'][s], q) @ R.from_rotvec(X * .35 * np.sin(np.pi * k) * (1 - k)).as_matrix(); c['down'][s] = 1 - np.sin(np.pi * k)
             else: q = soft(min(1, u * 2)); c['ball'][s] = c0['ball'][s] * (1 - q) + b['ball'][s] * q; c['foot'][s] = mixrot(c0['foot'][s], b['foot'][s], q); c['down'][s] = 1.
@@ -173,7 +182,7 @@ if __name__ == '__main__':
         for name, e in H_['play'].items():
             if ver: e = dict(e, until=to(e['until']))
             N0 = int(round(e.get('from', 0) * FPS)); N = int(round(e['until'] * FPS)); root = np.array([0, 0, e['root']]); C = [her(i / FPS) for i in range(N + 1)]; B = [its(i / FPS) for i in range(N + 1)]; m = int(round(e['home'] * FPS)); bk = e.get('brake'); brake = lambda i: N / FPS + (bk * (1 - np.exp(-i / FPS / bk)) if bk else i / FPS); C += home(lambda i: her(brake(i)) if brake(i) < k[-1, 0] else tr.controls(k[-1, 1]),        # 'brake': what she was doing runs on for that moment only
-                root, m, e['steps'], e.get('lift', .07), via=e.get('via')); hold = e.get('follow', .35); end = its(N / FPS + hold)
+                root, m, e['steps'], e.get('lift', .07), via=e.get('via'), carry=e.get('carry', False)); hold = e.get('follow', .35); end = its(N / FPS + hold)
             for i in range(1, m + 1):
                 t = i / FPS
                 if e.get('lies'): B.append(its(N / FPS + t))
