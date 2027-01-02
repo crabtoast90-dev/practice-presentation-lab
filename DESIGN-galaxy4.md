@@ -228,18 +228,18 @@ A moon carries one element. Hung on a planet, it lets that planet fight with tha
 
 One building to a planet. It can be made **Great** once, for much more. A game holds about ten building decisions, on purpose: "I think we probably want the buildings to cost more and the decisions around them to be less frequent".
 
-**A building does and costs the same on every planet** (Brian, 2027-01-01; from 2026-12-30 until then it went by the rarity of its world). The first costs 80 Energy. **Buildings grow dearer by the same rule as worlds** (Brian, the same evening: "Cost scales with gold spent on buildings, just as planet cost scales with gold spent on planets"): for every 100 Energy of buildings ever bought, counted at the first price and not at what was paid, the next one costs 20% of its first price more. So a building adds 16%, and making one Great 80%. One that was taken down or lost still counts. Making one Great costs 5 times what a building costs at that moment. Worlds do not make buildings dearer, nor buildings worlds. Bulk Orders and the Energy set take their share off.
+**A building does and costs the same on every planet** (Brian, 2027-01-01; from 2026-12-30 until then it went by the rarity of its world). The first costs 80 Energy. **Buildings grow dearer by the same rule as worlds** (Brian, the same evening: "Cost scales with gold spent on buildings, just as planet cost scales with gold spent on planets"): for every 100 Energy of buildings ever bought, counted at the first price and not at what was paid, the next one costs 10% of its first price more. So a building adds 8%, and making one Great 40%. One that was taken down or lost still counts. Making one Great costs 5 times what a building costs at that moment. Worlds do not make buildings dearer, nor buildings worlds. Bulk Orders and the Energy set take their share off.
 
 | Bought before | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 6 and 1 made Great | 6 and 3 made Great | 6 and 6 made Great |
 |---|---|---|---|---|---|---|---|---|---|---|
-| The next building, Energy | 80 | 93 | 106 | 118 | 131 | 144 | 157 | 221 | 349 | 541 |
-| Making one Great, Energy | 400 | 464 | 528 | 592 | 656 | 720 | 784 | 1,104 | 1,744 | 2,704 |
+| The next building, Energy | 80 | 86 | 93 | 99 | 106 | 112 | 118 | 150 | 214 | 310 |
+| Making one Great, Energy | 400 | 432 | 464 | 496 | 528 | 560 | 592 | 752 | 1,072 | 1,552 |
 
 | Building | What it does | Great |
 |---|---|---|
-| **Foundry** | The trait of this planet earns 35% more | Its trait earns 130% more |
-| **Gardens** | +5 Food a year | +20 Food a year |
-| **Observatory** | +6 Science a year | +24 Science a year |
+| **Foundry** | The trait of this planet earns 35% more | Its trait earns 117% more |
+| **Gardens** | +6 Food a year | +24 Food a year |
+| **Observatory** | +7 Science a year | +29 Science a year |
 | **Arsenal** | +70% Strike | +200% Strike, and it gives Barrage. If it has Barrage already, every enemy planet takes half as much again |
 | **Bastion** | +150% Health | +600% Health |
 | **Relay** | When this planet fires, your next planet inward also fires, at 40%. Relays don't trigger other Relays | When this planet fires, your next planets inward and outward also fire, at 60%. Relays don't trigger other Relays |
@@ -646,29 +646,29 @@ Made by `npm run galaxy4-sim`. 80 whole games between five automatic players, al
 
 #### What each resource is worth
 
-From 16 games on 16 maps (numbers 1 to 16), rules number 41. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 32 games on 32 maps (numbers 1 to 32), rules number 46. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 22% (49) | 18% (28, too few) | 0% (3, too few) | -0.07 | too few |
-| Energy | 60 | 22% (37) | 22% (37) | 0% (6, too few) | -0.06 | too few |
-| Food | 30 | 14% (43) | 26% (35) | 50% (2, too few) | +0.08 | too few |
-| Food | 60 | 16% (31) | 24% (37) | 17% (12, too few) | +0.02 | too few |
-| Science | 30 | 25% (44) | 11% (35) | 100% (1, too few) | -0.02 | too few |
-| Science | 60 | 24% (38) | 15% (39) | 33% (3, too few) | -0.09 | too few |
-| Prestige | 30 | 16% (62) | 33% (18, too few) | - (0) | +0.18 | too few |
-| Prestige | 60 | 11% (44) | 31% (29, too few) | 29% (7, too few) | +0.18 | too few |
+| Energy | 30 | 22% (90) | 17% (63) | 14% (7, too few) | -0.11 | too few |
+| Energy | 60 | 28% (71) | 12% (78) | 27% (11, too few) | -0.16 | too few |
+| Food | 30 | 21% (78) | 20% (76) | 17% (6, too few) | -0.01 | too few |
+| Food | 60 | 20% (70) | 18% (61) | 24% (29, too few) | +0.05 | too few |
+| Science | 30 | 17% (88) | 25% (67) | 0% (5, too few) | +0.01 | too few |
+| Science | 60 | 20% (81) | 24% (68) | 0% (11, too few) | -0.05 | too few |
+| Prestige | 30 | 17% (133) | 37% (27, too few) | - (0) | +0.24 | too few |
+| Prestige | 60 | 10% (84) | 32% (69) | 29% (7, too few) | +0.21 | too few |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 41 | 44 | too few | - | too few | too few |
-| Energy | 60 | 119 | 105 | too few | - | too few | too few |
-| Food | 30 | 63 | 53 | too few | - | too few | too few |
-| Food | 60 | 133 | 130 | too few | - | too few | too few |
-| Science | 30 | 58 | 58 | too few | - | too few | too few |
-| Science | 60 | 115 | 139 | too few | - | too few | too few |
-| Prestige | 30 | 50 | 33 | too few | - | too few | too few |
-| Prestige | 60 | 172 | 123 | too few | - | too few | too few |
+| Energy | 30 | 40 | 46 | too few | - | too few | too few |
+| Energy | 60 | 117 | 123 | too few | - | too few | too few |
+| Food | 30 | 68 | 77 | too few | - | too few | too few |
+| Food | 60 | 205 | 211 | too few | - | too few | too few |
+| Science | 30 | 61 | 61 | too few | - | too few | too few |
+| Science | 60 | 160 | 169 | too few | - | too few | too few |
+| Prestige | 30 | 41 | 30 | too few | - | too few | too few |
+| Prestige | 60 | 198 | 120 | too few | - | too few | too few |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
@@ -761,29 +761,29 @@ Made by `npm run galaxy4-sim -- --size=large`. 80 whole games between five autom
 
 #### What each resource is worth
 
-From 16 games on 16 maps (numbers 1 to 16), rules number 41. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
+From 32 games on 32 maps (numbers 1 to 32), rules number 46. **Too few games to read: these numbers can be chance**. The games are played by the computer players, so this is what a resource is worth to them. A fifth is even.
 
 | Worlds held that earn it | Year | Systems with none or one win | With two or three | With four or more | Goes together with winning | Sure |
 |---|---|---|---|---|---|---|
-| Energy | 30 | 25% (48) | 11% (28, too few) | 25% (4, too few) | -0.13 | too few |
-| Energy | 60 | 26% (39) | 17% (36) | 0% (5, too few) | -0.18 | too few |
-| Food | 30 | 21% (38) | 21% (39) | 0% (3, too few) | -0.04 | too few |
-| Food | 60 | 26% (27, too few) | 15% (39) | 21% (14, too few) | -0.05 | too few |
-| Science | 30 | 13% (38) | 24% (41) | 100% (1, too few) | +0.22 | too few |
-| Science | 60 | 15% (33) | 23% (43) | 25% (4, too few) | +0.11 | too few |
-| Prestige | 30 | 20% (61) | 22% (18, too few) | 0% (1, too few) | +0.18 | too few |
-| Prestige | 60 | 10% (39) | 28% (36) | 40% (5, too few) | +0.27 | too few |
+| Energy | 30 | 19% (99) | 20% (54) | 29% (7, too few) | +0.03 | too few |
+| Energy | 60 | 23% (82) | 17% (71) | 14% (7, too few) | -0.08 | too few |
+| Food | 30 | 16% (80) | 24% (71) | 22% (9, too few) | +0.09 | too few |
+| Food | 60 | 17% (58) | 18% (73) | 31% (29, too few) | +0.06 | too few |
+| Science | 30 | 21% (81) | 17% (75) | 50% (4, too few) | +0.08 | too few |
+| Science | 60 | 21% (75) | 20% (71) | 14% (14, too few) | +0.01 | too few |
+| Prestige | 30 | 18% (126) | 27% (33) | 0% (1, too few) | +0.06 | too few |
+| Prestige | 60 | 18% (84) | 23% (62) | 21% (14, too few) | +0.09 | too few |
 
 | Earned a year, all four taken together | Year | The winner earned | The others | Ten more a year goes with | The usual gap | That gap goes with | Sure |
 |---|---|---|---|---|---|---|---|
-| Energy | 30 | 38 | 46 | too few | - | too few | too few |
-| Energy | 60 | 149 | 123 | too few | - | too few | too few |
-| Food | 30 | 56 | 64 | too few | - | too few | too few |
-| Food | 60 | 224 | 162 | too few | - | too few | too few |
-| Science | 30 | 77 | 57 | too few | - | too few | too few |
-| Science | 60 | 164 | 155 | too few | - | too few | too few |
-| Prestige | 30 | 46 | 33 | too few | - | too few | too few |
-| Prestige | 60 | 239 | 133 | too few | - | too few | too few |
+| Energy | 30 | 52 | 44 | too few | - | too few | too few |
+| Energy | 60 | 153 | 123 | too few | - | too few | too few |
+| Food | 30 | 84 | 70 | too few | - | too few | too few |
+| Food | 60 | 278 | 203 | too few | - | too few | too few |
+| Science | 30 | 72 | 61 | too few | - | too few | too few |
+| Science | 60 | 236 | 181 | too few | - | too few | too few |
+| Prestige | 30 | 43 | 36 | too few | - | too few | too few |
+| Prestige | 60 | 249 | 152 | too few | - | too few | too few |
 
 How the numbers were reached:
 - **Worlds held:** how many worlds earning the resource a system had on its rings, awake or not, counted at the start of the year; in brackets how many systems that was. "Goes together with winning" compares the five systems of the same game: 0 is no link at all, +1 would mean that whoever holds most always wins.
