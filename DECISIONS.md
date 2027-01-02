@@ -2833,6 +2833,14 @@ Asked two edges, he chose from the answers offered:
 
 **Ordered as kickoff 85.**
 
+### Being at home is back at 50%, Tarn counts up to 100% again (Brian, 2027-01-02, rules number 49)
+Brian, on the numbers of kickoff 84: "Planet at home needs to go back to 50%, this is not a number to change lightly. Terraformed can stay nerfed. Tarn should also go back to up to 100%. The rest look fine".
+- **At home:** 45% is 50% again. It changes only by his word.
+- **Terraformed:** stays at 80% in all, so Terraforming itself now adds 30% and not 35%. With the Heart that makes 130%, before 135% *(my call)*.
+- **Tarn:** up to 100% again. The step stays at 2.5% a year, so it is full after 40 years, before kickoff 84 after 33 *(my reading: he named only the top)*.
+- **His game of 2027-01-01 played through again, Energy a year with all three changes, against the rules before kickoff 84:** 10% less in year 11, 13% in year 20, 16% in year 30, 27% in years 50 and 61, 24% in year 80 (rules 47: 11, 15, 17, 30, 30, 24).
+- Everything else of kickoff 84 stands as listed below.
+
 ### Less late Energy is in, with the Heart and the five points (2027-01-02, kickoff 84, rules number 47)
 All three changes of the order above are in `galaxy-4.html`, on both maps, each with a switch: `?heart=old`, `?stake=old`, `?energy=old`. How they are built: `HANDOFF-galaxy4.md`.
 
