@@ -107,7 +107,11 @@ def sunk(T, rot, w):
 
 def play_robot(n, home, keys, kicks, steps=(), fall=None, limp={}, set_=None):
     """All frames. fall: dict(t, vy, vz, vx: speed when it leaves the floor; slide: metres a second lost each second on the floor; bounce)."""
-    C = series(n, keys, kicks, limp, set_); feet = Feet(steps, home); out = []; land = None; T = v = None
+    C = series(n, keys, kicks, limp, set_); NX_ = (set_ or CHANNELS)[1]; t0 = min([k[0] for k in kicks], default=9.)          # between two blows it never stands quite still
+    for f in range(n):
+        t = f / FPS; w = soft((t - t0 - .15) / .25) * (1 - soft((t - fall['t'] + .1) / .15) if fall else 1.) if set_ is None else 0.
+        for k, a, hz, o in (('chestx', 2.6, 1.3, 0.), ('bellyx', 1.8, .9, 1.), ('chesty', 3.4, .8, 2.), ('headx', 3.5, 1.1, 1.5), ('shLx', 5., 1.0, .4), ('shRx', 5., 1.2, 2.2), ('elLx', 6., .9, 1.1), ('elRx', 6., 1.1, 3.)): C[f][NX_[k]] += w * np.radians(a) * np.sin(2 * np.pi * hz * (t - t0) + o)
+    feet = Feet(steps, home); out = []; land = None; T = v = None
     for f in range(n):
         t = f / FPS
         if not fall or t < fall['t']: T, r = robot_pose(C[f], t, home, feet); out.append((T, r)); continue

@@ -4,6 +4,7 @@ const HERS = [{ id: 'combo', name: 'Four-hit combo' }, { id: 'slash', name: 'Ove
 // each part: its moves, and what can be held beside it. file: where a move of this choice lies; who: whose body plays it
 export const PARTS = [
   { id: 'body', name: 'Her moves on the Knight', moves: HERS, ways: [{ id: 'knight', name: 'The Knight', who: 'knight', rest: NEW + 'k-stance', file: (m) => NEW + 'k-' + m }, { id: 'her', name: 'Her, for comparison', who: 'her', file: (m) => OLD + 'a-' + m }] },
+  { id: 'three', name: 'Three moves, one clip', moves: [{ id: 'thrust', name: 'Long thrust' }, { id: 'sweep', name: 'Level sweep' }, { id: 'low', name: 'Low diagonal cut' }], ways: [{ id: 'clip', name: 'From one clip', who: 'her', file: (m) => NEW + 'c-' + m }] },
   { id: 'robot', name: 'The robot’s reactions', moves: HERS, ways: [{ id: 'new', name: 'New: made in code', who: 'her', file: (m) => NEW + 'r-' + m }, { id: 'old', name: 'Old: from the video', who: 'her', file: (m) => OLD + 'a-' + m }] },
   { id: 'hurt', name: 'She is hit', armed: true, moves: [{ id: 'light', name: 'Light hit' }, { id: 'heavy', name: 'Heavy hit, a step back' }, { id: 'fall', name: 'Thrown on her back' }], ways: [{ id: 'code', name: 'Made in code', who: 'her', file: (m) => NEW + 'h-' + m }] },
 ];
