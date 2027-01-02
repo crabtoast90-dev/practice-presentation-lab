@@ -2360,7 +2360,33 @@ Brian: "design call, we can move forward with the 3D combat as what we plan to s
 
 *(My calls in the order, his to change:)* the choice "How fights look" leaves the start page and the help page, and every player gets the stage; the flat fight stays in the game, frozen, only for when the stage cannot show a fight, until he decides before shipping whether it goes altogether; the missing looks are listed with what each would take and built on his word, not in this order.
 
-**Order:** kickoff 80, `prototypes/2027-01-01-open-galaxy-3d-fights-by-default/` in the studio repository. About 2.5 hours, $0. Not in the game yet.
+**Order:** kickoff 80, `prototypes/2027-01-01-open-galaxy-3d-fights-by-default/` in the studio repository. About 2.5 hours, $0. In the game since 2027-01-02, next entry.
+
+### Every fight on the 3D stage, built (2027-01-02, kickoff 80, rules number 43 unchanged)
+**What was done** *(my calls unless quoted)*:
+- **No switch.** "How fights look" is gone from the start page and the help page; whoever once chose Flat gets the stage too. `?fight3d=0` stays for testing. The look tests that show the game in a frame keep the flat fight, as they were scored.
+- **A late globe no longer means a flat fight.** Measured first: on a slow line (1.6 Mbit) every one of 30 fights in two whole games fell back to flat, because the reveal films take the whole line; on a fast line none of 37. Waiting would have meant ten seconds and more. Now the world's small portrait, which the map already holds, is folded round the globe after half a second, and the real picture takes its place during the fight. At the size of a fight the two can hardly be told apart. No extra file is fetched: the site is at its 1 GB.
+- **A graphics card that stops** (phones do that to a page in the background) no longer leaves fights on a dead stage: that fight goes on flat, and the stage is made anew. This was a fault of the switch version.
+- **Words on the strip, no new effect:** who throws a blow back is Mirador; a Relay names whom it sets off, and its thread is silver instead of the violet of Shadow; one line each, once in a fight, for Tinderbox, Backdraft, Cold Snap, Shards, Spring Tide, Second Wind, Lightspeed, Afterimage, Twin Strike, and for a strike that hits every planet ("50% harder" where Barrage comes twice). Up to four Charges are drawn.
+- **Out of the check:** everything that compared flat and 3D, and the flat pictures of the elements. One piece proves that the fallback shows a fight and ends it as the rules do.
+
+**What the stage does not show yet, in the order I would build it** *(my order, for his word; none of it is built)*. How often: 19 whole games by his stand-in against Fierce, 18.6 fights a game, 13 of them with raiders (`scripts/galaxy4-seen.mjs`). All of it can be drawn in code, $0; hours are a session's.
+
+| | What | How often in fights | Takes |
+|---|---|---|---|
+| 1 | Full looks for six Shadow, six Light, six Water, the reward for building a whole system on one element | 2.2, 1.8 and 1.3 fights a game | 1.5 h each |
+| 2 | One shared look for legendary worlds that make everybody stronger: Valdris, Hestia, Celestine, Perenna, Eldrane, Nivane, each in its own colour | 11.6 a game together, Valdris alone 4.5 | 2.5 h for all six |
+| 3 | Raiders that look different by element: today all are the same burnt world with cracks in another colour | 13 a game | 2 h |
+| 4 | Buildings and moons on the planets: you cannot see which planet carries the Great Arsenal or the Relay before it fires | Barrage 10.8, a Relay 6.7 a game | 1.5 h |
+| 5 | Cynosure, the Heart: nothing of its Unique happens in a fight, but it is the prize of the game and looks like any other planet | 4.6 a game | 1 h |
+| 6 | Kharon (Burn that never fades), Cordelia (mending that charges) | 1.8 and 1.7 a game | 1 h each |
+| 7 | Backdraft, Spring Tide, Afterimage, Lightspeed: words only today | 6.5, 8.6, 5.2 and 4.5 a game | 2 h for all four |
+| 8 | Aurelune, Corvane, Morrow: good moments, but rare | 0.5, 0.3 and 0.2 a game | 1 h each |
+| 9 | Strikes of their own for legendary worlds with nothing to show in a fight: Isolde, Thetis, Gemina, Proserpine, Nereid, Calypso | 2.7, 0.9, 0.7, 0.3, 0.2, 0.1 a game | 1 h each, Isolde first |
+| 10 | Veterans, Long Watch: strikes are only harder; a line in the forecast would do more than an effect | 0.9 and 1.6 a game | 0.5 h |
+
+**Measured** (the cloud has no graphics card):
+@@MEASURED@@
 
 ### The Charge tooltip is too long and should not tell the set bonuses (2027-01-01, in the design room)
 Brian, with a picture of his phone (year 6, the Light set's panel open, the tooltip of Charge over it): "This charge tooltip is too long, it especially does not need to describe the 4 and 6 set bonus effects."

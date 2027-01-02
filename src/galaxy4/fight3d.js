@@ -15,7 +15,7 @@ import { withElements } from './fight3d-elements.js';
 import { NEW } from './elements.js';
 import './fight3d.css';
 
-export const F3 = { size: 256, most: 24, late: 2600, grace: 500, stand: 128, off: .8, far: 3000, pads: (tall) => (tall ? [74, 146] : [62, 62]) }; // how large the globes' pictures are (the site is near its 1 GB, so one size for all); worlds kept on the graphics card at most; ms after which a fight that is still not ready is shown flat; ms a fight waits for globes before the small portraits of the map stand in for them, and how large those are folded; s the map may take to bring the two systems into the picture; how far the camera sees, because on the map it starts far out; room for the strips at the top and the bottom
+export const F3 = { size: 256, most: 24, late: 4000, grace: 400, stand: 128, off: .8, far: 3000, pads: (tall) => (tall ? [74, 146] : [62, 62]) }; // how large the globes' pictures are (the site is near its 1 GB, so one size for all); worlds kept on the graphics card at most; ms after which a fight that is still not ready is shown flat; ms a fight waits for globes before the small portraits of the map stand in for them, and how large those are folded; s the map may take to bring the two systems into the picture; how far the camera sees, because on the map it starts far out; room for the strips at the top and the bottom
 const KEY = 'galaxy4.fight3d.step', clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), disc = (id) => `./space/discs/${id}.webp`;
 const dup = (s) => { const c = Object.assign(copy(s), { held: s.held && { ...s.held }, risen: s.risen, took: s.took ?? 0, frost: s.frost, draw: s.draw }); for (const p of c.rings) if (p) { if (p.quick) p.quick = { ...p.quick }; if (p.soft) p.soft = { ...p.soft }; } return c; }; // as the rules have it once a fight has begun, with where its count of Ice strikes and its draws stand
 // The same fight again, step for step. beside(): called after every step, to let the real one take the same.
@@ -52,7 +52,7 @@ export class GameStage extends withElements(withLegends(Stage)) { charges = 4; /
 export const fell = ({ w }, by, how) => (!by ? `${w.name} burns out` : how === 'echo' ? `${by.w.name}’s Echo puts out ${w.name}` : how === 'mirror' ? `${by.w.name} throws the blow back and puts out ${w.name}` : `${by.w.name} puts out ${w.name}`);
 
 export class Fight3d {
-  constructor({ view, fx, test, q }) {
+  constructor({ view, fx, test, q, calm }) { this.calm = calm;
     this.view = view; this.test = test; this.busy = false; this.done = false; this.state = 'out'; this.asked = new Set(); // out, coming (a fight is being made ready), on, leaving
     const c = this.c = document.createElement('canvas'); c.id = 'stage3'; document.querySelector('#chart').after(c); const d = this.el = document.createElement('div'); d.id = 'f3'; d.hidden = true; d.innerHTML = '<section class="f3s them"></section><section class="f3s us"></section><p class="say"></p>'; document.querySelector('#ui').append(d); this.say = d.querySelector('.say');
     const own = { play: (n, o) => { if (n !== 'start') fx.play(n, o); }, get playing() { return fx.playing; } }; this.stage = new GameStage(c, { fx: own, ui: this.ui(), keep: test, maps: (R) => new Mine(R, (id) => this.view.disc(id)) }); this.stage.d.cam.far = F3.far;
@@ -62,6 +62,8 @@ export class Fight3d {
   // Everything a fight needs is made and drawn once while the page does something else; the first time on a device that also finds the step of quality.
   async prepare() {
     const one = (k) => Object.values(byId).find((w) => w.rarity === 'common' && w.kinds[0] === k && !w.rules?.length).id, all = (s, id) => ({ ...copy(s), rings: s.rings.map((p) => p && { ...p, id }) }), s = this.stage; s.auto = !this.fixed && this.was == null;
+    // The two heavy steps (programs for the card, then the first pictures that settle the quality) stop the page for a moment: never under a fight that is already shown flat because it came too early.
+    const calm = async () => { while (!this.test && this.calm && !this.calm()) await new Promise((r) => setTimeout(r, 250)); }, trial = s.trial; s.trial = async function (...a) { await calm(); return trial.apply(this, a); }; await calm();
     await s.prepare(this.was ?? this.wish, { you: all(ICE.you, one('cold')), rival: all(ICE.rival, one('heat')), t: 0, color: '#7fb4ff' }, () => {}); s.wish = this.wish; s.auto = !this.fixed; s.tried ??= []; s.now = null; this.note(); this.ready = true;
   }
   note() { if (!this.fixed) try { localStorage.setItem(KEY, JSON.stringify(this.stage.d.level)); } catch { /* next time it tries again */ } }
