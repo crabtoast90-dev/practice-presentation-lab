@@ -6,7 +6,7 @@
 // ring: who goes where: carry (this world is one of the two innermost planets), wall (the toughest planet outermost), crown (rare and legendary planets anywhere but outermost), home (as many planets at home as can be).
 // works: how much rather it builds something somewhere (BUILDINGS below): carry, wall and crown as above, all, or the name of a building. call: the calling of its capital. fights: [from which year on, how many times as much a fight counts].
 import { read } from './core.js';
-import { SAME } from './data.js';
+import { HEART_IS, SAME } from './data.js';
 import { byId, HEART } from './worlds.js';
 
 const ALL = { heat: [.12, .3, .33], cold: [.12, .3, .33], water: [.12, .3, .33], light: [.12, .3, .33], shadow: [.12, .3, .33], energy: [.12, .3, .3], food: [.12, .3, .3], science: [.12, .3, .3], prestige: [.12, .3, .33] };
@@ -42,11 +42,11 @@ export const ALWAYS = { six: [40, 60], power: [40, .85], other: .4, small: .5, s
 export const BUILDINGS = { on: SAME.on, relay: 1.4 };
 
 const RES = new Set(['energy', 'food', 'science', 'prestige']), top = (L) => Object.values(L).reduce((a, q) => a + q[2], 0);
-// How far along a set is: n planets of a kind, as the sets count them (with the Heart one counts as two, two as four, four as six).
+// How far along a set is: n planets of a kind, as the sets count them (until rules number 46 with the Heart one counted as two, two as four, four as six).
 const along = (n, [a, b, c], ahead) => { if (ahead && n) n = n === 1 ? 2 : n + 2; return n < 2 ? n * a * .4 : n < 4 ? a + (b - a) * (n - 2) / 2 : n < 6 ? b + (c - b) * (n - 4) / 2 : c; };
 // The line of one world in a given year, the trap of a late six taken out. took: when it was taken, or would be.
 function lineOf(id, year, took) { const A = LINES[id]; let S = A.late && took > A.late[0] ? A.late[1] : A.sets; const k = Math.max(0, Math.min(1, (ALWAYS.six[1] - year) / (ALWAYS.six[1] - ALWAYS.six[0]))); if (k < 1 && !A.arms) { S = { ...S }; for (const q in S) if (RES.has(q)) S[q] = [S[q][0], S[q][1], S[q][1] + Math.max(0, S[q][2] - S[q][1]) * k]; } return { id, A, sets: S, full: top(S) + (A.each ? 5 * Object.values(A.each).reduce((x, y) => x + y, 0) : 0) }; }
-const score = (q, I) => { let v = 0; for (const k in q.sets) v += along(I.n[k], q.sets[k], !!I.rule.prism); if (q.A.each) for (const k in q.A.each) v += I.n[k] * q.A.each[k]; return v; };
+const score = (q, I) => { let v = 0; for (const k in q.sets) v += along(I.n[k], q.sets[k], !!I.rule.prism && !!HEART_IS.step); if (q.A.each) for (const k in q.A.each) v += I.n[k] * q.A.each[k]; return v; };
 // What a system plays: every line it holds, the leading one first, or the one of the world it is on its way to (aim). null: none.
 export function planOf(s, year, aim = null) {
   const I = read(s), L = []; for (const { p } of I.L) if (LINES[p.id]) L.push(lineOf(p.id, year, p.took)); const ready = L.some((q) => q.id !== HEART); let share = 1;

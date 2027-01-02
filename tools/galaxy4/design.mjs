@@ -143,7 +143,7 @@ Pointing at a resource at the top, or tapping it on a phone, lists every place t
 ${head('Ring', 'Climate', 'Strikes a second in a fight')}
 ${RINGS.map((r, i) => row(i + 1 + (i === 0 ? ' (innermost)' : i === 5 ? ' (outermost)' : ''), D.ZONES[r.zone].name, r.strike)).join('\n')}
 
-- **At home:** a planet on a ring of its own climate earns ${pc(HOME)} more.
+- **At home:** a planet on a ring of its own climate earns ${pc(HOME)} more. Whoever holds the Heart has every planet at home on every ring, and each earns ${pc(D.homeBase({ prism: 1 }))} more for it (Brian, 2027-01-01; until then ${pc(.5)}, and the Heart made every set count as one step further).
 - **Inner planets strike more often. The outermost planet is hit first.** So a ring is a choice between earning, hitting and standing in front.
 - **Beside** means the next planet inward and the next one outward. Free rings in between do not matter.
 - Planets can be rearranged at any time outside a fight, free, by dragging. Before you let go, the page shows what you gain and lose, in numbers and in words: who helps whom now, who no longer does.
@@ -200,6 +200,8 @@ The planets you carry are counted by trait, elements and resources alike. A plan
 
 ${head('Trait', 'Two', 'Four', 'Six')}
 ${Object.entries(SETS).map(([k, v]) => row(`**${(KINDS[k] ?? RES[k]).name}**`, ...v)).join('\n')}
+
+**Smaller bonuses on Energy** (Brian, 2027-01-01: "lets try and reduce energy scaling throughout the game by about 30%"). Since rules number 47 every bonus that raises Energy is about a fifth to a quarter smaller, so a strong system makes some 12 to 15% less Energy early and about 30% less from year 50 on. Those that raise all four resources give less of all four.
 
 **"You earn more"** (Brian, 2026-12-31: "simplify this to say you gain more of X and have it apply to things like comets and combat"). Whatever says so, a technology, the set of a resource or one of the two worlds that raise everything, raises all you get of that resource: what planets, buildings and the capital earn, comets, wrecks, camps, won fights and Prestige taken from a rival. These lines multiply each other, and each thing is raised once, by the lines of its own resource. The capital's own Shining Capital, Metropolis, being at home and the Foundry raise only the place they name. The Prestige that The Long Loan makes of Energy is raised by nothing more.
 
@@ -314,7 +316,7 @@ Small systems of hollow worlds, all of one element: Cinders (Fire), Shards (Ice)
 **How strong they are.** Trial fights find the strength at which they would be an even match for the **middle one** of the five systems, and they get a share of it. So growing strong pays, and falling behind is dangerous.
 
 ${head('Who', 'Share of an even fight', 'What beating them gives')}
-${row('Bands on the move', `anything from ${pc(RAID.match.roam[0])} to ${pc(RAID.match.roam[0] + RAID.match.roam[1])}`, `Energy (${up(RAID.prize)}) and one resource (${up(LOOSE)})`)}
+${row('Bands on the move', `anything from ${pc(RAID.match.roam[0])} to ${pc(RAID.match.roam[0] + RAID.match.roam[1])}`, `Energy (${up(RAID.prize)}) and one resource (${up(LOOSE)}; if it is Energy ${up(D.LOOSE_ENERGY)})`)}
 ${row('Camps', `about ${pc(RAID.match.camp)}`, 'the same Energy and 10 more, and what the camp holds')}
 ${row('Guards of a legendary world', `about ${pc(RAID.match.legend)}, one planet more`, 'the way to that world')}
 ${row('Strong raiders at the edge of the map', 'by Strength instead: ' + (D.ELITE.share === 1 ? 'that' : pc(D.ELITE.share) + ' of that') + ' of the middle system', 'a legendary world, revealed to whoever beat them')}

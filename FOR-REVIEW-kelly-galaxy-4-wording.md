@@ -509,7 +509,7 @@ Written by Claude on January 1, 2027, by the rules in part 1. All of them are in
 - Lightspeed: Your planets attack 35% faster while they have a Charge.
 - Afterimage: Your Shadow planets attack as soon as combat starts.
 - Twin Strike: Each time a Shadow planet attacks, it attacks a second time at 40% strength.
-- Prospectors: Each planet you reveal gives 8 Energy. Goes up by 7 every 10 years.
+- Prospectors: Each planet you reveal gives 7 Energy. Goes up by 6 every 10 years.
 - Patrons: Each building or upgrade you buy also gives Prestige, equal to 25% of its price.
 - Census: Each time a person is born, gain 3 Science. Goes up by 1 every 4 years.
 - Jubilee: Every 10 years, each of your planets gains 2 people.
@@ -517,10 +517,10 @@ Written by Claude on January 1, 2027, by the rules in part 1. All of them are in
 - Breakthrough: Every 5th technology you learn is free.
 - Wonders: Each of your legendary planets earns 15 Prestige a year.
 - Pageants: Each set bonus you have earns 4 Prestige a year.
-- Salvage: Each time you beat raiders, gain 30 Energy. Goes up by 5 every 2 years.
+- Salvage: Each time you beat raiders, gain 28 Energy. Goes up by 4 every 2 years.
 - Comet Catchers: Comets give you twice as much.
 - Veterans: All your planets have +3% Strike for each fight you've won this game, up to +30%.
-- Long Watch: Planets you've owned for 30 years earn 25% more of every resource and have 15% more Strike.
+- Long Watch: Planets you've owned for 30 years earn 20% more of every resource and have 15% more Strike.
 - Master Builders: Upgrading a building costs 20% less, and raises your building prices 20% less.
 - Chorus: Your Echoes bounce to 1 more enemy planet.
 
@@ -595,3 +595,13 @@ Written by Claude on January 1, 2027, by the rules in part 1. All of them are in
 - "Planets you've found. 12 revealed in this game. Prices are what each costs you now." "Location unknown. Another system left it somewhere you haven't explored."
 - The end page's totals with one of something: "planet captured", "comet collected". "Your capital was a Monarchy."
 - The library: "Every planet in the game and what it does." "Numbers are those of a fresh planet with one person, away from home, with no neighboring planets." "No planet matches."
+
+### Less Energy late, and the Heart (rules number 47, January 2, 2027)
+
+Most lines only changed their number. These are new or say something else than the ones Kelly has seen:
+
+- The Heart's unique power: All your planets are at home on any ring, and get +100% resources for it. (Before: Your planets are always at home. Set bonuses need fewer planets: 1 for the two bonus, 2 for the four, 4 for the six.)
+- The planet library and its card there: All your planets are at home on every ring and earn 100% more there.
+- Terraforming, while you hold the Heart: Planets on a ring that matches their climate get +135% resources. (Without the Heart: +80%.)
+- A planet that earns more with the years (Tarn): Earns 2.5% more for each year you've owned it, up to 80%.
+- Six and four Food planets: Each person adds 6.5% resources, Strike and Health. With six: 9.5%.

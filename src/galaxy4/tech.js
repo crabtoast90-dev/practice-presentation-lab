@@ -1,6 +1,6 @@
 // The technologies: one of three at each mark of Science. tag: the trait it belongs to (an element or a resource), or null; the more of that trait you carry, the likelier it is offered. tier 2 ones appear later. Technologies make what you have stronger; only legendary worlds break a rule.
 import { FIRE, HITS, ICE, NEW, OLD, SHADOW, WATER } from './elements.js';
-import { EARN } from './data.js';
+import { EARN, HOME, LESS } from './data.js';
 export const TECHS = [
   { id: 'kindling', tag: 'heat', tier: 1, name: 'Kindling', line: 'Your Burn is 50% stronger', fx: { burn: .5 } }, { id: 'wildfire', tag: 'heat', tier: 1, name: 'Wildfire', line: 'Fire planets strike 25% more often', fx: { quick: ['heat', .25] } }, { id: 'flashover', tag: 'heat', tier: 2, name: 'Flashover', line: 'When an enemy planet goes dark, its Burn jumps to the next one, twice as strong', fx: { jump: 2 } },
   { id: 'temper', tag: 'cold', tier: 1, name: 'Tempered Ice', line: 'You put up 50% more Armour', fx: { armour: .5 } }, { id: 'glacier', tag: 'cold', tier: 1, name: 'Glacier Plates', line: 'Every planet starts a fight with Armour worth 25% of its Health', fx: { plated: .25 } }, { id: 'shatter', tag: 'cold', tier: 2, name: 'Shatter', line: 'Your Armour counts for twice as much in your Ice strikes', fx: { ram: 1 } },
@@ -62,4 +62,11 @@ if (MORE.on) {
   now('guns', { line: 'All your planets strike 15% harder', fx: { strike: .15 } });
   if (NEW.shadow) now('chorus', { line: 'Your Echoes bounce on to one more enemy planet', fx: { chorus: 1, far: 1 } }); // chorus alone: as it was, for the systems of the ladder (once in core.js)
 }
+// What raises Energy gives about a fifth to a quarter less (LESS in data.js): Star Collectors, all that raises everything, and what Prospectors and Salvage bring at once. [technology, effect, number]
+export const THIN = [['collectors', 'earn', ['energy', .2]], ['metropolis', 'metro', .15], ['arcology', 'all', .09], ['theory', 'theory', .01], ['capital', 'capital', .45], ['terraform', 'home', .35]];
+if (LESS.on) {
+  for (const [id, k, v] of THIN) techBy[id].fx = { ...techBy[id].fx, [k]: v };
+  MORE.watch.earn = .2; MORE.prospect = [7, .6]; MORE.salvage = [28, 2];
+}
+if (EARN.all) { const f = (id) => techBy[id].fx; now('collectors', { line: `You earn ${p(f('collectors').earn[1])} more Energy` }); now('arcology', { line: `You earn ${p(f('arcology').all)} more of everything` }); now('theory', { line: `You earn ${+(f('theory').theory * 100).toFixed(1)}% more of everything for each technology you have` }); now('metropolis', { line: `A planet or capital with 10 people or more earns ${p(f('metropolis').metro)} more of everything, and such a planet strikes ${p(f('metropolis').metro)} harder` }); now('capital', { line: `Your capital earns ${p(f('capital').capital)} more of everything` }); now('terraform', { line: `The traits of planets at home earn ${p(HOME + f('terraform').home)} more instead of ${p(HOME)}` }); if (techBy.watch) now('watch', { line: `A planet you have held for ${MORE.watch.years} years earns ${p(MORE.watch.earn)} more and strikes ${p(MORE.watch.strike)} harder` }); }
 for (const s of (globalThis.process?.env?.TECHS_SET ?? '').split(',').filter(Boolean)) { const [k, v] = s.split(':'), [id, f] = k.split('.'); if (id === 'MORE') MORE[f] = v.includes('/') ? v.split('/').map(Number) : +v; else techBy[id].fx[f] = +v; } // for tuning: TECHS_SET=tinder.tinder:.3,MORE.field:20/2

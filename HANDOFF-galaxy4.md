@@ -1,5 +1,15 @@
 # Handoff: the open galaxy, fourth version (galaxy-4.html)
 
+## Less late Energy, the Heart without sets, five points more from a win (kickoff 84, 2027-01-02, rules number 47)
+In the game. Every number before and after, the tables and the opinion: `DECISIONS.md`, "Less late Energy is in"; report: KellyNToast1 `prototypes/2027-01-01-open-galaxy-less-late-energy/REPORT.md`.
+- **Three switches** in `data.js`, each with an address and a word before a script: `LESS` (`?energy=old`, `ENERGY=old`), `HEART_IS` (`?heart=old`, `HEART=old`), `STAKE` (`?stake=old`, `STAKE=old`). With all three back whole games play as with rules number 46. A log's head says `energyOld`, `heartOld`, `stakeOld`.
+- **Where the cut sits:** `data.js` (people `POP`, `TWO`, `SIX`; being at home `HOME`; comets, camps, wandering raiders, loose Energy), `THIN` in `tech.js`, `THINNER` in `worlds.js`. Ask being at home through `homeBase(rule)`, which knows the Heart; never `HOME` by itself.
+- **The Heart** lifts no set; at home its holder earns 100% more. What its lines say comes from `HEART_IS` too, so the switch takes the words back as well.
+- **Strength:** the systems of the ladder keep the people they were chosen with (`POP.was`, asked by `once`), fitted with `--fit --scale=keep`: the scale has not moved. Right in 89.8% of fights, the bar is 89; all seven of Brian's. The fit before is `FIT_45` in `ladder-before.js`.
+- **Measuring:** `scripts/galaxy4-less.mjs`. `--mine` plays Brian's second game of 2027-01-01 through again under each change (half a minute); `--table=<folder>` makes the tables of whole games kept with `scripts/galaxy4-yard.mjs --keep=`; `--check` is part of `paid`.
+- **The year 60 measure goes by Strength since rules number 47** (Brian): `ahead60` in `galaxy4-record.mjs`, all planets lit and at full Health; at a tie more Prestige counts, then the first seat. In the balance run, in the night's file ("Who is ahead in year 60, and wins") and here; the leader in Prestige stands beside it. Older tables in other scripts (`-meet`, `-maps`, `-prices`, `-legends`, `-elements-games`) still go by Prestige and say "the leader".
+- **Traps:** the tests hold these numbers by hand (`galaxy4-paid.mjs`, `-techs`, `-earn-check`, `-changes`); the fight look pages play the old elements (`?elements=old` rules), which use things the game itself no longer touches: run `--only=fight-look` after any change of `core.js`.
+
 ## Kelly's wording for the whole page (kickoff 81, 2027-01-01, no change of rules, number 43)
 In the game. Kelly's proposal with Brian's answers and every line Kelly has not seen: `FOR-REVIEW-kelly-galaxy-4-wording.md` (parts 10 and 11, **waiting for Kelly's yes**). How a line is written from now on: `WORDING-galaxy4.md`.
 - **Where the lines are:** `src/galaxy4/wording.js` for everything that comes in kinds (technologies, sets, notes on words, unique powers, elements, resources, buildings, specializations, rivals); the rest where it is shown. `techLine`, `setLines`, `noteOf`, `uniqueLine`, `buildingLine`, `callName`, `callLine` take the live numbers of a system (`nums()` in `main.js`).

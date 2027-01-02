@@ -1,11 +1,11 @@
 // What a building does for one planet, in one line, worked out by the rules themselves: the same system is read with and without it (Brian, 2026-12-31, of the Bastion: "It says increases health by 3 times, but when I actually buy it, it only increases health by less than 100%. Let's fix the tooltip."). A share is only ever told without a planet (buildLine in data.js, for the help page and the documents), and there it says of what. scripts/galaxy4-lines.mjs holds both against the rules.
-import { ADDS, BARRAGE, buildLine, HOME, ONLY, RES, SAME, worksOf } from './data.js';
+import { ADDS, BARRAGE, buildLine, homeBase, ONLY, RES, SAME, worksOf } from './data.js';
 import { chargeOf, echoOf, everyOf, fastOf, mendOf, passOf, pileOf, pushOf, reachOf, read, shatterOf } from './core.js';
 import { fmt, list, pc } from './words.js';
 import { byId } from './worlds.js';
 
 // The numbers of a system that the lines of wording.js name, as they are now. year: of the game; got: what it gets of something handed over at once (R.gets), raised by all that raises it.
-export function numbersOf(I, year = 0, got) { const T = I.T, no = (k) => ({ ...I, T: { ...T, [k]: 0 } }); return { pass: passOf(I), pass0: passOf(no('flash')), every: everyOf(I), hit: shatterOf(I), heal: mendOf(I, { w: { war: {} } }), mended: 1 + (T.mend ?? 0), fast: fastOf(I), fast0: fastOf(no('flow')), charge: pushOf({ ...I, T: {} }, 1) - 1, bounceCharge: chargeOf(I), hold: pileOf(I), hold0: pileOf(no('hold')), give: 1 + (T.give ?? 0), reach: reachOf(I), echo: echoOf(I), each: I.each, home: HOME + (T.home ?? 0), year, ...(got ? { got } : {}) }; }
+export function numbersOf(I, year = 0, got) { const T = I.T, no = (k) => ({ ...I, T: { ...T, [k]: 0 } }); return { pass: passOf(I), pass0: passOf(no('flash')), every: everyOf(I), hit: shatterOf(I), heal: mendOf(I, { w: { war: {} } }), mended: 1 + (T.mend ?? 0), fast: fastOf(I), fast0: fastOf(no('flow')), charge: pushOf({ ...I, T: {} }, 1) - 1, bounceCharge: chargeOf(I), hold: pileOf(I), hold0: pileOf(no('hold')), give: 1 + (T.give ?? 0), reach: reachOf(I), echo: echoOf(I), each: I.each, home: homeBase(I.rule) + (T.home ?? 0), heart: homeBase({ prism: 1 }) + (T.home ?? 0), base: homeBase(I.rule), year, ...(got ? { got } : {}) }; }
 const full = (v) => (v >= 1000 && v < 100000 ? Math.round(v).toLocaleString('en-US') : fmt(v)), RK = Object.keys(RES);
 const as = (sys, r, o) => read({ ...sys, rings: sys.rings.map((p, i) => (i === r ? { ...p, ...o } : p)), dirty: true, info: null });
 // how: new (what it would do on a free planet), great (what making it Great adds to the plain one), has (what the one that stands there does now).
