@@ -6,9 +6,9 @@
 |---|---|---|
 | Stance | 3.2 s, loops | none of its own |
 | FourHitCombo | 3.5 s | 4.8 |
-| OverheadSlash | 2.9 s | 4.8 |
+| OverheadSlash | 2.9 s | 4.7 |
 | TwoQuickCuts | 2.8 s | 4.6 |
-| TwoQuickCuts_new | 2.8 s | not scored yet: the second, underhand swing driven from legs and hips |
+| TwoQuickCuts_new | 2.8 s | 4.6: the second, underhand swing driven from legs and hips |
 
 - In Blender every animation is a track of its own in the NLA editor. Mute all but one, on her and on the robot's parts.
 - 29 body bones, 146 small bones for the cloak (`cloak000` and up, already moving with each animation) and one for the knot of hair. To make other moves, the body bones are enough, and the cloak needs its own cloth.
