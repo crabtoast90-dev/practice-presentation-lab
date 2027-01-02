@@ -1,8 +1,8 @@
 """A blade that passes through its own owner is led round: for a few pictures grip and blade swing aside by a smooth hill, as little as will do. Everything outside those pictures stays as it was, number for number; cloak and hair are worked out anew.
-python3 tools/swordswoman-fight/past_body.py <finished file without .bin> <from s> <to s> [hill=seconds] [knight]      e.g. public/video-fit-scaling/h-fall .80 1.15"""
+python3 tools/swordswoman-fight/past_body.py <finished file without .bin> <from s> <to s> [head=metres, a helmet with its crest] [knight]      e.g. public/video-fit-scaling/h-fall .80 1.15"""
 import os; os.environ['OMP_NUM_THREADS'] = os.environ['OPENBLAS_NUM_THREADS'] = '1'
 import sys, subprocess
-F_, T0, T1 = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]); OPT = dict(a.split('=') for a in sys.argv[4:] if '=' in a); KN_ = 'knight' in sys.argv; NAME = os.path.basename(F_); DIR_ = os.path.dirname(F_) + '/'; os.environ['WORK'] = WORK_ = f'/tmp/past-{NAME}'; os.makedirs(WORK_ + '/out', exist_ok=True); ARGS = sys.argv[1:]; sys.argv = sys.argv[:1]; sys.path[:0] = ['tools/video-fit-scaling', 'tools/swordswoman-fight']
+F_, T0, T1 = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]); OPT = dict(a.split('=') for a in sys.argv[4:] if '=' in a); KN_ = 'knight' in sys.argv; NAME = os.path.basename(F_); DIR_ = os.path.dirname(F_) + '/'; os.environ['WORK'] = WORK_ = f'/tmp/past-{NAME}-{abs(hash(DIR_)) % 9999}'; os.makedirs(WORK_ + '/out', exist_ok=True); ARGS = sys.argv[1:]; sys.argv = sys.argv[:1]; sys.path[:0] = ['tools/video-fit-scaling', 'tools/swordswoman-fight']
 from struck import *
 import selfcut
 from scipy.optimize import differential_evolution, minimize
@@ -15,7 +15,7 @@ N_ = A1 - A0 + 1; G0 = np.array([c['grip'] for c in C[A0:A1 + 1]]); D0 = nrm(np.
 # the body as thick lines, four times between two pictures
 ks = []; sub = 2
 for i in range(A0, A1):
-    for u in np.arange(sub) / sub: q = Q[i] * (1 - u) + Q[i + 1] * np.sign((Q[i] * Q[i + 1]).sum(-1, keepdims=True)) * u; pp = P[i] * (1 - u) + P[i + 1] * u; q /= np.linalg.norm(q, axis=1, keepdims=True); d = selfcut.parts(pp, q, K_); w = (pp[IX['uarmL']] - pp[IX['uarmR']]); d['wide'] = (pp[IX['uarmL']], pp[IX['uarmR']], .075 * K_); [d.update({'u' + s: (pp[IX['uarm' + s]], pp[IX['farm' + s]], .05), 'f' + s: (pp[IX['farm' + s]], pp[IX['farm' + s]] * .5 + pp[IX['hand' + s]] * .5, .04)}) for s in OPT.get('arms', '')]; ks.append(list(d.values()))
+    for u in np.arange(sub) / sub: q = Q[i] * (1 - u) + Q[i + 1] * np.sign((Q[i] * Q[i + 1]).sum(-1, keepdims=True)) * u; pp = P[i] * (1 - u) + P[i + 1] * u; q /= np.linalg.norm(q, axis=1, keepdims=True); d = selfcut.parts(pp, q, K_); d.update({'head': (pp[IX['head']] + R.from_quat(q[IX['head']]).apply((0, .02, -.03)), pp[IX['head']] + R.from_quat(q[IX['head']]).apply((0, .20, -.05)), float(OPT['head']))} if 'head' in OPT else {}); w = (pp[IX['uarmL']] - pp[IX['uarmR']]); d['wide'] = (pp[IX['uarmL']], pp[IX['uarmR']], .075 * K_); [d.update({'u' + s: (pp[IX['uarm' + s]], pp[IX['farm' + s]], .05), 'f' + s: (pp[IX['farm' + s]], pp[IX['farm' + s]] * .5 + pp[IX['hand' + s]] * .5, .04)}) for s in OPT.get('arms', '')]; ks.append(list(d.values()))
 BA = np.array([[x[0] for x in k] for k in ks]); BB = np.array([[x[1] for x in k] for k in ks]); BR = np.array([x[2] for x in ks[0]]); V = np.linspace(0, 1, 6); BODY = BA[:, :, None] + (BB - BA)[:, :, None] * V[None, None, :, None]; U = np.linspace(.09, TIP_, 20); us = np.arange((A1 - A0) * sub) / sub; i0 = us.astype(int); fr = (us - i0)[:, None]
 edge_ = np.minimum(1, np.minimum(tt, N_ - 1 - tt) / 4.) ; edge_ = edge_ ** 2 * (3 - 2 * edge_)
 def hill(v): mid, w0, w1 = v[6:9]; u = tt - mid; return (np.exp(-.5 * (u / np.where(u < 0, w0, w1)) ** 2) * edge_)[:, None]
