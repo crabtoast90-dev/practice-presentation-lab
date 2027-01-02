@@ -27,7 +27,7 @@ This file is what carries over from night to night. Each session reads it first 
 | Thursday | Cards of worlds, planets and rivals; the Worlds list; technologies; the capital |
 | Friday | The reveal and the journey to it; the end page |
 | Saturday | The start page, the menu, help and tips, and every written line against the rules |
-| Sunday | A fight on the 3D stage again, and the flat fight with its report |
+| Sunday | A fight on the 3D stage again, and the report after a fight (the flat fight is no longer kept up: Brian, 2027-01-01) |
 
 Brian can change the table by saying so. Something from "Waiting for Brian's word" that he has said yes to comes before the night's area.
 
