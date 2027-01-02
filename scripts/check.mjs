@@ -4,7 +4,7 @@
 // tilt), or a phone pass slower than the targets. Add steps here for every format you build.
 //   npm run check                    build and check this checkout
 //   npm run check -- --url=<live>    check a deployed site instead
-//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,zoo,strike,rhythm,suno,planets,space,orbit,system,galaxy,galaxy2,galaxy3,galaxy4,library,movie,spies,spy,registry,registry-night,party,act,grid,lightfast,registry-squad,registry-operation,figure-test,fight-look,fight-look-3d,fight-legends,card-look,reveal-look,type-look,end-look   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight, polish or real)
+//   npm run check -- --only=lab,duel,arena,sound,atlas,sprites,animals,zoo,strike,rhythm,suno,planets,space,orbit,system,galaxy,galaxy2,galaxy3,galaxy4,library,movie,spies,spy,registry,registry-night,party,act,grid,lightfast,registry-squad,registry-operation,figure-test,fight-look,fight-look-3d,fight-legends,card-look,reveal-look,type-look,end-look,swordswoman,swordswoman-video-fit,video-fit-scaling,swordswoman-fight   some groups only (add --no-build to share one build and run groups side by side; strike also takes --device=laptop or phone, and --part=early, long, straight, polish or real)
 import { build, preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -48,6 +48,7 @@ import { figureTestCheck } from './figure-test-check.mjs';
 import { swordswomanCheck } from './swordswoman-check.mjs';
 import { videoFitCheck } from './swordswoman-video-fit-check.mjs';
 import { scalingCheck } from './video-fit-scaling-check.mjs';
+import { fightCheck } from './swordswoman-fight-check.mjs';
 
 const RUNS = 'check-output';
 const KEEP = 10;
@@ -997,6 +998,7 @@ if (want('registry-operation') && (!DEVICE || DEVICE === 'laptop')) await regist
 if (want('swordswoman')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await swordswomanCheck({ browser, base, name: `${name}-swordswoman`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs, part: PART });
 if (want('swordswoman-video-fit')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await videoFitCheck({ browser, base, name: `${name}-swordswoman-video-fit`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('video-fit-scaling')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await scalingCheck({ browser, base, name: `${name}-video-fit-scaling`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
+if (want('swordswoman-fight')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await fightCheck({ browser, base, name: `${name}-swordswoman-fight`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('suno')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await sunoCheck({ browser, base, name: `${name}-suno`, opts, touch, failures, summaries, OUT, loadMs: TARGET.loadMs });
 if (want('rhythm')) for (const [name, [opts, , touch]] of Object.entries(DEVICES)) if (!DEVICE || name === DEVICE) await rhythmCheck({ browser, base, name: `${name}-rhythm`, opts, touch, failures, notes, summaries, log, OUT, loadMs: TARGET.loadMs });
 if (want('lab')) await run('laptop-debug', DEVICES.laptop[0], (page) => debugOverlay(page, 'laptop-debug'), '?test&debug');

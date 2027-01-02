@@ -1,0 +1,12 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#14171d;color:#e6e8ee;font:14px/1.3 system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;background:#232833d9;border:1px solid #434b5b;border-radius:8px;padding:8px 12px;min-height:36px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:hover{background:#2f3644}button:focus-visible{outline:2px solid #9db8ff;outline-offset:2px}button[aria-pressed=true]{background:#e6e8ee;color:#14171d;border-color:#e6e8ee}
+header{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;display:flex;gap:8px}.group{display:flex}.group button:first-child{border-radius:8px 0 0 8px}.group button:last-child{border-radius:0 8px 8px 0;border-left:0}
+#status{position:fixed;inset:auto 0 45%;text-align:center;font-size:17px;pointer-events:none}#fps{position:fixed;left:12px;top:12px;background:#000a;padding:4px 8px;border-radius:6px}
+footer{position:fixed;inset:auto 12px max(10px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}footer>*{pointer-events:auto}
+#keys{margin:0;display:flex;gap:14px;color:#aab2c2;flex-wrap:wrap}kbd{font:600 12px system-ui,sans-serif;display:inline-block;min-width:20px;text-align:center;padding:2px 5px;margin-right:2px;border:1px solid #525b6c;border-bottom-width:2px;border-radius:5px;color:#e6e8ee;background:#1b1f28}
+#attacks{display:flex;gap:6px}.hit{display:flex;align-items:center;gap:7px}.hit b{font-weight:600}.hit.on,.hit:active{background:#a3261c;border-color:#d6503f}
+#stick{display:none;width:124px;height:124px;border-radius:50%;border:2px solid #596274;background:#232833a0;position:relative;touch-action:none}#stick i{position:absolute;inset:36px;border-radius:50%;background:#c9cfdc;opacity:.85}
+@media (pointer:coarse){#keys,.hit kbd{display:none}#stick{display:block;flex:none}#attacks{display:grid;grid-template-columns:repeat(3,auto);gap:8px;justify-content:end}.hit{min-height:52px;justify-content:center;padding:8px 10px}.hit[data-id=combo]{background:#7c2019d9;border-color:#c2493a}}
+@media (max-width:420px){header button{padding:8px 9px;font-size:13px}.hit{padding:6px 8px;font-size:13px}#stick{width:112px;height:112px}#stick i{inset:32px}}
