@@ -526,6 +526,7 @@ Written by Claude on January 1, 2027, by the rules in part 1. All of them are in
 - Revenge: Has more Strike for each of your planets that's knocked out.
 - Rally: All your planets attack faster for each one that's knocked out. Stops if this planet is knocked out.
 - On the picture of a fight: "Burn knocks out Ferrow", "+22 Burn moved on", "+12 Armor"; on the 3D stage also "Ferrow knocks out Rime", "Ferrow's Echo knocks out Rime", "Mirador reflects the damage and knocks out Rime".
+- On the 3D stage, a strip of words the first time a technology or building shows itself in a fight (new since 2027-01-01): "Tinderbox: their planets start with Burn", "Backdraft: all Fire planets attack right away", "Cold Snap: the first hit shatters", "Shards: neighboring planets are hit too", "Spring Tide: your planets attack faster", "Second Wind: Ferrow heals itself", "Lightspeed: Charged, Ferrow attacks faster", "Afterimage: Shadow planets attack right away", "Twin Strike: Ferrow attacks again", "Relay: Rime also attacks", "Ferrow hits all enemy planets, 50% harder".
 
 ### A rival's card: how their kind fights
 

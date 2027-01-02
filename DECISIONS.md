@@ -2360,7 +2360,37 @@ Brian: "design call, we can move forward with the 3D combat as what we plan to s
 
 *(My calls in the order, his to change:)* the choice "How fights look" leaves the start page and the help page, and every player gets the stage; the flat fight stays in the game, frozen, only for when the stage cannot show a fight, until he decides before shipping whether it goes altogether; the missing looks are listed with what each would take and built on his word, not in this order.
 
-**Order:** kickoff 80, `prototypes/2027-01-01-open-galaxy-3d-fights-by-default/` in the studio repository. About 2.5 hours, $0. Not in the game yet.
+**Order:** kickoff 80, `prototypes/2027-01-01-open-galaxy-3d-fights-by-default/` in the studio repository. About 2.5 hours, $0. In the game since 2027-01-02, next entry.
+
+### Every fight on the 3D stage, built (2027-01-02, kickoff 80, rules number 43 unchanged)
+**What was done** *(my calls unless quoted)*:
+- **No switch.** "How fights look" is gone from the start page and the help page; whoever once chose Flat gets the stage too. `?fight3d=0` stays for testing. The look tests that show the game in a frame keep the flat fight, as they were scored.
+- **A late globe no longer means a flat fight.** Measured first: on a slow line (1.6 Mbit) every one of 30 fights in two whole games fell back to flat, because the reveal films take the whole line; on a fast line none of 37. Waiting would have meant ten seconds and more. Now the world's small portrait, which the map already holds, is folded round the globe after less than half a second (or a plain ball in its colour), and the real picture takes its place during the fight. At the size of a fight the two can hardly be told apart. No extra file is fetched: the site is at its 1 GB.
+- **A graphics card that stops** (phones do that to a page in the background) no longer leaves fights on a dead stage: that fight goes on flat, and the stage is made anew. This was a fault of the switch version.
+- **Words on the strip, no new effect:** who throws a blow back is Mirador; a Relay names whom it sets off, and its thread is silver instead of the violet of Shadow; one line each, once in a fight, for Tinderbox, Backdraft, Cold Snap, Shards, Spring Tide, Second Wind, Lightspeed, Afterimage, Twin Strike, and for a strike that hits every planet ("50% harder" where Barrage comes twice). Up to four Charges are drawn.
+- **Out of the check:** everything that compared flat and 3D, and the flat pictures of the elements. One piece proves that the fallback shows a fight and ends it as the rules do.
+
+**What the stage does not show yet, in the order I would build it** *(my order, for his word; none of it is built)*. How often: 19 whole games by his stand-in against Fierce, 18.6 fights a game, 13 of them with raiders (`scripts/galaxy4-seen.mjs`). All of it can be drawn in code, $0; hours are a session's.
+
+| | What | How often in fights | Takes |
+|---|---|---|---|
+| 1 | Full looks for six Shadow, six Light, six Water, the reward for building a whole system on one element | 2.2, 1.8 and 1.3 fights a game | 1.5 h each |
+| 2 | One shared look for legendary worlds that make everybody stronger: Valdris, Hestia, Celestine, Perenna, Eldrane, Nivane, each in its own colour | 11.6 a game together, Valdris alone 4.5 | 2.5 h for all six |
+| 3 | Raiders that look different by element: today all are the same burnt world with cracks in another colour | 13 a game | 2 h |
+| 4 | Buildings and moons on the planets: you cannot see which planet carries the Great Arsenal or the Relay before it fires | Barrage 10.8, a Relay 6.7 a game | 1.5 h |
+| 5 | Cynosure, the Heart: nothing of its Unique happens in a fight, but it is the prize of the game and looks like any other planet | 4.6 a game | 1 h |
+| 6 | Kharon (Burn that never fades), Cordelia (mending that charges) | 1.8 and 1.7 a game | 1 h each |
+| 7 | Backdraft, Spring Tide, Afterimage, Lightspeed: words only today | 6.5, 8.6, 5.2 and 4.5 a game | 2 h for all four |
+| 8 | Aurelune, Corvane, Morrow: good moments, but rare | 0.5, 0.3 and 0.2 a game | 1 h each |
+| 9 | Strikes of their own for legendary worlds with nothing to show in a fight: Isolde, Thetis, Gemina, Proserpine, Nereid, Calypso | 2.7, 0.9, 0.7, 0.3, 0.2, 0.1 a game | 1 h each, Isolde first |
+| 10 | Veterans, Long Watch: strikes are only harder; a line in the forecast would do more than an effect | 0.9 and 1.6 a game | 0.5 h |
+
+**Measured** (the cloud has no graphics card):
+- **Flat fights in whole games** (90 years, double speed, a fresh visit): fast line 0 of 26 on the laptop and 0 of 11 on the phone (counted before the stand-ins were built); slow line 0 of 24 on the phone and 0 of 13 on the laptop (with them; 30 of 30 flat without).
+- **Wait from "a fight begins" to its first 3D picture:** fast, usually 0.3 s on the laptop and 0.8 s on the phone, longest 1.6 and 1.3 s; slow, usually 1.3 to 1.6 s, longest 2.3 s. The stage opens about 4 s after the page does on a fast line, about 19 s on a slow one; a fight before that is flat.
+- **What a player fetches:** 14 to 19 MB of globes in a game on a fast line, 4 to 6 MB on a slow one, beside 100 to 390 MB in all, nearly all of it films. All 143 globes are 24 MB.
+- **The first fight after opening:** a new game's first fight opens in 0.2 s; its longest stop is 0.11 s, flat 0.03 s. In a game taken up in year 45, fight after 2 s: it is flat, longest stop 0.31 s on the laptop, always flat 0.35 s (the page's own start; 1.43 s before the stage learned to wait).
+- **Late in a game on the check's phone**, year 70, six against six, Barrage on both sides, pictures a second: low 15.9, middle 10.1, high 10.0; the stage chooses low by itself, 15.4. The page's own work is 1.7 to 2 ms a picture, on a processor four times slower 7 to 8 ms, at worst 18: room for 60 a second. The rest is the graphics card, which this machine does not have: **only Brian's phone can say it.**
 
 ### The Charge tooltip is too long and should not tell the set bonuses (2027-01-01, in the design room)
 Brian, with a picture of his phone (year 6, the Light set's panel open, the tooltip of Charge over it): "This charge tooltip is too long, it especially does not need to describe the 4 and 6 set bonus effects."
@@ -2422,6 +2452,111 @@ Every line of parts 2 to 7 of his file is in, his four layout wishes too; where 
 - **The check looks at whatever the pages show,** not only at the written lines.
 - **Two of Kelly's lines run ahead of the rules** (Ondine, Proserpine): left as he wrote them, kickoff 82 settles both.
 - Found while rewriting and set right, the old lines were untrue: the next building was said to be 15% dearer (16%), and the Food panel said you can give one planet more Food (it is shared evenly).
+### Brian's first game on the new buildings and technologies (Large, Fierce, fifth): a lost legendary world, three lost fights, The Cael out of reach (2027-01-01, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2027-01-01_Large_Fierce_5th.txt`, phone): "First game today after some major changes. The rival AI change was noticeable, I had a slow start greeding for an early legendary. It was contested and I lost it, they in fact had 6 planets including 2 legendaries to my 3 planets at that point, which felt a bit unfairly accelerated. They then bullied me, chasing me down and defeating me three times in short succession. This is more bullying of the player early than we'd want long term, though it might be fine for the hardest difficulty depending how many we have. I spent the whole game desperately trying to recover in strength, and didn't manage to until I got Argent with 6 light on year 80, which was too late. I was also being a bit lazy with my energy this game playing on phone while watching tv. I did notice it felt like great buildings might be overpriced once you've spent some on buildings, we should keep an eye on this especially for the flat output ones like gardens or observatory, they need to be worth building sometimes"
+
+Nothing was decided or changed. Found by Claude, rebuilt on rules number 43, all five fights with rivals replayed right:
+- **Which rivals.** Ordinary Fierce. The rivals that play like him are only behind `?rivals=like`, and the log would say so. Since his last game (rules 36) the chase rule of rules 38 holds them back; what they buy changed with buildings, callings and technologies.
+- **The legendary world.** Morrow, revealed to him in year 7.7, taken by The Ninefold in year 28.1. He had its price (258 Energy) from year 16.5, but would have lost to its guards at every moment until then (trial fights, margins -0.64 to -0.97); The Ninefold won them outright. He was 1.0 year away in year 26.6.
+- **Planets and legendary worlds in year 28.2,** counted the same way in all 13 logs: he three and none (fewest so far four), The Vanth four and 1, The Orrery four and 0, The Cael six and 1, The Ninefold six and 2. Six planets by then is usual for a rival (in all 13 games at least one had five or six); two legendary worlds is a first.
+- **The three fights.** The Ninefold was after him from year 28.2 (fight 34.1, Strength 629 to 201), 40.7 (40.8, 995 to 489) and 47.0 (51.0, 1,105 to 1,097; here he had turned on it in year 50.4). They cost him 309 Prestige and about 10 years dark.
+- **Recovery.** Celestine in year 57 took his Strength from 1,135 to 2,636; from year 60 he was second strongest in all but a year or two. Argent: 11,004 to 12,688. From year 78 he would have beaten The Cael in a straight fight (trial fights), for about 5,700 Prestige in year 78 and 7,500 in year 86; he set out in year 79.6, was 0.9 years away in year 86.9, and The Vanth beat it in year 87.2.
+- **Energy.** 343 taken in by year 20 (his win of 2026-12-31 1,087), 789 by year 30. 846 to 1,973 lay unspent from year 62 to 70; two fights with strong raiders (Strength 10,068 to his 5,006 and 8,330) cost 662.
+- **Great buildings, what each gave at once for what it cost** (Master Builders made each four times a plain one and not five):
+
+| Year | Building | Energy | Gave | Pays back in |
+|---|---|---|---|---|
+| 16.7 | Observatory | 80 | 6.0 Science a year | 13 years |
+| 28.2 | Foundry | 93 | 13.4 a year | 7 years |
+| 37.3 | Great Foundry | 525 | 40.3 a year | 13 years |
+| 49.6 | Great Observatory | 730 | 21.6 Science a year | 34 years |
+| 71.7 | Great Arsenal | 986 | Strength up 30% | |
+| 77.0 | Great Bastion | 1,242 | Strength up 8% | |
+| 84.5 | Great Arsenal | 1,446 | Strength up 15% | |
+
+  Without Master Builders the Great Observatory costs 912 and needs 42 years. A legendary world cost him 519 at that moment. He built no Gardens, so the log says nothing of them.
+- **Runaway Strength is back:** The Vanth 390,941 in year 74 against 8,330 for the next with all planets lit. Without the Heart 10,513. At the widest 44 times (year 76).
+- **The strongest rival did not press:** The Vanth, strongest from year 44, set out after nobody from 45 to 79. Its win over The Cael in year 87 paid 11,669 (The Cael lost 6,267, The Vanth's wins count 1.86 times).
+
+### An earning building pays for itself within 15 years (2027-01-01, in the design room)
+Brian, with the game logs room's notes on his first game on the new buildings (entry above; Large, Fierce, fifth): "Log and takeaways. We need to returned costs for buildings, especially greater. Let's have a rule that it should never take more than 15 years for an economic building to pay itself back. This probably means reducing the price increases on buildings as you buy them, which I accept" *(Claude: "returned" and "greater" are his dictation for retuned and Great.)*
+
+**Decided:**
+- **The rule:** an earning building never takes more than 15 years to pay for itself.
+- **He accepts** that buildings then grow dearer more slowly as more are bought.
+
+**What it is today** *(Claude, `WORKS` and `WORK` in `data.js`, rules number 43; a year's gain set against the Energy paid, one for one, as the logs room did)*:
+
+| Bought as | Energy | Gardens (+5 Food, Great +20) | Observatory (+6 Science, Great +24) |
+|---|---|---|---|
+| The first building | 80 | 16 years | 13 years |
+| The sixth building | 144 | 29 years | 24 years |
+| A Great step straight after one building, the cheapest there is | 464 | 31 years | 26 years |
+| The first Great step after six buildings | 784 | 52 years | 44 years |
+| The sixth Great step | 2,384 | 159 years | 132 years |
+
+A Great step adds 15 Food or 18 Science to what the plain building gave. In his game: Observatory 13 years, Foundry 7, Great Foundry 13, Great Observatory 34 (42 without Master Builders). A Foundry on a strong planet is inside the rule already; the two with a fixed amount are not.
+
+**Why slower growth alone does not reach it** *(Claude)*: with no growth at all a Great step still costs 400 Energy, five buildings, for 15 Food or 18 Science a year: 27 and 22 years. And Gardens at 80 Energy for 5 Food are 16 years on the first purchase. So the rule needs the Great step's price or what it gives to move as well, or a price that is held to the rule directly.
+
+**Put to him, not decided:** how the rule is kept. Either the price of an earning building is capped at 15 years of what it adds on that planet (the rule as a rule of the game, whatever else is tuned later), or the numbers are set so that it comes out (earning buildings outside the growth, the Great Gardens and Observatory raised or their step made cheaper). No order yet.
+
+### The 15 years are kept by retuning the numbers; a first what-if (2027-01-01, in the design room)
+Asked whether the rule is kept by a cap on the price or by retuned numbers, Brian: "Lets retune the numbers, don't implement yet, but what would it look like if we cut building price scaling by 40% and buffed outputs by 30%?"
+
+**Decided:** the numbers are retuned; no cap. **Nothing is ordered yet.**
+
+**His what-if, worked out** *(Claude; "price scaling" read as the share by which buildings grow dearer, 20% to 12% for every 100 Energy of buildings bought; outputs of the three earning buildings up 30%: Gardens 6.5 Food and 26 Great, Observatory 7.8 Science and 31.2 Great, Foundry 45.5% and 169% Great; a year's gain against the Energy paid, no bonuses)*:
+
+| Bought as | Energy today | With the what-if | Gardens, years: today, what-if | Observatory, years: today, what-if |
+|---|---|---|---|---|
+| The first building | 80 | 80 | 16, 12 | 13, 10 |
+| The third building | 106 | 95 | 21, 15 | 18, 12 |
+| The sixth building | 144 | 118 | 29, 18 | 24, 15 |
+| A Great step straight after one building | 464 | 438 | 31, 22 | 26, 19 |
+| A Great step after three buildings | 592 | 515 | 39, 26 | 33, 22 |
+| The first Great step after six buildings | 784 | 630 | 52, 32 | 44, 27 |
+| The sixth Great step | 2,384 | 1,590 | 159, 82 | 132, 68 |
+
+Six buildings cost 595 Energy together (672 today), all twelve purchases 7,255 (10,176).
+
+**What it shows:** plain buildings come inside 15 years for the first three (Observatory for all six). No Great step does: the cheapest is 22 and 19 years, because the step costs five buildings and adds three buildings' worth. With the what-if and a Great step at three times a building, not five, the cheapest Great step is 13 and 11 years and the first after six buildings 19 and 16.
+
+### Buildings grow dearer by 10%, Gardens give 6 Food and an Observatory 7 Science (2027-01-01, in the design room)
+Shown his what-if, Brian: "Ok lets drop the price scaling to 10% per 100 Energy spent and drop the base output back down to 6 Food and 7 Science".
+
+**Decided:**
+- **Buildings grow dearer by 10% for every 100 Energy of buildings bought** (20% today).
+- **Gardens give 6 Food and an Observatory 7 Science** (5 and 6 today; 6.5 and 7.8 in the what-if).
+
+**Not said, and put to him:** what the Great Gardens, the Great Observatory and the Foundry give, and what a Great step costs. They decide whether a Great earning building comes inside his 15 years.
+
+**Worked out** *(Claude; a year's gain against the Energy paid, no bonuses)*: plain, first building 80 Energy, 13 and 11 years; third 93, 16 and 13; sixth 112, 19 and 16. A Great step at five buildings:
+
+| Great Gardens and Observatory give | Straight after one building | First after six buildings | Second | Third |
+|---|---|---|---|---|
+| 20 and 24, as today | 432 Energy: 31 and 25 years | 592: 42 and 35 | 752: 54 and 44 | 912: 65 and 54 |
+| 26 and 31, the what-if | 432: 22 and 18 | 592: 30 and 25 | 752: 38 and 31 | 912: 46 and 38 |
+| 36 and 42 | 432: 14 and 12 | 592: 20 and 17 | 752: 25 and 21 | 912: 30 and 26 |
+
+With a Great step at three buildings and 30 and 35: 259 Energy, 11 and 9 years; first after six 355, 15 and 13; second 413, 17 and 15; third 470, 20 and 17. Six buildings cost 576 Energy together; all twelve purchases 6,528 at five buildings a step, 3,571 at three.
+
+### The Great earning buildings give 20% more: the numbers (2027-01-01, in the design room)
+Shown that a Great step stays outside 15 years, Brian: "lets buff the great economic building output by 20% then and run the numbers".
+
+**Decided:** Great Gardens 24 Food, Great Observatory 28.8 Science, Great Foundry 156% (20, 24 and 130% today). With the entry above: buildings grow dearer by 10%, Gardens 6, Observatory 7; a Great step stays at five buildings. **Nothing is ordered yet.**
+
+**The numbers** *(Claude; a Great step adds 18 Food or 21.8 Science; a year's gain against the Energy paid, no bonuses)*:
+
+| A Great step bought | Energy | Gardens | Observatory |
+|---|---|---|---|
+| Straight after one building | 432 | 24 years | 20 years |
+| After three buildings | 496 | 28 | 23 |
+| First after six buildings | 592 | 33 | 27 |
+| Second after six | 752 | 42 | 34 |
+| Third after six | 912 | 51 | 42 |
+
+All twelve purchases 6,528 Energy. A Great Foundry on the planet of his last game (its trait earning 38 a year): 464 Energy after two buildings for 46 a year more, 10 years; 592 after six, 13 years. So the Foundry keeps the rule, and the two with a fixed amount do not at any point: the step costs five buildings and adds three buildings' worth. At three buildings a step, with these outputs: 259 Energy straight after one building, 14 and 12 years; first after six 355, 20 and 16.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
