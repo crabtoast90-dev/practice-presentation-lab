@@ -2786,6 +2786,30 @@ Followed year by year, dark years included, it comes out nearly the same. So the
 
 **Brian, 2027-01-02: "Wait for kickoff 84."** The Great earning buildings stay as they are until kickoff 84 is in. Then the years are counted again (`node scripts/galaxy4-works.mjs --games --kind=brian --n=15 --state=new`, and the sets above) and he decides with the new table.
 
+### Brian's third game of 2027-01-01 (Standard, Fierce, second): strongest all game, beaten on Prestige (in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2027-01-01_Standard_Fierce_2nd.txt`, phone): "Another game suggesting prestige generation needs to come down or prestige gained from fights needs to increase. I was the strongest this entire game but lost, unable to secure enough fights after taking the heart. We are already increasing prestige taken in fights from another session, so can leave for now."
+
+Nothing new is decided; kickoff 84 stands. Found by Claude, rebuilt on rules number 45, all seven fights with rivals replayed right:
+
+| | Final | Made by planets and capital | Won in fights | Lost in fights |
+|---|---|---|---|---|
+| The Orrery | 18,091 | 19,018 | 620 | 1,547 |
+| Brian | 16,360 | 6,375 and 1,528 from comets | 8,457 | 0 |
+| The Vanth | 14,678 | 19,215 | 335 | 4,872 |
+
+- **Few fights after the Heart.** He took it in year 65.1. The Vanth, then the leader, was 4.7 years away and The Orrery 2.4; he went for The Vanth and caught it in year 72.7. From year 73.1 to 82.7 he was on his way to The Orrery. So three rivals met in the first 17.6 years, five in all.
+- **Before the Heart:** in year 57.5 The Vanth, leader with 6,130, was 0.9 years away and would have lost; the win would have paid about 700. He flew to the Heart.
+- **His wins paid little** because he had one Prestige planet besides Cynosure: 1.00 times what the loser lost before the Heart, 1.60 with it, 1.25 in his last fight, in which Embry was still dark from the fight with The Cael two years earlier (about 450 Prestige less).
+- **What is ordered as kickoff 84, on this game's fights, with no knock-on counted:**
+
+| | Brian | The Orrery |
+|---|---|---|
+| As played | 16,360 | 18,091 |
+| The five points, shrinking late | about 18,700 | about 17,800 |
+| The five points, and the bonuses that raise everything 22% smaller | about 17,400 | about 13,100 |
+
+- **The Heart's change works against him here:** his wins then pay 1.25 times and not 1.60, which is about what the five points add, and on trial he loses the fight with The Cael in year 87.5, which he won. So with all three changes this game comes out close again, and this log cannot say to whose side.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
