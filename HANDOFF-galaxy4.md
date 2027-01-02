@@ -224,8 +224,8 @@ Four of the five play by new rules: Burn passes on, a Shadow strike bounces on, 
 - **Numbers to try:** `ELEMENTS_SET=FIRE.pass:.75,FIRE.four:0` before any script.
 - **Strength:** `LIFT` keeps the shown scale near the old one, `ladder.js` is fitted to the new fights, `ladder-before.js` is for all four put back and has to follow when main's old fit changes. After any change: `scripts/galaxy4-strength.mjs --fit`, then without. One of Brian's seven fights is called wrong (year 58.9), `MISS` allows one: his Fire and Light system looks stronger than it is against that one opponent.
 - **The two fight look tests and `fight-look-today.html`** always play the old elements. `fight-legends.html` plays the new ones; its fights were chosen anew.
-- **Checks:** `--part=elements` plays each new thing in the rules, on the map and on the 3D stage, and fails if one does not happen. In `meet` the limit for trips wrongly said to have no safe way round stands at 6 in 10 until that old fault is mended (next line). Strong raiders: the check's weak system is weaker now.
-- **Found, not mended:** "There is no safe way round" is wrong in about 4 of 10 cases, before the rework as well (25 of 62 trips in 16 games).
+- **Checks:** `--part=elements` plays each new thing in the rules, on the map and on the 3D stage, and fails if one does not happen. In `meet` the limit for trips wrongly said to have no safe way round is back at 1 in 10 since 2027-01-02 (next line). Strong raiders: the check's weak system is weaker now.
+- **Mended 2027-01-02:** "There is no safe way round" was wrong in about 4 of 10 cases: the search for a way (`dodge`) counted the place it stands at as one to avoid, and so found nothing from the Heart. See "Four faults Kelly found".
 - **Second round (2026-12-31, rules number 18, words in `DECISIONS.md`, "The elements retuned, and Cordelia"):** four Fire passes on 75% of the Burn; Brittle Cold makes every third strike shatter; two Shadow reach two planets at 75%, four reach four; charged strikes hit 2.5 times as hard with four Light, 2.5, 3 and 3.5 times with one, two and three Charges with six. Light has its own switch now (`?elements=old:light`), so `old` alone puts back five.
 - **Cordelia** (legendary, Water and Light, "Every planet you mend is also charged", rule `pulse`) is in the game since rules number 20 with three films of her own (words `tools/galaxy4/shots-7.py`, sent with `gen-9.py`, $1.33 of $2; the clips are in planet-clips). Near your start with `galaxy-4.html?go&seed=156`. The mark `soon` in `hybrids-5.js` is free for the next world that waits for films.
 - **Comparing sets:** `scripts/galaxy4-elements.mjs sets` (how many times the Strength) tells changes of a set apart in 20 seconds; whole games need thousands for a six.
@@ -479,7 +479,7 @@ Kelly scored the third version fun 4.7, look 4.7. This one builds his notes and 
   - Only under Details now: why it costs what it costs; what a completed set does (the card only says "Completes 2 Fire"); the people living there; the guards' number and element, and raiders on the way, when you should beat them; the years of a detour; that only your system can take it; what Energy you have now (the button says what you have on arrival); the note on the small mark; "Stop my system at the next place"; the long sentence of a Unique.
   - A rival's planet, only under Details now: its people, its moon, its building, and that the numbers are the world's own.
   - Left out on purpose: the names of the traits.
-- **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it).
+- **Found while checking, not caused by the card and not fixed:** part `meet`, some trips said to have no safe way round do have one (4 of 9 before the card and with it). Mended 2027-01-02.
 
 ## People multiply everything else (Dec 31, 2026, rules number 21)
 - **State:** in the game, waiting for a game by Brian. Words and numbers: `DECISIONS.md`, "people multiply everything else".
@@ -546,3 +546,10 @@ Built on 2026-12-30 as a switch, on trial until 2027-01-02.
 - **The stand-in:** give it a name in `KIT` (`galaxy4-play.mjs`): a style as for `makeBrain`, or with `think(G, brain)` a mind of its own. Put that name into `NIGHT.standin.kind`. Rehearse: `plan --games=10 --callings=1 --parts=1 --standin=<name>`, `play`, `gather` without `--push`, in a worktree, because `gather` writes the night's files.
 - **Several shares of a night never mix:** `gather` leaves the new section out when the games were played by an older main (no `do` in a record).
 - **The scheduled task** with the morning message does not read the new section yet; the design room changes it.
+
+## Four faults Kelly found (2027-01-02, kickoff 82, rules number 44)
+- **Going on or turning back:** `cost` in `lead` (`game.js`) counts every place on either way where the system would lose, both ends of its lane included, as it counts rivals it fears. It holds for rivals too. `dodge` no longer avoids the place it stands at.
+- **What the page says of raiders on the way:** `through` names only those there would be a fight with: not those it passes while raiders leave it alone (`truce`, `shun`), and during a chase it asks for the way without the chase, as `trip` does.
+- **Proof:** `scripts/galaxy4-ways.mjs` (Kelly's case, both ends of a lane, shut in at both ends; seconds; in `--part=meet`), `--games=17` whole games against a search of its own over the lanes, `--of=<worktree>` the same for another state of the game (two minutes each).
+- **Ondine** mends through `neediest` in `core.js`, as Water does; her steam on the 3D stage goes to the same planet (`legends.js`). Rule in `scripts/galaxy4-acts.mjs` (`--part=elements`), which also reads Corvane's line on the page.
+- **Proserpine's** 35% is taken of `x.fame`: her planets' trait with place, people and Foundry, before set bonuses, technologies, Monuments and Wonders. Counting those too: see `DECISIONS.md`.
