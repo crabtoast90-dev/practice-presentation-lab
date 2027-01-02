@@ -104,7 +104,7 @@ def write(name, C, B, info):
     for c in C: p, r_, _, _, note = pose(c); note['trunk'] = (p[IX['spine']], p[IX['neck']]); note['out'] = nrm(p[IX['uarmL']] - p[IX['uarmR']]); first.append(note)
     HA = wrists(C, first) if name != 'stance' else {k: np.zeros((n, 2)) for k in 'LR'}
     if name != 'stance':
-        for k in 'LR': e = np.array([soft(min(i, n - 1 - i) / 9) for i in range(n)])[:, None]; HA[k] = HA[k] * e
+        for k in 'LR': e = np.array([soft(min(i, 99 if info.get('lies') else n - 1 - i) / 9) for i in range(n)])[:, None]; HA[k] = HA[k] * e
     first = [pose(c, None, {k: HA[k][i] for k in 'LR'})[4] for i, c in enumerate(C)]; roll = {}         # how far each forearm is rolled: followed through the whole move, so it never jumps round the other way
     for k in 'LR':
         a = [first[0]['roll' + k]]
