@@ -1,0 +1,98 @@
+"""Every move as it is played, 60 pictures a second: resting stance, the clip at double speed (held poses shortened), back to the resting stance; the robot beside her.
+python3 tools/swordswoman-video-fit/bake.py stance.json out_folder clip.pkl ...      then cloth.mjs adds the cloak."""
+import sys, pickle
+from track import *
+from robot import robot as readrobot, rchain, RO, floorwise, RR, lowest
+OUT = sys.argv[2]; ST = json.load(open(sys.argv[1])); SF = ST['frames']; clipn = lambda p: os.path.basename(p)[:-4]
+
+
+def mixrot(a, b, w): return Slerp([0, 1], R.from_matrix([a, b]))(w).as_matrix()
+def mix(a, b, w):
+    L = lambda k: a[k] * (1 - w) + b[k] * w; eb = b['edge'] if a['edge'] @ b['edge'] > 0 else -b['edge']; ba, bb = nrm(a['blade']), nrm(b['blade']); m = aim_(ba, bb, w)
+    return dict(pel=L('pel'), rot={k: mixrot(a['rot'][k], b['rot'][k], w) for k in a['rot']}, grip=L('grip'), blade=m, edge=nrm(a['edge'] * (1 - w) + eb * w), **{k: {s: a[k][s] * (1 - w) + b[k][s] * w for s in 'LR'} for k in ('elbow', 'knee', 'ball', 'down')}, foot={s: mixrot(a['foot'][s], b['foot'][s], w) for s in 'LR'})
+def aim_(a, b, w): c = np.cross(a, b); l = np.linalg.norm(c); return b if l < 1e-6 else R.from_rotvec(c / l * np.arctan2(l, a @ b) * w).apply(a)
+
+
+def stand(t, root): return stance_controls(SF[int(round(t * FPS)) % (len(SF) - 1)], root)
+
+
+JOLT = dict(belly=.6, chest=1., head=.5)
+def home(live, root, n, steps, lift=.07, dip=.02, via=None):
+    """From a moving pose back to the resting stance at root: weight first, then one foot after the other. steps: {foot: (from, to) as parts of the whole}"""
+    out = []; c0 = live(0)
+    for i in range(1, n + 1):
+        u = i / n; a = live(i); b = stand(0, root); w = soft(u); c = mix(a, b, w); ws = soft(min(1, u / .8)); m = mix(a, b, ws); c['grip'], c['blade'], c['edge'] = m['grip'], m['blade'], m['edge']; c['pel'] = c['pel'] - Y * (dip * np.sin(np.pi * u) + .022 * np.exp(-((u - .84) / .1) ** 2))
+        if via: c['blade'] = nrm(a['blade'] * (1 - ws) ** 2 + np.array(via) * 2.4 * ws * (1 - ws) + b['blade'] * ws ** 2)
+        for s in 'LR':
+            if s in steps: k = (u - steps[s][0]) / (steps[s][1] - steps[s][0]); k = float(np.clip(k, 0, 1)); q = soft(k); c['ball'][s] = c0['ball'][s] * (1 - q) + b['ball'][s] * q + Y * lift * np.sin(np.pi * k) ** 1; c['foot'][s] = mixrot(c0['foot'][s], b['foot'][s], q) @ R.from_rotvec(X * .35 * np.sin(np.pi * k) * (1 - k)).as_matrix(); c['down'][s] = 1 - np.sin(np.pi * k)
+            else: q = soft(min(1, u * 2)); c['ball'][s] = c0['ball'][s] * (1 - q) + b['ball'][s] * q; c['foot'][s] = mixrot(c0['foot'][s], b['foot'][s], q); c['down'][s] = 1.
+        out.append(c)
+    return out
+
+
+def evened(Q, n):
+    for i in range(1, n): Q[i] = Q[i] if (Q[i] * Q[i - 1]).sum() >= 0 else -Q[i]
+    return Q
+
+
+class Bot:
+    def __init__(s, q):
+        s.t = q['t'].copy(); s.T = PchipInterpolator(s.t, q['T']); s.r = [Turn(s.t, q['rot'][:, i]) for i in range(len(RO))]
+    def __call__(s, f): f = float(np.clip(f, s.t[0], s.t[-1])); T = s.T(f); return T, floorwise(np.array([r(f) for r in s.r]), T)
+
+
+UPRIGHT = np.array([np.diag([-1., 1, -1])] * len(RO))
+def rise(a, b, w): return a[0] * (1 - w) + b[0] * w, np.array([mixrot(x, y, w) for x, y in zip(a[1], b[1])])
+
+
+def write(name, C, B, info):
+    n = len(C); pos = np.zeros((n, len(BONES), 3), np.float32); rot = np.zeros((n, len(BONES), 4), np.float32); sw = np.zeros((n, 7), np.float32); hd = np.zeros((n, 2, 7), np.float32); rp = np.zeros((n, 3), np.float32); rr = np.zeros((n, len(RO), 4), np.float32); worst = dict(short=0, sink=0, wristL=0, wristR=0)
+    first = [pose(c)[4] for c in C]; roll = {}         # how far each forearm is rolled: followed through the whole move, so it never jumps round the other way
+    for k in 'LR':
+        a = [first[0]['roll' + k]]
+        for q in first[1:]: d = (q['roll' + k] - a[-1] + np.pi) % (2 * np.pi) - np.pi; a.append(a[-1] + d * q['sure' + k])
+        a = np.array(a); a -= np.round(np.median(a) / (2 * np.pi)) * 2 * np.pi; w = np.array([q['sure' + k] for q in first]); roll[k] = gaussian_filter1d(np.clip(a, -1.9, 1.9), 2.2, mode='nearest')
+    for i in range(n):
+        p, q, s, h, note = pose(C[i], {k: roll[k][i] for k in 'LR'}); pos[i], rot[i] = p, q; sw[i] = np.r_[s[0], s[1]]
+        for k, x in enumerate('LR'): hd[i, k] = np.r_[h[x][0], h[x][1]]
+        worst = {k: round(max(worst[k], float(note[k])), 3) for k in worst}; rp[i] = B[i][0]; rr[i] = R.from_matrix(B[i][1]).as_quat()
+    for i in range(1, n):
+        for A in (rot, rr, sw[:, None, 3:], hd[..., 3:]): f = (A[i] * A[i - 1]).sum(-1) < 0; A[i][f] *= -1
+    np.savez(f'{OUT}/{name}.npz', pos=pos, rot=rot, sword=sw, hands=hd, rpos=rp, rrot=rr)
+    with open(f'{OUT}/{name}.raw', 'wb') as f: f.write(np.concatenate([pos.reshape(n, -1), rot.reshape(n, -1), sw, hd.reshape(n, -1), rp, rr.reshape(n, -1)], 1).astype('<f4').tobytes())
+    json.dump(dict(frames=n, bones=len(BONES), robot=RO, **info), open(f'{OUT}/{name}.json', 'w')); print(name, n, 'frames', round(n / FPS, 2), 's', worst)
+
+
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True); n = len(SF) - 1; zero = (np.array([0, RJ0 := .97, 2.05]), UPRIGHT); write('stance', [stand(i / FPS, np.zeros(3)) for i in range(n + 1)], [zero] * (n + 1), dict(root=[0, 0, 0], loop=True))
+    for path in sys.argv[3:]:
+        q = pickle.load(open(path, 'rb')); clip = clipn(path); H_ = q['HND']; tr = Track(q); bot = Bot(readrobot(clip)) if 'robot' in H_ else None; k = np.array(H_['time'], float); F = PchipInterpolator(k[:, 0], k[:, 1]); rz = H_['robot']['stand']; still = (np.array([0, .97, rz]), UPRIGHT); base = {s: np.array(SF[0]['pos'][IX['toe' + s]]) for s in 'LR'}
+        def her(t):
+            c = tr.controls(float(F(min(t, k[-1, 0]))))
+            if t < .15: b = stand(0, np.zeros(3)); w = soft(t / .15); d = mix(b, c, w); d['ball'], d['foot'], d['down'] = c['ball'], {s: mixrot(b['foot'][s], c['foot'][s], w) for s in 'LR'}, c['down']; c = d
+            return c
+        A = H_['robot'].get('answer'); A = PchipInterpolator(*np.array(A, float).T) if A else (lambda f: f); first = H_['robot'].get('start', H_['robot']['frames'][0]); th = H_['robot'].get('thrown')
+        def its(t):
+            f = float(F(min(t, k[-1, 0])))
+            if f < first: return still
+            T, r = rise(still, bot(float(A(f))), min(1, (f - first) / .8)); T = T.copy(); body = [b for b in RO if b[:-1] not in ('uarm', 'farm', 'hand')]; low = lowest(T, r, body if th and t > th['t'] else None); fly = 0
+            if th and t > th['t']:          # lying, its body rests on the floor and an arm that would hang through is laid on it
+                for s_ in 'LR':
+                    arm = [RO.index(a + s_) for a in ('uarm', 'farm', 'hand')]; names = [RO[i] for i in arm]; d = r[arm[0]] @ np.array([0, -1., 0]); ax = np.cross(d, Y); ax = ax / max(1e-6, np.linalg.norm(ax)); turn = lambda g: [R.from_rotvec(ax * g).as_matrix() @ m if i in arm else m for i, m in enumerate(r)]
+                    if lowest(T, r, names) < low:
+                        a_, b_ = 0., 1.4
+                        for _ in range(9): g_ = (a_ + b_) / 2; a_, b_ = (g_, b_) if lowest(T, turn(g_), names) < low else (a_, g_)
+                        r = turn(b_)
+            if th and t > th['t']: u = (t - th['t']) / th['air']; T[2] += th['back'] * (1 - (1 - min(1, u / 1.25)) ** 2); v = (t - th['t'] - th['air']) / .16; fly = th['up'] * 4 * u * (1 - u) if u < 1 else th['bounce'] * 4 * v * (1 - v) if v < 1 else 0
+            if low < 0 or (th and t > th['t'] - .02): T[1] += fly - low          # its lowest point is on the floor, unless it flies
+            for h, a, yaw in H_['robot'].get('jolt', []):         # the blow itself: the trunk snaps away and comes back within a fifth of a second
+                u = (t - h) / .04
+                if u > 0: w = u * np.exp(1 - u); r = [(R.from_rotvec(X * np.radians(a) * w * q_ + Y * np.radians(yaw) * w * q_).as_matrix() @ m if (q_ := JOLT.get(b)) else m) for b, m in zip(RO, r)]
+            return T, r
+        for name, e in H_['play'].items():
+            N0 = int(round(e.get('from', 0) * FPS)); N = int(round(e['until'] * FPS)); root = np.array([0, 0, e['root']]); C = [her(i / FPS) for i in range(N + 1)]; B = [its(i / FPS) for i in range(N + 1)]; m = int(round(e['home'] * FPS)); C += home(lambda i: her((N + i) / FPS) if (N + i) / FPS < k[-1, 0] else tr.controls(k[-1, 1]), root, m, e['steps'], e.get('lift', .07), via=e.get('via')); hold = e.get('follow', .35); end = its(N / FPS + hold)
+            for i in range(1, m + 1):
+                t = i / FPS
+                if e.get('lies'): B.append(its(N / FPS + t))
+                else: u = soft((t - hold * .5) / (m / FPS - hold * .5)); a = its(N / FPS + min(t, hold)); g = np.array([0, .97, a[0][2]]); B.append(rise(a, (g, UPRIGHT), u * .96))
+            info = dict(root=[0, 0, e['root']], clip=clip, hits=[dict(h) for h in H_['hits'] if h['t'] <= N / FPS + .02], map=[round(float(F(min(i / FPS, k[-1, 0]))), 3) for i in range(len(C))], stops=H_.get('stops', {}), stand=rz); write(name, C[N0:], B[N0:], dict(info, start=N0))

@@ -3873,3 +3873,11 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 - **In a rival's seat it keeps the rule about chases** and gets no clues *(my call)*.
 - **Brian, the same day:** "Id like to use this, but I'm very worried about the thinking time", and "I am definitely willing to sacrifice how often they check strength to reduce lag, both around the heart and otherwise". Done: they think as cheaply as today's rivals, on a slowed phone about half, and are still harder (`RIVALS-answers.md`, part 15). What they check less often: *(my calls)*, listed there.
 - **Playable with `galaxy-4.html?rivals=like`** *(my call: an address and a line on the start page, no fourth difficulty)*. Fierce itself has not changed. **For his word, after playing:** whether they become Fierce.
+
+### Swordswoman moved by a video fitted onto her (session of 2027-01-02)
+- 2027-01-02, Brian: the four-hit combo first and finished before anything else, then the overhead slash, then the two quick cuts; the enemy is a plain pale-grey training robot, the same in every clip; budget $40.
+- The stop line moves from $16 to $32, the same four fifths *(my call)*.
+- Draft 2 of the combo and draft 2 of the slash go into 1080p *(my calls)*: in both the blow lands in one clear frame.
+- The robot's movement is read from the clip like hers, at $1.58 for the combo, so it answers each blow as it does in the clip *(my call)*.
+- Where the fresh viewers found the clip itself weak, she leaves it on purpose *(my call)*: a deeper knee and a rising, opening body in the second cut, a straight leg that reaches the robot in the kick, a robot that flies back and lands with a bounce.
+- Hits stop the picture for about 0.06 s; the pose after the last stab is shortened; no strike is *(my call)*.

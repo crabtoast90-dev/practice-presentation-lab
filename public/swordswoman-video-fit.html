@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Swordswoman · fitted to video</title>
+<link rel="preload" href="./swordswoman/her.bin" as="fetch" crossorigin>
+<link rel="preload" href="./swordswoman-video-fit/stance.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="./swordswoman-video-fit/style.css">
+</head>
+<body>
+<main><div id="film"><video id="clip" muted playsinline preload="auto"></video><span>The video clip</span></div><div id="view"><canvas id="stage" aria-label="The swordswoman and a training robot"></canvas><span>Her, same moment</span></div></main>
+<header>
+ <div><h1>Swordswoman, fitted to video</h1><nav><a href="./swordswoman.html">First page</a><a href="./swordswoman-astra.html">Astra</a><a href="./swordswoman-astra-2.html">Astra 2</a></nav></div>
+ <div class="group" aria-label="Camera"><button data-cam="high">High camera</button><button data-cam="close">Close camera</button></div>
+</header>
+<div id="status" role="status">Loading the swordswoman…</div>
+<footer>
+ <div class="row"><b>Play</b><span id="moves"></span><button id="stop" disabled>Stop after this hit</button></div>
+ <div class="row"><b>Compare with the clip</b><span id="compares"></span></div>
+ <div class="row"><button id="slow" aria-pressed="false">Quarter speed</button><button id="loose" aria-pressed="true">Cloth and hair: on</button><input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="Move through the move"></div>
+</footer>
+<script type="module" src="./swordswoman-video-fit/page.js"></script>
+</body></html>
