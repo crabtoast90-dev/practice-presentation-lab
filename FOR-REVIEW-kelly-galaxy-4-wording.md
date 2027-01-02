@@ -488,6 +488,11 @@ The four problems in part 8 are solved (kickoff 82, rules numbers 44 and 45). On
 - **Advice:** see answer 2.
 - **The marks on the map and the keys** in How to play are lines under a heading, not a table (Brian).
 
+### Kelly's lines that were shortened to fit
+
+- End page: "You captured Proserpine, a legendary planet." is now "You captured legendary Proserpine." It wrapped for one word, and the last moment fell off a small phone.
+- The capital's choice: amounts of years already past are not named, so that all six fit on an upright phone.
+
 ## 11. Lines Kelly has not seen: yes, or change?
 
 Written by Claude on January 1, 2027, by the rules in part 1. All of them are in the game. Numbers are live.
