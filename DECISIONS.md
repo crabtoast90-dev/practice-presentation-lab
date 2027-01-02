@@ -2968,6 +2968,36 @@ Brian, with a phone picture of Proserpine's card (the button "Upgrade its Arsena
 
 **Ordered** *(my call on the way)*: as number 1 in `POLISH-galaxy4.md` for the nightly polish room, which does it before its night's area: the change stands beside the price on the button, for an upgrade and for each building offered, also when he cannot afford it; a fighting building never shows a blank.
 
+### Brian's first game on rules number 47 (Standard, Fierce, third): Proserpine, and the turn away from Prestige (2027-01-02, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2027-01-02_Standard_Fierce_3rd.txt`, phone): "Log, was going for Proserpine 6 Prestige early, kind of pivoted away when I saw the effect only applied to base Prestige gain not bonus, was close to winning with random low synergy Legendaries. Might have won if I committed to Prestige."
+
+Nothing new is decided; what he saw is ordered as kickoff 86. Found by Claude, rebuilt on rules number 47, all four fights with rivals replayed right:
+
+**What Proserpine gave him, Energy and as much Science a year, before raises of their own:**
+
+| Year | Prestige planets | Today | 35% with every bonus, the capital's Prestige not counted |
+|---|---|---|---|
+| 31 | 3 | 11 | 20 |
+| 49 | 4 | 20 | 40 |
+| 60 | 3 | 15 | 26 |
+| 88 | 5 and Proserpine | 24 | 58 |
+
+- So kickoff 86 at 35% would be 1.6 to 2.5 times as much as today, and more the more of the set he has.
+
+**What the turn cost.** In year 52.1 Perenna took the place of Embry and his four Prestige planets were three again. Lumen (82 to 97 Energy, 4.7 years away) and Meloria (11 years) were known, free, and their guards beatable.
+
+| From year 52 on | Prestige a year, year 60 | 76 | 82 | End |
+|---|---|---|---|---|
+| As played | 167 | 244 | 328 | 11,358 |
+| Four Prestige planets kept | 220 | 314 | 422 | about 13,800 |
+| Six: Lumen from year 58, Meloria from 68 | 231 | 385 | 522 | about 15,500 |
+
+- **Read with care:** people, technologies and buildings as he had them, the same fights lost. With more Prestige he loses more in them and The Ninefold (12,988) gets more, which leaves the second row only just ahead and the third clearly. Strength in year 76: 3,381 as played, 2,386 and 1,047 on the other two ways, so more rivals could have come.
+- **The three legendary worlds he took instead** (Perenna, Morrow, Kharon) cost 2,048 Energy; Wonders made each worth 19 to 26 Prestige a year. Kharon (848) was replaced by a common Prestige world after 7.7 years, which raised him from 328 to 405 a year at once.
+- **The two lost fights:** without them he has about 13,100 and The Ninefold about 10,500.
+
+**The first look at kickoff 84 in a game of his** *(one game)*: the winner has 12,988 where the last two Standard and Large games of the day before ended at 18,091 and 41,754; nobody has more than 1,985 Energy left (before: up to 7,806 for him and 6,022 for The Orrery); the widest gap in Strength is 16.8, with a rival holding the Heart.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
