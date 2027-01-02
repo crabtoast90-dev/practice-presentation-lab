@@ -2631,7 +2631,7 @@ Brian: "Ok lets change the heart to only have the home unique effect and remove 
 
 **Decided; not built here** (the game logs room changes nothing in the game), **for the design room to order:**
 - **The Heart no longer lifts set bonuses.** Its unique effect is that every planet is at home on every ring. *(Read with his words of the same evening, "increased to 100% bonus": at home earns 100% more and not 50% while you hold it. His to correct.)*
-- **The loser of a fight loses 5% more of its Prestige,** "for now". *(Read as five points more in every year, so 10% becomes 15%. His to correct.)* What the winner is paid grows with it, for him and for rivals.
+- **The loser of a fight loses 5% more of its Prestige,** "for now". *(First read as five points more in every year.)* **Settled the same evening:** "we can do the version that shrinks late". So the five points shrink with the years like the rest: 15% becomes 20% early, and from year 60 on it is two and a half points more, about 10% becoming 12%. What the winner is paid grows with it, for him and for rivals.
 
 **What the second one comes to** *(Claude, rules number 44, his second game of the day, the same fights and no knock-on counted)*. Today the share is 15% early, up to 26% for a leader, and shrinks to half of that between years 30 and 60.
 
@@ -2667,6 +2667,33 @@ Brian, right after the two decisions above: "and lets also do the discussed ener
 - **The Heart's change does part of it:** four Energy planets then no longer count as six, and prices are 15% down and not 35%. In year 80 a legendary world would have been about 1,000 for him, 2.9 years of Energy; his Energy itself goes up by 5 to 8%.
 - **Dearer things alone do not use up the surplus once all is bought:** from year 75.3 on he had six Great buildings and bought nothing more, and took in 4,077 in his 80s.
 - **Rivals have it too:** in year 90 The Orrery made 501 a year and The Cael 455, more than he did.
+
+### Late Energy, the size: about 30% less scaling, spread over everything that gives it (2027-01-01, in the game logs room)
+Brian: "lets try and reduce energy scaling throughout the game by about 30% , with the impact spread across the systems granting it"
+
+**Decided, to be tried:** Energy scales about 30% less, and no single system carries the cut. Not built here; for the design room to order. He did not name a change of prices this time; "scale up costs" of the same evening stands without a number.
+
+**Where his Energy came from** *(Claude; his second game of the day, rules number 44, with the Heart as he has now decided it; shares of what his planets and capital make in a year)*:
+
+| Year | Energy a year | Traits and the capital's own | At home and place | People | Energy set | Star Collectors | Technologies that raise everything |
+|---|---|---|---|---|---|---|---|
+| 20 | 50 | 35% | 20% | 16% | 18% | | 11% |
+| 41 | 135 | 19% | 8% | 16% | 11% | | 46% |
+| 61 | 158 | 15% | 3% | 17% | 9% | 11% | 45% |
+| 80 | 341 | 9% | 6% | 19% | 9% | 11% | 46% |
+
+**Two readings of 30%** *(Claude; the traits, the capital's own income and the Heart's home bonus left alone)*:
+
+| His Energy a year falls by | Year 11 | Year 20 | Year 30 | Year 50 | Year 80 |
+|---|---|---|---|---|---|
+| Every bonus cut by 30% | 16% | 21% | 25% | 39% | 38% |
+| Every bonus cut by 22% | 12% | 16% | 19% | 30% | 29% |
+
+- **The bonuses multiply each other,** so the same cut on each bites harder the later it is. That is the shape he asked for: little early, much late.
+- **The second row is read as his** ("about 30%"): what a year brings is about 30% lower from the middle of the game on. His to correct.
+- **Most of it is not Energy's alone.** People, being at home and the technologies that raise everything (Metropolis, Arcologies, Applied Theory, Long Watch) raise Prestige, Food and Science too. Cut there, all four resources fall; to touch Energy alone they would have to give less for Energy than for the others, and the page would have to say so.
+- **One-time payments are large:** raiders paid him 1,191 in his 60s and 2,846 of the 6,608 he took in in his 70s. They are raised by the Energy set and Energy technologies, but not by people.
+- **Rivals:** with every bonus cut by 30% The Orrery and The Cael, the two richest, lose about half of theirs in year 80, The Vanth a quarter.
 
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
