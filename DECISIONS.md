@@ -3761,3 +3761,13 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 - **In a rival's seat it keeps the rule about chases** and gets no clues *(my call)*.
 - **Brian, the same day:** "Id like to use this, but I'm very worried about the thinking time", and "I am definitely willing to sacrifice how often they check strength to reduce lag, both around the heart and otherwise". Done: they think as cheaply as today's rivals, on a slowed phone about half, and are still harder (`RIVALS-answers.md`, part 15). What they check less often: *(my calls)*, listed there.
 - **Playable with `galaxy-4.html?rivals=like`** *(my call: an address and a line on the start page, no fourth difficulty)*. Fierce itself has not changed. **For his word, after playing:** whether they become Fierce.
+
+## Neighbors no longer skip anything, in the game (kickoff 85, 2027-01-02, rules number 47)
+Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rule as decided in the design room on 2027-01-01 is in `galaxy-4.html`; `?neighbors=old` plays the game before it. No number was changed.
+- **A neighbor is the planet on the very next ring;** an empty ring or a knocked out planet breaks the link. Light's Charges, the 48 worlds that work on neighbors, the Relay, and Shards on the enemy's side.
+- **Left as it was** *(my call, for his word)*: Argent's Chain of Light. "The next planet inward gains 1" goes by order, however far away that planet is, and from the innermost to the outermost. It never asked for a neighbor.
+- **The systems of the Strength ladder keep the old rule** *(my call)*, so they measure as before. The quick estimate was fitted anew; the scale did not move. Right in 89.9% of fights (the bar is 89%, before 90.3%).
+- **Rivals and the stand-in know it by themselves:** they weigh every ring by the game's own rules. No new rule for them.
+- **Wording** *(my calls, for Kelly)*: part 11 of `FOR-REVIEW-kelly-galaxy-4-wording.md`.
+- **Two tests asked for the old Relay rule** and now ask for the new one; a third read "the neighboring planet also attacks" as a line that does not say what the neighbor gets, and now knows it.
+- **Measured:** tables in KellyNToast1 `prototypes/2027-01-01-open-galaxy-neighbors-no-skipping/REPORT.md`. In short: an early rule. Around years 10 to 20 about two systems in five had a link across a gap, from year 60 on hardly any. A system with one loses about a tenth of its Strength. Wins did not move by more than chance.
