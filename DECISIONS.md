@@ -2443,6 +2443,32 @@ In general let's take his changes and apply their approach to new/ changed conte
 
 **Orders:** kickoff 81 is now the wording, `prototypes/2027-01-01-open-galaxy-kellys-wording/` in the studio repository (about 4 hours, $0; the order for the tooltips alone is replaced and was never started); kickoff 82 the four faults, `prototypes/2027-01-01-open-galaxy-four-faults-kelly-found/` (about 1.5 hours, $0). Neither is in the game yet.
 
+### Brian's first game on the new buildings and technologies (Large, Fierce, fifth): a lost legendary world, three lost fights, The Cael out of reach (2027-01-01, in the game logs room)
+Brian, with the log (`hero/galaxy4/logs/open-galaxy-4_BRIAN_2027-01-01_Large_Fierce_5th.txt`, phone): "First game today after some major changes. The rival AI change was noticeable, I had a slow start greeding for an early legendary. It was contested and I lost it, they in fact had 6 planets including 2 legendaries to my 3 planets at that point, which felt a bit unfairly accelerated. They then bullied me, chasing me down and defeating me three times in short succession. This is more bullying of the player early than we'd want long term, though it might be fine for the hardest difficulty depending how many we have. I spent the whole game desperately trying to recover in strength, and didn't manage to until I got Argent with 6 light on year 80, which was too late. I was also being a bit lazy with my energy this game playing on phone while watching tv. I did notice it felt like great buildings might be overpriced once you've spent some on buildings, we should keep an eye on this especially for the flat output ones like gardens or observatory, they need to be worth building sometimes"
+
+Nothing was decided or changed. Found by Claude, rebuilt on rules number 43, all five fights with rivals replayed right:
+- **Which rivals.** Ordinary Fierce. The rivals that play like him are only behind `?rivals=like`, and the log would say so. Since his last game (rules 36) the chase rule of rules 38 holds them back; what they buy changed with buildings, callings and technologies.
+- **The legendary world.** Morrow, revealed to him in year 7.7, taken by The Ninefold in year 28.1. He had its price (258 Energy) from year 16.5, but would have lost to its guards at every moment until then (trial fights, margins -0.64 to -0.97); The Ninefold won them outright. He was 1.0 year away in year 26.6.
+- **Planets and legendary worlds in year 28.2,** counted the same way in all 13 logs: he three and none (fewest so far four), The Vanth four and 1, The Orrery four and 0, The Cael six and 1, The Ninefold six and 2. Six planets by then is usual for a rival (in all 13 games at least one had five or six); two legendary worlds is a first.
+- **The three fights.** The Ninefold was after him from year 28.2 (fight 34.1, Strength 629 to 201), 40.7 (40.8, 995 to 489) and 47.0 (51.0, 1,105 to 1,097; here he had turned on it in year 50.4). They cost him 309 Prestige and about 10 years dark.
+- **Recovery.** Celestine in year 57 took his Strength from 1,135 to 2,636; from year 60 he was second strongest in all but a year or two. Argent: 11,004 to 12,688. From year 78 he would have beaten The Cael in a straight fight (trial fights), for about 5,700 Prestige in year 78 and 7,500 in year 86; he set out in year 79.6, was 0.9 years away in year 86.9, and The Vanth beat it in year 87.2.
+- **Energy.** 343 taken in by year 20 (his win of 2026-12-31 1,087), 789 by year 30. 846 to 1,973 lay unspent from year 62 to 70; two fights with strong raiders (Strength 10,068 to his 5,006 and 8,330) cost 662.
+- **Great buildings, what each gave at once for what it cost** (Master Builders made each four times a plain one and not five):
+
+| Year | Building | Energy | Gave | Pays back in |
+|---|---|---|---|---|
+| 16.7 | Observatory | 80 | 6.0 Science a year | 13 years |
+| 28.2 | Foundry | 93 | 13.4 a year | 7 years |
+| 37.3 | Great Foundry | 525 | 40.3 a year | 13 years |
+| 49.6 | Great Observatory | 730 | 21.6 Science a year | 34 years |
+| 71.7 | Great Arsenal | 986 | Strength up 30% | |
+| 77.0 | Great Bastion | 1,242 | Strength up 8% | |
+| 84.5 | Great Arsenal | 1,446 | Strength up 15% | |
+
+  Without Master Builders the Great Observatory costs 912 and needs 42 years. A legendary world cost him 519 at that moment. He built no Gardens, so the log says nothing of them.
+- **Runaway Strength is back:** The Vanth 390,941 in year 74 against 8,330 for the next with all planets lit. Without the Heart 10,513. At the widest 44 times (year 76).
+- **The strongest rival did not press:** The Vanth, strongest from year 44, set out after nobody from 45 to 79. Its win over The Cael in year 87 paid 11,669 (The Cael lost 6,267, The Vanth's wins count 1.86 times).
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
