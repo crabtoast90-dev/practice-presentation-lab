@@ -2349,6 +2349,19 @@ Brian gave a line on how he plays around each of the 23 legendary worlds, "that 
 - *(My call, his to change, handed to him for kickoff 77's session:)* Aurelune does not widen a Relay.
 - **Order:** kickoff 79, `prototypes/2027-01-01-open-galaxy-legendary-lines/` in the studio repository: the stand-in learns all 23 lines (it knew four), and the rivals get them as a rule on trial, in no difficulty until he has seen the tables. About 3 hours, $0. Not in the game yet.
 
+### The 3D fight is what ships; the flat fight is no longer kept up (2027-01-01, in the design room)
+Brian: "design call, we can move forward with the 3D combat as what we plan to ship. We don't need to keep maintaining the 2D combat."
+
+**Decided:**
+- **Fights on the 3D stage are the game's fights,** the ones that ship.
+- **The flat fight is no longer kept up:** nothing new needs a flat look, and the two need not be held alike any more.
+
+**Where it stands today** *(Claude, rules number 43)*: the 3D stage is a switch that is off unless the player turns it on, and the start page calls it "a trial". The flat fight is also what shows when the stage cannot: a browser that cannot draw it, or a foe's globes not there in time. Not built on the stage: full looks for six Water, Light and Shadow; a picture of their own for 18 of the 23 legendary worlds (five have one); the wording of Mirador's blow thrown back. Six of today's new technologies show nothing of their own on either (Backdraft, Spring Tide, Lightspeed, Afterimage, Veterans, Long Watch). On his phone the stage ran at 60 pictures a second on the test page (2026-12-30); inside the game it has not been read.
+
+*(My calls in the order, his to change:)* the choice "How fights look" leaves the start page and the help page, and every player gets the stage; the flat fight stays in the game, frozen, only for when the stage cannot show a fight, until he decides before shipping whether it goes altogether; the missing looks are listed with what each would take and built on his word, not in this order.
+
+**Order:** kickoff 80, `prototypes/2027-01-01-open-galaxy-3d-fights-by-default/` in the studio repository. About 2.5 hours, $0. Not in the game yet.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
