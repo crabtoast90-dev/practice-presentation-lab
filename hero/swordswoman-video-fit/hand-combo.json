@@ -483,7 +483,7 @@
    "lies": true,
    "lift": 0.1
   },
-  "combo-1": {
+  "combo-1": { "carry": true,
    "until": 0.63,
    "home": 0.8,
    "root": 0.28,
@@ -498,14 +498,9 @@
     ]
    },
    "lift": 0.05,
-   "via": [
-    -0.55,
-    0.85,
-    -0.1
-   ],
    "brake": 0.06
   },
-  "combo-2": {
+  "combo-2": { "carry": true,
    "until": 1.33,
    "home": 0.8,
    "root": 0.38,

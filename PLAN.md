@@ -546,7 +546,8 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 - [x] The underhand swing of the two quick cuts driven from legs and hips, beside the one he scored 4.6.
 - [x] Her, her skeleton and all moves as one file for Blender (`art-library/swordswoman/`).
 - [x] The sword no longer goes through her own legs on the way to the combo's second hit; all three moves tested against her real body and cloak.
-- [ ] Open, not ordered: stopped early, she takes the sword through her own shoulder or chest on the way back to rest (`combo-1`, `combo-2`, `cuts-1`).
+- [x] Stopped early, she no longer takes the sword through her own shoulder or chest on the way back to rest; the Knight's combo is clear of his leg and his shoulder plate.
+- [ ] Open, not ordered: the Knight's overhead slash goes through his own head (0.86 to 0.88 and 1.02 to 1.21 s); `c-sweep` goes through her left arm and chest (0.37 to 0.46 s), `c-low` through head and cloak (0.07 to 0.13 s), both of the second page.
 - [x] Brian's final scores: 4.8 combo (main character quality), 4.7 slash, 4.6 cuts with the new swing (class and enemy quality).
 
 ## Moves for a whole cast, from the fitted swordswoman (Brian's kickoff 87, 2027-01-02)
