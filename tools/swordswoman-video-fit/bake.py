@@ -45,15 +45,57 @@ UPRIGHT = np.array([np.diag([-1., 1, -1])] * len(RO))
 def rise(a, b, w): return a[0] * (1 - w) + b[0] * w, np.array([mixrot(x, y, w) for x, y in zip(a[1], b[1])])
 
 
+SWINGS = np.radians(np.arange(-90, 91, 10)); EASY = 42
+def wrists(C, first):
+    """No wrist bends further than a real one: where it would, the elbow swings round and the fist slants on the grip, found for the whole move at once so nothing jumps."""
+    out = {}; n = len(C)
+    for s in 'LR':
+        cost = np.zeros((n, len(SWINGS)))
+        for i in range(n):
+            sh, hold, bl, pole = first[i]['arm'][s]; p = first[i]['trunk']; out_ = first[i]['out'] * (1 if s == 'L' else -1)
+            for j, w in enumerate(SWINGS):
+                el, *_, b = arm(sh, hold, bl, pole, w); u = np.clip((el - p[0]) @ (p[1] - p[0]) / ((p[1] - p[0]) @ (p[1] - p[0])), 0, 1); near = np.linalg.norm(el - p[0] - u * (p[1] - p[0]))
+                cost[i, j] = (max(0, b - EASY) / 10) ** 2 + (max(0, b - 65) / 6) ** 2 + .5 * (w / .7) ** 2 + (max(0, .20 - near) / .03) ** 2 + (max(0, el[1] - sh[1] - .04) / .07) ** 2 + (max(0, .02 - (el - sh) @ out_ - .06) / .05) ** 2
+        step = ((SWINGS[:, None] - SWINGS[None]) / .12) ** 2; best = cost[0].copy(); back = []
+        for i in range(1, n): q = best[None] + step; k = q.argmin(1); back.append(k); best = q.min(1) + cost[i]
+        j = [int(best.argmin())]
+        for k in back[::-1]: j.append(int(k[j[-1]]))
+        sw = gaussian_filter1d(SWINGS[j[::-1]], 3, mode='nearest')
+        for _ in range(2):          # an arm that is nearly straight has no clear side for its elbow: it takes the side of the moments around it, so the forearm never flips
+            V = []; U = []
+            for i in range(n): sh = first[i]['arm'][s][0]; el, _, wr, *_ = arm(*first[i]['arm'][s], sw[i]); u = nrm(wr - sh); v = el - sh; V.append(v - u * (v @ u)); U.append(u)
+            V = np.array(V); w = np.linalg.norm(V, axis=1, keepdims=True); d = nrm(V); m = nrm(gaussian_filter1d(d * np.clip(w / .12, .03, 1) ** 2, 2.6, axis=0, mode='nearest')); k = np.ones(n)
+            for i in range(n): q = m[i] - U[i] * (m[i] @ U[i]); sw[i] += k[i] * np.arctan2(np.cross(d[i], q) @ U[i], d[i] @ q)
+            sw = gaussian_filter1d(np.unwrap(sw), 1., mode='nearest')
+        ti = gaussian_filter1d([arm(*first[i]['arm'][s], sw[i])[4] for i in range(n)], 2.5, mode='nearest'); out[s] = np.stack([sw, ti], 1)
+    return out
+
+
+def knees(C):
+    """A knee bends the way its foot points, never more than some 50 degrees to the side, and changes side smoothly."""
+    n = len(C); P = [pose(c)[0] for c in C]
+    for s in 'LR':
+        D = []; ax_ = []; mid = []
+        for c, p in zip(C, P): h, k, a = (p[IX[b + s]] for b in ('thigh', 'shin', 'foot')); u = nrm(a - h); d = k - h; d = nrm(d - u * (d @ u)); f = c['foot'][s] @ Zv; f = nrm(f - u * (f @ u)); g = np.arctan2(np.cross(f, d) @ u, f @ d); lim = np.radians(38); g = np.sign(g) * (min(abs(g), lim) + .3 * np.tanh(max(0, abs(g) - lim) / .5)); D.append(R.from_rotvec(u * g).apply(f)); ax_.append(u); mid.append((h + a) / 2)
+        D = nrm(gaussian_filter1d(np.array(D), 2., axis=0, mode='nearest'))
+        for c, d, m in zip(C, D, mid): c['knee'] = dict(c['knee'], **{s: m + d * .4})
+
+
 def write(name, C, B, info):
+    if name != 'stance': knees(C)
     n = len(C); pos = np.zeros((n, len(BONES), 3), np.float32); rot = np.zeros((n, len(BONES), 4), np.float32); sw = np.zeros((n, 7), np.float32); hd = np.zeros((n, 2, 7), np.float32); rp = np.zeros((n, 3), np.float32); rr = np.zeros((n, len(RO), 4), np.float32); worst = dict(short=0, sink=0, wristL=0, wristR=0)
-    first = [pose(c)[4] for c in C]; roll = {}         # how far each forearm is rolled: followed through the whole move, so it never jumps round the other way
+    first = []
+    for c in C: p, r_, _, _, note = pose(c); note['trunk'] = (p[IX['spine']], p[IX['neck']]); note['out'] = nrm(p[IX['uarmL']] - p[IX['uarmR']]); first.append(note)
+    HA = wrists(C, first) if name != 'stance' else {k: np.zeros((n, 2)) for k in 'LR'}
+    if name != 'stance':
+        for k in 'LR': e = np.array([soft(min(i, n - 1 - i) / 9) for i in range(n)])[:, None]; HA[k] = HA[k] * e
+    first = [pose(c, None, {k: HA[k][i] for k in 'LR'})[4] for i, c in enumerate(C)]; roll = {}         # how far each forearm is rolled: followed through the whole move, so it never jumps round the other way
     for k in 'LR':
         a = [first[0]['roll' + k]]
         for q in first[1:]: d = (q['roll' + k] - a[-1] + np.pi) % (2 * np.pi) - np.pi; a.append(a[-1] + d * q['sure' + k])
         a = np.array(a); a -= np.round(np.median(a) / (2 * np.pi)) * 2 * np.pi; w = np.array([q['sure' + k] for q in first]); roll[k] = gaussian_filter1d(np.clip(a, -1.9, 1.9), 2.2, mode='nearest')
     for i in range(n):
-        p, q, s, h, note = pose(C[i], {k: roll[k][i] for k in 'LR'}); pos[i], rot[i] = p, q; sw[i] = np.r_[s[0], s[1]]
+        p, q, s, h, note = pose(C[i], {k: roll[k][i] for k in 'LR'}, {k: HA[k][i] for k in 'LR'}); pos[i], rot[i] = p, q; sw[i] = np.r_[s[0], s[1]]
         for k, x in enumerate('LR'): hd[i, k] = np.r_[h[x][0], h[x][1]]
         worst = {k: round(max(worst[k], float(note[k])), 3) for k in worst}; rp[i] = B[i][0]; rr[i] = R.from_matrix(B[i][1]).as_quat()
     for i in range(1, n):
@@ -72,27 +114,43 @@ if __name__ == '__main__':
             if t < .15: b = stand(0, np.zeros(3)); w = soft(t / .15); d = mix(b, c, w); d['ball'], d['foot'], d['down'] = c['ball'], {s: mixrot(b['foot'][s], c['foot'][s], w) for s in 'LR'}, c['down']; c = d
             return c
         A = H_['robot'].get('answer'); A = PchipInterpolator(*np.array(A, float).T) if A else (lambda f: f); first = H_['robot'].get('start', H_['robot']['frames'][0]); th = H_['robot'].get('thrown')
+        far = Zv * H_['robot'].get('shift', 0); moved = lambda q_: (q_[0] + far, q_[1])
         def its(t):
             f = float(F(min(t, k[-1, 0])))
             if f < first: return still
-            T, r = rise(still, bot(float(A(f))), min(1, (f - first) / .8)); T = T.copy(); body = [b for b in RO if b[:-1] not in ('uarm', 'farm', 'hand')]; low = lowest(T, r, body if th and t > th['t'] else None); fly = 0
+            T, r = rise(still, moved(bot(float(A(f)))), min(1, (f - first) / .8)); T = T.copy(); body = [b for b in RO if b[:-1] not in ('uarm', 'farm', 'hand')]; low = lowest(T, r, body if th and t > th['t'] else None); fly = 0
             if th and t > th['t']:          # lying, its body rests on the floor and an arm that would hang through is laid on it
                 for s_ in 'LR':
-                    arm = [RO.index(a + s_) for a in ('uarm', 'farm', 'hand')]; names = [RO[i] for i in arm]; d = r[arm[0]] @ np.array([0, -1., 0]); ax = np.cross(d, Y); ax = ax / max(1e-6, np.linalg.norm(ax)); turn = lambda g: [R.from_rotvec(ax * g).as_matrix() @ m if i in arm else m for i, m in enumerate(r)]
+                    arm = [RO.index(a + s_) for a in ('uarm', 'farm', 'hand')]; names = [RO[i] for i in arm]; d = r[arm[0]] @ np.array([0, -1., 0]); ax = np.cross(d, Y); ax = ax / max(1e-6, np.linalg.norm(ax)); turn = lambda g: np.array([R.from_rotvec(ax * g).as_matrix() @ m if i in arm else m for i, m in enumerate(r)])
                     if lowest(T, r, names) < low:
                         a_, b_ = 0., 1.4
                         for _ in range(9): g_ = (a_ + b_) / 2; a_, b_ = (g_, b_) if lowest(T, turn(g_), names) < low else (a_, g_)
                         r = turn(b_)
             if th and t > th['t']: u = (t - th['t']) / th['air']; T[2] += th['back'] * (1 - (1 - min(1, u / 1.25)) ** 2); v = (t - th['t'] - th['air']) / .16; fly = th['up'] * 4 * u * (1 - u) if u < 1 else th['bounce'] * 4 * v * (1 - v) if v < 1 else 0
             if low < 0 or (th and t > th['t'] - .02): T[1] += fly - low          # its lowest point is on the floor, unless it flies
+            if FL_ and t > FL_: T, r = flat(t, T, r)
             for h, a, yaw in H_['robot'].get('jolt', []):         # the blow itself: the trunk snaps away and comes back within a fifth of a second
                 u = (t - h) / .04
                 if u > 0: w = u * np.exp(1 - u); r = [(R.from_rotvec(X * np.radians(a) * w * q_ + Y * np.radians(yaw) * w * q_).as_matrix() @ m if (q_ := JOLT.get(b)) else m) for b, m in zip(RO, r)]
             return T, r
+        FL_ = H_['robot'].get('lies')         # from here on it lies: flat on the floor, and an arm left standing in the air sinks down
+        def flat(t, T, r):
+            w = soft((t - FL_) / .1); r = np.array(r)
+            for i, b in enumerate(RO):          # trunk, head and legs level out: a fallen machine lies along the floor, it does not hover in an arch
+                if b[:-1] in ('uarm', 'farm', 'hand', 'foot'): continue
+                d = r[i] @ np.array([0, -1. if b[:-1] in ('thigh', 'shin') else 1., 0]); g = nrm(d * np.array([1, .12, 1])); ax_ = np.cross(d, g); v = np.linalg.norm(ax_)
+                if v > 1e-4: r[i] = R.from_rotvec(ax_ / v * np.arcsin(min(1, v)) * w).as_matrix() @ r[i]
+            body = [b for b in RO if b[:-1] not in ('uarm', 'farm', 'hand')]; low = lowest(T, r, body); T = T.copy(); T[1] -= low * w; low *= 1 - w
+            for s_ in 'LR':
+                arm_ = [RO.index(a + s_) for a in ('uarm', 'farm', 'hand')]; names = [RO[i] for i in arm_]; d = r[arm_[1]] @ np.array([0, -1., 0]) + r[arm_[0]] @ np.array([0, -1., 0]); up = lowest(T, r, names) < low; ax_ = np.cross(d, Y); ax_ = ax_ / max(1e-6, np.linalg.norm(ax_)) * (1 if up else -1); turn = lambda g: np.array([R.from_rotvec(ax_ * g).as_matrix() @ m if i in arm_ else m for i, m in enumerate(r)]); a_, b_ = 0., 1.9
+                for _ in range(9): g_ = (a_ + b_) / 2; hit = lowest(T, turn(g_), names) < low; a_, b_ = (g_, b_) if hit == up else (a_, g_)
+                r = turn(b_ * w if up else a_ * soft((t - FL_ - .05) / .4))
+            return T, r
         for name, e in H_['play'].items():
-            N0 = int(round(e.get('from', 0) * FPS)); N = int(round(e['until'] * FPS)); root = np.array([0, 0, e['root']]); C = [her(i / FPS) for i in range(N + 1)]; B = [its(i / FPS) for i in range(N + 1)]; m = int(round(e['home'] * FPS)); C += home(lambda i: her((N + i) / FPS) if (N + i) / FPS < k[-1, 0] else tr.controls(k[-1, 1]), root, m, e['steps'], e.get('lift', .07), via=e.get('via')); hold = e.get('follow', .35); end = its(N / FPS + hold)
+            N0 = int(round(e.get('from', 0) * FPS)); N = int(round(e['until'] * FPS)); root = np.array([0, 0, e['root']]); C = [her(i / FPS) for i in range(N + 1)]; B = [its(i / FPS) for i in range(N + 1)]; m = int(round(e['home'] * FPS)); bk = e.get('brake'); brake = lambda i: N / FPS + (bk * (1 - np.exp(-i / FPS / bk)) if bk else i / FPS); C += home(lambda i: her(brake(i)) if brake(i) < k[-1, 0] else tr.controls(k[-1, 1]),        # 'brake': what she was doing runs on for that moment only
+                root, m, e['steps'], e.get('lift', .07), via=e.get('via')); hold = e.get('follow', .35); end = its(N / FPS + hold)
             for i in range(1, m + 1):
                 t = i / FPS
                 if e.get('lies'): B.append(its(N / FPS + t))
                 else: u = soft((t - hold * .5) / (m / FPS - hold * .5)); a = its(N / FPS + min(t, hold)); g = np.array([0, .97, a[0][2]]); B.append(rise(a, (g, UPRIGHT), u * .96))
-            info = dict(root=[0, 0, e['root']], clip=clip, hits=[dict(h) for h in H_['hits'] if h['t'] <= N / FPS + .02], map=[round(float(F(min(i / FPS, k[-1, 0]))), 3) for i in range(len(C))], stops=H_.get('stops', {}), stand=rz); write(name, C[N0:], B[N0:], dict(info, start=N0))
+            info = dict(root=[0, 0, e['root']], clip=clip, hits=[dict(h) for h in H_['hits'] if h['t'] <= N / FPS + .02], map=[round(float(F(min(i / FPS, k[-1, 0]))), 3) for i in range(len(C))], stops=H_.get('stops', {}), stand=rz, cam=H_['cam']); write(name, C[N0:], B[N0:], dict(info, start=N0))

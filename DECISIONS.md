@@ -3942,6 +3942,10 @@ Brian: "Keep 20%, and also change Master Builders to only count as four towards 
 - The robot's movement is read from the clip like hers, at $1.58 for the combo, so it answers each blow as it does in the clip *(my call)*.
 - Where the fresh viewers found the clip itself weak, she leaves it on purpose *(my call)*: a deeper knee and a rising, opening body in the second cut, a straight leg that reaches the robot in the kick, a robot that flies back and lands with a bounce.
 - Hits stop the picture for about 0.06 s; the pose after the last stab is shortened; no strike is *(my call)*.
+- 2027-01-02, Brian on the combo: **4.4**, "a much improved result"; the hands look a little off. He added $25 to fal and wants a detailed report for the workflow room, with time and cost of repeating and scaling the method.
+- The hands, in all moves: elbow and fist are now turned together over the whole move so that no wrist bends past about 80 degrees (it was up to 107), and knees and elbows change side smoothly *(my call)*.
+- Draft 2 of the cuts goes into 1080p *(my call)*. In that clip she slides backwards on standing feet after the second cut; her feet stay where they are on the page *(my call)*.
+- The robot falls faster than in the clip after the rising cut and lies flat, in the combo too *(my calls)*, after a fresh viewer found the falls weightless.
 
 ## Neighbors no longer skip anything, in the game (kickoff 85, 2027-01-02, rules number 48)
 Brian: "Oh, I don't like neighboring skipping empty rings, remove that". The rule as decided in the design room on 2027-01-01 is in `galaxy-4.html`; `?neighbors=old` plays the game before it. No number was changed.

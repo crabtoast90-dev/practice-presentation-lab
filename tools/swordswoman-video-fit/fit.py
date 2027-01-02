@@ -20,7 +20,19 @@ def bend(a, c, l1, l2, pole):
     u = c - a; d = np.clip(np.linalg.norm(u), abs(l1 - l2) + 1e-4, l1 + l2 - 1e-5); u = nrm(u); x = (l1 * l1 - l2 * l2 + d * d) / (2 * d); v = nrm(pole - u * (pole @ u)); return a + u * x + v * np.sqrt(max(0, l1 * l1 - x * x)), -np.cross(u, v)
 
 
-def pose(c, roll=None):
+TILT = .32
+def arm(sh, hold, bl, pole, swing=0., tilt=None):
+    """One arm to its place on the grip. swing: the elbow turned round the line from shoulder to wrist; tilt: the fist slanted on the grip (None: as much as helps the wrist)."""
+    back = -nrm((lambda q: q - bl * (q @ bl))(hold - sh)); cuff = back; el = None; g = 0. if tilt is None else tilt
+    for i in range(5):
+        if el is not None:
+            w = el - hold; w = w - bl * (w @ bl); a = np.arctan2(np.cross(back, w) @ bl, back @ w); a = np.clip(a, -1.25, 1.25) * soft(np.linalg.norm(w) / .08); cuff = R.from_rotvec(bl * a).apply(back)
+            if tilt is None: v = nrm(el - hold); g = float(np.clip(np.arctan2(v @ bl, max(.15, v @ cuff)) - np.arctan2(FIST[1], FIST[0]), -TILT, TILT))
+        side = np.cross(cuff, bl); hr = R.from_rotvec(side * g).as_matrix() @ np.stack([cuff, bl, side], 1); wr = hold + hr @ FIST; u = nrm(wr - sh); el, n = bend(sh, wr, UP_, LO_, R.from_rotvec(u * swing).apply(pole) if swing else pole)
+    return el, n, wr, hr, g, float(np.degrees(np.arccos(np.clip(nrm(wr - el) @ hr @ nrm(-FIST), -1, 1))))
+
+
+def pose(c, roll=None, hand=None):
     """Every bone from the controls of one moment: pel, rot{pelvis spine chest neck head clavL clavR}, grip, blade, edge, elbow{}, ball{}, foot{} (matrix), down{} (1 while it stands), knee{}."""
     r = dict(c['rot']); pos = {}; note = dict(short=0., sink=0.); base = c['pel'].copy(); feet = {}
     for s in 'LR':
@@ -34,13 +46,10 @@ def pose(c, roll=None):
     grip, bl = c['grip'].copy(), nrm(c['blade']); e = nrm(c['edge'] - bl * (c['edge'] @ bl)); sword = np.stack([e, bl, np.cross(e, bl)], 1); arms = {}
     for rnd in range(8):
         for s in 'LR':
-            on = c['hold'][s] if 'hold' in c else 1.; hold = grip + bl * HOLD[s]; sh = pos['clav' + s] + r['clav' + s] @ (rest['uarm' + s] - rest['clav' + s]); pole = c['elbow'][s] - (sh + hold) / 2; back = -nrm((lambda q: q - bl * (q @ bl))(hold - sh)); cuff = back; el = None
-            for i in range(4):
-                if el is not None:
-                    w = el - hold; w = w - bl * (w @ bl); a = np.arctan2(np.cross(back, w) @ bl, back @ w); a = np.clip(a, -1.25, 1.25) * soft(np.linalg.norm(w) / .08); cuff = R.from_rotvec(bl * a).apply(back)
-                hr = np.stack([cuff, bl, np.cross(cuff, bl)], 1); wr = hold + hr @ FIST; el, n = bend(sh, wr, UP_, LO_, pole)
+            on = c['hold'][s] if 'hold' in c else 1.; hold = grip + bl * HOLD[s]; sh = pos['clav' + s] + r['clav' + s] @ (rest['uarm' + s] - rest['clav' + s]); pole = c['elbow'][s] - (sh + hold) / 2; el, n, wr, hr, g, _ = arm(sh, hold, bl, pole, *(hand[s] if hand else (0., 0.)))
             arms[s] = (sh, el, wr, hr, n, np.linalg.norm(wr - sh) - (UP_ + LO_) * .992)
         o = [max(0, arms[s][5]) for s in 'LR']
+        note['arm'] = {s: (arms[s][0], grip + bl * HOLD[s], bl, c['elbow'][s] - (arms[s][0] + grip + bl * HOLD[s]) / 2) for s in 'LR'}
         if max(o) < 1e-4: break
         for k, s in enumerate('LR'):
             if o[k] > 0: grip = grip + nrm(arms[s][0] - arms[s][2]) * o[k] * 1.04; note['short'] = max(note['short'], o[k])
@@ -80,6 +89,8 @@ def solve(clip, stance, blade):
     # how far off the reader was where the truth is known
     M, eye = look(cam); tp = np.array([st['pos'][IX[b]] for b in ORDER]); rp = np.array([(first['J'] @ M)[MAP[b]] for b in ORDER]); h = [ix['thighL'], ix['thighR']]; rp += tp[h].mean(0) - rp[h].mean(0); err = np.linalg.norm(rp - tp, axis=1) * 100; raw = np.array([M.T @ first['G'][MAP[b]] for b in ORDER])
     report = dict(joint_cm={b: round(float(err[ix[b]]), 1) for b in ORDER if b[:-1] in ('uarm', 'farm', 'hand', 'shin', 'foot')}, mean_cm=round(float(np.mean([err[ix[b]] for b in ORDER if b[:-1] in ('uarm', 'farm', 'hand', 'shin', 'foot')])), 1))
+    dx = np.zeros(n); gl = HND.get('glide')          # she slides over the floor in the clip though she stands: taken out by the foot that should not move
+    if gl: P_ = [person(f'{H}poses/{clip}-{f:03d}.json') for f in fr]; j = P_[0]['names'].index(gl['foot'] + '-big-toe-tip'); x_ = np.array([q['k2'][j, 0] for q in P_]); dx = np.where(t >= gl['from'], x_[fr.index(gl['from'])] - x_, 0.); dx[t >= gl['from']] = gaussian_filter1d(dx[t >= gl['from']], 1., mode='nearest'); k2[:, :, 0] += dx[:, None]
     for b, bad in HND.get('bridge', {}).items():             # frames where the reader mixed something up: carried over from the good ones around
         good = [i for i, f in enumerate(fr) if f not in bad]; S_ = Turn(t[good], rot[good][:, ix[b]])
         for f in bad: rot[fr.index(f), ix[b]] = S_(float(f))
@@ -94,6 +105,9 @@ def solve(clip, stance, blade):
             for i in range(b0 + 1, a1): ball[s][i, 1] = max(ball[s][i, 1], .022 + min(.06, .25 * np.linalg.norm(p1 - p0)) * np.sin(np.pi * (t[i] - t[b0]) / (t[a1] - t[b0])))
     # ---- the sword: its tip and line in the picture, a known length, the reader's hands
     B = {int(k): v for k, v in json.load(open(blade)).items()}; fix = {int(k): v for k, v in HND.get('sword', {}).items()}; F = 540 / np.tan(np.radians(cam['fov']) / 2); sg, sq = np.array(st['sword'][:3]), R.from_quat(st['sword'][3:]).as_matrix(); g0, d0, hint = [], [], []
+    for i, f in enumerate(fr):
+        if f in B: B[f] = [B[f][0], B[f][1] + dx[i], *B[f][2:]]
+        if f in fix and 'tip' in fix[f]: fix[f] = dict(fix[f], tip=[fix[f]['tip'][0] + dx[i], fix[f]['tip'][1]])
     for s in 'RL':
         q0 = R.from_quat(tr['hand' + s]).as_matrix(); oh = q0.T @ (sg - np.array(st['pos'][IX['hand' + s]])); g0.append(w[:, ix['hand' + s]] + np.einsum('tij,j->ti', rot[:, ix['hand' + s]], oh)); d0.append(np.einsum('tij,j->ti', rot[:, ix['hand' + s]], q0.T @ sq[:, 1]))
     hid = np.array([.05 if f not in HND.get('hidden', []) else .30 for f in fr]); G0 = .5 * (g0[0] + g0[1]); D0 = np.array([.8 * a + .2 * b for a, b in zip(*d0)]); tip, ang = np.full((n, 2), np.nan), np.full(n, np.nan); sign = np.zeros(n)

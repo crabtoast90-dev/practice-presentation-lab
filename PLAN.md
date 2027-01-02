@@ -536,6 +536,7 @@ Page `end-look.html`. Question: which look makes the end of the game read like a
 ## Swordswoman moved by a video fitted onto her (Brian's kickoff 86, 2027-01-02)
 - [x] Page `swordswoman-video-fit.html`: resting stance, robot that reacts, two cameras, quarter speed, clip above and her below, cloth and hair on and off, links to the three earlier pages.
 - [x] Four-hit combo with all four changes: own first frame, half-speed clip, pose read per frame and put right by hand, cloth and hair last. Can be left after each of the first three hits.
-- [ ] Overhead slash: both drafts made, the second chosen; waits for credit on fal.
-- [ ] Two quick cuts: words ready; waits for credit on fal.
-- [ ] Brian's look score for the combo.
+- [x] Overhead slash.
+- [x] Two quick cuts; can be left after the first.
+- [x] Brian's look score for the combo: 4.4.
+- [ ] Brian's look scores for the slash and the two quick cuts.
