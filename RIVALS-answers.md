@@ -722,3 +722,36 @@ Two measures. **By following:** all systems of these games that held the world f
 3. **I no longer stand behind "switch `soon` and `round` on" of part 11.** That 49% had no control for the luck of the seats, and the stand-in does not win less against them here either.
 4. **What is missing is Strength, not sets.** In your logs (part 11, older rules) a rival earns more than you from year 40 on and puts little of it into fighting. The next rule to try is about what a rival's Energy and buildings are for between years 40 and 60, not about which worlds it collects.
 5. **Your lines themselves I would keep as they are,** but for a look at Eldrane: I would read it as "four Fire and four Ice, and then Prestige" rather than as much as possible.
+
+## 14. The stand-in in the rivals' seats: could it be the new Fierce? *(asked by Brian, 2027-01-01; rules number 43)*
+
+His question: "Could we not use the standin as the new fierce then?" Nothing is switched on. 440 whole games, every line-up on the same maps (`scripts/galaxy4-fierce.mjs`). In a rival's seat the stand-in keeps the rule about chases (it buys nothing that makes it stronger at once while the first player is after it), gets no clues, and starts with the world a rival starts with. The player's seat is the stand-in too.
+
+| Four rivals against the player's seat, 80 maps (half Large) | Today's Fierce | **Four stand-ins with the extra earnings of Fierce** | Four stand-ins without them |
+|---|---|---|---|
+| The player's seat wins | 28, 35% ±10 | **12, 15% ±8** | 35, 44% ±11 |
+| Its place on average | 2.6 | 3.4 | 2.4 |
+| A rival's Strength, year 40 / 60 / 75 (the middle one) | 206 / 543 / 1,031 | 688 / 2,714 / 4,524 | 541 / 2,010 / 3,270 |
+| The player's | 1,026 / 3,954 / 50,991 | 625 / 2,499 / 4,696 | 794 / 3,364 / 7,139 |
+| A rival is the strongest of all, years 40 to 85 | 33% | 81% | 57% |
+| Rivals catch the player, a game (and before year 40) | .5 (.2) | 2.4 (.2) | 1.5 (.1) |
+| Of all fights rivals begin, against the player (even: 25%) | 9% | 28% | 21% |
+| Fights between systems before year 40, a game | 1.5 | .6 | .4 |
+| The Heart goes to the player | 68% | 16% | 44% |
+| Legendary worlds by year 50, player / a rival | 1.57 / .72 | 1.29 / .88 | 1.41 / .82 |
+| How alike the rivals' worlds are at the end (1: the same) | .63 | .64 | .62 |
+| Thinking of four rivals, a step | 3.3 ms | **17.7 ms** | 16.0 ms |
+
+- **With the extra earnings it is clearly harder:** 24 of 80 maps lost that were won, 8 the other way (by chance alone 1%).
+- **Without them it is not:** 44% against 35% is within chance, and certainly not harder.
+- **One or two of them among today's rivals change little** (40 maps each): the player's seat wins 25% with either, where it won 30%.
+- **A weaker player in that seat** (one of today's rivals without extra earnings, 20 maps) wins 1 instead of 5.
+- **The player's seat is worth a lot by itself:** against four copies of itself with nothing extra it wins 44%, where 20% would be even. It chooses its first world and alone gets clues. So part of "30 times as strong as a typical rival" (part 13) was the seat and not the player.
+- **His rules hold:** the player is not singled out (28% where 25% is even), early fights become fewer, and the player still takes more legendary worlds than a rival. Games do not become more alike.
+
+### My opinion *(Claude's)*
+**Yes, all four of them, with the extra earnings, are the best candidate for a new Fierce so far,** and the first thing tried that makes it harder at all. Roughly carried over to Brian (he won 7 of his 11 logged games, 64%, under older rules), it would put him near 35 to 40%, which is his target; that is a guess from few games. Two things come first:
+1. **Thinking has to become about five times cheaper,** and be spread over several steps, or phones will stutter.
+2. **Brian has to play it.** It catches the player about five times as often, and the Heart becomes hard to get. Whether that is a better game no simulation can say. If it is too much, the extra earnings are the dial: between none (44%) and all (15%).
+
+If it becomes Fierce, the stand-in in the player's seat is no longer an independent yardstick: it would play against itself.

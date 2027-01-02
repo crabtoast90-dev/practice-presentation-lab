@@ -3284,3 +3284,8 @@ Brian, after kickoff 77's report: "Yeah you can buff the great buildings. Let's 
 
 ## Master Builders counts as four, and 20% stays (2027-01-01, rules number 43)
 Brian: "Keep 20%, and also change Master Builders to only count as four towards the next price". With it a Great step adds 64% to the next price instead of 80%. Steps bought before choosing it keep counting as five *(my call)*.
+
+## The stand-in tried as the new Fierce (Brian asked for the test, 2027-01-01, no change of rules)
+- **Nothing is switched on.** 440 games, `RIVALS-answers.md`, part 14. Four stand-ins with the extra earnings of Fierce: the player's seat wins 15% instead of 35%. Without the extra earnings 44%. One or two among today's rivals change little.
+- **In a rival's seat it keeps the rule about chases** and gets no clues *(my call)*.
+- **For his word:** make it ready to be played (its thinking is five times too slow for phones), behind a switch, and let him play it.
