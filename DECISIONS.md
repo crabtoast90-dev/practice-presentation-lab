@@ -2810,6 +2810,13 @@ Nothing new is decided; kickoff 84 stands. Found by Claude, rebuilt on rules num
 
 - **The Heart's change works against him here:** his wins then pay 1.25 times and not 1.60, which is about what the five points add, and on trial he loses the fight with The Cael in year 87.5, which he won. So with all three changes this game comes out close again, and this log cannot say to whose side.
 
+### The year 60 measure goes by Strength, not by Prestige (2027-01-01, in the game logs room)
+Brian: "for the year 60 leader measure, I think we should actually be measuring who has the highest strength at year 60, not the most prestige"
+
+- **Decided:** the system with the most Strength in year 60 is the one held against the aim of about half the games won. *(He named no other number, so the half stays; Claude's reading.)*
+- **The 15 filed games:** the strongest in year 60 won 8 (53%), the leader in Prestige 5 (33%). The list is in `hero/galaxy4/logs/LOG-ROOM.md`.
+- **Still to be changed, not by this room:** the balance runs and every older figure for "the leader of year 60" (28 and 36%, 43% and so on) go by Prestige and do not compare with this.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*

@@ -12,6 +12,28 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 
 **What a late win pays (Brian, 2027-01-01):** "I'm fine with some lead wins paying more than $5,000. The $3,000 to $5,000 was a general estimate. I think it's appropriate that the win amount scales with how much prestige the person you're fighting has, as well as how much they lose." (Dictated: late wins, no dollars.) So a win over 5,000 is no fault by itself: report it beside the loser's Prestige and how many times the loss the winner was paid. He suspects fights may have to pay a little more, because in the game in which they felt right he held the Heart. Later that evening he decided it: the loser loses 5% more of its Prestige "for now", and the Heart loses its step up for sets (`DECISIONS.md`, "The Heart loses its set bonus"). Not in the game yet: with each log, see whether its rules number has them.
 
+**The year 60 measure (Brian, 2027-01-01):** "for the year 60 leader measure, I think we should actually be measuring who has the highest strength at year 60, not the most prestige". So from now on: the strongest system in year 60 should win about half of all games. A system whose planets are dark counts with its last Strength while lit. The entries below up to rules number 45 still name the leader in Prestige; all 15 games by the new measure:
+
+| Rules | Game | Strongest in year 60 | Next | Won? |
+|---|---|---|---|---|
+| 2 | 12-27 Large 4th | The Cael 3,123 | 1,964 | no, 3rd |
+| 3 | 12-27 Large 2nd | The Vanth 1,148 | 1,094 | yes |
+| 3 | 12-28 Standard 1st | The Cael 1,099 | 915 | no, 3rd |
+| 3 | 12-28 Standard 5th | The Cael 3,284 | 1,285 | yes |
+| 6 | 12-28 Large 1st | The Cael 1,572 | 711 | no, 2nd |
+| 7 | 12-29 Standard, Kelly | Kelly 1,513 | 868 | yes |
+| 11 | 12-30 Large 4th | Brian 983 | 537 | no, 4th |
+| 15 | 12-31 Large 1st | Brian 3,804 | 1,448 | yes |
+| 18 | 12-31 Standard 1st | Brian 1,773 | 767 | yes |
+| 28 | 12-31 Large 1st, `_b` | Brian 7,527 | 1,654 | yes |
+| 36 | 12-31 Large 1st, `_c` | The Cael 2,072 | Brian 2,053 | no, 4th |
+| 36 | 12-31 Large 1st, `_d` | Brian 6,035 | 1,348 | yes |
+| 43 | 01-01 Large 5th | The Vanth 10,563 | 3,275 | no, 2nd |
+| 44 | 01-01 Large 1st | Brian 6,546 | 736 | yes |
+| 45 | 01-01 Standard 2nd | Brian 23,776 | 11,351 | no, 2nd |
+
+8 of 15 (53%); by Prestige it was 5 of 15. Logs under rules 1 to 5 hold the older Strength on paper.
+
 ## Brian's games against Fierce, won and played (target 40%)
 Only games whose log is filed here. A game played across several numbers of the rules counts under the last.
 
@@ -104,7 +126,7 @@ Were 40% true all along, 8 or more wins in 14 would come about one time in seven
 
 ## What repeats (15 games, rules 2 to 45: a hint, not proof)
 - Whoever took the Heart won 10 of 15, and ended as the strongest system in 14 of 15. The other is Brian on 2026-12-30, whose planets were dark at the end.
-- Whoever led in year 60 won 5 of 15 (Kelly's game, Brian's first three Large ones of 2026-12-31, and The Cael on 2027-01-01).
+- Whoever was strongest in year 60 won 8 of 15 (table at the top; aim about half): the player 6 of the 8 times it was the player, a rival 2 of 7. Whoever led in Prestige then won 5 of 15.
 - Seven of the nine wins had no lost fight with a rival (11, 7, 4, 4, 4, 12 and 9 won). The other two are Brian's Prestige wins, of 2026-12-28 and the third Large one of 2026-12-31. In both the system that took the Heart did not come for him afterwards.
 - In the five games of 2026-12-31 a rival came for Brian once (The Ninefold, year 31); he began 26 of the 28 fights, one came about by chance. In four of the five he was the strongest for most or all of the time from year 45, so that was right (Brian, 2027-01-01). The fault is in the third Large one: The Cael, strongest from year 65 to the end, won one fight with a rival in those 25 years (year 87) and never came for him. The same on 2027-01-01: The Vanth, strongest from year 44, went for nobody from 45 to 79.
 - A rival came for the player and won before year 40 in 4 of 15 games (all Brian's), so the early chase of 2027-01-01 is not new; three lost fights by year 51 are.
