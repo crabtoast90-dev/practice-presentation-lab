@@ -229,8 +229,10 @@ export const listPrice = (s, rarity) => cost(s, PRICE[rarity], climbOf(s));
 // p: the planet it stands on
 export const buildPrice = (s, p, great = false) => sitePrice(s, worldOf(p).rarity, great);
 // s.works: what every building this system ever bought costs in the price list, a Great step too, added up, whatever became of them. It raises the price of the next one and nothing else (Brian, 2027-01-01). more: as if that much more had been bought. s.built: how many they were.
-export const workPrice = (s, great = false, more = 0) => cost(s, WORK.first * (great ? WORK.great - (read(s).T.master ?? 0) : 1) * (1 - (read(s).T.cheap ?? 0)), WORK.climb ? 1 + WORK.climb * ((s.works ?? 0) + more) / 100 : (1 + WORK.more) ** ((s.built ?? 0) + !!more));
-const bought = (s, great) => { s.built = (s.built ?? 0) + 1; s.works = (s.works ?? 0) + WORK.first * (great ? WORK.great : 1); };
+// greatOf: how many buildings a Great one costs, and counts for: five, with Master Builders four (Brian, 2027-01-01: "change Master Builders to only count as four towards the next price").
+export const greatOf = (s) => WORK.great - (read(s).T.master ?? 0);
+export const workPrice = (s, great = false, more = 0) => cost(s, WORK.first * (great ? greatOf(s) : 1) * (1 - (read(s).T.cheap ?? 0)), WORK.climb ? 1 + WORK.climb * ((s.works ?? 0) + more) / 100 : (1 + WORK.more) ** ((s.built ?? 0) + !!more));
+const bought = (s, great) => { s.built = (s.built ?? 0) + 1; s.works = (s.works ?? 0) + WORK.first * (great ? greatOf(s) : 1); };
 export const sitePrice = (s, rarity, great = false) => (SAME.on ? workPrice(s, great) : cost(s, (SITE.on ? SITE[rarity][+great] : great ? PRICE.great : PRICE.build) * (1 - (read(s).T.cheap ?? 0)), SITE.on ? 1 : older(s)));
 export function survey(G, i, id) { const n = G.nodes[id], s = G.sys[i]; if (n.known[i] || !n.world || !(n.found?.[i] || s.at === id || s.probes.some((p) => p.at === id))) return {}; return reveal(G, i, n); }
 function reveal(G, i, n) { const s = G.sys[i], got = {}; n.known[i] = true; if (read(s).T.survey) { got.science = get(s, 'science', Math.round(6 + G.t * .5)); } if (read(s).T.prospect) got.energy = get(s, 'energy', grows(MORE.prospect, G.t)); return got; }

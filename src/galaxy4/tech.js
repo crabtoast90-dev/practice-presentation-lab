@@ -58,7 +58,7 @@ if (MORE.on) {
   add(null, 1, 'catchers', 'Comet Catchers', 'Comets give you twice as much', { comets: 1 });
   add(null, 2, 'veterans', 'Veterans', `All your planets strike ${p(.03)} harder for every fight you have won, up to ${p(MORE.vets)}`, { vet: .03 }, 1);
   add(null, 2, 'watch', 'Long Watch', `A planet you have held for ${MORE.watch.years} years earns ${p(MORE.watch.earn)} more and strikes ${p(MORE.watch.strike)} harder`, { watch: 1 });
-  add(null, 2, 'master', 'Master Builders', 'A Great building costs four times a building, not five times', { master: 1 });
+  add(null, 2, 'master', 'Master Builders', 'A Great building costs as much as four buildings, not five, and counts as four towards the next price', { master: 1 });
   now('guns', { line: 'All your planets strike 15% harder', fx: { strike: .15 } });
   if (NEW.shadow) now('chorus', { line: 'Your Echoes bounce on to one more enemy planet', fx: { chorus: 1, far: 1 } }); // chorus alone: as it was, for the systems of the ladder (once in core.js)
 }

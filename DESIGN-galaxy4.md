@@ -337,7 +337,7 @@ The capital is your star. It cannot be attacked, does not fight, and makes the s
 | **Comet Catchers** | any system | early | Comets give you twice as much |
 | **Veterans** | any system | strong | All your planets strike 3% harder for every fight you have won, up to 30% |
 | **Long Watch** | any system | strong | A planet you have held for 30 years earns 25% more and strikes 15% harder |
-| **Master Builders** | any system | strong | A Great building costs four times a building, not five times |
+| **Master Builders** | any system | strong | A Great building costs as much as four buildings, not five, and counts as four towards the next price |
 
 ## 14. Prices
 
