@@ -5,7 +5,7 @@ import { BUILD as BUILDS, CALL, COMET, TIME } from './data.js';
 import { byId, HEART } from './worlds.js';
 import { copy, fresh, live, out, read, trial } from './core.js';
 import { guess } from './strength.js';
-import { as, PROUD } from './brain.js';
+import { arms, as, chased, PROUD } from './brain.js';
 import { ALWAYS, builds, BUILDINGS, kept, placed, planOf, stands, worthOf } from './lines.js';
 import * as R from './game.js';
 
@@ -92,11 +92,14 @@ export function prey(G, s, tries = null, { eager = false, open = false, goal = n
 function chaser(G, s) { for (const o of G.sys) { if (o === s || out(o) || R.calm(s, o) > LIKE.flee.near || s.side === 0 && !R.inSight(G, o)) continue; if (o.hunt !== s.side && !(s.at != null && o.path.at(-1) === s.at)) continue; if (trial(s, o).margin >= 0) continue; const y = R.reach(G, o.side, s.side, R.between(s, o), true); if (y != null && y <= LIKE.flee.near) return o; } return null; }
 function shelter(G, s, o) { const from = R.between(s, o); let best = null; for (const { n } of G.nodes.filter((n) => n.seen[s.side] && n.id !== s.at && !R.guarded(G, n.id) && !(n.heart && R.gated(n))).map((n) => ({ n, a: R.between(s, n), b: R.between(o, n) })).filter((x) => x.a < LIKE.flee.far && x.b - x.a > from * .25).sort((a, b) => b.b - b.a - (a.b - a.a)).slice(0, 10)) { const y = R.years(G, s, n.id), z = R.years(G, o, n.id); if (y == null || z == null || z - y < LIKE.flee.lead) continue; const g = n.world && n.taken < 0 && n.known[s.side] && R.priceOf(n.world, s) <= s.energy + income(G, s) * y ? gain(G, s, n.world) : null, v = z - y + (g && g.u > .05 ? 3 + g.u * 4 : 0); if (!best || v > best.v) best = { v, id: n.id }; } return best?.id ?? null; }
 
+// In a rival's seat (scripts/galaxy4-fierce.mjs) it keeps the rule of the rivals: while the first player is after it, it buys nothing that makes it stronger at once (chased in brain.js). In the first seat that is never so.
+const bought = (s, b) => { const m = s.rings.slice(); m[b.r] = { ...m[b.r], ...(b.great ? { great: true } : { b: b.b }) }; return m; };
+const allowed = (G, i, s, L) => (chased(G, i) ? L.filter((b) => b.c <= s.energy && !arms(s, bought(s, b))) : L);
 export function* ponder(G, B) {
   B.next = G.t + LIKE.every; const i = B.side, s = G.sys[i], t = G.t, left = TIME.years - t, tries = { n: 0 }, aim = (id) => (id != null && rarity(G.nodes[id].world ?? HEART) === 'legendary' && G.nodes[id].world !== HEART ? G.nodes[id].world : null); s.nerve = LIKE.win; let P = plays(G, s, aim(B.want));
   if (s.offer) R.learn(G, i, learns(s, t));
   for (const p of s.probes) if (p.at != null && !p.path.length) R.scout(G, i, p, null, true);
-  if (t >= CALL.from && !s.call) R.setCall(G, i, calls(s));
+  if (t >= CALL.from && !s.call) { const k = calls(s); if (!(chased(G, i) && arms(s, s.rings, { call: { k, lv: 1 } }))) R.setCall(G, i, k); }
   for (const n of G.nodes) if (n.found?.[i] && !n.known[i]) R.survey(G, i, n.id);
   for (const m of s.moons.slice()) { let best = null; const base = worth(as(s, s.rings), t) + near(s, s); for (const { p, r } of live(s)) { if (p.moon || byId[p.id].kinds.includes(m)) continue; const q = s.rings.slice(); q[r] = { ...p, moon: m }; const a = as(s, q), v = worth(a, t) + near(s, a) - base; if (!best || v > best.v) best = { v, r }; } if (best) R.setMoon(G, i, best.r, m); else break; }
   if (t > (B.sorted ?? 0)) { B.sorted = t + 3; R.order(G, i, sorted(s, t)); }
@@ -113,11 +116,11 @@ export function* ponder(G, B) {
   let keep = want && (key || R.planets(s) < 3) ? Math.max(0, want.c - inc * want.y) : 0; // held back only on the way to a rare or legendary world, and for the first three worlds
   const due = all[i] > best * LIKE.clear || !key || want.T > 6 ? TIME.heart - LIKE.there : LIKE.late - 1, going = toHeart != null && t + toHeart >= due && (!G.heart || wins(G, s, G.nodes[0]) > 0); if (going) keep = Math.max(keep, R.priceOf(HEART, s) - inc * (Math.max(0, TIME.heart - t) + TIME.gate));
   // What is left over goes into the capital and into buildings
-  for (let k = 0; k < 4; k++) { const L = R.planets(s) > 2 || t > 12 ? works(s, t) : [], b = L[0], c = s.call && s.call.lv < CALL.cost.length ? R.callPrice(s) : null, cv = c == null ? 0 : worth(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), t) - worth(as(s, s.rings), t), cq = c == null ? 0 : cv / Math.pow(c, .8); if (cq > (b?.q ?? 0) && s.energy - c >= keep) { R.raiseCall(G, i); continue; } if (b && s.energy - b.c >= keep) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); continue; } break; }
+  for (let k = 0; k < 4; k++) { const L = R.planets(s) > 2 || t > 12 ? allowed(G, i, s, works(s, t)) : [], b = L[0], c = s.call && s.call.lv < CALL.cost.length && !chased(G, i) ? R.callPrice(s) : null, cv = c == null ? 0 : worth(as(s, s.rings, { call: { ...s.call, lv: s.call.lv + 1 } }), t) - worth(as(s, s.rings), t), cq = c == null ? 0 : cv / Math.pow(c, .8); if (cq > (b?.q ?? 0) && s.energy - c >= keep) { R.raiseCall(G, i); continue; } if (b && s.energy - b.c >= keep) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); continue; } break; }
   if (going) { if (s.at === 0) { B.goal = { id: 0, wait: true }; if (R.guarded(G, 0)) { R.send(G, i, 0); R.engage(G, i); } return; } if (s.hunt == null && B.goal?.id !== 0 || !s.path.length && !s.leg) { B.goal = { id: 0 }; R.send(G, i, 0); } return; }
 
   // Chased by somebody stronger: a building if that turns the fight, or else away
-  if (t > (B.seen ?? 0)) { B.seen = t + .5; const o = chaser(G, s); if (o) { yield; for (const b of works(s, Math.max(t, LIKE.strong)).filter((x) => WAR.includes(x.b ?? s.rings[x.r].b) && x.c <= s.energy).slice(0, 2)) { const m = s.rings.slice(); m[b.r] = { ...m[b.r], ...(b.great ? { great: true } : { b: b.b }) }; if (trial(as(s, m), o).margin > .03) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); return; } } const id = shelter(G, s, o); if (id != null) { s.hunt = null; B.goal = { id }; B.v = 9; B.gone = t + LIKE.flee.stay; if (s.path.at(-1) !== id) R.send(G, i, id); return; } } }
+  if (t > (B.seen ?? 0)) { B.seen = t + .5; const o = chaser(G, s); if (o) { yield; if (!chased(G, i)) for (const b of works(s, Math.max(t, LIKE.strong)).filter((x) => WAR.includes(x.b ?? s.rings[x.r].b) && x.c <= s.energy).slice(0, 2)) { const m = s.rings.slice(); m[b.r] = { ...m[b.r], ...(b.great ? { great: true } : { b: b.b }) }; if (trial(as(s, m), o).margin > .03) { if (b.great) R.makeGreat(G, i, b.r); else R.build(G, i, b.r, b.b); return; } } const id = shelter(G, s, o); if (id != null) { s.hunt = null; B.goal = { id }; B.v = 9; B.gone = t + LIKE.flee.stay; if (s.path.at(-1) !== id) R.send(G, i, id); return; } } }
   if (t < (B.gone ?? 0) && (s.path.length || s.leg)) return;
 
   const I = read(s), hurt = I.L.reduce((a, x) => a + x.p.hp, 0) / Math.max(1, I.L.reduce((a, x) => a + x.wall, 0)); if (s.hunt != null && t < (B.huntTill ?? 0) && hurt > .4) { const o = R.prey(G, s.hunt); if (o && t > (B.look ?? 0)) { B.look = t + 1; if (!o.raider && trial(s, o).margin <= 0) { s.hunt = null; R.send(G, i, null); } else return; } else if (o) return; }
