@@ -2370,7 +2370,7 @@ Brian: "design call, we can move forward with the 3D combat as what we plan to s
 - **Words on the strip, no new effect:** who throws a blow back is Mirador; a Relay names whom it sets off, and its thread is silver instead of the violet of Shadow; one line each, once in a fight, for Tinderbox, Backdraft, Cold Snap, Shards, Spring Tide, Second Wind, Lightspeed, Afterimage, Twin Strike, and for a strike that hits every planet ("50% harder" where Barrage comes twice). Up to four Charges are drawn.
 - **Out of the check:** everything that compared flat and 3D, and the flat pictures of the elements. One piece proves that the fallback shows a fight and ends it as the rules do.
 
-**What the stage does not show yet, in the order I would build it** *(my order, for his word; none of it is built)*. How often: 19 whole games by his stand-in against Fierce, 18.6 fights a game, 13 of them with raiders (`scripts/galaxy4-seen.mjs`). All of it can be drawn in code, $0; hours are a session's.
+**What the stage did not show, in the order I proposed.** All ten were built the next day, see "Looks for everything in the 3D fight" below. How often: 19 whole games by his stand-in against Fierce, 18.6 fights a game, 13 of them with raiders (`scripts/galaxy4-seen.mjs`). All of it can be drawn in code, $0.
 
 | | What | How often in fights | Takes |
 |---|---|---|---|
@@ -2391,6 +2391,29 @@ Brian: "design call, we can move forward with the 3D combat as what we plan to s
 - **What a player fetches:** 14 to 19 MB of globes in a game on a fast line, 4 to 6 MB on a slow one, beside 100 to 390 MB in all, nearly all of it films. All 143 globes are 24 MB.
 - **The first fight after opening:** a new game's first fight opens in 0.2 s; its longest stop is 0.11 s, flat 0.03 s. In a game taken up in year 45, fight after 2 s: it is flat, longest stop 0.31 s on the laptop, always flat 0.35 s (the page's own start; 1.43 s before the stage learned to wait).
 - **Late in a game on the check's phone**, year 70, six against six, Barrage on both sides, pictures a second: low 15.9, middle 10.1, high 10.0; the stage chooses low by itself, 15.4. The page's own work is 1.7 to 2 ms a picture, on a processor four times slower 7 to 8 ms, at worst 18: room for 60 a second. The rest is the graphics card, which this machine does not have: **only Brian's phone can say it.**
+
+### Looks for everything in the 3D fight (Brian, 2027-01-02: "Can build all 10, there are also some new technologies that could be worth making effects for")
+- **Built:** all ten lines of the list above, and a look for each of the ten technologies that act in a fight: Tinderbox, Backdraft, Cold Snap, Shards, Spring Tide, Second Wind, Overcharge, Lightspeed, Afterimage, Twin Strike. Drawn in code, $0, no new files for the site but the made-up fights. No rule changed: three whole games play as before (rules number as on main).
+- **To watch:** `fight-legends.html` now has six groups, 38 fights. Brian has not scored any of them yet.
+
+What I chose *(my calls, each can be changed by itself in `src/galaxy4/fight3d-looks.js`)*:
+
+| What | Look |
+|---|---|
+| Six Shadow | the star goes black, a violet whirl over the whole system; planets a blow has bounced through stay bound for a moment |
+| Six Light | rays over the whole system; each Light hit lights every planet from the star |
+| Six Water | the system lies on a moving sea; each hit sends a wave outward |
+| Six that strengthen everybody | a beam to each planet as the fight begins, then a crest round every planet: Valdris spikes, Hestia hearth flames, Celestine falling water, Perenna snow, Eldrane half fire and half ice, Nivane shield plates. The strip says once by how much. At most two crests on a planet |
+| Raiders | Fire: glowing rocks; Ice: spikes; Water: drops; Light: a broken gold ring; Shadow: dark rocks in a violet haze. The body stays the same burnt world |
+| Buildings | Arsenal: spears towards the enemy, red before it fires; Bastion: plates; Relay: a silver dish towards the planet it sets off. Upgraded ones have more. Buildings that only earn are not shown |
+| Moon | a small moon in its element's colour |
+| Cynosure | five rings in the five elements' colours and a slow beat |
+| Kharon, Cordelia | a chain round every burning enemy; a healed planet's ring turns from green to gold |
+| Aurelune, Corvane, Morrow | threads to all planets; a black star with a gold rim and gold echoes; pieces of the broken moon fall on each target |
+| Isolde, Thetis, Gemina, Proserpine, Nereid, Calypso | a broad gale lit from behind; a wave that grows with each hit; a second pair of shots from its ghost; a pit that pulls the light in; a twisting storm with lightning; the sea flows back with petals |
+| Veterans, Long Watch | no effect: a line under the forecast says what they add to your Strike, only when they add something |
+
+- **Measured:** the fullest picture I could make up (six Water against six Shadow, all technologies) stays inside the budget on laptop and phone. Late fight on the check's phone, pictures a second on low: 18.5, before 15.9 (within what two runs differ by; the cloud has no graphics card).
 
 ### The Charge tooltip is too long and should not tell the set bonuses (2027-01-01, in the design room)
 Brian, with a picture of his phone (year 6, the Light set's panel open, the tooltip of Charge over it): "This charge tooltip is too long, it especially does not need to describe the 4 and 6 set bonus effects."

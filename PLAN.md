@@ -444,10 +444,8 @@ Kickoff and sheet in KellyNToast1 `prototypes/2026-12-29-registry-operation/`. T
 - [ ] Brian plays late fights on his phone with `?debug` and pastes the report
 - [ ] Brian plays a whole game with it: nausea fight after fight, whether it clashes with the map, laptop and phone
 - [x] Orpheon, Ondine, Phaedra, Mirador and Argent show what they do in 3D fights; `fight-legends.html` plays each by itself (Brian: "let's build those first 5", 2026-12-30)
-- [ ] Brian scores the five effects
-- [ ] What the stage does not show yet, in the order of `DECISIONS.md`, "Every fight on the 3D stage, built": his word on what to build first
-- [ ] Full looks for six Water, Light and Shadow
-- [ ] Corvane and Morrow, once the Shadow rework is done
+- [x] Everything else the stage did not show (Brian: "Can build all 10", 2027-01-02): six Water, Light and Shadow, the other legendary planets, raiders, buildings, moons, ten technologies
+- [ ] Brian scores the effects on `fight-legends.html` (six groups, 38 fights), the first five included
 
 ## Card look test (`card-look.html`, 2026-12-30)
 - [x] Today's card and three layouts on six real moments, laptop and phone, with the table of measures
