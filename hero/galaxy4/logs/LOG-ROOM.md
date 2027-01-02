@@ -10,6 +10,8 @@ One short entry for every game Brian or Kelly posts in the game logs room, newes
 
 **What is a fault in the rivals and what is not (Brian, 2027-01-01):** rivals that do not come for him while he is the stronger are right. The fault to look for is the strongest rival not pressing in the middle and late game (from about year 40 to 50). So with every log: who was strongest from year 45 on, and, where that was a rival, whom it went for and how often. Before about year 40 aggression should not be the best play, but for rare cases. (`DECISIONS.md`, "Making the rivals better: his target and his limits (2027-01-01, in the design room)".)
 
+**What a late win pays (Brian, 2027-01-01):** "I'm fine with some lead wins paying more than $5,000. The $3,000 to $5,000 was a general estimate. I think it's appropriate that the win amount scales with how much prestige the person you're fighting has, as well as how much they lose." (Dictated: late wins, no dollars.) So a win over 5,000 is no fault by itself: report it beside the loser's Prestige and how many times the loss the winner was paid. He suspects fights may have to pay a little more, because in the game in which they felt right he held the Heart.
+
 ## Brian's games against Fierce, won and played (target 40%)
 Only games whose log is filed here. A game played across several numbers of the rules counts under the last.
 
@@ -35,7 +37,7 @@ Were 40% true all along, 8 or more wins in 13 would come about one time in ten, 
 - **What decided it:** his win over The Orrery in year 89.8 (10,030; without it he is second by about 13,000). Strongest from year 20 on, led in Prestige only at the very end. No fight with a rival between years 52 and 75.
 - **What he said:** Energy and Prestige scale too quickly; nothing left to buy with five legendary worlds and six Great buildings; beating a Prestige generator twice late should suffice; nerf the Heart (no +1 to sets, at home everywhere at 100%); taking it was a mistake.
 - **Found:** nothing bought after year 75.3, 7,806 Energy left. The Orrery earned back what a lost fight cost it in under three years. His Heart costs about 60% of its Strength and lifts Energy by 5%. In replays from year 59 an automatic player that left the Heart lost all 40 games, and in most of 16 looked at closer a rival took it.
-- **Targets:** leader of year 60 (The Ninefold) did not win; holder of the Heart won; **strongest over second strongest 63 times (year 86), over 30 in year 67 and from 73 to the end;** late wins paid 1,978 to 10,030, three of six above 5,000.
+- **Targets:** leader of year 60 (The Ninefold) did not win; holder of the Heart won; **strongest over second strongest 63 times (year 86), over 30 in year 67 and from 73 to the end;** late wins paid 1,978 to 10,030, three of six above 5,000. (By his word of the same evening that is fine; what was wrong is the Prestige the rivals make each year.)
 - **Strongest rival pressing:** does not apply, he was the strongest from year 20 on; nobody came for him.
 
 ## 2027-01-01, Brian, Large, Fierce, 5th, rules number 43 (game at 43)

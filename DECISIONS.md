@@ -2608,6 +2608,14 @@ These are his words for the design room; this room changed nothing in the game. 
 - **Not seen by this log:** whether two late wins suffice most of the time; that takes the night's games with a player who picks his fights.
 - **A purchase lost:** in year 66.3 he made the Observatory that came over to Cynosure Great for 1,633 Energy and took it down at once. It also counts towards the price of everything built after it.
 
+### What late wins pay is fine; and what the Heart did to it (2027-01-01, in the game logs room)
+Brian, on the report of his second game of the day: "I'm fine with some lead wins paying more than $5,000. The $3,000 to $5,000 was a general estimate. I think it's appropriate that the win amount scales with how much prestige the person you're fighting has, as well as how much they lose. The amount seemed fine in this game relative to the prestige they had. It was simply that they were generating too much prestige per turn. I do suspect we may want prestige gain from fights to be a bit higher. Since I'm saying they felt fine here, but I had the heart, which was significantly increasing my prestige gain." *(Claude: dictated; "lead" is late, and the dollar signs are Prestige.)*
+
+- **His word:** wins over 5,000 are fine; the fault is the Prestige rivals make each year. That fights should pay a bit more is a suspicion of his, no order.
+- **The Heart's rule, which he took for +1 count:** it is still a whole step for every set (he dropped the +1 count on 2026-12-31, entry "The Heart's rule stays as it is"). Gemina is the one with +1 count.
+- **What the step did in this game** *(Claude, rules number 44)*: with Cynosure he had four Energy planets, which worked as six, and two Prestige planets (Helion and Cynosure), which worked as four. Before it he had three and one. So what a win paid him went from 1.37 to 2.20 times what the loser lost. With Cynosure and no step, or with +1 count, it would have been 1.72.
+- **For his suspicion:** his six late wins paid 31,118 with the Heart and would have paid 19,450 without it, 37% less. The Orrery was paid 3.00 times, the most there is, without the Heart, so a higher pay for everybody helps Prestige builds as well.
+
 ## Two heroes, the co-op version (2026-12-25)
 - Brian: a co-op version "for 2 players where each controls one character", on "Own devices, online".
 - The last beat of an attack belongs to both players, and so does the last blow of a guard. One rule keeps the waiting player in every turn. *(my call)*
